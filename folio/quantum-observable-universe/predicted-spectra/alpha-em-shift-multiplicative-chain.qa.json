@@ -134,6 +134,25 @@
         "reviewed_sha": "a5b6a61db09f7c8c21533bc71258f15761f886db",
         "evidence": "Full read of the proposition as restated in #8888 (head a5b6a61d) against alpha_em_shift_chain (chainIndices = bareIndices under [HasAlphaShiftTorus 2 9] [HasAlphaShiftTorus 3 5]). The statement is now the index identity the Lean proves (9 = 2-1 times 9, 10 = 5 times 2). The proof block (untouched) still concludes \"alpha_EM^{-1} = q[alpha_shift(T29)]_q[alpha_shift(T35)]_q\" and carries a \"Numerical verification\" section with |chain - CODATA| ~ 0.213, an empirical comparison inside a proof block; the substitution step itself is correct. The alpha_shift values come from alphaShift p k := k(p-1) taken as a definition (audit C11), so the identity is definitional.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "0c26765dfe71",
+          "ts": "b61936fe7a99",
+          "lean": "092a29fe222f",
+          "lean_statement": "862910c62f40"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:27.238Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "alpha-em-shift-multiplicative-chain.lean:67 alpha_em_shift_chain proves [alphaShift 2 9, alphaShift 3 5] = [9,10], where alphaShift p k := k*(p-1) by definition (lean/BraidKnotOctonion/AlphaShiftTorus/AlphaShiftTorusKnot.lean:59); the HasAlphaShiftTorus instances are rfl and unused. The md (md:1-5) says the shift exponents of prop:alpha-shift-torus-knot, i.e. the max pole order of the torus-knot character, take the values 9 and 10, and that q[..]_q[..]_q = q[9]_q[10]_q. The Lean never touches pole orders (the real theorem alpha_shift_torus_knot_seminormal, mass-theory/alpha-shift-torus-knot.lean:237, is not invoked) nor q-integers, so it proves 9*1=9 and 5*2=10 only.",
+        "notes": "Restate the Lean against the pole-order alpha_shift: specialise alpha_shift_torus_knot_seminormal at (2,9) and (3,5) to get the two values, then conclude the q-integer product equality over [CommRing R] with q : R^x (it follows by rewriting). Also the proof block (-proof.md) still concludes alpha_EM^{-1} = ...; end it at the index/product identity the statement now claims."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1794,6 +1813,25 @@
           "def_hash": "928b5cc3cbd7"
         },
         "reviewed_tree": "7dff6187b11753d76af1a486615d4c442bc406f8"
+      },
+      {
+        "field_hash": {
+          "md": "0c26765dfe71",
+          "ts": "b61936fe7a99",
+          "lean": "092a29fe222f",
+          "lean_statement": "862910c62f40"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:27.258Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "alpha_em_shift_chain (.lean:67) closes by unfold + rw with alpha_shift_torus_knot, which is rfl on alphaShift p k := k*(p-1): the claimed closed form is the definition, so the theorem is definitional arithmetic and carries none of the pole-order content the md cites.",
+        "notes": "Route through alpha_shift_torus_knot_seminormal."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -5043,6 +5081,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T15:45:51.000Z",
+  "updated_at": "2026-12-07T23:35:27.258Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

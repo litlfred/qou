@@ -6,7 +6,7 @@ export default proposition({
     ref: "qou:QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuclei_v3_bond_deficit_package",
   },
   title:
-    "Closed form of the two-core $V^3$ Markov bond deficit $1 - r_2$ and the $0.0021\\,E$ single-channel binding ceiling",
+    "Closed form of the two-core $V^3$ Markov bond deficit $1 - r_2$ and its $h^4, h^6$ expansion",
   uses: [
     "def:quantum-observable-universe",
     "def:mass-identity",
@@ -30,6 +30,7 @@ export default proposition({
     "impossibility",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Owner card 2026-12-07 (q0 window): former item 3, the enclosure of r_2 on 110997/100000 <= q <= 110998/100000 and the 0.0021 E ceiling, is now the paragraph 'Evaluation at the input q_0', an evaluation with no Lean; the title no longer names the ceiling. lightNuclei_v3_bond_deficit_package proves items 1-2; v3_bond_deficit_proton_enclosure is no longer cited by the block and is queued for the Recycle Bin with the other q0-only theorems." },
     {
       kind: "status",
       date: "2026-12-02",

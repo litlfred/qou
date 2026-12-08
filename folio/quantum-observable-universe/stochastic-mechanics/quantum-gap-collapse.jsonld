@@ -17,6 +17,11 @@
     "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation"
   ],
+  "cites": [
+    "references/hartshorne-1977",
+    "references/edge1978",
+    "references/goto-watanabe-1978"
+  ],
   "tags": [
     "quantum-gap",
     "classical-limit",

@@ -1266,6 +1266,24 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "lean.ref is a def assembling speed-up bounds (10^4, 10^2, 10^6) from context claim fields: runtime figures, not mathematics. The md identity tr_M(T_w) = sum y_l chi_l(T_w;q) is not encoded."
+      },
+      {
+        "field_hash": {
+          "md": "2a48595cce9b",
+          "ts": "afe739f57076",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:42.254Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion proves, over a field at generic q and z = q^3/(q^2+1): a Markov trace on the Hecke tower exists, every such trace equals sum_lambda y_lambda * trace(seminormal rep lambda)(x) for all x (so for T_w), and y_lambda = s_lambda(1,Q)/(q^2+1)^|lambda| (the Wenzl-bridge form). It replaces a 0 = 0 placeholder. The cost bound is not encoded (the statement says it is not part of the proposition)."
       }
     ],
     "milnor-amalgamated-flow": [

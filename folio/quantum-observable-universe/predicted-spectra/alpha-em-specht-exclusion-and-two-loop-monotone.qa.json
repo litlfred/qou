@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dd69fce5309f",
+          "ts": "6899aa25f0f8",
+          "lean": "b28cf7fbea65",
+          "lean_statement": "02228e0b98e2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:41.939Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "lean.ref alpha_em_specht_and_two_loop_monotone_package (lean/QOU/StandardModel/AlphaEmFormBMonotonicityAndTwoLoop.lean:690; compiles sorry-free after building its cone) bundles only: item 1 Specht f!=90 / iff (6,4),(2^4,1^2) and the parabolic/bigon identities; item 2 chord expansion and 748 < D_q(11/10); item 3 strict implicit monotonicity; item 4 the first iff. The md also claims: strict positivity of the cleared q-hook defect over ordered S and 'zero partitions realize the identity'; D_q >= 90 for all q >= 1, 843<D_q(111/100)<844 and the secant bound; partial_A F >= 10124, root uniqueness, the chord identity and 128<q[9][10]<146; the half-line two-loop equivalence and the skein/connected-cumulant dichotomy. Those are proved by separate theorems in the same modules (specht_six_four_and_conj_strict_excess_ordered, emTreeLaurentDeriv_ge_90_and_pos, emTreeU_strictMono_and_secant_ge_90, emClearedCubicDerivA_pos_and_strictMono_above, formB_loop_chord_identity, unpinned_twoLoop_envelope_iff_ge_formB_rat, skein_vertex_and_connected_cumulant_dichotomy) but not by the declaration the block names, so the ref is weaker than the statement. Narrative proof matches the math item by item.",
+        "notes": "No statement change: add the missing conjuncts to the package theorem (or a new bundled theorem and point lean.ref at it). Proof narrative is a compressed item list; a one-paragraph mechanism opener would help (exposition, minor)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:41.939Z"
+}

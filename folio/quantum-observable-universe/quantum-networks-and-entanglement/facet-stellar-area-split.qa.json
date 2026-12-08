@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4983bc90c25a",
+          "ts": "391195afa057",
+          "lean": "4f063fb3f14d",
+          "lean_statement": "00098bfc3754"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:46.159Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "FacetStellarCotan.lean facet_stellar_area_split_full matches items 1,2,4,5,6 in stated generality, sorry-free. Item 3 md adds 'Hence when the total weight at p is nonzero, the harmonic extension ... is phi(p), and eliminating p returns the parent network'; Lean item 3 proves only the cleared Kirchhoff sum = 0 (authorNote 2026-12-07 admits: 'argued in prose and not separately formalised') - Class B. Also md item 3 defers its weights to 'the Lean statement'. Narrative proof items 1-3: 'checked by ring normalisation' - a closer, not an explanation (exposition rule). Fix: move the 'Hence ... returns the parent network' sentence to a remark (or formalise kron of the fan = parent), write the cleared weights in the md, and explain the identities (e.g. area additivity as the signed shoelace split)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:46.159Z"
+}

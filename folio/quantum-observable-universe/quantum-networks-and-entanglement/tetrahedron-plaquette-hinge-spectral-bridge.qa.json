@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "61fcbca5777d",
+          "ts": "5dae1723418c",
+          "lean": "360e140035cc",
+          "lean_statement": "1fc6e7141481"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:47:37.576Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Aligned and substantive: simplex counts are genuine Finset cards (TetrahedronPlaquetteAndSpectralBindingBridge.lean:49-63), F/β1 ratios, the Yekutieli non-abelian Stokes factorization over CommRing R with all U_ba U_ab = 1, the Frobenius bound '(1 / 4 : F) * frobSq (1 - KLᵀ * KR_v1) ≤ (1 / 2 : F) * (frobSq (1 - KL) + frobSq (1 - KR_v1))' under KL * KLᵀ = 1, and all of item 3 (shared with spectral-loop-current-scale-bridge), in tetrahedron-plaquette-hinge-spectral-bridge.lean; no sorry; q0 values kept out. Drift (Class C, definitional laundering in item 1 bullets 2-3): the .md derives c/3, κ = c/4 and the wing conductances 2c and 8c/3 from Kron elimination of an electrical network K4 and from the folded [1,2,2] triangle, but Lean has no network: '(c * c) / (3 * c) = c / 3' is bare arithmetic, 'def k4EdgeConductance (c : K) : K := c + c / 2 + c / 2' (:88) and 'def hingeFold122WingConductance (c : K) : K := 2 * c + (c * (2 * c)) / (c + 2 * c)' (:93) are the answers written as definitions, so 'k4EdgeConductance c = 2 * c' and the 4/3 ratio are evaluations of those formulas, not effective conductances of the stated networks. Narrative proof is explanatory (symmetry argument, series/parallel), but that reasoning is not formalised. Fix: compute these as Network.effRes / Kron reductions of the uniform K4 and of the [1,2,2] triangle (the electrical-network library in MathlibExt/Electrical has kron and effRes) and state the equalities about those; or narrow the .md to say the conductances are the stated series-parallel formulas and only their algebra is proved."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:47:37.576Z"
+}
