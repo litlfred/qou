@@ -1,8 +1,8 @@
 {
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
-  "structural": 124,
-  "agreement": 554
+  "structural": 122,
+  "agreement": 540
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -18,13 +18,6 @@
   "agreement|folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions.ts": "stale",
   "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-trace-field.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-standard-model/bring-twist-flips-hypercharge.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-standard-model/complex-volume-sign-placement.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-standard-model/odd-strands-force-chirality.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-standard-model/quark-top-row-from-weight-symmetry.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-standard-model/strand-charges-are-holomorphic-differentials.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-standard-model/weyl-fermion-count-mod-sixteen.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-surreals/all-orders-saddle-and-knot-cut-separation.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-surreals/b1-figure-8-row-theorem.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-surreals/b1-soft-sharpness-theorem.ts": "unreviewed",
@@ -145,13 +138,6 @@
   "agreement|folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.ts": "stale",
   "agreement|folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-relations.ts": "stale",
   "agreement|folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.ts": "stale",
-  "agreement|folio/quantum-observable-universe/eightfold-way/a2-from-three-strands.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/eightfold-way/baryon-octet-decomposition.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/eightfold-way/color-su3-from-g2.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.ts": "stale",
-  "agreement|folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/eightfold-way/sl-n-color-framing.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/fluid-dynamics/bn-mtc-action.ts": "stale",
   "agreement|folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts": "stale",
   "agreement|folio/quantum-observable-universe/fluid-dynamics/discrete-quantum-pressure.ts": "unreviewed",
@@ -579,8 +565,6 @@
   "structural|folio/quantum-observable-universe/brings-surface/color-elliptic-monodromy.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/brings-surface/photon-stopping-depth.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/brings-surface/torus-knot-generators.ts": "no-narrative-proof",
-  "structural|folio/quantum-observable-universe/eightfold-way/quantum-schur-weyl-duality.ts": "no-lean,cites-but-no-provedIn",
-  "structural|folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.ts": "no-lean,cites-but-no-provedIn",
   "structural|folio/quantum-observable-universe/fluid-dynamics/discrete-vortex-spectrum.ts": "no-narrative-proof",
   "structural|folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts": "no-narrative-proof",
   "structural|folio/quantum-observable-universe/information-theory/composite-crossing-parity.ts": "conjecture-untracked",
