@@ -330,7 +330,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/8aabcce6e23dfb629ca82c1cd5b1bbc2e5b9ee18}{\texttt{8aabcce6e}})}
+\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/81eb555ebab8f0a06a64f28735b284af0a021c22}{\texttt{81eb555eb}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,8 +348,8 @@
 \begin{center}
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
-{\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/8aabcce6e23dfb629ca82c1cd5b1bbc2e5b9ee18}{\texttt{8aabcce6e}})}
+{\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
+{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/81eb555ebab8f0a06a64f28735b284af0a021c22}{\texttt{81eb555eb}})}
 \end{center}
 
 \vspace{0.8em}
@@ -514,15 +514,13 @@ the fact that a crossing in front is not a crossing behind, and the
 paper asks how much of the structure of particles that failure can
 carry.
 
-Heisenberg observed that science records not "nature in itself" but
-nature exposed to a chosen "method of questioning" \cite{heisenberg1958}.
-So the question is not what the universe \emph{is} but what its processes
-\emph{do}: how they compose and transform. Wigner called the effectiveness
-of mathematics in the natural sciences "unreasonable", an undeserved
-gift \cite{wigner1960}. This paper takes that unreasonableness not as
-a mystery to be explained but as a principle to be built in: it posits
-that the observable universe \emph{is} the mathematical structure its own
-observations force.
+The question is therefore not what the universe \emph{is} in isolation, but
+what its processes \emph{do}: how they compose and transform. Wigner called
+the effectiveness of mathematics in the natural sciences "unreasonable",
+an undeserved gift \cite{wigner1960}. This paper takes that
+unreasonableness not as a mystery to be explained but as a principle to
+be built in: it posits that the observable universe \emph{is} the
+mathematical structure its own observations force.
 
 The approach is relational, in the sense Leibniz set out in his
 correspondence with Clarke \cite{leibniz-clarke1717,earman1989}.
@@ -541,14 +539,40 @@ combine, rather than assumed in advance.
 
 Notice what has \emph{not} happened yet: nothing has been counted. So far
 there is only a description of which processes exist and how they fit
-together. There are no numbers, no sizes, no distances, no
-probabilities. To get numbers we have to write the universe down, the
-way a lab notebook turns an experiment into a table. The paper calls
-that act \textbf{transcription}, and in the mathematics it is a \emph{functor},
-written $\tau$: a rule that turns every process into an ordinary
-linear map between lists of numbers, respecting how processes combine. It is the moment the story turns from
-intuition into a mathematical model, and every measurement and every
-quantity lives on the far side of it.
+together through the shared aether, with no numbers, no distances, and
+no probabilities. In particular, no ontological assumption can or should
+be made about the ultimate nature of reality or of the aether itself,
+whether continuous, discrete, or finite. In \emph{Physics and Philosophy} \cite{heisenberg1958}, Heisenberg stated the
+boundary plainly:
+"What we observe is not nature itself, but nature exposed to our method of questioning."
+To get numbers, the categorical universe and its aether must be written
+down, the way a lab notebook turns an experiment into a table. This
+paper calls that observational interface \textbf{transcription}: a \emph{functor},
+written $\tau$, over a chosen method of counting, namely a
+commutative ring $R$ (a number system with addition, subtraction, and
+multiplication). The functor $\tau$ turns every process into an
+$R$-linear map between $R$-modules (lists of values in $R$) while
+respecting how processes combine. It is the moment the story turns from
+qualitative intuition into a mathematical model, and every measurement
+and every quantity lives on the far side of it.
+
+Because the counting ring $R$ belongs to the method of questioning
+rather than to nature itself, the model must hold simultaneously across
+every commutative ring $R$. That single framework covers real or complex
+numbers ($\mathbb{R}$, $\mathbb{C}$), exact polynomial and rational
+rings ($\mathbb{Z}[q, q^{-1}]$, $\mathbb{Q}(q)$), and finite rings such
+as fixed-width processor arithmetic ($\mathbb{Z}/2^k\mathbb{Z}$) or
+finite fields. Changing $R$ changes how observations are counted while
+leaving the categorical universe and its shared aether untouched.
+Increasing the precision of observation, by passing to finer counting
+rings and narrower rational brackets, is itself fundamental to how
+mathematics resolves structure. Monotonic refinement of precision is
+therefore built directly into $\tau$ rather than erased by assuming
+infinite precision from the start
+(\hyperref[thm:ontological-transcription-counting-ring]{aether transcription into counting rings}).
+None of time, distance, mass, or energy is assumed in advance as an
+infinitely resolved continuum: every observable enters through $\tau$
+over $R$ and sharpens coherently as precision increases.
 
 Once the universe is written down, the everyday observations come back
 as precise requirements. Strands can be turned back on themselves,
@@ -785,6 +809,9 @@ Row & Key & Status & Depends on rows \\
 \defterm{row-v-ud-cayley}{Cabibbo matrix element} & \texttt{v\_\allowbreak{}ud\_\allowbreak{}cayley} & Conditional & no other row \\
 \defterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}coulomb} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
 \defterm{row-tau-n-outer}{neutron lifetime with outer correction} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}outer} & Conditional & \refterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} (the Coulomb-phase-space lifetime divided by the outer correction); \refterm{row-alpha-form-b}{fine-structure constant, Form B} (the basis says 'the model alpha' without naming the form; presumed, not read off the basis) \\
+\defterm{row-ft-00-superallowed}{ft\_00\_superallowed} & \texttt{ft\_\allowbreak{}00\_\allowbreak{}superallowed} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
+\defterm{row-t-half-3h-mirror}{t\_half\_3h\_mirror} & \texttt{t\_\allowbreak{}half\_\allowbreak{}3h\_\allowbreak{}mirror} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point); \refterm{row-alpha-form-b}{fine-structure constant, Form B} (Dirac-Coulomb phase space uses the one-loop Form B alpha; presumed, not read off the basis) \\
+\defterm{row-t-half-137cs-1u}{t\_half\_137cs\_1u} & \texttt{t\_\allowbreak{}half\_\allowbreak{}137cs\_\allowbreak{}1u} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point); \refterm{row-alpha-form-b}{fine-structure constant, Form B} (Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha; presumed, not read off the basis) \\
 \defterm{row-be8-wkb-width}{beryllium-8 width} & \texttt{be8\_\allowbreak{}wkb\_\allowbreak{}width} & Conditional & \refterm{row-alpha-form-b}{fine-structure constant, Form B} (uses the Form B fine-structure constant) \\
 \bottomrule
 \end{tabular}
@@ -1171,26 +1198,29 @@ more energy goes into building and running an instrument, the finer the
 observation it returns. No observation so far has met a floor: the
 resolution of nature appears to be unbounded. The capacity to resolve
 it, however, is always finite, and it grows with the energy invested
-in the measurement. An observation is therefore never a real number.
-It is a pair of bounds, "larger than this and smaller than that", and
-a more expensive instrument narrows the window. In mathematical terms
-an observation is a \emph{cut}: a located pair of lower and upper bounds, in
-the sense of Dedekind and Lawvere, and the completed real line is the
-idealisation reached only in the limit of unlimited energy.
+in the measurement. An observation is therefore never a completed real
+number. It is a pair of rational bounds, "larger than this and smaller
+than that", and a higher-energy instrument narrows the bracket. In
+mathematical terms an observation is a \emph{cut}: a located pair of lower
+and upper bounds, in the sense of Dedekind and Lawvere, while the
+completed real line is an idealisation corresponding to unlimited
+energy.
 
-Taking the real numbers as the stage is therefore a physical
-assumption, not a neutral convention: it asserts that every quantity
-has infinitely many correct digits. No finite observation can justify
-that assertion. Nature may be finite and bounded, with some very large
-$N$, or it may not. The paper does not decide this, and its models are
-built to work either way. A model is required to give the same answers
-whether it is read in a continuum or in a finite setting, as it would
-be on a computer, and the agreement between the two readings has to be
-a theorem rather than a hope. That requirement is what the extra
-formalism of the paper buys. The categorical computations are carried
-out over a general ring, and an archimedean realisation is applied
-only at the very end. Every number compared with experiment is reported
-as a cut.
+Transcription $\tau$ maps the categorical universe into a chosen
+commutative counting ring $R$ rather than into $\mathbb{R}$ by fiat
+(\hyperref[prose:intro-philosophical-ramblings]{Philosophical Ramblings}).
+Increasing experimental resolution is therefore modelled directly as a
+projective tower of counting rings
+$\cdots \to\allowbreak{} R_{N+1} \to\allowbreak{} R_N \to\allowbreak{} \cdots \to\allowbreak{} R_0$ equipped with
+monotonically narrowing rational brackets $[l_N, u_N]$
+(\hyperref[thm:ontological-transcription-counting-ring]{aether transcription into counting rings}).
+Any separation between two processes or between a model quantity and a
+rational benchmark witnessed at a finite stage $M$ persists permanently
+at every finer stage $N \ge M$. This discipline applies uniformly to
+time, distance, mass, and energy alike: none is postulated as a
+pre-existing continuum. An archimedean realisation is applied only at
+the comparison boundary, and every quantity compared with experiment is
+reported as a cut.
 
 \begin{table}[htbp]
   \centering
@@ -1307,24 +1337,27 @@ Muon-to-electron ratio through $\mathrm{Vol}(4_1)$ & none: the volume of $4_1$ i
 \label{sec:introduction-mathematics}
 \sectionannot{sec:introduction-mathematics}
 \phantomsection\label{prose:intro-why-not-the-reals}
-The paper works over a commutative ring $R$ and not over the real
-numbers. The reason given here is mathematical and holds independently
-of any physical reading; the observational reason is in
-\hyperref[prose:intro-observation-as-cut]{observation as a cut}.
+Beyond the ontological and observational reasons for transcribing
+through $\tau$ into a commutative counting ring $R$
+(\hyperref[prose:intro-philosophical-ramblings]{Philosophical Ramblings};
+\hyperref[prose:intro-observation-as-cut]{observation as a cut}), working over
+$R$ rather than $\mathbb{R}$ serves two strictly mathematical purposes.
+It exposes exact invertibility hypotheses, and it preserves algebraic
+error terms.
 
-\textbf{The mathematical reason.} Every construction in the paper is
-algebraic: braids, Hecke algebras, Markov traces, Frobenius pairings
-and characters are all defined by finitely many polynomial identities.
-Identities of this kind hold over every commutative ring at once, so a
-proof carried out over a general $R$ proves the statement over
-$\mathbb{Z}[q, q^{-1}]$, over $\mathbb{Q}(q)$, over a finite field,
-over the $h$-adic power series and over $\mathbb{R}$ or $\mathbb{C}$,
-all at the same time (\hyperref[rem:base-field-independence]{base-field independence};
-\hyperref[rem:q-generic-ground-ring]{generic ground ring}). Specialising to
-$\mathbb{R}$ early would add nothing to such a proof and would hide
-which hypotheses it actually uses. Where a hypothesis on $R$ is needed,
-for example that $q^2 - 1$ be invertible, the ring makes it visible as
-an explicit unit condition rather than leaving it implicit in "$q \neq 1$".
+\textbf{Explicit unit hypotheses.} Braids, Iwahori–Hecke algebras, Markov
+traces, and Frobenius pairings are defined by finite polynomial
+identities, so a proof over $R$ transfers intact along every ring
+homomorphism $R \to R'$
+(\hyperref[rem:base-field-independence]{base-field independence};
+\hyperref[rem:q-generic-ground-ring]{generic ground ring}). Working over a
+field such as $\mathbb{R}$ silently turns every non-zero expression
+into an invertible denominator and hides which divisors a theorem
+actually needs. Over $R$, each division must be declared as an explicit
+unit hypothesis, such as $q \in R^\times$, $q^2 - 1 \in R^\times$, or
+$[n]_q \in R^\times$. That declaration separates identities holding
+universally in $\mathbb{Z}[q, q^{-1}]$ from constructions that
+degenerate at cyclotomic roots of unity where $[n]_q$ vanishes.
 
 \textbf{Why the surreal numbers.} The usual $\varepsilon$–$\delta$ analysis
 treats an error as a small real number and forgets where it came from.
@@ -59078,7 +59111,65 @@ For any homomorphism $L \colon R^\times \to K$, $L(1) = 0$ and $L(q^{-1}) = -L(q
 \emph{Item 4.} From $3\,\mathrm{inv}_3 = 1$, $q_u = 2\,\mathrm{inv}_3$, and $q_d = -\mathrm{inv}_3$, one computes $2 q_u + q_d = 3\,\mathrm{inv}_3 = 1$, $q_u + 2 q_d = 0$, $q_u^2 + 2 q_u q_d = 0$, $3(2 q_u q_d +\allowbreak{} q_d^2) =\allowbreak{} -9\,\mathrm{inv}_3^2 =\allowbreak{} -(3\,\mathrm{inv}_3)^2 =\allowbreak{} -1$, $2 q_u^2 +\allowbreak{} q_d^2 =\allowbreak{} 9\,\mathrm{inv}_3^2 =\allowbreak{} 1$, and $3(q_u^2 +\allowbreak{} 2 q_d^2) =\allowbreak{} 18\,\mathrm{inv}_3^2 =\allowbreak{} 2$, giving all three differences equal to $-1$ after multiplying by $3$ (or directly for $Q_{\mathrm{tot}}^2$). In $R^\times$, $r =\allowbreak{} c_{\mathrm{len}}\,\hbar c\,m_\pi^{-1}$ has inverse $r^{-1} =\allowbreak{} m_\pi\,(\hbar c)^{-1}\,c_{\mathrm{len}}^{-1}$, so $(\hbar c)\,r^{-1} =\allowbreak{} m_\pi\,c_{\mathrm{len}}^{-1}$ by $(\hbar c)(\hbar c)^{-1} = 1$. Finally, squaring $32\,\pi_{\mathrm{val}}\sqrt{2}\,c_{\mathrm{FCC}}^3 =\allowbreak{} 81$ gives $1024\,\pi_{\mathrm{val}}^2 (\sqrt{2}^2) c_{\mathrm{FCC}}^6 =\allowbreak{} 6561$, and substituting $\sqrt{2}^2 = 2$ yields $2048\,\pi_{\mathrm{val}}^2 c_{\mathrm{FCC}}^6 =\allowbreak{} 6561$.
 \end{proof}
 
-\phantomsection\label{rem:neutron-proton-cottingham-kms-comparison}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
+\phantomsection\label{rem:neutron-proton-cottingham-kms-comparison}\begin{proposition}[{Discrete $\Lambda_{\mathrm{FCC}}$ beta-selection rules, parity orthogonality, the $K_3$ mirror-doublet $\lvert M_{\mathrm{F}}\rvert^2 = 1$, $\lvert M_{\mathrm{GT}}\rvert^2 = 3$ quartet, and Mayer--Jensen open-subshell pair bounds}]
+  \label{prop:fcc-gamow-teller-selection}
+  \blockannot[compiled]{prop:fcc-gamow-teller-selection}{QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package}{quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.md}
+  \uses{def:quantum-observable-universe, prop:framing-spin-orbit-belt-scale, prop:branching-qvalue-factorization}
+In a \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[def:quantum-observable-universe]{Quantum Observable Universe}), let $c_{\mathrm{osc}}(k)$ and $c_{\mathrm{belt}}(k)$ denote the cumulative local-tetrahedral oscillator closures $(2, 8, 20, 40, 70, 112, 168)$ and the $\vert S_3\vert  = 6$ equatorial-belt closures (\hyperref[prop:framing-spin-orbit-belt-scale]{ribbon spin--orbit and equatorial-belt unification}), with shell indices $n_{\mathrm{osc}}(k) \in \{0, \dots, 7\}$ and $K_{\mathrm{belt}}(k) \in \{0, \dots, 8\}$ assigning each nucleon count $k \in \mathbb{N}$ to the first closure $\ge k$ (and to $7$ or $8$ above the seventh or eighth closure):
+
+\begin{enumerate}
+  \item \emph{Equatorial-belt magic closures and discrete $\Lambda_{\mathrm{FCC}}$ selection sectors.} Across major shells $k = 0, \dots, 7$, the cumulative $\vert S_3\vert  = 6$ equatorial-belt closures satisfy
+\end{enumerate}
+
+\[
+\bigl(c_{\mathrm{belt}}(0), \dots, c_{\mathrm{belt}}(7)\bigr) = (2, 8, 20, 28, 50, 82, 126, 184).
+\]
+
+With shell parity $\pi(n) := (-1)^n \in \{+1, -1\}$ and symmetric distance $d(a, b) := (a - b) + (b - a)$ on $\mathbb{N}$, every pair $(n_1, n_2) \in \mathbb{N}^2$ satisfies $d(n_1, n_2) =\allowbreak{} 0 \implies \pi(n_1) =\allowbreak{} \pi(n_2)$ and $d(n_1, n_2) =\allowbreak{} 1 \implies \pi(n_1) =\allowbreak{} -\pi(n_2)$. Defining the $\beta^-$ oscillator and belt jumps $\Delta n_{\mathrm{osc}}(Z, N) :=\allowbreak{} d(n_{\mathrm{osc}}(N), n_{\mathrm{osc}}(Z +\allowbreak{} 1))$ and $\Delta K_{\mathrm{belt}}(Z, N) :=\allowbreak{} d(K_{\mathrm{belt}}(N), K_{\mathrm{belt}}(Z +\allowbreak{} 1))$, every mirror transition $(Z, Z + 1) \to (Z + 1, Z)$ ($Z \in \mathbb{N}$, $2J_i = 2J_f = 1$) satisfies $\Delta n_{\mathrm{osc}}(Z, Z +\allowbreak{} 1) =\allowbreak{} 0$, $\Delta K_{\mathrm{belt}}(Z, Z +\allowbreak{} 1) =\allowbreak{} 0$, grade \texttt{superallowed\allowbreak{}Mirror}, and sector \texttt{mirror\allowbreak{}Half}. Under the discrete sector classifier on $(Z, N, 2J_i, 2J_f)$ \cite{behrens-buhring1982}, $(6, 8, 0, 0)$ lies in \texttt{superallowed00}; ${}^3\mathrm{H}$ $(1, 2, 1, 1)$ lies in \texttt{mirror\allowbreak{}Half} (\texttt{superallowed\allowbreak{}Mirror}); ${}^{14}\mathrm{C}$ $(6, 8, 0, 2)$ and ${}^{60}\mathrm{Co}$ $(27, 33, 10, 8)$ lie in \texttt{allowed\allowbreak{}GT} (\texttt{allowed\allowbreak{}Intra\allowbreak{}Shell} and \texttt{spin\allowbreak{}Orbit\allowbreak{}Belt\allowbreak{}Crossed}); ${}^{90}\mathrm{Sr}$ $(38, 52, 0, 4)$ and ${}^{137}\mathrm{Cs}$ $(55, 82, 7, 11)$ lie in \texttt{first\allowbreak{}Forbidden\allowbreak{}Unique}; and ${}^{210}\mathrm{Bi}$ $(83, 127, 2, 0)$ lies in \texttt{first\allowbreak{}Forbidden\allowbreak{}Non\allowbreak{}Unique}, with all three $\Delta n_{\mathrm{osc}} = 1$ benchmarks assigned \texttt{first\allowbreak{}Forbidden\allowbreak{}Parity\allowbreak{}Flip} and satisfying $\pi(n_{\mathrm{osc}}(N)) =\allowbreak{} -\pi(n_{\mathrm{osc}}(Z +\allowbreak{} 1))$ at $(Z +\allowbreak{} 1, N) \in \{(39, 52), (56, 82), (84, 127)\}$.
+2. \emph{Fermi and Gamow--Teller parity orthogonality.} Over every $2$-torsion-free commutative ring $R$ ($\forall z \in R,\; 2z =\allowbreak{} 0 \implies z =\allowbreak{} 0$) and every finite configuration space $X$ equipped with a spatial-parity permutation $P \colon X \to X$, if $\psi_i, \psi_f \colon X \to R$ and $\pi_i \in R$ satisfy $\pi_i^2 = 1$ and $\psi_f(P(x)) = -\pi_i\,\psi_f(x)$ for all $x \in X$, and operators $\mathcal{O}_{\mathrm{F}}, \mathcal{O}_{\mathrm{GT}} \colon R^X \to\allowbreak{} R^X$ preserve the parity of $\psi_i$ in the sense that $(\mathcal{O}_{\mathrm{F}}\psi_i)(P(x)) =\allowbreak{} \pi_i\,(\mathcal{O}_{\mathrm{F}}\psi_i)(x)$ and $(\mathcal{O}_{\mathrm{GT}}\psi_i)(P(x)) =\allowbreak{} \pi_i\,(\mathcal{O}_{\mathrm{GT}}\psi_i)(x)$ for all $x \in X$, then both transition matrix elements vanish identically:
+
+\[
+\sum_{x \in X} \psi_f(x)\,(\mathcal{O}_{\mathrm{F}}\psi_i)(x) = 0, \qquad \sum_{x \in X} \psi_f(x)\,(\mathcal{O}_{\mathrm{GT}}\psi_i)(x) = 0.
+\]
+
+\begin{enumerate}
+  \item \emph{Constructive $K_3$ mirror-doublet Slater quartet for ${}^3\mathrm{H} \to {}^3\mathrm{He}$.} On the $64$-state three-nucleon $0s^3$ spin--isospin carrier $X_3 = (\{0, 1\} \times \{0, 1\})^3$ over $\mathbb{Z}$, the antisymmetrised triton determinants $\lvert {}^3\mathrm{H}\uparrow\rangle$, $\lvert {}^3\mathrm{H}\downarrow\rangle$ and their Fermi images $\lvert {}^3\mathrm{He}\uparrow\rangle :=\allowbreak{} \tau_+\allowbreak{} \lvert {}^3\mathrm{H}\uparrow\rangle$, $\lvert {}^3\mathrm{He}\downarrow\rangle :=\allowbreak{} \tau_+\allowbreak{} \lvert {}^3\mathrm{H}\downarrow\rangle$ under $\tau_+ = \sum_{a=1}^3 \tau_+^{(a)}$ are antisymmetric under adjacent particle transpositions $(1 \leftrightarrow 2)$ and $(2 \leftrightarrow 3)$ on $\lvert {}^3\mathrm{H}\uparrow\rangle$ and $\lvert {}^3\mathrm{He}\uparrow\rangle$, vanish identically under $S_+ = \sum_{a=1}^3 \sigma_+^{(a)}$ on both spin-up states and under $\tau_+$ on $\lvert {}^3\mathrm{He}\uparrow\rangle$, and satisfy $\langle \psi \vert \psi \rangle = 6$ on all four quartet states with $\langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\downarrow \rangle =\allowbreak{} 0$. Summing squared amplitudes from $\lvert {}^3\mathrm{H}\uparrow\rangle$ over $m_f \in \{\uparrow, \downarrow\}$ for $\tau_+$ and for the Gamow--Teller components $\mathcal{O}_z =\allowbreak{} \sum_{a=1}^3 \sigma_z^{(a)}\tau_+\allowbreak{}^{(a)}$ and $\mathcal{O}_\pm\allowbreak{} = \sum_{a=1}^3 \sigma_\pm\allowbreak{}^{(a)}\tau_+\allowbreak{}^{(a)}$ yields $\mathcal{N}_3 :=\allowbreak{} \langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\uparrow\rangle\,\langle {}^3\mathrm{H}\uparrow \vert {}^3\mathrm{H}\uparrow\rangle =\allowbreak{} 36$, $\mathcal{F}_3 =\allowbreak{} 1 \cdot \mathcal{N}_3$, and $\mathcal{G}_3 :=\allowbreak{} \sum_{m_f} \bigl(\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_z \vert {}^3\mathrm{H}\uparrow\rangle^2 +\allowbreak{} 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_+\allowbreak{} \vert {}^3\mathrm{H}\uparrow\rangle^2 +\allowbreak{} 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_-\allowbreak{} \vert {}^3\mathrm{H}\uparrow\rangle^2\bigr) =\allowbreak{} 3 \cdot \mathcal{N}_3$ \cite{wigner1937}. Over every commutative ring $R$ with $g_A \in R$ and unit $q \in R^\times$ ($[2]_q = q + q^{-1}$, $[3]_q = q^2 + 1 + q^{-2}$),
+\end{enumerate}
+
+\[
+\mathcal{F}_3 = 1 \cdot \mathcal{N}_3, \qquad \mathcal{G}_3 = 3 \cdot \mathcal{N}_3, \qquad \mathcal{F}_3 + g_A^2\,\mathcal{G}_3 = \mathcal{N}_3\,(1 + 3 g_A^2),
+\]
+
+\[
+9\,[2]_q^4\,\mathcal{F}_3 + 25\,[3]_q^2\,\mathcal{G}_3 = \mathcal{N}_3\,\bigl(9\,[2]_q^4 + 75\,[3]_q^2\bigr),
+\]
+and over $\mathbb{Q}$ the normalised reduced strengths satisfy $\mathcal{F}_3 / \mathcal{N}_3 = 1$ and $\mathcal{G}_3 / \mathcal{N}_3 = 3$.
+4. \emph{Mayer--Jensen open-subshell pair bounds and benchmark fractions.} For doubled single-particle total angular momenta $(2j_n, 2j_p) \in \mathbb{N}^2$ with degeneracy product $D_{\mathrm{MJ}}(2j_n, 2j_p) :=\allowbreak{} (2j_n +\allowbreak{} 1)(2j_p +\allowbreak{} 1)$ \cite{mayer1949,haxel-jensen-suess1949}, every element $s_{\mathrm{MJ}}$ in a strict linearly ordered commutative ring $K$ satisfying $D_{\mathrm{MJ}}(2j_n, 2j_p)\cdot s_{\mathrm{MJ}} =\allowbreak{} 1$ obeys $0 < s_{\mathrm{MJ}} \le 1$, and over $\mathbb{Q}$ the rational single-particle pair factor $S_{\mathrm{MJ}}(2j_n, 2j_p) :=\allowbreak{} 1 / D_{\mathrm{MJ}}(2j_n, 2j_p)$ evaluates to
+
+\[
+S_{\mathrm{MJ}}(11, 3) = \frac{1}{48}, \qquad S_{\mathrm{MJ}}(5, 1) = \frac{1}{12}, \qquad S_{\mathrm{MJ}}(7, 3) = \frac{1}{32}, \qquad S_{\mathrm{MJ}}(9, 9) = \frac{1}{100}.
+\]
+\end{proposition}
+
+\begin{proof}[{Proof of the discrete $\Lambda_{\mathrm{FCC}}$ beta-selection, parity-orthogonality, $K_3$ mirror-doublet, and Mayer--Jensen pair-bound proposition}]
+  \label{prf:fcc-gamow-teller-selection}
+  \blockannot[compiled]{prf:fcc-gamow-teller-selection}{QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package}{quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection-proof.md}
+  \uses{prop:fcc-gamow-teller-selection, def:quantum-observable-universe, prop:framing-spin-orbit-belt-scale}
+\emph{Item 1.} Under the $\vert S_3\vert  = 6$ equatorial-belt activation rule $N(N + 1) > 6$ (\hyperref[prop:framing-spin-orbit-belt-scale]{ribbon spin--orbit and equatorial-belt unification}), layers $N = 0, 1, 2$ retain full tetrahedral capacities $(2, 6, 12)$, while each layer $N \ge 3$ folds its $2(N + 1)$-state equatorial belt down and shifts its $N(N + 1)$ interior states to shell $N + 1$, giving major-shell capacities $(2, 6, 12, 8, 22, 32, 44, 58)$ and cumulative sums $(2, 8, 20, 28, 50, 82, 126, 184)$. On $\mathbb{N}$, $d(n_1, n_2) =\allowbreak{} (n_1 -\allowbreak{} n_2) +\allowbreak{} (n_2 -\allowbreak{} n_1) =\allowbreak{} 0$ implies $n_1 = n_2$ and hence $\pi(n_1) = \pi(n_2)$, whereas $d(n_1, n_2) = 1$ implies $n_1 = n_2 \pm 1$, flipping residue modulo $2$ and reversing $\pi \in \{+1, -1\}$. For $(Z, N) = (Z, Z + 1)$, the neutron count $N = Z + 1$ and the daughter proton count $Z' = Z + 1$ coincide identically, so $d(n_{\mathrm{osc}}(Z +\allowbreak{} 1), n_{\mathrm{osc}}(Z +\allowbreak{} 1)) =\allowbreak{} 0$ and $d(K_{\mathrm{belt}}(Z +\allowbreak{} 1), K_{\mathrm{belt}}(Z +\allowbreak{} 1)) =\allowbreak{} 0$, placing $(Z, Z + 1, 1, 1)$ in \texttt{superallowed\allowbreak{}Mirror} and \texttt{mirror\allowbreak{}Half}. Finite evaluation against the oscillator closures $(2, 8, 20, 40, 70, 112, 168)$ and belt closures $(2, 8, 20, 28, 50, 82, 126, 184)$ verifies all sixteen sector, grade, and parity equalities across $(6, 8, 0, 0)$, ${}^3\mathrm{H}$, ${}^{14}\mathrm{C}$, ${}^{60}\mathrm{Co}$, ${}^{90}\mathrm{Sr}$, ${}^{137}\mathrm{Cs}$, and ${}^{210}\mathrm{Bi}$.
+
+\emph{Item 2.} For any operator $\mathcal{O} \in \{\mathcal{O}_{\mathrm{F}}, \mathcal{O}_{\mathrm{GT}}\}$ satisfying $(\mathcal{O}\psi_i)(P(x)) =\allowbreak{} \pi_i\,(\mathcal{O}\psi_i)(x)$, reindexing the finite sum $S :=\allowbreak{} \sum_{x \in X} \psi_f(x)\,(\mathcal{O}\psi_i)(x)$ along the bijection $P \colon X \to X$ yields
+
+\[
+S = \sum_{x \in X} \psi_f(P(x))\,(\mathcal{O}\psi_i)(P(x)) = \sum_{x \in X} \bigl(-\pi_i\,\psi_f(x)\bigr)\bigl(\pi_i\,(\mathcal{O}\psi_i)(x)\bigr) = -\sum_{x \in X} \pi_i^2\,\psi_f(x)\,(\mathcal{O}\psi_i)(x) = -S,
+\]
+where the final step uses $\pi_i^2 = 1$. Thus $2S = 0$ in $R$, and $2$-torsion-freeness forces $S = 0$.
+
+\emph{Item 3.} Labeling single-nucleon states by $2\tau + s \in \{0, 1, 2, 3\}$ ($p{\uparrow}, p{\downarrow}, n{\uparrow}, n{\downarrow}$), the determinant $\lvert {}^3\mathrm{H}\uparrow\rangle =\allowbreak{} \lvert 0 \wedge 2 \wedge 3\rangle$ is supported on the $3! = 6$ permutations of $(0, 2, 3)$ with values $\pm 1$, giving $\langle {}^3\mathrm{H}\uparrow \vert {}^3\mathrm{H}\uparrow\rangle =\allowbreak{} 6$, and similarly $\langle {}^3\mathrm{H}\downarrow \vert {}^3\mathrm{H}\downarrow\rangle =\allowbreak{} 6$ on $(1, 2, 3)$. Applying $\tau_+$ converts $n{\uparrow} \mapsto p{\uparrow}$ (which vanishes against the occupied $p{\uparrow}$ slot in $\lvert {}^3\mathrm{H}\uparrow\rangle$) and $n{\downarrow} \mapsto p{\downarrow}$, producing $\lvert {}^3\mathrm{He}\uparrow\rangle =\allowbreak{} -\lvert 0 \wedge 1 \wedge 2\rangle$ and $\lvert {}^3\mathrm{He}\downarrow\rangle =\allowbreak{} \lvert 0 \wedge 1 \wedge 3\rangle$, each of squared norm $6$, mutually orthogonal, antisymmetric under $(1 \leftrightarrow 2)$ and $(2 \leftrightarrow 3)$, and annihilated by $S_+$ (and by $\tau_+$ on $\lvert {}^3\mathrm{He}\uparrow\rangle$). Direct finite summation over the $64$ basis configurations gives $\mathcal{N}_3 = 6 \times 6 = 36$, $\mathcal{F}_3 =\allowbreak{} 6^2 +\allowbreak{} 0^2 =\allowbreak{} 36 =\allowbreak{} 1 \cdot \mathcal{N}_3$, and $\mathcal{G}_3 =\allowbreak{} (-6)^2 +\allowbreak{} 0^2 +\allowbreak{} 2 \cdot 0^2 +\allowbreak{} 2 \cdot 0^2 +\allowbreak{} 2 \cdot 0^2 +\allowbreak{} 2 \cdot 6^2 =\allowbreak{} 108 =\allowbreak{} 3 \cdot \mathcal{N}_3$. Ring homomorphism invariance of integer casts into any commutative ring $R$ then yields $\mathcal{F}_3 +\allowbreak{} g_A^2\mathcal{G}_3 =\allowbreak{} \mathcal{N}_3(1 +\allowbreak{} 3g_A^2)$ and $9[2]_q^4\mathcal{F}_3 +\allowbreak{} 25[3]_q^2\mathcal{G}_3 =\allowbreak{} \mathcal{N}_3(9[2]_q^4 +\allowbreak{} 75[3]_q^2)$, while division by $36 \neq 0$ in $\mathbb{Q}$ gives $1$ and $3$.
+
+\emph{Item 4.} Since $2j_n + 1 \ge 1$ and $2j_p + 1 \ge 1$ in $\mathbb{N}$, their product satisfies $D_{\mathrm{MJ}}(2j_n, 2j_p) \ge 1$, so its image $d$ in any strict linearly ordered commutative ring $K$ satisfies $d \ge 1 > 0$. If $s_{\mathrm{MJ}} \le 0$, then $d \cdot s_{\mathrm{MJ}} \le 0 < 1$, contradicting $d \cdot s_{\mathrm{MJ}} = 1$; hence $s_{\mathrm{MJ}} > 0$. Consequently $(d - 1)\,s_{\mathrm{MJ}} \ge 0$, so $s_{\mathrm{MJ}} \le\allowbreak{} d \cdot s_{\mathrm{MJ}} =\allowbreak{} 1$. Specialising $(2j_n, 2j_p)$ to $(11, 3)$, $(5, 1)$, $(7, 3)$, and $(9, 9)$ gives $D_{\mathrm{MJ}} = 12 \times 4 = 48$, $6 \times 2 = 12$, $8 \times 4 = 32$, and $10 \times 10 = 100$, whose reciprocals in $\mathbb{Q}$ are $\tfrac{1}{48}$, $\tfrac{1}{12}$, $\tfrac{1}{32}$, and $\tfrac{1}{100}$.
+\end{proof}
+
+\phantomsection\label{rem:fcc-gamow-teller-halflife-benchmarks}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
   \label{sim:beta-decay-braid}
   \blockannot{sim:beta-decay-braid}{}{quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.md}
   \uses{def:categorical-neutron, def:transfer-matrix-operator}
@@ -67500,6 +67591,32 @@ The lifetime row divides by $1 + \delta_{\mathrm{out}}$, with $\delta_{\mathrm{o
 Lean: class \texttt{Outer\allowbreak{}Radiative\allowbreak{}Dressing\allowbreak{}Class} in \href{../lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean}{\texttt{Neutron\allowbreak{}Outer\allowbreak{}Radiative\allowbreak{}Correction.\allowbreak{}lean}}.
 \end{conjecture}
 
+\begin{conjecture}[{Per-quark Habiro step scale $3c = \hbar_q m_e$ of the bare monotone transfer-matrix beta shift}]
+  \label{conj:beta-transfer-matrix-per-quark-scale}
+  \blockannot[spec]{conj:beta-transfer-matrix-per-quark-scale}{QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass}{quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.md}
+\textbf{Conjecture.} In the monotone transfer-matrix $\beta^-$ energy functional $Q_{\mathrm{bare}} =\allowbreak{} c\,\lvert\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})\rvert$, where multiplicative additivity along independent transfer steps fixes the logarithmic dependence up to an overall energy constant $c > 0$, the step scale $c$ satisfies the three-valence-quark Habiro partition
+
+\[
+3c = \hbar_q\,m_e = (1 - q^{-1})\,m_e,
+\]
+so that $3\,Q_{\mathrm{bare}} =\allowbreak{} (1 -\allowbreak{} q^{-1})\,m_e\,\lvert\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})\rvert$.
+
+Under this conjecture and $q > 1$, $m_e > 0$, $\lvert\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})\rvert >\allowbreak{} 0$, both the step scale $c$ and the bare shift $Q_{\mathrm{bare}}$ are strictly positive. That the undetermined logarithmic scale constant equals $(1 - q^{-1})\,m_e / 3$ is the hypothesis behind the six bare transfer-matrix benchmark rows.
+\end{conjecture}
+
+\begin{conjecture}[{Behrens--Bühring composite nuclear beta half-life law on $\Lambda_{\mathrm{FCC}}$ sector matrix elements}]
+  \label{conj:fcc-gamow-teller-halflife-selection}
+  \blockannot[spec]{conj:fcc-gamow-teller-halflife-selection}{QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass}{quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md}
+\textbf{Conjecture.} Given the Bring--Schwinger electroweak fixed-point coupling $\alpha_v > 0$ (\hyperref[conj:electroweak-vev-fixed-point]{electroweak fixed point}) and the unitary Cayley Cabibbo denominator $[2]_q^2 + 4 h_A^2$ with $h_A = q - q^{-1}$ (\hyperref[conj:weak-axial-cabibbo-cayley]{weak axial and Cabibbo Cayley couplings}), the partial width $\Gamma_\beta$ and half-life $t_{1/2}$ of a composite nuclear $\beta^-$ transition obey the cleared Behrens--Bühring rate law \cite{behrens-buhring1982,hardy-towner2020}
+
+\[
+t_{1/2}\,\bigl(\alpha_v^4\,m_e^5\,[2]_q^2\,B_{\mathrm{eff}}\,f_C\bigr) = 4 p^3\,\hbar\,\ln 2\,m_p^4\,\bigl([2]_q^2 + 4 h_A^2\bigr), \qquad \Gamma_\beta\,t_{1/2} = \ln 2,
+\]
+where $f_C > 0$ is the relativistic Dirac--Coulomb phase-space integral and $B_{\mathrm{eff}} > 0$ is the discrete $\Lambda_{\mathrm{FCC}}$ sector-resolved reduced matrix element ($B_{\mathrm{eff}} = 2$ on \texttt{superallowed00} and $B_{\mathrm{eff}} =\allowbreak{} 1 +\allowbreak{} 3 g_A^{(0)}(q)^2$ on the $K_3$ mirror doublet).
+
+Under this conjecture both $t_{1/2}$ and $\Gamma_\beta$ are strictly positive, and on superallowed $0^+ \to 0^+$ transitions ($B_{\mathrm{eff}} = 2$) the comparative half-life $\mathcal{F}t := t_{1/2} f_C$ satisfies $\mathcal{F}t\,\bigl(2\alpha_v^4 m_e^5 [2]_q^2\bigr) =\allowbreak{} 4 p^3 \hbar \ln 2\,m_p^4([2]_q^2 +\allowbreak{} 4 h_A^2)$.
+\end{conjecture}
+
 \section{Mass predictions vs Feynman amplitudes}
 \label{sec:mass-predictions-method-feynman-qou-comparison}
 \sectionannot{sec:mass-predictions-method-feynman-qou-comparison}
@@ -72144,6 +72261,114 @@ By (a) the level offset of the pressure is a choice of normalisation in the towe
 
 \textbf{Remark (corner count on the Young lattice).} On the Young lattice, $\deg^{\uparrow}(\lambda) -\allowbreak{} \deg^{\downarrow}(\lambda) =\allowbreak{} 1$ for $\lambda \neq \emptyset$. On the truncation to diagrams with at most $N$ rows the difference is $1$ unless $\lambda$ has $N$ rows, where it is $0$, and $1 \leq\allowbreak{} \deg^{\uparrow}(\lambda) \leq\allowbreak{} N$. For $N = 2$, $\deg^{\uparrow}(\lambda) = 1$ exactly when the two rows are equal, which happens only at even $n$. The reason is elementary: along the rim of a Young diagram, addable and removable corners alternate and begin and end with an addable one. Bounding the rows by $N$ removes the addable corner in row $N+1$ when there are $N$ rows, and at most one addable corner lies in each of the rows $1, \dots, N$. For $N = 2$, a diagram $(\lambda_1, \lambda_2)$ has the single addable corner of row $1$ exactly when $\lambda_1 = \lambda_2$, which forces $n = 2\lambda_1$ to be even.
 \end{proposition}
+
+\begin{proposition}[{Relational quantum-pressure gradient and the reduced Burau chiral transfer matrix}]
+  \label{prop:relational-quantum-pressure-gradient}
+  \blockannot[compiled]{prop:relational-quantum-pressure-gradient}{QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid}{quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.md}
+  \uses{prop:discrete-quantum-pressure}
+Let $K$ be a commutative ring, let $V$ and $W$ be finite sets carrying edge weights $\kappa : V \times V \to K$ and $\mu : W \times W \to K$, and let $(\Delta a)_A =\allowbreak{} \sum_{B \in V} \kappa_{AB}\,(a_B -\allowbreak{} a_A)$ and $Q_A(a) = -(\Delta a)_A\,a_A^{-1}$ be the graph Laplacian and \hyperref[prop:discrete-quantum-pressure]{discrete quantum pressure} of Madelung \cite{madelung1927} and Bohm \cite{bohm1952}, where $x^{-1}$ denotes the inverse of a unit $x \in K^{\times}$. Two distinct relational cochains govern an amplitude $a : V \to K$ on directed vertex pairs $(A, B) \in V \times V$:
+
+\begin{enumerate}
+  \item For a potential $\Phi : V \to K$, the difference $\Phi_B - \Phi_A$ is the \textbf{osmotic velocity $1$-cochain} (the logarithmic amplitude-ratio $1$-cochain when $a_A = \operatorname{exp}_q(\Phi_A)$, so that $\Phi_B - \Phi_A = \log_q(a_B / a_A)$), whose multiplicative counterpart is the \textbf{state-weight ratio} $r_a(A, B) := a_B\,a_A^{-1}$.
+  \item The difference of pressures
+\end{enumerate}
+
+\[
+  (\nabla_{\mathrm{rel}} Q)_{AB}(a) := Q_B(a) - Q_A(a)
+\]
+is the \textbf{discrete quantum-pressure gradient} (the negative of the discrete quantum force $1$-cochain). Unlike the first-order osmotic velocity $1$-cochain $\Phi_B - \Phi_A$, the second-order cochain $(\nabla_{\mathrm{rel}} Q)_{AB}$ depends on the graph weights $\kappa$; on the bulk of the $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ fusion half-line, the ratios $d_{n+1}/d_n$ vary with $n$ whereas $(\nabla_{\mathrm{rel}} Q)_{n,\,n+1} =\allowbreak{} 0$ for all $n \geq 1$.
+
+On the three-strand braid group $B_3$, the two-dimensional reduced Burau representation acts on the $(2, 1)$ two-row irreducible summand of the Hecke algebra $H_3$ (projecting out the one-dimensional $[3]$ and $[1^3]$ summands) with quadratic Burau skein parameter $t \in K^{\times}$ satisfying $(B_i + t\,I_2)(B_i - I_2) = 0$; under the symmetric Hecke relation $(T_i -\allowbreak{} q_{1/2})(T_i +\allowbreak{} q_{1/2}^{-1}) =\allowbreak{} 0$ this parameter is $t = q_{1/2}^2$, whereas under the asymmetric relation $(T_i - q)(T_i + 1) = 0$ it is $t = q$.
+
+\textbf{Proposition.}
+
+\emph{(a)} (\emph{State-weight ratio $1$-cocycle and osmotic velocity $1$-cochain.}) For $a_A, a_B \in K^{\times}$ and $c \in K^{\times}$, the state-weight ratio satisfies $r_a(A, A) = 1$, $r_a(A, B)\,r_a(B, A) = 1$, $r_a(A, B)\,r_a(B, C) = r_a(A, C)$, $r_{ca}(A, B) = r_a(A, B)$, and
+
+\[
+  Q_A(a) = -\sum_{B \in V} \kappa_{AB}\,\bigl(r_a(A, B) - 1\bigr).
+\]
+
+On $V \times W$ with product amplitude $(a \otimes u)_{(A, A')} =\allowbreak{} a_A\,u_{A'}$, the ratio satisfies $r_{a \otimes u}\bigl((A, A'), (B, A')\bigr) =\allowbreak{} r_a(A, B)$ whenever $u_{A'} \in K^{\times}$, and $r_{a \otimes u}\bigl((A, A'), (A, B')\bigr) =\allowbreak{} r_u(A', B')$ whenever $a_A \in K^{\times}$. For every $\Phi : V \to K$ and $c \in K$, the osmotic velocity $1$-cochain $\delta\Phi(A, B) := \Phi_B - \Phi_A$ satisfies $\delta\Phi(A, A) = 0$, $\delta\Phi(B, A) =\allowbreak{} -\delta\Phi(A, B)$, $\delta\Phi(A, B) +\allowbreak{} \delta\Phi(B, C) =\allowbreak{} \delta\Phi(A, C)$, and $\delta(\Phi +\allowbreak{} c)(A, B) =\allowbreak{} \delta\Phi(A, B)$; for every map $E : K \to K$ satisfying $E(x + y) = E(x)\,E(y)$ with $E(\Phi_A) \in K^{\times}$, the amplitude $a_X = E(\Phi_X)$ satisfies $r_a(A, B) =\allowbreak{} E\bigl(\delta\Phi(A, B)\bigr)$.
+
+\emph{(b)} (\emph{Exact $1$-coboundary, scale invariance, and zero internal circulation.}) For all $A, B, C \in V$ and every $c \in K^{\times}$, the discrete quantum-pressure gradient satisfies $(\nabla_{\mathrm{rel}} Q)_{AA}(a) =\allowbreak{} 0$, $(\nabla_{\mathrm{rel}} Q)_{BA}(a) =\allowbreak{} -(\nabla_{\mathrm{rel}} Q)_{AB}(a)$, $(\nabla_{\mathrm{rel}} Q)_{AB}(a) +\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{BC}(a) =\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{AC}(a)$, and $(\nabla_{\mathrm{rel}} Q)_{AB}(c\,a) =\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{AB}(a)$. Along every finite walk $v_0, v_1, \dots, v_m$ in $V$,
+
+\[
+  \sum_{k=0}^{m-1} (\nabla_{\mathrm{rel}} Q)_{v_k,\,v_{k+1}}(a) = Q_{v_m}(a) - Q_{v_0}(a),
+\]
+which vanishes whenever $v_m = v_0$.
+
+\emph{(c)} (\emph{Stationary Bohm force balance and eigenvalue cancellation.}) If $-(\Delta a)_A + U_A\,a_A = E\,a_A$ and $-(\Delta a)_B + U_B\,a_B = E\,a_B$ with $a_A, a_B \in K^{\times}$, then $-(\nabla_{\mathrm{rel}} Q)_{AB}(a) =\allowbreak{} U_B -\allowbreak{} U_A$, independent of the global eigenvalue $E$.
+
+\emph{(d)} (\emph{Subsystem decoupling and harmonic star--mesh invariance.}) On the Cartesian product graph $G \,\square\, H$ with edge weights $\kappa \,\square\, \mu$ and product amplitude $a \otimes u$, $(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(B, A')}(a \otimes u) =\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{AB}(a)$ whenever $a_A, a_B, u_{A'} \in K^{\times}$, and $(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(A, B')}(a \otimes u) =\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{A'B'}(u)$ whenever $a_A, u_{A'}, u_{B'} \in K^{\times}$. Under one-vertex \hyperref[prop:kron-reduction]{star--mesh elimination} at $v \in V$ with $\kappa_{vv} = 0$, $D_v =\allowbreak{} \sum_{C \in V} \kappa_{vC} \in K^{\times}$, and $(\Delta a)_v = 0$, the reduced weights $\kappa'_{XY} =\allowbreak{} \kappa_{XY} +\allowbreak{} \kappa_{Xv}\kappa_{vY} D_v^{-1}$ on $V \setminus \{v\}$ satisfy $(\nabla_{\mathrm{rel}} Q')_{AB}(a) =\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{AB}(a)$ for all $A, B \in V$.
+
+\emph{(e)} (\emph{Symmetric-graph reciprocity and zero net monopole source.}) If $\kappa_{AB} = \kappa_{BA}$ for all $A, B \in V$, then $\sum_{A \in V} b_A\,(\Delta a)_A =\allowbreak{} \sum_{A \in V} a_A\,(\Delta b)_A$ for all $a, b : V \to K$. If in addition $a_A, b_A \in K^{\times}$ for all $A \in V$, then
+
+\[
+  \sum_{A \in V} a_A\,b_A\,\bigl(Q_A(b) - Q_A(a)\bigr) = 0
+  \qquad\text{and}\qquad
+  \sum_{A \in V} a_A\,Q_A(a) = 0.
+\]
+
+\emph{(f)} (\emph{Reduced Burau chiral transfer matrix and quantum-pressure traces.}) For $t, t^{-1} \in K$ with $t \cdot t^{-1} = 1$, define on $K^2$ the reduced Burau matrices
+
+\[
+  B_1(t) = \begin{pmatrix} -t & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+  B_2(t) = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix}, \qquad
+  B_2^{-1}(t^{-1}) = \begin{pmatrix} 1 & 0 \\ 1 & -t^{-1} \end{pmatrix},
+\]
+and the chiral transfer step $V(t, t^{-1}) :=\allowbreak{} B_1(t)\,B_2^{-1}(t^{-1})$ representing $\sigma_1 \sigma_2^{-1} \in B_3$. Then $(B_i(t) + t\,I_2)(B_i(t) - I_2) = 0$ for $i \in \{1, 2\}$, $B_2(t)\,B_2^{-1}(t^{-1}) = I_2$, $B_1(t) B_2(t) B_1(t) =\allowbreak{} B_2(t) B_1(t) B_2(t)$,
+
+\[
+  V(t, t^{-1}) = \begin{pmatrix} 1 - t & -t^{-1} \\ 1 & -t^{-1} \end{pmatrix}, \qquad
+  \det V(t, t^{-1}) = 1, \qquad
+  V(t, t^{-1})^2 - \bigl(\operatorname{tr} V(t, t^{-1})\bigr)\,V(t, t^{-1}) + I_2 = 0,
+\]
+
+$V(1, 1)^3 = I_2$, $\operatorname{tr} V(t, t^{-1}) =\allowbreak{} 1 -\allowbreak{} (t +\allowbreak{} t^{-1})$, and the trace shift from the classical period-$3$ cycle satisfies
+
+\[
+  \operatorname{tr} V(t, t^{-1}) - \operatorname{tr} V(1, 1) = 2 - (t + t^{-1}) = -t\,(1 - t^{-1})^2.
+\]
+
+At $t = q$, $\operatorname{tr} V(q, q^{-1}) =\allowbreak{} 1 -\allowbreak{} [2]_q$ is the boundary quantum pressure $Q_0$ of $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and $\operatorname{tr} V(q, q^{-1}) -\allowbreak{} \operatorname{tr} V(1, 1) =\allowbreak{} 2 -\allowbreak{} [2]_q =\allowbreak{} -q\,\hbar_q^2$ is the bulk quantum pressure $Q_{\mathrm{bulk}}$.
+
+\emph{(g)} (\emph{Elliptic $q$-spiroid versus hyperbolic Arnold cat-map discriminant dichotomy.}) Over $K$, the characteristic discriminants of $V(t, t^{-1})$ and of its sign flip $V(-t, -t^{-1})$ factor as
+
+\[
+  \bigl(\operatorname{tr} V(t, t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 1)\,(t + t^{-1} - 3),
+  \qquad
+  \bigl(\operatorname{tr} V(-t, -t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 3)\,(t + t^{-1} - 1),
+\]
+with $V(-1, -1) =\allowbreak{} \begin{pmatrix}2 & 1 \\ 1 & 1\end{pmatrix}$ the classical Arnold cat map. Over any strictly ordered commutative ring $L$, the bounds $2 \leq t + t^{-1} < 3$ imply $\bigl(\operatorname{tr} V(t, t^{-1})\bigr)^2 -\allowbreak{} 4 <\allowbreak{} 0$ (elliptic bounded-rotation regime), whereas $1 < t + t^{-1}$ implies $\bigl(\operatorname{tr} V(-t, -t^{-1})\bigr)^2 -\allowbreak{} 4 >\allowbreak{} 0$ (hyperbolic Anosov saddle regime).
+\end{proposition}
+
+\begin{proof}[{Proof of the relational quantum-pressure gradient and reduced Burau chiral transfer matrix}]
+  \label{prf:relational-quantum-pressure-gradient}
+  \blockannot[drafted]{prf:relational-quantum-pressure-gradient}{}{quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient-proof.md}
+  \uses{prop:relational-quantum-pressure-gradient}
+Parts (a)--(e) follow by separating what depends only on vertex differences or unit-invertible amplitude ratios from what depends on the symmetric bilinear pairing of the graph Laplacian, while parts (f)--(g) follow by direct $2 \times 2$ matrix algebra over $K$ using the inverse relation $t \cdot t^{-1} = 1$. Every step holds in an arbitrary commutative ring without division by $2$ or analytic limits; the ordered-ring hypotheses enter only in the final sign inequalities of part (g).
+
+\emph{Part (a).} When $a_A \in K^{\times}$, the identity $a_A a_A^{-1} = 1$ gives $r_a(A, A) = 1$. If $a_B \in K^{\times}$ as well, commutativity of $K$ rearranges $r_a(A, B)\,r_a(B, A) =\allowbreak{} (a_B a_A^{-1})(a_A a_B^{-1}) =\allowbreak{} (a_A a_A^{-1})(a_B a_B^{-1}) =\allowbreak{} 1$ and $r_a(A, B)\,r_a(B, C) =\allowbreak{} (a_B a_A^{-1})(a_C a_B^{-1}) =\allowbreak{} (a_B a_B^{-1})\,a_C a_A^{-1} =\allowbreak{} r_a(A, C)$. For $c \in K^{\times}$, $(c a_A)^{-1} = a_A^{-1} c^{-1}$, so the factor $c c^{-1} = 1$ cancels in $r_{ca}(A, B)$ and likewise $u_{A'} u_{A'}^{-1} = 1$ and $a_A a_A^{-1} = 1$ cancel in the two product-amplitude ratios on $V \times W$. Distributing $a_A^{-1}$ across $(\Delta a)_A =\allowbreak{} \sum_B \kappa_{AB}(a_B -\allowbreak{} a_A)$ gives $Q_A(a) =\allowbreak{} -\sum_B \kappa_{AB}(r_a(A, B) -\allowbreak{} 1)$ as in \hyperref[prop:discrete-quantum-pressure]{the discrete quantum-pressure proposition}. For the osmotic velocity $1$-cochain $\delta\Phi(A, B) = \Phi_B - \Phi_A$, vanishing on $(A, A)$, skew-symmetry, the additive $1$-cocycle relation, and invariance under $\Phi \mapsto \Phi + c$ follow from ring subtraction; if $E(x + y) = E(x)\,E(y)$ and $E(\Phi_A) \in K^{\times}$, writing $\Phi_B = (\Phi_B - \Phi_A) + \Phi_A$ gives $E(\Phi_B) =\allowbreak{} E(\Phi_B -\allowbreak{} \Phi_A)\,E(\Phi_A)$, and multiplying by $E(\Phi_A)^{-1}$ yields $r_a(A, B) =\allowbreak{} E\bigl(\delta\Phi(A, B)\bigr)$.
+
+\emph{Part (b).} Because $(\nabla_{\mathrm{rel}} Q)_{AB}(a) =\allowbreak{} Q_B(a) -\allowbreak{} Q_A(a)$ is the coboundary of the $0$-cochain $A \mapsto Q_A(a)$, vanishing on $(A, A)$, skew-symmetry, and the triangle cocycle identity hold identically in $K$. Scale invariance $Q(c\,a) = Q(a)$ for $c \in K^{\times}$ from part (a) of \hyperref[prop:discrete-quantum-pressure]{the discrete quantum-pressure proposition} implies $(\nabla_{\mathrm{rel}} Q)_{AB}(c\,a) =\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{AB}(a)$. Induction on the walk length $m$ telescopes $\sum_{k=0}^{m-1}\bigl(Q_{v_{k+1}}(a) -\allowbreak{} Q_{v_k}(a)\bigr)$ to $Q_{v_m}(a) - Q_{v_0}(a)$, which equals $0$ whenever $v_m = v_0$.
+
+\emph{Part (c).} At a vertex where $-(\Delta a)_X + U_X a_X = E a_X$ with $a_X \in K^{\times}$, multiplying by $a_X^{-1}$ yields Bohm's stationary balance $Q_X(a) = E - U_X$. Subtracting the balance at $A$ from the balance at $B$ cancels $E$ and leaves $-(\nabla_{\mathrm{rel}} Q)_{AB}(a) =\allowbreak{} -(E -\allowbreak{} U_B -\allowbreak{} E +\allowbreak{} U_A) =\allowbreak{} U_B -\allowbreak{} U_A$.
+
+\emph{Part (d).} On $G \,\square\, H$, additivity of \hyperref[prop:discrete-quantum-pressure]{the discrete quantum pressure} gives $Q_{(X, X')}(a \otimes u) =\allowbreak{} Q_X(a) +\allowbreak{} Q_{X'}(u)$ wherever $a_X, u_{X'} \in K^{\times}$. Along $(A, A') \to (B, A')$ the second summand $Q_{A'}(u)$ cancels in the difference, leaving $Q_B(a) -\allowbreak{} Q_A(a) =\allowbreak{} (\nabla_{\mathrm{rel}} Q)_{AB}(a)$; along $(A, A') \to (A, B')$ the first summand $Q_A(a)$ cancels, leaving $(\nabla_{\mathrm{rel}} Q)_{A'B'}(u)$. Under \hyperref[prop:kron-reduction]{star--mesh elimination} of a vertex $v$ satisfying $\kappa_{vv} = 0$, $D_v \in K^{\times}$, and $(\Delta a)_v = 0$, part (g) of the discrete proposition gives $Q'_X(a) = Q_X(a)$ at every vertex $X$, so $Q'_B(a) - Q'_A(a) = Q_B(a) - Q_A(a)$.
+
+\emph{Part (e).} Expanding $(\Delta a)_A =\allowbreak{} \sum_B \kappa_{AB}(a_B -\allowbreak{} a_A)$ gives
+
+\[
+  \sum_{A \in V} b_A\,(\Delta a)_A
+  = \sum_{A, B \in V} \kappa_{AB}\,b_A a_B - \sum_{A, B \in V} \kappa_{AB}\,b_A a_A.
+\]
+
+Exchanging the dummy indices $A$ and $B$ in the first double sum and applying symmetry $\kappa_{BA} = \kappa_{AB}$ turns it into $\sum_{A, B} \kappa_{AB}\,a_A b_B$, while commutativity of $K$ identifies $b_A a_A = a_A b_A$ in the second double sum; reassembling gives $\sum_A a_A\,(\Delta b)_A$. When $a_A, b_A \in K^{\times}$ for all $A$, the relation $a_A Q_A(a) = -(\Delta a)_A$ implies $a_A b_A\bigl(Q_A(b) -\allowbreak{} Q_A(a)\bigr) =\allowbreak{} b_A(\Delta a)_A -\allowbreak{} a_A(\Delta b)_A$, whose sum over $A$ vanishes by the Laplacian reciprocity just proved. Taking the constant companion function $1$ in the same reciprocity gives $\sum_A a_A Q_A(a) =\allowbreak{} -\sum_A 1 \cdot (\Delta a)_A =\allowbreak{} -\sum_A a_A\,(\Delta 1)_A =\allowbreak{} 0$ because $\Delta 1 = 0$.
+
+\emph{Part (f).} Direct $2 \times 2$ multiplication shows that $B_1(t) +\allowbreak{} t\,I_2 =\allowbreak{} \begin{pmatrix}0 & 1 \\ 0 & 1 + t\end{pmatrix}$ annihilates $B_1(t) -\allowbreak{} I_2 =\allowbreak{} \begin{pmatrix}-t - 1 & 1 \\ 0 & 0\end{pmatrix}$, and $B_2(t) +\allowbreak{} t\,I_2 =\allowbreak{} \begin{pmatrix}1 + t & 0 \\ t & 0\end{pmatrix}$ annihilates $B_2(t) -\allowbreak{} I_2 =\allowbreak{} \begin{pmatrix}0 & 0 \\ t & -t - 1\end{pmatrix}$. Multiplying $B_2(t)$ by $B_2^{-1}(t^{-1})$ yields $\begin{pmatrix} 1 & 0 \\ 0 & t \cdot t^{-1} \end{pmatrix} = I_2$, and both $B_1(t) B_2(t) B_1(t)$ and $B_2(t) B_1(t) B_2(t)$ evaluate to $\begin{pmatrix} 0 & -t \\ -t^2 & 0 \end{pmatrix}$. Multiplying $B_1(t)$ by $B_2^{-1}(t^{-1})$ gives $V(t, t^{-1}) =\allowbreak{} \begin{pmatrix}1 - t&-t^{-1}\\ 1&-t^{-1}\end{pmatrix}$, whose determinant is $(1 -\allowbreak{} t)(-t^{-1}) -\allowbreak{} (-t^{-1}) =\allowbreak{} t \cdot t^{-1} =\allowbreak{} 1$ and whose trace is $1 - t - t^{-1} = 1 - (t + t^{-1})$. Expanding $V(t, t^{-1})^2 -\allowbreak{} (1 -\allowbreak{} t -\allowbreak{} t^{-1})\,V(t, t^{-1}) +\allowbreak{} I_2$ leaves $1 - t \cdot t^{-1} = 0$ on the diagonal and $0$ off the diagonal. At $t = t^{-1} = 1$, $V(1, 1) =\allowbreak{} \begin{pmatrix}0 & -1 \\ 1 & -1\end{pmatrix}$ has square $\begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}$, cube $I_2$, and trace $-1$, so $\operatorname{tr} V(t, t^{-1}) -\allowbreak{} \operatorname{tr} V(1, 1) =\allowbreak{} 2 -\allowbreak{} (t +\allowbreak{} t^{-1})$; expanding $-t\,(1 -\allowbreak{} t^{-1})^2 =\allowbreak{} -t +\allowbreak{} 2 t \cdot t^{-1} -\allowbreak{} t \cdot t^{-2}$ and substituting $t \cdot t^{-1} = 1$ gives $2 - (t + t^{-1})$.
+
+\emph{Part (g).} Writing $s = t + t^{-1}$, polynomial expansion in $K$ gives $(1 -\allowbreak{} s)^2 -\allowbreak{} 4 =\allowbreak{} s^2 -\allowbreak{} 2s -\allowbreak{} 3 =\allowbreak{} (s +\allowbreak{} 1)(s -\allowbreak{} 3)$ for $V(t, t^{-1})$, and $(1 +\allowbreak{} s)^2 -\allowbreak{} 4 =\allowbreak{} s^2 +\allowbreak{} 2s -\allowbreak{} 3 =\allowbreak{} (s +\allowbreak{} 3)(s -\allowbreak{} 1)$ for $V(-t, -t^{-1})$, while setting $(t, t^{-1}) = (-1, -1)$ in the explicit matrix of (f) gives $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. In a strictly ordered commutative ring $L$, the hypotheses $2 \leq s$ and $s < 3$ imply $s + 1 > 0$ and $s - 3 < 0$, so their product $(s + 1)(s - 3)$ is negative; similarly, $1 < s$ implies $s + 3 > 0$ and $s - 1 > 0$, so $(s + 3)(s - 1) > 0$. The formal statement bundling parts (a)--(g) is \texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Relational\allowbreak{}Quantum\allowbreak{}Pressure\allowbreak{}Gradient.\allowbreak{}relational\_\allowbreak{}quantum\_\allowbreak{}pressure\_\allowbreak{}gradient\_\allowbreak{}and\_\allowbreak{}burau\_\allowbreak{}spiroid}. $\square$
+\end{proof}
 
 \begin{proposition}[{On a fusion graph the shunt to ground is forced: $m^2 = d_X - \deg$}]
   \label{prop:aether-shunt-forced}
@@ -91689,6 +91914,12 @@ Tom Halverson and Arun Ram.
 M.~Y. Han and Y.~Nambu.
 \newblock {Three-triplet model with double $\mathrm{SU}(3)$ symmetry}.
 \newblock {\em Physical Review}, 139(4B):B1006--B1010, 1965.
+
+\bibitem{hardy-towner2020}
+Towner Hardy.
+\newblock {Superallowed $0^+ \to 0^+$ nuclear beta decays: 2020 critical
+  survey, with implications for $V_{ud}$ and CKM unitarity}.
+\newblock {\em Physical Review C}, 102:045501, 2020.
 
 \bibitem{hartshorne-1977}
 Robin Hartshorne.
