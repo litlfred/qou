@@ -11,7 +11,7 @@ export default lemma({
   lean: { ref: "qou:QOU.volume_from_rigidity_conditional",
     validation: "not_checked",
   },
-  title: "Volume form from rigidity and symplectic self-duality",
+  title: "Skew pairings are alternating; antisymmetric rank one forces rank two",
   uses: ["def:quantum-observable-universe", "conj:fibre-rank-naturality", "conj:fibre-polynomial-growth"],
   proofs: ["prf:volume-from-rigidity"],
   examples: ["ex:frobenius-su2", "ex:dagger-su2", "ex:su2-volume-from-rigidity", "rem:spin-half-representation"],

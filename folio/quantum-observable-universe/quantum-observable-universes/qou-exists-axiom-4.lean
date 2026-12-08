@@ -43,6 +43,17 @@ theorem exists_axiom_4_volume (g : SpecialLinearGroup (Fin 2) R) (v w : Fin 2 �
       = volumeForm v w := by
   rw [volumeForm_mulVec, g.2, one_mul]
 
+/-- **Bundled statement of `lem:qou-exists-axiom-4`.** On `R²` over any commutative ring, the
+determinant volume form `ε` is alternating (`ε(v, v) = 0`), normalised (`ε(e₀, e₁) = 1`) and
+`SL₂(R)`-invariant (`ε(gv, gw) = ε(v, w)`). -/
+theorem exists_axiom_4_volume_statement :
+    (∀ v : Fin 2 → R, volumeForm v v = 0) ∧
+    volumeForm (Pi.single 0 (1 : R)) (Pi.single 1 1) = 1 ∧
+    (∀ (g : SpecialLinearGroup (Fin 2) R) (v w : Fin 2 → R),
+      volumeForm ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ v) ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ w)
+        = volumeForm v w) :=
+  ⟨volumeForm_self, volumeForm_basis, exists_axiom_4_volume⟩
+
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.ts
 -- Ref: [kassel1995] Quantum Groups, IV.6 (the q-determinant)
 end QOU.QuantumObservableUniverse
