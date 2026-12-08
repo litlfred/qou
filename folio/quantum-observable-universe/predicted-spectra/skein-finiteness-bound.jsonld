@@ -25,7 +25,7 @@
     "drip-line",
     "nuclear-chart"
   ],
-  "leanRef": "qou:QOU.Archimedean.skein_finiteness_bound",
+  "leanRef": "qou:QOU.Archimedean.skein_finiteness_bound_statement",
   "text": "skein-finiteness-bound.md",
   "leanSource": "skein-finiteness-bound.lean",
   "provenance": "authored"

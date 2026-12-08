@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:alpha-em-specht-exclusion-and-two-loop-monotone",
   lean: {
-    ref: "qou:QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop.alpha_em_specht_and_two_loop_monotone_package",
+    ref: "qou:QOU.StandardModel.AlphaEmSpechtAndTwoLoopBlock.alpha_em_specht_exclusion_and_two_loop_monotone_statement",
     validation: "leanok",
   },
   title:

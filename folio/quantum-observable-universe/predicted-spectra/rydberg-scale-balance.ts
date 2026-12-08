@@ -9,7 +9,7 @@ export default proposition({
   label: "prop:rydberg-scale-balance",
   title: "Pauli's relation from the self-square and a two-term scale balance",
   lean: {
-    ref: "qou:QOU.Observations.RydbergContentLadder.rydberg_of_scale_balance",
+    ref: "qou:QOU.Observations.RydbergContentLadder.rydberg_scale_balance_statement",
     validation: "not_checked",
   },
   uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg"],
