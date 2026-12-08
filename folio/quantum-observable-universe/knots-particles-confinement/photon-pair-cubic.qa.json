@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9b37e6a5d0e7",
+          "ts": "d041407bb2b9",
+          "lean": "bb5b9fbdefb9",
+          "lean_statement": "048874747e7b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-E",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:14.430Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Item 1 concludes 'Hence V satisfies the photon-pair cubic' in H_3(q) (photon-pair-cubic.md:3) and asserts 'On the two one-dimensional blocks V = 1'. Lean photon-pair-cubic.lean:50-53 proves tr/det/quadratic/cubic only for the explicit 2×2 matrices 'V q' (PhotonPairPolygon.lean:155-166, s0 = !![q,1;0,-q⁻¹], s1 = !![-q⁻¹,0;1,q]); docstring :19-21 'Not formalised here: that V acts by 1 on the two one-dimensional blocks, and the passage from the blocks to H₃(q) itself'. So item 1 is formalised as a special case (one block). Items 2 (pow_eq_coeff), 3 (pow_mul_pow_mul_pow_expand, 27 terms) and 4 (V_trace_rec, V_trace_chebyshev with 2t = -(1+h²), ring-first, no fraction) are faithful and substantive. Narrative proof is explanatory.",
+        "notes": "Smallest fix: add the trivial 1-dim-block lemma (σ0 = σ1 = c scalar ⇒ c·c⁻¹ = 1 satisfies the cubic) and state the cubic in a Hecke-algebra model (e.g. on the product of the three blocks, or on QOU's H_3 if one exists); otherwise narrow item 1 to 'on each block V satisfies the cubic', with the passage to H_3(q) as a cited remark [geckpfeiffer2000]."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:14.430Z"
+}

@@ -11,4 +11,11 @@ export default conjecture({
   title: "The ruled-trace deuteron bond",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond" },
   tags: ["binding", "deuteron", "tower-unit"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-9i35: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

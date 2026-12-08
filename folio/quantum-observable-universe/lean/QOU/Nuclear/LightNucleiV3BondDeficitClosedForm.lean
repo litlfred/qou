@@ -614,8 +614,9 @@ theorem v3_bond_deficit_proton_enclosure {K : Type*} [CommRing K] [LinearOrder K
 
 /-- **Master Package (`lightNuclei_v3_bond_deficit_package`, `qou-7g4i`):**
 Collects the `[CommRing R]` generic-`(z, h)` `V³` trace evaluations, the convention-D cleared
-identities, the unconditional closed form of `1 - r₂`, and the strict ordered-ring
-proton-`q₀` `0.0021 · E` single-bond cap (§7c). -/
+identities, and the unconditional closed form of `1 - r₂`. The `0.0021 · E` single-bond cap at
+the input `q₀` is an evaluation, not part of the package (owner card 2026-12-07: theorems stay
+symbolic in `q`; see `v3_bond_deficit_proton_enclosure`, kept only as that evaluation). -/
 theorem lightNuclei_v3_bond_deficit_package.{u} :
     (∀ {R : Type u} [CommRing R] (z h : R),
       trV3Core z h = 1 + h ^ 4 * (z ^ 2 - h * z - 1) ∧
@@ -632,21 +633,8 @@ theorem lightNuclei_v3_bond_deficit_package.{u} :
         (q - Ring.inverse q) ^ 6) →
       1 - trV3TwoBond (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (q - Ring.inverse q) *
             Ring.inverse (trV3Core (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (q - Ring.inverse q)) =
-        v3BondDeficit (q - Ring.inverse q)) ∧
-    (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q : K},
-      (110997 : K) ≤ 100000 * q → 100000 * q ≤ 110998 → IsUnit q → IsUnit (q ^ 2 + 1) →
-      IsUnit (4 + (q - Ring.inverse q) ^ 2 - 3 * (q - Ring.inverse q) ^ 4 -
-        (q - Ring.inverse q) ^ 6) →
-      IsUnit (4 + (q - Ring.inverse q) ^ 2 - 6 * (q - Ring.inverse q) ^ 4 -
-        5 * (q - Ring.inverse q) ^ 6 - (q - Ring.inverse q) ^ 8) →
-      let h := q - Ring.inverse q
-      let z := q ^ 3 * Ring.inverse (q ^ 2 + 1)
-      let r₂ := trV3TwoBond z h * Ring.inverse (trV3Core z h)
-      (1501 : K) < 1000000 * (1 - r₂) ∧ 1000000 * (1 - r₂) < 1504 ∧
-      10000 * ((1 - r₂) * Ring.inverse r₂) < 21 ∧
-      (∀ (E : K) (L : K → K), 0 < E → L (Ring.inverse r₂) ≤ (1 - r₂) * Ring.inverse r₂ →
-        10000 * (E * L (Ring.inverse r₂)) < 21 * E)) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+        v3BondDeficit (q - Ring.inverse q)) := by
+  refine ⟨?_, ?_, ?_⟩
   · intro R _ z h
     exact ⟨trV3Core_closed_form z h, trV3TwoBond_closed_form z h, trV3Core_sub_trV3TwoBond z h⟩
   · intro R _ q qi z h hq hz hh
@@ -654,10 +642,6 @@ theorem lightNuclei_v3_bond_deficit_package.{u} :
     exact ⟨hc1, hc2, hc3⟩
   · intro F _ q hq hq2 hden
     exact v3_bond_deficit_closed_form_field q hq hq2 hden
-  · intro K _ _ _ q hlo hhi hq hq2 hD hD'
-    obtain ⟨_, _, _, _, h1_gt, h1_lt, _, _, _, hexc_cap, hcap⟩ :=
-      v3_bond_deficit_proton_enclosure hlo hhi hq hq2 hD hD'
-    exact ⟨h1_gt, h1_lt, hexc_cap, hcap⟩
 
 end ProtonEnclosureAndCap
 

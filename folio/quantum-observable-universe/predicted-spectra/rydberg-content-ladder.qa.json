@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ad13f26207ff",
+          "ts": "a136280bf5b7",
+          "lean": "9fe06ea74121",
+          "lean_statement": "f5d4845631eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:55.512Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "lean/QOU/Observations/RydbergContentLadder.lean:227 murphyProd_twoRow_pauli (sorry-free; axioms propext/choice/Quot.sound; checked by building HeckeTemperleyLieb.MurphyProductTwist locally): for generic q and b<=a with a+b=n+1 cells, the seminormal rep of L_0...L_n is q^{2c}*1 and 4c-k^2+4k+1=(a-b+1)^2. The equality with the full twist is HeckeTemperleyLieb/MurphyProductTwist.lean:199 fullTwist_eq_murphyProd (plus fullTwist_central), argued the same way in the narrative (two factorisations of Delta_{m+1}, induction); every n occurs is every_n_occurs (b=0); Pauli=>Rydberg is rydberg_of_pauli and the narrative marks it conditional.",
+        "notes": "Minor: the lean.ref conjunction omits fullTwist_eq_murphyProd; bundling it would make the ref match the statement in one declaration."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:55.512Z"
+}
