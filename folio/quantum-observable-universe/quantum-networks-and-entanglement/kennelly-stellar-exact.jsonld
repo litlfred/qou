@@ -31,7 +31,8 @@
     "kennelly",
     "refinement"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.Network.stellarAll_exact",
+  "leanRef": "qou:QOU.QuantumNetworks.kennelly_stellar_exact_full",
   "text": "kennelly-stellar-exact.md",
+  "leanSource": "kennelly-stellar-exact.lean",
   "provenance": "authored"
 }

@@ -24,6 +24,9 @@
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
     "papers/quantum-observable-universe/blocks/rem-skein-crossing-asymmetry"
   ],
+  "cites": [
+    "references/kassel1995"
+  ],
   "tags": [
     "r-matrix",
     "yang-baxter",

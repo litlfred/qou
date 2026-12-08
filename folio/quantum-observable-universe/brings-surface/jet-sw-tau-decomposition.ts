@@ -3,11 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:jet-sw-tau-decomposition",
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration jet_sw_tau_decomposition proves that the τ-value equals the finite sum of the periods over jet degrees n < maxOrder, from τ-additivity and the levelwise period identification carried as fields of JetSWArchDecomposition; the sum over all n ≥ 0 and the multiplicative integral over S_c are not formalised. Validation is `stub` because the jet splitting and the per-piece identification, which carry the content, are fields of the structure (the statement takes them as hypotheses)." },
+    { kind: "caveat", date: "2026-12-08", body: "lean.ref is jet_sw_tau_linear_residue_expansion: over a C-linear tau on a module of jet pieces, it derives tau-additivity from linearity (map_sum) and both the graded period sum and the interchange 2 pi i sum_p sum_n Res. Hypothesis 1 is the structure field mi_eq_jet_sum; hypothesis 2 enters already composed with the residue form of prop:sw-period-residue-sum (field tau_piece_eq_residue). The infinite tower is not formalised." },
   ],
   lean: {
-    ref: "qou:QOU.Brings.jet_sw_tau_decomposition",
-    validation: "stub",
+    ref: "qou:QOU.Brings.jet_sw_tau_linear_residue_expansion",
+    validation: "not_checked",
   },
   title: "Jet decomposition of the realised multiplicative integral into Seiberg–Witten periods",
   uses: [

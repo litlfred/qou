@@ -44,7 +44,7 @@ open CechGerbe
 
 variable {X : Type} [TopologicalSpace X]
 
-variable {ι : Type}
+variable {ι : Type} [DecidableEq ι]
 
 variable {U : ι → Opens X} {v : ι} {A B : Opens X}
 

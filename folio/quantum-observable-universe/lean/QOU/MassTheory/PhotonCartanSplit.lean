@@ -313,4 +313,42 @@ theorem one_dim_braid_eq {x y : R} (hx : IsUnit x) (hy : IsUnit y) (h : x * y * 
   have := (hxy.mul_right_eq_zero).mp h1
   linear_combination this
 
+/-! ## `prop:photon-cartan-split`, bundled -/
+
+/-- **`prop:photon-cartan-split`.** Items 1–5 of the statement in one theorem:
+(1) quadratic and braid relations, `tr σ₂ = h`, `det σ₂ = −1`;
+(2) `V = σ₁σ₂⁻¹` has the stated matrix, `tr V = −(1 + h²)`, `det V = 1`;
+(3) the 𝔨/𝔭 brackets (Lie triple system), `σ₁ ∈ 𝔨`, the 𝔭 entries of `σ₂`, `V` and the photon;
+(4) `V₀₁V₁₀ = −(1 − [2]⁻²) = −τ_D(P₊) = κ₄`;
+(5) `σ₁ − σ₂` is traceless, and equal units satisfying the braid relation coincide. -/
+theorem photon_cartan_split (hu : q * u = 1) (hb : (q + u) * b = 1) :
+    (s1 q u * s1 q u = (q - u) • s1 q u + 1 ∧
+      s2 q u b * s2 q u b = (q - u) • s2 q u b + 1 ∧
+      s1 q u * s2 q u b * s1 q u = s2 q u b * s1 q u * s2 q u b ∧
+      trace (s2 q u b) = q - u ∧ det (s2 q u b) = -1) ∧
+    (s2 q u b * s2inv q u b = 1 ∧ s1 q u * s2inv q u b = V q u b ∧
+      trace (V q u b) = -(1 + (q - u) ^ 2) ∧ det (V q u b) = 1) ∧
+    ((∀ X Y : Matrix (Fin 2) (Fin 2) R, IsP X → IsP Y → IsK (X * Y - Y * X)) ∧
+      (∀ D X : Matrix (Fin 2) (Fin 2) R, IsK D → IsP X → IsP (D * X - X * D)) ∧
+      (∀ X Y Z : Matrix (Fin 2) (Fin 2) R, IsP X → IsP Y → IsP Z →
+        IsP ((X * Y - Y * X) * Z - Z * (X * Y - Y * X))) ∧
+      IsK (s1 q u) ∧ s2 q u b 1 0 = b ∧ V q u b 1 0 = -u * b ∧
+      (∀ φ0 φ1 φ01 : R,
+        photon (q := q) (u := u) (b := b) φ0 φ1 φ01 0 1 =
+            (φ1 + φ01 * q) * ((q ^ 2 + 1 + u ^ 2) * b) ∧
+          photon (q := q) (u := u) (b := b) φ0 φ1 φ01 1 0 = (φ1 - φ01 * u) * b)) ∧
+    (V q u b 0 1 * V q u b 1 0 = -(1 - b ^ 2) ∧
+      V q u b 0 1 * V q u b 1 0 = -(b * ((q - b) + u)) ∧
+      V q u b 0 1 * V q u b 1 0 = ((q - b) - q) * (q * (q - b) + 1) * u) ∧
+    (trace (s1 q u - s2 q u b) = 0 ∧
+      ∀ x y : R, IsUnit x → IsUnit y → x * y * x = y * x * y → x = y) :=
+  ⟨⟨s1_quad hu, s2_quad hu hb, braid hu hb, s2_trace hu hb, s2_det hu hb⟩,
+    ⟨s2_mul_inv hu hb, V_eq hu hb, V_trace hu hb, V_det hu hb⟩,
+    ⟨fun _ _ hX hY => comm_off_off hX hY, fun _ _ hD hX => comm_diag_off hD hX,
+      fun _ _ _ hX hY hZ => triple_off hX hY hZ, s1_mem_k, p_parts.1, p_parts.2,
+      fun φ0 φ1 φ01 => photon_p_part φ0 φ1 φ01⟩,
+    ⟨V_offdiag hu hb, (offdiag_eq_neg_tauP_eq_kappa4 hu hb).1,
+      (offdiag_eq_neg_tauP_eq_kappa4 hu hb).2⟩,
+    ⟨transverse_traceless hu hb, fun _ _ hx hy h => one_dim_braid_eq hx hy h⟩⟩
+
 end QOU.MassTheory.PhotonCartanSplit
