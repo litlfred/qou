@@ -15,7 +15,7 @@
   "title": "Peter–Weyl description of the categorical Fourier transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
-    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-fourier-exists",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
   "cites": [

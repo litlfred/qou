@@ -694,15 +694,6 @@
         "conj:categorical-dq-squared-curvature"
       ]
     },
-    "prf:categorical-fourier-exists": {
-      "derived": [
-        "conj:categorical-fourier-peter-weyl"
-      ],
-      "declared": [],
-      "effective": [
-        "conj:categorical-fourier-peter-weyl"
-      ]
-    },
     "prf:categorical-laplace-exists": {
       "derived": [
         "conj:categorical-laplace-monoidal"

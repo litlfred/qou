@@ -37,8 +37,26 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref names only QOU fusion_stiffness (BraidMechanics.lean), which states one equality of item 1; items 2-4 are proved by sibling theorems in the same module that the ref does not name. Consistency with this review's rule: the referenced declaration must state every conclusion.",
         "notes": "Supersedes this reviewer's earlier pass (same session). Fix: point lean.ref at a theorem bundling items 1-4, or at the module. Thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "8cd943052078",
+          "ts": "3067a7d4c77e",
+          "lean": "8819a4005071",
+          "lean_statement": "a59fc396a5c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:59.750Z",
+        "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
+        "evidence": "QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping (lean/QOU/BraidsAndKnots/BraidMechanics.lean:203): Field R, q!=0: fusion 2-[2] = -q(1-q^-1)^2, 2-(q^2+q^-2) = -V(q), x^2+x^-2-2 = V(x), t^2(1-t^-2)^2 = V(t) [item 1]; Hecke (s-q)(s+q^-1) = s^2-hs-1 and bar image, gamma_c^2 = 4V [item 2]; tlOneFlip (bond matrix rows (q,-1),(-1,q^-1)) kills q^j and has interior eigenvalue [2]-(w+w^-1) [item 3]; over R: gap>0, c<=1 bound and response bound, dissipation fraction in [0,1), q-Hermite signs [item 4]. Sorry-free, Mathlib-only.",
+        "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:54:00.290Z"
+  "updated_at": "2026-12-08T00:19:59.750Z"
 }
