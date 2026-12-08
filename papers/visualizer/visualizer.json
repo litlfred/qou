@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "visualizer",
-  "commit": "ab89ca5fcb8cef80b788286e935a56eea0f07ac3",
-  "commitDate": "2026-12-07T23:17:03+01:00",
+  "commit": "0c251307f48d7ea058125d623513c5727532312a",
+  "commitDate": "2026-12-08T00:45:48+01:00",
   "pages": 7,
-  "bytes": 443020,
+  "bytes": 451533,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
