@@ -15,7 +15,7 @@ $$
 $$
 
 whose coefficients depend on the position through $q^n$; conversely, the
-recurrence for all $n$ implies the $q$-difference equation. Every term is fixed by
+recurrence for all $n$ implies the $q$-difference equation. Every term $B_n$ with $q^n \neq r_0$ is fixed by
 $R$ and the earlier terms, so whatever growth the $B_n$ show is an output of $R$,
 not a fitted constant.
 
