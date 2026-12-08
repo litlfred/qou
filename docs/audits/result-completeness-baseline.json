@@ -1,8 +1,8 @@
 {
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
-  "structural": 67,
-  "agreement": 454
+  "structural": 64,
+  "agreement": 451
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -65,7 +65,6 @@
   "agreement|folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.ts": "stale",
   "agreement|folio/quantum-observable-universe/brings-surface/cohomological-embedding.ts": "stale",
   "agreement|folio/quantum-observable-universe/brings-surface/color-elliptic.ts": "stale",
-  "agreement|folio/quantum-observable-universe/brings-surface/colour-ratio-mobius-matrix.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/brings-surface/descartes-braid-structure.ts": "stale",
   "agreement|folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.ts": "stale",
@@ -77,13 +76,11 @@
   "agreement|folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan.ts": "stale",
   "agreement|folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/brings-surface/photon-augmentation-jet.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/brings-surface/photon-cartan-split.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/brings-surface/photon-filtration-depth-bounds.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/brings-surface/photon-response-determines-q.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/brings-surface/quaternion-conjugation-orientation.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/brings-surface/sw-classical-jet-exactness.ts": "disagree",
   "agreement|folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts": "stale",
-  "agreement|folio/quantum-observable-universe/brings-surface/torus-embeddable-complete.ts": "stale",
   "agreement|folio/quantum-observable-universe/brings-surface/x5-bring-weight-identification.ts": "stale",
   "agreement|folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.ts": "stale",
   "agreement|folio/quantum-observable-universe/climax-volume-mass/jones-mobius-diagonal.ts": "unreviewed",
@@ -475,9 +472,6 @@
   "structural|folio/leitner2005-formal-groups/groebner-shirshov-bases/field-normal-forms.ts": "no-narrative-proof,no-lean,cites-but-no-provedIn",
   "structural|folio/leitner2005-formal-groups/groebner-shirshov-bases/ug-first-order.ts": "no-lean,cites-but-no-provedIn",
   "structural|folio/leitner2005-formal-groups/introduction/main-equivalence.ts": "no-narrative-proof,no-lean,cites-but-no-provedIn",
-  "structural|folio/quantum-observable-universe/brings-surface/color-elliptic-monodromy.ts": "conjecture-untracked",
-  "structural|folio/quantum-observable-universe/brings-surface/photon-stopping-depth.ts": "conjecture-untracked",
-  "structural|folio/quantum-observable-universe/brings-surface/torus-knot-generators.ts": "no-narrative-proof",
   "structural|folio/quantum-observable-universe/fluid-dynamics/discrete-vortex-spectrum.ts": "no-narrative-proof",
   "structural|folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts": "no-narrative-proof",
   "structural|folio/quantum-observable-universe/information-theory/composite-crossing-parity.ts": "conjecture-untracked",
