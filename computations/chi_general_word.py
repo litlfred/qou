@@ -179,7 +179,8 @@ def chi_all_lambda_general(word, n: int, *, dps: int = 50, q=None):
     return {tuple(lam): mp.mpf(s) for lam, s in out}
 
 
-def chi_all_lambda_any(word, n: int, *, dps: int = 50, q=None, fast: bool = True):
+def chi_all_lambda_any(word, n: int, *, dps: int = 50, q=None, fast: bool = True,
+                       max_rows: int | None = None):
     """`{λ ⊢ n: χ^λ(word)}` for ANY word — the transfer when it applies, the
     general-word kernel when it does not.
 
@@ -208,13 +209,19 @@ def chi_all_lambda_any(word, n: int, *, dps: int = 50, q=None, fast: bool = True
     window transfer on them** (0.18 s vs 1.82 s at ⁷Li) because it needs no
     (init, cur) level pair. That measurement is why this is a dispatch and not a
     replacement.
+
+    `max_rows` (default `None` = every λ ⊢ n) is threaded to the transfer
+    kernels, which then skip shapes with more rows (`_addable`). The
+    general-word fallback does not take it and returns every λ; the ≤max_rows
+    values are the same either way.
     """
     if word_is_monotone(word):
         if fast:
-            return chi_all_lambda_reduced_block(word, n, dps=dps, q=q)
-        return chi_all_lambda(word, n, dps=dps, q=q)
+            return chi_all_lambda_reduced_block(word, n, dps=dps, q=q,
+                                                max_rows=max_rows)
+        return chi_all_lambda(word, n, dps=dps, q=q, max_rows=max_rows)
     try:
-        return chi_all_lambda_window(word, n, dps=dps, q=q)
+        return chi_all_lambda_window(word, n, dps=dps, q=q, max_rows=max_rows)
     except ValueError as exc:
         if "MAX_LIVE" not in str(exc):
             raise
