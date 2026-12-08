@@ -1272,7 +1272,7 @@ its particle argument, which is a defect in the definition, not just the
 theorem.</p>
 </li>
 <li>
-<p><code>hadron_operations_closure</code> — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean#L35"><code>knots-particles-confinement/hadron-operations-closure.lean:35</code></a></p>
+<p><code>hadron_operations_closure</code> — <code>knots-particles-confinement/hadron-operations-closure.lean:35</code></p>
 <p>Four conjuncts of the form <code>∀ n, ∀ h : Hadron n, ∃ h' : Hadron n, h' = op n h</code>.
 Vacuously true for any total function (take <code>h' := op n h</code>). Asserts nothing
 about closure beyond well-typedness.</p>
@@ -1424,7 +1424,7 @@ includes <code>=</code>), added because "36/99 placeholder-canonical projections
 <h2>2026-11-15 — PR opened for item 2 <code>hadron_operations_closure</code> (<code>Q-6QBV-1 = 1</code>)</h2>
 <ul>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8001">https://github.com/litlfred/qou/pull/8001</a> (<code>claude/qou-z3k1-ajfl-z9fx-2026-11-15</code>, head <a href="https://github.com/litlfred/qou/commit/dc257cfe44475b4d418b26d8e48c2b5566459344"><code>dc257cfe44475b4d418b26d8e48c2b5566459344</code></a>)</li>
-<li>Replaced the standalone <code>axiom Hadron : ℕ → Type</code> and vacuous <code>∃ h', h' = op n h</code> conjuncts in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean"><code>folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean</code></a> with a concrete carrier <code>HadronState n</code> (<code>Hadron n</code>) and proved braiding involution + alternating sign flip, Hopf-linking two-sided invertibility, skein idempotence + linear mass decomposition, and fusion associativity + mass additivity sorry-free.</li>
+<li>Replaced the standalone <code>axiom Hadron : ℕ → Type</code> and vacuous <code>∃ h', h' = op n h</code> conjuncts in <code>folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean</code> with a concrete carrier <code>HadronState n</code> (<code>Hadron n</code>) and proved braiding involution + alternating sign flip, Hopf-linking two-sided invertibility, skein idempotence + linear mass decomposition, and fusion associativity + mass additivity sorry-free.</li>
 </ul>
 <h2>W8 note 2026-11-20 (<a href="https://github.com/litlfred/qou/pull/8533">PR #8533</a>)</h2>
 <p><code>LevelSufficiency</code> is still a self-assuming projection on main. It cannot be fixed by a cited sorry: <code>markovTrace</code> is free <code>HasMarkovTrace.value</code> data, so <code>markovTrace P q = markovTrace P' q</code> is false for arbitrary instances. The only honest fix is to define the trace from the Hecke character tower (Jones' Markov property). Ledger verdict: genuine, disposition gap-needs-real-markov-trace.</p>

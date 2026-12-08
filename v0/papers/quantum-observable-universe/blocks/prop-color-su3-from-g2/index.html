@@ -28,6 +28,7 @@
   ],
   "cites": [
     "references/gunaydin-gursey1973",
+    "references/frobenius-schur1906",
     "references/greenberg1964",
     "references/han-nambu1965",
     "references/dixon1994",
@@ -80,6 +81,19 @@ as an external input: it is not constructed from the categorical <a class="refte
 and the attempt to connect the two --- the bridge group
 <code class="language-math math-inline">S_4 \subset S_5 \cap \mathrm{PSL}(2,7)</code> carrying local Fano data from the
 Bring surface to the Klein quartic --- is refuted below.</em></p>
+<blockquote>
+<p><strong>Scope.</strong> Two steps are machine-checked. First, in the Frobenius--Schur
+singlet count for <code class="language-math math-inline">\mathrm{Sym}^2</code> <span class="cite" data-keys="frobenius-schur1906">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/frobenius-schur1906/">Frobenius and Schur 1906</a>]</span>, taken as the
+model, a three-dimensional object that passes the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate
+contains a complex-type irreducible. Second, the Günaydin--Gürsey colour
+triple is of complex type: it carries no nonzero <code class="language-math math-inline">\mathfrak{su}(3)</code>-invariant
+bilinear pairing, so <code class="language-math math-inline">\mathbf{3} \not\cong \bar{\mathbf{3}}</code> and
+<code class="language-math math-inline">\mathrm{Sym}^2(\mathbf{3})</code> has no singlet. The rest --- the lift of Fano
+collineations to <code class="language-math math-inline">G_2</code> (a standard input), the <code class="language-math math-inline">S_4</code> bridge facts, the
+competitor pencil, the marked-pair exclusion and the
+<code class="language-math math-inline">\mathrm{PSL}(2,7)</code> character data --- is established by the arguments of the
+proof and by exact-arithmetic computation, not in Lean.</p>
+</blockquote>
 <p><strong>The <code class="language-math math-inline">S_4</code> bridge mechanism.</strong>
 The Bring surface <code class="language-math math-inline">\Sigma_4</code> (genus 4) has automorphism group <code class="language-math math-inline">S_5</code>.
 The Klein quartic <code class="language-math math-inline">\Sigma_3</code> (genus 3) has automorphism group
@@ -260,22 +274,25 @@ the group <code class="language-math math-inline">\mathrm{PSL}(2,7) \cong \mathr
 <p>The 3 and <code class="language-math math-inline">\bar{3}</code> are complex conjugate (not self-dual), matching
 the Günaydin--Gürsey decomposition
 <code class="language-math math-inline">\mathrm{Im}(\mathbb{O}) \cong \mathbb{R} \oplus \mathbb{C}^3</code>
-under <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}} \subset G_2</code> <span class="cite" data-keys="gunaydin-gursey1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span>.
-Non-self-duality is what the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate consumes, so this is a
-load-bearing citation rather than an attribution: a self-dual <code class="language-math math-inline">3</code> would
-carry a singlet in <code class="language-math math-inline">\mathrm{Sym}^2</code> and fail the gate.</p>
+under <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}} \subset G_2</code> <span class="cite" data-keys="gunaydin-gursey1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span>.
+Non-self-duality is what the <code class="language-math math-inline">\mathrm{Sym}^2</code> gate consumes, so this is
+load-bearing rather than an attribution: a self-dual <code class="language-math math-inline">3</code> would
+carry a singlet in <code class="language-math math-inline">\mathrm{Sym}^2</code> and fail the gate. For the octonionic
+triple itself the complex type is proved, not cited: no nonzero
+<code class="language-math math-inline">\mathfrak{su}(3)</code>-invariant bilinear pairing <code class="language-math math-inline">\mathbf{3} \otimes \mathbf{3}
+\to \mathbf{1}</code> exists.</p>
 <p><strong>Prior-art positioning.</strong>
 Deriving three-colour <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}}</code> — introduced to resolve
-baryon antisymmetry by O. W. Greenberg <span class="cite" data-keys="greenberg1964">[<a href="../../../../../en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span> and by M. Y. Han
-and Y. Nambu <span class="cite" data-keys="han-nambu1965">[<a href="../../../../../en/folio-assistant-core/bibliography/references/han-nambu1965/">Han and Nambu 1965</a>]</span> — as the subgroup of <code class="language-math math-inline">G_2 = \mathrm{Aut}(\mathbb{O})</code>
+baryon antisymmetry by O. W. Greenberg <span class="cite" data-keys="greenberg1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span> and by M. Y. Han
+and Y. Nambu <span class="cite" data-keys="han-nambu1965">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/han-nambu1965/">Han and Nambu 1965</a>]</span> — as the subgroup of <code class="language-math math-inline">G_2 = \mathrm{Aut}(\mathbb{O})</code>
 stabilizing a chosen imaginary octonion unit originates with Murat Günaydin
-and Feza Gürsey <span class="cite" data-keys="gunaydin-gursey1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span>. Subsequent algebraic Standard
+and Feza Gürsey <span class="cite" data-keys="gunaydin-gursey1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span>. Subsequent algebraic Standard
 Model constructions embed colour alongside electroweak symmetries inside
 division-algebra tensor products <code class="language-math math-inline">\mathbb{R}\otimes\mathbb{C}\otimes\mathbb{H}\otimes\mathbb{O}</code>
-(Geoffrey M. Dixon <span class="cite" data-keys="dixon1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dixon1994/">Dixon 1994</a>]</span>; Cohl Furey <span class="cite" data-keys="furey2016 furey2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/furey2016/">Furey 2016</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/furey2018/">Furey 2018</a>]</span>)
+(Geoffrey M. Dixon <span class="cite" data-keys="dixon1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dixon1994/">Dixon 1994</a>]</span>; Cohl Furey <span class="cite" data-keys="furey2016 furey2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/furey2016/">Furey 2016</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/furey2018/">Furey 2018</a>]</span>)
 or inside the automorphism and structure groups of the exceptional Jordan
 algebra <code class="language-math math-inline">J_3(\mathbb{O})</code> (Ivan Todorov and Michel Dubois-Violette
-<span class="cite" data-keys="todorov2018 dubois-violette-todorov2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/todorov2018/">Todorov and Dubois-Violette 2018</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/dubois-violette-todorov2018/">Dubois-Violette and Todorov 2019</a>]</span>; Latham Boyle <span class="cite" data-keys="boyle2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/boyle2020/">Boyle 2026</a>]</span>).
+<span class="cite" data-keys="todorov2018 dubois-violette-todorov2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/todorov2018/">Todorov and Dubois-Violette 2018</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dubois-violette-todorov2018/">Dubois-Violette and Todorov 2019</a>]</span>; Latham Boyle <span class="cite" data-keys="boyle2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/boyle2020/">Boyle 2026</a>]</span>).
 In the present paper, <code class="language-math math-inline">\mathbb{O}</code> is likewise an external algebraic input:
 the single-fibre <code class="language-math math-inline">\mathrm{SU}_q(2)</code> aether does not construct <code class="language-math math-inline">\mathbb{O}</code>,
 and the <code class="language-math math-inline">S_4</code> genus-degeneration route from Bring's curve to the Klein quartic
@@ -291,7 +308,7 @@ is excluded above.</p>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Color $\mathrm{SU}(3)$ from octonionic stabilization</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-octonion-algebra</dd>
-<dt>cites</dt><dd><ul><li>references/gunaydin-gursey1973</li><li>references/greenberg1964</li><li>references/han-nambu1965</li><li>references/dixon1994</li><li>references/furey2016</li><li>references/furey2018</li><li>references/todorov2018</li><li>references/dubois-violette-todorov2018</li><li>references/boyle2020</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/gunaydin-gursey1973</li><li>references/frobenius-schur1906</li><li>references/greenberg1964</li><li>references/han-nambu1965</li><li>references/dixon1994</li><li>references/furey2016</li><li>references/furey2018</li><li>references/todorov2018</li><li>references/dubois-violette-todorov2018</li><li>references/boyle2020</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three</dd>
 <dt>text</dt><dd>color-su3-from-g2.md</dd>
 <dt>provenance</dt><dd>authored</dd>

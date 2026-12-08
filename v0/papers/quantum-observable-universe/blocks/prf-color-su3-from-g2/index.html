@@ -118,7 +118,8 @@ central extension, which does not change invariant subspaces) on
 kernel <code class="language-math math-inline">K</code> is <code class="language-math math-inline">S_4</code> or <code class="language-math math-inline">A_4</code>, and <code class="language-math math-inline">K</code> fixes <code class="language-math math-inline">p</code>, so the line over <code class="language-math math-inline">p</code> is a
 <code class="language-math math-inline">K</code>-invariant line. The three-dimensional representation of <code class="language-math math-inline">S_4</code> is
 irreducible and so is its restriction to <code class="language-math math-inline">A_4</code>: the character values
-<code class="language-math math-inline">(3, -1, 0)</code> on the classes of <code class="language-math math-inline">A_4</code> of sizes <code class="language-math math-inline">1, 3, 8</code> give
+<code class="language-math math-inline">(3, -1, 0)</code> on the identity, the three double transpositions and the
+eight <code class="language-math math-inline">3</code>-cycles (two classes of four in <code class="language-math math-inline">A_4</code>) give
 <code class="language-math math-inline">\langle\chi,\chi\rangle = (9 + 3)/12 = 1</code>. Hence there is no invariant line,
 and no such pair. A pinch of one non-separating <code class="language-math math-inline">S_4</code>-invariant cycle on a
 genus-<code class="language-math math-inline">4</code> curve produces exactly such a pair on the normalisation, so under the
@@ -135,9 +136,16 @@ irreducible symplectic representation has even dimension, so it would be
 orthogonal and <code class="language-math math-inline">\mathrm{Sym}^2</code> would contain a singlet. The Lean statement
 <code>QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three</code> checks
 exactly this implication: at dimension three, passing the gate forces complex
-type. That the Günaydin--Gürsey triple <span class="cite" data-keys="gunaydin-gursey1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span> is of complex
-type is the cited input, and the step from octonionic <code class="language-math math-inline">G_2</code> to the colour
-group is not formalised. <code class="language-math math-inline">\square</code></p>
+type. That the Günaydin--Gürsey triple <span class="cite" data-keys="gunaydin-gursey1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span> is of complex
+type is also proved: realise it as <code class="language-math math-inline">\mathbb{Q}^6</code> with the complex structure
+of left multiplication by one imaginary unit, so that a complex-bilinear form
+on <code class="language-math math-inline">\mathbf{3}</code> is a rational bilinear form compatible with that structure;
+two explicit elements of the <code class="language-math math-inline">\mathfrak{su}(3)</code> stabiliser already force any
+invariant such form to vanish
+(<code>QOU.StandardModel.ColourTripletComplexType.colourTriple_not_selfConjugate</code>,
+<code>colourTriple_sym2_singlet_eq_zero</code>). So the triple passes the gate. The step
+from octonionic <code class="language-math math-inline">G_2</code> to the colour group <code class="language-math math-inline">\mathrm{PSL}(2,7)</code> is not
+formalised. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

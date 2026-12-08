@@ -40,7 +40,7 @@
     "cayley-hamilton",
     "level-selection"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.threeStrand_cubes_to_one",
+  "leanRef": "qou:QOU.BraidsAndKnots.threeStrand_color_winding_rigidity",
   "text": "three-strand-color-winding-rigidity.md",
   "leanSource": "three-strand-color-winding-rigidity.lean",
   "provenance": "authored"
@@ -80,8 +80,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proposition</span> <strong>Rigidity of the three-strand color winding: <code class="language-math math-inline">(\sigma_1\sigma_2)^3 = \mathrm{Id}</code> on the <code class="language-math math-inline">(2,1)</code> block, <code class="language-math math-inline">q</code>-independently.</strong> <em>On the <code class="language-math math-inline">2</code>-dimensional <code class="language-math math-inline">(2,1)</code> Hoefsmit block of <code class="language-math math-inline">H_3(q)</code>, the uniform
 three-strand rotation <code class="language-math math-inline">M = \rho_{(2,1)}(\sigma_1\sigma_2)</code> has</em></p>
 <pre><code class="language-math math-display">\mathrm{tr}\,M = -1, \qquad \det M = 1, \qquad M^3 = \mathrm{Id},</code></pre>
-<p><em>for every <code class="language-math math-inline">q</code> with <code class="language-math math-inline">1 - q^4</code> invertible. The eigenvalues of <code class="language-math math-inline">M</code> are the
-primitive cube roots of unity, independently of <code class="language-math math-inline">q</code>.</em></p>
+<p><em>for every <code class="language-math math-inline">q</code> with <code class="language-math math-inline">1 - q^4</code> invertible. The characteristic polynomial of <code class="language-math math-inline">M</code> is
+<code class="language-math math-inline">\lambda^2 + \lambda + 1</code>, so its eigenvalues are cube roots of unity, primitive
+whenever <code class="language-math math-inline">3 \neq 0</code> in the coefficient domain, independently of <code class="language-math math-inline">q</code>.</em></p>
 <p>The proof is Cayley–Hamilton: trace <code class="language-math math-inline">-1</code> and determinant <code class="language-math math-inline">1</code> give the
 <code class="language-math math-inline">\zeta_3</code> quadratic <code class="language-math math-inline">M^2 = -M - 1</code>, hence <code class="language-math math-inline">M^3 = \mathrm{Id}</code>. The trace
 identity is a Laurent identity in <code class="language-math math-inline">q</code> alone; the determinant
@@ -124,7 +125,7 @@ interpolation cross-check and its witnesses
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-toroidal-ladder-locus</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988c</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hoefsmit</li><li>three-strand</li><li>color-winding</li><li>zeta3</li><li>torus-links</li><li>cayley-hamilton</li><li>level-selection</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.threeStrand_cubes_to_one</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.threeStrand_color_winding_rigidity</dd>
 <dt>text</dt><dd>three-strand-color-winding-rigidity.md</dd>
 <dt>leanSource</dt><dd>three-strand-color-winding-rigidity.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

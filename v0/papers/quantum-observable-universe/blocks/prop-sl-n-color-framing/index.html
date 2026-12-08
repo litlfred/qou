@@ -67,7 +67,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:sl-n-color-framing">en/quantum-observable-universe/#prop:sl-n-color-framing</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>The <code class="language-math math-inline">\mathrm{SU}(N)</code> framing reproduces the one-gluon color factors.</strong> <em>Let <code class="language-math math-inline">V</code> be the vector representation of <code class="language-math math-inline">\mathrm{U}_q(\mathfrak{gl}_N)</code> and let
-<code class="language-math math-inline">\sigma_i</code> act on <code class="language-math math-inline">V^{\otimes n}</code> by the Jimbo braiding <span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, with eigenvalue <code class="language-math math-inline">q</code> on
+<code class="language-math math-inline">\sigma_i</code> act on <code class="language-math math-inline">V^{\otimes n}</code> by the Jimbo braiding <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, with eigenvalue <code class="language-math math-inline">q</code> on
 <code class="language-math math-inline">\mathrm{Sym}^2 V</code> and <code class="language-math math-inline">-q^{-1}</code> on <code class="language-math math-inline">\Lambda^2 V</code>. Put
 <code class="language-math math-inline">\sigma_i^{\mathfrak{sl}} := q^{-1/N}\,\sigma_i</code>. Then:</em></p>
 <ol>
@@ -81,10 +81,25 @@ if and only if <code class="language-math math-inline">N = 3</code>;</em></li>
 <li><em><code class="language-math math-inline">q^{-1/N}</code> is the unique positive scalar <code class="language-math math-inline">c</code> for which the monodromy of <code class="language-math math-inline">V</code>
 around <code class="language-math math-inline">\Lambda^N V</code> under <code class="language-math math-inline">c\,\sigma_i</code> is the identity.</em></li>
 </ol>
+<blockquote>
+<p><strong>Scope.</strong> What is proved for items 1--3 is the exponent arithmetic: with the
+Casimir values below, <code class="language-math math-inline">1 - \tfrac1N = 2c_{\mathrm{S}}</code>,
+<code class="language-math math-inline">-(1 + \tfrac1N) = 2c_{\mathrm{A}}</code>, <code class="language-math math-inline">\pm 1 = 2c_R + \tfrac1N</code>, and the ratio
+criterion. That these exponents are the eigenvalues of the Jimbo braiding on
+<code class="language-math math-inline">\mathrm{Sym}^2 V</code> and <code class="language-math math-inline">\Lambda^2 V</code> is the cited ribbon formula
+<span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. For item 4, the monodromy <code class="language-math math-inline">q^2</code> of <code class="language-math math-inline">V</code> around
+<code class="language-math math-inline">\Lambda^N V</code> is taken from the cited content formula for the full twist,
+and what is proved is that <code class="language-math math-inline">c^{2N} q^2 = 1</code> with <code class="language-math math-inline">c > 0</code> forces
+<code class="language-math math-inline">c = q^{-1/N}</code>.</p>
+</blockquote>
 <p><strong>Proof.</strong> Items 1--3 are identities in <code class="language-math math-inline">\mathbb{Q}(N)</code>. They use the Casimir
 values <code class="language-math math-inline">C_F = \tfrac{N^2-1}{2N}</code>, <code class="language-math math-inline">C_2(\mathrm{Sym}^2 V) = \tfrac{(N-1)(N+2)}{N}</code>
 and <code class="language-math math-inline">C_2(\Lambda^2 V) = \tfrac{(N+1)(N-2)}{N}</code>, together with the ribbon formula
-for the braiding on a summand of <code class="language-math math-inline">V \otimes V</code> <span class="cite" data-keys="kassel1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>.</p>
+for the braiding on a summand of <code class="language-math math-inline">V \otimes V</code> <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. The key
+cancellation is the common factor <code class="language-math math-inline">N \mp 1</code> of <code class="language-math math-inline">C_2(R)</code> and <code class="language-math math-inline">2C_F = \tfrac{N^2-1}{N}</code>:
+<code class="language-math math-inline">2c_{\mathrm{S}} = \tfrac{(N-1)(N+2) - (N-1)(N+1)}{N} = \tfrac{N-1}{N} = 1 - \tfrac1N</code>
+and <code class="language-math math-inline">2c_{\mathrm{A}} = \tfrac{(N+1)(N-2) - (N+1)(N-1)}{N} = -\tfrac{N+1}{N}</code>, so
+<code class="language-math math-inline">q^{-1/N} q = q^{2c_{\mathrm{S}}}</code> and <code class="language-math math-inline">q^{-1/N}(-q^{-1}) = -q^{2c_{\mathrm{A}}}</code>.</p>
 <p>For item 4, the full twist acts on the irreducible summand indexed by <code class="language-math math-inline">\lambda</code>
 as <code class="language-math math-inline">q^{2\,\mathrm{ct}(\lambda)}</code>, where <code class="language-math math-inline">\mathrm{ct}(\lambda)</code> is the sum of
 contents. The tensor product <code class="language-math math-inline">V \otimes \Lambda^N V</code> is the summand

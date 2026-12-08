@@ -77,7 +77,8 @@ complement <code class="language-math math-inline">S^c</code>, so that <code cla
 conjugate is matter;</li>
 <li>the matter part equals its conjugate exactly when <code class="language-math math-inline">n</code> is even;</li>
 <li>if <code class="language-math math-inline">n</code> is even, <code class="language-math math-inline">\sum_{|S| \text{ even}} f(y_S) = \sum_{|S| \text{ even}} f(-y_S)</code> for every
-<code class="language-math math-inline">f</code>, so every odd moment of the charges, the cubic anomaly included, vanishes with no
+<code class="language-math math-inline">f</code>, so, for charges in a ring with no additive torsion such as <code class="language-math math-inline">\mathbb{Q}</code>, every odd
+moment of the charges, the cubic anomaly included, vanishes with no
 cancellation condition: the matter is vector-like.</li>
 </ol>
 <p>So chiral matter (no matter state whose conjugate is also matter) is equivalent to an odd
@@ -86,7 +87,10 @@ number of strands. The oddness used in
 not a separate input.</p>
 <p><strong>Proof.</strong> <code class="language-math math-inline">|S^c| = n - |S|</code>, which gives 1. Item 2 follows from 1, and 3 from 2 together
 with the test state <code class="language-math math-inline">S = \varnothing</code>, whose conjugate has <code class="language-math math-inline">n</code> strands. For 4, reindex the
-sum by <code class="language-math math-inline">S \mapsto S^c</code> using 3 and <code class="language-math math-inline">y_{S^c} = -y_S</code>. The argument holds for every <code class="language-math math-inline">n</code> and over any commutative ring.</p>
+sum by <code class="language-math math-inline">S \mapsto S^c</code> using 3 and <code class="language-math math-inline">y_{S^c} = -y_S</code>. Items 1--3 and the symmetry in 4 hold for every <code class="language-math math-inline">n</code>, with charges in any commutative ring.
+The vanishing of odd moments needs one more step: the symmetry gives <code class="language-math math-inline">\sum y_S^k = -\sum y_S^k</code>
+for odd <code class="language-math math-inline">k</code>, so it needs the charge ring to have no additive torsion (<code class="language-math math-inline">m\,x = 0</code> only for <code class="language-math math-inline">m = 0</code> or
+<code class="language-math math-inline">x = 0</code>), as <code class="language-math math-inline">\mathbb{Q}</code> has; in characteristic <code class="language-math math-inline">2</code> it gives nothing.</p>
 <p><strong>What stays open.</strong> Why matter is the even part rather than the odd part (the chirality
 sign), and why <code class="language-math math-inline">n = 5</code> rather than another odd number. A single charge such as the
 electric charge can still have a symmetric spectrum on chiral matter; chirality here is a

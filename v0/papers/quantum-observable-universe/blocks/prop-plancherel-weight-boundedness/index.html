@@ -26,6 +26,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/wedderburn1908"
+  ],
   "tags": [
     "plancherel",
     "boundedness",
@@ -75,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>Non-negativity: Each <code class="language-math math-inline">w_\lambda(1) \in [0, 1]</code>.</em></li>
 <li><em>Normalisation: <code class="language-math math-inline">\sum_{\lambda \vdash n} w_\lambda(1) = 1</code> exactly in <code class="language-math math-inline">\mathbb{Q}</code>.</em></li>
 </ol>
-<p>The classical dimension mapping guarantees standard conservation laws inside the algebra.</p>
+<p>Both conditions come from the dimension count. <code class="language-math math-inline">A</code> is free with basis <code class="language-math math-inline">\{T_w\}_{w \in S_n}</code>, so <code class="language-math math-inline">\dim A = n!</code>; being split semisimple, <code class="language-math math-inline">A</code> is the direct sum of the matrix algebras <code class="language-math math-inline">\mathrm{End}(V_\lambda)</code>, so <code class="language-math math-inline">\sum_{\lambda \vdash n} (\dim V_\lambda)^2 = n!</code>. Dividing by <code class="language-math math-inline">n!</code> gives the normalisation, and since every term is a non-negative square bounded by the total, each <code class="language-math math-inline">w_\lambda(1)</code> lies in <code class="language-math math-inline">[0, 1]</code>.</p>
 </div>
 
 </section>
@@ -86,6 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Plancherel weights define a probability distribution: $\sum_\lambda w_\lambda = 1$, $0 \leq w_\lambda \leq 1$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</dd>
+<dt>cites</dt><dd><ul><li>references/geckpfeiffer2000</li><li>references/wedderburn1908</li></ul></dd>
 <dt>tags</dt><dd><ul><li>plancherel</li><li>boundedness</li><li>probability-distribution</li><li>wedderburn</li><li>convergence</li><li>mass-tower</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.plancherel_weight_boundedness</dd>
 <dt>text</dt><dd>plancherel-weight-boundedness.md</dd>

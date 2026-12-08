@@ -27,7 +27,7 @@
     "non-cocommutativity",
     "knot-energy"
   ],
-  "leanRef": "qou:QOU.Transcendental.BraidsAndKnots.NonSelfIntersection.non_self_intersection_of_kernel",
+  "leanRef": "qou:QOU.BraidsAndKnots.non_self_intersection_of_divergent_bound",
   "text": "non-self-intersection.md",
   "provenance": "authored"
 }

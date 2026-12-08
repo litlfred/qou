@@ -77,7 +77,7 @@ row cap <code class="language-math math-inline">\ell(\lambda) \le N</code>, whic
 The proposition is conditional on <code class="language-math math-inline">\dim V = N = 3</code>; nothing in the proof supplies
 that value.</p>
 <p>By <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur--Weyl duality</a>
-<span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, for generic <code class="language-math math-inline">q</code> the actions of <code class="language-math math-inline">U_q(\mathfrak{gl}_N)</code> and
+<span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, for generic <code class="language-math math-inline">q</code> the actions of <code class="language-math math-inline">U_q(\mathfrak{gl}_N)</code> and
 <code class="language-math math-inline">H_n(q)</code> on <code class="language-math math-inline">V^{\otimes n}</code> are mutual centralisers, and</p>
 <pre><code class="language-math math-display">  V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N}
   V_\lambda \otimes S^\lambda .</code></pre>
@@ -102,8 +102,11 @@ statements, and both channel sums) are checked in Lean in
 <code>MathlibExt/RowCapObstruction.lean</code>, where <code class="language-math math-inline">\dim V_{(1^3)}</code> is defined as
 <code class="language-math math-inline">\binom{N}{3}</code>; the hook-content formula and the duality itself are cited
 inputs there as here. The <code class="language-math math-inline">\mathrm{Sym}^2</code>-gate sentence rests on
-<code>QOU.EightfoldWay.Sym2GateFSTrichotomy</code> and on the complex-type computation for
-the Günaydin--Gürsey triple recorded in the statement. That a construction
+<code>QOU.EightfoldWay.Sym2GateFSTrichotomy</code> and on the proof that the
+Günaydin--Gürsey triple is of complex type
+(<code>QOU.StandardModel.ColourTripletComplexType.colourTriple_not_selfConjugate</code>).
+The <code class="language-math math-inline">N = 2</code> facts about the Jimbo action are proved in
+<code>BraidKnotOctonion/JimboActionKernel.lean</code>. That a construction
 inside the framework supplies <code class="language-math math-inline">N = 3</code> is not proved, and the proposition does
 not claim it. <code class="language-math math-inline">\square</code></p>
 </div>

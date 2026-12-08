@@ -36,7 +36,7 @@
     "AXE",
     "molecular-geometry"
   ],
-  "leanRef": "qou:QOU.Molecular.symmetric_block_domain_weight",
+  "leanRef": "qou:QOU.Molecular.symmetric_block_domain_weight_hecke",
   "text": "symmetric-block-domain-weight.md",
   "leanSource": "symmetric-block-domain-weight.lean",
   "provenance": "authored"
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  w_{\mathrm{domain}} = q^{\ell}.</code></pre>
 <p><em>In particular, the lone pair <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (length <code class="language-math math-inline">3</code>) and the <code class="language-math math-inline">\sigma</code>-bond (length <code class="language-math math-inline">1</code>) have weights <code class="language-math math-inline">q^3</code> and <code class="language-math math-inline">q</code>, so the lone-pair to bond weight ratio is</em></p>
 <pre><code class="language-math math-display">  \frac{w_{\mathrm{lone}}}{w_{\mathrm{bond}}} = \frac{q^3}{q} = q^2 .</code></pre>
-<p>This ratio is derived as a ratio of Hecke eigenvalues on the symmetric channel, without central-atom input or fitting. Being a ratio of eigenvalues rather than an angle, it is independent of the repulsion kernel. The provable core — the weight law <code class="language-math math-inline">q^{\ell}</code> and the corollary <code class="language-math math-inline">q^3 = q^2\cdot q</code> — is proved in full.</p>
+<p>This ratio is derived as a ratio of Hecke eigenvalues on the symmetric channel, without central-atom input or fitting. Being a ratio of eigenvalues rather than an angle, it is independent of the repulsion kernel. The three ingredients, that <code class="language-math math-inline">\sigma_i \mapsto q</code> respects the Hecke relations for an invertible <code class="language-math math-inline">q</code>, the weight law <code class="language-math math-inline">q^{\ell}</code> and the corollary <code class="language-math math-inline">q^3 = q^2\cdot q</code>, are proved in full.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -90,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Symmetric-block domain weight: lone/bond $= q^2$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-h2o-molecular-braid</li><li>papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift</li></ul></dd>
 <dt>tags</dt><dd><ul><li>symmetric-block</li><li>trivial-representation</li><li>VSEPR</li><li>bond-angle</li><li>q-squared</li><li>AXE</li><li>molecular-geometry</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Molecular.symmetric_block_domain_weight</dd>
+<dt>leanRef</dt><dd>qou:QOU.Molecular.symmetric_block_domain_weight_hecke</dd>
 <dt>text</dt><dd>symmetric-block-domain-weight.md</dd>
 <dt>leanSource</dt><dd>symmetric-block-domain-weight.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

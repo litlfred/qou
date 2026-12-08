@@ -18,12 +18,14 @@
           "name": "default",
           "title": "Neutron $\\beta^-$ decay braid insertion",
           "params": {
-            "nucleus": "neutron",
-            "mode": "braid"
+            "q": 1.11,
+            "view": "full",
+            "decay": "-",
+            "labels": true
           }
         }
       ],
-      "url": "simulators/beta_decay_braid.html?nucleus=neutron&mode=braid",
+      "url": "simulators/beta_decay_braid.html?q=1.11&view=full&decay=-&labels=true",
       "contract": true,
       "figure": "#braid-svg",
       "capture": null,
@@ -352,12 +354,12 @@
       "views": [
         {
           "name": "default",
-          "title": "Knot-centric layout with nuclear sub-shell filling",
+          "title": "Sub-shell layout, coloured by electron block",
           "params": {
-            "layout": "knot-centric",
+            "layout": "standard",
             "color": "block",
-            "columns": "nuclear",
-            "filter": "all",
+            "columns": 18,
+            "filter": "none",
             "q": 1.11
           }
         },
@@ -376,8 +378,8 @@
           "title": "Binding energy gradient",
           "params": {
             "layout": "standard",
-            "color": "ba",
-            "filter": "all",
+            "color": "binding",
+            "filter": "none",
             "q": 1.11
           }
         },
@@ -386,8 +388,8 @@
           "title": "Alpha sub-link count",
           "params": {
             "layout": "standard",
-            "color": "kalpha",
-            "filter": "all",
+            "color": "alpha",
+            "filter": "none",
             "q": 1.11
           }
         },
@@ -412,7 +414,7 @@
           }
         }
       ],
-      "url": "simulators/knot_periodic_table.html?layout=knot-centric&color=block&columns=nuclear&filter=all&q=1.11",
+      "url": "simulators/knot_periodic_table.html?layout=standard&color=block&columns=18&filter=none&q=1.11",
       "contract": false,
       "figure": null,
       "capture": null,
@@ -652,11 +654,11 @@
           "title": "Default: valley of stability",
           "params": {
             "q": 1.1099785827513808,
-            "Z_max": 118
+            "view": "pn"
           }
         }
       ],
-      "url": "simulators/valley_stability.html?q=1.1099785827513808&Z_max=118",
+      "url": "simulators/valley_stability.html?q=1.1099785827513808&view=pn",
       "contract": true,
       "figure": "#cv",
       "capture": null,

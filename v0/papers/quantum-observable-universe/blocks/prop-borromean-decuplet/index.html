@@ -31,7 +31,7 @@
     "references/greenberg1964",
     "references/han-nambu1965"
   ],
-  "leanRef": "qou:RowCapObstruction.eightfold_channels_at_three",
+  "leanRef": "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
   "text": "borromean-decuplet-derivation.md",
   "provenance": "authored"
 }
@@ -67,10 +67,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-borromean-decuplet</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:borromean-decuplet">en/quantum-observable-universe/#prop:borromean-decuplet</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>The baryon decuplet as symmetric Borromean channel.</strong> <em>The baryon decuplet --- the <code class="language-math math-inline">10</code>-dimensional fully symmetric channel
-of the Schur--Weyl decomposition <code class="language-math math-inline">V^{\otimes 3}</code> --- is realized by
-the Borromean baryon (<a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Definition</a>) with
-symmetric quark content.</em></p>
+<p><span class="fa-block-kind">Proposition</span> <strong>The baryon decuplet as symmetric Borromean channel.</strong> <em>The fully symmetric channel <code class="language-math math-inline">\lambda = (3)</code> of the Schur--Weyl
+decomposition of <code class="language-math math-inline">V^{\otimes 3}</code> at <code class="language-math math-inline">\dim V = 3</code> is <code class="language-math math-inline">10</code>-dimensional,
+with the ten pairwise distinct weights of the baryon decuplet; at
+<code class="language-math math-inline">\dim V = 2</code> it is <code class="language-math math-inline">4</code>-dimensional. The Borromean baryon
+(<a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Definition</a>) with symmetric quark content is a
+consistent carrier of this channel, not a selector of it.</em></p>
 <p>The Schur--Weyl decomposition at <code class="language-math math-inline">N = 3</code>, <code class="language-math math-inline">n = 3</code> assigns the
 partition <code class="language-math math-inline">\lambda = (3)</code> to the fully symmetric subspace of
 <code class="language-math math-inline">V^{\otimes 3}</code>, which has dimension <code class="language-math math-inline">\binom{N+n-1}{n} = \binom{5}{3}
@@ -180,9 +182,9 @@ topology.</p>
 The physical decuplet is spin-<code class="language-math math-inline">3/2</code>, and what forces the <em>flavour</em>-symmetric
 channel for it is the requirement that the total wavefunction be
 antisymmetric once three-colour degrees of freedom are included, as
-originally proposed via parastatistics by O. W. Greenberg <span class="cite" data-keys="greenberg1964">[<a href="../../../../../en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span>
+originally proposed via parastatistics by O. W. Greenberg <span class="cite" data-keys="greenberg1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span>
 and via explicit three-triplet <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{c}}</code> symmetry by
-M. Y. Han and Y. Nambu <span class="cite" data-keys="han-nambu1965">[<a href="../../../../../en/folio-assistant-core/bibliography/references/han-nambu1965/">Han and Nambu 1965</a>]</span>: with colour antisymmetric and
+M. Y. Han and Y. Nambu <span class="cite" data-keys="han-nambu1965">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/han-nambu1965/">Han and Nambu 1965</a>]</span>: with colour antisymmetric and
 spin symmetric, flavour must be symmetric.  This chapter derives neither
 the spin factor nor the colour antisymmetry, so the identification
 <code class="language-math math-inline">\lambda = (3) \leftrightarrow</code> decuplet is at present a <em>matching of
@@ -196,15 +198,17 @@ antisymmetric partition <code class="language-math math-inline">\lambda = (1^3)<
 distinction between octet and decuplet is entirely carried by the
 Hecke module: the <code class="language-math math-inline">S^{(3)}</code> projector (one-dimensional) selects the
 decuplet, while the <code class="language-math math-inline">S^{(2,1)}</code> projector (two-dimensional) selects
-the octet.  Over any field and for every <code class="language-math math-inline">q \neq 0</code>, the quantum
+the octet.  Over any field, for <code class="language-math math-inline">q \neq 0</code> with <code class="language-math math-inline">[3]_q \neq 0</code>, the quantum
 dimensions <code class="language-math math-inline">\dim_q(\mathbf{10}) = (q^2 + q^{-2})[5]_q</code>,
 <code class="language-math math-inline">\dim_q(\mathbf{8}) = [2]_q[4]_q</code>, and <code class="language-math math-inline">\dim_q(\mathbf{1}) = 1</code>
 satisfy the identity</p>
 <pre><code class="language-math math-display">  (q^2 + q^{-2})[5]_q + 2\,[2]_q[4]_q + 1 \;=\; [3]_q^3,</code></pre>
-<p>normalizing the rank-<code class="language-math math-inline">3</code> Ocneanu weights <code class="language-math math-inline">w_\lambda(q, z_3) =
+<p>and dividing by <code class="language-math math-inline">[3]_q^3</code> normalizes the
+rank-<code class="language-math math-inline">3</code> Ocneanu weights <code class="language-math math-inline">w_\lambda(q, z_3) =
 \dim_q(V_\lambda)/[3]_q^3</code> at <code class="language-math math-inline">z_3 = q^3/[3]_q</code> to
-<code class="language-math math-inline">w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1</code> (<code class="language-math math-inline">10.6690 + 2 \times 8.2641 + 1
-= 28.1973 = [3]_{q_0}^3</code> at <code class="language-math math-inline">q_0</code>).</p>
+<code class="language-math math-inline">w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1</code>. At <code class="language-math math-inline">q_0</code> the quantum dimensions
+are <code class="language-math math-inline">10.6690</code>, <code class="language-math math-inline">8.2641</code> and <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">10.6690 + 2 \times 8.2641 + 1
+= 28.1973 = [3]_{q_0}^3</code>.</p>
 <p><strong>Conditional on <code class="language-math math-inline">N = 3</code>.</strong>
 As with all eightfold-way content, this derivation is conditional on
 the rank-three object <code class="language-math math-inline">W</code> being three-dimensional (read as the colour
@@ -227,7 +231,7 @@ spin-<code class="language-math math-inline">3/2</code> quadruplet, not a decupl
 <dt>title</dt><dd>The baryon decuplet as symmetric Borromean channel</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/greenberg1964</li><li>references/han-nambu1965</li></ul></dd>
-<dt>leanRef</dt><dd>qou:RowCapObstruction.eightfold_channels_at_three</dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10</dd>
 <dt>text</dt><dd>borromean-decuplet-derivation.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

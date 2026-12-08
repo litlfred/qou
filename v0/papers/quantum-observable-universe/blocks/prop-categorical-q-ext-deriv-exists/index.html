@@ -35,7 +35,7 @@
     "q-ext-deriv",
     "q-deformed"
   ],
-  "leanRef": "qou:QOU.CategoricalQExtDeriv.exists_universal",
+  "leanRef": "qou:QOU.QExtDeriv.dq",
   "text": "categorical-q-ext-deriv-exists.md",
   "leanSource": "categorical-q-ext-deriv-exists.lean",
   "provenance": "authored"
@@ -72,16 +72,19 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-categorical-q-ext-deriv-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:categorical-q-ext-deriv-exists">en/quantum-observable-universe/#prop:categorical-q-ext-deriv-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.2.140</span> <strong>Existence of the categorical <code class="language-math math-inline">q</code>-exterior derivative.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a
-<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> with
-connection <code class="language-math math-inline">\nabla</code>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>, and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-contact-projection">contact projections</a>
-<code class="language-math math-inline">\pi_V = \varTheta_A \wedge \iota_\xi</code>, <code class="language-math math-inline">\pi_H = \mathrm{id} - \pi_V</code>.  Then the
-<a href="../../../../../en/quantum-observable-universe/#def:categorical-q-ext-deriv"><code class="language-math math-inline">q</code>-deformed exterior derivative</a></p>
-<pre><code class="language-math math-display">  d_q \;=\; q^{-1} d + (1 - q^{-1})  \pi_V \circ d
-  \;\colon\; \Omega^k(A) \to \Omega^{k+1}(A)</code></pre>
-<p>exists as a morphism in <code class="language-math math-inline">\mathbf{C}</code> for every <code class="language-math math-inline">k</code>.</p>
-<p>Uniqueness is established separately in
-the uniqueness of the categorical <code class="language-math math-inline">q</code>-exterior derivative (next proposition).</p>
+<p><span class="fa-block-kind">Proposition I.2.144</span> <strong>Existence of the categorical <code class="language-math math-inline">q</code>-exterior derivative.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be a preadditive category linear over a commutative ring <code class="language-math math-inline">R</code>, let <code class="language-math math-inline">q \in R</code> be a unit, and let</p>
+<pre><code class="language-math math-display">  d \colon X \to Y, \qquad \pi_V \colon Y \to Y</code></pre>
+<p>be morphisms of <code class="language-math math-inline">\mathbf{C}</code>. Then</p>
+<pre><code class="language-math math-display">  d_q \;=\; q^{-1} d + (1 - q^{-1})\, \pi_V \circ d \;\colon\; X \to Y</code></pre>
+<p>is a morphism of <code class="language-math math-inline">\mathbf{C}</code>. No condition on <code class="language-math math-inline">d</code> or <code class="language-math math-inline">\pi_V</code> is needed. In particular, for a
+<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> with
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>, the de Rham differential
+<code class="language-math math-inline">d \colon \Omega^k(A) \to \Omega^{k+1}(A)</code> and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-contact-projection">contact projection</a>
+<code class="language-math math-inline">\pi_V = \varTheta_A \wedge \iota_\xi</code> on <code class="language-math math-inline">\Omega^{k+1}(A)</code> give the
+<a href="../../../../../en/quantum-observable-universe/#def:categorical-q-ext-deriv"><code class="language-math math-inline">q</code>-deformed exterior derivative</a>
+<code class="language-math math-inline">d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)</code> as a morphism of <code class="language-math math-inline">\mathbf{C}</code> for every <code class="language-math math-inline">k</code>.</p>
+<p>The characterisation of <code class="language-math math-inline">d_q</code> by its horizontal and vertical parts, which needs <code class="language-math math-inline">\pi_V</code> to be idempotent, is the
+<a href="../../../../../en/quantum-observable-universe/#prop:categorical-q-ext-deriv-unique">uniqueness of the categorical <code class="language-math math-inline">q</code>-exterior derivative</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -95,7 +98,7 @@ the uniqueness of the categorical <code class="language-math math-inline">q</cod
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv</li><li>papers/quantum-observable-universe/blocks/def-categorical-reeb</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-categorical-q-ext-deriv-exists</dd>
 <dt>tags</dt><dd><ul><li>existence</li><li>q-ext-deriv</li><li>q-deformed</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.CategoricalQExtDeriv.exists_universal</dd>
+<dt>leanRef</dt><dd>qou:QOU.QExtDeriv.dq</dd>
 <dt>text</dt><dd>categorical-q-ext-deriv-exists.md</dd>
 <dt>leanSource</dt><dd>categorical-q-ext-deriv-exists.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

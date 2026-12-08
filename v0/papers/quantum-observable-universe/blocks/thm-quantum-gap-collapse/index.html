@@ -27,6 +27,11 @@
     "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation"
   ],
+  "cites": [
+    "references/hartshorne-1977",
+    "references/edge1978",
+    "references/goto-watanabe-1978"
+  ],
   "tags": [
     "quantum-gap",
     "classical-limit",
@@ -77,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Braiding</strong>: <code class="language-math math-inline">\mathbf{C}_q</code> degenerates to <code class="language-math math-inline">\mathbf{C}_1</code>, as <code class="language-math math-inline">R(q) \to \mathrm{id} \otimes \mathrm{id}</code>.</li>
 <li><strong>Reeb period</strong>: <code class="language-math math-inline">\Omega_q \to \infty</code>.</li>
 </ol>
-<p>Formally, <code class="language-math math-inline">\mathcal{L}</code> sends <code class="language-math math-inline">A_q</code> to a commutative Hopf algebra <code class="language-math math-inline">A_1 = \mathcal{O}(\mathcal{B}_{\mathrm{cl}})</code>, the coordinate ring of the classical Bring's curve. The self-duality <code class="language-math math-inline">A_q \simeq \omega_{A_q}^\bullet</code> descends to classical Serre duality.</p>
+<p>Items 1, 2 and 4 are taken over the reals, with item 2 at every point <code class="language-math math-inline">z \neq 0</code> and for every polynomial. Beyond the theorem, <code class="language-math math-inline">\mathcal{L}</code> is expected to send <code class="language-math math-inline">A_q</code> to the canonical ring <code class="language-math math-inline">A_1 = R = \bigoplus_{k \ge 0} H^0(\mathcal{B}_{\mathrm{cl}}, \omega^{\otimes k})</code> of the classical Bring's curve <span class="cite" data-keys="edge1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/edge1978/">Edge 1978</a>]</span>, with the self-duality <code class="language-math math-inline">A_q \simeq \omega_{A_q}^\bullet</code> descending to <code class="language-math math-inline">\omega_R \cong R(1)</code>, the graded form of Serre duality <span class="cite" data-keys="hartshorne-1977 goto-watanabe-1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hartshorne-1977/">Hartshorne 1977</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/goto-watanabe-1978/">Goto and Watanabe 1978</a>]</span>. That identification is pending; <a href="../../../../../en/quantum-observable-universe/#rem:quantum-gap-collapse-serre-duality">the remark on the classical limit and Serre duality</a> explains what remains. It is not part of the theorem.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -89,6 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Collapse of the quantum gap</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-classical-limit-functor</li><li>papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/hartshorne-1977</li><li>references/edge1978</li><li>references/goto-watanabe-1978</li></ul></dd>
 <dt>tags</dt><dd><ul><li>quantum-gap</li><li>classical-limit</li><li>collapse</li><li>braiding-trivialization</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.quantum_gap_collapse</dd>
 <dt>text</dt><dd>quantum-gap-collapse.md</dd>

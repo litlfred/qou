@@ -27,6 +27,7 @@
     "papers/quantum-observable-universe/blocks/prop-fold-level-ladder-scaling",
     "papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing"
   ],
+  "leanRef": "qou:QOU.Nuclear.FoldLevelLadder.fold_level_ladder_scaling",
   "text": "fold-level-ladder-scaling-proof.md",
   "provenance": "authored"
 }
@@ -89,23 +90,22 @@ difference at step <code class="language-math math-inline">1</code> is <code cla
 <p>(4) <code class="language-math math-inline">w(t+1)w(t-1) = x^{2t+2}x^{2t-2} = x^{4t} = w(t)^2</code>. Taking logarithms where
 they exist, <code class="language-math math-inline">\log w</code> is affine in <code class="language-math math-inline">t</code>, so its second difference is <code class="language-math math-inline">0</code>, by
 part 3.</p>
-<p>(5) Put <code class="language-math math-inline">y = x^2</code>, so <code class="language-math math-inline">x^m = x\,y^T</code> for <code class="language-math math-inline">m = 2T + 1</code>. For a pure power,
-<code class="language-math math-inline">y^{T+1} + y^{T-1} - 2y^T = y^{T-1}(y - 1)^2</code>, by factoring out <code class="language-math math-inline">y^{T-1}</code>.
-Hence the second difference of <code class="language-math math-inline">x^m</code> in <code class="language-math math-inline">T</code> is <code class="language-math math-inline">x\,y^{T-1}(y-1)^2</code>, and that of
-<code class="language-math math-inline">x^{-m}</code> is the same expression with <code class="language-math math-inline">x</code> replaced by <code class="language-math math-inline">x^{-1}</code>. Raising <code class="language-math math-inline">T</code> by
-one multiplies <code class="language-math math-inline">y^{T-1}</code> by <code class="language-math math-inline">y</code>, so consecutive values differ by the factor <code class="language-math math-inline">y</code>
-in the first term and <code class="language-math math-inline">y^{-1}</code> in the mirror term; for real <code class="language-math math-inline">x</code> with <code class="language-math math-inline">y > 1</code> the
-first term is positive and strictly increasing, and it dominates, so the sum
-grows strictly with <code class="language-math math-inline">T</code>. If <code class="language-math math-inline">x^{2l} = 1</code>, then <code class="language-math math-inline">x^{2l - m} = x^{-m}</code>, so
-<code class="language-math math-inline">x^m + x^{-m}</code> takes the same value at <code class="language-math math-inline">m</code> and <code class="language-math math-inline">2l - m</code>; and the expression is
-visibly unchanged under <code class="language-math math-inline">x \mapsto x^{-1}</code>.</p>
+<p>(5) For a unit <code class="language-math math-inline">y</code>, factoring out <code class="language-math math-inline">y^{T-1}</code> gives
+<code class="language-math math-inline">y^{T+1} + y^{T-1} - 2y^T = y^{T-1}(y^2 - 2y + 1) = y^{T-1}(y - 1)^2</code>.
+Raising <code class="language-math math-inline">T</code> by one multiplies <code class="language-math math-inline">y^{T-1}</code> by <code class="language-math math-inline">y</code> and leaves <code class="language-math math-inline">(y-1)^2</code> alone, so
+consecutive second differences differ by the factor <code class="language-math math-inline">y</code>. When <code class="language-math math-inline">y > 1</code> in an
+ordered field, <code class="language-math math-inline">y^{T-1} > 0</code> and <code class="language-math math-inline">(y-1)^2 > 0</code>, so each second difference is
+positive, and multiplying a positive number by <code class="language-math math-inline">y > 1</code> makes it larger: the
+second difference grows strictly with <code class="language-math math-inline">T</code>. This is the exponential shape
+that part 3 sets against the quadratic one, whose second difference stays
+constant. For the <code class="language-math math-inline">q</code>-Casimir, if <code class="language-math math-inline">x^{2l} = 1</code> then <code class="language-math math-inline">x^{2l - m} = x^{-m}</code>
+and <code class="language-math math-inline">x^{-(2l - m)} = x^m</code>, so <code class="language-math math-inline">x^m + x^{-m}</code> takes the same value at <code class="language-math math-inline">m</code> and
+<code class="language-math math-inline">2l - m</code>; and replacing <code class="language-math math-inline">x</code> by <code class="language-math math-inline">x^{-1}</code> swaps the two terms, which leaves the
+sum unchanged.</p>
 <p>Every identity here is checked in Lean in <code>QOU.Nuclear.FoldLevelLadder</code>
 (<code>three_mul_foldClosure</code>, <code>closure_mul_spacing</code>, <code>sd_affine</code>, <code>sd_quadratic</code>,
 <code>sd_classicalCasimir</code>, <code>flavour_logLinear</code>, <code>sd_exp</code>, <code>sd_exp_succ</code>,
-<code>sd_exp_strictMono</code>, <code>qCasimir_bar</code>, <code>qCasimir_linkage</code>). The Lean
-<code>sd_exp</code> is stated for the pure power <code class="language-math math-inline">y^T</code>; the statement's formula for
-<code class="language-math math-inline">x^m</code> omits the factor <code class="language-math math-inline">x</code> computed above, which changes no conclusion of
-part 5. <code class="language-math math-inline">\square</code></p>
+<code>sd_exp_strictMono</code>, <code>qCasimir_bar</code>, <code>qCasimir_linkage</code>). <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -117,6 +117,7 @@ part 5. <code class="language-math math-inline">\square</code></p>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the fold-level ladder scaling identities</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fold-level-ladder-scaling</li><li>papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FoldLevelLadder.fold_level_ladder_scaling</dd>
 <dt>text</dt><dd>fold-level-ladder-scaling-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

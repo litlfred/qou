@@ -38,7 +38,7 @@
     "bloch-group",
     "two-loop"
   ],
-  "leanRef": "qou:QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop.alpha_em_specht_and_two_loop_monotone_package",
+  "leanRef": "qou:QOU.StandardModel.AlphaEmSpechtAndTwoLoopBlock.alpha_em_specht_exclusion_and_two_loop_monotone_statement",
   "text": "alpha-em-specht-exclusion-and-two-loop-monotone.md",
   "leanSource": "alpha-em-specht-exclusion-and-two-loop-monotone.lean",
   "provenance": "authored"

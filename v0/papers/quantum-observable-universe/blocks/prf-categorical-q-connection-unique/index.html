@@ -24,7 +24,8 @@
   "kind": "proof",
   "title": "Proof of uniqueness of the categorical $q$-connection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique"
+    "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
   ],
   "text": "categorical-q-connection-unique-proof.md",
   "provenance": "authored"
@@ -61,14 +62,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-q-connection-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-q-connection-unique">en/quantum-observable-universe/#prf:categorical-q-connection-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of uniqueness of the categorical <code class="language-math math-inline">q</code>-connection.</strong> The formula
-<code class="language-math math-inline">\nabla_q = q^{-1} \nabla + (1 - q^{-1}) \iota_\xi \nabla \circ \varTheta</code>
-is a fixed <code class="language-math math-inline">R</code>-linear combination of uniquely-determined morphisms.
-Uniqueness of <code class="language-math math-inline">\nabla</code> up to gauge
-(<a href="../../../../../en/quantum-observable-universe/#prop:categorical-connection-unique">uniqueness of categorical connections</a>)
-extends to <code class="language-math math-inline">\nabla_q</code> through the linear map; the <code class="language-math math-inline">q</code>-deformation
-does not introduce additional gauge freedom.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of uniqueness of the categorical <code class="language-math math-inline">q</code>-connection.</strong> A categorical <code class="language-math math-inline">q</code>-connection consists of its objects, its classical data <code class="language-math math-inline">(\nabla, \iota_\xi\nabla, \theta_\nabla, q, q^{-1})</code>, the relation <code class="language-math math-inline">q\,q^{-1} = 1</code>, and one further morphism <code class="language-math math-inline">\nabla_q</code>. That last morphism is not free: the <a href="../../../../../en/quantum-observable-universe/#def:categorical-q-connection">definition</a> ties it to the classical data by its defining formula. So once the objects and the classical data agree, there is nothing left that could differ, and the two <code class="language-math math-inline">q</code>-connections coincide.</p>
+<p><strong>The objects and the classical data.</strong> By hypothesis the two <code class="language-math math-inline">q</code>-connections have the same <code class="language-math math-inline">A</code> and <code class="language-math math-inline">\Omega^1</code>. With the objects identified, the morphisms <code class="language-math math-inline">\nabla</code>, <code class="language-math math-inline">\iota_\xi\nabla</code> and <code class="language-math math-inline">\theta_\nabla</code> of the two structures live in the same hom-sets <code class="language-math math-inline">A \to A \otimes \Omega^1</code> and <code class="language-math math-inline">A \to A</code>, so the hypothesis that they agree is an equality of morphisms, and the scalars <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> agree as elements of <code class="language-math math-inline">R_q</code>.</p>
+<p><strong>The <code class="language-math math-inline">q</code>-connection morphism is forced.</strong> Each structure satisfies</p>
+<pre><code class="language-math math-display">  \nabla_q \;=\; q^{-1}\,\nabla + (1 - q^{-1})\,(\iota_\xi\nabla \mathbin{;} \theta_\nabla),</code></pre>
+<p>and the right-hand side is built only from data already shown to agree, using the <code class="language-math math-inline">R_q</code>-module structure on hom-sets and composition. Reading the formula for the first structure forwards and for the second backwards gives <code class="language-math math-inline">\nabla_q^{(1)} = \nabla_q^{(2)}</code>.</p>
+<p><strong>The remaining field.</strong> The relation <code class="language-math math-inline">q\,q^{-1} = 1</code> is a proposition, not data, so any two witnesses of it are equal. Every component of the two structures now agrees, and the structures are equal. <code class="language-math math-inline">\square</code></p>
 </div>
+<div class="fa-block fa-block-conjecture" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection-unique-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection-unique-proof.md</a>.</p>
@@ -77,7 +78,7 @@ does not introduce additional gauge freedom.</p>
 <dt>label</dt><dd>prf:categorical-q-connection-unique</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of uniqueness of the categorical $q$-connection</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique</li><li>papers/quantum-observable-universe/blocks/def-categorical-q-connection</li></ul></dd>
 <dt>text</dt><dd>categorical-q-connection-unique-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

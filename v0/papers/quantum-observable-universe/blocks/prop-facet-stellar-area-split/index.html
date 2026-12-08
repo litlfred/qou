@@ -38,7 +38,7 @@
     "refinement",
     "cotangent-weights"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.FacetStellarCotan.cotEnergy2_eq",
+  "leanRef": "qou:MathlibExt.Electrical.FacetStellarCotan.facet_stellar_area_split_full",
   "text": "facet-stellar-area-split.md",
   "provenance": "authored"
 }
@@ -80,13 +80,21 @@ addEventListener("DOMContentLoaded", () => {
 <ol>
 <li><em>Area additivity.</em> For every <code class="language-math math-inline">p \in R^2</code>, <code class="language-math math-inline">D(a, b, c) = D(p, a, b) + D(p, b, c) + D(p, c, a)</code>.</li>
 <li><em>Energy is area times squared gradient.</em> <code class="language-math math-inline">\mathcal{E}_2(a, b, c) = D(a, b, c)^2 \,(g \cdot g)</code>. Applied to the three children <code class="language-math math-inline">(p, a, b)</code>, <code class="language-math math-inline">(p, b, c)</code>, <code class="language-math math-inline">(p, c, a)</code>, each child carries the fraction <code class="language-math math-inline">D(\text{child})/D(a, b, c)</code> of the parent energy, for every affine field.</li>
-<li><em>Linear precision at the centre.</em> With <code class="language-math math-inline">D_1 = D(p, a, b)</code>, <code class="language-math math-inline">D_2 = D(p, b, c)</code>, <code class="language-math math-inline">D_3 = D(p, c, a)</code>, the cleared Kirchhoff sum at <code class="language-math math-inline">p</code> of the fan's cotangent weights vanishes on every affine field:</li>
+<li><em>Linear precision at the centre.</em> With <code class="language-math math-inline">D_1 = D(p, a, b)</code>, <code class="language-math math-inline">D_2 = D(p, b, c)</code>, <code class="language-math math-inline">D_3 = D(p, c, a)</code>, give the legs of the fan the cleared cotangent weights</li>
 </ol>
-<pre><code class="language-math math-display">\sum_{\text{corners } v} \big(\text{cleared weight of } pv\big)\big(\varphi(v) - \varphi(p)\big) = 0 ,</code></pre>
-<p>with the explicit cleared weights given in the Lean statement. Hence when the total weight at <code class="language-math math-inline">p</code> is nonzero, the harmonic extension of the corner values to <code class="language-math math-inline">p</code> is <code class="language-math math-inline">\varphi(p)</code>, and eliminating <code class="language-math math-inline">p</code> returns the parent network.
-4. <em>Recursive conservation.</em> Over a field, splitting an energy <code class="language-math math-inline">E</code> among children in proportion to nonzero additive areas, and repeating on any finite tree of subdivisions, leaves total leaf energy <code class="language-math math-inline">E</code>.
-5. <em>Doubled Kennelly star with reversed sides.</em> Over a field with <code class="language-math math-inline">2 \ne 0</code>, for <code class="language-math math-inline">x, y, z \ne 0</code> with <code class="language-math math-inline">s = xy + yz + zx \ne 0</code>, legs <code class="language-math math-inline">2s/y, 2s/z, 2s/x</code> at the corners <code class="language-math math-inline">a, b, c</code> and old sides <code class="language-math math-inline">-x, -y, -z</code> on <code class="language-math math-inline">(a,b), (b,c), (c,a)</code> Kron-reduce to <code class="language-math math-inline">(x, y, z)</code>.
-6. <em>The star of item 5 is the cotangent refinement at the Kennelly <code class="language-math math-inline">q</code>-barycentre.</em> Let <code class="language-math math-inline">D_a = (b-a)\cdot(c-a)</code>, <code class="language-math math-inline">D_b = (c-b)\cdot(a-b)</code>, <code class="language-math math-inline">D_c = (a-c)\cdot(b-c)</code> be nonzero, <code class="language-math math-inline">A = D(a,b,c) \ne 0</code>, and take the parent's cotangent conductances <code class="language-math math-inline">x = D_c/A</code>, <code class="language-math math-inline">y = D_a/A</code>, <code class="language-math math-inline">z = D_b/A</code>, so that <code class="language-math math-inline">xy + yz + zx = 1</code>. The point <code class="language-math math-inline">p</code> with barycentric weights <code class="language-math math-inline">(1/y : 1/z : 1/x)</code> gives the old side <code class="language-math math-inline">(a,b)</code> the cotangent conductance <code class="language-math math-inline">-x</code> and the leg <code class="language-math math-inline">(p,a)</code> the conductance <code class="language-math math-inline">2A/D_a = 2s/y</code>, and cyclically.</p>
+<pre><code class="language-math math-display">\begin{aligned}
+W_a &#x26;= D_2\bigl(((p - b)\cdot(a - b))\,D_3 + ((p - c)\cdot(a - c))\,D_1\bigr),\\
+W_b &#x26;= D_3\bigl(((p - a)\cdot(b - a))\,D_2 + ((p - c)\cdot(b - c))\,D_1\bigr),\\
+W_c &#x26;= D_1\bigl(((p - b)\cdot(c - b))\,D_3 + ((p - a)\cdot(c - a))\,D_2\bigr),
+\end{aligned}</code></pre>
+<p>which are <code class="language-math math-inline">D_1 D_2 D_3</code> times the sums of the cotangents of the two angles opposite each leg. Then the cleared Kirchhoff sum at <code class="language-math math-inline">p</code> vanishes on every affine field:</p>
+<pre><code class="language-math math-display">W_a\bigl(\varphi(a) - \varphi(p)\bigr) + W_b\bigl(\varphi(b) - \varphi(p)\bigr) + W_c\bigl(\varphi(c) - \varphi(p)\bigr) = 0 .</code></pre>
+<ol start="4">
+<li><em>Recursive conservation.</em> Over a field, splitting an energy <code class="language-math math-inline">E</code> among children in proportion to nonzero additive areas, and repeating on any finite tree of subdivisions, leaves total leaf energy <code class="language-math math-inline">E</code>.</li>
+<li><em>Doubled Kennelly star with reversed sides.</em> Over a field with <code class="language-math math-inline">2 \ne 0</code>, for <code class="language-math math-inline">x, y, z \ne 0</code> with <code class="language-math math-inline">s = xy + yz + zx \ne 0</code>, legs <code class="language-math math-inline">2s/y, 2s/z, 2s/x</code> at the corners <code class="language-math math-inline">a, b, c</code> and old sides <code class="language-math math-inline">-x, -y, -z</code> on <code class="language-math math-inline">(a,b), (b,c), (c,a)</code> Kron-reduce to <code class="language-math math-inline">(x, y, z)</code>.</li>
+<li><em>The star of item 5 is the cotangent refinement at the Kennelly <code class="language-math math-inline">q</code>-barycentre.</em> Let <code class="language-math math-inline">D_a = (b-a)\cdot(c-a)</code>, <code class="language-math math-inline">D_b = (c-b)\cdot(a-b)</code>, <code class="language-math math-inline">D_c = (a-c)\cdot(b-c)</code> be nonzero, <code class="language-math math-inline">A = D(a,b,c) \ne 0</code>, and take the parent's cotangent conductances <code class="language-math math-inline">x = D_c/A</code>, <code class="language-math math-inline">y = D_a/A</code>, <code class="language-math math-inline">z = D_b/A</code>, so that <code class="language-math math-inline">xy + yz + zx = 1</code>. The point <code class="language-math math-inline">p</code> with barycentric weights <code class="language-math math-inline">(1/y : 1/z : 1/x)</code> gives the old side <code class="language-math math-inline">(a,b)</code> the cotangent conductance <code class="language-math math-inline">-x</code> and the leg <code class="language-math math-inline">(p,a)</code> the conductance <code class="language-math math-inline">2A/D_a = 2s/y</code>, and cyclically.</li>
+</ol>
+<p><strong>Remark (eliminating the centre).</strong> When <code class="language-math math-inline">W_a + W_b + W_c \ne 0</code>, item 3 says that <code class="language-math math-inline">\varphi(p)</code> is the <code class="language-math math-inline">W</code>-weighted mean of the corner values, so the harmonic extension of the corner values of an affine field to <code class="language-math math-inline">p</code> is <code class="language-math math-inline">\varphi(p)</code> itself. Eliminating <code class="language-math math-inline">p</code> by <a href="../../../../../en/quantum-observable-universe/#prop:kron-reduction">Kron reduction</a> is then expected to return the parent triangle's cotangent network; this is not proved here.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -100,7 +108,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact</li><li>papers/quantum-observable-universe/blocks/prop-kron-reduction</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-facet-stellar-area-split</dd>
 <dt>tags</dt><dd><ul><li>electrical-network</li><li>kron-reduction</li><li>star-mesh</li><li>kennelly</li><li>refinement</li><li>cotangent-weights</li></ul></dd>
-<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.FacetStellarCotan.cotEnergy2_eq</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.FacetStellarCotan.facet_stellar_area_split_full</dd>
 <dt>text</dt><dd>facet-stellar-area-split.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "f4b345028e3f40209677faa2677ef6255a029bec30a4ae1918f688e1f2cef6f6",
-    "entries": 17863,
-    "bytes": 93985528
+    "sha256": "e692ef1c810d12cce74342424f7c261ce496693d2a9884b592fbff42eebfeab1",
+    "entries": 12558,
+    "bytes": 82832375
   },
   "scopes": [
     {
@@ -18,43 +18,36 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 13821,
-      "bytes": 30041425,
+      "entries": 8961,
+      "bytes": 20013582,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 85547771
+        "bytes": 54942661
       }
-    },
-    {
-      "id": "cat-harness-tools",
-      "kind": "instance",
-      "path": "assets/js/search/cat-harness-tools.json",
-      "entries": 15,
-      "bytes": 6726
     },
     {
       "id": "doc-ar-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-ar-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15711
+      "bytes": 15713
     },
     {
       "id": "doc-ar-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-ar-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 247103
+      "bytes": 247105
     },
     {
       "id": "doc-ar-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
       "entries": 323,
-      "bytes": 9501897,
+      "bytes": 9574438,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 27010998
+        "bytes": 27168133
       }
     },
     {
@@ -62,45 +55,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 258009
+      "bytes": 258011
     },
     {
       "id": "doc-ar-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-ar-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 29179
+      "bytes": 29181
     },
     {
       "id": "doc-ar-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-ar-visualizer.json",
       "entries": 7,
-      "bytes": 7407
+      "bytes": 7409
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15674
+      "bytes": 15676
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 249086
+      "bytes": 249088
     },
     {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 311,
-      "bytes": 9547828,
+      "bytes": 9620467,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 27215631
+        "bytes": 27371904
       }
     },
     {
@@ -108,45 +101,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 259850
+      "bytes": 259852
     },
     {
       "id": "doc-en-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-en-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 29628
+      "bytes": 29630
     },
     {
       "id": "doc-en-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-en-visualizer.json",
       "entries": 7,
-      "bytes": 7420
+      "bytes": 7422
     },
     {
       "id": "doc-es-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-es-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15696
+      "bytes": 15698
     },
     {
       "id": "doc-es-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-es-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 247166
+      "bytes": 247168
     },
     {
       "id": "doc-es-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
       "entries": 323,
-      "bytes": 9476767,
+      "bytes": 9549191,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 27402685
+        "bytes": 27561613
       }
     },
     {
@@ -154,45 +147,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 257874
+      "bytes": 257876
     },
     {
       "id": "doc-es-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-es-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 29171
+      "bytes": 29173
     },
     {
       "id": "doc-es-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-es-visualizer.json",
       "entries": 7,
-      "bytes": 7406
+      "bytes": 7408
     },
     {
       "id": "doc-fr-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-fr-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15686
+      "bytes": 15688
     },
     {
       "id": "doc-fr-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-fr-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 247185
+      "bytes": 247187
     },
     {
       "id": "doc-fr-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
       "entries": 323,
-      "bytes": 9483980,
+      "bytes": 9556582,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 27382149
+        "bytes": 27540825
       }
     },
     {
@@ -200,45 +193,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 258050
+      "bytes": 258052
     },
     {
       "id": "doc-fr-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-fr-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 29134
+      "bytes": 29136
     },
     {
       "id": "doc-fr-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-fr-visualizer.json",
       "entries": 7,
-      "bytes": 7409
+      "bytes": 7411
     },
     {
       "id": "doc-ru-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-ru-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15731
+      "bytes": 15733
     },
     {
       "id": "doc-ru-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-ru-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 248066
+      "bytes": 248068
     },
     {
       "id": "doc-ru-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
       "entries": 323,
-      "bytes": 9571590,
+      "bytes": 9643971,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 27021432
+        "bytes": 27180428
       }
     },
     {
@@ -246,45 +239,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 258880
+      "bytes": 258882
     },
     {
       "id": "doc-ru-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-ru-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 29466
+      "bytes": 29468
     },
     {
       "id": "doc-ru-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-ru-visualizer.json",
       "entries": 7,
-      "bytes": 7463
+      "bytes": 7465
     },
     {
       "id": "doc-zh-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-zh-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15670
+      "bytes": 15672
     },
     {
       "id": "doc-zh-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-zh-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 246540
+      "bytes": 246542
     },
     {
       "id": "doc-zh-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
       "entries": 323,
-      "bytes": 9427519,
+      "bytes": 9499917,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 26943669
+        "bytes": 27101571
       }
     },
     {
@@ -292,74 +285,74 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-speculative-open-problems.json",
       "entries": 20,
-      "bytes": 257105
+      "bytes": 257107
     },
     {
       "id": "doc-zh-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-zh-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 29002
+      "bytes": 29004
     },
     {
       "id": "doc-zh-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-zh-visualizer.json",
       "entries": 7,
-      "bytes": 7393
+      "bytes": 7395
     },
     {
       "id": "folio-assistant-core",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
-      "entries": 1696,
-      "bytes": 3069165,
+      "entries": 1271,
+      "bytes": 1555023,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9328601
+        "bytes": 4781047
       }
     },
     {
       "id": "folio-assistant-sci",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-sci.json",
-      "entries": 7,
-      "bytes": 2623
+      "entries": 2,
+      "bytes": 477
     },
     {
       "id": "locale-ar",
       "kind": "locale",
       "path": "assets/js/search/locale-ar.json",
       "entries": 6,
-      "bytes": 133970
+      "bytes": 118076
     },
     {
       "id": "locale-es",
       "kind": "locale",
       "path": "assets/js/search/locale-es.json",
       "entries": 6,
-      "bytes": 111997
+      "bytes": 97940
     },
     {
       "id": "locale-fr",
       "kind": "locale",
       "path": "assets/js/search/locale-fr.json",
       "entries": 6,
-      "bytes": 114452
+      "bytes": 100145
     },
     {
       "id": "locale-ru",
       "kind": "locale",
       "path": "assets/js/search/locale-ru.json",
       "entries": 6,
-      "bytes": 158464
+      "bytes": 140505
     },
     {
       "id": "locale-zh",
       "kind": "locale",
       "path": "assets/js/search/locale-zh.json",
       "entries": 6,
-      "bytes": 95824
+      "bytes": 82786
     }
   ],
   "layers": [

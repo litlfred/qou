@@ -1245,7 +1245,7 @@ not achievable without first building a large 3-manifold-topology library. Candi
 <li>Not done: signature b± tracking on the linking-matrix side (needs Sylvester inertia, not in Mathlib); plumbing trees (Seifert/Σ(2,3,5)) beyond linear chains.</li>
 </ul>
 <h2>2026-12-07 — kirby2 lane (round 2): plumbing trees landed in <a href="https://github.com/litlfred/qou/pull/13069">PR #13069</a> (<a href="https://github.com/litlfred/qou/issues/13068">issue #13068</a>)</h2>
-<p>Branch <code>claude/rtxm-kirby2-20261207</code>, file <code>BraidKnotOctonion/KirbyPlumbingTree.lean</code>. Ring-first, no <code>sorry</code>, no axiom; all 62 declarations print only <code>propext, Classical.choice, Quot.sound</code>.</p>
+<p>Branch <code>claude/rtxm-kirby2-20261207</code>, file <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/KirbyPlumbingTree.lean"><code>BraidKnotOctonion/KirbyPlumbingTree.lean</code></a>. Ring-first, no <code>sorry</code>, no axiom; all 62 declarations print only <code>propext, Classical.choice, Quot.sound</code>.</p>
 <ul>
 <li><code>PlumbingDatum</code> (= ModularSurgeryDatum + S symmetric + vacuum row S_{0λ} as units, named fields); <code>planted</code>/<code>eval</code> = tree contraction of Σ_λ Π θ^{a_v} S_{0λ}^{2−deg v} Π S_{λuλv}; <code>eval_chainTree</code> (= chainEval); <code>planted_perm</code>.</li>
 <li>Neumann moves at any vertex (<code>PCtx</code>, <code>eval_fill</code>): <code>eval_leafBlowUp(_pos/_neg)</code>, <code>eval_edgeBlowUp(_pos/_neg)</code>, <code>eval_zeroAbsorb</code>, <code>eval_zeroLeaf</code>, <code>eval_zeroLeaf_root</code>.</li>

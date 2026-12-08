@@ -24,8 +24,8 @@
   "kind": "proposition",
   "title": "Uniqueness of the categorical $q$-connection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-exists",
-    "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection",
+    "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-exists"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-q-connection-unique"
@@ -71,7 +71,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:categorical-q-connection-unique">en/quantum-observable-universe/#prop:categorical-q-connection-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.2.183</span> <strong>Uniqueness of the categorical <code class="language-math math-inline">q</code>-connection.</strong> For fixed <code class="language-math math-inline">\nabla</code>, <code class="language-math math-inline">\xi</code>, <code class="language-math math-inline">\varTheta</code>, and <code class="language-math math-inline">q</code>, the categorical <code class="language-math math-inline">q</code>-connection is uniquely determined. Up to gauge transformations, <code class="language-math math-inline">\nabla_q</code> inherits the gauge freedom of its base connection <code class="language-math math-inline">\nabla</code>.</p>
+<p><span class="fa-block-kind">Proposition I.2.190</span> <strong>Uniqueness of the categorical <code class="language-math math-inline">q</code>-connection.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>, with <code class="language-math math-inline">\mathbf{C}</code> linear over the Laurent ring <code class="language-math math-inline">R_q</code>. Two <a href="../../../../../en/quantum-observable-universe/#def:categorical-q-connection">categorical <code class="language-math math-inline">q</code>-connections</a> on the same objects <code class="language-math math-inline">A</code> and <code class="language-math math-inline">\Omega^1</code>, with the same morphisms</p>
+<pre><code class="language-math math-display">  \nabla \colon A \to A \otimes \Omega^1, \qquad
+  \iota_\xi \nabla \colon A \to A, \qquad
+  \theta_\nabla \colon A \to A \otimes \Omega^1,</code></pre>
+<p>and the same unit <code class="language-math math-inline">q \in R_q</code> with the same inverse <code class="language-math math-inline">q^{-1}</code>, are equal. In particular the <code class="language-math math-inline">q</code>-connection morphism <code class="language-math math-inline">\nabla_q</code> is uniquely determined by <code class="language-math math-inline">(\nabla, \iota_\xi\nabla, \theta_\nabla, q)</code>.</p>
+<p>How <code class="language-math math-inline">\nabla_q</code> behaves when <code class="language-math math-inline">\nabla</code> is changed by a gauge translation is not part of this statement; it is the subject of the <a href="../../../../../en/quantum-observable-universe/#conj:categorical-q-connection-gauge-inheritance">gauge-inheritance conjecture</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -82,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:categorical-q-connection-unique</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Uniqueness of the categorical $q$-connection</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-q-connection-exists</li><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-unique</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-q-connection</li><li>papers/quantum-observable-universe/blocks/prop-categorical-q-connection-exists</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-categorical-q-connection-unique</dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>q-connection</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.CategoricalQConnection.unique</dd>

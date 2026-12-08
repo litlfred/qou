@@ -25,7 +25,8 @@
   "title": "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists",
-    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",
     "papers/quantum-observable-universe/blocks/def-q-resolvent",
     "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
     "papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration",
@@ -108,7 +109,7 @@ there exists a grouplike <code class="language-math math-inline">g \in G^{(n)} \
 depth filtration <code class="language-math math-inline">D</code> of the motivic fundamental group of
 <code class="language-math math-inline">\mathbb{P}^1 \setminus \{0, \infty, \mu_N\}</code>, where <code class="language-math math-inline">D^1</code> is the kernel
 of <code class="language-math math-inline">\pi_1(X) \to \pi_1(\mathbb{G}_m)</code> and <code class="language-math math-inline">D^n</code> is its lower central series
-<span class="cite" data-keys="deligne-goncharov2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/deligne-goncharov2005/">Deligne and Goncharov</a>]</span> (§6.1). The grading by <code class="language-math math-inline">D</code>-degree exists only
+<span class="cite" data-keys="deligne-goncharov2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/deligne-goncharov2005/">Deligne and Goncharov</a>]</span> (§6.1). The grading by <code class="language-math math-inline">D</code>-degree exists only
 in the <code class="language-math math-inline">\omega</code>-realisation (§6.2 of the same reference).</p>
 <h3>Stratification dictionary</h3>
 <table>
@@ -146,7 +147,7 @@ in the <code class="language-math math-inline">\omega</code>-realisation (§6.2 
 <p>The classical Mikusiński operational calculus on <code class="language-math math-inline">C[0,\infty)</code> takes
 <code class="language-math math-inline">f * g \mapsto \tilde f \cdot \tilde g</code> under Laplace, turning ODEs
 into algebra. The categorical analog already in this paper —
-<a href="../../../../../en/quantum-observable-universe/#prop:categorical-laplace-unique">Uniqueness of the categorical Laplace transform</a>,
+<a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-unique">Uniqueness of the categorical Laplace transform</a> (conjectured),
 <a href="../../../../../en/quantum-observable-universe/#def:q-resolvent"><code>q-resolvent</code></a> — does exactly this for <code class="language-math math-inline">\mathcal{H}_q</code>.
 What it does <em>not</em> yet pin down is <strong>which algebraic relations on
 <code class="language-math math-inline">\mathcal{H}_q</code> survive <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> and which do not</strong>. The
@@ -187,13 +188,13 @@ period theory:</p>
 <li><strong>Inclusion <code class="language-math math-inline">\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n</code>:</strong>
 reduces to showing <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> commutes with iterated
 integration; for the categorical Laplace transform this is the
-monoidality result already proved
-(<a href="../../../../../en/quantum-observable-universe/#prop:categorical-laplace-unique">Uniqueness of the categorical Laplace transform</a>).</li>
+<a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-monoidal">monoidality conjecture</a>
+(with the <a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-unique">uniqueness conjecture</a>).</li>
 <li><strong>Sharpness (<code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> non-trivial in
 image):</strong> depth-2 case is the Bloch–Wigner regulator
-<span class="cite" data-keys="bloch2000 suslin1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bloch2000/">Bloch 2000</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/suslin1991/">Suslin 1991</a>]</span> realised by hyperbolic 3-manifolds.
+<span class="cite" data-keys="bloch2000 suslin1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bloch2000/">Bloch 2000</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/suslin1991/">Suslin 1991</a>]</span> realised by hyperbolic 3-manifolds.
 Higher depths reduce to Goncharov's motivic-Galois action on
-multiple polylogs <span class="cite" data-keys="kontsevich1995 deligne-goncharov2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kontsevich1995/">Kontsevich 1995</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/deligne-goncharov2005/">Deligne and Goncharov</a>]</span>.</li>
+multiple polylogs <span class="cite" data-keys="kontsevich1995 deligne-goncharov2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kontsevich1995/">Kontsevich 1995</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/deligne-goncharov2005/">Deligne and Goncharov</a>]</span>.</li>
 </ol>
 <p><strong>Two related open questions:</strong></p>
 <ul>
@@ -225,7 +226,7 @@ per the Mikusiński (1959) construction.</li>
 <dt>label</dt><dd>conj:gb-depth-period-correspondence</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>GS-depth $\leftrightarrow$ Goncharov period-depth correspondence</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists</li><li>papers/quantum-observable-universe/blocks/prop-categorical-laplace-unique</li><li>papers/quantum-observable-universe/blocks/def-q-resolvent</li><li>papers/quantum-observable-universe/blocks/lem-surreal-squeeze</li><li>papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration</li><li>papers/quantum-observable-universe/blocks/rem-algebraic-core-survives</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists</li><li>papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique</li><li>papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal</li><li>papers/quantum-observable-universe/blocks/def-q-resolvent</li><li>papers/quantum-observable-universe/blocks/lem-surreal-squeeze</li><li>papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration</li><li>papers/quantum-observable-universe/blocks/rem-algebraic-core-survives</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kontsevich1995</li><li>references/deligne-goncharov2005</li><li>references/zagier1986</li><li>references/bloch2000</li><li>references/suslin1991</li><li>references/neumann-zagier1985</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:keystone</li><li>graded-mikusinski</li><li>goncharov-periods</li><li>archimedean-wall</li><li>iterated-integral-depth</li><li>surreal-envelope</li><li>wall-crossing-criterion</li><li>open-problem</li><li>keystone</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence</dd>

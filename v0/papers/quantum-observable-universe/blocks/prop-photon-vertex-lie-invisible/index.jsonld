@@ -24,7 +24,7 @@
     "malcev",
     "lie-algebra"
   ],
-  "leanRef": "qou:QOU.TransferMatrixLie.vertex_trivial_of_commutator_central",
+  "leanRef": "qou:QOU.MassTheory.Backing.PhotonVertexLieInvisible.photon_vertex_lie_invisible",
   "text": "photon-vertex-lie-invisible.md",
   "provenance": "authored"
 }

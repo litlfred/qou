@@ -30,7 +30,7 @@
     "descartes",
     "regularity"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.BeltramiSteadyEuler.L3.deformation_V",
+  "leanRef": "qou:QOU.FluidDynamics.ReebBeltramiRegularFlow.reeb_beltrami_regular_flow",
   "text": "reeb-beltrami-regular-flow.md",
   "provenance": "authored"
 }

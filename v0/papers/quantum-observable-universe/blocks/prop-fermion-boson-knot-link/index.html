@@ -22,7 +22,7 @@
   ],
   "label": "prop:fermion-boson-knot-link",
   "kind": "proposition",
-  "title": "Fermions are knots, bosons are links",
+  "title": "The closure of $\\sigma_0^n \\in B_2$ is a knot for odd $n$ and a two-component link for even $n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
@@ -73,15 +73,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fermion-boson-knot-link">en/quantum-observable-universe/#prop:fermion-boson-knot-link</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Fermions are knots, bosons are links.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-fermion-boson-decomposition">fermion--boson decomposition</a> coincides with the knot--link decomposition of the <code class="language-math math-inline">T(2,n)</code> torus family on <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>:</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>The closure of <code class="language-math math-inline">\sigma_0^n \in B_2</code> is a knot for odd <code class="language-math math-inline">n</code> and a two-component link for even <code class="language-math math-inline">n</code>.</strong> The torus closure <code class="language-math math-inline">T(2,n)</code> of the braid <code class="language-math math-inline">\sigma_0^n \in B_2</code> on <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>, <code class="language-math math-inline">n \ge 2</code>, has <code class="language-math math-inline">\gcd(2,n)</code> components:</p>
 <ul>
-<li>A <strong>fermion</strong> (<code class="language-math math-inline">\alpha_{\neq 0} \neq 0</code>) is a <strong>knot</strong> (1 component).</li>
-<li>A <strong>boson</strong> (<code class="language-math math-inline">\alpha_{\neq 0} = 0</code>) is a <strong>link</strong> (2 components).</li>
+<li>for odd <code class="language-math math-inline">n</code> it is a <strong>knot</strong> (1 component);</li>
+<li>for even <code class="language-math math-inline">n</code> it is a <strong>link</strong> (2 components).</li>
 </ul>
-<p>Equivalently, fermions have odd <code class="language-math math-inline">n</code> in <code class="language-math math-inline">T(2,n)</code> and bosons have even <code class="language-math math-inline">n</code>.</p>
-<p>For even <code class="language-math math-inline">n</code> the two components of <code class="language-math math-inline">T(2,n)</code> are oriented antiparallel, so that their windings around the Reeb direction are opposite; with the parallel orientation of the standard torus link the two windings agree and the torus weights add rather than cancel.</p>
-<p>The proposition classifies the two-strand torus family <code class="language-math math-inline">T(2,n)</code> only. In the primary model the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> is the three-strand braid <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code>, whose closure is the two-component positive Hopf link <code class="language-math math-inline">T(2,2)</code>; its fermionic statistics are not decided by this <code class="language-math math-inline">T(2,n)</code> component-parity rule and remain an open derivation (whereas the single-component trefoil alternative <code class="language-math math-inline">T(2,3) = 3_1</code> sits at odd <code class="language-math math-inline">n = 3</code>).</p>
+<p>Equivalently, <code class="language-math math-inline">T(2,n)</code> is a knot if and only if <code class="language-math math-inline">n</code> is odd, and a two-component link if and only if <code class="language-math math-inline">n</code> is even.</p>
 </div>
+<div class="fa-block fa-block-proof" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/fermion-boson-knot-link.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/fermion-boson-knot-link.md</a>.</p>
@@ -89,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:fermion-boson-knot-link</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Fermions are knots, bosons are links</dd>
+<dt>title</dt><dd>The closure of $\sigma_0^n \in B_2$ is a knot for odd $n$ and a two-component link for even $n$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-borromean-baryon</dd>
 <dt>tags</dt><dd><ul><li>fermion</li><li>boson</li><li>knot</li><li>link</li><li>torus-knot</li><li>component</li><li>reeb-flow</li><li>vertical</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even</dd>

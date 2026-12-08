@@ -26,6 +26,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands"
   ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
   "leanRef": "qou:QOU.Eightfold.MesonOctet.meson_octet_splitting",
   "text": "meson-octet-decomposition.md",
   "leanSource": "meson-octet-decomposition.lean",
@@ -64,8 +67,20 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:meson-octet-decomposition">en/quantum-observable-universe/#prop:meson-octet-decomposition</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition II.5.5</span> <strong>The meson octet via <code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}}</code>.</strong> <em>The tensor product of the fundamental triplet and its conjugate
-decomposes as <code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8}
-\oplus \mathbf{1}</code>, yielding the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> octet and the flavor singlet.</em></p>
+splits canonically as <code class="language-math math-inline">V \otimes V^* = \operatorname{im} c \oplus \ker e</code>,
+the image of coevaluation and the kernel of evaluation, of dimensions <code class="language-math math-inline">1</code>
+and <code class="language-math math-inline">8</code>: the flavor singlet and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> octet.
+That the octet is irreducible, so that the splitting is
+<code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}</code>
+into irreducibles, is the classical decomposition of <code class="language-math math-inline">\mathrm{SU}(3)</code>
+representation theory <span class="cite" data-keys="fulton-harris1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/fulton-harris1991/">Fulton and Harris 1991</a>]</span>, cited and not proved here.</em></p>
+<blockquote>
+<p><strong>Scope.</strong> The machine-checked part is the idempotent algebra of the
+splitting, valid in any <code class="language-math math-inline">k</code>-linear category, together with <code class="language-math math-inline">[3]_q \neq 0</code>
+for real <code class="language-math math-inline">q \neq 0</code> and the count <code class="language-math math-inline">9 = 8 + 1</code>. The dimension
+<code class="language-math math-inline">\dim \ker e = 8</code> (by rank--nullity, since <code class="language-math math-inline">e</code> is onto) and the weight
+table below are the narrative argument of the proof, not formalised.</p>
+</blockquote>
 <p>A meson is a quark--antiquark bound state.  In the flavor
 <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> classification, a quark transforms in the fundamental
 <code class="language-math math-inline">\mathbf{3}</code> and an antiquark in the conjugate <code class="language-math math-inline">\bar{\mathbf{3}}</code>.
@@ -186,6 +201,7 @@ arises from the multi-fibre groupoid or octonionic stabilization.</p>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The meson octet via $\mathbf{3} \otimes \bar{\mathbf{3}}$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</dd>
+<dt>cites</dt><dd>references/fulton-harris1991</dd>
 <dt>leanRef</dt><dd>qou:QOU.Eightfold.MesonOctet.meson_octet_splitting</dd>
 <dt>text</dt><dd>meson-octet-decomposition.md</dd>
 <dt>leanSource</dt><dd>meson-octet-decomposition.lean</dd>

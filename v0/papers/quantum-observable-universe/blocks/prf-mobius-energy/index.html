@@ -111,7 +111,7 @@ the wedge alone; hypothesis (N) of the statement fixes it to be
 <p><em>Conclusion.</em> With Step 1 for the singular term, (R) for the subtraction and
 (N) for the prefactor, the limit of the categorical integrand is
 <code class="language-math math-inline">\tfrac14</code> times the classical integrand plus terms whose integral is
-independent of <code class="language-math math-inline">\varrho</code>. Integrating over <code class="language-math math-inline">S^1 \times S^1</code> gives
+independent of <code class="language-math math-inline">\varrho</code>. Integrating over <code class="language-math math-inline">S^1 \times S^1</code>, and taking the limit <code class="language-math math-inline">q \to 1</code> under the integral, gives
 <code class="language-math math-inline">\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + \text{const}</code>.
 The constant collects the <code class="language-math math-inline">\varrho</code>-independent terms of (R); nothing in the
 argument pins it down, which is why the proposition records only the affine
@@ -127,7 +127,8 @@ at <code class="language-math math-inline">q \neq 1</code> is a separate stateme
 <code class="language-math math-inline">S^1 \times S^1</code>. Under a surreal lift (see
 <a href="../../../../../en/quantum-observable-universe/#app:surreals">appendix on surreal lift</a>), the left-hand side lifts verbatim
 and <code class="language-math math-inline">\lim_{q \to 1}</code> becomes <code class="language-math math-inline">\mathrm{st} \circ \text{eval}_{q = 1 + \varepsilon}</code>;
-the right-hand side remains in <code class="language-math math-inline">\mathbb{R}</code> as an external anchor. <code class="language-math math-inline">\square</code></p>
+the right-hand side remains in <code class="language-math math-inline">\mathbb{R}</code> as an external anchor.</p>
+<p>The Lean declaration <code>QOU.BraidsAndKnots.mobius_energy</code> checks the conclusion step for an integration functional known only through its linearity: from the two kernel reductions, (R) with its constant <code class="language-math math-inline">c</code>, and (N), it rewrites the limiting integrand as <code class="language-math math-inline">\tfrac14</code> times the classical one plus the remainder and concludes <code class="language-math math-inline">\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + c</code> with the same <code class="language-math math-inline">c</code> for every curve. It takes as a further hypothesis that the limit passes under the integral, which the argument above also uses and does not prove. Möbius invariance and the surreal lift are not formalised. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">
 

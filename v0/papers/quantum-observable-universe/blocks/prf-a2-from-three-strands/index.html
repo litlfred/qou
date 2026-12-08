@@ -87,7 +87,9 @@ of <code class="language-math math-inline">S_3</code>. So <code class="language-
 <code class="language-math math-inline">s_i(\alpha_i) = -\alpha_i</code>. The orbit of <code class="language-math math-inline">\{\alpha_1, \alpha_2\}</code> under
 <code class="language-math math-inline">\langle s_1, s_2\rangle</code> is therefore
 <code class="language-math math-inline">\{\pm\alpha_1, \pm\alpha_2, \pm(\alpha_1 + \alpha_2)\}</code>, six roots. Every root
-has squared length <code class="language-math math-inline">2</code>, so the angle <code class="language-math math-inline">\theta</code> between two roots satisfies
+has squared length <code class="language-math math-inline">2</code>, and conversely the integer combinations
+<code class="language-math math-inline">x\alpha_1 + y\alpha_2</code> of squared length <code class="language-math math-inline">2x^2 - 2xy + 2y^2 = 2</code> are exactly
+these six, since the form bounds <code class="language-math math-inline">x^2, y^2 \leq 1</code>. The angle <code class="language-math math-inline">\theta</code> between two roots satisfies
 <code class="language-math math-inline">\cos\theta = \langle \alpha, \beta\rangle / 2 \in \{\pm 1, \pm\tfrac12\}</code>: the
 simple roots meet at <code class="language-math math-inline">120^\circ</code> (<code class="language-math math-inline">a_{12} = -1</code>), and the six roots, ordered
 by angle, are <code class="language-math math-inline">60^\circ</code> apart. The Coxeter number is the order of
@@ -108,9 +110,11 @@ vertices: the six nonzero differences are the roots, a regular hexagon, and
 the three zero differences contribute <code class="language-math math-inline">0</code> three times, of which one is the
 trace (singlet) and two remain in the adjoint, giving multiplicity <code class="language-math math-inline">2</code> at the
 origin.</p>
-<p>The Cartan datum and the identities <code class="language-math math-inline">a_{12} = a_{21} = -1</code> are checked in Lean
-(<code>cartanMatrix_A2</code>, <code>cartan_A2_offdiag</code>, <code>serre_exponent_A2</code>,
-<code>root_angle_ratio_A2</code>). The labelling of irreducibles by dominant weights belongs to the
+<p>The Lean check (<code>a2_from_three_strands</code>) covers the matrix model of the
+relations in (1) (<code>hecke_braid_model</code>), the Cartan entries in (2), the
+characterisation of the roots by norm in (3) (<code>roots_A2</code>) and the
+<code class="language-math math-inline">q</code>-integer identities in (4) (<code>quantum_killing_A2</code>); the cosine formula, the
+angles and the weight coordinates are the standard Lie theory used above. The labelling of irreducibles by dominant weights belongs to the
 Schur--Weyl partner <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code>, whose weights are the ones computed
 above; the irreducibles of <code class="language-math math-inline">H_3(q)</code> itself are labelled by the three partitions
 of <code class="language-math math-inline">3</code>. <code class="language-math math-inline">\square</code></p>

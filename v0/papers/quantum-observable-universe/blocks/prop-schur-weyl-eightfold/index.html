@@ -27,6 +27,11 @@
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/fulton1997",
+    "references/gunaydin-gursey1973"
+  ],
   "leanRef": "qou:RowCapObstruction.weyl_dim_alt_eq_zero_iff",
   "text": "schur-weyl-eightfold.md",
   "provenance": "authored"
@@ -66,9 +71,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proposition</span> <strong>Eightfold-way multiplets via quantum Schur--Weyl duality.</strong> <em>The eightfold-way multiplets --- decuplet (<code class="language-math math-inline">\mathbf{10}</code>), octet
 (<code class="language-math math-inline">\mathbf{8}</code>), and singlet (<code class="language-math math-inline">\mathbf{1}</code>) --- are the quantum
 Schur--Weyl partners of the Hecke algebra <code class="language-math math-inline">H_3(q)</code> acting on
-<code class="language-math math-inline">V^{\otimes 3}</code>.</em></p>
+<code class="language-math math-inline">V^{\otimes 3}</code>, conditional on <code class="language-math math-inline">\dim V = 3</code>, on quantum Schur--Weyl
+duality <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span> and on the hook-content dimension formula
+<span class="cite" data-keys="fulton1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/fulton1997/">Fulton 1997</a>]</span>, both cited.  What is proved is the row-cap arithmetic:
+the alternating channel <code class="language-math math-inline">\dim V_{(1^3)} = \binom{N}{3}</code> vanishes if and
+only if <code class="language-math math-inline">N &#x3C; 3</code>, and the channel sums close at <code class="language-math math-inline">N = 2</code> and <code class="language-math math-inline">N = 3</code>.</em></p>
 <p>By <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur--Weyl duality</a>
-<span class="cite" data-keys="jimbo1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{gl}_N)</code> and <code class="language-math math-inline">H_n(q)</code> are mutual
+<span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{gl}_N)</code> and <code class="language-math math-inline">H_n(q)</code> are mutual
 centralizers on <code class="language-math math-inline">V^{\otimes n}</code>, which splits over the partitions of <code class="language-math math-inline">n</code>
 with at most <code class="language-math math-inline">N</code> rows.
 At <code class="language-math math-inline">n = 3</code> (three-strand braiding) and <code class="language-math math-inline">N = 3</code> (three-dimensional
@@ -203,8 +212,8 @@ so the icosahedral triple <code class="language-math math-inline">T_1</code> ---
 <code class="language-math math-inline">A_5 \subset \mathrm{SO}(3)</code>, hence real --- fails
 , while the octonionic <code class="language-math math-inline">\mathbf{3}</code> of the decomposition
 <code class="language-math math-inline">\mathrm{Im}(\mathbb{O}) \cong \mathbb{R} \oplus \mathbb{C}^3</code>
-<span class="cite" data-keys="gunaydin-gursey1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span> <strong>passes</strong>.  That the Günaydin--Gürsey triple is
-complex type is now proved rather than cited: on the colour triplet
+<span class="cite" data-keys="gunaydin-gursey1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gunaydin-gursey1973/">Günaydin and Gürsey 1973</a>]</span> <strong>passes</strong>.  That the Günaydin--Gürsey triple is
+complex type is proved (<a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">Proposition</a>): on the colour triplet
 <code class="language-math math-inline">(\mathbb{Q}^6, J_6)</code> with the stabilizer <code class="language-math math-inline">\mathfrak{su}(3) \subset
 \mathrm{Der}(\mathbb{O})</code> acting, every <code class="language-math math-inline">J_6</code>-compatible invariant bilinear
 form vanishes, so <code class="language-math math-inline">\mathrm{Sym}^2(\mathbf{3})</code> has no singlet and
@@ -225,6 +234,7 @@ remains open.</p>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Eightfold-way multiplets via quantum Schur--Weyl duality</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/fulton1997</li><li>references/gunaydin-gursey1973</li></ul></dd>
 <dt>leanRef</dt><dd>qou:RowCapObstruction.weyl_dim_alt_eq_zero_iff</dd>
 <dt>text</dt><dd>schur-weyl-eightfold.md</dd>
 <dt>provenance</dt><dd>authored</dd>
