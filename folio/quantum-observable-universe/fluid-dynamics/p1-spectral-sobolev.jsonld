@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-q-spectral-sobolev",
+  "@id": "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:q-spectral-sobolev",
-  "kind": "proposition",
+  "label": "conj:q-spectral-sobolev",
+  "kind": "conjecture",
   "title": "Spectral theory and Sobolev embedding for the $q$-Laplacian on $\\Omega^1(A)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",

@@ -2482,11 +2482,11 @@
     "rem:planck-reynolds": {
       "derived": [],
       "declared": [
-        "prop:discrete-vortex-spectrum",
+        "conj:discrete-vortex-spectrum",
         "rem:vortex-intensity-modes"
       ],
       "effective": [
-        "prop:discrete-vortex-spectrum",
+        "conj:discrete-vortex-spectrum",
         "rem:vortex-intensity-modes"
       ]
     },

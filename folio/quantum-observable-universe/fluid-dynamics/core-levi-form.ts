@@ -16,7 +16,7 @@ export default proposition({
     "integrability",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration core_levi_form proves the pointwise algebraic identities over a commutative ring for vectors in $R^3$ (the rank-one form on $\\xi^\\perp$ and the rescaling $f\\xi\\cdot(fC + g\\times\\xi) = f^2\\,\\xi\\cdot C$); the statements about the differential form $\\varTheta = f\\xi^\\flat$, $\\ker\\varTheta$ and $\\varTheta\\wedge d\\varTheta$ on the flow domain are not formalised." },
+    { kind: "caveat", date: "2026-12-08", body: "The statement is the two pointwise identities (a), (b), proved by `core_levi_form` over a commutative ring for vectors in $R^3$ (from `levi_restriction_rank_one` and `helicity_rescale`). The differential-form identities ($d\\xi^\\flat(v,w) = \\mathrm{curl}\\,\\xi\\cdot(v\\times w)$, $\\xi^\\flat\\wedge d\\xi^\\flat = (\\xi\\cdot\\mathrm{curl}\\,\\xi)\\,\\mathrm{vol}$, the product rule for curl) are cited inputs in the remark, not formalised; the contact criterion, the rank-one Levi datum and the contact locus are drawn from them there." },
     {
       kind: "note",
       date: "2026-10-13",
