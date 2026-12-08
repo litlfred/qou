@@ -4004,6 +4004,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "schappi2011" },
   { id: "lawvere1979" },
   { id: "theophrastus-fhsg1992" },
+  // 2026-12-08: Gelfand-Tsetlin / Cherednik Jucys-Murphy 4-row Wigner SU(4) cusp & Saito alpha-cluster Pauli OCM (bean qou-5p3j).
+  { id: "gelfand-tsetlin1950" },
+  { id: "cherednik1992" },
+  { id: "saito1969" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
