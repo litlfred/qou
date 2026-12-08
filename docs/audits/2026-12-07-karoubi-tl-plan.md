@@ -129,3 +129,18 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   `isUnit_qint_succ`); an `example` builds `fusionIso` at `δ = 5/2` for every `n`.
 
 **Not proved.** `capObj ≅ p_{n−1}` across strand counts (needs M4); anything in M4–M10.
+
+## 4. Progress on the separate Karoubi PR (issue #13190)
+
+- **M4a: done.** `HeckeTemperleyLieb/TLRectDiagrams.lean`: `id_comp_diag`, `comp_id_diag` (the
+  identity law for every strand count, previously only below 5), generator stackings, cup/cap
+  relations. `HeckeTemperleyLieb/TLRectCategory.lean`: `TLCat K δ` with `Category`,
+  `Preadditive`, `Linear K`; `dg_comp`.
+- **M4c: half done.** `toEnd : TLFin K δ n →ₐ[K] End (n+1)` (eᵢ ↦ Uᵢ), with cup/cap
+  intertwining (`toEnd_comp_cupH`, `toEnd_comp_capH`, `cupH_capH`, `capH_cupH`). Bijectivity is
+  not proved: it needs a diagram normal form (every planar diagram a product of the Uᵢ).
+- **M5: done (non-monoidal form).** `HeckeTemperleyLieb/KaroubiTLFusion.lean`: `capIsoJW`
+  (s_{m+1} on m+3 strands ≅ p_m on m+1 strands) and `fusionIsoRect`
+  (ι(p_{m+1}) ≅ p_{m+2} ⊞ p_m in Karoubi(TLCat)), with ι(p_n) standing for p₁ ⊗ p_n until M4b.
+  Non-vacuity over ℚ at δ = 5/2.
+- All: standard axioms only, strangler clean. Open: M4b (monoidal), M4c bijectivity, M6 to M10.
