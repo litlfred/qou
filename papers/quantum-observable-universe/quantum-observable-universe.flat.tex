@@ -330,7 +330,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/111b16e67a2d20a729b1f24ba0fc27e321ac41e1}{\texttt{111b16e67}})}
+\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/64c1332e1ca6da0e55eb0d6a2a02a7b035769d3f}{\texttt{64c1332e1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -349,7 +349,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/111b16e67a2d20a729b1f24ba0fc27e321ac41e1}{\texttt{111b16e67}})}
+{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/64c1332e1ca6da0e55eb0d6a2a02a7b035769d3f}{\texttt{64c1332e1}})}
 \end{center}
 
 \vspace{0.8em}
@@ -35708,7 +35708,83 @@ coefficients, the term identity follows; the existence of $R$ for the binding
 $G$ is the conjectural input (carried as a hypothesis). $\qquad\blacksquare$
 \end{proof}
 
-\phantomsection\label{rem:bond-order-eq-jet-degree-context}\phantomsection\label{rem:bond-order-eq-jet-degree-sketch}\begin{proposition}[{$\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ is a DT/3d-index Euler characteristic with geometric chirality}]
+\begin{proposition}[{Algebraic rational-solution and differential-telescoping obstructions for first-order q-difference towers}]
+  \label{prop:q-difference-rational-obstruction-and-hypertranscendence}
+  \blockannot[compiled]{prop:q-difference-rational-obstruction-and-hypertranscendence}{QOU.Core.QDifferenceHypertranscendence.q_difference_rational_obstruction_and_hypertranscendence}{quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence.md}
+  \uses{prop:binding-genfun-qdifference}
+Let $R$ be an integral domain, let $\sigma_q : R[X] \to R[X]$ denote the polynomial $q$-dilation $(\sigma_q P)(X) = P(q X)$ for $q \in R$, and let $\theta : R[X] \to R[X]$ denote the logarithmic Euler derivation $(\theta P)(X) = X P'(X)$, which commutes identically with $\sigma_q$. Following the algebraic difference-equation obstructions of Hendriks and Singer \cite{hendriks-singer1999} and the parameterized differential-difference telescoping criteria of Hardouin and Singer \cite{hardouin-singer2008}:
+
+\begin{enumerate}
+  \item \textbf{Homogeneous degree-valuation and cyclic-exponent obstruction.} If $q \neq 0$, then any cleared homogeneous first-order relation $A(X) P(q X) Q(X) = B(X) P(X) Q(q X)$ among non-zero polynomials $A, B, P, Q \in R[X]$ satisfies $\deg A = \deg B$ and $\operatorname{lc}(A)\,q^{\deg P} =\allowbreak{} \operatorname{lc}(B)\,q^{\deg Q}$. In particular, for every integer $m \ge 1$ and every pair of non-zero polynomials $P, Q \in R[X]$,
+\[
+P(X)\,Q(q X) \;\neq\; (1 - X)^m\,P(q X)\,Q(X)
+\qquad\text{and}\qquad
+P(q X)\,Q(X) \;\neq\; (1 - X)^m\,P(X)\,Q(q X),
+\]
+so neither Euler's $q$-exponential equation $E_q(w) = (1 - w) E_q(q w)$ nor Jackson's $q$-Gamma functional equation $G_q(q a) = (1 - a) G_q(a)$ admits a non-zero rational solution ($m = 1$) or an $m$-th root of a rational function over the fraction field of $R[X]$.
+  \item \textbf{Inhomogeneous pole-orbit dispersion obstruction.} Let $u \in R^\times$ be a non-torsion unit, meaning $u^n \neq 1$ for every integer $n \ge 1$. For every polynomial pair $P, Q \in R[X]$ with $Q \neq 0$,
+\[
+(1 - X)\bigl(P(X)\,Q(u X) - P(u X)\,Q(X)\bigr) \;\neq\; X\,Q(X)\,Q(u X),
+\]
+and, setting $N_\theta(P, Q) = X (P' Q - P Q')$ so that $\theta(P / Q) =\allowbreak{} N_\theta(P, Q) / Q^2$,
+\[
+(1 - X)\bigl(N_\theta(P, Q)(X)\,Q(u X)^2 - N_\theta(P, Q)(u X)\,Q(X)^2\bigr) \;\neq\; X\,Q(X)^2\,Q(u X)^2.
+\]
+Consequently neither the quantum-logarithm inhomogeneous $q$-difference equation $L_{1,q}(w) -\allowbreak{} L_{1,q}(u w) =\allowbreak{} w / (1 -\allowbreak{} w)$ nor the $\theta$-image of the quantum-dilogarithm relation $\mathrm{Li}_{2,q}(w) -\allowbreak{} \mathrm{Li}_{2,q}(u w) =\allowbreak{} -\log(1 -\allowbreak{} w)$ admits a rational solution.
+  \item \textbf{All-order differential-telescoping obstruction.} Define the Eulerian numerator sequence $N_0(X) = X$ and $N_{j+1}(X) =\allowbreak{} X(1 -\allowbreak{} X) N_j'(X) +\allowbreak{} (j +\allowbreak{} 1) X N_j(X)$ in $R[X]$, so that $\theta^j(X / (1 -\allowbreak{} X)) =\allowbreak{} N_j(X) / (1 -\allowbreak{} X)^{j+1}$ with $N_j(1) = j!$. For any characteristic-zero integral domain $R$, any non-torsion unit $u \in R^\times$, any order $r \ge 0$, and any coefficients $c_0, \dots, c_r \in R$ with $c_r \neq 0$, set
+\[
+C_L(X) \;=\; \sum_{j=0}^{r} c_j\,(1 - X)^{r - j}\,N_j(X),
+\qquad
+C_L(1) \;=\; c_r\,r! \;\neq\; 0.
+\]
+Then for every polynomial pair $P, Q \in R[X]$ with $Q \neq 0$,
+\[
+(1 - X)^{r+1}\bigl(P(X)\,Q(u X) - P(u X)\,Q(X)\bigr) \;\neq\; C_L(X)\,Q(X)\,Q(u X),
+\]
+excluding any rational telescoping $(1 -\allowbreak{} \sigma_u)(P / Q) =\allowbreak{} \sum_{j=0}^r c_j\,\theta^j(X / (1 -\allowbreak{} X))$.
+  \item \textbf{Transcendence on located rational cuts.} Let $q \in \mathbb{Q}$ satisfy $0 < q < 1$, and let $P, Q \in \mathbb{Q}[X]$ satisfy $Q \neq 0$. Across non-pole rational arguments $Q(w) \neq 0$, the constant-sequence cut of $P(w)/Q(w)$ cannot agree (\texttt{Agree}) with:
+\begin{itemize}
+  \item any stage family $E : \mathbb{Q} \to\allowbreak{} \mathbb{N} \to\allowbreak{} \mathbb{Q}$ on $\vert w\vert  < 1 - q$ satisfying Euler's cut relation $E(w) \sim (1 - w) E(q w)$ that does not agree with $0$ on negative arguments $w \in (-(1 - q), 0)$;
+  \item any stage family $G : \mathbb{Q} \to\allowbreak{} \mathbb{N} \to\allowbreak{} \mathbb{Q}$ on $0 \le a \le q$ satisfying Jackson's cut relation $G(q a) \sim (1 - a) G(a)$ and the normalization $G(q) \sim 1$; or
+  \item the located quantum-logarithm stage sequence $L_{1,q}^{(n)}(w) =\allowbreak{} \sum_{k=0}^{n-1} w^{k+1}/(1 -\allowbreak{} q^{k+1})$ on the open disc $\vert w\vert  < 1$.
+\end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof of algebraic rational-solution and differential-telescoping obstructions for first-order q-difference towers}]
+  \label{prf:q-difference-rational-obstruction-and-hypertranscendence}
+  \blockannot[drafted]{prf:q-difference-rational-obstruction-and-hypertranscendence}{}{quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence-proof.md}
+  \uses{prop:q-difference-rational-obstruction-and-hypertranscendence}
+\textbf{Proof.} Over an integral domain $R$, the dilation $(\sigma_q P)(X) = P(q X)$ acts on monomials by $\sigma_q(a X^k) = a q^k X^k$. Whenever $q \neq 0$, a non-zero polynomial $P \in R[X]$ of degree $p$ therefore maps to a non-zero polynomial $\sigma_q P$ of degree $p$ with leading coefficient $q^p \operatorname{lc}(P)$.
+
+For clause (1), comparing degrees and leading coefficients on both sides of $A(X) P(q X) Q(X) = B(X) P(X) Q(q X)$ for non-zero $A, B, P, Q \in R[X]$ yields $\deg A +\allowbreak{} \deg P +\allowbreak{} \deg Q =\allowbreak{} \deg B +\allowbreak{} \deg P +\allowbreak{} \deg Q$, hence $\deg A = \deg B$, together with $\operatorname{lc}(A)\,q^{\deg P}\,\operatorname{lc}(P)\,\operatorname{lc}(Q) =\allowbreak{} \operatorname{lc}(B)\,\operatorname{lc}(P)\,q^{\deg Q}\,\operatorname{lc}(Q)$. Canceling $\operatorname{lc}(P)\,\operatorname{lc}(Q) \neq\allowbreak{} 0$ in the integral domain $R$ gives $\operatorname{lc}(A)\,q^{\deg P} =\allowbreak{} \operatorname{lc}(B)\,q^{\deg Q}$. Taking $A(X) = (1 - X)^m$ of degree $m \ge 1$ and $B(X) = 1$ of degree $0$ (or vice versa) produces the contradiction $m = 0$.
+
+For clauses (2) and (3), let $u \in R^\times$ satisfy $u^n \neq 1$ for all $n \ge 1$. The orbit map $\mathbb{Z} \to R$, $k \mapsto u^k$, is injective: if $u^a = u^b$ with $a < b$, writing $b = a + d$ with $d \ge 1$ gives $u^a = u^a u^d$ in $R^\times$, hence $u^d = 1$, a contradiction. Fix an integer $d \ge 1$ and a polynomial $C_{\mathrm{num}} \in R[X]$ with $C_{\mathrm{num}}(1) \neq 0$, and suppose for contradiction that some pair $(P, Q) \in R[X]^2$ with $Q \neq 0$ satisfies
+
+\[
+(1 - X)^d\bigl(P(X)\,Q(u X) - P(u X)\,Q(X)\bigr) \;=\; C_{\mathrm{num}}(X)\,Q(X)\,Q(u X).
+\]
+
+Choose such a pair minimizing $\deg Q$. If $P(r) = Q(r) = 0$ for some $r \in R$, division by the monic linear factor $X - r$ gives $P(X) = (X - r) P_1(X)$ and $Q(X) = (X - r) Q_1(X)$ with $Q_1 \neq 0$ and $\deg Q_1 < \deg Q$. Applying $\sigma_u$ factors out $(X - r)(u X - r) \neq 0$ from both sides of the cleared relation, contradicting the minimality of $\deg Q$. Hence $P(r) \neq 0$ at every root $r \in R$ of $Q$.
+
+Evaluating the cleared relation at $X = 1$ annihilates the left-hand side because $d \ge 1$, leaving $0 = C_{\mathrm{num}}(1)\,Q(1)\,Q(u)$. Since $C_{\mathrm{num}}(1) \neq 0$, either $Q(1) = 0$ or $Q(u) = 0$. Because $Q \neq 0$ has at most $\deg Q$ roots in the integral domain $R$ and $k \mapsto u^k$ is injective, the exponent set $S =\allowbreak{} \{k \in \mathbb{Z} : Q(u^k) =\allowbreak{} 0\}$ is finite and non-empty (containing $0$ or $1$). Let $k_{\max} = \max S$ and $k_{\min} = \min S$, so $k_{\min} \le k_{\max}$. At $X = u^{k_{\max}}$, the root condition $Q(u^{k_{\max}}) = 0$ together with $P(u^{k_{\max}}) \neq 0$ and $Q(u^{k_{\max}+1}) \neq 0$ reduces the evaluated relation to
+
+\[
+(1 - u^{k_{\max}})^d\,P(u^{k_{\max}})\,Q(u^{k_{\max}+1}) \;=\; 0,
+\]
+forcing $u^{k_{\max}} = 1 = u^0$ and hence $k_{\max} = 0$ by orbit injectivity. At $X = u^{k_{\min}-1}$, the shifted root condition $Q(u^{k_{\min}}) = 0$ together with $P(u^{k_{\min}}) \neq 0$ and $Q(u^{k_{\min}-1}) \neq 0$ reduces the evaluated relation to
+
+\[
+-(1 - u^{k_{\min}-1})^d\,P(u^{k_{\min}})\,Q(u^{k_{\min}-1}) \;=\; 0,
+\]
+forcing $u^{k_{\min}-1} = 1 = u^0$ and hence $k_{\min} = 1$. Combining the two bounds yields $1 = k_{\min} \le k_{\max} = 0$, which is impossible.
+
+Specializing $d = 1$ and $C_{\mathrm{num}}(X) = X$ (for which $C_{\mathrm{num}}(1) = 1 \neq 0$) establishes the first statement of clause (2), and applying the same specialization to the pair $(N_\theta(P, Q), Q^2)$ with $Q^2 \neq 0$ establishes the second. For clause (3), the quotient rule for $\theta = X \partial_X$ gives $N_\theta(N_j, (1 -\allowbreak{} X)^{j+1}) =\allowbreak{} (1 -\allowbreak{} X)^j N_{j+1}$, and induction on $j$ evaluates $N_j(1) = j!$. In $C_L(X) =\allowbreak{} \sum_{j=0}^r c_j (1 -\allowbreak{} X)^{r - j} N_j(X)$, every term with $j < r$ vanishes at $X = 1$, leaving $C_L(1) = c_r \, r! \neq 0$ in characteristic zero whenever $c_r \neq 0$; the pole-orbit collapse with $d = r + 1 \ge 1$ and $C_{\mathrm{num}} = C_L$ then rules out any rational solution.
+
+For clause (4), fix $q \in \mathbb{Q}$ with $0 < q < 1$ (so $q^n < 1$ for every $n \ge 1$, making $q \in \mathbb{Q}^\times$ non-torsion) and suppose $P, Q \in \mathbb{Q}[X]$ with $Q \neq 0$ agree on cuts with one of the three stage families. On the quantum-logarithm disc $\vert w\vert  < 1$, the stage identity $(1 -\allowbreak{} w)(L_{1,q}^{(n)}(w) -\allowbreak{} L_{1,q}^{(n)}(q w)) =\allowbreak{} w -\allowbreak{} w^{n+1}$ implies $L_{1,q}(w) \sim\allowbreak{} L_{1,q}(q w) +\allowbreak{} w / (1 -\allowbreak{} w)$ as located cuts because $\vert w\vert ^{n+1}/(1 - w) \to 0$. Along any geometric test sequence $w_m = c\,q^{m+2}$ ($c \neq 0$, with $c = -(1 - q)/2$ in the Euler case and $c = 1$ in the $q$-Gamma and quantum-logarithm cases), the points $w_m$ are pairwise distinct and lie inside the respective rational patch together with $q w_m$. Let $B(X) = Q(X) Q(q X) \neq 0$ and let $D(X)$ denote the corresponding cleared difference residual ($P(X) Q(q X) - (1 - X) P(q X) Q(X)$, $P(q X) Q(X) - (1 - X) P(X) Q(q X)$, or $(1 -\allowbreak{} X)(P(X) Q(q X) -\allowbreak{} P(q X) Q(X)) -\allowbreak{} X Q(X) Q(q X)$). At every $m \ge 0$, either $B(w_m) = 0$ or cut transitivity equates the two constant limits and forces $D(w_m) = 0$; hence $(B D)(w_m) = 0$ for all $m \ge 0$. Because a non-zero polynomial over $\mathbb{Q}$ has finitely many roots, $B D = 0$, and $B \neq 0$ forces $D = 0$. In the inhomogeneous case this immediately contradicts clause (2). In the Euler and $q$-Gamma cases clause (1) forces $P = 0$; choosing $m \ge 0$ with $Q(w_m) \neq 0$ then forces the stage family at $w_m$ to agree with $0$, contradicting negative-argument non-vanishing for $E$ and contradicting $G(q^{m+2}) \sim\allowbreak{} \prod_{j=1}^{m+1} (1 -\allowbreak{} q^j) >\allowbreak{} 0$ (derived inductively from $G(q) \sim 1$ and $G(q a) \sim (1 - a) G(a)$) for $G$. $\qquad\blacksquare$
+\end{proof}
+
+\phantomsection\label{rem:q-difference-hypertranscendence-galois-remark}\phantomsection\label{rem:bond-order-eq-jet-degree-context}\phantomsection\label{rem:bond-order-eq-jet-degree-sketch}\begin{proposition}[{$\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ is a DT/3d-index Euler characteristic with geometric chirality}]
   \label{prop:delta-lambda-dt-index-unification}
   \blockannot[compiled]{prop:delta-lambda-dt-index-unification}{QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional}{quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification.md}
 \emph{Let $\lambda$ be a partition, written as a weakly decreasing list, with
@@ -60394,7 +60470,65 @@ The squared triangle coefficients and the q-Racah sum are built from quantum fac
 For the framing, $q^2 / q^{-2} = q^4$, and the same computation at $q^{-1}$ gives $q^{-4} = (q^4)^{-1}$. If $q > 1$ then $q^4 > 1 > q^{-4}$, so the two ratios differ.
 \end{proof}
 
-\phantomsection\label{rem:tetrahedron-mirror-invariance}\section{Varying Euler Characteristic, Mirror Bundle, and Geometric Universality}
+\phantomsection\label{rem:tetrahedron-mirror-invariance}\begin{proposition}[{Level-$3A$ two-row $[3A - k, k]$ Casimir parabola, ballot completeness, writhe scaling, and $\Lambda_{\mathrm{FCC}}$ Pauli kinetic symmetry slope}]
+  \label{prop:level-3a-two-row-isobaric-parabola}
+  \blockannot[compiled]{prop:level-3a-two-row-isobaric-parabola}{QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package}{quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola.md}
+  \uses{prop:branching-qvalue-factorization, def:skein-binding-lagrangian, prop:beta-stability}
+Let $R$ be a commutative ring. For a composite nucleus of mass number $A = Z + N_n$ carried on $3A$ quark strands under two-row $\mathrm{SU}(2)$ Schur--Weyl duality [@wigner1937; @ram1997], index each two-row Young diagram $\lambda_k = [3A - k, k]$ ($0 \le k \le \lfloor 3A / 2 \rfloor$) by its second-row box count $k$ and isospin $T$ via $2k = 3A - 2T$. Write $2 c_{\mathrm{row}}(N, k) =\allowbreak{} (N -\allowbreak{} k)(N -\allowbreak{} k -\allowbreak{} 1) +\allowbreak{} k(k -\allowbreak{} 3)$ for twice the content sum $\sum_{(r, s) \in [N - k, k]} (s -\allowbreak{} r)$ [@murphy1992], $2 c_{\mathrm{ferm}}(N, k) =\allowbreak{} -2 c_{\mathrm{row}}(N, k)$ for the conjugate antisymmetric content sum, and $d(N, k) =\allowbreak{} \binom{N}{k} -\allowbreak{} \binom{N}{k - 1}$ (with $\binom{N}{-1} = 0$) for the ballot multiplicity of $[N - k, k]$.
+
+\begin{enumerate}
+  \item (Exact $[3A - k, k]$ Casimir difference and Wigner cusp curvature.) \emph{Whenever $2k = 3A - 2T$ and $2k_0 = 3A - 2T_0$ in $R$, the cleared conjugate content shift satisfies}
+\[
+  2\bigl(2 c_{\mathrm{ferm}}(3A, k) - 2 c_{\mathrm{ferm}}(3A, k_0)\bigr)
+  = -4\,T(T + 1) + 4\,T_0(T_0 + 1),
+\]
+\emph{giving $c_{\mathrm{ferm}}(\lambda_T) -\allowbreak{} c_{\mathrm{ferm}}(\lambda_0) =\allowbreak{} -T(T +\allowbreak{} 1)$ relative to the balanced singlet $\lambda_0 = [M, M]$ at even $3A = 2M$ ($k = M - T$), and $c_{\mathrm{ferm}}(\lambda_T) -\allowbreak{} c_{\mathrm{ferm}}(\lambda_{1/2}) =\allowbreak{} -T(T +\allowbreak{} 1) +\allowbreak{} \tfrac{3}{4}$ relative to the minimal doublet $\lambda_{1/2} = [M + 1, M]$ at odd $3A = 2M + 1$. On the lowest block $2T = \lvert d \rvert$ with neutron excess $d = N_n - Z \in \mathbb{Z}$, $-4\,T(T +\allowbreak{} 1) =\allowbreak{} -d^2 -\allowbreak{} 2\lvert d \rvert$; across adjacent isobars $(d - 2, d, d + 2)$ the discrete second difference equals $-8$ ($\Delta^2[-T(T + 1)] = -2$) for all $\lvert d \rvert \ge 2$ and doubles to $-16$ ($\Delta^2[-T(T + 1)] = -4$) at self-conjugate $d = 0$.}
+  \item (Two-row active block count and Schur--Weyl state-space completeness.) \emph{For every strand count $N \in \mathbb{N}$, the $\lfloor N / 2 \rfloor + 1$ two-row diagrams $[N - k, k]$ satisfy the integer partition of unity}
+\[
+  \sum_{k = 0}^{\lfloor N / 2 \rfloor} (N - 2k + 1)\,d(N, k) = 2^N.
+\]
+\emph{At mass number $A$, the two-row quotient activates $\lfloor 3A / 2 \rfloor + 1$ blocks (in particular, $19$ blocks exhausting $2^{36}$ states at $A = 12$).}
+  \item (Writhe-over-$3A(3A - 1)$ scaling and Casimir--multiplicity unification.) \emph{Over any characteristic-zero integral domain $R$, cancelling $2$ in the writhe-weighted conjugate content shift gives $e\bigl(2 c_{\mathrm{ferm}}(3A, k) -\allowbreak{} 2 c_{\mathrm{ferm}}(3A, k_0)\bigr) =\allowbreak{} -2e\bigl(T(T +\allowbreak{} 1) -\allowbreak{} T_0(T_0 +\allowbreak{} 1)\bigr)$, and for every invertible unit $u \in R^\times$ (specializing to the $3A(3A - 1)$ letter count of the full Murphy twist whenever $3A(3A - 1) \in R^\times$),}
+\[
+  u^{-1} e\bigl(2 c_{\mathrm{ferm}}(3A, k) - 2 c_{\mathrm{ferm}}(3A, k_0)\bigr)
+  = -\bigl(2e\,u^{-1}\bigr)\bigl(T(T + 1) - T_0(T_0 + 1)\bigr).
+\]
+\emph{Over any strict linearly ordered commutative ring with $A \ge 2$, the denominator satisfies $0 < 3A(3A - 1)$ and the cleared writhe bounds $2 \cdot 0 = 0$ at $e = 0$, $3A(3A -\allowbreak{} 1) \le\allowbreak{} 9A \cdot 2(A -\allowbreak{} 1) <\allowbreak{} 2 \cdot 3A(3A -\allowbreak{} 1)$ at $e = A - 1$ (clearing $\frac{1}{9A} \le\allowbreak{} \frac{2(A - 1)}{3A(3A - 1)} <\allowbreak{} \frac{2}{9A}$), $4 \cdot 3A(3A - 1) < 3A \cdot 2(6A)$ at $e = 6A$ (clearing $\frac{4}{3A} <\allowbreak{} \frac{12A}{3A(3A - 1)}$), and $2e = 2 \cdot 3A(3A - 1)$ at $e = 3A(3A - 1)$. Moreover, whenever $2T = d$ in a commutative ring $R$,}
+\[
+  2\bigl(2\,T(T + 1)\bigr) = d^2 + 2d
+  \qquad\text{and}\qquad
+  6A\bigl(2\,T(T + 1)\bigr) - 3A\,d^2 = 6A\,d,
+\]
+\emph{clearing $\frac{2\,T(T + 1)}{3A} =\allowbreak{} \frac{(N_{n} - Z)^{2}}{6A} +\allowbreak{} \frac{\lvert N_{n} - Z \rvert}{3A}$ and matching the Gaussian binomial-multiplicity curvature $\frac{(N_n - Z)^2}{6A}$ up to the linear Wigner cusp $\frac{\lvert N_n - Z \rvert}{3A}$.}
+  \item ($\Lambda_{\mathrm{FCC}}$ parity four-colouring, tetrahedral $L^1$ shells, and Weyl kinetic symmetry slope.) \emph{On the face-centered cubic sublattice $\Lambda_{\mathrm{FCC}} =\allowbreak{} \{(x, y, z) \in \mathbb{Z}^3 : x +\allowbreak{} y +\allowbreak{} z \equiv\allowbreak{} 0 \pmod 2\}$ [@wigner1937; @cook-dallacasa1987], coordinate reduction modulo $2$ maps $\Lambda_{\mathrm{FCC}}$ onto the four even-parity cosets $\{(0, 0, 0), (1, 1, 0), (0, 1, 1), (1, 0, 1)\}$ indexing $(p_\uparrow, p_\downarrow, n_\uparrow, n_\downarrow)$ at index $[\mathbb{Z}^3 : \Lambda_{\mathrm{FCC}}] =\allowbreak{} 2$, and assigns distinct cosets to every nearest-neighbour pair $(u_x -\allowbreak{} w_x)^2 +\allowbreak{} (u_y -\allowbreak{} w_y)^2 +\allowbreak{} (u_z -\allowbreak{} w_z)^2 =\allowbreak{} 2$. Across tetrahedral $L^1$ shells $k = 0, \dots, N$, the spin-doubled cumulative capacity satisfies}
+\[
+  3 \sum_{k = 0}^{N} (k + 1)(k + 2) = (N + 1)(N + 2)(N + 3),
+\]
+\emph{taking values $\{2, 8, 20, 40, 70, 112, 168\}$ for $N = 0, \dots, 6$. Whenever $4 u_F^3 = 3\pi_{\mathrm{sq}}$, $2 m_p \varepsilon_F = (u_F m_\pi)^2$, and $3 a_{\mathrm{sym}}^{\mathrm{kin}} =\allowbreak{} \varepsilon_F$ in $R$, the cleared kinetic symmetry slope satisfies $16\,(6 a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 =\allowbreak{} (3\pi_{\mathrm{sq}})^2 m_\pi^6$ (and $384\,(a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 =\allowbreak{} \pi_{\mathrm{sq}}^2 m_\pi^6$ over any characteristic-zero integral domain), restoring cleared isobaric mass curvature $M_{\mathrm{clr}}(Z +\allowbreak{} 1) -\allowbreak{} 2 M_{\mathrm{clr}}(Z) +\allowbreak{} M_{\mathrm{clr}}(Z -\allowbreak{} 1) =\allowbreak{} 2A\,c_{\mathrm{EM}} +\allowbreak{} 8(a_{\mathrm{sym}}^{\mathrm{pot}} +\allowbreak{} a_{\mathrm{sym}}^{\mathrm{kin}})$.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Content-sum elimination, Abel binomial summation, parity four-colouring, and cleared Weyl Fermi cube identities}]
+  \label{prf:level-3a-two-row-isobaric-parabola}
+  \blockannot[compiled]{prf:level-3a-two-row-isobaric-parabola}{QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package}{quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola-proof.md}
+  \uses{prop:level-3a-two-row-isobaric-parabola, prop:branching-qvalue-factorization}
+For Item 1, summing the cell contents $s - r$ across row $0$ ($0 \le s < N - k$) and row $1$ ($0 \le s < k$) of $[N - k, k]$ gives $2 \sum_{(r, s) \in [N - k, k]} (s -\allowbreak{} r) =\allowbreak{} (N -\allowbreak{} k)(N -\allowbreak{} k -\allowbreak{} 1) +\allowbreak{} k(k -\allowbreak{} 3) =\allowbreak{} N^2 -\allowbreak{} N +\allowbreak{} 2k^2 -\allowbreak{} 2(N +\allowbreak{} 1)k$. Doubling $2 c_{\mathrm{ferm}}(3A, k) =\allowbreak{} -2 c_{\mathrm{row}}(3A, k)$ yields $-18A^2 + 6A - (2k)^2 + (6A + 2)(2k)$; substituting $2k = 3A - 2T$ and $2k_0 = 3A - 2T_0$ cancels the $A^2$ and linear $A$ terms identically in $R$, leaving $-4\,T(T + 1) + 4\,T_0(T_0 + 1)$. Specializing to $3A = 2M$ with $k = M - T$ gives $-2\,T(T + 1)$ without clearing denominators, while $3A = 2M + 1$ with $k = M - m$ ($2T = 2m + 1$) gives $-2m(m +\allowbreak{} 2) =\allowbreak{} -\tfrac{1}{2}((2m +\allowbreak{} 1)(2m +\allowbreak{} 3) -\allowbreak{} 3)$. Writing $2T = \lvert d \rvert$ yields $-4\,T(T +\allowbreak{} 1) =\allowbreak{} -\lvert d \rvert(\lvert d \rvert +\allowbreak{} 2) =\allowbreak{} -d^2 -\allowbreak{} 2\lvert d \rvert$, whose second difference across $(d - 2, d, d + 2)$ equals $-8$ whenever $d - 2, d, d + 2$ share a sign ($\lvert d \rvert \ge 2$) and $(-8) - 2(0) + (-8) = -16$ at $d = 0$.
+
+For Item 2, telescoping $(N -\allowbreak{} 2k +\allowbreak{} 1)\bigl(\binom{N}{k} -\allowbreak{} \binom{N}{k - 1}\bigr)$ over $0 \le k \le m$ by induction on $m$ gives the partial Abel identity
+
+\[
+  \sum_{k = 0}^{m} (N - 2k + 1)\,d(N, k)
+  = (N - 2m + 1)\binom{N}{m} + 2 \sum_{j = 0}^{m - 1} \binom{N}{j}.
+\]
+
+At $m = \lfloor N / 2 \rfloor$, if $N = 2M$ is even the right-hand side equals $\binom{2M}{M} +\allowbreak{} 2 \sum_{j = 0}^{M - 1} \binom{2M}{j}$, which by binomial symmetry $\binom{2M}{2M - j} = \binom{2M}{j}$ equals $\sum_{j = 0}^{2M} \binom{2M}{j} =\allowbreak{} 2^{2M}$; if $N = 2M + 1$ is odd the right-hand side equals $2\binom{2M + 1}{M} +\allowbreak{} 2 \sum_{j = 0}^{M - 1} \binom{2M + 1}{j} =\allowbreak{} 2 \sum_{j = 0}^{M} \binom{2M + 1}{j} =\allowbreak{} 2^{2M + 1}$. Setting $N = 3A$ gives $\lfloor 3A / 2 \rfloor + 1$ active blocks ($19$ at $A = 12$).
+
+For Item 3, multiplying the cleared identity of Item 1 by the writhe $e$, cancelling $2 \neq 0$ in a characteristic-zero integral domain $R$, and multiplying by $u^{-1}$ for any unit $u \in R^\times$ gives $u^{-1} e\bigl(2 c_{\mathrm{ferm}}(3A, k) -\allowbreak{} 2 c_{\mathrm{ferm}}(3A, k_0)\bigr) =\allowbreak{} -(2e\,u^{-1})\bigl(T(T +\allowbreak{} 1) -\allowbreak{} T_0(T_0 +\allowbreak{} 1)\bigr)$. Over any strict linearly ordered commutative ring with $A \ge 2$, both $3A > 0$ and $3A - 1 > 0$, whence $3A(3A - 1) > 0$, while $18A(A -\allowbreak{} 1) -\allowbreak{} 3A(3A -\allowbreak{} 1) =\allowbreak{} 9A^2 -\allowbreak{} 15A =\allowbreak{} 3A(3A -\allowbreak{} 5) \ge\allowbreak{} 3A \ge\allowbreak{} 0$, $2 \cdot 3A(3A -\allowbreak{} 1) -\allowbreak{} 18A(A -\allowbreak{} 1) =\allowbreak{} 12A >\allowbreak{} 0$, and $3A \cdot 12A -\allowbreak{} 4 \cdot 3A(3A -\allowbreak{} 1) =\allowbreak{} 12A >\allowbreak{} 0$ establish the cleared regime bounds. Substituting $d = 2T$ into $4\,T(T +\allowbreak{} 1) -\allowbreak{} d^2 -\allowbreak{} 2d =\allowbreak{} (2T +\allowbreak{} d +\allowbreak{} 2)(2T -\allowbreak{} d) =\allowbreak{} 0$ and multiplying by $3A$ in $R$ yields $2(2T(T + 1)) = d^2 + 2d$ and $6A(2T(T + 1)) - 3A d^2 = 6A d$.
+
+For Item 4, if $(x + y + z) \equiv 0 \pmod 2$, then among $(x \bmod 2, y \bmod 2, z \bmod 2) \in \{0, 1\}^3$ either zero or two coordinates equal $1$, yielding the four even-parity cosets ($4$ of the $8$ sites in $\{0, 1\}^3$). If two sites $u, w \in \mathbb{Z}^3$ shared the same modulo-$2$ coset, then $u - w = (2a, 2b, 2c)$ for integers $a, b, c$, forcing $\lVert u -\allowbreak{} w \rVert_2^2 =\allowbreak{} 4(a^2 +\allowbreak{} b^2 +\allowbreak{} c^2) \neq\allowbreak{} 2$. Inducting on $N$, $3 \sum_{k = 0}^{N} (k +\allowbreak{} 1)(k +\allowbreak{} 2) +\allowbreak{} 3(N +\allowbreak{} 2)(N +\allowbreak{} 3) =\allowbreak{} (N +\allowbreak{} 1)(N +\allowbreak{} 2)(N +\allowbreak{} 3) +\allowbreak{} 3(N +\allowbreak{} 2)(N +\allowbreak{} 3) =\allowbreak{} (N +\allowbreak{} 2)(N +\allowbreak{} 3)(N +\allowbreak{} 4)$. Finally, $6 a_{\mathrm{sym}}^{\mathrm{kin}} m_p =\allowbreak{} 2 m_p (3 a_{\mathrm{sym}}^{\mathrm{kin}}) =\allowbreak{} 2 m_p \varepsilon_F =\allowbreak{} u_F^2 m_\pi^2$, so $16\,(6 a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 =\allowbreak{} (4 u_F^3)^2 m_\pi^6 =\allowbreak{} (3\pi_{\mathrm{sq}})^2 m_\pi^6$ in $R$ (cancelling $9 \neq 0$ in any characteristic-zero integral domain gives $384\,(a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 =\allowbreak{} \pi_{\mathrm{sq}}^2 m_\pi^6$), and expanding $M_{\mathrm{clr}}(Z \pm 1)$ in $R$ yields the combined curvature $2A\,c_{\mathrm{EM}} +\allowbreak{} 8(a_{\mathrm{sym}}^{\mathrm{pot}} +\allowbreak{} a_{\mathrm{sym}}^{\mathrm{kin}})$.
+\end{proof}
+
+\phantomsection\label{rem:level-3a-two-row-isobaric-parabola-benchmark}\section{Varying Euler Characteristic, Mirror Bundle, and Geometric Universality}
 \label{sec:varying-euler-mirror}
 \sectionannot{sec:varying-euler-mirror}
 \phantomsection\label{sec:varying-euler}
@@ -91968,6 +92102,11 @@ M.~Y. Han and Y.~Nambu.
 \newblock {Three-triplet model with double $\mathrm{SU}(3)$ symmetry}.
 \newblock {\em Physical Review}, 139(4B):B1006--B1010, 1965.
 
+\bibitem{hardouin-singer2008}
+Charlotte Hardouin and Michael~F. Singer.
+\newblock {Differential Galois theory of linear difference equations}.
+\newblock {\em Mathematische Annalen}, 342(2):333--377, 2008.
+
 \bibitem{hardy-towner2020}
 Towner Hardy.
 \newblock {Superallowed $0^+ \to 0^+$ nuclear beta decays: 2020 critical
@@ -92006,6 +92145,11 @@ Hermann Helmholtz.
   Wirbelbewegungen entsprechen}.
 \newblock {\em Journal f{\"u}r die reine und angewandte Mathematik}, 55:25--55,
   1858.
+
+\bibitem{hendriks-singer1999}
+Peter~A. Hendriks and Michael~F. Singer.
+\newblock {Solving difference equations in finite terms}.
+\newblock {\em Journal of Symbolic Computation}, 27(3):239--259, 1999.
 
 \bibitem{henneaux-teitelboim1992}
 Marc Henneaux and Claudio Teitelboim.
