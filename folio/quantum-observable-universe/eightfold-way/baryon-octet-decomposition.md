@@ -70,7 +70,7 @@ for no mechanism.  This one is different, and the difference is proved:
 
 Experiment gives $\mathfrak{m}_\Lambda \approx 1115.7$ MeV against
 $\mathfrak{m}_{\Sigma^0} \approx 1192.6$ MeV --- a $77$ MeV gap, about $7\%$,
-two orders of magnitude larger than the $0.8\%$ Coleman--Glashow residual.
+about nine times the $0.8\%$ Coleman--Glashow residual.
 The class is excluded outright.
 
 This is a scope-(b) structural exclusion, and the invariant justifying it is
