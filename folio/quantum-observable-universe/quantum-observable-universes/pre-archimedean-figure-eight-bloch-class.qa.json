@@ -37,8 +37,25 @@
         "severity": "minor",
         "evidence": "pre-archimedean-figure-eight-bloch-class.md:23: '*Proof.* Item 1 is the last factor of the product. For item 2, multiply the Nahm equation by X.'",
         "notes": "figure_eight_bloch_class_statement proves items 1-4 (habiro41_succ, nahm41_iff_phi6, [X] in B(F) with delta[X]=0, 2[zeta6] in B(Q(zeta6))) sorry-free and the math is right, but the inline proof is a one-clause-per-item list: it does not say that the Nahm equation is the shift ratio at q=1, nor show -(1-X)^2=X for item 2; and the statement omits the admissibility of (x,y) in the five-term relation and that q is a unit. Fix: expand the proof by 3-4 explanatory sentences and add 'for x != y in F minus {0,1}' and 'q in F^x'."
+      },
+      {
+        "field_hash": {
+          "md": "c0203c2a9345",
+          "ts": "48226c94f383"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:57.419Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "severity": "minor",
+        "evidence": "pre-archimedean-figure-eight-bloch-class.md:22: 'Every statement is algebraic over F; ... The Bloch-Wigner function D is a homomorphism B(C) -> R, and D(e^{i pi/3}) = 1/2 Vol(4_1).' (no Remark marker)",
+        "notes": "figure_eight_bloch_class_statement matches items 1-4 (ring form specialises to the field form: x != y is Suslin admissibility over F), the proof now explains the shift ratio and the -(1-X)^2 step, and the math is right. Remaining: the paragraph after the end-of-proof mark is not marked as outside the proved statement although it asserts D(e^{i pi/3}) = Vol(4_1)/2 and the hyperbolic-class identification. Fix: open md line 22 with '**Remark (not part of the proved statement).**' (as in palatini-trace-reversal)."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:03.805Z"
+  "updated_at": "2026-12-08T01:04:57.419Z"
 }

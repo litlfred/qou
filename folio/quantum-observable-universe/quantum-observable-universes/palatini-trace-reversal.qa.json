@@ -37,8 +37,23 @@
         "severity": "minor",
         "evidence": "palatini-trace-reversal.md:21: 'the former choice N27 is retired as derived from N28'",
         "notes": "palatini_trace_reversal_statement matches items 1-2 exactly (2 invertible, double antisymmetry, R-module; contraction 2 delta Scal - 4 Ric, trace reversal, P(e+dtheta)=P+D+Q with Q quadratic and D = -sum h(Ric - 1/2 delta Scal)); math checked; proof explanatory. Reader prose carries history wording and the trailing paragraph is not marked as outside the proved statement. Fix: delete 'the former choice N27 is retired as derived from N28' and open the paragraph with 'Remark (not part of the proved statement).'"
+      },
+      {
+        "field_hash": {
+          "md": "f940d6ec5d68",
+          "ts": "8f8cf1af1a02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:41.989Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "notes": "palatini_trace_reversal_statement matches items 1-2 exactly (2 invertible, double antisymmetry, R-module; contraction 2 delta Scal - 4 Ric and its trace-reversed form; P(e+dtheta)=P+D+Q with Q quadratic and D = -sum h(Ric - 1/2 delta Scal) vol); cone sorry/axiom-free. Inline proof explains the generalised-delta expansion and the slot symmetry; math rechecked; the N28 remark is marked and matches the register."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:02.976Z"
+  "updated_at": "2026-12-08T01:04:41.989Z"
 }

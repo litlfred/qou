@@ -12,7 +12,7 @@
   ],
   "label": "lem:qou-exists-axiom-4",
   "kind": "lemma",
-  "title": "Axiom 4 — categorical volume constraint via the determinant form",
+  "title": "Volume constraint (condition 5) via the determinant form",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],

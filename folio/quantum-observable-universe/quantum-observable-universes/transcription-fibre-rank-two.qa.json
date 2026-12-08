@@ -35,8 +35,25 @@
         "reviewed_at": "2026-12-08T00:42:36.588Z",
         "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
         "notes": "transcription_fibre_rank_two_statement covers all three items: (1) C(n,2) = 1 iff n = 2 and n = 2 under RankNaturality n s 1, which is the count the item reduces to once its base-change hypothesis gives rank C(n,2); (2) the Bichon identities, rational G with G^T E G = E_std and positive-definite H over an ordered field, q > 0, q != 1; (3) n = 2 and rank V_k = k + 1 from Clebsch-Gordan and polynomial growth. No sorry/axiom; the algebra checks (trace identity, E_std loop equation) are correct and the proof explains each item."
+      },
+      {
+        "field_hash": {
+          "md": "a9c6bd4ac033",
+          "ts": "f109feddef44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:58.074Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "severity": "major",
+        "evidence": "transcription-fibre-rank-two.md:1 'fundamental source object V_0 whose transcribed fibre tau(V_0) = R^n'; :21 'the simple objects V_k, with V_0 = 1 and V_1 the fundamental object ... d_0 = 1, d_1 = n'",
+        "notes": "Items 1 and 3 match transcription_fibre_rank_two_statement and item 2 matches bichon_rank_two_discriminant_identities + rank_two_emergent_unitarity (IsBichonRank2Matrix = det != 0 and 2ad-b^2-c^2 = -(q+1/q)det; all identities rechecked); the proof explains each item. But item 3 reuses V_0 for the unit (V_0 = 1, V_1 fundamental) while the preamble fixes V_0 as the fundamental object with tau(V_0) = R^n, so read literally n = 1; and the proof never names the item-2 declarations, which lean.ref does not reach. Fix: rename item 3's family (e.g. W_k with W_0 = 1, W_1 = V_0) and add one sentence in the item-2 proof citing bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity as its formal check."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:42:36.588Z"
+  "updated_at": "2026-12-08T01:04:58.074Z"
 }
