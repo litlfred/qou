@@ -19,3 +19,7 @@ Parent milestone tracking the eight owner-approved work packages (2026-12-08):
 7. `qou-qs2b`: Scrubbed `qspacetime` Block B — Bring `6->4` Joukowski `q`-Heun folding, Hecke-safe asynchronous kite frontier & non-vacuous Lawvere quasimetric;
 8. `qou-qs1a`: Scrubbed `qspacetime` Block A — constructive projective matrix-coefficient coend coalgebra, flat kite-span observer colimit & `N=1` Lawvere jet remark.
 Also records the five open mathematical interfaces (`curved-kite-gerbe-gluing`, `q-heun-accessory-holonomy-map`, `pachner-2-3-holonomy`, `3d-braided-poincare-covariance`, `uniaxial-viscosity-reconciliation`).
+
+Owner-approved child additions (2026-12-08):
+9. `qou-ar1m`: Causal-cone quantum-pressure boundary flux, local-aeon jet-residual glide, and `q -> 1+` sign reconciliation (pairs with `qou-qs4d`);
+10. `qou-lr2s`: Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-problem section (`folio/speculative-open-problems/`, pairs with `qou-cs3t`).
