@@ -952,3 +952,32 @@ theorem frobenius_codim_universal_ring {Λ : Type*} [Fintype Λ]
   exact codim_inv_unique (codim_block_contribution_ring _ _ _ (hc lam)) (hu lam)
 
 end GenericBase
+
+/-! ## The co-dimension element in the algebra
+
+The identities above are about scalars. The statement is about an element of `A`: the
+combination `C = ∑ c_λ p_λ` of central idempotents is central, and `τ(C)` is computed by
+linearity of `τ` from the block values `τ(p_λ)`. Here `c_λ` is the inverse of
+`d_λ · τ(p_λ)` and `u_λ` the inverse of `d_λ` (written `1/(dim_q(λ) τ(p_λ))` and `1/dim_q(λ)`
+in the text), so no fraction appears. -/
+
+section CodimAlgebra
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- **`thm:frobenius-codim-universal` in the algebra.** If each `p λ` is central, then
+    `C = ∑ c λ • p λ` is central, and when `c λ` inverts `d λ · τ(p λ)` and `u λ` inverts `d λ`,
+    `τ(C) = ∑ u λ`, i.e. `τ(C_{dim_q}) = ∑_λ 1/dim_q(λ)`. -/
+theorem frobenius_codim_central_trace {Λ : Type*} [Fintype Λ]
+    (p : Λ → A) (hp : ∀ lam, p lam ∈ Subalgebra.center R A) (τ : A →ₗ[R] R)
+    (d c u : Λ → R)
+    (hc : ∀ lam, c lam * (d lam * τ (p lam)) = 1)
+    (hu : ∀ lam, d lam * u lam = 1) :
+    (∑ lam, c lam • p lam) ∈ Subalgebra.center R A ∧
+      τ (∑ lam, c lam • p lam) = ∑ lam, u lam := by
+  refine ⟨Subalgebra.sum_mem _ fun lam _ => Subalgebra.smul_mem _ (hp lam) _, ?_⟩
+  rw [map_sum]
+  simp only [map_smul, smul_eq_mul]
+  exact frobenius_codim_universal_ring d (fun lam => τ (p lam)) c u hc hu
+
+end CodimAlgebra

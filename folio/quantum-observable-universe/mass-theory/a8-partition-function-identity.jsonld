@@ -29,7 +29,7 @@
     "1ppQ",
     "draft"
   ],
-  "leanRef": "qou:QOU.BraidKnot.A8Partition.a_8_eq_partition_sum",
+  "leanRef": "qou:QOU.BraidKnot.A8Partition.a_8_eq_card_partition_sum",
   "text": "a8-partition-function-identity.md",
   "leanSource": "a8-partition-function-identity.lean",
   "provenance": "authored"
