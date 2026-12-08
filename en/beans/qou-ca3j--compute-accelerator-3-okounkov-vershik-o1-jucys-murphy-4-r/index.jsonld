@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r",
+  "dcterms:title": "Compute Accelerator 3 \\u2014 Okounkov\\u2013Vershik O(1) Jucys\\u2013Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against mass_table_comprehensive.py (A=17-56 mid-shell residual & N=Z Wigner cusp; bundled with qou-5p3j)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-08T21:32:59Z",
+  "dcterms:modified": "2026-12-08T21:32:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-spz0/",
+    "dcterms:identifier": "qou-spz0"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r.md"
+  },
+  "dcterms:description": "Owner-approved Compute Accelerator 3 under `qou-spz0` (bundled with `qou-5p3j`): implement Okounkov–Vershik `O(1)` Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against `computations/mass_table_comprehensive.py` (`A=17-56` mid-shell residual & `N=Z` Wigner cusp)."
+}

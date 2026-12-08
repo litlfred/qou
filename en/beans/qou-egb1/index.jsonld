@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-egb1",
+  "dcterms:title": "Batch 1: EGA/SGA End-of-Chapter Complements rollout (Chapters 1–7, sequenced after ws2+ws3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-08T20:30:00Z",
+  "dcterms:modified": "2026-12-08T20:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-eg00/",
+    "dcterms:identifier": "qou-eg00"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-egb0/",
+      "dcterms:identifier": "qou-egb0",
+      "dcterms:title": "Batch 0: authoring-skill Complements rule + ega-sga-remarks-audit.ts"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-egb1--batch-1-ega-sga-complements-rollout-chapters-1-7.md"
+  },
+  "dcterms:description": "Batch 1 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapters 1–7 into `sec:<chapter>-complements` (`0` physics chapters touched)."
+}

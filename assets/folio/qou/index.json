@@ -41789,8 +41789,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 183392,
-          "size": "179.1 KB"
+          "bytes": 183599,
+          "size": "179.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -47946,6 +47946,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/QCltQBesselAndLittleQJacobiBridge.lean",
           "bytes": 39241,
           "size": "38.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/QDifferenceHypertranscendence.lean",
+          "bytes": 62299,
+          "size": "60.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QDifferentialGeometry.lean",
@@ -54958,6 +54963,11 @@
           "size": "6.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+          "bytes": 43929,
+          "size": "42.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/AomegaM2BPSCohomology.lean",
           "bytes": 5944,
           "size": "5.8 KB"
@@ -56121,6 +56131,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/LetterSumBlindness.lean",
           "bytes": 11309,
           "size": "11.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/Level3ATwoRowIsobaricParabola.lean",
+          "bytes": 36316,
+          "size": "35.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/LevelMapValuation.lean",
@@ -70633,6 +70648,11 @@
           "size": "2.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FccPauliKineticSymReal.lean",
+          "bytes": 9947,
+          "size": "9.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FccSiteDensity.lean",
           "bytes": 1139,
           "size": "1.1 KB"
@@ -74454,7 +74474,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/lakefile.toml",
-          "bytes": 4754,
+          "bytes": 4729,
           "size": "4.6 KB"
         },
         {
@@ -93124,8 +93144,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-theory.ts",
-          "bytes": 57347,
-          "size": "56.0 KB"
+          "bytes": 57558,
+          "size": "56.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification-comparison.jsonld",
@@ -96496,6 +96516,56 @@
           "path": "quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.ts",
           "bytes": 1641,
           "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-hypertranscendence-galois-remark.jsonld",
+          "bytes": 1155,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-hypertranscendence-galois-remark.md",
+          "bytes": 4135,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-hypertranscendence-galois-remark.ts",
+          "bytes": 612,
+          "size": "612 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence-proof.jsonld",
+          "bytes": 789,
+          "size": "789 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence-proof.md",
+          "bytes": 5667,
+          "size": "5.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence-proof.ts",
+          "bytes": 354,
+          "size": "354 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence.jsonld",
+          "bytes": 1201,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence.md",
+          "bytes": 3772,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence.qa.json",
+          "bytes": 930,
+          "size": "930 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence.ts",
+          "bytes": 1037,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-dimension-layer-remark.jsonld",
@@ -110828,6 +110898,61 @@
           "size": "1.3 KB"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola-benchmark.jsonld",
+          "bytes": 1184,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola-benchmark.md",
+          "bytes": 5521,
+          "size": "5.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola-benchmark.ts",
+          "bytes": 1137,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola-proof.jsonld",
+          "bytes": 888,
+          "size": "888 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola-proof.md",
+          "bytes": 3740,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola-proof.ts",
+          "bytes": 1712,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola.jsonld",
+          "bytes": 1476,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola.lean",
+          "bytes": 1611,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola.md",
+          "bytes": 5249,
+          "size": "5.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola.qa.json",
+          "bytes": 1269,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/level-3a-two-row-isobaric-parabola.ts",
+          "bytes": 2120,
+          "size": "2.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/level-sufficiency-interprets.jsonld",
           "bytes": 1003,
           "size": "1003 B"
@@ -111544,8 +111669,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 14013,
-          "size": "13.7 KB"
+          "bytes": 14167,
+          "size": "13.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -120048,6 +120173,41 @@
           "size": "2.6 KB"
         },
         {
+          "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.jsonld",
+          "bytes": 821,
+          "size": "821 B"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.md",
+          "bytes": 4061,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.ts",
+          "bytes": 776,
+          "size": "776 B"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.jsonld",
+          "bytes": 1163,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.lean",
+          "bytes": 3074,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
+          "bytes": 4640,
+          "size": "4.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.ts",
+          "bytes": 1926,
+          "size": "1.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/predicted-spectra/antineutrino-knot.jsonld",
           "bytes": 842,
           "size": "842 B"
@@ -124409,8 +124569,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/predicted-spectra.ts",
-          "bytes": 18909,
-          "size": "18.5 KB"
+          "bytes": 19019,
+          "size": "18.6 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/q-chromaticity.jsonld",
@@ -143703,6 +143863,11 @@
           "size": "567 B"
         },
         {
+          "path": "references/hardouin-singer2008.json",
+          "bytes": 826,
+          "size": "826 B"
+        },
+        {
           "path": "references/hardy-ramanujan1918.json",
           "bytes": 715,
           "size": "715 B"
@@ -143816,6 +143981,11 @@
           "path": "references/hemmecke-koeppe-weismantel2014.json",
           "bytes": 715,
           "size": "715 B"
+        },
+        {
+          "path": "references/hendriks-singer1999.json",
+          "bytes": 770,
+          "size": "770 B"
         },
         {
           "path": "references/henneaux-teitelboim1992.json",
@@ -145823,6 +145993,11 @@
           "size": "2.1 KB"
         },
         {
+          "path": "references/martin-saleur1994.json",
+          "bytes": 824,
+          "size": "824 B"
+        },
+        {
           "path": "references/martinetti2003.json",
           "bytes": 1006,
           "size": "1006 B"
@@ -146246,6 +146421,11 @@
           "path": "references/morrison-walker2011-blob.json",
           "bytes": 989,
           "size": "989 B"
+        },
+        {
+          "path": "references/morrison-walker2012.json",
+          "bytes": 766,
+          "size": "766 B"
         },
         {
           "path": "references/morrison-walker2014-haagerup-centre.json",
@@ -149244,8 +149424,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 154627,
-          "size": "151.0 KB"
+          "bytes": 154942,
+          "size": "151.3 KB"
         },
         {
           "path": "schema/subject-audiences.ts",
@@ -151488,6 +151668,21 @@
           "size": "420 B"
         },
         {
+          "path": "speculative-open-problems/vol41-transcendence-framing/vol41-qdifference-hypertranscendence-note.jsonld",
+          "bytes": 1032,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/vol41-transcendence-framing/vol41-qdifference-hypertranscendence-note.md",
+          "bytes": 2536,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "speculative-open-problems/vol41-transcendence-framing/vol41-qdifference-hypertranscendence-note.ts",
+          "bytes": 573,
+          "size": "573 B"
+        },
+        {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-relations-ladder.jsonld",
           "bytes": 869,
           "size": "869 B"
@@ -151519,8 +151714,8 @@
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-transcendence-framing.ts",
-          "bytes": 644,
-          "size": "644 B"
+          "bytes": 697,
+          "size": "697 B"
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-weight-two-requirements.jsonld",

@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2234,
+      "count": 2246,
       "unit": "open beans"
     }
   },
@@ -21887,6 +21887,81 @@
       "page": "qou-5ovu/"
     },
     {
+      "id": "qou-5p1k--package-p1-log-free-equatorial-polar-kinetic-split-simplic",
+      "title": "Package P1 \\u2014 Log-free equatorial polar kinetic split, nu_{q0}/nu_1 = 1.004537 ratio & glued simplicial Hodge-2 trace 16 N_alpha - 3 F_int (reconciled with #13259 & T3 valence cap, 0 kappa_SV fit)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:00Z",
+      "preview": "Owner-approved Package P1 under `qou-spz0`: formalize log-free equatorial polar kinetic split, `nu_{q0}/nu_1 = 1.004537` ratio, and glued simplicial Hodge-2 trace `16 N_alpha - 3 F_int`, reconciled with `#13259` and `T3` valence cap (`0` `kappa_SV` fit).",
+      "file": "beans/defs/qou-5p1k--package-p1-log-free-equatorial-polar-kinetic-split-simplic.md",
+      "page": "qou-5p1k--package-p1-log-free-equatorial-polar-kinetic-split-simplic/"
+    },
+    {
+      "id": "qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3",
+      "title": "Package P2 \\u2014 Radical-free Hoefsmit/Specht H_3(q) Borromean V^3 diquark polarization & trace-free charge quadrupole Q_iso (0 fitted CG/QED)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:00Z",
+      "preview": "Owner-approved Package P2 under `qou-spz0`: formalize radical-free Hoefsmit/Specht `H_3(q)` Borromean `V^3` diquark polarization and trace-free charge quadrupole `Q_iso` (`0` fitted CG/QED).",
+      "file": "beans/defs/qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3.md",
+      "page": "qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3/"
+    },
+    {
+      "id": "qou-5p3j--package-p3-jucys-murphy-k4-a16-exact-zero-crossing-4-row",
+      "title": "Package P3 \\u2014 Jucys-Murphy [k^4] A=16 exact zero-crossing, general 4-row nuclide trace & q-Wigner SU(4) supermultiplet cusp + Coester floor (0 post-hoc 2H midpoint, 0 tuned k_sat)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:00Z",
+      "preview": "Owner-approved Package P3 under `qou-spz0`: formalize Jucys-Murphy `[k^4]` `A=16` exact zero-crossing, general 4-row nuclide trace, and `q`-Wigner `SU(4)` supermultiplet cusp + Coester floor (`0` post-hoc `2H` midpoint, `0` tuned `k_sat`).",
+      "file": "beans/defs/qou-5p3j--package-p3-jucys-murphy-k4-a16-exact-zero-crossing-4-row.md",
+      "page": "qou-5p3j--package-p3-jucys-murphy-k4-a16-exact-zero-crossing-4-row/"
+    },
+    {
+      "id": "qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche",
+      "title": "Package P4 \\u2014 Artin B_3 N5-to-4_1/Borromean conjugation (sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V), analytical Frechet J_{mu,12} & [Conditional] 2-loop benchmark probe",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:00Z",
+      "preview": "Owner-approved Package P4 under `qou-spz0`: formalize Artin `B_3` `N5`-to-`4_1`/Borromean conjugation (`sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V`), analytical Frechet `J_{mu,12}`, and `[Conditional]` 2-loop benchmark probe.",
+      "file": "beans/defs/qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche.md",
+      "page": "qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche/"
+    },
+    {
+      "id": "qou-5p5s--package-p5-woronowicz-3d-zero-drift-q-kostant-q-levi-civit",
+      "title": "Package P5 \\u2014 Woronowicz 3D zero-drift q-Kostant/q-Levi-Civita Dirac spectrum (radical-free squared form) & End_C(A) spinor projector (unifying PodlesSpinorDirac & draft PR #13051)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T21:05:39Z",
+      "preview": "Owner-approved Package P5 under `qou-spz0`: formalize Woronowicz 3D zero-drift `q`-Kostant / `q`-Levi-Civita Dirac spectrum in radical-free squared form and `End_C(A)` spinor projector, unifying `PodlesSpinorDirac` and draft PR `#13051`.\n\nOwner-approved scope & prior-art additions (2026-12-08):\n- Fudan/Sino-French Theorem B (`[CommRing R]` $\\mathbb{Z}_2$-graded Quillen–Bismut superconnection squar",
+      "file": "beans/defs/qou-5p5s--package-p5-woronowicz-3d-zero-drift-q-kostant-q-levi-civit.md",
+      "page": "qou-5p5s--package-p5-woronowicz-3d-zero-drift-q-kostant-q-levi-civit/"
+    },
+    {
       "id": "qou-5p7n",
       "title": "EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence",
       "status": "in-progress",
@@ -39505,6 +39580,51 @@
       "page": "qou-c9uj/"
     },
     {
+      "id": "qou-ca1y--compute-accelerator-1-karapetiants-samko-bar-involution-2x",
+      "title": "Compute Accelerator 1 \\u2014 Karapetiants\\u2013Samko bar-involution 2x basis folding + Yudovich cosymmetry analytic face quotient in 85-dps LP/SDP solvers (all_nuclides_sdp_admissibility_mp.py & joint_tower_sdp.rs)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T21:32:59Z",
+      "updatedAt": "2026-12-08T21:32:59Z",
+      "preview": "Owner-approved Compute Accelerator 1 under `qou-spz0`: implement Karapetiants–Samko bar-involution 2x basis folding (`karapetiants-samko2001`) + Yudovich cosymmetry analytic face quotient (`yudovich1991`) in 85-dps LP/SDP solvers (`computations/all_nuclides_sdp_admissibility_mp.py` & `joint_tower_sdp.rs`).",
+      "file": "beans/defs/qou-ca1y--compute-accelerator-1-karapetiants-samko-bar-involution-2x.md",
+      "page": "qou-ca1y--compute-accelerator-1-karapetiants-samko-bar-involution-2x/"
+    },
+    {
+      "id": "qou-ca2a--compute-accelerator-2-crm-askey-wilson-aw3-q-heun-on-3-ter",
+      "title": "Compute Accelerator 2 \\u2014 CRM Askey\\u2013Wilson AW(3) / q-Heun O(N) 3-term Miller recurrence & Habiro rational pre-folding in _li_2_q_util.py / connector probes",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T21:32:59Z",
+      "updatedAt": "2026-12-08T21:32:59Z",
+      "preview": "Owner-approved Compute Accelerator 2 under `qou-spz0`: implement CRM Askey–Wilson `AW(3)` / `q`-Heun `O(N)` 3-term Miller recurrence (`baseilhac-martin-vinet-zhedanov2019`) and Habiro rational pre-folding in `_li_2_q_util.py` and connector probes.",
+      "file": "beans/defs/qou-ca2a--compute-accelerator-2-crm-askey-wilson-aw3-q-heun-on-3-ter.md",
+      "page": "qou-ca2a--compute-accelerator-2-crm-askey-wilson-aw3-q-heun-on-3-ter/"
+    },
+    {
+      "id": "qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r",
+      "title": "Compute Accelerator 3 \\u2014 Okounkov\\u2013Vershik O(1) Jucys\\u2013Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against mass_table_comprehensive.py (A=17-56 mid-shell residual & N=Z Wigner cusp; bundled with qou-5p3j)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T21:32:59Z",
+      "updatedAt": "2026-12-08T21:32:59Z",
+      "preview": "Owner-approved Compute Accelerator 3 under `qou-spz0` (bundled with `qou-5p3j`): implement Okounkov–Vershik `O(1)` Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against `computations/mass_table_comprehensive.py` (`A=17-56` mid-shell residual & `N=Z` Wigner cusp).",
+      "file": "beans/defs/qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r.md",
+      "page": "qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r/"
+    },
+    {
       "id": "qou-ca7s",
       "title": "q0 staleness gate scans 55 of 2848 witnesses — 3 stale reported, 454 real",
       "status": "scrapped",
@@ -45497,6 +45617,21 @@
       "page": "qou-efzm/"
     },
     {
+      "id": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math",
+      "title": "EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections \\u2014 678 sink remarks, 0 physics chapters touched",
+      "status": "todo",
+      "type": "milestone",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T21:05:39Z",
+      "preview": "Parent milestone for EGA/SGA End-of-Chapter `Complements` (`sec:<chapter>-complements`) rollout across pure-math chapters and pure-math sections (`678` sink remarks relocated to end-of-chapter `Complements`, `0` physics chapters touched):\n- `qou-egb0`: Batch 0 — authoring-skill `Complements` rule + `ega-sga-remarks-audit.ts`;\n- `qou-egb1`: Batch 1 — Chapters 1–7 (sequenced after `ws2`+`ws3` and `q",
+      "file": "beans/defs/qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math.md",
+      "page": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math/"
+    },
+    {
       "id": "qou-eg4l",
       "title": "mpf-into-f-string crashes on mpmath 1.3.0 but NOT 1.4.1 — one latent site, and my first detector returned 0 against a true 5646",
       "status": "todo",
@@ -45510,6 +45645,94 @@
       "preview": "## The finding, and it CORRECTS a stated mechanism\n\nMain's `17bf432f9e` fixed `wedderburn_pair_volumes.py` crashing on an `mpf`\nreaching an f-string `:.4f`, and gave the mechanism as:\n\n> \"mpf has no `__format__` for the float presentation types, so `:.4f` raises\n> TypeError\"\n\n**That is version-dependent, not universal.** Measured directly:\n\n    mpmath 1.4.1:  f\"{mp.mpf(1.5):.10f}\"  ->  '1.50000000",
       "file": "beans/defs/qou-eg4l--mpf-into-f-string-crashes-on-mpmath-130-but-not-14.md",
       "page": "qou-eg4l/"
+    },
+    {
+      "id": "qou-egb0",
+      "title": "Batch 0: authoring-skill Complements rule + ega-sga-remarks-audit.ts",
+      "status": "completed",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-eg00",
+      "blocking": [
+        "qou-egb1",
+        "qou-egb2",
+        "qou-egb3",
+        "qou-egb4"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T21:32:59Z",
+      "preview": "Batch 0 under `qou-eg00`: codify the EGA/SGA end-of-chapter `Complements` (`sec:<chapter>-complements`) rule in the Folio authoring skill and ship `ega-sga-remarks-audit.ts` enumerating the `678` sink remarks across pure-math chapters/sections (`0` physics chapters touched).\n\nOwner bilingual Cyrillic + accented-French section header rule (2026-12-08):\n- **`Задачи: <locale translation>`** (`en`: `З",
+      "file": "beans/defs/qou-egb0--batch-0-authoring-skill-complements-rule-and-ega-sga-remar.md",
+      "page": "qou-egb0/"
+    },
+    {
+      "id": "qou-egb1",
+      "title": "Batch 1: EGA/SGA End-of-Chapter Complements rollout (Chapters 1–7, sequenced after ws2+ws3)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-eg00",
+      "blocking": [],
+      "blockedBy": [
+        "qou-egb0"
+      ],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:00Z",
+      "preview": "Batch 1 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapters 1–7 into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "file": "beans/defs/qou-egb1--batch-1-ega-sga-complements-rollout-chapters-1-7.md",
+      "page": "qou-egb1/"
+    },
+    {
+      "id": "qou-egb2",
+      "title": "Batch 2: EGA/SGA End-of-Chapter Complements rollout (Chapter 8 [§§8.1–8.6] & Chapters 10–11, sequenced after ws2+ws3)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-eg00",
+      "blocking": [],
+      "blockedBy": [
+        "qou-egb0"
+      ],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:01Z",
+      "preview": "Batch 2 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 8 (`§§8.1–8.6`) and Chapters 10–11 into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "file": "beans/defs/qou-egb2--batch-2-ega-sga-complements-rollout-ch8-8-1-8-6-chs-10-11.md",
+      "page": "qou-egb2/"
+    },
+    {
+      "id": "qou-egb3",
+      "title": "Batch 3: EGA/SGA End-of-Chapter Complements rollout (Chapter 12 [§§12.1–12.47], sequenced after ws2+ws3)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-eg00",
+      "blocking": [],
+      "blockedBy": [
+        "qou-egb0"
+      ],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:01Z",
+      "preview": "Batch 3 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 12 (`§§12.1–12.47`) into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "file": "beans/defs/qou-egb3--batch-3-ega-sga-complements-rollout-ch12-12-1-12-47.md",
+      "page": "qou-egb3/"
+    },
+    {
+      "id": "qou-egb4",
+      "title": "Batch 4: EGA/SGA End-of-Chapter Complements rollout (Chapter 21 [math] & Appendix D, sequenced after ws2+ws3)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-eg00",
+      "blocking": [],
+      "blockedBy": [
+        "qou-egb0"
+      ],
+      "createdAt": "2026-12-08T20:30:00Z",
+      "updatedAt": "2026-12-08T20:30:01Z",
+      "preview": "Batch 4 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 21 (pure-math sections only) and Appendix D into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "file": "beans/defs/qou-egb4--batch-4-ega-sga-complements-rollout-ch21-math-and-app-d.md",
+      "page": "qou-egb4/"
     },
     {
       "id": "qou-eggf",
@@ -78378,19 +78601,19 @@
       "page": "qou-qs0e/"
     },
     {
-      "id": "qou-qs1a--constructive-projective-matrix-coefficient-coend-coa",
+      "id": "qou-qs1a",
       "title": "Constructive projective matrix-coefficient coend coalgebra and flat kite-span observer colimit",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T21:32:58Z",
       "preview": "Scrubbed `qspacetime` Block A: formalize `QOU/Core/ObserverCoendColimit.lean` (`0 sorry`, `0 Classical`, explicit `DualPair R_N M_X` + `Submodule.Quotient` coend coalgebra `(C_a, Delta_a, eps_a)`, flat kite-span coalgebra isomorphism `Phi_eta`, `Phi_aa = id`, basepoint-independent colimit cone, base-change `R_{N+1} -> R_N`, `N=1` dual-number Lawvere *Categorical Dynamics* remark, and Theophrastus ",
       "file": "beans/defs/qou-qs1a--constructive-projective-matrix-coefficient-coend-coa.md",
-      "page": "qou-qs1a--constructive-projective-matrix-coefficient-coend-coa/"
+      "page": "qou-qs1a/"
     },
     {
       "id": "qou-qs1d",
@@ -78432,7 +78655,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T21:05:39Z",
       "preview": "Scrubbed `qspacetime` Block B: formalize `QOU/BringsSurface/BringJoukowskiQHeun.lean` (`P_6(z)^2 = z^6 (W-2)(W+2)(W-W_1)^2(W-W_2)^2` + rank-2 cyclic elimination to Takemura `q`-Heun) and `QOU/Core/AsynchronousEventQuasimetric.lean` (parameterized over any strand-supported `R_N`-algebra `A` with far-commutativity so 3-row Hecke `H_n` baryons survive alongside `TL_n`; genuine weighted-DAG `WithTop Q",
       "file": "beans/defs/qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn.md",
       "page": "qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn/"
@@ -78468,7 +78691,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T21:05:39Z",
       "preview": "Scrubbed `qspacetime` Block C: formalize `QOU/Core/FeffermanQMinkowskiContraction.lean` (`2 dz_par odot dsigma = -c_q^2 dtau^2 + q^-2 dz'^2`, `Ric = (hbar_q^2/2) dsigma^2`, reconciled with `FeffermanFibreSourceObstruction.lean` at `hbar_q = 1` and vanishing at `O(hbar_q^2)` as `q -> 1+`) and `QOU/BraidsAndKnots/NonAbelianStellarKronRemainder.lean` (unequal-leg division-free `1->4` `G_0 L_eff` + `[",
       "file": "beans/defs/qou-qs3c--fefferman-light-cone-q-minkowski-diagonalization--pp.md",
       "page": "qou-qs3c--fefferman-light-cone-q-minkowski-diagonalization--pp/"
@@ -108093,6 +108316,34 @@
       ]
     },
     {
+      "blocker": "qou-egb0",
+      "blocked": "qou-egb1",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
+      "blocker": "qou-egb0",
+      "blocked": "qou-egb2",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
+      "blocker": "qou-egb0",
+      "blocked": "qou-egb3",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
+      "blocker": "qou-egb0",
+      "blocked": "qou-egb4",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
       "blocker": "qou-eggf",
       "blocked": "qou-s028",
       "declaredOn": [
@@ -109184,6 +109435,30 @@
     },
     {
       "kind": "blocker-closed",
+      "bean": "qou-egb0",
+      "blocks": "qou-egb1",
+      "detail": "is completed but still blocks `qou-egb1`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
+      "bean": "qou-egb0",
+      "blocks": "qou-egb2",
+      "detail": "is completed but still blocks `qou-egb2`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
+      "bean": "qou-egb0",
+      "blocks": "qou-egb3",
+      "detail": "is completed but still blocks `qou-egb3`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
+      "bean": "qou-egb0",
+      "blocks": "qou-egb4",
+      "detail": "is completed but still blocks `qou-egb4`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
       "bean": "qou-eggf",
       "blocks": "qou-s028",
       "detail": "is completed but still blocks `qou-s028`, which is in-progress"
@@ -109349,6 +109624,22 @@
         "unclassified": 0,
         "share": 0.47058823529411764,
         "page": "qou-ifwe/"
+      },
+      {
+        "id": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math",
+        "title": "EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections \\u2014 678 sink remarks, 0 physics chapters touched",
+        "file": "beans/defs/qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math.md",
+        "status": "todo",
+        "epics": 0,
+        "total": 0,
+        "closed": 0,
+        "open": 0,
+        "inProgress": 0,
+        "todo": 0,
+        "draft": 0,
+        "unclassified": 0,
+        "share": null,
+        "page": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math/"
       },
       {
         "id": "qou-lpep",
@@ -109543,8 +109834,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 421,
-    "openTotal": 2234,
+    "orphanOpen": 432,
+    "openTotal": 2246,
     "coveredOpen": 1800,
     "duplicateIds": 0
   }
