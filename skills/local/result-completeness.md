@@ -39,7 +39,8 @@ stores (`<block>.qa.json`, `test/results/block-qa/`, `test/attestations/block-qa
   read the proof); and
 - no current entry of a non-vacuity criterion (`proof-substantive`,
   `proof-no-trivial-true`, `proof-no-trivial-skeleton`, `da-vacuous`,
-  `lean-no-definitional-laundering`, `proof-no-bare-sorries`) may be `fail`.
+  `lean-no-definitional-laundering`, `proof-no-bare-sorries`) may be `fail` unless a later agent or human `pass` of the same criterion supersedes it
+  (a script or heuristic pass never clears an agent's `fail`).
 
 So a change to a result's statement makes its old verdict stale: rerun the agreement
 review ([`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md))

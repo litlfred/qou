@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:fibre-rank-naturality",
+  tracking: ["qou-u8sr"],
   title: "Rank-naturality of the fibre braiding (channel ranks of a symmetry)",
   lean: { ref: "qou:QOU.BraidsAndKnots.WeakDoubletRankNaturality" },
   uses: ["def:quantum-observable-universe"],

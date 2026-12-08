@@ -1,12 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-dirac-operator-unique",
+export default conjecture({
+  label: "conj:categorical-dirac-operator-unique",
   title: "Uniqueness of the categorical Dirac operator",
-  lean: { ref: "qou:QOU.CategoricalDirac.unique",
-    validation: "not_checked",
-  },
-  uses: ["prop:categorical-dirac-operator-exists"],
-  proofs: ["prf:categorical-dirac-operator-unique"],
+  uses: ["prop:categorical-dirac-operator-exists", "def:categorical-dirac-operator"],
+  tracking: ["qou-sq0y"],
   tags: ["uniqueness", "dirac-operator"],
 });

@@ -1,7 +1,9 @@
-import { proof } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proof({
-  label: "prf:observability-q-independent",
-  title: "Proof of Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
-  uses: ["thm:observability-q-independent"],
+export default remark({
+  label: "rem:observability-q-independent-sketch",
+  renamedFrom: ["prf:observability-q-independent"],
+  interprets: "conj:observability-q-independent",
+  title: "Argument sketch for the section-independence of observability",
+  uses: ["conj:observability-q-independent"],
 });

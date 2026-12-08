@@ -1,4 +1,4 @@
-The point is that a section $q$ touches only the differential layer, while observability is a condition on a morphism space of $\mathbf{C}$ that the differential never enters; so the condition cannot see which section is chosen.
+*Argument sketch.* The point is that a section $q$ touches only the differential layer, while observability is a condition on a morphism space of $\mathbf{C}$ that the differential never enters; so the condition cannot see which section is chosen.
 
 The space $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$
 is computed in the category $\mathbf{C}$.  Over the
@@ -22,7 +22,7 @@ $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))$ involves no
 differential — it is a morphism space in the underlying
 :refterm[monoidal category]{#monoidal-category}, which is the same for all $q$.
 
-The observability axiom of [a QOU](#def:quantum-observable-universe) is the vanishing $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ and nothing else. The two Hom-spaces in the statement are the same space, so if one vanishes so does the other, for any pair of sections, $q = 1$ included. $\square$
+The observability axiom of [a QOU](#def:quantum-observable-universe) is the vanishing $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ and nothing else. The two Hom-spaces in the statement are the same space, so if one vanishes so does the other, for any pair of sections, $q = 1$ included.
 
 **Corollary.**  The QOU axioms (observability, measurability,
 volume constraint) are properties of the

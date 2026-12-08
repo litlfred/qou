@@ -29,7 +29,7 @@
     "electron",
     "recurrence"
   ],
-  "leanRef": "qou:QOU.Archimedean.shell_structure_eigenvalues",
+  "leanRef": "qou:QOU.Archimedean.ShellEigenvaluesRing.shell_structure_eigenvalues_statement",
   "text": "shell-structure-eigenvalues.md",
   "leanSource": "shell-structure-eigenvalues.lean",
   "provenance": "authored"
