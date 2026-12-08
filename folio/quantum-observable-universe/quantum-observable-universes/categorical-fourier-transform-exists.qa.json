@@ -1244,6 +1244,25 @@
         "severity": "minor",
         "evidence": "Lean builds F from a given Laplace L. The proof uses i ∈ ℤ[q,q⁻¹], but that ring has no square root of −1, so exp_q(iξ·) is not defined over the stated ground ring.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "df99bbcf14d3",
+          "ts": "658be01e6b24",
+          "lean": "349f2951d83e",
+          "lean_statement": "f0ba972d6b3d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:14.161Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "categorical-fourier-transform-exists.md:1 'Over the categorical-coordinate ring R[i, q^±1], the Wick rotation F[f](xi) := L[f](-i xi) ... is well defined and equals the categorical Fourier transform tr_M(exp_q(i xi .) . f)'; categorical-fourier-transform-exists.lean:44-46 '(L : CategoricalLaplace A) (s : Irreps → R_q) : ∃ F : CategoricalFourier A Irreps, ∀ j f, F.project j f = L.transform f (s j)'; QIntegralTransforms.lean:46-48 'monoidal_mul : ∀ (f g : A → A) (s) (q_conv : (A → A) → (A → A) → (A → A)), transform (q_conv f g) s = fun x => transform f s (transform g s x)' and :54-56 'monoidal_unit : ∀ s, transform id s = id'",
+        "notes": "Vacuous hypothesis structure: because monoidal_mul quantifies over every q_conv, taking q_conv := fun _ _ => id with monoidal_unit gives T_f ∘ T_g = id for all f, g, hence (g = id) transform f s = id for every f - every CategoricalLaplace is the constant identity, so the Fourier witness is exactly the input-ignoring id the docstring says it replaced (CategoricalFourier.project_const in the -unique file proves the same degeneracy on the Fourier side). Also class C/B: R_q is Z[q,q^-1] (no i, which the narrative proof says is required), s is an arbitrary family rather than -i xi, and the identification with tr_M(exp_q(i xi .) f) is absent. Smallest fix: strengthen the Lean - make the q-convolution a single fixed field/parameter of CategoricalLaplace (not ∀ q_conv), type spectral values over CategoricalCoordinateRing and set s = -i_coord * xi; the tr_M identification needs the pairing as data."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2410,6 +2429,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:15.123Z",
+  "updated_at": "2026-12-07T23:53:14.161Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

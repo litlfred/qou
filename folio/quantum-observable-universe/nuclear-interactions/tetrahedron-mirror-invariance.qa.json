@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ef43f03265ca",
+          "ts": "7a0da40f3e2d",
+          "lean": "966309e04334",
+          "lean_statement": "4e1e5f6f52d1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:02.354Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "minor",
+        "evidence": "Class B (scope, minor): lean.ref TetrahedronMirrorInvariance.lean:95 sixjSq_inv covers .md item 2 and, through its cone (qfact_inv, qint_inv), item 1; generality matches or exceeds the .md (CommRing, q a unit vs field, q≠0). .md item 3 ('framing twist ratio ... is inverted by q→q^-1 ... If K is ordered and q>1, it differs from its mirror') is proved by twistRatio_mirror :108 and twistRatio_ne_mirror :113, outside the referenced declaration."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:19:02.354Z"
+}

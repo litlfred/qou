@@ -10,4 +10,11 @@ export default conjecture({
   title: "Strong charge symmetry $\\chi_{pp} = \\chi_{nn}$ on the three-nucleon triangle",
   lean: { ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.StrongChargeSymmetryK3" },
   tags: ["beta-decay", "tritium", "mirror-nuclei"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-af5p: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

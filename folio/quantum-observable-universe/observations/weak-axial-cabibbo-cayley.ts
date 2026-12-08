@@ -10,4 +10,11 @@ export default conjecture({
   title: "Reflection-depleted axial coupling and the Cayley Cabibbo weight",
   lean: { ref: "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass" },
   tags: ["weak-interaction", "axial-coupling", "cabibbo"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-wk5c: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

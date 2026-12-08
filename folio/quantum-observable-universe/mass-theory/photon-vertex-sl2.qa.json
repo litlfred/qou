@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c0957dbf2496",
+          "ts": "cca925154400",
+          "lean": "66405b648fab",
+          "lean_statement": "9a01884ceb6f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2d3ced3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:01:06.379Z",
+        "reviewed_sha": "4d9f099f131eb66fe0fa11651b349607efedba7c",
+        "evidence": "Lean PhotonVertexSl2.lean:129 covers every part (det, trace = 2-[3]_q, 1-dim characters, trichotomy, golden ratio) with V_(2,1) inhabited by Specht matrices (lines 60-79); warn: the ref theorem asks an ordered K for the field-generic parts. Fail is the narrative: md:9 says the results 'are computed from the Hecke relation and the character values' without showing sigma1^-1 = S1 - h, det V = (-1)(-1), tr V = tr(S0S1) - h tr S0 = -1 - h^2, or why V_(2,1) exists."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:01:06.379Z"
+}
