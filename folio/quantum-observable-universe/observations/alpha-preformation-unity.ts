@@ -11,4 +11,11 @@ export default conjecture({
   title: "The α-cluster formation probability is one",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity" },
   tags: ["alpha-decay", "preformation", "wkb"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-7rzo: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

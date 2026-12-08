@@ -41,7 +41,10 @@ statements, and both channel sums) are checked in Lean in
 `MathlibExt/RowCapObstruction.lean`, where $\dim V_{(1^3)}$ is defined as
 $\binom{N}{3}$; the hook-content formula and the duality itself are cited
 inputs there as here. The $\mathrm{Sym}^2$-gate sentence rests on
-`QOU.EightfoldWay.Sym2GateFSTrichotomy` and on the complex-type computation for
-the Günaydin--Gürsey triple recorded in the statement. That a construction
+`QOU.EightfoldWay.Sym2GateFSTrichotomy` and on the proof that the
+Günaydin--Gürsey triple is of complex type
+(`QOU.StandardModel.ColourTripletComplexType.colourTriple_not_selfConjugate`).
+The $N = 2$ facts about the Jimbo action are proved in
+`BraidKnotOctonion/JimboActionKernel.lean`. That a construction
 inside the framework supplies $N = 3$ is not proved, and the proposition does
 not claim it. $\square$
