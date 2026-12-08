@@ -18,11 +18,11 @@ class (formal check: `heckeClass_eq_of_braid_eq`).
 word that evaluates to $x$. If $\mathrm{nf}(T_\beta) = \mathrm{nf}(T_{\beta'})$, evaluating both
 sides gives $T_\beta = T_{\beta'}$.
 
-*The hadrons and their invariants.* The two hadrons share crossing partition
-(constituent knots) and localisation point $p$ by hypothesis, so they are the
-same hadron with the same Hecke class. A linear functional on $H_n(R, q)$, in
-particular a Markov trace on the Hecke tower, applied to equal elements gives
-equal values (formal check: `hadron_unique_hecke`).
+*The invariants.* A linear functional on $H_n(R, q)$, in particular a Markov
+trace on the Hecke tower, applied to equal elements gives equal values (formal
+check: `hadron_unique_hecke`, which bundles the isotopy step and this one). Only
+the Hecke class enters: the constituents and localisation points of the two
+hadrons play no part in the argument and are not compared.
 
 The converse, from equal Hecke classes back to isotopic braids, is not claimed:
 it would need the map from braids to $H_n(R, q)$ to be injective. $\square$

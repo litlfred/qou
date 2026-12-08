@@ -5,8 +5,8 @@ import QOU.Confinement.HadronDisplay
 /-!
 # QOU.Hadron.exists — existence of hadrons
 
-A stable hadron exists: two unknots linked by the negative Hopf link have crossing
-energy `-2 q⁻¹ < 0` (`QOU.HadronExists.hadron_exists_stable`). `Hadron.exists` records only
+A stable hadron exists: two left-handed trefoils (prime knots) linked by the negative Hopf
+link have crossing energy `-2 q⁻¹ < 0` (`QOU.HadronExists.hadron_exists_stable`). `Hadron.exists` records only
 that the `Hadron` type is inhabited.
 
 LaTeX: `\label{prop:hadron-exists}`
@@ -19,14 +19,14 @@ LaTeX: `\label{prop:hadron-exists}`
 
 namespace QOU
 
-/-- The `Hadron` type is inhabited (two unknots at `θ = φ = 0`). This carries no
+/-- The `Hadron` type is inhabited (two trefoils at `θ = φ = 0`). This carries no
     stability content; the stable witness with negative crossing energy is
     `QOU.HadronExists.hadron_exists_stable` below. -/
 -- Ref: [atiyah1990] Geometry and Physics of Knots
 theorem Hadron.exists : Nonempty Hadron :=
   ⟨{ theta := 0
      phi := 0
-     constituents := [QOU.KnotTheory.unknot, QOU.KnotTheory.unknot]
+     constituents := [QOU.KnotTheory.trefoil, QOU.KnotTheory.trefoil]
      constituents_nonempty := by simp }⟩
 
 end QOU
@@ -40,8 +40,10 @@ inverse is a second parameter `qi` with `q * qi = 1` where it is needed; the ene
 polynomial in `q` and `qi` over any commutative ring. A composite whose linking word has only
 negative crossings has energy `-(c · qi)`, `c` the crossing count; once `q` is realised as a
 positive element of an ordered ring, `qi` is positive too and the energy is negative. The
-negative Hopf link `σ₁⁻²` (two unknots, written `σ_0⁻²` with zero-based generator index) is the
-smallest such witness.
+witness links two left-handed trefoils `σ₁⁻³` (prime knots; primeness is the classical fact that
+a genus-one knot is prime and is not formalised here) by the negative Hopf link `σ₁⁻²` (written
+`σ_0⁻²` with zero-based generator index). The constituents' own words are all-negative too, so
+their crossing energies are negative as well.
 -/
 
 namespace QOU.HadronExists
@@ -106,12 +108,19 @@ def negHopf : BraidWord where
   letters := [⟨0, .negative⟩, ⟨0, .negative⟩]
   components := 2
 
-/-- Two unknots at the base point `(0, 0)`, linked by the negative Hopf link. -/
+/-- The left-handed trefoil `3₁*`, the closed braid `σ_0⁻³` in `B_2` (mirror of `trefoil`). -/
+def leftTrefoil : BraidWord where
+  name := "3_1*"
+  strands := 2
+  letters := [⟨0, .negative⟩, ⟨0, .negative⟩, ⟨0, .negative⟩]
+  components := 1
+
+/-- Two left-handed trefoils at the base point `(0, 0)`, linked by the negative Hopf link. -/
 noncomputable def hopfHadron : LinkedHadron where
   hadron :=
     { theta := 0
       phi := 0
-      constituents := [unknot, unknot]
+      constituents := [leftTrefoil, leftTrefoil]
       constituents_nonempty := by simp }
   linking := negHopf
 
@@ -123,20 +132,38 @@ theorem crossingEnergy_negHopf {R : Type*} [CommRing R] (q qi : R) :
   ring
 
 /-- **`prop:hadron-exists`.** In any ordered commutative ring in which the aether parameter `q`
-is positive with inverse `qi`, there is a hadron composite, two unknots linked by the negative
-Hopf link, whose closure has as many components as constituents, and whose crossing energy is
-`-2 qi < 0`. -/
+is positive with inverse `qi`, there is a hadron composite, two left-handed trefoils linked by
+the negative Hopf link, whose linking closure has as many components as constituents, whose
+crossing energy is `-2 qi < 0`, and each of whose constituent words also has negative crossing
+energy (`-3 qi`). -/
 theorem hadron_exists_stable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi : R) (hqi : q * qi = 1) (hq : 0 < q) :
     ∃ H : LinkedHadron,
       H.linking.components = H.hadron.constituents.length ∧
       crossingEnergy q qi H.linking = -(2 * qi) ∧
-      crossingEnergy q qi H.linking < 0 := by
-  refine ⟨hopfHadron, rfl, crossingEnergy_negHopf q qi, ?_⟩
-  apply crossingEnergy_neg_of_all_negative q qi hqi hq
-  · intro l hl
-    simp only [hopfHadron, negHopf, List.mem_cons, List.mem_nil_iff, or_false] at hl
-    rcases hl with rfl | rfl <;> rfl
-  · decide
+      crossingEnergy q qi H.linking < 0 ∧
+      H.hadron.constituents = [leftTrefoil, leftTrefoil] ∧
+      ∀ K ∈ H.hadron.constituents,
+        crossingEnergy q qi K = -(3 * qi) ∧ crossingEnergy q qi K < 0 := by
+  have hK : crossingEnergy q qi leftTrefoil = -(3 * qi) := by
+    simp only [crossingEnergy, leftTrefoil, letterEnergy, List.map_cons, List.map_nil,
+      List.sum_cons, List.sum_nil]
+    ring
+  have hKneg : crossingEnergy q qi leftTrefoil < 0 := by
+    apply crossingEnergy_neg_of_all_negative q qi hqi hq
+    · intro l hl
+      simp only [leftTrefoil, List.mem_cons, List.mem_nil_iff, or_false] at hl
+      rcases hl with rfl | rfl | rfl <;> rfl
+    · decide
+  refine ⟨hopfHadron, rfl, crossingEnergy_negHopf q qi, ?_, rfl, ?_⟩
+  · apply crossingEnergy_neg_of_all_negative q qi hqi hq
+    · intro l hl
+      simp only [hopfHadron, negHopf, List.mem_cons, List.mem_nil_iff, or_false] at hl
+      rcases hl with rfl | rfl <;> rfl
+    · decide
+  · intro K hKmem
+    simp only [hopfHadron, List.mem_cons, List.mem_nil_iff, or_false, or_self] at hKmem
+    subst hKmem
+    exact ⟨hK, hKneg⟩
 
 end QOU.HadronExists

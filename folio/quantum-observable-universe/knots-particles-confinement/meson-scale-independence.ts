@@ -30,7 +30,7 @@ export default proposition({
     {
       kind: "caveat",
       date: "2026-12-08",
-      body: "The Lean declaration meson_scale_independence proves the ratio statement over an ordered commutative ring: positive mass assignments satisfying a family of ratio conditions $b\\, m_i = a\\, m_j$ are closed under rescaling, so the conditions do not determine $m_\\pi$. The vanishing of the volume normalisation on the Hopf link (zero simplicial volume of a Seifert-fibred complement) is cited in the remark after the statement and not formalised.",
+      body: "The Lean declaration meson_scale_independence proves the ratio statement over an ordered commutative ring: positive mass assignments satisfying a family of ratio conditions $b\\, m_i = a\\, m_j$ are closed under rescaling by every $c > 0$, so the conditions do not determine $m_\\pi$. That the Hecke character ratios under added crossings are conditions of this form is a hypothesis, stated in the remark after the statement as not proved. The vanishing of the volume normalisation on the Hopf link (zero simplicial volume of a Seifert-fibred complement) is cited in the remark after the statement and not formalised.",
     },
   ],
 });

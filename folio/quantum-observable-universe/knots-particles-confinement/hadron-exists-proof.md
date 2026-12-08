@@ -16,14 +16,20 @@ $q'$ satisfying $q q' = 1$).
 $n_- \geq 1$ the energy $-n_-\,q^{-1}$ is negative (formal check:
 `crossingEnergy_neg_of_all_negative`).
 
-*The witness.* Let $\mathfrak{H}_p$ be the composite of two unknots
-$K_1 = K_2 = 0_1$ linked by the negative Hopf link, with braid word
-$\beta = \sigma_1^{-2} \in B_2$; its closure is the Hopf link, whose two
-components are the two unknots. Both crossings are negative, so
+*The witness.* Let $\mathfrak{H}_p$ be the composite of two left-handed trefoils
+$K_1 = K_2 = 3_1^{*}$, each the closure of $\sigma_1^{-3} \in B_2$, linked by the
+negative Hopf link, with linking braid word $\beta = \sigma_1^{-2} \in B_2$, one
+strand for each constituent; the closure of $\beta$ has two components, one for
+each trefoil. The constituents are prime, as [hadron](#def:hadron) requires: the
+trefoil has genus one, and genus is additive under connected sum, so it is not a
+sum of two nontrivial knots (a classical fact that is used here, not formalised).
+Both crossings of $\beta$ are negative, so
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1} < 0,
 $$
 
-and $\mathfrak{H}_p$ satisfies the stability condition (formal check:
-`hadron_exists_stable`). $\square$
+and $\mathfrak{H}_p$ satisfies the stability condition. The constituents' words
+$\sigma_1^{-3}$ are all-negative as well, so the same two steps give each of them
+energy $-3\,q^{-1} < 0$: counting their crossings too would not change the sign
+(formal check: `hadron_exists_stable`). $\square$

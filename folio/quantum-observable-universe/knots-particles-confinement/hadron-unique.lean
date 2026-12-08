@@ -8,10 +8,11 @@ import HeckeTemperleyLieb.MarkovTraceUnique
 /-!
 # Uniqueness of hadrons up to Hecke class
 
-`QOU.HadronUnique.hadron_unique_hecke` (the backing of `prop:hadron-unique`): two hadrons with
-the same base point, the same constituents and the same Hecke normal form of their linking braid
+`QOU.HadronUnique.hadron_unique_hecke` (the backing of `prop:hadron-unique`): isotopic linking
+braids give the same Hecke class, and two hadrons whose Hecke classes have the same normal form
 define the same element of `H_n(q)`, so every linear functional on `H_n(q)`, every Markov trace
-on the Hecke tower included, agrees on them. Braid isotopy is not concluded.
+on the Hecke tower included, agrees on them. Neither equality of the hadrons as composites nor
+braid isotopy is concluded.
 
 `Hadron.unique_up_to_isotopy` below is the record-level step: hadrons whose base point and
 constituent words agree are equal (`Hadron.IsotopyEquiv` is that field-wise agreement).
@@ -127,25 +128,27 @@ theorem heckeClass_eq_of_braid_eq (hqi : q * qi = 1) {H₁ H₂ : HeckeHadron n}
   unfold heckeClass; rw [h]
 
 /-- **`prop:hadron-unique`.** Let `nf` be a Hecke normal form: a representative word
-`nf x` in the free algebra on the generators with `mk (nf x) = x`. Two hadrons with the same
-base point, the same constituents and the same normal form of their Hecke classes are equal as
-hadrons, define the same element of `H_n(q)`, and take equal values under every linear
-functional on `H_n(q)`, in particular under every Markov trace on the Hecke tower. -/
+`nf x` in the free algebra on the generators with `mk (nf x) = x` (any section of the quotient
+map; no particular normal form is constructed). For two hadrons in the Hecke model:
+1. if their linking braids are equal in the braid group (isotopic), their Hecke classes are equal;
+2. if their Hecke classes have the same normal form, the classes are the same element of
+   `H_n(q)`, and every linear functional on `H_n(q)`, in particular every Markov trace on the
+   Hecke tower, takes equal values on them.
+Nothing is concluded about the base points or constituents of the two hadrons, nor about
+isotopy of the linking braids. -/
 theorem hadron_unique_hecke (hqi : q * qi = 1)
     (nf : Hecke K q qi n → FreeAlgebra K (Fin n)) (hnf : ∀ x, Hecke.mk K q qi n (nf x) = x)
-    (H₁ H₂ : HeckeHadron n)
-    (hθ : H₁.hadron.theta = H₂.hadron.theta) (hφ : H₁.hadron.phi = H₂.hadron.phi)
-    (hc : H₁.hadron.constituents = H₂.hadron.constituents)
-    (hNF : nf (heckeClass K q qi n hqi H₁) = nf (heckeClass K q qi n hqi H₂)) :
-    H₁.hadron = H₂.hadron ∧
+    (H₁ H₂ : HeckeHadron n) :
+    (H₁.braid = H₂.braid → heckeClass K q qi n hqi H₁ = heckeClass K q qi n hqi H₂) ∧
+    (nf (heckeClass K q qi n hqi H₁) = nf (heckeClass K q qi n hqi H₂) →
       heckeClass K q qi n hqi H₁ = heckeClass K q qi n hqi H₂ ∧
       (∀ τ : Hecke K q qi n →ₗ[K] K,
         τ (heckeClass K q qi n hqi H₁) = τ (heckeClass K q qi n hqi H₂)) ∧
       (∀ (z : K) (T : MarkovTraceFamily K q qi z),
-        T.tr n (heckeClass K q qi n hqi H₁) = T.tr n (heckeClass K q qi n hqi H₂)) := by
+        T.tr n (heckeClass K q qi n hqi H₁) = T.tr n (heckeClass K q qi n hqi H₂))) := by
+  refine ⟨heckeClass_eq_of_braid_eq K q qi n hqi, fun hNF => ?_⟩
   have hT : heckeClass K q qi n hqi H₁ = heckeClass K q qi n hqi H₂ := by
     rw [← hnf (heckeClass K q qi n hqi H₁), ← hnf (heckeClass K q qi n hqi H₂), hNF]
-  exact ⟨QOU.Hadron.unique_up_to_isotopy _ _ ⟨hθ, hφ, hc⟩, hT, fun τ => by rw [hT],
-    fun z T => by rw [hT]⟩
+  exact ⟨hT, fun τ => by rw [hT], fun z T => by rw [hT]⟩
 
 end QOU.HadronUnique

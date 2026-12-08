@@ -9,7 +9,8 @@ From `ToricConicOpt.CollisionBarrier`: if some state `z` is a bottom (every stat
 without rising above its own height) and moves are symmetric, then (i) a collision transition
 between confined `a, b` at energy `E` exists iff `h b ≤ h a + E` (`allowed_iff_of_bottom`), and
 (ii) a confined state is metastable iff it has the least height among confined states
-(`metastable_iff_global_min`). Contrapositive (iii): a metastable confined state above a lower
+(`metastable_iff_global_min`); and the gap of a connected pair is the truncated height
+difference `h b - h a` (`gap_eq_of_bottom`, new here). Contrapositive (iii): a metastable confined state above a lower
 confined state rules out every bottom.
 
 The crossing-count instance (new here). States are power vectors `x : ι → ℤ` (the powers of a
@@ -82,7 +83,21 @@ theorem crossCount_isBottom :
 
 end CrossingCount
 
-/-- **`prop:collision-no-metastability`.** (i) and (ii) under any bottom; (iii) their
+/-- **The gap under a bottom.** With symmetric moves and a bottom, the gap of a connected pair is
+the truncated height difference `h b - h a` (zero when `b` is not higher than `a`): the
+transition is allowed at `E` exactly when `h b ≤ h a + E`, and the least such `E` is `h b - h a`. -/
+theorem gap_eq_of_bottom {S : Type*} {Adj : S → S → Prop} {h : S → ℕ} {Confined : S → Prop}
+    (hsymm : ∀ x y, Adj x y → Adj y x) {z : S} (hz : IsBottom (Adj := Adj) (h := h) z)
+    {a b : S} (hc : ∃ E, Allowed Adj h Confined E a b) :
+    gap a b hc = h b - h a := by
+  obtain ⟨E₀, hE₀⟩ := hc
+  have hlow := height_diff_le_gap ⟨E₀, hE₀⟩
+  have hup : gap a b ⟨E₀, hE₀⟩ ≤ h b - h a :=
+    (allowed_iff_gap_le ⟨E₀, hE₀⟩ _).1
+      ((allowed_iff_of_bottom hsymm hz hE₀.1 hE₀.2.1 _).2 (by omega))
+  omega
+
+/-- **`prop:collision-no-metastability`.** (i), the gap formula and (ii) under any bottom; (iii) their
 contrapositive; (iv) the crossing-count instance, where the zero power vector is a bottom, so
 (i) and (ii) hold for every choice of confined states. -/
 theorem collision_no_metastability :
@@ -90,6 +105,7 @@ theorem collision_no_metastability :
        (_hsymm : ∀ x y, Adj x y → Adj y x) {z : S} (_hz : IsBottom (Adj := Adj) (h := h) z),
       (∀ {a b : S}, Confined a → Confined b → ∀ E : ℕ,
         (Allowed Adj h Confined E a b ↔ h b ≤ h a + E)) ∧
+      (∀ {a b : S} (hc : ∃ E, Allowed Adj h Confined E a b), gap a b hc = h b - h a) ∧
       (∀ {a : S}, Confined a →
         (Metastable (Adj := Adj) (h := h) (Confined := Confined) a ↔
           ∀ b, Confined b → h a ≤ h b))) ∧
@@ -103,10 +119,13 @@ theorem collision_no_metastability :
       IsBottom (Adj := powAdj (ι := ι)) (h := crossCount) (0 : ι → ℤ) ∧
       (∀ {a b : ι → ℤ}, Confined a → Confined b → ∀ E : ℕ,
         (Allowed powAdj crossCount Confined E a b ↔ crossCount b ≤ crossCount a + E)) ∧
+      (∀ {a b : ι → ℤ} (hc : ∃ E, Allowed powAdj crossCount Confined E a b),
+        gap a b hc = crossCount b - crossCount a) ∧
       (∀ {a : ι → ℤ}, Confined a →
         (Metastable (Adj := powAdj) (h := crossCount) (Confined := Confined) a ↔
           ∀ b, Confined b → crossCount a ≤ crossCount b))) := by
   refine ⟨fun {S Adj h Confined} hsymm {z} hz => ⟨fun ha hb E => allowed_iff_of_bottom hsymm hz ha hb E,
+    fun hc => gap_eq_of_bottom hsymm hz hc,
     fun ha => metastable_iff_global_min hsymm hz ha⟩, ?_, ?_⟩
   · intro S Adj h Confined hsymm a b hm hb hlt z hz
     have := (metastable_iff_global_min hsymm hz hm.1).1 hm b hb
@@ -114,6 +133,7 @@ theorem collision_no_metastability :
   · intro ι _ _ Confined
     have hz := crossCount_isBottom (ι := ι)
     exact ⟨hz, fun ha hb E => allowed_iff_of_bottom powAdj_symm hz ha hb E,
+      fun hc => gap_eq_of_bottom powAdj_symm hz hc,
       fun ha => metastable_iff_global_min powAdj_symm hz ha⟩
 
 end QOU.Confinement

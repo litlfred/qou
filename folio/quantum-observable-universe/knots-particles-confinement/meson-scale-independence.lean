@@ -4,8 +4,10 @@ import Mathlib.Tactic
 /-!
 # `prop:meson-scale-independence` — mass ratios do not fix the meson scale
 
-The Hecke character ratios under additional crossings fix only **ratios** of meson masses,
-such as `m_K / m_π`. A ratio condition `m_i / m_j = a / b` is written without division as the
+Suppose the meson masses are constrained only by **ratio** conditions, such as one on
+`m_K / m_π`. (That the Hecke character ratios under additional crossings are conditions of this
+kind is not proved here; it is the hypothesis under which this statement applies to them.)
+A ratio condition `m_i / m_j = a / b` is written without division as the
 homogeneous relation `b · m_i = a · m_j` (`RatioConstraint.Holds`). Homogeneous relations are
 unchanged when every mass is multiplied by the same `c`, so any positive mass assignment that
 satisfies a family of ratio conditions can be rescaled to another positive assignment that
@@ -59,13 +61,16 @@ theorem ratio_rescale [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
   ⟨fun i => mul_pos hc (hpos i), fun C hC => (hm C hC).smul c⟩
 
 /-- **`prop:meson-scale-independence`.** Ratio conditions do not determine `m_π`: given any
-    positive mass assignment `m` satisfying a family `cs` of ratio conditions, there is another
-    positive assignment satisfying all of `cs` whose pion mass differs from `m_π`. -/
+    positive mass assignment `m` satisfying a family `cs` of ratio conditions, (1) for every
+    `c > 0` the rescaled assignment `c · m` is positive and satisfies all of `cs`, and (2) there
+    is another positive assignment satisfying all of `cs` whose pion mass differs from `m_π`. -/
 -- Ref: [leitner2026] prop:meson-scale-independence
 theorem meson_scale_independence [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
     (cs : Set (RatioConstraint ι R)) (π : ι) (m : ι → R) (hpos : ∀ i, 0 < m i)
     (hm : ∀ C ∈ cs, C.Holds m) :
+    (∀ c : R, 0 < c → (∀ i, 0 < c * m i) ∧ (∀ C ∈ cs, C.Holds (fun i => c * m i))) ∧
     ∃ m' : ι → R, (∀ i, 0 < m' i) ∧ (∀ C ∈ cs, C.Holds m') ∧ m' π ≠ m π := by
+  refine ⟨fun c hc => ratio_rescale cs m hpos hm c hc, ?_⟩
   obtain ⟨hpos', hm'⟩ := ratio_rescale cs m hpos hm 2 zero_lt_two
   refine ⟨fun i => 2 * m i, hpos', hm', fun h => ?_⟩
   have h0 : m π = 0 := by linear_combination h
