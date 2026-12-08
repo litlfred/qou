@@ -1,6 +1,7 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.BorromeanNormalForm
+import QOU.BraidsAndKnots.BurauB3Faithful
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Perturb
@@ -161,6 +162,14 @@ import QOU.Core.BraidImageEigenphaseAlgebraic
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.UnitSphereInversion
+import QOU.Core.MobiusDivisionRing
+import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.IdealGluingCombinatorics
+import QOU.Core.RileyIdealTriangulations
+import QOU.Core.IdealGluingCycles
+import QOU.Core.RileyPoincareWords
+import QOU.Core.QuaternionPoincareExtension
+import QOU.Core.RileyKnotGroups
 import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.collatz_three_forms
 import QOU.Core.collatz_contact_boundary
@@ -1192,6 +1201,11 @@ import QOU.Transcendental.BraidKnotOctonion.BlochWignerPositive
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
 import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion
 import QOU.Transcendental.MassTheory.HyperbolicQuotient
+import QOU.Transcendental.MassTheory.HyperbolicMobiusAction
+import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume
+import QOU.Transcendental.MassTheory.KnotComplementVolume
+import QOU.Transcendental.MassTheory.IdealPoincarePolyhedron
+import QOU.Transcendental.MassTheory.KnotComplementPoincare
 import QOU.MassTheory.HopfLinkComplexVolume
 import QOU.Transcendental.MassTheory.HyperbolicVolumeFubini
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
@@ -1427,6 +1441,7 @@ import QOU.FluidDynamics.q_bkm_criterion
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
 import QOU.FluidDynamics.LambCalculus
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
+import QOU.Transcendental.FluidDynamics.ReebBeltramiRegularFlow
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
 import QOU.FluidDynamics.AetherNetworkShunt
@@ -1508,6 +1523,7 @@ import QOU.Nuclear.FiveTwoSaddleRoots
 import QOU.Nuclear.FiveTwoVSide
 import QOU.Nuclear.FiveTwoStokesMatrixIdentities
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
+import QOU.Nuclear.FiveTwoTraceFieldArithmetic
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
 import QCalculus.HabiroTailStar
 import QCalculus.HabiroTailCorollaries

@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "02f7f0c1052f",
+          "ts": "4b31866da238",
+          "lean": "9077c64661f5",
+          "lean_statement": "8a7721e1dee9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-E",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:14.380Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Item 3 asserts 'tr_λ(x^k) = Σ_S M(j,|S|) ∏ P_k(c_a,d_a) ∏ u_a^k'. Lean nucleon-block-spectral-coordinates.lean:49-53 proves only 'blockTrace mult u B k = Σ_S mult S.card * ∏ chebP … * ∏ u a ^ k' where NucleonSpectralVariety.lean:115-117 defines blockTrace as that same sum with (B a ^ k).trace, for arbitrary 'mult', so item 3 is item 1 lifted through a definition; the identification with the Specht-module trace (Gelfand–Tsetlin splitting, Schur–Weyl spins 3/2,1/2) is not stated (file docstring :20-23 says so). Item 2's u_a = q^{w_a}, d_a = (-1)^{ℓ_a} for a braid word is reduced to generic list-product lemmas (:45-47) without the eigenvalue facts q, -q⁻¹. Items 1, 4, 5 are faithful and substantive (trace_jet_relation, coup_eq_M, linear_relation_A2 by decide).",
+        "notes": "Smallest fix: narrow item 3 (and items 4-5 accordingly) to 'define T_λ := Σ_S M(j,|S|)∏tr(B_a^k)∏u_a^k; then it depends only on (c_a,d_a)…', moving 'this is the trace on S^λ' to a cited remark; or formalise the Specht-module trace identity. Instantiate mult := fun r => M A r J in the Lean item 3 so M(j,r) is the coupling count, not arbitrary."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:14.380Z"
+}

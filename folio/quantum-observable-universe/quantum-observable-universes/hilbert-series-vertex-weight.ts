@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:hilbert-series-vertex-weight",
+  tracking: ["qou-a026"],
   title:
     "The one-sided vertex weight as the graded Hilbert series of $\\mathrm{Sym}(V_2)$ for $U_q(\\mathfrak{sl}_2)$",
   lean: {

@@ -23,5 +23,11 @@ export default proposition({
         "relabellings are Bring's automorphisms, nor that the sign twist is the open " +
         "hypercharge sign. Bean qou-h0zz.",
     },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Statement scoped to the Lean: h0K_is_signed_strand_charges proves the class-function identity chi_[2,1,1,1] = sgn * (#fix - 1) on the seven representatives; H0(B,K) = [2,1,1,1] (cellular Hopf trace plus Hodge splitting H1 = H0(K) + conj) is not formalised (hopf_trace_h1 is cell-character arithmetic; h0K_character_forced takes the genus facts as hypotheses). It is now an explicit input with the cite farkas-kra1992 and a labelled 'The input' remark carrying the former proof steps. Review sm3 (disagree).",
+    },
   ],
 });

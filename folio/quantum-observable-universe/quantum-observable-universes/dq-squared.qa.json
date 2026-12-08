@@ -1264,6 +1264,42 @@
         "severity": "critical",
         "evidence": "Lean defines the obstruction as a product and models the wedge with dΘ as a nonzero scalar. The formula is verified. The \"iff α Reeb-invariant\" claim is false. Counterexample: on ℝ³ take Θ = dz − y dx and α = z dx. Then ℒ_ξα = dx ≠ 0, but dΘ∧dx = 0.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "4b0f3ed3a3e1",
+          "ts": "4bc99ead6d6a",
+          "lean": "b4b7e3012d2a",
+          "lean_statement": "afeb1c3d4c9b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:11.919Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "minor",
+        "evidence": "dq-squared.md:1 'Conversely, if q != 1 and L_xi alpha is a horizontal form of degree less than 1/2 rank H, then d_q^2 alpha = 0 forces L_xi alpha = 0' vs dq-squared.lean:190 'theorem dq_squared_operator_converse ... (hinj : c.w • (c.L • alpha) = 0 -> c.L • alpha = 0)' -- the degree hypothesis is replaced by the injectivity it is supposed to imply; the proof says 'Lefschetz property ... (cited; Lean statement pending)'.",
+        "notes": "Class C. The formula d_q^2 = q^-1(1-q^-1) dTheta wedge L_xi is derived honestly by dq_squared_operator / ContactOperators.dq_sq from d^2=0, Theta^2=0, [d,L]=0, [e,L]=0 and Leibniz (structure fields are the inputs, not the claim), and the q=1 / Reeb-invariant vanishing matches. Only the converse differs: .md hypothesis is a degree bound, Lean's is injectivity of dTheta wedge on L_xi alpha. Narrative proof is explanatory and gives a correct counterexample in high degree."
+      },
+      {
+        "field_hash": {
+          "md": "96a28d389a57",
+          "ts": "4bc99ead6d6a",
+          "lean": "b4b7e3012d2a",
+          "lean_statement": "afeb1c3d4c9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:54.226Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "notes": "Compared .md operator hypotheses (d^2=0, e^2=0, dL=Ld, eL=Le, de+ed=w; d_q = q^-1 d + (1-q^-1) eL) with structure ContactOperators and dq_squared_operator: identical hypotheses, conclusion d_q^2 = q^-1(1-q^-1) w L; converse matches dq_squared_operator_converse (IsDomain, NoZeroSMulDivisors, q≠1, injectivity hyp). Fields are hypotheses, not the conclusion. Proof explains the cross-term cancellation. Notes: the authorNote caveat text is stale; the archimedean d_q uses Theta∧L_xi, not the categorical pi_V∘d = Theta∧iota_xi d (differ by Theta∧d iota_xi) - worth a sentence."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2417,6 +2453,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:12.302Z",
+  "updated_at": "2026-12-08T00:35:54.226Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

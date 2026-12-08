@@ -13,9 +13,10 @@ conditional on each orbital channel binding (`b_i > 0`, the hypothesis the
 statement takes from `conj:h2-lp-dual-binding`; the values of `b_i` come from
 `conj:q-integer-mass-formula`, and only their signs are used here):
 
-*For `CO` the covalent-bond-selection LP selects an active set of cardinality
-`2`: two orthogonal orbital channels `σ ⊥ π`. The triple bond is completed by a
-third, dative channel that the program does not select.*
+*For `CO` every optimum of the covalent-bond-selection LP fills its budget
+`V_CO = 2`, and every integral optimum has an active set of cardinality `2`.
+When the transverse channel `π_y` binds no more strongly than `σ` and `π_x`, the
+optimum may be taken to be two orthogonal orbital channels `σ ⊥ π_x`.*
 
 ## The program (as in the prose proof)
 
@@ -43,8 +44,9 @@ The budget is `V_CO = min (cap C) (cap O)` with the octet capacity
   cardinality `2`.
 * `co_lp_dual_binding` (the `lean.ref` target) conjoins these.
 
-The dative channel is outside the program (it uses no carbon valence electron)
-and is not formalised: it is a named addition fixed by the observed bond order.
+Pairs in which both electrons come from one atom (the dative channel) are
+outside the program and are not formalised; `rem:co-dative-third-channel`
+discusses them.
 
 ## Superseded declarations (kept, not deleted)
 
@@ -203,20 +205,19 @@ theorem co_active_set_card_two (b x : Fin 3 → R) (hb : ∀ i, 0 < b i)
   exact_mod_cast hc
 
 /-- **Proposition `prop:co-lp-dual-binding`** (resolving declaration).
-    With every channel binding (`b i > 0`) and `π_y` binding no more strongly
-    than `σ` and `π_x`:
+    With every channel binding (`b i > 0`):
     1. the budget is `V_CO = min (cap C) (cap O) = 2`;
     2. every optimum spends the whole budget;
-    3. the vertex `σ, π_x` open is optimal and its active set has cardinality `2`;
-    4. every integral optimum has an active set of cardinality `2`.
-    The covalent bond order is therefore `2`; the third (dative) channel is not
-    selected by the program. -/
+    3. if moreover `π_y` binds no more strongly than `σ` and `π_x`
+       (`b 2 ≤ b 0`, `b 2 ≤ b 1`), the vertex `σ, π_x` open is optimal;
+    4. that vertex has an active set of cardinality `2`;
+    5. every integral optimum has an active set of cardinality `2`.
+    Only part 3 uses the ordering of the bindings. -/
 -- Ref: [bertsimas1997] https://www.isbns.net/isbn/9781886529199 (LP duality, integral vertices)
-theorem co_lp_dual_binding (b : Fin 3 → R) (hb : ∀ i, 0 < b i)
-    (h0 : b 2 ≤ b 0) (h1 : b 2 ≤ b 1) :
+theorem co_lp_dual_binding (b : Fin 3 → R) (hb : ∀ i, 0 < b i) :
     coBudget = 2 ∧
     (∀ x, CoOptimal ((coBudget : ℕ) : R) b x → x 0 + x 1 + x 2 = 2) ∧
-    CoOptimal ((coBudget : ℕ) : R) b coTopTwo ∧
+    (b 2 ≤ b 0 → b 2 ≤ b 1 → CoOptimal ((coBudget : ℕ) : R) b coTopTwo) ∧
     (Finset.univ.filter fun i => (coTopTwo : Fin 3 → R) i = 1).card = 2 ∧
     (∀ x, CoOptimal ((coBudget : ℕ) : R) b x → (∀ i, x i = 0 ∨ x i = 1) →
       (Finset.univ.filter fun i => x i = 1).card = 2) := by
@@ -225,7 +226,7 @@ theorem co_lp_dual_binding (b : Fin 3 → R) (hb : ∀ i, 0 < b i)
     intro i; fin_cases i <;> simp [coTopTwo]
   refine ⟨coBudget_eq_two, ?_, ?_, ?_, ?_⟩
   · intro x hx; rw [hV] at hx; exact co_optimum_fills_budget b x hb hx
-  · rw [hV]; exact coTopTwo_optimal b h0 h1 (le_of_lt (hb 2))
+  · intro h0 h1; rw [hV]; exact coTopTwo_optimal b h0 h1 (le_of_lt (hb 2))
   · have hc := co_card_active_eq_sum (coTopTwo : Fin 3 → R) hint
     have : (coTopTwo : Fin 3 → R) 0 + coTopTwo 1 + coTopTwo 2 = 2 := by
       simp [coTopTwo]; norm_num

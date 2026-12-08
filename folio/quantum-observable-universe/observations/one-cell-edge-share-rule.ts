@@ -9,4 +9,11 @@ export default conjecture({
   title: "One-cell-edge share rule",
   lean: { ref: "qou:QOU.Core.OneCellEdgeShareRule" },
   tags: ["nuclear-binding", "edge-share"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-5mph: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

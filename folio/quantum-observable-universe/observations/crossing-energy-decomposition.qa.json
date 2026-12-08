@@ -1252,6 +1252,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "minor",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Sibling `QOU.Braiding` (matches the ref) proves items 1–4 and the bridge identities: split, both mirror laws, ratio = tanh for m = 0, the general (p+m)/(p−m) factor and a counterexample `ratio_two_one_ne_tanh`. All genuine. I re-derived each identity by hand (p(c+s) − m(c−s) = (p−m)c + (p+m)s, etc.); all correct. Warn for: (a) \"mirror σ\" reuses σ, the Hecke generator (register §7a); (b) the \"symmetric\" channel is the one that is odd under the mirror; the md says so, but the names invite the wrong reading; (c) \"the N → ∞ limit of the coloured Jones polynomial integrates these lengths into the knot volume\" is the volume conjecture stated as fact, unencoded."
+      },
+      {
+        "field_hash": {
+          "md": "d7b42ce1e604",
+          "ts": "670c20276687",
+          "lean": "4db7ee557cea",
+          "lean_statement": "a7826f1a2c39"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-observations-drain-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:26:29.943Z",
+        "reviewed_sha": "985f7afd110853c1fc1c02a661eb351df8387411",
+        "notes": "Independent reviewer. lean-verify exit 0, no sorry. QOU.Braiding.crossing_energy_decomposition states all four claims with the text's hypotheses (q > 1; p != 0 for the positive closure; p - m != 0 for the general ratio) and proves each. Earlier warnings: (a) sigma for the mirror reuses the Hecke symbol, notation only; (b) 'symmetric' means parity in lambda, and claim 2 says the cosh channel negates under the mirror, so claims, proof and Lean agree; (c) the volume conjecture is now cited as open (owner card 2026-12-08). Exposition remarks: the opening sentence's 'under the mirror operation sigma' should read 'under lambda -> -lambda'; 'real and rotational parts' is an unexplained reading."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2275,6 +2292,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T22:00:14.432Z",
+  "updated_at": "2026-12-08T00:26:29.943Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

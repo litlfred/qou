@@ -28,7 +28,8 @@
     "electrical-network",
     "ground-ring"
   ],
-  "leanRef": "qou:QOU.MTower.KenyonLambdaDividedPower.lamInt_balanced",
+  "leanRef": "qou:QOU.QuantumNetworks.KenyonAngle.kenyon_angle_divided_powers_full",
   "text": "kenyon-angle-divided-powers.md",
+  "leanSource": "kenyon-angle-divided-powers.lean",
   "provenance": "authored"
 }

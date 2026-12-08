@@ -1,28 +1,32 @@
 *Let $R \supseteq \mathbb{Q}(q)$ with $q$ generic; write $[m]_q = (q^m - q^{-m})/(q - q^{-1})$, so that $[2]_q = q + q^{-1}$. A **Markov trace** on the tower $H_1 \subset H_2 \subset \cdots$ is a compatible family of linear functionals $\tau_n \colon H_n(R,q) \to R$ satisfying M1 ($\tau(1) = 1$), M2 (cyclicity, $\tau(xy) = \tau(yx)$) and M3 ($\tau(x \sigma_{n-1}) = z \, \tau(x)$ for $x \in H_{n-1}$), for a parameter $z \in R$.*
 
-**(i) Uniqueness at a fixed parameter.** *For each $z$ there is exactly one Markov trace on the tower with that parameter, the Ocneanu–Jones trace $\mathrm{tr}^{z}_M$. This follows from M1–M3 alone. Non-degeneracy of the induced pairing is neither a hypothesis nor a conclusion of it, and cannot serve as the selection criterion: on the split semisimple $H_n(R,q)$ **every** weight vector $(w_\lambda)_{\lambda \vdash n}$ with all $w_\lambda \neq 0$ induces a non-degenerate associative form, so "non-degenerate" singles out nothing. In particular it leaves $z$ free.*
-
-**(ii) Selection of the parameter in the QOU mass channel.** *What fixes $z$ is not non-degeneracy but a prescribed degeneracy. The mass fibre is the fundamental $V$ of $\mathrm{SU}_q(2)$, of quantum dimension $[2]_q$, so $V^{\otimes n}$ carries no channel $\lambda$ with $\ell(\lambda) \geq 3$ ([eigenbasis decomposition](#lem:feynman-eigenbasis-decomposition)). A trace that is the categorical trace of the fibre action therefore puts weight $y_\lambda = 0$ on every such $\lambda$ (the **row cap**) and nonzero weight on the channels the fibre does supply (**faithfulness on the two-row blocks**). Imposed at level $3$, the first level at which the row cap says anything, those two conditions, together with M1–M3 at an unknown $z$, determine everything:*
+*Let $\tau$ be a cyclic functional on $H_3(R, q)$ satisfying M1 and M3 for an unknown parameter $z$, and write $\tau = y_{(3)}\chi_{(3)} + y_{(2,1)}\chi_{(2,1)} + y_{(1^3)}\chi_{(1^3)}$ for its expansion in the irreducible characters. Suppose $\tau$ is the categorical trace of the fibre action on $V^{\otimes 3}$, where the mass fibre $V$ is two-dimensional, the fundamental of $\mathrm{SU}_q(2)$. Then $\tau$ puts no weight on the channel $V^{\otimes 3}$ lacks and nonzero weight on the two-row channel it supplies,*
 
 $$
-  y_{(n-k,\,k)} \;=\; \frac{[\,n-2k+1\,]_q}{[2]_q^{\,n}},
+  y_{(1^3)} = 0 \quad (\text{row cap}), \qquad y_{(2,1)} \neq 0 \quad (\text{faithfulness}),
+$$
+
+*and these two conditions, together with M1 and M3, determine the weights and the parameter:*
+
+$$
+  [2]_q^{2}\, y_{(2,1)} \;=\; 1,
   \qquad
-  y_\lambda \;=\; 0 \ \ (\ell(\lambda) \geq 3),
+  y_{(3)} \;=\; 1 - 2\,y_{(2,1)},
   \qquad
   z \, [2]_q \;=\; q^{2},
 $$
 
-*that is, $z = q^{3}/(q^{2}+1)$. Neither condition may be dropped: without the row cap $z$ is free across the full one-parameter Ocneanu family, and without faithfulness the trivial character $y = (1, 0, \ldots, 0)$ at $z = q$ satisfies M1–M3 and the row cap alike.*
+*that is, $y = \bigl([4]_q/[2]_q^{3},\ 1/[2]_q^{2},\ 0\bigr)$ and $z = q^{3}/(q^{2}+1)$. Neither condition may be dropped: without the row cap $z$ is free across the Ocneanu family, and without faithfulness the trivial character $y = (1, 0, 0)$ at $z = q$ satisfies M1, M3 and the row cap alike.*
 
-**(iii) What the pairing then is.** *Consequently $\langle x, y \rangle_\tau := \mathrm{tr}_M(xy)$ is **degenerate** on $H_n(R,q)$ for $n \geq 3$, and the radical of the form is exactly the Temperley–Lieb ideal $I_n = \ker\bigl(H_n(q) \twoheadrightarrow \mathrm{TL}_n(q)\bigr)$, neither larger nor smaller. (This radical is that of the form; the Jacobson radical of $H_n$ is zero, since $H_n$ is split semisimple at generic $q$.) $\mathrm{tr}_M$ vanishes identically on $I_n$, so it is determined on all of $H_n(R,q)$ and uniqueness holds on the nose. It descends to a non-degenerate pairing on the quotient. It is $(\mathrm{TL}_n(q), \mathrm{tr}_M)$, not $(H_n(R,q), \mathrm{tr}_M)$, that is a symmetric Frobenius algebra.*
+The antecedent, that the mass-channel trace is the categorical trace of the fibre action, holds once the mass channel is read on the closed-diagram layer of the canonical readout of [`def:quantum-observable-universe`](#def:quantum-observable-universe); that the closure of a braid is this quantum trace is cited \cite{turaev1994}. The post-transcription module trace weights $\lambda$ by the classical $\dim V_\lambda$ and is not a Markov trace for generic $q$, so the layer is a choice.
 
-**Status.** *(i) and (iii) are unconditional. (ii) is an implication. Its antecedent, that the mass-channel trace is the categorical trace of the fibre action on $V^{\otimes n}$, holds once the mass channel is read on the closed-diagram layer of the canonical readout of [`def:quantum-observable-universe`](#def:quantum-observable-universe): that trace weights channel $\lambda$ by $[\dim V_\lambda]_q/[2]_q^{\,3}$, it meets the row cap because $[0]_q = 0$ and faithfulness because $[2]_q \neq 0$, and it satisfies the three Markov equations at $z = q^{3}/(q^{2}+1)$ (proved at $n = 3$ over a field with $q \neq 0$, $q^{2}+1 \neq 0$). That the closure of a braid is this quantum trace is cited \cite{turaev1994}, not formalised. The post-transcription module trace weights $\lambda$ by the classical $\dim V_\lambda$ and is not a Markov trace for generic $q$, so the layer is a choice; the implication itself is proved at $n = 3$. Its extension to $n > 3$ rests on the restriction property together with the closed form above, which follows for every $n$ from the Ocneanu weight formula \cite{jones1987} evaluated at $z = q^{3}/(q^{2}+1)$.*
+**Known results around the selection, not claimed here.** Three classical facts frame the proposition; they are cited, and their formalisation in this paper is open. *(Uniqueness at a fixed parameter.)* For each $z$ there is exactly one Markov trace on the tower with that parameter, the Ocneanu–Jones trace $\mathrm{tr}^{z}_M$ \cite{jones1987}; non-degeneracy of the induced pairing plays no role, since on split semisimple $H_n(R,q)$ every nowhere-vanishing weight vector gives a non-degenerate form. *(All levels.)* At $z = q^{3}/(q^{2}+1)$ the Ocneanu weight formula gives $y_{(n-k,k)} = [\,n-2k+1\,]_q/[2]_q^{\,n}$ and $y_\lambda = 0$ for $\ell(\lambda) \geq 3$ at every $n$ \cite{jones1987}. *(The pairing.)* The form $\langle x, y\rangle := \mathrm{tr}_M(xy)$ is then degenerate on $H_n(R,q)$ for $n \geq 3$, with radical exactly the Temperley–Lieb ideal $I_n = \ker\bigl(H_n(q) \twoheadrightarrow \mathrm{TL}_n(q)\bigr)$, and it descends to a non-degenerate symmetric Frobenius form on $\mathrm{TL}_n(q)$ \cite{wenzl1988}.
 
 | form | $\tau(1)$ | $z = \tau(\sigma_i)$ | $y_\lambda$ | radical of $\langle \cdot, \cdot \rangle_\tau$ | non-degenerate? |
 |---|---:|---:|---|---|---|
 | Jones–Markov $\mathrm{tr}_M$ ($z = q^{3}/(q^{2}+1)$) | $1$ | $q^{3}/(q^{2}+1)$ | $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$; $y_\lambda = 0$ for $\ell(\lambda) \geq 3$ | the Temperley–Lieb ideal $I_n$ (zero for $n \leq 2$) | **no** on $H_n(q)$; **yes** on $\mathrm{TL}_n(q) = H_n(q)/I_n$ |
 
-## Proof
+## Context: from the aether to the Markov trace
 
 The chain from the QOU aether to the Markov trace runs through four
 steps:
@@ -68,7 +72,7 @@ $$
 
 The **Jones–Markov form** $\mathrm{tr}_M$ satisfies:
 - $\mathrm{tr}_M(1) = 1$.
-- $\mathrm{tr}_M(x \sigma_{n-1}) = z \cdot \mathrm{tr}_M(x)$ for $x \in H_{n-1}$, with $z = q^{3}/(q^{2}+1)$ (derived in Step 3b of the proof, not stipulated).
+- $\mathrm{tr}_M(x \sigma_{n-1}) = z \cdot \mathrm{tr}_M(x)$ for $x \in H_{n-1}$, with $z = q^{3}/(q^{2}+1)$ (derived in the proposition, not stipulated).
 
 Its block weights are $\mathrm{tr}_M(p_\lambda) = y_\lambda$, given by the Ocneanu hook–content product at framing ratio $a^2 = z / z_{-}$, where $z_{-} = z - (q - q^{-1})$. At $z = q^{3}/(q^{2}+1)$ that ratio is exactly $q^{4}$, since $z_{-} = 1/(q(q^{2}+1))$ and hence $z / z_{-} = q^{4}$ identically in $q$. The numerator factor $z \, q^{c(x)} - z_{-} \, q^{-c(x)}$ therefore vanishes precisely on cells of content $c(x) = -2$, the cells in position $(r+2, r)$, the first of which is $(3,1)$; and a Young diagram contains such a cell if and only if $\ell(\lambda) \geq 3$. Hence $y_\lambda = 0 \iff \ell(\lambda) \geq 3$: the row cap is not an extra input to the weight formula but a reading of it, and the vanishing set is *exactly* the Temperley–Lieb ideal. The Markov-trace uniqueness theorem then fixes $\mathrm{tr}_M$ among traces with this $z$; it says nothing about non-degeneracy.
 
@@ -81,24 +85,9 @@ $$
 $$
 where the sum runs over $\lambda \vdash n$ with $\ell(\lambda) \leq 2$, every other character being annihilated, and $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$. Equivalently $\mathrm{tr}_M$ factors through $\mathrm{TL}_n(q)$, whose dimension is $\mathrm{Catalan}(n)$ \cite{kimlee2018}, and the surviving blocks carry $\sum d_\lambda^2 = \mathrm{Catalan}(n)$ of the $n!$ dimensions of $H_n(q)$. For a geometric construction of a two-parameter trace on the Hecke algebra whose expansion in irreducible characters is given by Lusztig's Fourier transform and mixed Poincaré polynomials of character sheaves, see \cite{webster-williamson-2014-markov}, Cor. 13.
 
-## Selection theorem
-
-**Theorem (Markov-trace selection).** *Let $\tau$ be a cyclic functional on the tower satisfying M1 and M3 for **some** parameter $z$, and let $(w_\lambda)_{\lambda \vdash 3}$ be its level-$3$ weight vector. Suppose*
-
-1. *(**row cap**) $w_\lambda = 0$ whenever $\ell(\lambda) \geq 3$, and*
-2. *(**faithfulness on the quotient**) $w_\lambda \neq 0$ whenever $\ell(\lambda) \leq 2$.*
-
-*Then $z$ is forced to satisfy $z \, [2]_q = q^{2}$, and $\tau = \mathrm{tr}_M$, the Jones–Markov trace at $z = q^{3}/(q^{2}+1)$, at every level of the tower — **on all of** $H_n(R,q)$, not merely modulo the radical, because $\tau$ is identically zero on the radical. The radical of $\langle \cdot, \cdot \rangle_\tau$ is exactly $I_n$, and the descended pairing on $\mathrm{TL}_n(q)$ is non-degenerate.*
-
-*Level $3$ is where the hypotheses bite, and the statement is false if they are imposed lower: at $n \leq 2$ the row cap is vacuous and M1 + M3 leave one free parameter, so $z$ is genuinely undetermined there. Given level $3$, no higher level adds freedom: the restriction of a level-$n$ Markov trace to $H_3(R,q)$ is again a Markov trace with the same $z$.*
-
-*Both hypotheses are load-bearing and neither is redundant. Dropping 1 leaves $z$ free across the full Ocneanu family. Dropping 2 admits the trivial character $y = (1, 0, 0)$ at $z = q$, which satisfies M1–M3 and the row cap and makes the conclusion **false**; the hypothesis is needed for the statement to hold, beyond its role in the proof. Dropping M1 / M3 admits, at $n = 3$, the entire two-parameter family $\{(y_{(3)}, y_{(2,1)}, 0) : y_{(2,1)} \neq 0\}$ — so hypotheses 1 and 2 alone do **not** single out $\mathrm{tr}_M$; the Markov axioms are still required.*
-
-*Proved at $n = 3$, division-free, over a generic commutative domain, together with the corresponding statement from the fibre-side antecedent.*
-
 ## Discussion
 
-This proposition is a structural theorem about the representation theory of the Hecke algebra. No fitting or empirical input enters, and no numerical $q_0$: parts (i) and (iii) are unconditional, and part (ii) is division-free over a generic commutative domain. What it is **conditional** on is one named categorical premise, which is open: that the mass-channel trace is the categorical trace of the fibre action on $V^{\otimes n}$. Conditional-proved is not premise-established.
+This proposition is a structural theorem about the representation theory of the Hecke algebra. No fitting or empirical input enters, and no numerical $q_0$: the selection is division-free over a generic commutative domain. What it is **conditional** on is one named categorical premise, which is open: that the mass-channel trace is the categorical trace of the fibre action on $V^{\otimes n}$. Conditional-proved is not premise-established.
 
 ## Computational consequence
 

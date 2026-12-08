@@ -18,7 +18,7 @@
     "papers/speculative-open-problems/blocks/rem-q-bsd-rank-zero",
     "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
     "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion",
-    "papers/quantum-observable-universe/blocks/prop-ns-kummer-specialisation",
+    "papers/quantum-observable-universe/blocks/conj-ns-kummer-specialisation",
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",

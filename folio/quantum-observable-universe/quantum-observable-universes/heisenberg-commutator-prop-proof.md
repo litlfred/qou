@@ -1,7 +1,11 @@
-Both limits are limits of one scalar. By the definition of the [$q$-deformed commutator](#def:q-deformed-commutator), $[\hat{X}, \hat{P}]_q = J\,\hbar_q(p)$ with $J$ fixed and $\hbar_q = 1 - q^{-1}$ the [quantum Planck constant](#def:quantum-planck-constant). So the commutator depends on $q$ only through $\hbar_q$, and both items follow from the behaviour of $q^{-1}$ at the two ends of the range $q \geq 1$.
+Both items are evaluations of one scalar. By the definition of the [$q$-deformed commutator](#def:q-deformed-commutator), $[\hat{X}, \hat{P}]_q = J\,\hbar_q$ with $J$ fixed, so the commutator depends on $q$ only through the [quantum Planck constant](#def:quantum-planck-constant). Writing $\hbar_q$ as the function $\hbar(u) = 1 - u$ of the inverse parameter $u = q^{-1}$ keeps everything division-free over a commutative ring, and turns the two regimes into the two values $u = 1$ and $u = 0$.
 
-*Item 1.* As $q \to 1$, $q^{-1} \to 1$, so $\hbar_q \to 0$ and $J\,\hbar_q \to 0$. The two observables commute in the limit, which is the classical regime.
+*The relation.* With $q$ a unit, $\hbar_q = \hbar(q^{-1}) = 1 - q^{-1}$ by definition, so $J\,\hbar_q = J(1 - q^{-1})$; no computation is involved beyond unfolding the definition of $\hbar_q$.
 
-*Item 2.* As $q \to \infty$, $q^{-1} \to 0$, so $\hbar_q \to 1$ and $J\,\hbar_q \to J$. The commutator approaches the complex structure itself, the largest value the family takes, since $0 \leq \hbar_q < 1$ for every finite $q \geq 1$ and $\hbar_q$ increases with $q$.
+*Item 1.* At $q = 1$, $u = q^{-1} = 1$, so $\hbar_q = 1 - 1 = 0$ and the commutator is $J \cdot 0 = 0$: the two observables commute, which is the classical regime.
 
-The interpolation in between is monotone for the same reason: $q \mapsto 1 - q^{-1}$ is increasing on $q \geq 1$. The Lean declaration `QOU.ArchimedeanUniverse.heisenberg_commutator` records the defining relation $J\,\hbar_q = J(1 - q^{-1})$ over a commutative ring with $q$ a unit, and the two limits are evaluations of $\hbar$ as a function of $u = q^{-1}$ at $u = 1$ (`hbarQ_classical_limit`) and $u = 0$ (`hbarQ_maximal_uncertainty`), which avoids any analytic limit. That the scalar relation lifts to an operator identity on the state bundle is not part of this statement. $\square$
+*Item 2.* As $q \to \infty$ the inverse parameter $u = q^{-1}$ tends to $0$, and the commutator is read at that point: $\hbar(0) = 1 - 0 = 1$, so the commutator is $J \cdot 1 = J$, the complex structure itself. Evaluating at $u = 0$ needs no inverse of $0$, which is why the statement is made in $u$ rather than in $q$.
+
+The formal check is `heisenberg_commutator` for the relation, `hbarQ_classical_limit` for item 1 and `hbarQ_maximal_uncertainty` for item 2.
+
+*Remark.* Over $\mathbb{R}$ with $q \geq 1$, $u = q^{-1}$ decreases from $1$ towards $0$ and $\hbar(u) = 1 - u$ is continuous, so the two evaluations are the limits $q \to 1$ and $q \to \infty$, and the interpolation between them is monotone. That the scalar relation lifts to an operator identity on the state bundle is not part of this statement. $\square$

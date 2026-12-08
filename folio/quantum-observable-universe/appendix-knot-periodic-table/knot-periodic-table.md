@@ -129,8 +129,8 @@ $m_e \approx 0.51100$ MeV.
 | $[2]_{q_0}$ | $q_0 + q_0^{-1}$ | $\approx 2.01090$ |
 
 **Knot-particle identification.** The torus-family constituents are
-classified by the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition}
-([fermions are knots, bosons are links](#prop:fermion-boson-knot-link)).
+conjecturally classified by the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition}
+([fermions are knots, bosons are links](#conj:fermion-boson-weight); component count: [knot or two-component link](#prop:fermion-boson-knot-link)).
 Proton and neutron quarks are Borromean-linked unknot strands
 ([Borromean baryon](#def:borromean-baryon)), and nuclear binding comes from Hopf link
 crossings. The electron is the three-strand word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the positive Hopf

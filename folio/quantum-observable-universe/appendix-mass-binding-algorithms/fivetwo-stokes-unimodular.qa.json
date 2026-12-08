@@ -1370,7 +1370,26 @@
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5ee9009c948e",
+          "ts": "1d0ee58d5b9f",
+          "lean": "092590e99bf6",
+          "lean_statement": "8a3f7b02befb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:43:03.232Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean fiveTwo_stokes_unimodular: det S+(0)=det S-(0)=1, S+(0)^T S-(0)=1, det W_{-1}(0)=-2 over Q; matrices identical to the proof's. Rechecked the product, nilpotency of S-I (cube zero) and the cofactor expansion. The statement's 'several orders' is backed by inversion_coeff1..3. Axioms standard."
+      }
     ]
   },
-  "updated_at": "2026-08-22T07:03:48.077Z"
+  "updated_at": "2026-12-07T23:43:03.232Z"
 }

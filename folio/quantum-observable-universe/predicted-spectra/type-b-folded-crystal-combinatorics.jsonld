@@ -29,7 +29,7 @@
     "chirality-factor",
     "combinatorics"
   ],
-  "leanRef": "qou:QOU.Archimedean.TypeBCrystal.PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero",
+  "leanRef": "qou:QOU.Archimedean.TypeBCrystal.type_b_folded_crystal_combinatorics_statement",
   "text": "type-b-folded-crystal-combinatorics.md",
   "provenance": "authored"
 }
