@@ -1261,6 +1261,42 @@
         "severity": "minor",
         "evidence": "q-laplacian-spectral-tower.lean:84-86 'theorem q_laplacian_spectral_tower ... : ∃ j < r, qint u v k ^ 2 = qint u v j ^ 2' — proves only the truncation; [r]_q = 0 is qint_root (line 66), the eigenvalue is monomial_eigen, and nonvanishing of [1]_q..[r-1]_q is not formalised. The proof's last paragraph and the decl docstring say this decl proves [r]_q = 0, which its statement does not contain.",
         "notes": "Ring-first (u*v=1, no fractions, IsDomain, q^{2r}=1, q≠q^{-1}), no sorry/axiom (grep); the truncation argument via periodicity qint_sq_add matches the narrative. Proposed fix: make the ref decl conclude qint u v r = 0 ∧ ∀k ∃ j<r ... (and the monomial_eigen conjunct), and either formalise [k]_q ≠ 0 for 0<k<r under primitivity or drop 'nonzero values are exactly' to 'contained in'."
+      },
+      {
+        "field_hash": {
+          "md": "b3d0957f5362",
+          "ts": "69724638539f",
+          "lean": "09d338f241b5",
+          "lean_statement": "c834fc2df2c5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:03.942Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "severity": "minor",
+        "evidence": "q-laplacian-spectral-tower.md:11: 'yielding the Verlinde / ADE quantum-dimension data ... By Kazhdan–Lusztig ... the semisimplified truncated category is the modular tensor category'",
+        "notes": "q_laplacian_spectral_tower_statement matches the proved core (monomial eigenvalue of sigma-tau, [r]=0, period-r truncation, [k]!=0 for 0<k<r, set equality) and the proof explains it; but the statement paragraph asserts cited, unproved material (Verlinde/ADE data, values in Q(zeta_r), the Kazhdan-Lusztig MTC equivalence, q_0 not a root of unity) inline without a Remark marker, and the proof's last paragraph says the eigenvalue computation holds over any commutative ring although D_q divides by q-q^{-1} (Lean proves it for sigma-tau). Fix: move those sentences under 'Remark (not part of the proved statement)' and say the eigenvalue claim needs q-q^{-1} invertible (or is stated for (q-q^{-1})zD_q)."
+      },
+      {
+        "field_hash": {
+          "md": "da49fbaa4279",
+          "ts": "69724638539f",
+          "lean": "09d338f241b5",
+          "lean_statement": "c834fc2df2c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:42.053Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "notes": "q_laplacian_spectral_tower_statement gives the monomial action of sigma - tau = (q - q^-1) z D_q and its square, [r]_q = 0, period-r truncation, [k]_q != 0 for 0<k<r, and the set equality, for a primitive 2r-th root in a domain, r >= 2; the proof explains why the eigenvalue of z D_q itself needs q - q^-1 invertible (as D_q's definition presupposes). Verlinde/KL/cyclotomic content is a marked remark. Cosmetic: the statement sentence ends in a stray comma after the displayed set (md line 13)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2452,6 +2488,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:27.514Z",
+  "updated_at": "2026-12-08T01:04:42.053Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

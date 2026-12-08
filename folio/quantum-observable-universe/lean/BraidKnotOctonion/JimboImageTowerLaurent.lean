@@ -44,7 +44,7 @@ instance charZeroK : CharZero K := by
   exact φ_injective.comp (algebraMap_injective.comp intCast_injective_L)
 
 /-- The Jimbo image tower over the fraction field. -/
-noncomputable abbrev AK : Type := A qK qK_ne_zero
+abbrev AK : Type := A qK qK_ne_zero
 
 noncomputable instance algRAK : Algebra R AK := Algebra.compHom AK (algebraMap R K)
 
@@ -313,7 +313,7 @@ theorem notRootOfUnity_of_transcendental : GenericParameter.NotRootOfUnity x := 
   simp [Nat.pos_iff_ne_zero.mp hm] at h2
 
 /-- `x` as a unit. -/
-noncomputable def xU : Fˣ := Units.mk0 x (ne_zero_of_transcendental x hx)
+def xU : Fˣ := Units.mk0 x (ne_zero_of_transcendental x hx)
 
 /-- Evaluation `ℤ[q, q⁻¹] → F` at `q = x`. -/
 noncomputable def evL : L →+* F := eval₂ (Int.castRingHom F) (xU x hx)

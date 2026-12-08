@@ -5,7 +5,5 @@ export default proof({
   title: "Proof of the inner product on intertwiner spaces",
   uses: [
     "prop:pawlowski-leitner-inner-product",
-    "prop:pawlowski-leitner-basis",
-    "rem:spin-half-representation",
   ],
 });

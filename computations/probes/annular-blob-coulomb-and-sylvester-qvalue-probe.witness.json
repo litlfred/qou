@@ -1,0 +1,416 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-08T19:20:54.354424+00:00",
+  "commitSha": "cc6e41c2f13f4c5ceea5232e58f504ccc6e31b16",
+  "assertions": [
+    {
+      "name": "fcc_discrete_poisson_green_and_3he_3h_within_4pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "G_FCC(0) - G_FCC(1,1,0) == 1/12 (< 1e-58) & V_C(1,1,0) = 0.735207 MeV (-3.74% vs AME)"
+    },
+    {
+      "name": "annular_blob_3he_3h_coulomb_within_1pct_ame",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "|Delta E_C^(blob)(3He-3H) - AME| / AME = 0.783% < 1% & two-arm separation exact to < 1e-78"
+    },
+    {
+      "name": "sylvester_rank_r_fermi_hop_r2_and_alpha_schur_exact_85dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Rank-r (r <= 12), Rank-2 Fermi-hop, and r = 4 Schur identities hold to < 1e-75 through A = 212"
+    },
+    {
+      "name": "vacuum_em_self_energy_subtracted_free_nucleon_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "B(1, 0) == 0 and B(0, 1) == 0 identically (Red-Team Finding 8.2 fixed)"
+    },
+    {
+      "name": "rank_two_fermi_hop_and_sylvester_blob_beat_qbeta_and_qalpha_baselines",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1,009 Q_beta^- median cut 60.3% -> 17.35% (21.69% unscreened; 41.94% 1009/1009 exo); 1,051 Q_alpha median cut 192.4% -> 120.6% (874/1051 exo)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 68179,
+  "computation": "annular-blob-coulomb-and-sylvester-qvalue-probe",
+  "scriptFile": "annular_blob_coulomb_and_sylvester_qvalue_probe.py",
+  "scriptHash": "d74107fabb3a",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/annular_blob_coulomb_and_sylvester_qvalue_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/annular_blob_coulomb_and_sylvester_qvalue_probe.py"
+  },
+  "description": "Certified 85-dps evaluation (0 float64, free_parameters = 0) of: (1) FccDiscretePoissonCoulomb at lambda_pi = hbar c / m_{pi+-} (r_0 = 1.10503 fm, G_FCC(0) = 0.1120550986, G_FCC(1,1,0) = 0.0287217653), giving V_C(1,1,0) = 0.735207 MeV (-3.74% on 3He - 3H with zero blob ansatz) alongside B_{9,1}(q_0) annular-blob Borromean holonomy q_0^{-2} (0.757773 MeV, -0.783%); (2) exact 85-dps RankTwoFermiHopSylvester, rank-r (r <= 12), and r = 4 Schur-complement determinant identities (< 1e-75 residual through A = 212); and (3) composite Q_{beta^-} across 1,009 emitters cut from 60.27% baseline median to 17.35% (Wigner-Seitz screened V_C + Weyl a_sym^(kin) = 13.1426 MeV + 3 w_tet surface damping + Rank-2 Kramers pairing; 21.69% unscreened raw V_C; 41.94% at 1,009/1,009 exothermic on 3D Sylvester-Blob sublattice) and self-consistent Q_alpha across 1,051 emitters cut from 192.4% -> 120.6% (874/1,051 exothermic; 87.27% on q_0^{-4} quartet arm). Lean companion: QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.",
+  "contentBlock": "conj:annular-blob-coulomb-and-sylvester-decay",
+  "data": {
+    "parameters": {
+      "free_parameters": 0,
+      "work_dps": 85,
+      "output_dps": 60,
+      "q0_anchor": "proton",
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+      "ln_q0": "0.104340720319519512315906279973072397053744280828984303250862"
+    },
+    "fcc_discrete_poisson_coulomb": {
+      "lambda_pi_fm": "1.41381693107902375203576065228965186474919718685543832467809",
+      "r0_fcc_fm": "1.10502891017905893961084385312259199709135649139628309193784",
+      "G_FCC_0_watson": "0.112055098597095358029096362504371312392348050427030182622935",
+      "G_FCC_110_watson": "0.0287217652637620246957630291710379790590147170936968492896021",
+      "duffy_quad_vs_watson_0_resid": "1.42370419446284310963882786465374751923905874425118568252702e-61",
+      "duffy_quad_vs_watson_110_resid": "5.25287394746452728320855686362436317324714903172400665073531e-63",
+      "discrete_laplacian_origin_resid": "6.30344873695743273985026733150512828421962057145612123781205e-62",
+      "discrete_laplacian_110_resid": "3.20317033173872885258312248818530492475178869286350705667999e-61",
+      "V_C_110_3He_3H_MeV": "0.735206959838414114312106320064703385784129016977709527863818",
+      "rel_err_V_C_110_vs_AME": "-0.0373783800393994021850226082159980623834062873971953830739278",
+      "a_sym_kin_weyl_MeV": "13.1425773555358393602817875085769197011201708738687396108859",
+      "heavy_nuclide_coulomb_benchmarks": [
+        {
+          "nuclide": "3He",
+          "Z": 2,
+          "A": 3,
+          "E_C_discrete_poisson_unif_MeV": "0.735206959838414114312106320064703385784129016977709527863818",
+          "E_C_discrete_poisson_ws_screened_MeV": "0.735206959838414114312106320064703385784129016977709527863818",
+          "E_C_wigner_thomson_MeV": "0.735206959838414114312106320064703385784129016977709527863818"
+        },
+        {
+          "nuclide": "16O",
+          "Z": 8,
+          "A": 16,
+          "E_C_discrete_poisson_unif_MeV": "15.0247865502649795473753352460843632078501252593375472709278",
+          "E_C_discrete_poisson_ws_screened_MeV": "10.6210630706696491897095183815543350873757564463418073421562",
+          "E_C_wigner_thomson_MeV": "14.1520403999879446772259833939647758972370878699798011808101"
+        },
+        {
+          "nuclide": "40Ca",
+          "Z": 20,
+          "A": 40,
+          "E_C_discrete_poisson_unif_MeV": "79.0270187510705604446665545600659654786464623732723037101447",
+          "E_C_discrete_poisson_ws_screened_MeV": "61.9606683169978082253440587136516832954091034861672414949824",
+          "E_C_wigner_thomson_MeV": "75.8580605902935788148174392713328901347656705366710128772493"
+        },
+        {
+          "nuclide": "56Fe",
+          "Z": 26,
+          "A": 56,
+          "E_C_discrete_poisson_unif_MeV": "123.51428515738918768623815456659324229858833876070059862891",
+          "E_C_discrete_poisson_ws_screened_MeV": "99.0742890679508002838621135290987218577245205183407187388568",
+          "E_C_wigner_thomson_MeV": "115.501395607165837818947212551906794027684081472102714371098"
+        },
+        {
+          "nuclide": "120Sn",
+          "Z": 50,
+          "A": 120,
+          "E_C_discrete_poisson_unif_MeV": "369.82681310428018794126096057616127344727562202749168941206",
+          "E_C_discrete_poisson_ws_screened_MeV": "310.980835002274451634672060757991589471157608316772183064775",
+          "E_C_wigner_thomson_MeV": "334.757345947765748083337084382205006191947180292961573534259"
+        },
+        {
+          "nuclide": "208Pb",
+          "Z": 82,
+          "A": 208,
+          "E_C_discrete_poisson_unif_MeV": "846.484343148203824495771870868195321501138101701630156139405",
+          "E_C_discrete_poisson_ws_screened_MeV": "732.269458788345509260620350099115896823213732190321110184072",
+          "E_C_wigner_thomson_MeV": "767.164543998061837538881709248786872928135635518887948446218"
+        },
+        {
+          "nuclide": "238U",
+          "Z": 92,
+          "A": 238,
+          "E_C_discrete_poisson_unif_MeV": "1023.73635267877017036395631026715909175215348079359360820173",
+          "E_C_discrete_poisson_ws_screened_MeV": "890.803015238647125518579084812066094292809751460761221430522",
+          "E_C_wigner_thomson_MeV": "930.130312977501857528265167106991153389586050362457758879061"
+        }
+      ]
+    },
+    "annular_blob_borromean_coulomb": {
+      "G_q_borromean_catalan": "0.91671845947555202921976372549089543090354414388897933583784",
+      "hbar_c_MeV_fm_exact_SI": "197.326980459302465890894408186721103727272703556316400596267",
+      "d_Bor_fm": "1.54235248028751855077873142484590908666758241593013816922966",
+      "alpha_em_inv_form_B": "137.035999126950912420172700496420006739955675505718045793752",
+      "E_C_bare_MeV": "0.933615736867067028585445267918668063034687083414267900766446",
+      "hbar_c_cancellation_residual_MeV": "1.60861174670875903691842255420990280269011861913581963349575e-86",
+      "annular_holonomy_q0_inv2": "0.811653754365758058132214822141752124918532537796506307552664",
+      "planar_adjoint_over_pair_q3_over_q2_sq": "0.752702113251965401593779351620236137830175598874904681326028",
+      "delta_E_C_blob_3He_3H_MeV": "0.757772717963108631679177240597585767706015983102917336491195",
+      "delta_E_C_adj_3He_3H_MeV": "0.702734538105132216602878828659018795245373072901480697495594",
+      "delta_E_C_AME2020_3He_3H_MeV": "0.76375488",
+      "rel_err_blob_vs_AME": "-0.00783256800518429200848151621946328158843844886082124085256848",
+      "rel_err_adj_vs_AME": "-0.0798951908429937408676474464437873113879507088694730205905931",
+      "rel_err_bare_vs_AME": "0.222402319533548549746019649548645846995684117153225784647616",
+      "two_arm_algebraic_identity_residual_MeV": "7.64090579686660542536250713249703831277806344089514325910482e-86",
+      "f_s_jackson_0s_overlap": "0.520010556157704484921780341771192620872597211080786303317098",
+      "e_coul_blob_3d_nn_MeV": "0.39404981250913146322203774324952687591647489983453296156751",
+      "e_coul_blob_q4_3d_nn_MeV": "0.319832009730159605634383126968843183366568597761709137592859"
+    },
+    "sylvester_rank_r_verifications": {
+      "max_beta_port_rank_r": 7,
+      "max_beta_abs_residual": "1.1742865750973940969504484645732290459637865919691483324519e-84",
+      "max_rank_two_fermi_hop_abs_residual": "8.04305873354379518459211277104951401345059309567909816747876e-86",
+      "max_alpha_schur_abs_residual": "5.27109897161526161217428702563500950385498069118425377503888e-82",
+      "isobaric_beta_transitions": [
+        {
+          "A": 3,
+          "Z_parent": 1,
+          "flipped_vertex": 1,
+          "port_rank_r": 2,
+          "det_ratio_full_AxA": "1.0",
+          "det_port_rxr": "1.0",
+          "abs_identity_residual": "3.2172234934175180738368451084198056053802372382716392669915e-86",
+          "transition": "3H -> 3He"
+        },
+        {
+          "A": 14,
+          "Z_parent": 6,
+          "flipped_vertex": 12,
+          "port_rank_r": 4,
+          "det_ratio_full_AxA": "0.998329900156692520976392752214132351381571291539000608114178",
+          "det_port_rxr": "0.998329900156692520976392752214132351381571291539000608114178",
+          "abs_identity_residual": "7.23875286018941566613290149394456261210553378611118835073089e-86",
+          "transition": "14C -> 14N"
+        },
+        {
+          "A": 60,
+          "Z_parent": 27,
+          "flipped_vertex": 54,
+          "port_rank_r": 6,
+          "det_ratio_full_AxA": "1.11105729444564030411103786935589873535385752364985490962813",
+          "det_port_rxr": "1.11105729444564030411103786935589873535385752364985490962813",
+          "abs_identity_residual": "2.25205644539226265168579157589386392376616606679014748689405e-85",
+          "transition": "60Co -> 60Ni"
+        },
+        {
+          "A": 90,
+          "Z_parent": 38,
+          "flipped_vertex": 76,
+          "port_rank_r": 7,
+          "det_ratio_full_AxA": "1.2145219537889164525367511708548438142740375180909040894627",
+          "det_port_rxr": "1.2145219537889164525367511708548438142740375180909040894627",
+          "abs_identity_residual": "4.82583524012627711075526766262970840807035585740745890048726e-86",
+          "transition": "90Sr -> 90Y"
+        },
+        {
+          "A": 137,
+          "Z_parent": 55,
+          "flipped_vertex": 112,
+          "port_rank_r": 6,
+          "det_ratio_full_AxA": "1.26476605972426700478071519653127633898488527384651997147205",
+          "det_port_rxr": "1.26476605972426700478071519653127633898488527384651997147205",
+          "abs_identity_residual": "7.23875286018941566613290149394456261210553378611118835073089e-85",
+          "transition": "137Cs -> 137Ba"
+        },
+        {
+          "A": 210,
+          "Z_parent": 83,
+          "flipped_vertex": 166,
+          "port_rank_r": 6,
+          "det_ratio_full_AxA": "1.28462336735097284779146280808859915257695873189844620831435",
+          "det_port_rxr": "1.28462336735097284779146280808859915257695873189844620831435",
+          "abs_identity_residual": "1.1742865750973940969504484645732290459637865919691483324519e-84",
+          "transition": "210Bi -> 210Po"
+        }
+      ],
+      "rank_two_fermi_hop_transitions": [
+        {
+          "A": 3,
+          "Z_parent": 1,
+          "adjoined_proton_site": 1,
+          "deleted_neutron_site": 2,
+          "det_ratio_full_AxA": "0.833175317083868097663466102794232287923253639486998694590249",
+          "schur_2x2_fermi_hop": "0.833175317083868097663466102794232287923253639486998694590249",
+          "abs_identity_residual": "0.0",
+          "transition": "3H -> 3He"
+        },
+        {
+          "A": 14,
+          "Z_parent": 6,
+          "adjoined_proton_site": 12,
+          "deleted_neutron_site": 13,
+          "det_ratio_full_AxA": "0.894169715179876908563510646205879586464792409227692295537738",
+          "schur_2x2_fermi_hop": "0.894169715179876908563510646205879586464792409227692295537738",
+          "abs_identity_residual": "6.43444698683503614767369021683961121076047447654327853398301e-86",
+          "transition": "14C -> 14N"
+        },
+        {
+          "A": 60,
+          "Z_parent": 27,
+          "adjoined_proton_site": 54,
+          "deleted_neutron_site": 59,
+          "det_ratio_full_AxA": "0.967408778139779331071155067894456334169574161426858272295095",
+          "schur_2x2_fermi_hop": "0.967408778139779331071155067894456334169574161426858272295095",
+          "abs_identity_residual": "2.41291762006313855537763383131485420403517792870372945024363e-86",
+          "transition": "60Co -> 60Ni"
+        },
+        {
+          "A": 90,
+          "Z_parent": 38,
+          "adjoined_proton_site": 76,
+          "deleted_neutron_site": 89,
+          "det_ratio_full_AxA": "0.962274145809072820693625217433198010501692171740009590567674",
+          "schur_2x2_fermi_hop": "0.962274145809072820693625217433198010501692171740009590567674",
+          "abs_identity_residual": "6.43444698683503614767369021683961121076047447654327853398301e-86",
+          "transition": "90Sr -> 90Y"
+        },
+        {
+          "A": 137,
+          "Z_parent": 55,
+          "adjoined_proton_site": 112,
+          "deleted_neutron_site": 136,
+          "det_ratio_full_AxA": "0.971532665458671110632017831116876283714498374696318108077916",
+          "schur_2x2_fermi_hop": "0.971532665458671110632017831116876283714498374696318108077916",
+          "abs_identity_residual": "8.04305873354379518459211277104951401345059309567909816747876e-86",
+          "transition": "137Cs -> 137Ba"
+        },
+        {
+          "A": 210,
+          "Z_parent": 83,
+          "adjoined_proton_site": 166,
+          "deleted_neutron_site": 209,
+          "det_ratio_full_AxA": "1.01132286993167028965456895486104300833018654242698419919025",
+          "schur_2x2_fermi_hop": "1.01132286993167028965456895486104300833018654242698419919025",
+          "abs_identity_residual": "3.2172234934175180738368451084198056053802372382716392669915e-86",
+          "transition": "210Bi -> 210Po"
+        }
+      ],
+      "alpha_peel_schur_transitions": [
+        {
+          "A": 8,
+          "A_core": 4,
+          "Z_parent": 4,
+          "peel_rank_r": 4,
+          "det_ratio_full_over_core": "1173.34124237275221617532163071611125918836659156110216228127",
+          "det_schur_4x4": "1173.34124237275221617532163071611125918836659156110216228127",
+          "abs_identity_residual": "1.64721842862976925380446469551094046995468146599507930469965e-83",
+          "transition": "8Be -> 4He + alpha"
+        },
+        {
+          "A": 12,
+          "A_core": 8,
+          "Z_parent": 6,
+          "peel_rank_r": 4,
+          "det_ratio_full_over_core": "1520.98966784236441317777828929901131089965605070998870371502",
+          "det_schur_4x4": "1520.98966784236441317777828929901131089965605070998870371502",
+          "abs_identity_residual": "6.5888737145190770152178587820437618798187258639803172187986e-83",
+          "transition": "12C -> 8Be + alpha"
+        },
+        {
+          "A": 16,
+          "A_core": 12,
+          "Z_parent": 8,
+          "peel_rank_r": 4,
+          "det_ratio_full_over_core": "2964.24761147633050064974989045152281279093030811394133711219",
+          "det_schur_4x4": "2964.24761147633050064974989045152281279093030811394133711219",
+          "abs_identity_residual": "2.30610580008167695532625057371531665793655405239311102657951e-82",
+          "transition": "16O -> 12C + alpha"
+        },
+        {
+          "A": 20,
+          "A_core": 16,
+          "Z_parent": 10,
+          "peel_rank_r": 4,
+          "det_ratio_full_over_core": "2054.07393393044176756101128810352255371014086307043422499719",
+          "det_schur_4x4": "2054.07393393044176756101128810352255371014086307043422499719",
+          "abs_identity_residual": "3.2944368572595385076089293910218809399093629319901586093993e-83",
+          "transition": "20Ne -> 16O + alpha"
+        },
+        {
+          "A": 210,
+          "A_core": 206,
+          "Z_parent": 84,
+          "peel_rank_r": 4,
+          "det_ratio_full_over_core": "6057.552618209386893405043631566929641888969391958254363113",
+          "det_schur_4x4": "6057.552618209386893405043631566929641888969391958254363113",
+          "abs_identity_residual": "5.27109897161526161217428702563500950385498069118425377503888e-82",
+          "transition": "210Po -> 206Pb + alpha"
+        },
+        {
+          "A": 212,
+          "A_core": 208,
+          "Z_parent": 84,
+          "peel_rank_r": 4,
+          "det_ratio_full_over_core": "4297.86399965005446498549636946174608073892610983125527033121",
+          "det_schur_4x4": "4297.86399965005446498549636946174608073892610983125527033121",
+          "abs_identity_residual": "2.63554948580763080608714351281750475192749034559212688751944e-82",
+          "transition": "212Po -> 208Pb + alpha"
+        }
+      ]
+    },
+    "multi_nuclide_qvalue_benchmarks": {
+      "free_proton_B_1_0_MeV": "0.0",
+      "free_neutron_B_0_1_MeV": "0.0",
+      "dq_double_counting_term_MeV": "0",
+      "composite_qbeta_1009": {
+        "n_transitions": 1009,
+        "qbeta_9s_borromean_threshold_MeV": "0.782041496586111583840392009195874068390655263155488818578068",
+        "rank_two_fermi_hop_poisson_ws_screened": {
+          "exothermic": 906,
+          "mean_abs_rel_err": "0.802017671459616705981154845785632093048371066232387457390387",
+          "median_abs_rel_err": "0.173530476793917130884315754860802477573033110255985937520139"
+        },
+        "rank_two_fermi_hop_poisson_unscreened": {
+          "exothermic": 877,
+          "mean_abs_rel_err": "1.01071996324424408126735063228061030907499406432833204147073",
+          "median_abs_rel_err": "0.216878591193207360498630318050869374156004415909826562711373"
+        },
+        "sylvester_blob_sublattice_kramer_9s": {
+          "exothermic": 1009,
+          "mean_abs_rel_err": "2.04081858222995183240304383682265018567293009544416057395557",
+          "median_abs_rel_err": "0.419415558564828047937040791019398626232769202598069694036108"
+        }
+      },
+      "derived_qalpha_1051": {
+        "n_alpha_emitters": 1051,
+        "median_Q_exp_MeV": "4.709212",
+        "B_4He_sublattice_MeV": "26.8245381832382745706144662858026521925189651623732789416514",
+        "sylvester_blob_sublattice_self_consistent": {
+          "exothermic": 874,
+          "median_Q_pred_MeV": "7.77378689310943352997747069091950534447393423217771760320265",
+          "mean_abs_rel_err": "2.42258055430658703269751271830642810972208760840726036763916",
+          "median_abs_rel_err": "1.20625066029058415595422051352780350604502020332996383192573"
+        },
+        "correlated_quartet_two_proton_q4_diagnostic": {
+          "B_4He_MeV": "26.898755986017246428202120902083335885068871464446102765626",
+          "exothermic": 784,
+          "median_Q_pred_MeV": "3.4615028071301903510610446955836682579255257828389331979432",
+          "mean_abs_rel_err": "1.65946121435204434573296040448311480915365997042070774888961",
+          "median_abs_rel_err": "0.872716903701407805637419335304427933896229007401708902190695"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

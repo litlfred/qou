@@ -42,6 +42,9 @@ export default prose({
     "row-v-ud-cayley",
     "row-tau-n-coulomb",
     "row-tau-n-outer",
+    "row-ft-00-superallowed",
+    "row-t-half-3h-mirror",
+    "row-t-half-137cs-1u",
     "row-be8-wkb-width",
   ],
 });

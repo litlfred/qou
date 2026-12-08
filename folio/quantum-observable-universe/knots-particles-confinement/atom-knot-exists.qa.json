@@ -1268,6 +1268,43 @@
         "severity": "major",
         "evidence": "Lean (atom-knot-exists.lean:395 atom_knot_exists_borromean) is now substantive: braid on 3(Z+N) strands with 'heckeImage ... β = blockEmbed ... (pureTensor ...) * heckeImage ... (interPart M Z χ)' (l.399-402), via braidShift/heckeShift homs and blockEmbed. Vacuity fixed. Remaining disagreement is narrative-side: statement (.md) says the atom 'exists as a closed braid in H_{3(Z+N)}(q)' and def:atom-knot writes 'T_w = T_{w_qZ}·T_{w_qbarN}·T_{w_inter}, w ∈ S_{n(K)}' (a single permutation basis element); Lean proves a factorisation of the Hecke image of a braid, which is not a single T_w (the Borromean image is a combination). Proof (atom-knot-exists-proof.md) also claims 'Its Markov closure β̂ = T̂_w' (closure of a Hecke element) and a final Diamond-Lemma paragraph 'the atom-knot is uniquely defined', neither of which the Lean proves.",
         "notes": "Smallest fix (narrative only): state 'there is a braid β ∈ B_{3(Z+N)} whose Hecke image is the block-diagonal image of T_p^{⊗Z}⊗T_n^{⊗N} times the connector image; the atom-knot is its closure β̂'; replace T_w/w∈S_n by the Hecke image T_β; delete 'β̂ = T̂_w' and the Diamond-Lemma uniqueness paragraph (uniqueness belongs to prop:atom-knot-unique)."
+      },
+      {
+        "field_hash": {
+          "md": "40ee5dcee1b4",
+          "ts": "73ed7c70afb5",
+          "lean": "9d222c387c09",
+          "lean_statement": "21fda724469c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:39:11.124Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "severity": "major",
+        "evidence": "Lean (atom-knot-exists.lean:397 atom_knot_exists_borromean) is substantive and compiles (lean-verify-siblings pass): braid β = protonPart M Z borromean * neutronPart M Z N borromean * interPart M Z χ on 3(Z+N) strands with heckeImage β = blockEmbed (pureTensor (T_B3)) * heckeImage (interPart M Z χ), q*qi=1. Mismatch in the connector quantifier: .md:1 'any choice of signs for the inter-nucleon connector crossings' (a sign per crossing), but Lean :278 'def interPart (M Z : ℕ) (χ : Bool → Bool → ℤ)' takes the exponent of crossing k as χ (isProton Z k) (isProton Z (k + 1)), i.e. one sign per nucleon-type pair: all Z-1 pp crossings share a sign and all N-1 nn crossings share a sign. For Z ≥ 3 or N ≥ 3 the statement's per-crossing choices are not covered; Lean proves a special case.",
+        "notes": "Smallest fix: either generalise interPart to a per-crossing exponent ε : ℕ → ℤ (connector M k (ε k)); the proof is unchanged and the type table is the instance ε k = χ (isProton Z k) (isProton Z (k+1)); or narrow the .md to 'any crossing sign table (one sign for each pair of nucleon types, as in def:atomic-braid)', which is what the proof already says."
+      },
+      {
+        "field_hash": {
+          "md": "40ee5dcee1b4",
+          "ts": "0c0f6e0f3249",
+          "lean": "3487eb1b5b8a",
+          "lean_statement": "6a306e25f8d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:51:46.135Z",
+        "reviewed_sha": "81bd5a45b1a084ee323b60033bdc69bd0363976a",
+        "evidence": "lean.ref atom_knot_exists_borromean (atom-knot-exists.lean:404): for Z+N >= 1 and every epsilon : N -> Z, exists beta : BraidGroup (3M+2) with strandCount = 3(Z+N), 'beta = protonPart M Z borromean * neutronPart M Z N borromean * interPart M epsilon' and 'heckeImage beta = blockEmbed (pureTensor (fun _ => heckeImage borromean)) * heckeImage (interPart M epsilon)', q*qi = 1 over a CommRing. borromean = (sigma0 sigma1^-1)^3. Substantive: braidShift/heckeShift are homs (relators checked), blockEmbed is an AlgHom from the tensor power via TensorProduct.lift + far commutation, heckeImage_braidShift intertwines. R1 issue fixed: interPart now takes a per-crossing exponent (connector M k (epsilon k)), so 'any choice of signs for the connector crossings' is covered (Lean allows any integer exponent, a superset). .md statement matches; injectivity of iota is not asserted as a claim (.ts note says not formalised). Proof explains the window-shift mechanism and connects each step.",
+        "notes": "Minor: the word 'inclusion' for iota could suggest injectivity, which is not proved; consider 'block-diagonal map' or a remark that injectivity is not claimed."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2358,6 +2395,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:37.165Z",
+  "updated_at": "2026-12-08T00:51:46.135Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

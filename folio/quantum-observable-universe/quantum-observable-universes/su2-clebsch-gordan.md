@@ -1,4 +1,4 @@
-*For $j \in \tfrac12\mathbb{Z}_{\ge 0}$ let $V_j$ be the irreducible representation of $\mathrm{SU}(2)$ of spin $j$, of dimension $2j + 1$. For spins $j$ and $j'$,*
+*For $j \in \tfrac12\mathbb{Z}_{\ge 0}$ let $V_j$ be the irreducible representation of $\mathrm{SU}(2)$ of spin $j$, of dimension $2j + 1$ (equivalently, of $\mathfrak{sl}_2\mathbb{C}$). For spins $j$ and $j'$,*
 
 $$
   V_j \otimes V_{j'} \;\cong\; \bigoplus_{k = |j - j'|}^{j + j'} V_k ,

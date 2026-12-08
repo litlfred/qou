@@ -88,6 +88,7 @@ WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDe
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
 T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
+FCC_GT_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 GENERATED = ("ACCURACY.md",)
@@ -181,6 +182,23 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                              "composite Q_beta- on the Pauli-ladder binding plus one T = 1 pair bonus per completed "
                              "like pair; shifts +P/-P/0 are proved (qbeta_shift_*); conditional on PairBonus (P = -U1 ln "
                              "mu_plus is a Reading, preregistered but not blind), FermiSpacing and the production binding"),
+    "rank_two_fermi_hop_qbeta": (
+        "Conditional",
+        "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "theorem rank_two_fermi_hop_sylvester",
+        "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination "
+        "damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC "
+        "Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum "
+        "Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
+    ),
+    "sylvester_blob_qbeta_qalpha": (
+        "Conditional",
+        "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "class SylvesterBoundaryDecayClass",
+        "no fitted parameter, conditional on SylvesterBoundaryDecayClass, Jackson 0s wavepacket overlap "
+        "f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and "
+        "odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction",
+    ),
     # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
     # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
     # Owner card 2026-12-04 16:43Z "Retire W6 to a backup": W6 admits K5..K7 against the K4 = 4He
@@ -323,11 +341,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                   "the third row) while H2O uses the q-weighted AX2E2 model; where the sp3/pure-p switch sits "
                   "is open (computations/hybridization_sp_gap_braid.py, STILL OPEN)"),
     # Table 3.4a
-    "beta_tm_rows": ("Unclassified", QVALUE_D, "This producer evaluates the PUBLISHED formula",
-                     "zero-fit proxy; not yet classified. Form (a) |log_q(P_dau/P_par)| hbar_q m_e/3 is the one "
-                     "scored; form (b) |ln(P_dau/P_par)| m_e/3 is the deprecated normalisation; form (c), the "
-                     "q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The "
-                     "scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"),
+    "beta_tm_rows": ("Conditional", FCC_GT_LEAN, "class BetaTransferMatrixPerQuarkScaleClass",
+                     "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; "
+                     "LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the "
+                     "three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)"),
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
                             "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation "
                             "([2]^3/3, owner 2026-12-05); conditional on C1-C3"),
@@ -382,6 +399,21 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                     "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
                     "2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on "
                     "OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes"),
+    "ft_00_superallowed": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
+                           "superallowed 0+ -> 0+ comparative half-life Ft = K_beta / (2 |V_ud(q_0)|^2) with |M_F|^2 = 2, "
+                           "|M_GT|^2 = 0 (3113.46 s vs Hardy-Towner 3072.27 +/- 0.72 s, +1.34%); zero fitted parameter, "
+                           "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
+                           "FccGamowTellerSelectionClass (inner radiative correction Delta_R^V not included)"),
+    "t_half_3h_mirror": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
+                         "triton K_3 mirror-doublet half-life t_{1/2}(3H -> 3He) with proved 64-state Slater matrix elements "
+                         "|M_F|^2 = 1, |M_GT|^2 = 3 (B_eff = 1 + 3 g_A^(0)(q_0)^2 = 5.72134) and Dirac-Coulomb phase space at "
+                         "measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on "
+                         "ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass"),
+    "t_half_137cs_1u": ("Conditional", FCC_GT_LEAN, "class FccGamowTellerSelectionClass",
+                        "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, "
+                        "proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs "
+                        "9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
+                        "and FccGamowTellerSelectionClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
     "bbn_mass5_gap": ("Derived", COLLISION_NET, "tait_a5_excess == 0",
                       "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), "
@@ -442,6 +474,8 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
+    "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
     "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
@@ -489,6 +523,13 @@ CONJECTURES: dict[str, list[str]] = {
                    "conj:neutron-lifetime-weak-bridge"],
     "tau_n_coulomb": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                       "conj:neutron-lifetime-weak-bridge"],
+    "beta_tm_rows": ["conj:beta-transfer-matrix-per-quark-scale"],
+    "ft_00_superallowed": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                           "conj:fcc-gamow-teller-halflife-selection"],
+    "t_half_3h_mirror": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                         "conj:fcc-gamow-teller-halflife-selection"],
+    "t_half_137cs_1u": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                        "conj:fcc-gamow-teller-halflife-selection"],
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
@@ -500,6 +541,7 @@ NOT_YET: dict[str, str] = {
     "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
 }
 
 # Mass and binding conditionals inventory (owner, 2026-12-07 07:51Z: "update accuracy.md w' all
@@ -666,6 +708,16 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
                       ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
     "tau_n_outer": [("tau_n_coulomb", True, "the Coulomb-phase-space lifetime divided by the outer correction"),
                     ("alpha_form_b", False, "the basis says 'the model alpha' without naming the form")],
+    "ft_00_superallowed": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
+                           ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
+    "t_half_3h_mirror": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
+                         ("g_a_zero", True, "axial coupling at the base point"),
+                         ("v_ud_cayley", True, "Cabibbo matrix element at the base point"),
+                         ("alpha_form_b", False, "Dirac-Coulomb phase space uses the one-loop Form B alpha")],
+    "t_half_137cs_1u": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
+                        ("g_a_zero", True, "axial coupling at the base point"),
+                        ("v_ud_cayley", True, "Cabibbo matrix element at the base point"),
+                        ("alpha_form_b", False, "Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha")],
     "mu_p_mu_n": [("g_a_zero", True, "shares the coupling G with the axial coupling")],
     "nuclear_rest_mass_3d": [("m_p", True, "Z proton masses plus N neutron masses minus the 3D binding"), ("m_n", True, "Z proton masses plus N neutron masses minus the 3D binding"),
                              ("tetrahedral_3d_simplicial", False, "the 3D binding is presumed to be this row; the basis does not name it")],

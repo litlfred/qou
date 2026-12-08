@@ -5,26 +5,23 @@ export default proposition({
   title: "Classical specialization forces fibre rank two and rational emergent unitarity",
   proofs: ["prf:transcription-fibre-rank-two"],
   lean: {
-    ref: "qou:QOU.Core.FunctorialModels.rank_two_and_emergent_unitarity",
+    ref: "qou:QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement",
     validation: "leanok",
   },
   uses: [
     "def:quantum-observable-universe",
     "lem:su2-emergence-dagger-unitarity",
     "conj:fibre-polynomial-growth",
+    "conj:fibre-rank-naturality",
   ],
   cites: ["bichon2003"],
   tags: ["fibre-functor", "unitarity", "volume-constraint"],
   authorNotes: [
+    { kind: "note", date: "2026-12-08", body: "The Lean reference transcription_fibre_rank_two_statement (QOU/Core/TranscriptionFibreRankTwo.lean, ring- and ℕ-level) bundles item 1 (C(n,2) = 1 ⇔ n = 2, and n = 2 under RankNaturality n s 1) and item 3 (rank_two_of_clebschGordan with eq_succ_of_two, from the Clebsch–Gordan rule and polynomial growth). Item 2 is over an ordered field and is proved by bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity in QOU.Core.FunctorialModels; it is kept out of the bundle so no field-typed theorem is added outside the analytic boundary (strangler base-ring ratchet)." },
     {
       kind: "status",
-      date: "2026-12-07",
-      body: "Item 1 is Conditional: the axioms do not force the rank (Bichon fibre functors of every rank n ≥ 2 satisfy them). Item 3 derives rank two from named choice N46 (conj:fibre-polynomial-growth), owner card 2026-12-07 \"A: Growth (G) named choice, PR\"; Lean QOU.BraidsAndKnots.FibreRankGrowth.polyBounded_iff_eq_two and eq_succ_of_two, sorry-free. The 2026-12-01 note below over-states item 1 as proved outright.",
-    },
-    {
-      kind: "status",
-      date: "2026-12-01",
-      body: "Upgraded 2026-12-01 (Owner Rulings A–C + Q1-A/B): both fibre rank 2 and positive-definite unitarity are now proved purely algebraically in `QOU/Core/FunctorialQOUModelsAndNaturality.lean` (`classical_limit_forces_rank_two`, `bichon_rank_two_discriminant_identities`, `rank_two_emergent_unitarity`, `rank_two_and_emergent_unitarity`; `0 sorry`, `0` Real/Complex imports, `0` square roots), retiring both the external unitarity premise on `lem:su2-emergence-dagger-unitarity` and the unformalised BDV citation.",
+      date: "2026-12-08",
+      body: "Item 1 is conditional on the base-change hypothesis of conj:fibre-rank-naturality; the Lean `classical_limit_forces_rank_two` proves the arithmetic step $\\binom n2 = 1 \\iff n = 2$. Item 2 is proved in `rank_two_and_emergent_unitarity` over any ordered field, sorry-free, with no square roots. Item 3 derives rank two from named choice N46 (conj:fibre-polynomial-growth); Lean `QOU.BraidsAndKnots.FibreRankGrowth.polyBounded_iff_eq_two` and `eq_succ_of_two`, sorry-free.",
     },
   ],
 });

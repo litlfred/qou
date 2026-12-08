@@ -14,7 +14,7 @@ namespace QOU.QuantumObservableUniverse
 
 open LieAlgebra.SpecialLinear
 
-/-- **Lemma.** Over a field `K` with `2 ≠ 0`, the adjoint module of
+/-- **Lemma.** Over an integral domain `K` with `2 ≠ 0`, the adjoint module of
 `𝔰𝔩₂(K)` has trivial invariant submodule:
 `LieModule.maxTrivSubmodule K 𝔰𝔩₂ 𝔰𝔩₂ = ⊥`.
 
@@ -29,10 +29,7 @@ is traceless and central, so it is a nonzero invariant.
 Scope. This is the Lie-algebra (`q = 1`) statement. The `U_q(𝔰𝔩₂)` statement
 at generic `q` follows because the type-1 modules there are classified by
 the same highest weights and `V₁` stays simple; that step is cited, not
-formalised [kassel1995, Ch. VII]. Until 2026-11-21 this file stated the
-claim over a class of free natural numbers (`hom_dim = total_hom_dim - 1`),
-which did not encode the representation (round-trip audit pass 2, C06; QA
-on #8888). -/
+formalised [kassel1995, Ch. VII]. -/
 theorem exists_axiom_2_observability {K : Type*} [CommRing K] [IsDomain K] (h2 : (2 : K) ≠ 0) :
     LieModule.maxTrivSubmodule K (sl (Fin 2) K) (sl (Fin 2) K) = ⊥ := by
   ext x

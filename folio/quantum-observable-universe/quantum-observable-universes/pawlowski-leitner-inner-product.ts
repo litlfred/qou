@@ -13,11 +13,12 @@ export default proposition({
     "rem:spin-half-representation",
   ],
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): This realization specializes to the archimedean limit, evaluating physical observables numerically at the substrate parameter $q_0$." },
+    { kind: "caveat", body: "The proved statement takes the orthogonality of the family $T_{\\lambda}$ as a hypothesis (`pl_gt`). That the Gelfand--Tsetlin intertwiners satisfy it, and that they form a basis, is the Remark, argued by Schur's lemma and the Clebsch--Gordan count rather than formalised." },
   ],
   tags: ["inner-product", "intertwiner", "orthogonality", "pawlowski-leitner"],
   cites: [
     "leitnerpawloski2004",
     "okounkov-vershik1996",
+    "kassel1995",
   ],
 });

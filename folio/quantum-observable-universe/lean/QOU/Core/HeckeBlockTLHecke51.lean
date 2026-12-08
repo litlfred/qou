@@ -438,7 +438,7 @@ theorem tlIso_adj_mul (q : R) : tlIsoAdj q * tlIso q = dT q • (1 : Matrix (Fin
 
 omit [QOU.Core.EuclideanSqrt K] in
 /-- Hoefsmit's seminormal `σ_{k+1}` on `(5,1)`, Young's normalisation. -/
-noncomputable def young (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K :=
+def young (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K :=
   (dY q)⁻¹ • ![youngP_1 q, youngP_2 q, youngP_3 q, youngP_4 q, youngP_5 q] k
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -1981,11 +1981,11 @@ theorem orth_intertwine_5 (q : K) (hq : 1 < q) :
 
 omit [QOU.Core.EuclideanSqrt K] in
 /-- `σ_{k+1}` on the TL module, at `qi = q⁻¹`. -/
-noncomputable def tlSigma (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K := q • 1 - ![tlE1S6D4 q q⁻¹, tlE2S6D4 q q⁻¹, tlE3S6D4 q q⁻¹, tlE4S6D4 q q⁻¹, tlE5S6D4 q q⁻¹] k
+def tlSigma (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K := q • 1 - ![tlE1S6D4 q q⁻¹, tlE2S6D4 q q⁻¹, tlE3S6D4 q q⁻¹, tlE4S6D4 q q⁻¹, tlE5S6D4 q q⁻¹] k
 
 omit [QOU.Core.EuclideanSqrt K] in
 /-- `σ_{k+1}⁻¹` on the TL module, at `qi = q⁻¹`. -/
-noncomputable def tlSigmaInv (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K := q⁻¹ • 1 - ![tlE1S6D4 q q⁻¹, tlE2S6D4 q q⁻¹, tlE3S6D4 q q⁻¹, tlE4S6D4 q q⁻¹, tlE5S6D4 q q⁻¹] k
+def tlSigmaInv (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K := q⁻¹ • 1 - ![tlE1S6D4 q q⁻¹, tlE2S6D4 q q⁻¹, tlE3S6D4 q q⁻¹, tlE4S6D4 q q⁻¹, tlE5S6D4 q q⁻¹] k
 
 /-- `σ_{k+1}⁻¹` in the orthogonal form: `σ − (q − q⁻¹)`. -/
 noncomputable def orthInv (k : Fin 5) (q : K) : Matrix (Fin 5) (Fin 5) K := orth k q - (q - q⁻¹) • 1

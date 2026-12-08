@@ -23,19 +23,24 @@
   1. `lepton_ladder_recurrence`: `xₙ = σ₀ⁿσ₁⁻¹` satisfies `x_{n+2} = h·x_{n+1} + xₙ`;
      `muon = x₄`, `tau = x₆`, `vtx = x₁`.
   2. `lepton_ladder_relation`: `(1 + h²)·τ = (1 + 3h² + h⁴)·μ + h·V`. The electron does not enter.
-     Over `q`: `1 + h² = (q⁴−q²+1)/q²` and `1 + 3h² + h⁴ = (q⁸−q⁶+q⁴−q²+1)/q⁴`, the 12th and
-     20th cyclotomic polynomials over `q²`.
+     `lepton_ladder_cyclotomic`: for `q·q⁻¹ = 1` and `h = q − q⁻¹`, `q²(1 + h²) = q⁴ − q² + 1` and
+     `q⁴(1 + 3h² + h⁴) = q⁸ − q⁶ + q⁴ − q² + 1`, the 12th and 20th cyclotomic polynomials at `q`.
+     `lepton_ladder`: the bundled statement of the block `prop:lepton-ladder-relation`.
   3. `vertex_cubic`: `V³ = 1 + h²V − h²V²`, i.e. `β_Bor = 1 + h²(V − 4₁)`; it factors as
      `(V − 1)(V² + (1 + h²)V + 1) = 0`.
   4. `crossing_vertex_relation`: `(1 + h²)(L₊ − V) = h·σ₀³ − h²`, with `L₊ = σ₀σ₁`.
   5. `muon_eq_trefoil_vertex`: `μ = σ₀³·V`; `tau_eq_vertex`: `τ = σ₀⁵·V`.
   6. Electron and Higgs: `e·V = V⁻¹·e`, `e·4₁ = 4₁⁻¹·e`, `e·σ₀⁸ = σ₁⁸·e`, and
-     `e·4₁ − 4₁·e = (1 + h²)(σ₁ − σ₀ + h(σ₀σ₁ − σ₁σ₀))`.
+     `e·4₁ − 4₁·e = (1 + h²)(σ₁ − σ₀ + h(σ₀σ₁ − σ₁σ₀))`; `electron_borromean`: `e·V³ = V⁻³·e`.
+     `electron_higgs_conjugation`: the bundled statement of the block
+     `prop:electron-higgs-conjugation`, in conjugation form `e·X·e⁻¹ = Y`, together with the
+     `(2,1)` block facts of `QOU.ElectronTwoOneInvolution`.
 
   -- Ref: [bokutchen2015pbw] Bokut & Chen, Gröbner–Shirshov bases and PBW theorems, §2
   -- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9
 -/
 import QOU.StandardModel.HeckeH3Model
+import QOU.StandardModel.ElectronTwoOneInvolution
 
 set_option linter.unusedSimpArgs false
 
@@ -166,6 +171,34 @@ theorem muon_eq_trefoil_vertex (h : R) : muon h = trefoil h * vtx h := by
 theorem tau_eq_vertex (h : R) : tau h = a h * a h * a h * a h * a h * vtx h := by
   simp only [tau, vtx, mul_assoc]
 
+/-- **Cyclotomic evaluations of the ladder coefficients.** With `q·q⁻¹ = 1` and `h = q − q⁻¹`,
+`q·h = q² − 1`, so `q²(1 + h²) = q² + (qh)²` and `q⁴(1 + 3h² + h⁴) = q⁴ + 3q²(qh)² + (qh)⁴` are
+polynomials in `q`: the 12th and 20th cyclotomic polynomials `Φ₁₂(q)` and `Φ₂₀(q)`. -/
+theorem lepton_ladder_cyclotomic (q qi : R) (hq : q * qi = 1) :
+    q ^ 2 * (1 + (q - qi) ^ 2) = q ^ 4 - q ^ 2 + 1 ∧
+      q ^ 4 * (1 + 3 * (q - qi) ^ 2 + (q - qi) ^ 4) = q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 := by
+  have ht : q * (q - qi) = q ^ 2 - 1 := by linear_combination (-1 : R) * hq
+  constructor
+  · calc q ^ 2 * (1 + (q - qi) ^ 2) = q ^ 2 + (q * (q - qi)) ^ 2 := by ring
+      _ = q ^ 4 - q ^ 2 + 1 := by rw [ht]; ring
+  · calc q ^ 4 * (1 + 3 * (q - qi) ^ 2 + (q - qi) ^ 4)
+          = q ^ 4 + 3 * q ^ 2 * (q * (q - qi)) ^ 2 + (q * (q - qi)) ^ 4 := by ring
+      _ = q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1 := by rw [ht]; ring
+
+/-- **Lepton ladder** (the statement of `prop:lepton-ladder-relation`): the words
+`xₙ = σ₀ⁿσ₁⁻¹` satisfy `x_{n+2} = h·x_{n+1} + xₙ`; the vertex, muon and tau words are `x₁`, `x₄`,
+`x₆`; `(1 + h²)·τ = (1 + 3h² + h⁴)·μ + h·V`; and for `h = q − q⁻¹` the two coefficients, times
+`q²` and `q⁴`, are `Φ₁₂(q)` and `Φ₂₀(q)`. -/
+theorem lepton_ladder (h : R) :
+    (∀ n : ℕ, ladder h (n + 2) = h • ladder h (n + 1) + ladder h n) ∧
+      vtx h = ladder h 1 ∧ muon h = ladder h 4 ∧ tau h = ladder h 6 ∧
+      (1 + h ^ 2) • tau h = (1 + 3 * h ^ 2 + h ^ 4) • muon h + h • vtx h ∧
+      (∀ q qi : R, q * qi = 1 →
+        q ^ 2 * (1 + (q - qi) ^ 2) = q ^ 4 - q ^ 2 + 1 ∧
+          q ^ 4 * (1 + 3 * (q - qi) ^ 2 + (q - qi) ^ 4) = q ^ 8 - q ^ 6 + q ^ 4 - q ^ 2 + 1) :=
+  ⟨lepton_ladder_recurrence h, vtx_eq_ladder h, muon_eq_ladder h, tau_eq_ladder h,
+    lepton_ladder_relation h, fun q qi hq => lepton_ladder_cyclotomic q qi hq⟩
+
 /-- The electron times its time reversal is `1`: the mirror word is the inverse. -/
 theorem electron_mul_electronTimeReversed (h : R) : electron h * electronTimeReversed h = 1 := by
   gs_reduce
@@ -189,6 +222,57 @@ theorem electron_figEight_commutator (h : R) :
     electron h * figEight h - figEight h * electron h =
       (1 + h ^ 2) • (b h - a h + h • (a h * b h - b h * a h)) := by
   gs_reduce
+
+/-- `V⁻¹ = σ₁σ₀⁻¹` is the inverse of `V`. -/
+theorem vtx_mul_vtxInv (h : R) : vtx h * vtxInv h = 1 := by
+  gs_reduce
+
+/-- The electron conjugates the Borromean core to its inverse: `e·V³ = V⁻³·e`. -/
+theorem electron_borromean (h : R) :
+    electron h * borromean h = vtxInv h * vtxInv h * vtxInv h * electron h := by
+  have hev := electron_vtx h
+  show electron h * (vtx h * vtx h * vtx h) = vtxInv h * vtxInv h * vtxInv h * electron h
+  generalize electron h = E, vtx h = V, vtxInv h = W at hev ⊢
+  calc E * (V * V * V) = E * V * V * V := by simp only [mul_assoc]
+    _ = W * (E * V) * V := by conv_lhs => rw [hev]
+                              simp only [mul_assoc]
+    _ = W * W * (E * V) := by conv_lhs => rw [hev]
+                              simp only [mul_assoc]
+    _ = W * W * W * E := by conv_lhs => rw [hev]
+                            simp only [mul_assoc]
+
+/-- **Electron–Higgs conjugation** (the statement of `prop:electron-higgs-conjugation`).
+In `H₃` over any commutative ring, with `e = σ₀σ₁σ₀`, `e⁻¹ = σ₀⁻¹σ₁⁻¹σ₀⁻¹` and `V⁻¹ = σ₁σ₀⁻¹`:
+1. `V·V⁻¹ = 1`, `e·e⁻¹ = 1`, `e·V·e⁻¹ = V⁻¹`, `e·4₁·e⁻¹ = V⁻²` and `e·V³·e⁻¹ = V⁻³`;
+2. `e·σ₀⁸·e⁻¹ = σ₁⁸`;
+3. `e·4₁ − 4₁·e = (1 + h²)(σ₁ − σ₀ + h(σ₀σ₁ − σ₁σ₀))`;
+4. on the `(2,1)` block (`QOU.ElectronTwoOneInvolution`, `q` and `q² + 1` units), `σ₀` and `σ₁`
+   satisfy the Hecke relation with `h = q − q⁻¹` and the braid relation, `e² = 1` and `tr e = 0`. -/
+theorem electron_higgs_conjugation (h : R) :
+    (vtx h * vtxInv h = 1 ∧ electron h * electronTimeReversed h = 1 ∧
+      electron h * vtx h * electronTimeReversed h = vtxInv h ∧
+      electron h * figEight h * electronTimeReversed h = figEightInv h ∧
+      electron h * borromean h * electronTimeReversed h = vtxInv h * vtxInv h * vtxInv h) ∧
+    electron h * higgs h * electronTimeReversed h = higgs' h ∧
+    electron h * figEight h - figEight h * electron h =
+      (1 + h ^ 2) • (b h - a h + h • (a h * b h - b h * a h)) ∧
+    (∀ q : R, IsUnit q → IsUnit (q ^ 2 + 1) →
+      (let s0 := ElectronTwoOneInvolution.s0 q
+       let s1 := ElectronTwoOneInvolution.s1 q
+       s0 * s0 = (q - Ring.inverse q) • s0 + 1 ∧ s1 * s1 = (q - Ring.inverse q) • s1 + 1 ∧
+         s0 * s1 * s0 = s1 * s0 * s1) ∧
+      ElectronTwoOneInvolution.electron q * ElectronTwoOneInvolution.electron q = 1 ∧
+      (ElectronTwoOneInvolution.electron q).trace = 0) := by
+  have conj : ∀ X Y : M6 R, electron h * X = Y * electron h →
+      electron h * X * electronTimeReversed h = Y := by
+    intro X Y hXY
+    rw [hXY, mul_assoc, electron_mul_electronTimeReversed, mul_one]
+  refine ⟨⟨vtx_mul_vtxInv h, electron_mul_electronTimeReversed h, conj _ _ (electron_vtx h),
+    conj _ _ (electron_figEight h), conj _ _ (electron_borromean h)⟩,
+    conj _ _ (electron_higgs h), electron_figEight_commutator h, fun q hq hq2 => ?_⟩
+  exact ⟨⟨ElectronTwoOneInvolution.s0_hecke hq, ElectronTwoOneInvolution.s1_hecke hq hq2,
+    ElectronTwoOneInvolution.braid hq hq2⟩, ElectronTwoOneInvolution.electron_sq hq hq2,
+    ElectronTwoOneInvolution.electron_trace⟩
 
 /-! ### Torus words on two strands, and the electron against them
 

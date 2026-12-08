@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
     "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification",
     "papers/quantum-observable-universe/blocks/conj-dilog-pentagon-is-associator",
-    "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-unique"
+    "papers/quantum-observable-universe/blocks/conj-q-dilogarithm-unique"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
   "cites": [

@@ -3989,6 +3989,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bullock-przytycki2000" },
   { id: "koornwinder2007aw3" },
   { id: "koornwinder1993" },
+  // ── Annular blob algebra & blob homology (2026-12-08) ──
+  { id: "martin-saleur1994" },
+  { id: "morrison-walker2012" },
+  // 2026-12-08: Algebraic q-difference rational obstructions & parameterized difference Galois hypertranscendence.
+  { id: "hendriks-singer1999" },
+  { id: "hardouin-singer2008" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

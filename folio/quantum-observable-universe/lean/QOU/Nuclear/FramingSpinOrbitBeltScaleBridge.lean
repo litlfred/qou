@@ -357,8 +357,13 @@ theorem protonPin_spinOrbit_couplings_placement
 /-- **Master Package (`framing_spinOrbit_belt_scale_package`, `qou-frso`):**
 Bundles (i) parameter-free strand-twist cancellation in the Jones–Wenzl `2ℓ + 1` ribbon ratio,
 (ii) exact equivalence between intruder occupancy `subshellDegeneracy ⟨N, ℓ, true⟩` and `#10835`'s
-equatorial belt perimeter `equatorialBeltLen ℓ = 2(ℓ + 1)` across `[2, 8, 20, 28, 50, 82, 126]`,
-(iii) positive-scale invariance (`S_leak` radial energy-unit indeterminacy) and exact hexagonal
+equatorial belt perimeter `equatorialBeltLen ℓ = 2(ℓ + 1)`, the anti-aligned partner
+`equatorialBeltLen (ℓ - 1)`, their difference `2`, the Casimir difference, the values
+`[8, 10, 12, 14]` at `ℓ ∈ [3, 4, 5, 6]`, and the termwise agreement of the cumulative closures
+with `[2, 8, 20, 28, 50, 82, 126]` (`mayerJensen_and_equatorialBelt_closures_agree`),
+(iii) positive-scale homogeneity of the centroid-subtracted splittings
+(`twiceNilssonCentroidEnergy_scale`) and invariance of both cones under `0 < V₀`
+(`spinOrbit_cones_scale_invariant`, `S_leak` radial energy-unit indeterminacy), and exact hexagonal
 projection bounds `41 / 676 < C / ω < 4 / 53`. The placement of the bare Dirac, Turaev–Viro
 hinge and Kenyon-weighted couplings at the input `q₀` is an evaluation, not part of the package
 (owner card 2026-12-07: theorems stay symbolic in `q`; see
@@ -371,19 +376,36 @@ theorem framing_spinOrbit_belt_scale_package.{u} :
         (A ^ 4) ^ (2 * ℓ + 1)) ∧
     ((∀ N : ℕ, ∀ {ℓ : ℕ}, 1 ≤ ℓ →
         subshellDegeneracy ⟨N, ℓ, true⟩ = equatorialBeltLen ℓ ∧
+        subshellDegeneracy ⟨N, ℓ, false⟩ = equatorialBeltLen (ℓ - 1) ∧
+        subshellDegeneracy ⟨N, ℓ, true⟩ - subshellDegeneracy ⟨N, ℓ, false⟩ = 2 ∧
         (2 * ℓ + 1) * (2 * ℓ + 3) - (2 * ℓ - 1) * (2 * ℓ + 1) =
           2 * (equatorialBeltLen ℓ + equatorialBeltLen (ℓ - 1))) ∧
-      (List.range 7).map mayerJensenCumulative = (List.range 7).map beltMagicClosure) ∧
+      ([3, 4, 5, 6].map fun ℓ => subshellDegeneracy ⟨ℓ, ℓ, true⟩) = [8, 10, 12, 14] ∧
+      ([3, 4, 5, 6].map equatorialBeltLen) = [8, 10, 12, 14] ∧
+      (List.range 7).map mayerJensenCumulative = (List.range 7).map beltMagicClosure ∧
+      (List.range 7).map beltMagicClosure = [2, 8, 20, 28, 50, 82, 126]) ∧
+    (∀ {R : Type u} [CommRing R] (V₀ ω C D : R) (s : NuclearSubshell),
+      twiceNilssonCentroidEnergy (V₀ * ω) (V₀ * C) (V₀ * D) s =
+        V₀ * twiceNilssonCentroidEnergy ω C D s) ∧
+    (∀ {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {V₀ ω C D : R},
+      0 < V₀ →
+      (InMayerJensenIntruderCone ω C D ↔
+        InMayerJensenIntruderCone (V₀ * ω) (V₀ * C) (V₀ * D)) ∧
+      (InZeroFPSevenMagicGapChamber ω C D ↔
+        InZeroFPSevenMagicGapChamber (V₀ * ω) (V₀ * C) (V₀ * D))) ∧
     (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {ω C D : K},
       InZeroFPSevenMagicGapChamber ω C D →
       (41 / 676 : K) < C / ω ∧ C / ω < (4 / 53 : K) ∧
       (1 / 53 : K) < D / ω ∧ D / ω < (11 / 430 : K)) := by
-  refine ⟨?_, ⟨?_, mayerJensen_and_equatorialBelt_closures_agree.2.2.1⟩, ?_⟩
+  refine ⟨?_, ⟨?_, mayerJensen_and_equatorialBelt_closures_agree⟩, ?_, ?_, ?_⟩
   · intro R _ u_strand A ℓ hℓ
     exact dressedRibbonTwist_spinOrbit_ratio_eq u_strand A hℓ
   · intro N ℓ hℓ
-    obtain ⟨h1, _, _, h4⟩ := intruderSubshell_eq_equatorialBelt N hℓ
-    exact ⟨h1, h4⟩
+    exact intruderSubshell_eq_equatorialBelt N hℓ
+  · intro R _ V₀ ω C D s
+    exact twiceNilssonCentroidEnergy_scale V₀ ω C D s
+  · intro R _ _ _ V₀ ω C D hV
+    exact spinOrbit_cones_scale_invariant hV
   · intro K _ _ _ ω C D hc
     exact inZeroFPSevenMagicGapChamber_projection_bounds hc
 

@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ab3b1314641d",
+          "ts": "89bec694a94e",
+          "lean": "7850590971b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T19:46:28.398Z",
+        "reviewed_sha": "a09c7defabdaf2930719bbcc4d5e70b0b474038f",
+        "notes": "Verified 1-to-1 equivalence between prop:level-3a-two-row-isobaric-parabola (Items 1-4) and QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package (+ twoRowContentTwo_eq_cellContent_sum, fermionicContent_diff_even_singlet, fermionicContent_diff_odd_doublet, sum_spinMult_mul_twoRowDim_eq_two_pow, writhe_scaled_casimir_diff_cancel_two, writhe_scaled_casimir_diff_units, level3A_writhe_regime_bounds, casimir_two_over_3A_eq_multiplicity_add_cusp_cleared, fccModTwoCoset_mem_fourCosets, fccPauliKineticSym_cube_cleared, fccSaturationDensityQ_enclosures) over [CommRing R] / ordered domains with 0 sorry, 0 [Field] binders, and 0 Real imports."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T19:46:28.398Z"
+}

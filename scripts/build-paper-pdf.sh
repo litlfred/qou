@@ -165,9 +165,9 @@ echo "==> content -> LaTeX"
 # The fix is a platform allowlist entry, not a content change.
 # The generator writes the manifest's fixed date both into \date and as a
 # literal on the title page; both become the commit date.
-python3 -I - "$OUT/main.tex" "$BUILD_DATE" <<'PY2'
-import re, sys
-p, d = sys.argv[1], sys.argv[2]
+python3 -I - "$OUT/main.tex" "$BUILD_DATE" "$ROOT/folio/$PAPER/$PAPER.ts" <<'PY2'
+import pathlib, re, sys
+p, d, manifest_path = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 s = open(p, encoding="utf-8").read()
 # Only the date itself is replaced: since cat-harness-tools#2593 the line
 # goes on to a linked commit, "\\date{2026-11-29 (commit \\href{..}{\\texttt{..}})}",
@@ -182,8 +182,34 @@ s, n2 = re.subn(r"(\\begin\{titlepage\}.*?\{\\large )\d{4}-\d{2}-\d{2}",
 # \InputIfFileExists does the same thing and latexpand leaves it alone.
 s, n3 = re.subn(r"\\IfFileExists\{print-mode\.tex\}\{\\input\{print-mode\.tex\}\}\{\}",
                 lambda m: r"\InputIfFileExists{print-mode.tex}{}{}", s)
+# Idempotent bridge until index.lock.json re-pins cat-harness-tools with native
+# generateMainTex paper.emails support: attach a symbol footnote (\fnsymbol) to
+# the title-page author line when the manifest declares emails: [...] and the
+# titlepage does not yet contain a mailto: footnote.
+n_email = 0
+if manifest_path.exists():
+    msrc = manifest_path.read_text(encoding="utf-8")
+    em_block = re.search(r"emails\s*:\s*\[([^\]]*)\]", msrc)
+    emails = re.findall(r'"([^"]+)"|\'([^\']+)\'', em_block.group(1)) if em_block else []
+    first_email = next((a or b for a, b in emails if (a or b).strip()), "")
+    tp = re.search(r"\\begin\{titlepage\}[\s\S]*?\\end\{titlepage\}", s)
+    if first_email and tp and "mailto:" not in tp.group(0):
+        esc_url = re.sub(r"(?<!\\)([#%])", r"\\\1", first_email)
+        esc_txt = (first_email.replace("&", r"\&").replace("#", r"\#")
+                   .replace("%", r"\%").replace("_", r"\_"))
+        fn = (r"\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}"
+              rf"\footnote{{\href{{mailto:{esc_url}}}{{\texttt{{{esc_txt}}}}}}}"
+              r"\endgroup\setcounter{footnote}{0}")
+        tp_new, n_email = re.subn(
+            r"(\{\\LARGE\\bfseries [^\n]*\}\\\\\[0\.8em\]\n(?:\s*\\ifshowaffiliations[\s\S]*?\\else\n)?\s*\{\\large [^\n{}]+)(\}\\\\\[0\.4em\])",
+            lambda m: m.group(1) + fn + m.group(2),
+            tp.group(0),
+            count=1,
+        )
+        if n_email:
+            s = s[:tp.start()] + tp_new + s[tp.end():]
 open(p, "w", encoding="utf-8").write(s)
-print(f"==> date {d} (\\date: {n1}, title page: {n2}); print-mode read: {n3}")
+print(f"==> date {d} (\\date: {n1}, title page: {n2}); print-mode read: {n3}; author-email-footnote: {n_email}")
 PY2
 
 # Normalize back-matter appendix chaptering (\appendix + numbered \chapter{}),

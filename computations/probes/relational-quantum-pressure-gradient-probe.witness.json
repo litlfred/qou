@@ -1,0 +1,199 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-08T19:08:33.839245+00:00",
+  "commitSha": "73cc6b8020004818be69b683651f87e0898bd6fc",
+  "assertions": [
+    {
+      "name": "weightRatio_self_inv_cocycle_smul_max_residual",
+      "computed": "1.6086117467087590369184225542099028026901186191358e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.weightRatio_cocycle"
+    },
+    {
+      "name": "weightRatio_eq_exp_osmoticCochain_max_residual",
+      "computed": "8.0430587335437951845921127710495140134505930956791e-87",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.weightRatio_eq_exp_osmoticCochain"
+    },
+    {
+      "name": "qp_eq_neg_sum_weightRatio_max_residual",
+      "computed": "6.4344469868350361476736902168396112107604744765433e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.qp_eq_neg_sum_weightRatio"
+    },
+    {
+      "name": "qpGrad_coboundary_and_smul_max_residual",
+      "computed": "2.5737787947340144590694760867358444843041897906173e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.qpGrad_cocycle"
+    },
+    {
+      "name": "qpGrad_closed_walk_circulation_zero",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.qpGrad_closed_walk_sum_zero"
+    },
+    {
+      "name": "qpGrad_stationary_force_balance_max_residual",
+      "computed": "3.2172234934175180738368451084198056053802372382716e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.qpGrad_stationary_force_balance"
+    },
+    {
+      "name": "boxProd_weightRatio_and_qpGrad_decoupling_max_residual",
+      "computed": "1.930334096050510844302107065051883363228142342963e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.qpGrad_boxProd_left"
+    },
+    {
+      "name": "qpGrad_starMesh_invariance_max_residual",
+      "computed": "3.2172234934175180738368451084198056053802372382716e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.qpGrad_starMesh"
+    },
+    {
+      "name": "symmetric_laplacian_and_qp_reciprocity_residual",
+      "computed": "7.7213363842020433772084282602075334529125693718519e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.sum_mul_qp_diff_eq_zero"
+    },
+    {
+      "name": "zero_net_monopole_source_sum_amp_mul_qp",
+      "computed": "-2.5737787947340144590694760867358444843041897906173e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.sum_amp_mul_qp_eq_zero"
+    },
+    {
+      "name": "dirichlet_quadratic_identity_and_strict_positivity",
+      "computed": "1.0295115178936057836277904346943377937216759162469e-84",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "DiscreteQuantumPressure.two_mul_sum_sq_qp"
+    },
+    {
+      "name": "burau_quadratic_skein_inverse_braid_det_cayley_hamilton_residual",
+      "computed": "8.0430587335437951845921127710495140134505930956791e-87",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.cayley_hamilton_chiralBurauStep"
+    },
+    {
+      "name": "trace_chiralBurauStep_matches_boundary_and_bulk_qp",
+      "computed": "4.0215293667718975922960563855247570067252965478395e-87",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.trace_shift_eq_bulk_qp"
+    },
+    {
+      "name": "discriminant_factorizations_and_arnold_cat_map_residual",
+      "computed": "6.4344469868350361476736902168396112107604744765433e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "RelationalQuantumPressureGradient.discriminant_chiralBurauStep"
+    },
+    {
+      "name": "elliptic_spiroid_neg_both_conventions_and_hyperbolic_cat_pos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "RelationalQuantumPressureGradient.elliptic_spiroid_discriminant_neg"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 9,
+  "computation": "relational-quantum-pressure-gradient-probe",
+  "scriptFile": "relational_quantum_pressure_gradient_probe.py",
+  "scriptHash": "317babddf8e2",
+  "scriptCommitSha": "73cc6b8020004818be69b683651f87e0898bd6fc",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/relational_quantum_pressure_gradient_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/relational_quantum_pressure_gradient_probe.py"
+  },
+  "description": "85-dps zero-fit verification of QOU/FluidDynamics/RelationalQuantumPressureGradient.lean (prop:relational-quantum-pressure-gradient): multiplicative state-weight ratio 1-cocycle, osmotic velocity 1-cochain Phi_B - Phi_A = log_q(a_B/a_A), exact 1-coboundary discrete quantum-pressure gradient and closed-walk zero circulation, stationary Bohm force balance, Cartesian-product subsystem decoupling, harmonic star-mesh invariance, symmetric-graph reciprocity and zero monopole source, and the reduced Burau chiral transfer matrix V(t, t^-1) elliptic q-spiroid vs hyperbolic Arnold cat-map dichotomy.",
+  "parameters": {
+    "compute_dps": 85,
+    "output_dps": 50,
+    "q0_anchor": "proton",
+    "zero_fitting": true
+  },
+  "data": {
+    "substrate_quantum_pressure_invariants": {
+      "q0_proton": "1.1099785827513808075916690956107688798744991218736",
+      "qi0_proton": "0.90091828395574149216082288248109393601474162661055",
+      "q2_balanced": "2.0108968667071222997524919780918628158892407484841",
+      "hbar_q": "0.099081716044258507839177117518906063985258373389446",
+      "boundary_qp_Q0": "-1.0108968667071222997524919780918628158892407484841",
+      "bulk_qp_Qbulk": "-0.010896866707122299752491978091862815889240748484133"
+    },
+    "relational_gradient_and_reciprocity_checks": {
+      "osmotic_cochain_edge_01": "1.0",
+      "qp_gradient_edge_01": "-2.5351226593943799081777445048564610017410474506877",
+      "osmotic_vs_qpgrad_edge_01_gap": "3.5351226593943799081777445048564610017410474506877",
+      "open_walk_endpoint_diff": "6.2856370056503847051484783197417252952146117903933",
+      "closed_walk_circulation": "0.0",
+      "green_laplacian_pairing": "-15.790676869285573852683398804803954985201383630603",
+      "qp_reciprocity_sum": "7.7213363842020433772084282602075334529125693718519e-85",
+      "net_monopole_source_sum": "-2.5737787947340144590694760867358444843041897906173e-85",
+      "dirichlet_quadratic_energy": "44.79723693120606605078167849684681384777105500908"
+    },
+    "burau_spiroid_vs_arnold_cat_dichotomy": {
+      "trace_V_t_eq_q0": "-1.0108968667071222997524919780918628158892407484841",
+      "det_V_t_eq_q0": "1.0",
+      "discriminant_elliptic_t_eq_q0": "-2.9780875248817226101029646205063373220102675362548",
+      "discriminant_elliptic_t_eq_q0_sq": "-2.9106773502706677232456247540382634780721935799174",
+      "spiroid_rotation_angle_rad": "2.1006979207820151750498614332709945928887634321654",
+      "classical_period3_angle_rad": "2.0943951023931954923084289221863352561314462662501",
+      "spiroid_angle_shift_rad": "0.0063028183888196827414325110846593367573171659153774",
+      "trace_V_neg_q0": "3.0108968667071222997524919780918628158892407484841",
+      "discriminant_hyperbolic_neg_q0": "5.0654999419467665889070032918611139415466954576818",
+      "anosov_lyapunov_exponent_neg_q0": "0.96728103049385902686503129709663316661182663887012"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

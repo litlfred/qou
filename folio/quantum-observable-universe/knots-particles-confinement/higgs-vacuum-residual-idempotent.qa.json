@@ -20,8 +20,44 @@
         "severity": "major",
         "evidence": "lean.ref names only QOU.QuantumObservableUniverses.PointCopoint.tensorResid_split (lean/QOU/Core/HiggsVacuumResidual.lean:419): 'P.tensorResid ≫ symPart c (β_ X X).hom + P.tensorResid ≫ altPart c (β_ X X).hom = P.tensorResid', the first clause of item 5 only (a one-line consequence of P+ + P- = id). Items 1-4, the idempotence/orthogonality of item 5, 6, 7 and 8 are proved sorry-free in sibling declarations of the same module (proj_idem, resid_idem, pt_comp_resid, symPart_idem, tensorResid_eq, residSq_symPart_idem, tr_proj, tr_resid, ...), checked: composition order matches (copt ≫ pt = rho∘rho*). The referenced declaration is strictly weaker than the block.",
         "notes": "Smallest fix: add one theorem conjoining items 1-8 (from the existing lemmas) and point lean.ref at it; no new mathematics needed. Narrative proof argues only a sample of items (e∘e, P+², item 5, 6, 8)."
+      },
+      {
+        "field_hash": {
+          "md": "477ac8815b6e",
+          "ts": "75e18ec07dbe",
+          "lean": "d3874d641657",
+          "lean_statement": "2c954ad5d090"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:39:11.055Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "severity": "major",
+        "evidence": "lean.ref PointCopoint.higgs_vacuum_residual_idempotent (lean/QOU/Core/HiggsVacuumResidual.lean:457) 'theorem higgs_vacuum_residual_idempotent {c : K} (hc : c + c = 1) (T : CyclicTrace K C)' now bundles items 1-8 faithfully (composition order checked: copt ≫ pt = ϱ∘ϱ*, symPart ≫ altPart = P-∘P+, etc.), sorry-free. But the bundled theorem sits in section Symmetric ([MonoidalCategory C] [MonoidalPreadditive C] [SymmetricCategory C], :344-346) and takes hc : c + c = 1 as a global hypothesis, so the referenced declaration proves items 1-3 and 8 only for symmetric monoidal C and only when char K ≠ 2; the .md states (a) and (c) for any K-linear category over any field ('Let C be a K-linear category over a field K'; 'Items 1-7 use no rigidity'). Lean ref is a special case of (a)/(c); the general proofs exist (proj_idem ... tr_resid, sections PointCopointSection/TraceSection) but are not under the ref.",
+        "notes": "Smallest fix: move hc inside the (b),4,5,7 conjuncts (∀ c, c + c = 1 → ...), and make the ref a statement that quantifies the general-category part separately, e.g. (∀ K-linear C, items 1-3, (b), 8) ∧ (∀ symmetric monoidal-preadditive C, items 4-7); or narrow the .md to state (a)/(c) under the same symmetric/char≠2 hypotheses (worse)."
+      },
+      {
+        "field_hash": {
+          "md": "477ac8815b6e",
+          "ts": "75e18ec07dbe",
+          "lean": "362a22bfa63a",
+          "lean_statement": "2b15ff52e6f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:51:31.262Z",
+        "reviewed_sha": "81bd5a45b1a084ee323b60033bdc69bd0363976a",
+        "evidence": "lean.ref PointCopoint.higgs_vacuum_residual_idempotent (lean/QOU/Core/HiggsVacuumResidual.lean:476) now splits into (forall K-linear preadditive C, items 1-3, (b) with 'forall c : K, c + c = 1 ->' local to (b), and (c)8 over any CyclicTrace incl. VacuumPairing tr_proj = 1) and (forall symmetric monoidal-preadditive C, items 4, 6, and 'forall c, c + c = 1 ->' items 5, 7). Composition orders checked against .md: copt >> pt = rho o rho*, symPart >> altPart = P- o P+, (R>>P+)>>(R>>P-) = (P- o R) o (P+ o R), symPart >> sigma = sigma o P+. PointCopoint has pt >> copt = t . id, t != 0 (:77-87); CyclicTrace is additive, homogeneous, cyclic (:176) as the .md hypothesises. No sorry/axiom in module. R1 issue (global hc, symmetric section for (a)/(c)) resolved. Narrative proof explains the two cancellations (loop t, involution c) and derives every item."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:50.838Z"
+  "updated_at": "2026-12-08T00:51:31.262Z"
 }

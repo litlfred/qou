@@ -36,7 +36,7 @@ variable {𝕜 : Type*} [Field 𝕜]
 def ev (N : ℕ) (a : ℤ) : Fin (N + 1) → 𝕜 := fun r => if (r : ℤ) = a then 1 else 0
 
 /-- `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` for `n ∈ ℤ`. -/
-noncomputable def qz (q : 𝕜) (n : ℤ) : 𝕜 := (q ^ n - q ^ (-n)) / (q - q⁻¹)
+def qz (q : 𝕜) (n : ℤ) : 𝕜 := (q ^ n - q ^ (-n)) / (q - q⁻¹)
 
 theorem qz_natCast (q : 𝕜) (k : ℕ) : qz q k = qIntBal q k := by
   simp [qz, qIntBal, zpow_neg, inv_pow]
@@ -298,11 +298,11 @@ theorem id_FR (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (m J : ℤ) :
 /-! ### The CG columns -/
 
 /-- Image of `v_m ∈ V_{J+1}`: `x_m + q^{m−1−J} y_{m−1}`. -/
-noncomputable def colL (J : ℕ) (m : ℤ) : Fin (J + 1) × Fin 2 → 𝕜 :=
+def colL (J : ℕ) (m : ℤ) : Fin (J + 1) × Fin 2 → 𝕜 :=
   xv J m + q ^ (m - 1 - J) • yv J (m - 1)
 
 /-- Image of `v'_m ∈ V_{J−1}`: `[m+1] x_{m+1} − q^{m+1}[J−m] y_m`. -/
-noncomputable def colR (J : ℕ) (m : ℤ) : Fin (J + 1) × Fin 2 → 𝕜 :=
+def colR (J : ℕ) (m : ℤ) : Fin (J + 1) × Fin 2 → 𝕜 :=
   qz q (m + 1) • xv J (m + 1) - (q ^ (m + 1) * qz q (J - m)) • yv J m
 
 theorem col_E_L (J : ℕ) (m : ℤ) :
@@ -396,7 +396,7 @@ theorem sum_ev (N : ℕ) (g : ℤ → 𝕜) (a : ℤ) :
 variable (q)
 
 /-- The CG matrix `V_{n+2} ⊕ V_n → V_{n+1} ⊗ V₁`, columns `colL`, `colR`. -/
-noncomputable def cgG (n : ℕ) : Matrix (Fin (n + 2) × Fin 2) (Fin (n + 3) ⊕ Fin (n + 1)) 𝕜 :=
+def cgG (n : ℕ) : Matrix (Fin (n + 2) × Fin 2) (Fin (n + 3) ⊕ Fin (n + 1)) 𝕜 :=
   fun p c => Sum.elim (fun m : Fin (n + 3) => colL (q := q) (n + 1) m p)
     (fun m : Fin (n + 1) => colR (q := q) (n + 1) m p) c
 
@@ -556,19 +556,19 @@ theorem y_from_cols (J : ℕ) (a : ℤ) (hD : qz q ((J : ℤ) + 1) ≠ 0) :
 variable (q)
 
 /-- Column of the inverse at `x_a`. -/
-noncomputable def kx (n : ℕ) (a : ℤ) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜 :=
+def kx (n : ℕ) (a : ℤ) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜 :=
   (qz q (((n + 1 : ℕ) : ℤ) + 1))⁻¹ •
     ((q ^ a * qz q (((n + 1 : ℕ) : ℤ) + 1 - a)) • Sum.elim (ev (n + 2) a) (0 : Fin (n + 1) → 𝕜) +
       q ^ (a - 1 - ((n + 1 : ℕ) : ℤ)) • Sum.elim (0 : Fin (n + 3) → 𝕜) (ev n (a - 1)))
 
 /-- Column of the inverse at `y_a`. -/
-noncomputable def ky (n : ℕ) (a : ℤ) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜 :=
+def ky (n : ℕ) (a : ℤ) : Fin (n + 3) ⊕ Fin (n + 1) → 𝕜 :=
   (qz q (((n + 1 : ℕ) : ℤ) + 1))⁻¹ •
     (qz q (a + 1) • Sum.elim (ev (n + 2) (a + 1)) (0 : Fin (n + 1) → 𝕜) -
       Sum.elim (0 : Fin (n + 3) → 𝕜) (ev n a))
 
 /-- The inverse CG matrix `V_{n+1} ⊗ V₁ → V_{n+2} ⊕ V_n`. -/
-noncomputable def cgGinv (n : ℕ) : Matrix (Fin (n + 3) ⊕ Fin (n + 1)) (Fin (n + 2) × Fin 2) 𝕜 :=
+def cgGinv (n : ℕ) : Matrix (Fin (n + 3) ⊕ Fin (n + 1)) (Fin (n + 2) × Fin 2) 𝕜 :=
   fun c p => if p.2 = 0 then kx q n p.1 c else ky q n p.1 c
 
 variable {q}
