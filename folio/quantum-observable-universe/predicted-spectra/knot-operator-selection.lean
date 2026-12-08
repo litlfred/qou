@@ -111,3 +111,35 @@ theorem gramMatrixD_supply_unique (q : ℝ) (x x' : Fin 6 → ℝ)
   ⟨_, gramMatrixD_ker_eq_span q (x - x') (by rw [Matrix.mulVec_sub, h, sub_self])⟩
 
 end QOU.Archimedean.KnotOperatorSelection
+
+namespace QOU.Archimedean.KnotOperatorSelection
+
+open QOU.Interactions.GramMatrixH3Symbolic Matrix
+
+/-- **Part (iii) of `prop:knot-operator-selection`, bundled.** For the Frobenius
+    pairing on `H₃(q)` under the canonical Markov convention (Gram matrix
+    `gramMatrixD q`, antisymmetriser `v = gramRadicalD q`):
+
+    1. `det G = 0` for every `q`;
+    2. `v ≠ 0`, and the radical `ker G` is exactly the line `span {v}`;
+    3. a demand profile `c` admits a supply `x` with `G x = c` iff `c ⬝ v = 0`
+       (a demand with nonzero radical component admits none);
+    4. a supply is unique modulo the radical: two supplies differ by a multiple
+       of `v`. -/
+theorem knot_operator_selection_iii (q : ℝ) :
+    (gramMatrixD q).det = 0 ∧
+    gramRadicalD q ≠ 0 ∧
+    (∀ x : Fin 6 → ℝ, (gramMatrixD q).mulVec x = 0 ↔ ∃ t : ℝ, x = t • gramRadicalD q) ∧
+    (∀ c : Fin 6 → ℝ, (∃ x, (gramMatrixD q).mulVec x = c) ↔ c ⬝ᵥ gramRadicalD q = 0) ∧
+    (∀ x x' : Fin 6 → ℝ, (gramMatrixD q).mulVec x = (gramMatrixD q).mulVec x' →
+      ∃ t : ℝ, x - x' = t • gramRadicalD q) := by
+  refine ⟨gramMatrixD_det_eq_zero q, ?_, fun x => ⟨fun hx => ⟨_, gramMatrixD_ker_eq_span q x hx⟩,
+    ?_⟩, gramMatrixD_supply_iff q, gramMatrixD_supply_unique q⟩
+  · intro h
+    have h5 : gramRadicalD q (Fin.last 5) = 1 := rfl
+    rw [h] at h5
+    exact zero_ne_one h5
+  · rintro ⟨t, rfl⟩
+    rw [Matrix.mulVec_smul, gramMatrixD_mulVec_radical, smul_zero]
+
+end QOU.Archimedean.KnotOperatorSelection

@@ -27,7 +27,7 @@
     "delta-q",
     "categorical-composition"
   ],
-  "leanRef": "qou:QOU.Archimedean.AlphaEmShiftChain.alpha_em_shift_chain",
+  "leanRef": "qou:QOU.Archimedean.AlphaEmShiftChain.alpha_em_shift_chain_statement",
   "text": "alpha-em-shift-multiplicative-chain.md",
   "leanSource": "alpha-em-shift-multiplicative-chain.lean",
   "provenance": "authored"

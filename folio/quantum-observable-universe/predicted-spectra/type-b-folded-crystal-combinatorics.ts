@@ -17,7 +17,7 @@ export default proposition({
     "combinatorics",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.TypeBCrystal.PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero",
+    ref: "qou:QOU.Archimedean.TypeBCrystal.type_b_folded_crystal_combinatorics_statement",
     validation: "not_checked",
   },
   authorNotes: [

@@ -107,6 +107,7 @@ export default chapter({
         "co-molecular-braid-carbon-monoxide",
         "co-lp-dual-binding",
         "co-lp-dual-binding-proof",
+        "co-dative-third-channel",
         "co-lp-dual-orthogonal-channels",
         "embeddable-knot-operator",
         "embeddable-knot-operator-remark",

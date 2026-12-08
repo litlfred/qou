@@ -20,8 +20,26 @@
         "severity": "major",
         "evidence": "disagree: lean.ref offdiag_eq_neg_tauP_eq_kappa4 (PhotonCartanSplit.lean:207) proves item 4 only; items 1-5 are sorry-free siblings; no narrative proof (no proofs[] entry, no inline Proof).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "6cabff6f4867",
+          "ts": "057e832bfba4",
+          "lean": "7f4a7c808bfe",
+          "lean_statement": "0a0240e0d104"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-math-reviewer-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:25:07.698Z",
+        "reviewed_sha": "834386a47e6f4880fa2dd22b4b1351b227d90ada",
+        "evidence": "QOU.MassTheory.PhotonCartanSplit.photon_cartan_split proves items 1-5 over a CommRing with unit witnesses q*u=1, (q+u)*b=1; linear_combination certificates. tau_D and kappa4 enter as explicit expressions. Narrative items 1-3 terse (computed entrywise).",
+        "notes": "Independent reviewer (did not author these changes); thread 'Drain Bring's surface proofs', bean qou-lfe3, branch claude/bring-surface-math-2026-12-08."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:04.399Z"
+  "updated_at": "2026-12-08T00:25:07.698Z"
 }

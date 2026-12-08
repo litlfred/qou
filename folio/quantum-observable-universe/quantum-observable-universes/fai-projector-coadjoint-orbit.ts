@@ -5,7 +5,7 @@ export default lemma({
   lean: { ref: "qou:QOU.Core.fai_projector_coadjoint_orbit",
     validation: "not_checked",
   },
-  title: "Rank-1 projectors embed $\\mathbb{P}(V)$ as a coadjoint orbit in $\\mathrm{Ad}(A)$",
+  title: "Rank-1 projectors give an involution and land in one adjoint orbit in $\\mathrm{Ad}(A)$",
   tags: ["rank-one-projector", "coadjoint-orbit", "involution", "categorical-trace"],
   uses: ["def:involutive-structure"],
   proofs: ["prf:fai-projector-coadjoint-orbit"],

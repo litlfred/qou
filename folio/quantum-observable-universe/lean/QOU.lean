@@ -1523,6 +1523,7 @@ import QOU.Nuclear.FiveTwoSaddleRoots
 import QOU.Nuclear.FiveTwoVSide
 import QOU.Nuclear.FiveTwoStokesMatrixIdentities
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
+import QOU.Nuclear.FiveTwoTraceFieldArithmetic
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
 import QCalculus.HabiroTailStar
 import QCalculus.HabiroTailCorollaries

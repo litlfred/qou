@@ -1,0 +1,61 @@
+import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.HasDerivAtPentagonSumSndOfRegion
+
+/-!
+# `FiveTwoComplexPentagon`, step 28 of 43: `saddle_clog_cube`
+
+Split from `QOU.Transcendental.QCalculus.FiveTwoComplexPentagon` so that each module carries one archimedean step
+(issue #12834). The file's overview is in `FiveTwoComplexPentagon.lean`.
+
+Archimedean step: T3 saddle_clog_cube
+-/
+
+namespace QOU.QBeta.FiveTwoComplexPentagon
+open QOU.MathlibExt _root_.FiveTwo
+section Unconditional
+
+end Unconditional
+section SaddleStructure
+
+/-! The saddle cubic's algebra (`saddle_to_plastic`, `plastic_of_saddle`,
+`saddle_of_plastic`, `pentagon_arg_reciprocal`, `saddle_arg_cube`, `saddle_arg_cube'`,
+`saddle_pair_rel`, `one_sub_mul_third`, `saddle_argThree_add_eq_one`,
+`saddle_sq_eq_one_sub_cube`) is proved over a commutative ring in
+`QOU.Core.FiveTwoSaddleCubic`, with explicit inverses in place of division, and re-exported
+here under the same names. The `ℂ` field forms read off with `div_eq_mul_inv` and
+`mul_inv_cancel₀`. -/
+
+export QOU.Core.FiveTwoSaddleCubic (cubic_of_vieta saddle_to_plastic plastic_of_saddle
+  saddle_of_plastic pentagon_arg_reciprocal saddle_arg_cube saddle_arg_cube' saddle_pair_rel
+  one_sub_mul_third saddle_argThree_cleared saddle_argThree_add_eq_one
+  saddle_sq_eq_one_sub_cube)
+
+/-- **Link G3's branch pinning, assembled.** `saddle_arg_cube'` gives
+`a₃³·y₁ = −y₃`; `MathlibExt.clog_cube_mul` turns that into
+
+    3·log a₃ + log y₁ = log y₃ + iπ
+
+with **no** branch correction, given only three crude sign conditions on the
+arguments. Those three are what remains of Route 58's link G3 — facts about the
+specific algebraic numbers (`Re a₃ = 1/2 > 0`, `Im a₃ > 0`, `Im y₁ > 0`), not
+about dilogarithms.
+
+⚠ Stated with the sign conditions as hypotheses. They are **not** discharged
+here. -/
+theorem saddle_clog_cube {a : ℂ} {t : ℝ} (ht : 0 < t)
+    (hR : a ^ 2 * (t : ℂ) + a * (t : ℂ) ^ 2 - 2 * (a * (t : ℂ)) + 1 = 0)
+    (hC : (t : ℂ) ^ 3 - 2 * (t : ℂ) ^ 2 + 3 * (t : ℂ) - 1 = 0)
+    (hne : (1 : ℂ) - (t : ℂ) * a ≠ 0) (ha : a ≠ 0)
+    (ha0 : (1 - (t : ℂ)) / (1 - (t : ℂ) * a) ≠ 0)
+    (harg1 : 0 ≤ ((1 - (t : ℂ)) / (1 - (t : ℂ) * a)).arg)
+    (harg2 : ((1 - (t : ℂ)) / (1 - (t : ℂ) * a)).arg ≤ Real.pi / 2)
+    (hbarg : 0 ≤ a.arg) :
+    3 * Complex.log ((1 - (t : ℂ)) / (1 - (t : ℂ) * a)) + Complex.log a
+      = ((Real.log t : ℝ) : ℂ) + (Real.pi : ℂ) * Complex.I := by
+  refine clog_cube_mul ha0 ha ht ?_ harg1 harg2 hbarg
+  rw [show ((1 - (t : ℂ)) / (1 - (t : ℂ) * a)) ^ 3 * a = -(t : ℂ) by
+    simpa only [div_eq_mul_inv] using saddle_arg_cube' hR hC (mul_inv_cancel₀ hne)]
+  push_cast
+  ring
+
+end SaddleStructure
+end QOU.QBeta.FiveTwoComplexPentagon

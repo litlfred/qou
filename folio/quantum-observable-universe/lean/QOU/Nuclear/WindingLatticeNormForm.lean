@@ -48,7 +48,7 @@ section CuspTorusForm
 variable {R : Type*} [CommRing R]
 
 /-- **The winding Lorentz form (disc 12).** For the geodesic `u = c·(m + ℓω)`
-with cusp shape `ω = (1 + s)/2` where `s * s = 3` (i.e. `s` stands for `√3`,
+with cusp shape `ω = (1 + i s)/2` where `s * s = 3` (i.e. `s` stands for `√3`,
 `ω = e^{iπ/3}`), the doubled real and imaginary parts are `c(2m+ℓ)` and `c·ℓ·s`,
 and the indefinite pairing `Re² − Im²` collapses onto the integer form
 `(2m+ℓ)² − 3ℓ²` — the norm form of `ℤ[√3]`.
@@ -154,5 +154,15 @@ theorem norm3_ne_neg_one (a b : ℤ) : norm3 (a, b) ≠ -1 := by
   generalize (b : ZMod 3) = y
   revert x y
   decide
+
+/-- **`prop:winding-lattice-norm-form`, bundled.** The winding Lorentz identity over any
+commutative ring with `s * s = 3`, together with items 1–2: the silver unit `2 + √3` has norm
+`+1` and every power of it has norm `+1`; the golden unit `φ` has norm `−1` and `N(φⁿ) = (−1)ⁿ`. -/
+theorem winding_lattice_norm_form {R : Type*} [CommRing R] (c s m l : R) (hs : s * s = 3) :
+    (c * (2 * m + l)) ^ 2 - (c * l * s) ^ 2 = c ^ 2 * ((2 * m + l) ^ 2 - 3 * l ^ 2) ∧
+    norm3 (pell3 1) = 1 ∧ (∀ n, norm3 (pell3 n) = 1) ∧
+    normPhi (goldenPow 1) = -1 ∧ (∀ n, normPhi (goldenPow n) = (-1) ^ n) :=
+  ⟨winding_lorentz_form c s m l hs, pell3_norm 1, pell3_norm,
+    by decide, goldenPow_norm⟩
 
 end QOU.QBeta.WindingLatticeNormForm

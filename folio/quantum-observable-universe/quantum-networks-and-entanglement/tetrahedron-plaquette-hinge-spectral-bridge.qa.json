@@ -19,8 +19,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "severity": "major",
         "evidence": "Aligned and substantive: simplex counts are genuine Finset cards (TetrahedronPlaquetteAndSpectralBindingBridge.lean:49-63), F/β1 ratios, the Yekutieli non-abelian Stokes factorization over CommRing R with all U_ba U_ab = 1, the Frobenius bound '(1 / 4 : F) * frobSq (1 - KLᵀ * KR_v1) ≤ (1 / 2 : F) * (frobSq (1 - KL) + frobSq (1 - KR_v1))' under KL * KLᵀ = 1, and all of item 3 (shared with spectral-loop-current-scale-bridge), in tetrahedron-plaquette-hinge-spectral-bridge.lean; no sorry; q0 values kept out. Drift (Class C, definitional laundering in item 1 bullets 2-3): the .md derives c/3, κ = c/4 and the wing conductances 2c and 8c/3 from Kron elimination of an electrical network K4 and from the folded [1,2,2] triangle, but Lean has no network: '(c * c) / (3 * c) = c / 3' is bare arithmetic, 'def k4EdgeConductance (c : K) : K := c + c / 2 + c / 2' (:88) and 'def hingeFold122WingConductance (c : K) : K := 2 * c + (c * (2 * c)) / (c + 2 * c)' (:93) are the answers written as definitions, so 'k4EdgeConductance c = 2 * c' and the 4/3 ratio are evaluations of those formulas, not effective conductances of the stated networks. Narrative proof is explanatory (symmetry argument, series/parallel), but that reasoning is not formalised. Fix: compute these as Network.effRes / Kron reductions of the uniform K4 and of the [1,2,2] triangle (the electrical-network library in MathlibExt/Electrical has kron and effRes) and state the equalities about those; or narrow the .md to say the conductances are the stated series-parallel formulas and only their algebra is proved."
+      },
+      {
+        "field_hash": {
+          "md": "ed3b1d39d37d",
+          "ts": "13f9cedf214d",
+          "lean": "360e140035cc",
+          "lean_statement": "1fc6e7141481"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:36.718Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "tetrahedron-plaquette-hinge-spectral-bridge.lean theorem tetrahedron_plaquette_hinge_spectral_bridge: item1 simplex counts by Finset card for A=2,3,4, V+F=E+2, F/beta1 = 1 and 4/3 over CharZero field, c^2/(3c)=c/3, parallelFrustrationWeight c (c/3)=c/4, 3*kappa(1,1/3)=3/4, kappa(c,c)=c/2, k4EdgeConductance=c+c/2+c/2=2c, hingeFold122WingConductance=8c/3, ratio = F(4)/beta1(K4); .md explicitly frames these as series-parallel algebra and the Remark says 'Item 1 proves the algebra of these formulas, not that they are the effective conductances', citing the folding-rebound proposition for the network values. item2 Stokes factorisation H1 = K_L^-1 K_R^(v1) H2 and H1 H2^-1 form over CommRing matrices with two-sided inverses; Frobenius bound (1/4)frobSq(1-KL^T KR) <= (1/2)(...) for KL KL^T=1. item3 twisted-operator differences, resolvent identity (left/right inverses, more general than two-sided), cubic identity, M1 closed forms (Lean adds 1+q^2!=0, automatic over the ordered field F of the .md), Rayleigh scaling and ratio invariance. q0 values labelled evaluation. Narrative explains cancellations and the entrywise (a+b)^2<=2(a^2+b^2) step. lean-verify sorry-free."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:47:37.576Z"
+  "updated_at": "2026-12-08T00:42:58.000Z"
 }
