@@ -213,6 +213,7 @@
     "bond_extensivity_equal_weight",
     "bond_marginal_and_neutron_chain_probe",
     "bond_response_junction_factorisation_probe",
+    "borromean_diquark_quadrupole_split_probe",
     "bond_rule_dashboard_comparison_probe",
     "borel_propertime_moment_attack_probe",
     "borromean-axial-coupling",

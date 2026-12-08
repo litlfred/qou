@@ -3367,3 +3367,4 @@ import QOU.Core.ObserverCoendColimit
 import QOU.Core.CausalGlideAndSpiroidOpening
 import QOU.Nuclear.JucysMurphyFourRowWigner
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
+import QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit

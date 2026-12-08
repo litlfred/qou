@@ -113,6 +113,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json", "§3.4b, §3.5b, §4"),
     ("computations/probes/level-3a-isobaric-symmetry-parabola.witness.json", "§3.4b, §4 (two-row T(T+1) parabola & FCC Pauli kinetic symmetry, comparison)"),
     ("computations/probes/type-b-higgs-pole-split-probe.witness.json", "§2, §3.1a (Type-B boundary pole m_mu and strong n-p companion rows, conditional)"),
+    ("computations/probes/borromean-diquark-quadrupole-split-probe.witness.json", "§2, §3.1a, §3.4a (Borromean diquark–quadrupole m_n, Delta m_np, and free-neutron Q_beta companion rows, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1057,6 +1058,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     abs_w = loaded["computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json"]["data"]
     l3a = loaded["computations/probes/level-3a-isobaric-symmetry-parabola.witness.json"]["data"]
     tbhp = loaded["computations/probes/type-b-higgs-pole-split-probe.witness.json"]["data"]
+    bdqs = loaded["computations/probes/borromean-diquark-quadrupole-split-probe.witness.json"]["data"]["borromean_diquark_quadrupole_split"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1586,6 +1588,29 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dm_tb_pull_stat = _m(tbhp_g4["pull_vs_bmw2015_stat_sigma"])
     dm_tb_pull_comb = _m(tbhp_g4["pull_vs_bmw2015_comb_sigma"])
 
+    bq_dm_strong = _m(bdqs["delta_m_strong_diquark_MeV"])
+    bq_dm_quad = _m(bdqs["delta_m_quadrupole_shift_MeV"])
+    bq_dm_pred = _m(bdqs["delta_m_np_pred_MeV"])
+    bq_dm_spred = _m(bdqs["delta_m_np_sigma_pred_MeV"])
+    bq_dm_exp = _m(bdqs["delta_m_np_exp_codata2022_MeV"])
+    bq_dm_sexp = _m(bdqs["delta_m_np_sigma_exp_codata2022_MeV"])
+    bq_dm_rel = _m(bdqs["delta_m_np_rel_err"])
+    bq_dm_pull = _m(bdqs["delta_m_np_pull_exp_sigma"])
+    bq_mn_pred = _m(bdqs["m_n_pred_MeV"])
+    bq_mn_spred = _m(bdqs["m_n_sigma_pred_MeV"])
+    bq_mn_exp = _m(bdqs["m_n_exp_codata2022_MeV"])
+    bq_mn_sexp = _m(bdqs["m_n_sigma_exp_codata2022_MeV"])
+    bq_mn_rel = _m(bdqs["m_n_rel_err"])
+    bq_mn_ppm = _m(bdqs["m_n_rel_ppm"])
+    bq_mn_pull = _m(bdqs["m_n_pull_exp_sigma"])
+    bq_qb_pred = _m(bdqs["q_beta_free_neutron_pred_MeV"])
+    bq_qb_spred = _m(bdqs["q_beta_free_neutron_sigma_pred_MeV"])
+    bq_qb_exp = _m(bdqs["q_beta_free_neutron_exp_MeV"])
+    bq_qb_sexp = _m(bdqs["q_beta_free_neutron_sigma_exp_MeV"])
+    bq_qb_rel = _m(bdqs["q_beta_free_neutron_rel_err"])
+    bq_qb_pull = _m(bdqs["q_beta_free_neutron_pull_exp_sigma"])
+    bq_err_fac = _m(bdqs["nucleon_split_scale_discharge_audit"]["error_reduction_factor_delta_m_np"])
+
     elem_rows = [
         _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input 1", rid="m_e"),
         _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (ruled a calibration, #9952) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
@@ -1614,7 +1639,30 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
         _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="m_n"),
+        (
+            f"| Borromean diquark–quadrupole neutron $m_n$ | `{_fmt_mev_11sig(bq_mn_pred)} MeV` | "
+            f"`{_fmt_mev_11sig(bq_mn_exp)} ± {_fmt_sci(bq_mn_sexp, 2)} MeV` | "
+            f"`{_fmt_sci(bq_mn_spred, 3)} MeV` | `{_fmt_rel_human(bq_mn_rel)}` | `{_fmt_ppq(bq_mn_rel)}` | "
+            f"`{_fmt_fixed(bq_mn_pull, 1, signed=True)}σ` | No | "
+            f"{_st('m_n_borromean_quadrupole')}: $m_p + q_0^{{-1/2}} R_{{\\mathrm{{Bor}}}}^{{(4)}}(q_0)\\,m_p$ "
+            f"($R_{{\\mathrm{{Bor}}}}^{{(4)}} = h_0^4(q_0^2 + q_0^{{-2}})[3]_{{q_0}}/[2]_{{q_0}}^3$, zero free parameters), "
+            f"cutting the scored $-18.35\\;\\mathrm{{ppm}}$ residual by ${_fmt_fixed(bq_err_fac, 2)}\\times$ to "
+            f"${_fmt_fixed(bq_mn_ppm, 2, signed=True)}\\;\\mathrm{{ppm}}$ (companion row leaving scored $m_n$ unchanged); "
+            f"agreement {_ag('m_n_borromean_quadrupole', bq_mn_pull)} |"
+        ),
         _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="delta_m_np"),
+        (
+            f"| Borromean diquark–quadrupole split $\\Delta m_{{np}}$ | `{_fmt_mev_11sig(bq_dm_pred)} MeV` | "
+            f"`{_fmt_mev_11sig(bq_dm_exp)} ± {_fmt_sci(bq_dm_sexp, 2)} MeV` | "
+            f"`{_fmt_sci(bq_dm_spred, 3)} MeV` | `{_fmt_rel_human(bq_dm_rel)}` | `{_fmt_ppq(bq_dm_rel)}` | "
+            f"`{_fmt_fixed(bq_dm_pull, 1, signed=True)}σ` | No | "
+            f"{_st('delta_m_np_borromean_quadrupole')}: pre-fibre $H_3(q)$ Borromean diquark polarization "
+            f"$\\Delta m_{{\\mathrm{{strong}}}} = +{_fmt_fixed(bq_dm_strong, 5)}\\;\\mathrm{{MeV}}$ plus trace-free quark charge quadrupole "
+            f"$\\mathcal{{R}}$-framing shift $\\Delta m_{{\\mathrm{{quad}}}} = {_fmt_fixed(bq_dm_quad, 5, signed=True)}\\;\\mathrm{{MeV}}$ "
+            f"(zero free parameters, instantiating `NucleonSplitScale` conditionally at $\\Lambda = m_p$ and cutting the scored $-1.33\\%$ residual by "
+            f"${_fmt_fixed(bq_err_fac, 2)}\\times$; companion row leaving scored $\\Delta m_{{np}}$ unchanged); "
+            f"agreement {_ag('delta_m_np_borromean_quadrupole', bq_dm_pull)} |"
+        ),
         (
             f"| Strong nucleon split $\\Delta m_{{np}}^{{\\mathrm{{strong}}}}$ (Type-B $(3,1)$ pole) | `{_fmt_fixed(dm_tb_pred, 4)} MeV` | "
             f"`{_fmt_fixed(dm_tb_exp, 2)} ± {_fmt_fixed(dm_tb_scomb, 2)} MeV` | "
@@ -2060,6 +2108,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"(`{_fmt_fixed(n9s_mn_ppm, 2, signed=True)} ppm`) and $\\Delta m_{{np}} = {_fmt_fixed(n9s_dm, 6)}\\;\\mathrm{{MeV}}$ "
         f"(`{_fmt_fixed(n9s_dm_ppm, 1, signed=True)} ppm`); agreement [discrepant]({gl_rel}) |"
     )
+    beta_bench_rows.insert(3,
+        f"| Borromean diquark–quadrupole free neutron $Q_{{\\beta^-}}(n)$ | "
+        f"$q_0^{{-1/2}} R_{{\\mathrm{{Bor}}}}^{{(4)}}(q_0)\\,m_p - m_e$ (pre-fibre $H_3(q)$ $(2,1)$ diquark + trace-free charge quadrupole) | "
+        f"`{_fmt_fixed(bq_qb_pred, 6)} MeV` | `{_fmt_fixed(bq_qb_exp, 6)} ± {_fmt_sci(bq_qb_sexp, 2)} MeV` | "
+        f"`{_fmt_rel_human(bq_qb_rel)}` | `{_fmt_ppq(bq_qb_rel)}` | `{_fmt_fixed(bq_qb_pull, 1, signed=True)}σ` | "
+        f"{_st('q_beta_borromean_quadrupole')}: strong diquark $+{_fmt_fixed(bq_dm_strong, 5)}\\;\\mathrm{{MeV}}$ plus quadrupole framing "
+        f"${_fmt_fixed(bq_dm_quad, 5, signed=True)}\\;\\mathrm{{MeV}}$ ($\\sigma_{{\\mathrm{{pred}}}} = {_fmt_sci(bq_qb_spred, 3)}\\;\\mathrm{{MeV}}$, zero free parameters), "
+        f"instantiating `NucleonSplitScale` conditionally at $\\Lambda = m_p$ (`nucleonSplitScale_of_borromeanDiquarkQuadrupole`) and cutting the scored $-2.20\\%$ residual by "
+        f"${_fmt_fixed(bq_err_fac, 2)}\\times$ (companion row leaving scored $Q_{{\\beta^-}}$ unchanged); agreement {_ag('q_beta_borromean_quadrupole', bq_qb_pull)} |"
+    )
     tri15 = n9sv["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
     tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
     tri_exp = _m(tri15["Q_beta_3H_AME2020_measured_atomic_MeV"])
@@ -2068,7 +2126,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     tri_wat = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_Coul_MeV"])
     tri_wat_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_rel_err_pct"])
     tri_fcc = _m(tri15["Q_beta_3H_weyl_2sinh_at_FccDiscretePoisson_MeV"])
-    beta_bench_rows.insert(4,
+    beta_bench_rows.insert(5,
         f"| ${{}}^3\\mathrm{{H}} \\to {{}}^3\\mathrm{{He}}$, 15-strand $K_3$ mirror doublet | "
         f"$Q_{{\\beta^-}}(n) - \\Delta E_{{\\mathrm{{Coul}}}}({{}}^3\\mathrm{{He}} - {{}}^3\\mathrm{{H}})$ "
         f"($\\Delta B_{{\\mathrm{{strong+Tellegen}}}} \\equiv 0$ on $K_3$) | "
@@ -3324,12 +3382,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_rel(taun_out_rel)}{_sig(taun_out_pull)} | {_made('tau_n_outer')} | {_agree('tau_n_outer', taun_out_pull)} |"
         ),
         _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
+        (
+            f"| Neutron mass, Borromean diquark–quadrupole split (MeV) | ${_fmt_fixed(bq_mn_pred, 4)}$ | "
+            f"${_fmt_fixed(bq_mn_exp, 4)}${_src('codata2022')} | ${_fmt_fixed(bq_mn_ppm, 2, signed=True)}$ ppm | "
+            f"{_made('m_n_borromean_quadrupole')} | {_agree('m_n_borromean_quadrupole', bq_mn_pull)} |"
+        ),
         _obs_row("Neutron–proton mass difference (MeV)", "delta_m_np_MeV", 4, "delta_m_np", with_pull=False),
+        (
+            f"| Neutron–proton mass difference, Borromean diquark–quadrupole split (MeV) | ${_fmt_fixed(bq_dm_pred, 4)}$ | "
+            f"${_fmt_fixed(bq_dm_exp, 4)}${_src('codata2022')} | {_pct(bq_dm_rel, 2)} | "
+            f"{_made('delta_m_np_borromean_quadrupole')} | {_agree('delta_m_np_borromean_quadrupole', bq_dm_pull)} |"
+        ),
         (
             f"| Strong neutron–proton split, Type-B $(3,1)$ pole (MeV) | ${_fmt_fixed(dm_tb_pred, 4)}$ | $+{_fmt_fixed(dm_tb_exp, 2)} \\pm {_fmt_fixed(dm_tb_sstat, 2)}${_src('borsanyi-et-al-2015')} | "
             f"{_pct(dm_tb_rel, 2)} (${_fmt_fixed(abs(dm_tb_pull_comb), 2)}\\sigma_{{\\mathrm{{comb}}}}$) | {_made('delta_m_np_strong_type_b')} | {_agree('delta_m_np_strong_type_b', dm_tb_pull_comb)} |"
         ),
         _obs_row("Neutron $\\beta$-decay $Q$-value (MeV)", "q_beta_base_MeV", 4, "q_beta_free_neutron", with_pull=False),
+        (
+            f"| Neutron $\\beta$-decay $Q$-value, Borromean diquark–quadrupole split (MeV) | ${_fmt_fixed(bq_qb_pred, 4)}$ | "
+            f"${_fmt_fixed(bq_qb_exp, 4)}${_src('codata2022')} | {_pct(bq_qb_rel, 2)} | "
+            f"{_made('q_beta_borromean_quadrupole')} | {_agree('q_beta_borromean_quadrupole', bq_qb_pull)} |"
+        ),
         (
             f"| Neutron $\\beta$-decay $Q$-value, 9-strand amplitude (MeV) | ${_fmt_fixed(n9_pred, 4)}$ | "
             f"${_fmt_fixed(n9_exp, 4)}${_src('codata2022')} | {_pct(n9_rel, 2)} | {_made('q_beta_nine_strand')} | "

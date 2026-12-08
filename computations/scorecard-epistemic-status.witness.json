@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-08T19:56:07.515031+00:00",
-  "commitSha": "78c7d5b1f8a7ddfd1706f08faee23d95bb59b97f",
+  "computedAt": "2026-12-08T22:35:26.330860+00:00",
+  "commitSha": "b4dd7019aecf1a2653360d1488c4cd024dfee1b1",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "e9d070875eee",
-  "scriptCommitSha": "78c7d5b1f8a7ddfd1706f08faee23d95bb59b97f",
+  "scriptHash": "5d1ac776cf8d",
+  "scriptCommitSha": "92b6ded3d5ca30e28ae4b2244346abc3ed859bd5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -338,6 +338,65 @@
           "D7"
         ],
         "name": "strong neutron-proton mass split, Type-B boundary pole"
+      },
+      "m_n_borromean_quadrupole": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean",
+        "basis_excerpt": "class BorromeanDiquarkQuadrupoleSplitClass",
+        "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: neutron mass m_p + q_0^(-1/2) R_Bor^(4)(q_0) m_p = 939.573486 MeV (+8.58 ppm vs CODATA 2022, zero free parameters; cuts -18.35 ppm scored residual by 2.14x)",
+        "conjectures": [
+          {
+            "label": "conj:borromean-diquark-quadrupole-split",
+            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
+            "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "neutron mass is proton mass plus the Borromean diquark-quadrupole split"
+          },
+          {
+            "row": "delta_m_np_borromean_quadrupole",
+            "verified": true,
+            "note": "adds the Borromean diquark-quadrupole nucleon mass split"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "neutron mass, Borromean diquark-quadrupole split"
+      },
+      "delta_m_np_borromean_quadrupole": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean",
+        "basis_excerpt": "class BorromeanDiquarkQuadrupoleSplitClass",
+        "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: pre-fibre H_3(q) Borromean diquark polarization (+1.37109 MeV) plus trace-free quark charge quadrupole R-framing contraction (-0.06970 MeV), net Delta m_np = q_0^(-1/2) R_Bor^(4)(q_0) m_p = 1.30140 MeV (+0.6235% vs CODATA 2022, cutting -1.333% by 2.14x)",
+        "conjectures": [
+          {
+            "label": "conj:borromean-diquark-quadrupole-split",
+            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
+            "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "proton calibration fixes q0 and sets the hadronic rest-mass scale"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "neutron-proton mass difference, Borromean diquark-quadrupole split"
       },
       "ka_rows": {
         "status": "Selected",
@@ -1339,6 +1398,38 @@
         ],
         "name": "neutron beta-decay Q-value"
       },
+      "q_beta_borromean_quadrupole": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean",
+        "basis_excerpt": "class BorromeanDiquarkQuadrupoleSplitClass",
+        "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: free-neutron beta-decay Q-value Delta m_np - m_e = q_0^(-1/2) R_Bor^(4)(q_0) m_p - m_e = 0.790397 MeV (+1.0307% vs CODATA 2022, zero free parameters; instantiates NucleonSplitScale conditionally at Lambda = m_p, cutting -2.204% by 2.14x)",
+        "conjectures": [
+          {
+            "label": "conj:borromean-diquark-quadrupole-split",
+            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
+            "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "delta_m_np_borromean_quadrupole",
+            "verified": true,
+            "note": "free-neutron Q-value is the Borromean diquark-quadrupole split minus the electron mass"
+          },
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "subtracts the electron rest mass"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "neutron beta-decay Q-value, Borromean diquark-quadrupole split"
+      },
       "m_n_em_insertion": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1984,7 +2075,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 53,
+      "Conditional": 56,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
@@ -2159,6 +2250,9 @@
         "m_n",
         "delta_m_np",
         "delta_m_np_strong_type_b",
+        "m_n_borromean_quadrupole",
+        "delta_m_np_borromean_quadrupole",
+        "q_beta_borromean_quadrupole",
         "q_beta_free_neutron",
         "m_n_em_insertion",
         "kashaev_hbar_readout",
