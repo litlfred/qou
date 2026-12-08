@@ -21006,8 +21006,8 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts",
-          "bytes": 8013,
-          "size": "7.8 KB"
+          "bytes": 8115,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/geodesic-vortices.jsonld",
@@ -22673,6 +22673,41 @@
           "path": "quantum-observable-universe/fluid-dynamics/regularity-breakdown.ts",
           "bytes": 5371,
           "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient-proof.jsonld",
+          "bytes": 685,
+          "size": "685 B"
+        },
+        {
+          "path": "quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient-proof.md",
+          "bytes": 6503,
+          "size": "6.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient-proof.ts",
+          "bytes": 286,
+          "size": "286 B"
+        },
+        {
+          "path": "quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.jsonld",
+          "bytes": 982,
+          "size": "982 B"
+        },
+        {
+          "path": "quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.md",
+          "bytes": 7523,
+          "size": "7.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.qa.json",
+          "bytes": 1823,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.ts",
+          "bytes": 1620,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/root-of-unity-truncation-interpretation.jsonld",
@@ -27551,18 +27586,18 @@
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.jsonld",
-          "bytes": 1402,
-          "size": "1.4 KB"
+          "bytes": 1487,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.md",
-          "bytes": 21697,
-          "size": "21.2 KB"
+          "bytes": 23040,
+          "size": "22.5 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.ts",
-          "bytes": 1327,
-          "size": "1.3 KB"
+          "bytes": 1412,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.jsonld",
@@ -27696,8 +27731,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-observation-as-cut.md",
-          "bytes": 1640,
-          "size": "1.6 KB"
+          "bytes": 1762,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-observation-as-cut.ts",
@@ -27806,7 +27841,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-why-not-the-reals.md",
-          "bytes": 2222,
+          "bytes": 2293,
           "size": "2.2 KB"
         },
         {
@@ -27836,8 +27871,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro.md",
-          "bytes": 11439,
-          "size": "11.2 KB"
+          "bytes": 13020,
+          "size": "12.7 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro.qa.json",
@@ -41771,8 +41806,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 183241,
-          "size": "178.9 KB"
+          "bytes": 183392,
+          "size": "179.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -49295,6 +49330,11 @@
           "size": "6.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/FluidDynamics/RelationalQuantumPressureGradient.lean",
+          "bytes": 35128,
+          "size": "34.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/SurfaceBraidMarkovCharacter.lean",
           "bytes": 2921,
           "size": "2.9 KB"
@@ -55608,6 +55648,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean",
           "bytes": 5318,
           "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+          "bytes": 43423,
+          "size": "42.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/FccOctahedralCavities.lean",
@@ -109730,6 +109775,56 @@
           "size": "710 B"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-halflife-benchmarks.jsonld",
+          "bytes": 1067,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-halflife-benchmarks.md",
+          "bytes": 2862,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-halflife-benchmarks.ts",
+          "bytes": 1225,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection-proof.jsonld",
+          "bytes": 960,
+          "size": "960 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection-proof.md",
+          "bytes": 4448,
+          "size": "4.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection-proof.ts",
+          "bytes": 1140,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.jsonld",
+          "bytes": 1458,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.md",
+          "bytes": 6644,
+          "size": "6.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.qa.json",
+          "bytes": 1343,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.ts",
+          "bytes": 1556,
+          "size": "1.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale-proof.jsonld",
           "bytes": 1156,
           "size": "1.1 KB"
@@ -111466,8 +111561,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 13883,
-          "size": "13.6 KB"
+          "bytes": 14013,
+          "size": "13.7 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -113350,6 +113445,21 @@
           "size": "1.4 KB"
         },
         {
+          "path": "quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.jsonld",
+          "bytes": 759,
+          "size": "759 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.md",
+          "bytes": 862,
+          "size": "862 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.ts",
+          "bytes": 1070,
+          "size": "1.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/observations/bond-share-is-contact-count.jsonld",
           "bytes": 824,
           "size": "824 B"
@@ -115043,6 +115153,21 @@
           "path": "quantum-observable-universe/observations/fcc-discrete-poisson-coulomb.ts",
           "bytes": 756,
           "size": "756 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.jsonld",
+          "bytes": 864,
+          "size": "864 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+          "bytes": 1301,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.ts",
+          "bytes": 1143,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/observations/fermion-boson-chart-localization.jsonld",
@@ -117106,8 +117231,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/observations.ts",
-          "bytes": 21369,
-          "size": "20.9 KB"
+          "bytes": 21464,
+          "size": "21.0 KB"
         },
         {
           "path": "quantum-observable-universe/observations/one-cell-edge-share-rule.jsonld",
@@ -127276,8 +127401,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universe.ts",
-          "bytes": 12408,
-          "size": "12.1 KB"
+          "bytes": 12451,
+          "size": "12.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adjoint-trace.jsonld",
@@ -151316,8 +151441,8 @@
         },
         {
           "path": "speculative-open-problems/speculative-open-problems.ts",
-          "bytes": 2888,
-          "size": "2.8 KB"
+          "bytes": 2931,
+          "size": "2.9 KB"
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-circle-tetrahedron-ladder.jsonld",
@@ -152231,8 +152356,8 @@
         },
         {
           "path": "values/registry.ts",
-          "bytes": 55232,
-          "size": "53.9 KB"
+          "bytes": 59682,
+          "size": "58.3 KB"
         },
         {
           "path": "visualizer/overview/overview.ts",

@@ -59,23 +59,26 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:intro-why-not-the-reals">en/quantum-observable-universe/#prose:intro-why-not-the-reals</a>.</p>
 <section class="fa-node-text">
 <p><strong>Working over a ring, not the real numbers.</strong></p>
-<p>The paper works over a commutative ring <code class="language-math math-inline">R</code> and not over the real
-numbers. The reason given here is mathematical and holds independently
-of any physical reading; the observational reason is in
-<a href="../../../../../en/quantum-observable-universe/#prose:intro-observation-as-cut">observation as a cut</a>.</p>
-<p><strong>The mathematical reason.</strong> Every construction in the paper is
-algebraic: braids, Hecke algebras, Markov traces, Frobenius pairings
-and characters are all defined by finitely many polynomial identities.
-Identities of this kind hold over every commutative ring at once, so a
-proof carried out over a general <code class="language-math math-inline">R</code> proves the statement over
-<code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>, over <code class="language-math math-inline">\mathbb{Q}(q)</code>, over a finite field,
-over the <code class="language-math math-inline">h</code>-adic power series and over <code class="language-math math-inline">\mathbb{R}</code> or <code class="language-math math-inline">\mathbb{C}</code>,
-all at the same time (<a href="../../../../../en/quantum-observable-universe/#rem:base-field-independence">base-field independence</a>;
-<a href="../../../../../en/quantum-observable-universe/#rem:q-generic-ground-ring">generic ground ring</a>). Specialising to
-<code class="language-math math-inline">\mathbb{R}</code> early would add nothing to such a proof and would hide
-which hypotheses it actually uses. Where a hypothesis on <code class="language-math math-inline">R</code> is needed,
-for example that <code class="language-math math-inline">q^2 - 1</code> be invertible, the ring makes it visible as
-an explicit unit condition rather than leaving it implicit in "<code class="language-math math-inline">q \neq 1</code>".</p>
+<p>Beyond the ontological and observational reasons for transcribing
+through <code class="language-math math-inline">\tau</code> into a commutative counting ring <code class="language-math math-inline">R</code>
+(<a href="../../../../../en/quantum-observable-universe/#prose:intro-philosophical-ramblings">Philosophical Ramblings</a>;
+<a href="../../../../../en/quantum-observable-universe/#prose:intro-observation-as-cut">observation as a cut</a>), working over
+<code class="language-math math-inline">R</code> rather than <code class="language-math math-inline">\mathbb{R}</code> serves two strictly mathematical purposes.
+It exposes exact invertibility hypotheses, and it preserves algebraic
+error terms.</p>
+<p><strong>Explicit unit hypotheses.</strong> Braids, Iwahori–Hecke algebras, Markov
+traces, and Frobenius pairings are defined by finite polynomial
+identities, so a proof over <code class="language-math math-inline">R</code> transfers intact along every ring
+homomorphism <code class="language-math math-inline">R \to R'</code>
+(<a href="../../../../../en/quantum-observable-universe/#rem:base-field-independence">base-field independence</a>;
+<a href="../../../../../en/quantum-observable-universe/#rem:q-generic-ground-ring">generic ground ring</a>). Working over a
+field such as <code class="language-math math-inline">\mathbb{R}</code> silently turns every non-zero expression
+into an invertible denominator and hides which divisors a theorem
+actually needs. Over <code class="language-math math-inline">R</code>, each division must be declared as an explicit
+unit hypothesis, such as <code class="language-math math-inline">q \in R^\times</code>, <code class="language-math math-inline">q^2 - 1 \in R^\times</code>, or
+<code class="language-math math-inline">[n]_q \in R^\times</code>. That declaration separates identities holding
+universally in <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> from constructions that
+degenerate at cyclotomic roots of unity where <code class="language-math math-inline">[n]_q</code> vanishes.</p>
 <p><strong>Why the surreal numbers.</strong> The usual <code class="language-math math-inline">\varepsilon</code>–<code class="language-math math-inline">\delta</code> analysis
 treats an error as a small real number and forgets where it came from.
 That forgets too much. An error term in this paper is typically a

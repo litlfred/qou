@@ -34960,6 +34960,21 @@
       "page": "qou-aqyf/"
     },
     {
+      "id": "qou-ar1m--causal-cone-quantum-pressure-boundary-flux--local",
+      "title": "Causal-cone quantum-pressure boundary flux, local-aeon jet-residual glide, and q -> 1+ sign reconciliation",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:06:35Z",
+      "updatedAt": "2026-12-08T20:06:35Z",
+      "preview": "`[CommRing R]` theorem on finite filtered causal cones $\\mathcal{K}_{N,k}$ proving interior relational quantum-pressure pairs cancel (`RelationalQuantumPressureGradient.lean`) while net outward rebound equals the causal-horizon boundary flux across $\\partial\\mathcal{K}_{N,k}$; wire surviving degree-$\\ge 1$ aeon-boundary jets (`aeon-boundary.md`) into formal-group glide $F(0,\\varepsilon)=\\varepsilo",
+      "file": "beans/defs/qou-ar1m--causal-cone-quantum-pressure-boundary-flux--local.md",
+      "page": "qou-ar1m--causal-cone-quantum-pressure-boundary-flux--local/"
+    },
+    {
       "id": "qou-ar4v",
       "title": "W1 route 3: a SW spectral cubic is not a q-gauge invariant, so Sigma cannot be a q-difference module's spectral curve",
       "status": "todo",
@@ -53940,19 +53955,19 @@
       "page": "qou-hs14/"
     },
     {
-      "id": "qou-hs4q--hardouin-singer---hendriks-singer-algebraic-q-differ",
+      "id": "qou-hs4q",
       "title": "Hardouin-Singer & Hendriks-Singer algebraic q-difference hypertranscendence and qou-tnz0 strangulation",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T19:55:48Z",
       "preview": "Ingest `hardouin-singer2008` (Math. Ann. 342) and `hendriks-singer1999` (J. Symb. Comput. 27); author `QOU/Core/QDifferenceHypertranscendence.lean` (`0 sorry`, `0 R`, `[CommRing R]` / `[IsDomain R]` polynomial degree-balance, `q`-dispersion, and Hardouin-Singer `sigma_q(g) - g != n X a'/a` algebraic coboundary obstruction proving `E_q`, `G_q`, and `q`-polylog cuts are non-rational and hypertransce",
       "file": "beans/defs/qou-hs4q--hardouin-singer---hendriks-singer-algebraic-q-differ.md",
-      "page": "qou-hs4q--hardouin-singer---hendriks-singer-algebraic-q-differ/"
+      "page": "qou-hs4q/"
     },
     {
       "id": "qou-htk4",
@@ -63848,6 +63863,21 @@
       "preview": "DONE. 1302 entries across 645 sidecars; `evidence` copied verbatim from\n`notes` (1289) / `referee_argument` (13). Zero skipped. COPY not move —\n`notes` is read by qa-flag-preservation-audit, proof-axis-dashboard,\nqa-sweep, qa-merge-findings, qa-utils.\n\nVerified semantically against HEAD: 645 files, 1302 keys added, 0 defects.\nTwo defects caught pre-commit: JSON.stringify un-escaping 57 escaped-UTF",
       "file": "beans/defs/qou-lqh3--migrate-misfiled-qa-reasons-notes-evidence-for-the.md",
       "page": "qou-lqh3/"
+    },
+    {
+      "id": "qou-lr2s--supra-planck-causal-cone-rebound-cores-and-jwst-li",
+      "title": "Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-problem section (folio/speculative-open-problems/)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T20:06:35Z",
+      "updatedAt": "2026-12-08T20:06:35Z",
+      "preview": "Open coupled Fefferman-gravity + causal-cone `PolynomialQuantumStress` balance for supra-Planck rebound radius $R_{\\mathrm{rebound}}(M, q_0) \\gg \\ell_P$ (barriers at row truncation, $q = \\varphi$, and spiroid saddle $q = \\varphi^2$) + two falsifiable JWST LRD bridges ($z > 10$ heavy seeds from local-aeon/rebound cores; suppressed hard-X-ray corona & jetlessness from thermalization at $R_{\\mathrm{c",
+      "file": "beans/defs/qou-lr2s--supra-planck-causal-cone-rebound-cores-and-jwst-li.md",
+      "page": "qou-lr2s--supra-planck-causal-cone-rebound-cores-and-jwst-li/"
     },
     {
       "id": "qou-lr57",
@@ -95539,14 +95569,14 @@
     {
       "id": "qou-wsnq",
       "title": "Formalize relational quantum pressure gradient 1-cochain and reduced Burau chiral q-spiroid dichotomy",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-o9iw",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T14:04:35Z",
-      "updatedAt": "2026-12-08T14:04:35Z",
+      "updatedAt": "2026-12-08T19:21:25Z",
       "preview": "Claimed by `claude/quantum-pressure-gradient-and-burau-spiroid-20261208` (Gist §2.2). Formalize over `[CommRing K]` in `QOU/FluidDynamics/RelationalQuantumPressureGradient.lean` (`0 sorry`, `outside boundary: 0`): (1) multiplicative state-weight ratio 1-cocycle `rho_AB = a_B * Ring.inverse a_A` (scale invariance, triangle cocycle, Cartesian product decoupling); (2) discrete quantum pressure gradie",
       "file": "beans/defs/qou-wsnq--formalize-relational-quantum-pressure-gradient-1-c.md",
       "page": "qou-wsnq/"
@@ -109455,13 +109485,13 @@
         "status": "in-progress",
         "epics": 0,
         "total": 9,
-        "closed": 0,
-        "open": 9,
-        "inProgress": 1,
+        "closed": 1,
+        "open": 8,
+        "inProgress": 0,
         "todo": 8,
         "draft": 0,
         "unclassified": 0,
-        "share": 0,
+        "share": 0.1111111111111111,
         "page": "qou-o9iw/"
       },
       {
@@ -109513,9 +109543,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 420,
+    "orphanOpen": 421,
     "openTotal": 2234,
-    "coveredOpen": 1801,
+    "coveredOpen": 1800,
     "duplicateIds": 0
   }
 }
