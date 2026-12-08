@@ -118,4 +118,15 @@ theorem frakD_is_pure_emitted (U : R) (hU : σ U = -U) :
   · unfold oddPart; rw [hU]; linear_combination U * h
   · unfold evenPart; rw [hU]; ring
 
+/-- **The proposition, bundled.** For an involutive ring endomorphism `σ`, every `E`
+    is the sum of its retained and emitted parts, the retained part is bar-even, the
+    emitted part is bar-odd, and the emitted part vanishes exactly when `E` is bar-even. -/
+theorem bar_parity_decomposition (hσ : Function.Involutive σ) (E : R) :
+    evenPart σ E + oddPart σ E = E ∧
+    σ (evenPart σ E) = evenPart σ E ∧
+    σ (oddPart σ E) = - oddPart σ E ∧
+    (oddPart σ E = 0 ↔ σ E = E) :=
+  ⟨even_add_odd σ E, evenPart_barEven σ hσ E, oddPart_barOdd σ hσ E,
+    oddPart_eq_zero_iff_barEven σ E⟩
+
 end QOU.MassTheory.FrakD
