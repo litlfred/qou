@@ -687,8 +687,8 @@ def D211 : K := (c211 (q : K) ↑q⁻¹ - c4 (q : K) ↑q⁻¹) * (c211 (q : K) 
   (c211 (q : K) ↑q⁻¹ - c22 (q : K) ↑q⁻¹) * (c211 (q : K) ↑q⁻¹ - c1111 (q : K) ↑q⁻¹)
 
 /-- The block idempotents `E_λ = D_λ⁻¹ N_λ` (`Ring.inverse`). -/
-def E31 : Fin 24 → K := Ring.inverse (D31 q) • N31_4 (q : K) ↑q⁻¹
-def E211 : Fin 24 → K := Ring.inverse (D211 q) • N211_4 (q : K) ↑q⁻¹
+noncomputable def E31 : Fin 24 → K := Ring.inverse (D31 q) • N31_4 (q : K) ↑q⁻¹
+noncomputable def E211 : Fin 24 → K := Ring.inverse (D211 q) • N211_4 (q : K) ↑q⁻¹
 
 theorem E31_eigen : zR ((q : K) - ↑q⁻¹) (E31 q) = c31 (q : K) ↑q⁻¹ • E31 q := by
   rw [E31, zR_smul, N31_eigen (q : K) ↑q⁻¹ q.mul_inv, smul_comm]
