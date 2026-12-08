@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9eb480753b77",
+          "ts": "8136d3ed49d3",
+          "lean": "e77b2d32926e",
+          "lean_statement": "b8d6f190f190"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:51.667Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Item 2 first bullet says 'for every confined state s, H(s) = L(s) for all rho in K' but the referenced conjunction (collision-augmented-dirichlet-separation.lean:96-97) states 'augHeight c χ μ ρ s_conf = linLagr c χ μ s_conf' only under '(_hρ : rhoMinSeparate c χ μ s_conf U < ρ)' (library augHeight_eq_linLagr_of_confined has the all-rho form but is not in the ref). The italic statement paragraph on 108 / 1944 states, rho_min ≈ 192.875, g ≈ 11.088 etc. is not in Lean (ts note: 'backed by the probe witness, not by Lean'). Rest (weak duality + CS ties, lift above g for rho>0, H=c at chi=0, (0,10,0), ripple gap 6 via ripple_gap_eq_six, parallel cut) agrees.",
+        "notes": "Add conjunct '∀ ρ s, (∀ j, 0 ≤ χ s j) → augHeight c χ μ ρ s = linLagr c χ μ s' (exact augHeight_eq_linLagr_of_confined); move the numerical 108/1944 paragraph out of the italic statement into a computation-backed remark."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:45:51.667Z"
+}
