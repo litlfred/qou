@@ -17,6 +17,11 @@
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/fulton1997",
+    "references/gunaydin-gursey1973"
+  ],
   "leanRef": "qou:RowCapObstruction.weyl_dim_alt_eq_zero_iff",
   "text": "schur-weyl-eightfold.md",
   "provenance": "authored"

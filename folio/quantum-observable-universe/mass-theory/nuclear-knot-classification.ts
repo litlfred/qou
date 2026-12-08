@@ -9,6 +9,7 @@ export default conjecture({
   },
   uses: ["def:hecke-mass-element"],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-mpjo." },
     {
       kind: "deprecated",
       date: "2026-11-21",

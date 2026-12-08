@@ -10,4 +10,11 @@ export default conjecture({
   title: "Edge share as an uncapped Markov power of completed cells",
   lean: { ref: "qou:QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped" },
   tags: ["nuclear-binding", "edge-share"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-c2y3: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

@@ -11,4 +11,11 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.T1InterfacePairing.PairBonus" },
   uses: ["prop:isospin-singlet-binds-more", "conj:decay-energy-scale", "conj:pauli-ladder-fermi-spacing"],
   tags: ["nuclear-binding", "pairing", "beta-decay"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-nvoq: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

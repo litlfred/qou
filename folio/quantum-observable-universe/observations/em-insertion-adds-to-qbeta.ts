@@ -11,4 +11,11 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ" },
   tags: ["beta-decay", "neutron-mass"],
   uses: ["conj:decay-energy-scale"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-6g8w: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

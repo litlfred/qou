@@ -20,9 +20,10 @@ $\operatorname{im} p = \operatorname{im} c$, which is one-dimensional, and
 $e(1-p) = 0$, so $\operatorname{im}(1-p) \subseteq \ker e$; since $e$ is
 onto $\mathbf{1}$, $\dim \ker e = 9 - 1 = 8$ and the inclusion is an
 equality. Hence $V \otimes V^* = \operatorname{im} c \oplus \ker e$, of
-dimensions $1 + 8 = 9$. Only the idempotent algebra is used, and it holds in
-any $k$-linear category; it is checked in Lean in
-`QOU.Eightfold.TraceSplitting`. At $q = 1$, $V \otimes V^* = \operatorname{End}(V)$,
+dimensions $1 + 8 = 9$. The idempotent algebra holds in any $k$-linear
+category and is checked in Lean (`meson_octet_splitting`, from
+`QOU.Eightfold.TraceSplitting`); the rank--nullity count
+$\dim \ker e = 8$ is the step just given and is not formalised. At $q = 1$, $V \otimes V^* = \operatorname{End}(V)$,
 $c(1) = \mathrm{id}$ and $e = \operatorname{tr}$, so the splitting is
 $X = \tfrac13 \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac13\operatorname{tr}(X)\,\mathrm{id})$,
 checked in `QOU.EightfoldWay.MesonOctetTracelessSplit`.

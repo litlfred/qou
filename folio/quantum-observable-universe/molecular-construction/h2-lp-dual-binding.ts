@@ -27,4 +27,13 @@ export default conjecture({
     // "failed" = script ran, witness does NOT match expected values.
     // Nothing compared the two until scripts/check-computation-status.py.,
   },
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "**Open conjecture, tracked by bean `qou-fycw`.** The selection claim is not proved; "+
+        "the bean records what remains open.",
+    },
+  ],
 });

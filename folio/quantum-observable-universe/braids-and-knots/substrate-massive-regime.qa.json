@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "28e9993213ae",
+          "ts": "5c2be4147f23",
+          "lean": "fdc48f9bec78",
+          "lean_statement": "4458e7b6564a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:22.408Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.OneDim.one_lt_anisotropy (QOU/Confinement/TLIsXXZChain.lean:126): '{q : ℝ} (hpos : 0 < q) (hne : q ≠ 1) : 1 < xxzAnisotropy q' with xxzAnisotropy q = (q + q⁻¹)/2; proof via (q-1)^2 > 0 and nlinarith, sorry-free, no axiom. Exactly the italic statement 'Let q ∈ ℝ with q > 0 and q ≠ 1 ... Then Δ(q) > 1'. The contrapositive (eq_one_of_anisotropy_le, :141) and the algebraic identities 2Δ ± h = 2q^{±1} (twoMul_eq, twoInv_eq, over a Field) also match the prose. Narrative proof is explanatory (AM-GM as a perfect square). Note: the .ts title says 'for every real q ≠ 1', which is false for q < 0 (Δ < -1); the statement itself correctly assumes q > 0.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:53:22.408Z"
+}
