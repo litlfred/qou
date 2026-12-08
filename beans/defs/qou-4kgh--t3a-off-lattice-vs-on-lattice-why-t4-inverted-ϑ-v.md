@@ -1,5 +1,6 @@
 ---
 # qou-4kgh
+$schema: bean/1.0.0
 title: 'T3a: off-lattice vs on-lattice — why T4-inverted ϑ values are non-integer in cusp lattice units'
 status: todo
 type: task

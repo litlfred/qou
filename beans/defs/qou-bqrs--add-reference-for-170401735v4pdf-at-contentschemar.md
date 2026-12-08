@@ -1,5 +1,6 @@
 ---
 # qou-bqrs
+$schema: bean/1.0.0
 title: Add reference for 1704.01735v4.pdf at content/schema/references.ts (new id, e.g. yang2017-e8)
 status: completed
 type: task

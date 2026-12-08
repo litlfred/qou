@@ -1,5 +1,6 @@
 ---
 # qou-krfi
+$schema: bean/1.0.0
 title: 'RC drain: mtower-verma-origin (agreement unreviewed)'
 status: in-progress
 type: task

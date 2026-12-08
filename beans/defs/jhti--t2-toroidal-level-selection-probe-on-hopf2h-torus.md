@@ -1,5 +1,6 @@
 ---
 # jhti
+$schema: bean/1.0.0
 title: 'T2: toroidal level-selection probe on Hopf/2H torus-link tower (GAP-A-3)'
 status: completed
 type: task

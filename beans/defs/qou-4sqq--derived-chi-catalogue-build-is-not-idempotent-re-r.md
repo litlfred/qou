@@ -1,5 +1,6 @@
 ---
 # qou-4sqq
+$schema: bean/1.0.0
 title: derived_chi_catalogue_build is not idempotent — re-running duplicates its own cells
 status: completed
 type: bug

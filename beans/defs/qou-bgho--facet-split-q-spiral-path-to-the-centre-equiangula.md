@@ -1,5 +1,6 @@
 ---
 # qou-bgho
+$schema: bean/1.0.0
 title: 'Facet split: q-spiral path to the centre (equiangular curve), not yet modelled'
 status: completed
 type: task

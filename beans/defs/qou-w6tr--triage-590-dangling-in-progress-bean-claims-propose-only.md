@@ -1,5 +1,6 @@
 ---
 # qou-w6tr
+$schema: bean/1.0.0
 title: Triage 590 dangling in-progress bean claims (propose-only; proposed W7)
 status: completed
 type: task

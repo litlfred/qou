@@ -1,5 +1,6 @@
 ---
 # nrvf
+$schema: bean/1.0.0
 title: Formalize mass-coefficient-shadow-price.lean (was True-stub) — class + sorry-free derived theorems
 status: completed
 type: task

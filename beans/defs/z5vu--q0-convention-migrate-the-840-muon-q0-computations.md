@@ -1,5 +1,6 @@
 ---
 # z5vu
+$schema: bean/1.0.0
 title: 'q0-convention: migrate the ~840 muon-q0 computations witnesses to proton (owner-gated; tnjb root)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ivc4
+$schema: bean/1.0.0
 title: 'Prove or refute conj:vorticity-lower-bound (anti-parallel pair: sqrt separation decay, 1/(T*-t) vorticity)'
 status: todo
 type: task

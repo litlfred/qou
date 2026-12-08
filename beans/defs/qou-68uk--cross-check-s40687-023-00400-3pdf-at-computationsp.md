@@ -1,5 +1,6 @@
 ---
 # qou-68uk
+$schema: bean/1.0.0
 title: Cross-check s40687-023-00400-3.pdf at computations/probes/borromean_nz_adjoint_torsion.py
 status: completed
 pr: 8305

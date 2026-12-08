@@ -1,5 +1,6 @@
 ---
 # qou-lnkT
+$schema: bean/1.0.0
 title: 'Doc fix: "no theorem covers the link case" describes proof status, not the formula reach — and Pandey-Wong contradicts it as written'
 status: completed
 type: task

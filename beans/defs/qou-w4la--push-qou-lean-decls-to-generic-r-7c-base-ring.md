@@ -1,5 +1,6 @@
 ---
 # qou-w4la
+$schema: bean/1.0.0
 title: Push QOU Lean decls to generic R (§7c base-ring)
 status: todo
 type: feature

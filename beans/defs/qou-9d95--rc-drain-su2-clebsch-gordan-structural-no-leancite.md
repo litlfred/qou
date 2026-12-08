@@ -1,5 +1,6 @@
 ---
 # qou-9d95
+$schema: bean/1.0.0
 title: 'RC drain: su2-clebsch-gordan (structural no-lean,cites-but-no-provedIn)'
 status: in-progress
 type: task

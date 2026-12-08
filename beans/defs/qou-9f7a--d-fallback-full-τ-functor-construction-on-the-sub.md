@@ -1,5 +1,6 @@
 ---
 # qou-9f7a
+$schema: bean/1.0.0
 title: 'D (FALLBACK): full τ-functor construction on the subcategory carrying the Markov weight to the Hodge metric (multi-session)'
 status: todo
 pr: 8250

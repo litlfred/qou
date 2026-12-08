@@ -1,5 +1,6 @@
 ---
 # qou-f8rr
+$schema: bean/1.0.0
 title: 6 B-population producers are blocked on absent upstream witnesses
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-t3zb
+$schema: bean/1.0.0
 title: 'QFT-7 (math): su(3) structure constants — Gell-Mann Fierz completeness, Jacobi identity, total antisymmetry of f^{abc}'
 status: completed
 type: task

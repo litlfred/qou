@@ -1,5 +1,6 @@
 ---
 # qou-wdg1
+$schema: bean/1.0.0
 title: skein mass from linking missing hypotheses
 status: scrapped
 type: task

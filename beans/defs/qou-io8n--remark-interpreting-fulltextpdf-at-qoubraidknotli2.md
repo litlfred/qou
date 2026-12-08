@@ -1,5 +1,6 @@
 ---
 # qou-io8n
+$schema: bean/1.0.0
 title: Remark interpreting fulltext.pdf at QOU.BraidKnot.Li2qUniqueness
 status: completed
 type: task

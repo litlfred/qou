@@ -1,5 +1,6 @@
 ---
 # qou-hg2z
+$schema: bean/1.0.0
 title: 'GAP: remaining non-elaborating ch1+ch2 lean siblings (reeb-derivation, categorical-jet, substrate-parameter-exists, poisson-object)'
 status: completed
 type: task

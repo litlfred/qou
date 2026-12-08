@@ -1,5 +1,6 @@
 ---
 # qou-db6w
+$schema: bean/1.0.0
 title: 'GAP: truncation/freeze-out mechanism — no derivation of suppression of high-action morphisms'
 status: todo
 type: task

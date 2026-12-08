@@ -1,5 +1,6 @@
 ---
 # qou-tnho
+$schema: bean/1.0.0
 title: 'V4: is the whole Y programme blocked upstream by N=2 (row cap)?'
 status: completed
 type: task

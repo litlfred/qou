@@ -1,5 +1,6 @@
 ---
 # qou-ocal
+$schema: bean/1.0.0
 title: 'OWNER CALLS (arc bk-crossing): re-scope frobenius-packing-density over-claim + retire/flag 6₂ deuteron'
 status: todo
 type: task

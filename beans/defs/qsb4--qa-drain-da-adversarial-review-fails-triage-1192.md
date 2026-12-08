@@ -1,5 +1,6 @@
 ---
 # qsb4
+$schema: bean/1.0.0
 title: 'QA drain: da-* adversarial-review fails triage (1192)'
 status: todo
 type: task

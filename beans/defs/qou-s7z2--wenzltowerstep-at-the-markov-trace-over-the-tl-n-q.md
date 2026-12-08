@@ -1,5 +1,6 @@
 ---
 # qou-s7z2
+$schema: bean/1.0.0
 title: WenzlTowerStep at the Markov trace over the TL_n quotient (successor to the refuted qou-vndn)
 status: todo
 type: task

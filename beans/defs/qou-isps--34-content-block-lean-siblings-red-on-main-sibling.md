@@ -1,5 +1,6 @@
 ---
 # qou-isps
+$schema: bean/1.0.0
 title: 5 content-block .lean siblings still RED on current main (re-verified 2026-09-04 14:5xZ) — 4 outside qou-e7xv's sweep list + its survivor qou-0xrn
 status: completed
 type: task

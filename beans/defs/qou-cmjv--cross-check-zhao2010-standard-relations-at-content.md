@@ -1,5 +1,6 @@
 ---
 # qou-cmjv
+$schema: bean/1.0.0
 title: Cross-check [zhao2010-standard-relations] at folio/quantum-observable-universe/mass-theory/cl3-…
 status: completed
 type: task

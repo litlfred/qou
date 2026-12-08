@@ -1,5 +1,6 @@
 ---
 # qou-36r3
+$schema: bean/1.0.0
 title: 'QA: L1 KG completeness gate on per-mimetype derived content'
 status: completed
 type: task

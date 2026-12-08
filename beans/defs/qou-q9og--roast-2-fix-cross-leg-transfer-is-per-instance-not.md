@@ -1,5 +1,6 @@
 ---
 # qou-q9og
+$schema: bean/1.0.0
 title: 'ROAST-2 FIX: cross-leg transfer is per-INSTANCE not per-leg; 4th pointwise-vs-forall instance in q-collatz .md; +6 riders'
 status: completed
 type: task

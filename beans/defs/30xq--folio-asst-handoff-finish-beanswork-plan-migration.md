@@ -1,5 +1,6 @@
 ---
 # 30xq
+$schema: bean/1.0.0
 title: 'folio-asst handoff: finish beans/work-plan migration'
 status: completed
 type: task

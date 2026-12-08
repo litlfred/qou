@@ -1,5 +1,6 @@
 ---
 # zwtw
+$schema: bean/1.0.0
 title: 'Session: flavor-split-habiro merge'
 status: completed
 type: epic

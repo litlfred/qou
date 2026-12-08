@@ -1,5 +1,6 @@
 ---
 # qou-58zq
+$schema: bean/1.0.0
 title: main is red on 11 precision ratchets under the FULL precision-gates family (measured 2026-09-16 at 67f52ddf58); --changed on a branch cannot see it
 status: completed
 type: task

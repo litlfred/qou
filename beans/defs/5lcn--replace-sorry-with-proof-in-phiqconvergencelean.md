@@ -1,5 +1,6 @@
 ---
 # 5lcn
+$schema: bean/1.0.0
 title: Replace sorry with proof in PhiQConvergence.lean
 status: completed
 type: task

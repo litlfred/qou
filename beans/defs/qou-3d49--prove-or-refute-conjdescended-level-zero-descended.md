@@ -1,5 +1,6 @@
 ---
 # qou-3d49
+$schema: bean/1.0.0
 title: Prove or refute conj:descended-level-zero (descended mass at jet level 0 only)
 status: completed
 type: task

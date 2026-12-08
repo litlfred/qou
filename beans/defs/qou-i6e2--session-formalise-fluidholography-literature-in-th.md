@@ -1,5 +1,6 @@
 ---
 # qou-i6e2
+$schema: bean/1.0.0
 title: 'Session: formalise fluid/holography literature in the QOU q-NS setup (qou-0nqs)'
 status: in-progress
 type: epic

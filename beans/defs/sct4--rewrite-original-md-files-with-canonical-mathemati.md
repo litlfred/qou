@@ -1,5 +1,6 @@
 ---
 # sct4
+$schema: bean/1.0.0
 title: Rewrite original .md files with canonical mathematical prose
 status: todo
 type: task

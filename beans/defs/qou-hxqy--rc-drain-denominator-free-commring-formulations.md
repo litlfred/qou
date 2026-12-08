@@ -1,5 +1,6 @@
 ---
 # qou-hxqy
+$schema: bean/1.0.0
 title: 'RC drain: denominator-free-commring-formulations (agreement)'
 status: in-progress
 type: task

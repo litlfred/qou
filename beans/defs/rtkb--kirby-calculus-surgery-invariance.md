@@ -1,5 +1,6 @@
 ---
 # rtkb
+$schema: bean/1.0.0
 title: 'RT-3: Kirby calculus (surgery presentation + Kirby-move invariance of the RT sum)'
 status: in-progress
 type: task

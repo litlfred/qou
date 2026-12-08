@@ -1,5 +1,6 @@
 ---
 # rtrb
+$schema: bean/1.0.0
 title: 'RT-1: RibbonCategory layer (twist θ) on Mathlib BraidedCategory+RightRigidCategory'
 status: completed
 type: task

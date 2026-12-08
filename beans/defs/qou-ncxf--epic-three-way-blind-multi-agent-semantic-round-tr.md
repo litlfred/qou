@@ -1,5 +1,6 @@
 ---
 # qou-ncxf
+$schema: bean/1.0.0
 title: 'EPIC: Three-Way Blind Multi-Agent Semantic Round-Trip Audits (RT-1 Lean<->English Stmt, RT-2 Narrative Proof<->Lean, RT-3 Thm Stmt<->Narrative Proof)'
 status: in-progress
 type: epic

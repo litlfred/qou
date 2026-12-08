@@ -1,5 +1,6 @@
 ---
 # qou-rwxy
+$schema: bean/1.0.0
 title: 'Docs: conj block .md — 4-item structure incl. binding channel conditional on conj:binding-qbeta-complex-volume'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # glnl
+$schema: bean/1.0.0
 title: 'Lean-prove the gluing equations for every identified shape field (generator with exact certificates)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5p7n
+$schema: bean/1.0.0
 title: 'EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence'
 status: in-progress
 type: epic

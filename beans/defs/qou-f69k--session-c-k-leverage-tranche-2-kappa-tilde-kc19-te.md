@@ -1,5 +1,6 @@
 ---
 # qou-f69k
+$schema: bean/1.0.0
 title: 'Session: c_k leverage tranche 2 — kappa-tilde KC19 test + H4 screening + q* xlink + 5lcg/571x'
 status: scrapped
 type: epic

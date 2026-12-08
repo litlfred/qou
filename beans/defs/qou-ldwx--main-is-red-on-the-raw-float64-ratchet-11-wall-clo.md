@@ -1,5 +1,6 @@
 ---
 # qou-ldwx
+$schema: bean/1.0.0
 title: 'main is RED on the raw-float64 ratchet: 11 wall-clock ''seconds'' fields in an otherwise exemplary NO-FLOAT64 witness'
 status: completed
 type: task

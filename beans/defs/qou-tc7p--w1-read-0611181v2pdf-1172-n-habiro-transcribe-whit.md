@@ -1,5 +1,6 @@
 ---
 # qou-tc7p
+$schema: bean/1.0.0
 title: 'W1: read 0611181v2.pdf + 1172-N (Habiro) — transcribe Whitehead single-sum with 4-anchor verification'
 status: completed
 type: task

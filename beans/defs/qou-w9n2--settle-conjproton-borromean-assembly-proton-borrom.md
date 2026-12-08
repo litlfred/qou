@@ -1,5 +1,6 @@
 ---
 # qou-w9n2
+$schema: bean/1.0.0
 title: 'Settle conj:proton-borromean-assembly: Proton Borromean mass assembly'
 status: todo
 type: task

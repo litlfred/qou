@@ -1,5 +1,6 @@
 ---
 # qou-pm4z
+$schema: bean/1.0.0
 title: 'Permutohedron of S4 inside the Bring map: prove the S4 x C2 symmetry and the hexagon structure in Lean'
 status: todo
 type: task

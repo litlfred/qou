@@ -1,5 +1,6 @@
 ---
 # qou-6zmu
+$schema: bean/1.0.0
 title: G1 Nevanlinna-Sokal instance for 4_1 Kashaev series (BorelResummation.lean)
 status: completed
 type: task

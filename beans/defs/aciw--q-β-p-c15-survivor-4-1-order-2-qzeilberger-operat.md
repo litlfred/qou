@@ -1,5 +1,6 @@
 ---
 # aciw
+$schema: bean/1.0.0
 title: 'Q_β P-C15 survivor: 4_1 order-2 qZeilberger operator clears bar-parity gate as fibre kernel R(q,ξ) candidate; gated next = H4 Hoefsmit c4^even build (8we6)'
 status: completed
 type: task

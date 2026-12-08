@@ -1,5 +1,6 @@
 ---
 # qou-nqlw
+$schema: bean/1.0.0
 title: 'RC drain: pontryagin-dual-coxeter-character (agreement stale)'
 status: todo
 type: task

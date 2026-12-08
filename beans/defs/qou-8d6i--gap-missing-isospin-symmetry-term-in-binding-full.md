@@ -1,5 +1,6 @@
 ---
 # qou-8d6i
+$schema: bean/1.0.0
 title: 'GAP: missing isospin symmetry term in binding, full status, tests and leads'
 status: todo
 type: task

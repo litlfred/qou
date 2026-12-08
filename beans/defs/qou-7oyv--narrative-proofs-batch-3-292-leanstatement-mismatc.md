@@ -1,5 +1,6 @@
 ---
 # qou-7oyv
+$schema: bean/1.0.0
 title: 'Narrative proofs batch 3: 292 Lean/statement mismatches'
 status: completed
 type: task

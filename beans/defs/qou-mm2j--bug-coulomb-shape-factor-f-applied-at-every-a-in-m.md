@@ -1,5 +1,6 @@
 ---
 # qou-mm2j
+$schema: bean/1.0.0
 title: 'BUG: Coulomb shape factor f applied at every A in mass_table EM field; coulomb_energy.py scopes it to A <= 4'
 status: todo
 type: bug

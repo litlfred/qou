@@ -1,5 +1,6 @@
 ---
 # qou-yqko
+$schema: bean/1.0.0
 title: 'Move content/ to folio/ (owner-confirmed 2026-09-26) — DONE: #7485 and #7487 merged 2026-09-29'
 status: completed
 type: feature

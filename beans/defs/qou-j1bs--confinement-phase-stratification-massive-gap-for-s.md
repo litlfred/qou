@@ -1,5 +1,6 @@
 ---
 # qou-j1bs
+$schema: bean/1.0.0
 title: 'confinement-phase-stratification: Massive gap for Slater-strict SDP feasibility topology'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-zvld
+$schema: bean/1.0.0
 title: σ-parity (mass/decay) split of e_k formalized in Lean (EkParitySplit)
 status: completed
 type: task

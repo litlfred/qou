@@ -1,5 +1,6 @@
 ---
 # qou-u8cp
+$schema: bean/1.0.0
 title: Cross-check 0905.1873v2.pdf at computations/deltalambda/mu4_vs_nuclear_4n_force_bound_probe.py
 status: completed
 pr: 8404

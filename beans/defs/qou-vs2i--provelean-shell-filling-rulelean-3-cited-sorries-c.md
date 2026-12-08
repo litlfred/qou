@@ -1,5 +1,6 @@
 ---
 # qou-vs2i
+$schema: bean/1.0.0
 title: 'PROVE(lean): shell_filling_rule.lean — 3 cited sorries [cited bertsimas1997,manuscript]'
 status: todo
 type: task

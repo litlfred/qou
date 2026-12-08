@@ -1,5 +1,6 @@
 ---
 # qou-n4pv
+$schema: bean/1.0.0
 title: 'PI-1: Hadamard factorization theorem in Mathlib — entire function of finite order = (∏ over zeros, Weierstrass primary factors)·exp(poly). The theorem that pins phiBProd among its elliptic multiples. Hard multi-week complex-analysis build.'
 status: completed
 type: task

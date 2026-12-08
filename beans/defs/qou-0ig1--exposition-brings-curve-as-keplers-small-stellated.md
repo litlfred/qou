@@ -1,5 +1,6 @@
 ---
 # qou-0ig1
+$schema: bean/1.0.0
 title: 'Exposition: Bring''s curve as Kepler''s small stellated dodecahedron (icosahedral A5) beside the Klein-Bring icosahedral bridge'
 status: completed
 type: task

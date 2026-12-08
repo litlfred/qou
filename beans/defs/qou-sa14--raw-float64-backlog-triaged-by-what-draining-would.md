@@ -1,5 +1,6 @@
 ---
 # qou-sa14
+$schema: bean/1.0.0
 title: 'raw-float64 backlog triaged by what draining would require: 72 pct is ordinary scalar work, not the solver wall the large entries suggest'
 status: todo
 type: task

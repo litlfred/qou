@@ -1,5 +1,6 @@
 ---
 # qou-7t9z
+$schema: bean/1.0.0
 title: 'Library doc-id mis-stamp: arxiv-2111.06645/ holds 2304.09377v2.pdf — two different works whose dirs differ only by a v3 suffix'
 status: completed
 type: task

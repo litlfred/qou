@@ -1,5 +1,6 @@
 ---
 # qou-nial
+$schema: bean/1.0.0
 title: 'ROOT CAUSE: the bond rule is a centred SUM of charges where Coulomb needs a PRODUCT — one substitution explains the whole arc'
 status: completed
 type: task

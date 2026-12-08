@@ -1,5 +1,6 @@
 ---
 # qou-sho7
+$schema: bean/1.0.0
 title: 'saddle E5 (assembly): discrete max over k → continuum max over x + combine E1–E4 ⇒ (2π/N)log kashaev N → 2Cl₂(π/3) — discharges the G1 sorry'
 status: completed
 type: task

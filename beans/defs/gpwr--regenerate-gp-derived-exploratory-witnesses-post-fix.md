@@ -1,5 +1,6 @@
 ---
 # gpwr
+$schema: bean/1.0.0
 title: Regenerate GP-derived exploratory witnesses after the qou-b2ie GP fix (needs pyhecke_native wheel; canonical chain confirmed clean)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-eohf
+$schema: bean/1.0.0
 title: Add reference for 04procbryden.pdf at content/schema/references.ts
 status: completed
 type: task

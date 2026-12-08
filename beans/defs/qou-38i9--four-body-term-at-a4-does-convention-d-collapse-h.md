@@ -1,5 +1,6 @@
 ---
 # qou-38i9
+$schema: bean/1.0.0
 title: 'Four-body term at A=4: does convention D collapse H_12 to two-row partitions?'
 status: completed
 type: task

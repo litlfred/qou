@@ -1,5 +1,6 @@
 ---
 # qou-k520
+$schema: bean/1.0.0
 title: 'VALIDATE WARNINGS (10): 5x missing chap:particle-interactions, 3x no Lean decl, 1 dangling remark, 1 missing rem ref'
 status: completed
 type: task

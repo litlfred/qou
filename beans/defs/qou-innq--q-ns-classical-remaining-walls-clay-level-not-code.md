@@ -1,5 +1,6 @@
 ---
 # qou-innq
+$schema: bean/1.0.0
 title: 'q-NS classical: remaining WALLS (Clay-level, not code-closable)'
 status: todo
 type: task

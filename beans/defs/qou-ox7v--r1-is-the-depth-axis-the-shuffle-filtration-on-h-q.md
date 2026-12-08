@@ -1,5 +1,6 @@
 ---
 # qou-ox7v
+$schema: bean/1.0.0
 title: 'R1: is the depth axis the shuffle filtration on H_q, or the K-theory weight tower? A rank count says they cannot match as graded algebras'
 status: completed
 type: task

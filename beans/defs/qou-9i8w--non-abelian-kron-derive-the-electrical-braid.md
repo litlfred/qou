@@ -1,5 +1,6 @@
 ---
 # qou-9i8w
+$schema: bean/1.0.0
 title: 'Non-abelian Kron: derive the electrical braid relation from elimination; TL3(d) bridge'
 status: todo
 type: task

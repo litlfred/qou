@@ -1,5 +1,6 @@
 ---
 # qou-dcd0
+$schema: bean/1.0.0
 title: 'Re-ingest Neumann-Zagier 1985 in full: the sectioner kept only pp. 328-332 of a complete 26-page text layer'
 status: completed
 type: task

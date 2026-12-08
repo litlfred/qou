@@ -1,5 +1,6 @@
 ---
 # qou-w7sc
+$schema: bean/1.0.0
 title: Migrate the 20 ArchimedeanSubstrateField call sites onto ArchimedeanRealisation
 status: completed
 type: task

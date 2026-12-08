@@ -1,5 +1,6 @@
 ---
 # wsxl
+$schema: bean/1.0.0
 title: 'Mathlib-gap: prove the super-exponential lower bound on w_std(k)=E_Planch[f^{lambda/(2,1)}] (closes GAP-A-3 level-selection conditional)'
 status: completed
 type: task

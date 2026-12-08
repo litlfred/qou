@@ -1,5 +1,6 @@
 ---
 # qou-rp3g
+$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-6]: Archimedean / C1 Stokes Multipliers, theta_K Channel & Hyperbolic Volume Bridges'
 status: in-progress
 type: epic

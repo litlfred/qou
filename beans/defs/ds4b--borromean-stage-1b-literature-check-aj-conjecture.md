@@ -1,5 +1,6 @@
 ---
 # ds4b
+$schema: bean/1.0.0
 title: 'Borromean stage 1b: literature check — AJ conjecture status for Borromean rings / links (A-ideal)'
 status: completed
 type: task

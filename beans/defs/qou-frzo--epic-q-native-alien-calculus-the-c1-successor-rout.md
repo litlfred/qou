@@ -1,5 +1,6 @@
 ---
 # qou-frzo
+$schema: bean/1.0.0
 title: 'EPIC: q-native alien calculus — the C1 successor route the RSZ closure names'
 status: todo
 type: epic

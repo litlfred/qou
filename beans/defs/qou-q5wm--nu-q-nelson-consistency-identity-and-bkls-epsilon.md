@@ -1,5 +1,6 @@
 ---
 # qou-q5wm
+$schema: bean/1.0.0
 title: 'nu_q: Nelson-consistency identity and BKLS epsilon power-counting in Lean'
 status: completed
 type: task

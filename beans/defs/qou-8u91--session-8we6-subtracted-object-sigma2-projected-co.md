@@ -1,5 +1,6 @@
 ---
 # qou-8u91
+$schema: bean/1.0.0
 title: 'Session: 8we6 subtracted-object — sigma2-projected connected H4 c4 existence (Markov-derived, non-fit)'
 status: completed
 type: task

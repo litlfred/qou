@@ -1,5 +1,6 @@
 ---
 # qou-weeq
+$schema: bean/1.0.0
 title: 'Session: wtrace radical — forward tower iff, rad as an ideal, and two corrections (2026-09-26)'
 status: completed
 type: task

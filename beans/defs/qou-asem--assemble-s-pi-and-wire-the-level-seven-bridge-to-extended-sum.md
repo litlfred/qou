@@ -1,5 +1,6 @@
 ---
 # qou-asem
+$schema: bean/1.0.0
 title: 'CLOSED: S(π) = Σⱼ Re V(−1, yⱼ) = −π²/2 assembled in Lean'
 status: completed
 type: task

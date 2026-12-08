@@ -1,5 +1,6 @@
 ---
 # qou-jtei
+$schema: bean/1.0.0
 title: 'Lean: Jacobian-rank smoothness of Bring''s complete intersection p1=p2=p3=0 in P^4 (2,3,5 invertible)'
 status: completed
 type: task

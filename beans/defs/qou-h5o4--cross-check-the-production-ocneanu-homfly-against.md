@@ -1,5 +1,6 @@
 ---
 # qou-h5o4
+$schema: bean/1.0.0
 title: Cross-check the production Ocneanu HOMFLY against the exact two-variable skein engine
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qhcr
+$schema: bean/1.0.0
 title: 'GAP: derive the branch-point count 6 from the five QOU axioms (the ONE missing step in the chi = -6 chain)'
 status: todo
 type: task

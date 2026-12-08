@@ -1,5 +1,6 @@
 ---
 # qou-8fw2
+$schema: bean/1.0.0
 title: 'SM/Eightfold Worker Pkg 2 (Q-Gap-8): W_3*-Framed Hypercharge Y, Ordered Content-to-Braid Map, Lambda-Sigma Split & 2nd-Order GMO'
 status: completed
 type: feature

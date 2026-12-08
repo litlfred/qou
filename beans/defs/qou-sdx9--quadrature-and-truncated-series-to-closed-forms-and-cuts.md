@@ -1,5 +1,6 @@
 ---
 # qou-sdx9
+$schema: bean/1.0.0
 title: 'Quadrature and truncated series to closed forms or closed-form cuts'
 status: in-progress
 type: task

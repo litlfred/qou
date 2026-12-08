@@ -1,5 +1,6 @@
 ---
 # qou-z024
+$schema: bean/1.0.0
 title: Write docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md and open the PR
 status: completed
 type: task

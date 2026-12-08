@@ -1,5 +1,6 @@
 ---
 # qou-4mrb
+$schema: bean/1.0.0
 title: 'PROVE(lean): four_term_pair_nucleon — theorem four_term_pair_nucleon [ctx : FourTermPairNucleonContext] : (∀ φ₀ φ₁ φ₀₁ : ℝ, ctx. [cited jones1987,manuscript]'
 status: todo
 type: task

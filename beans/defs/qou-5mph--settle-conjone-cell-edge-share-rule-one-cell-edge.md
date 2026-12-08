@@ -1,5 +1,6 @@
 ---
 # qou-5mph
+$schema: bean/1.0.0
 title: 'Settle conj:one-cell-edge-share-rule: One-cell-edge share rule'
 status: todo
 type: task

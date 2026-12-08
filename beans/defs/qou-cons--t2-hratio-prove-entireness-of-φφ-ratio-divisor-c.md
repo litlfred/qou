@@ -1,5 +1,6 @@
 ---
 # qou-cons
+$schema: bean/1.0.0
 title: 'T2: hratio — prove entireness of Φ₁/Φ₂ ratio (divisor cancellation: two FaddeevPhi solutions share zero/pole lattice)'
 status: todo
 type: task

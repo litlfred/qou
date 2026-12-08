@@ -1,5 +1,6 @@
 ---
 # qou-l5zi
+$schema: bean/1.0.0
 title: wrap_legacy silently drops payload assertions -> 28 producers emit allPassed:true vacuously
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9gvk
+$schema: bean/1.0.0
 title: 'RC drain: q-cell-fcc-deficit-closed-form (agreement unreviewed)'
 status: completed
 type: task

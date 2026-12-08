@@ -1,5 +1,6 @@
 ---
 # qou-4lbh
+$schema: bean/1.0.0
 title: 'Roth''s lemma: the height theory is the real cost, not the Wronskians'
 status: completed
 type: task

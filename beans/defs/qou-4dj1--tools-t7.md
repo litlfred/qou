@@ -1,5 +1,6 @@
 ---
 # qou-4dj1
+$schema: bean/1.0.0
 title: '[TOOLS T7] compute-QA process (precision-gates, staleness-gates, lp-dual, float64, word-provenance, witness-staleness…'
 status: completed
 type: feature

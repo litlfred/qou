@@ -1,5 +1,6 @@
 ---
 # qou-36vh
+$schema: bean/1.0.0
 title: 'TL_n: A_n presents S_n as a Mathlib contribution'
 status: completed
 type: task

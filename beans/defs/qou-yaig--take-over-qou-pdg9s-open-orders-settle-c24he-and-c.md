@@ -1,5 +1,6 @@
 ---
 # qou-yaig
+$schema: bean/1.0.0
 title: 'Take over qou-pdg9''s open orders: settle c2(4He) and c3 under Borromean'
 status: completed
 type: task

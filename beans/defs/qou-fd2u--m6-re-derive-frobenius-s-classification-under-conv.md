@@ -1,5 +1,6 @@
 ---
 # qou-fd2u
+$schema: bean/1.0.0
 title: 'M6: re-derive frobenius-s classification under convention D'
 status: todo
 type: task

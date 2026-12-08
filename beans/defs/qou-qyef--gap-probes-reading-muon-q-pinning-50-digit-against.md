@@ -1,5 +1,6 @@
 ---
 # qou-qyef
+$schema: bean/1.0.0
 title: 'GAP: probes reading muon q-pinning-50-digit against proton-pinned inputs — straddle sweep + SDP-witness pin provenance'
 status: todo
 type: task

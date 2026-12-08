@@ -1,5 +1,6 @@
 ---
 # qou-bimg
+$schema: bean/1.0.0
 title: Dense triton Magnus probe is 87x slower than the sparse route that already reproduces it
 status: todo
 type: task

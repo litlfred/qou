@@ -1,5 +1,6 @@
 ---
 # qou-4khc
+$schema: bean/1.0.0
 title: 'Assess: is the TQFT claim a cobordism functor or a braided-category analogy'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h4fe
+$schema: bean/1.0.0
 title: 'qou-x631: g(t) is sublinear -- first-order genus expansion cannot give -0.164; use the integrated covariance'
 status: completed
 type: task

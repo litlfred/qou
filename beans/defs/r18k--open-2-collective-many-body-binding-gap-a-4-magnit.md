@@ -1,5 +1,6 @@
 ---
 # r18k
+$schema: bean/1.0.0
 title: 'OPEN-2: collective many-body binding (GAP-A-4 magnitude) — det is right direction (4He 0.94x) but non-monotone; 4He ~6% + 3He mirror residuals (§2i)'
 status: todo
 type: task

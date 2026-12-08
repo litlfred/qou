@@ -1,5 +1,6 @@
 ---
 # qou-ezne
+$schema: bean/1.0.0
 title: 'CITE: Riera-Rodriguez 1992 §2 sources the unsourced 240 and B = Delta/Gamma — M — EmCouplingBringZeroMode.lean, em-coupling-bring-zero-mode.md'
 status: completed
 type: task

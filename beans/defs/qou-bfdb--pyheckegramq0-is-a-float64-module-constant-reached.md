@@ -1,5 +1,6 @@
 ---
 # qou-bfdb
+$schema: bean/1.0.0
 title: pyhecke.gram.q0 is a float64 module constant reached by ~1027 witness-writing producers
 status: todo
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-olrk
+$schema: bean/1.0.0
 title: 'T3: Lean lemma — bar-odd linear meridian term (π·u response model)'
 status: completed
 type: task

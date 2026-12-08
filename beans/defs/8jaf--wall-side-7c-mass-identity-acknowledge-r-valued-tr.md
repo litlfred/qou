@@ -1,5 +1,6 @@
 ---
 # 8jaf
+$schema: bean/1.0.0
 title: 'wall-side §7c: mass-identity — acknowledge (R-valued trace over generic R)'
 status: completed
 type: task

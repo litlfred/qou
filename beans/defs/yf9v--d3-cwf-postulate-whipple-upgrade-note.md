@@ -1,5 +1,6 @@
 ---
 # yf9v
+$schema: bean/1.0.0
 title: 'D3: CWF postulate <-> Whipple upgrade note'
 status: completed
 type: task

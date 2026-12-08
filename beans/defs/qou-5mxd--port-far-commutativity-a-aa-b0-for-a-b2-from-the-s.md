@@ -1,5 +1,6 @@
 ---
 # qou-5mxd
+$schema: bean/1.0.0
 title: Port far-commutativity ([A_a,A_b]=0 for |a-b|>=2) from the sparse He4 Magnus probe to the dense deuteron/triton probes
 status: todo
 type: task

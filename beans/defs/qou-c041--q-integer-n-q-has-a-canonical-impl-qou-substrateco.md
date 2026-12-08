@@ -1,5 +1,6 @@
 ---
 # qou-c041
+$schema: bean/1.0.0
 title: q-integer [n]_q has a canonical impl (qou_substrate.constants.q_int) used by 21 files while 192 define their own — no single place to fix a limit, precision or convention
 status: completed
 type: task

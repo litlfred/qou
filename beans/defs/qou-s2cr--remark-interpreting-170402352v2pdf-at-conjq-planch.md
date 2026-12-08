@@ -1,5 +1,6 @@
 ---
 # qou-s2cr
+$schema: bean/1.0.0
 title: Remark interpreting 1704.02352v2.pdf at conj:q-plancherel-asymptotic-skeleton
 status: completed
 type: task

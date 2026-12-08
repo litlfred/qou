@@ -1,5 +1,6 @@
 ---
 # 5sek
+$schema: bean/1.0.0
 title: 'wall-side: re-encode conj-rho-k content-bearing + implement Li2^q/Markov infra (open, no instance)'
 status: completed
 type: task

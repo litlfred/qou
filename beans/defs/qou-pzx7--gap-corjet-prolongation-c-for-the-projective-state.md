@@ -1,5 +1,6 @@
 ---
 # qou-pzx7
+$schema: bean/1.0.0
 title: 'GAP: cor:jet-prolongation-C for the projective state bundle'
 status: todo
 type: task

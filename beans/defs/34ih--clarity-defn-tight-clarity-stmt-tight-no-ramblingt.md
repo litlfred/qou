@@ -1,5 +1,6 @@
 ---
 # 34ih
+$schema: bean/1.0.0
 title: 'clarity-defn-tight + clarity-stmt-tight: no-rambling/tight definition & statement'
 status: completed
 type: task

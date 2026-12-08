@@ -1,5 +1,6 @@
 ---
 # qou-d9wj
+$schema: bean/1.0.0
 title: 'T1: Lean Weyl-invariance of the q-deformation (A_2 root datum q-independent)'
 status: completed
 type: task

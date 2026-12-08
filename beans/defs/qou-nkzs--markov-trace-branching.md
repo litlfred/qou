@@ -1,5 +1,6 @@
 ---
 # qou-nkzs
+$schema: bean/1.0.0
 title: Markov trace branching
 status: scrapped
 type: task

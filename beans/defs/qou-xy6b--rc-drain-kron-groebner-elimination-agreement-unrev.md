@@ -1,5 +1,6 @@
 ---
 # qou-xy6b
+$schema: bean/1.0.0
 title: 'RC drain: kron-groebner-elimination (agreement unreviewed)'
 status: completed
 type: task

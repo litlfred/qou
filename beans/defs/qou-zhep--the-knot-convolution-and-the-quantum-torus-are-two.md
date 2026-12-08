@@ -1,5 +1,6 @@
 ---
 # qou-zhep
+$schema: bean/1.0.0
 title: The knot convolution and the quantum torus are two layers with no morphism between them (44 files vs 9, zero overlap)
 status: todo
 type: task

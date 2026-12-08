@@ -1,5 +1,6 @@
 ---
 # qou-npvy
+$schema: bean/1.0.0
 title: 'delta-q-decoration: Massive gap for q-deformed Specht module construction'
 status: todo
 type: task

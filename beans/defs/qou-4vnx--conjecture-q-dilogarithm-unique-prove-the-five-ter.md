@@ -1,5 +1,6 @@
 ---
 # qou-4vnx
+$schema: bean/1.0.0
 title: 'Conjecture q-dilogarithm-unique: prove the five-term solution space is one-dimensional and fix Li2^q-eval by a normalisation'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-jl0w
+$schema: bean/1.0.0
 title: Add reference for 2510.04782v2.pdf at rem:quantum-bloch-group-framework-connection
 status: completed
 type: task

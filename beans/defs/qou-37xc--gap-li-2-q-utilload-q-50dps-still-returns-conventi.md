@@ -1,5 +1,6 @@
 ---
 # qou-37xc
+$schema: bean/1.0.0
 title: 'GAP: _li_2_q_util.load_q_50dps still returns convention-C z — 21 callers, must be atomic'
 status: completed
 type: task

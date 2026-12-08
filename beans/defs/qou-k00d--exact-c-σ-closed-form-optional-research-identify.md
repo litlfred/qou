@@ -1,5 +1,6 @@
 ---
 # qou-k00d
+$schema: bean/1.0.0
 title: 'Exact c_σ closed form (OPTIONAL research): identify the numerical Whitehead prefactor c_σ≈0.5946 with a closed form (Reidemeister torsion / 1-loop invariant of the Whitehead complement). Off critical path; anti-fit discipline applies.'
 status: todo
 type: task

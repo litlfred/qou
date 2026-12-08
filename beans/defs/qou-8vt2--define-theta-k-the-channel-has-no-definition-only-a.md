@@ -1,5 +1,6 @@
 ---
 # qou-8vt2
+$schema: bean/1.0.0
 title: 'DEFINE ϑ_K: the channel has no definition for it, only a docstring phrase'
 status: completed
 pr: 8245

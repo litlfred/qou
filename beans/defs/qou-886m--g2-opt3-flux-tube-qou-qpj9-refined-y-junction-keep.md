@@ -1,5 +1,6 @@
 ---
 # qou-886m
+$schema: bean/1.0.0
 title: 'G2-opt3 (flux-tube qou-qpj9): refined Y-junction keeping the gluon strand (repair of the #4614 3->2 torus negative).'
 status: todo
 type: task

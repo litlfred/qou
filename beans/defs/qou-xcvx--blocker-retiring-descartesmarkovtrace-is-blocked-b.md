@@ -1,5 +1,6 @@
 ---
 # qou-xcvx
+$schema: bean/1.0.0
 title: 'RETRACTED: the ''universe blocker'' was a stale olean cache — and it hid a red main'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cyay
+$schema: bean/1.0.0
 title: Four editorial cycles, and what each one's direction actually is
 status: completed
 type: bug

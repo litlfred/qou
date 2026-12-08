@@ -1,5 +1,6 @@
 ---
 # qou-5li4
+$schema: bean/1.0.0
 title: 'AUDIT: six scanners match prose ABOUT q0/CODATA rather than code USING it — 3 are gates, 1 under-reports this epic''s own counts'
 status: completed
 type: task

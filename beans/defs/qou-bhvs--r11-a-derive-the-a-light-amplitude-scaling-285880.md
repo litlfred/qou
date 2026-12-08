@@ -1,5 +1,6 @@
 ---
 # qou-bhvs
+$schema: bean/1.0.0
 title: 'R11-a: derive the A_light-amplitude scaling (~2.8/5.8/8.0 for A_light=1/2/3) x compose with 3-alpha-onset envelope x parity fall'
 status: todo
 type: task

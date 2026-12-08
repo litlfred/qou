@@ -1,5 +1,6 @@
 ---
 # qou-2yrn
+$schema: bean/1.0.0
 title: 'AUDIT: is res!=0 => P!=NP a THEOREM or an ASSUMPTION in the corpus? (the fulcrum)'
 status: completed
 type: task

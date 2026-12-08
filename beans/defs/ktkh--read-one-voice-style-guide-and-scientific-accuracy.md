@@ -1,5 +1,6 @@
 ---
 # ktkh
+$schema: bean/1.0.0
 title: Read one-voice style guide and scientific accuracy
 status: completed
 type: task

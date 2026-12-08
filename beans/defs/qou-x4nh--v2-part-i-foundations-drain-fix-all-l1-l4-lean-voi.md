@@ -1,5 +1,6 @@
 ---
 # qou-x4nh
+$schema: bean/1.0.0
 title: 'V2 [Part I Foundations Drain]: Fix All L1-L4 Lean, Voice & Anachronism Leaks in Ch 1 (quantum-universes) & Ch 2 (quantum-observable-universes)'
 status: todo
 type: task

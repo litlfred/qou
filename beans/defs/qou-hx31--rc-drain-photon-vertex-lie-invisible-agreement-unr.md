@@ -1,5 +1,6 @@
 ---
 # qou-hx31
+$schema: bean/1.0.0
 title: 'RC drain: photon-vertex-lie-invisible (agreement unreviewed)'
 status: in-progress
 type: task

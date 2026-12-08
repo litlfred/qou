@@ -1,5 +1,6 @@
 ---
 # kxeg
+$schema: bean/1.0.0
 title: 'Probe: tr_M(B·B^sharp) Gram-norm vs binding residuals, low isotopes'
 status: completed
 type: task

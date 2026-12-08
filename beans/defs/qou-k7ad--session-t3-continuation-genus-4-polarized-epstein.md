@@ -1,5 +1,6 @@
 ---
 # qou-k7ad
+$schema: bean/1.0.0
 title: 'Session: T3 continuation — genus-4 polarized Epstein det''Δ on Jac(Bring) (unblock the deferred Siegel piece)'
 status: completed
 type: epic

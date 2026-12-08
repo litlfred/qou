@@ -1,5 +1,6 @@
 ---
 # qou-qdf6
+$schema: bean/1.0.0
 title: 'W14 wave 5: small chapters (molecular-construction, q-geometric-langlands, models-of-qous, introduction, organic-chemistry, gravity-spacetime, measurement-observation)'
 status: todo
 type: task

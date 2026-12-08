@@ -1,5 +1,6 @@
 ---
 # qou-02w5
+$schema: bean/1.0.0
 title: 'Isospin sweep: the bond-energy row at fixed A, both colour arms, and two routes to the mirror splitting differing 11x'
 status: completed
 type: task

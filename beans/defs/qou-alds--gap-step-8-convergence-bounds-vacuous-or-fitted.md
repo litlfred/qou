@@ -1,5 +1,6 @@
 ---
 # qou-alds
+$schema: bean/1.0.0
 title: 'GAP: step-8 convergence bounds vacuous or fitted'
 status: todo
 type: task

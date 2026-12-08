@@ -1,5 +1,6 @@
 ---
 # qou-7c50
+$schema: bean/1.0.0
 title: Prove JucysMurphy.syt_adjacentSwap_connected
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-jtc6
+$schema: bean/1.0.0
 title: 'BUG(q0 triage harness): restore() reverts the harness''s own source — it git-checkouts all of computations/, where it lives'
 status: completed
 type: task

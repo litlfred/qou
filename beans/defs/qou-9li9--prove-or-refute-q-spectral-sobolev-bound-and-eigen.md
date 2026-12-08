@@ -1,5 +1,6 @@
 ---
 # qou-9li9
+$schema: bean/1.0.0
 title: 'Prove or refute: q-spectral Sobolev bound and eigenvalue formula [k]_q (compact resolvent)'
 status: todo
 type: task

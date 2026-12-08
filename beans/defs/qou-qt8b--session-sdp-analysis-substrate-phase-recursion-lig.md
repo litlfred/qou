@@ -1,5 +1,6 @@
 ---
 # qou-qt8b
+$schema: bean/1.0.0
 title: 'Session: SDP analysis + substrate-phase recursion (light cone = γγ base case)'
 status: completed
 type: task

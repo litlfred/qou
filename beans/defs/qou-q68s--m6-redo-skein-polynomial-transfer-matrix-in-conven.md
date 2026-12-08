@@ -1,5 +1,6 @@
 ---
 # qou-q68s
+$schema: bean/1.0.0
 title: 'M6: redo skein-polynomial-transfer-matrix in convention D'
 status: completed
 type: task

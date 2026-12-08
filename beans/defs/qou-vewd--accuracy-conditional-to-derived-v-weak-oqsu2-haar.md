@@ -1,5 +1,6 @@
 ---
 # qou-vewd
+$schema: bean/1.0.0
 title: "ACCURACY Conditional -> Derived (v_weak): discharge ElectroweakDressingFactor via OqSU2 Haar KMS variance & audit BringZeroModeScaleIdentification"
 status: completed
 type: task

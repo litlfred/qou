@@ -1,5 +1,6 @@
 ---
 # qou-ze9n
+$schema: bean/1.0.0
 title: Convention-C + float64 in markov_reduction_h3_to_h4_verify — cited as Lean keystone evidence
 status: completed
 type: task

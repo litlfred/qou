@@ -1,5 +1,6 @@
 ---
 # 407f
+$schema: bean/1.0.0
 title: 'Wire deuteron f_pn extraction against the keystone Step-1 W_λ gate (offer on #2503)'
 status: completed
 type: task

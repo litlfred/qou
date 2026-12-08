@@ -1,5 +1,6 @@
 ---
 # qou-65qv
+$schema: bean/1.0.0
 title: Adjudicate the 28 mixed-float64 gate candidates; fix true positives; flip to blocking
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8are
+$schema: bean/1.0.0
 title: 'EPIC: Lepton number and the neutrino'
 status: in-progress
 type: epic

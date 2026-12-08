@@ -1,5 +1,6 @@
 ---
 # qou-dk8a
+$schema: bean/1.0.0
 title: 'OPEN: the connection matrix of the binding kernel L_K between 0 and infinity — the one surviving resurgence route'
 status: todo
 type: task

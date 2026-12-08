@@ -1,5 +1,6 @@
 ---
 # qou-qx5g
+$schema: bean/1.0.0
 title: Drain quantum-observable-universes result-completeness, blocks n–z
 status: in-progress
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-asp4
+$schema: bean/1.0.0
 title: 'Ingest ASEP literature into library/ (PDFs to qou-private, KG text public)'
 status: todo
 type: task

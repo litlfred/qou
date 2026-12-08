@@ -1,5 +1,6 @@
 ---
 # qou-f0lh
+$schema: bean/1.0.0
 title: 'MEASURED: --check-ledger DOES gate proof-carrier-inhabited-by-probe (qou-jr5r leg refuted)'
 status: completed
 type: task

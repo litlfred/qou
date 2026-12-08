@@ -1,5 +1,6 @@
 ---
 # qou-4gzy
+$schema: bean/1.0.0
 title: '[SKILLS2 S17] Classify the agent docs'
 status: completed
 type: feature

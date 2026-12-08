@@ -1,5 +1,6 @@
 ---
 # qou-fadg
+$schema: bean/1.0.0
 title: frobenius_admissibility_diagnostic reasons from a rank-6 Gram that is rank 5
 status: completed
 type: task

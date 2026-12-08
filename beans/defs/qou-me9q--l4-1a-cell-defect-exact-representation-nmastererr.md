@@ -1,5 +1,6 @@
 ---
 # qou-me9q
+$schema: bean/1.0.0
 title: 'L4-1a: cell-defect exact representation — N*(masterErr-defect) as sum of per-cell integrals (exact, no estimate)'
 status: completed
 type: task

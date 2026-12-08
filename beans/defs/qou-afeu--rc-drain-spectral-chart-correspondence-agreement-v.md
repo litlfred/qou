@@ -1,5 +1,6 @@
 ---
 # qou-afeu
+$schema: bean/1.0.0
 title: 'RC drain: spectral-chart-correspondence (agreement vacuous)'
 status: in-progress
 type: task

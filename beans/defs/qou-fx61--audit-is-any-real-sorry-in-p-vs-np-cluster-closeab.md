@@ -1,5 +1,6 @@
 ---
 # qou-fx61
+$schema: bean/1.0.0
 title: 'Audit: is any real sorry in P-vs-NP cluster closeable? (verdict: NO — all are §3b conjecture witnesses)'
 status: completed
 type: task

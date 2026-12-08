@@ -1,5 +1,6 @@
 ---
 # qou-4uqv
+$schema: bean/1.0.0
 title: 'Settle conj:neutron-lifetime-weak-bridge: Free-neutron lifetime from the Fermi golden rule on the model couplings'
 status: todo
 type: task

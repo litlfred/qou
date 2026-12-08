@@ -1,5 +1,6 @@
 ---
 # qou-cdr1
+$schema: bean/1.0.0
 title: Remark interpreting 1203.3404v1.pdf at qou:QOU.MathlibExt.QBorelKernelLevel
 status: completed
 type: task

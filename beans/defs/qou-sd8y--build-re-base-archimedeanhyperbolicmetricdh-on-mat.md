@@ -1,5 +1,6 @@
 ---
 # qou-sd8y
+$schema: bean/1.0.0
 title: 'BUILD: re-base Archimedean.HyperbolicMetric.dH on Mathlib Geometry/Manifold/Riemannian PathELength'
 status: todo
 type: task

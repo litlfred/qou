@@ -1,5 +1,6 @@
 ---
 # qou-7u0d
+$schema: bean/1.0.0
 title: precision-gates.sh called a PASSING self-test a failure — one flag-name mismatch, 19-of-20 measured
 status: completed
 type: task

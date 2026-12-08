@@ -1,5 +1,6 @@
 ---
 # qou-3ral
+$schema: bean/1.0.0
 title: 'Every witness guard sits on ONE of WitnessBuilder''s two write paths: save(extra) validates nothing, and 124 producers use only that route'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 0u3n
+$schema: bean/1.0.0
 title: Commit changes to the active branch
 status: scrapped
 type: task

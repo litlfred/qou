@@ -1,5 +1,6 @@
 ---
 # qou-d3nz
+$schema: bean/1.0.0
 title: prove trefoil-is-canonical-mass-unit proposition lean (qou-tz5u)
 status: completed
 type: task

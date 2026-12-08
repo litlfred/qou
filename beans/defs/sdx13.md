@@ -1,5 +1,6 @@
 ---
 # qou-sdx13
+$schema: bean/1.0.0
 title: 'b_over_a_evaluator fits the surface coefficient c_S to measured ⁴He B/A'
 status: todo
 type: task

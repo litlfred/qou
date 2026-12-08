@@ -1,5 +1,6 @@
 ---
 # qou-kn0n
+$schema: bean/1.0.0
 title: 'RC drain: colour-tube-monodromy-braided (structural conjecture-untracked)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ozyt
+$schema: bean/1.0.0
 title: Lean-prove the colour-cubic discriminant assertions (palindromic, reciprocal, disc = -2^7*5^4)
 status: completed
 type: task

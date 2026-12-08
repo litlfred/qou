@@ -1,5 +1,6 @@
 ---
 # qou-lcr2
+$schema: bean/1.0.0
 title: "lean-cache-restore.sh reports 'not found on origin' for any fetch failure"
 status: in-progress
 type: task

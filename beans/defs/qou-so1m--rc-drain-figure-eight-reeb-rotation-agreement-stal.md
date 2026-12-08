@@ -1,5 +1,6 @@
 ---
 # qou-so1m
+$schema: bean/1.0.0
 title: 'RC drain: figure-eight-reeb-rotation (agreement stale)'
 status: todo
 type: task

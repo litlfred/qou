@@ -1,5 +1,6 @@
 ---
 # qou-274x
+$schema: bean/1.0.0
 title: 'GAP MAP: Sₙ rep-theory frontier — what exists vs what''s genuinely open'
 status: completed
 type: task

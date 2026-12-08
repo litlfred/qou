@@ -1,5 +1,6 @@
 ---
 # qou-ar7f
+$schema: bean/1.0.0
 title: 'Prop-field drain re-scoped: the HeckeAlgebra trio are SHADOWS, and wenzlBridge is rfl on a def'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cj03
+$schema: bean/1.0.0
 title: 'Wave C3: Groebner-Shirshov Filtration, Habiro Tower, & Spectral Resummation Conjectures (16 blocks)'
 status: open
 type: task

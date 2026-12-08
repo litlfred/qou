@@ -1,5 +1,6 @@
 ---
 # qou-uu6g
+$schema: bean/1.0.0
 title: 'prop:t-beta-markov-frobenius-collapse: Lean proves X=S -> X*X=S*S, block claims min Frobenius norm over H_n'
 status: completed
 type: task

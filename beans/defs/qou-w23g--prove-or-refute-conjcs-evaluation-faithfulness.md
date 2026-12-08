@@ -1,5 +1,6 @@
 ---
 # qou-w23g
+$schema: bean/1.0.0
 title: Prove or refute conj:cs-evaluation-faithfulness
 status: todo
 type: task

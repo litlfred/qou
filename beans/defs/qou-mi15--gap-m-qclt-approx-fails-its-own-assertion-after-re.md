@@ -1,5 +1,6 @@
 ---
 # qou-mi15
+$schema: bean/1.0.0
 title: 'GAP: m_qclt_approx fails its own assertion after refresh'
 status: todo
 type: task

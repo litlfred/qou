@@ -1,5 +1,6 @@
 ---
 # qou-fjcd
+$schema: bean/1.0.0
 title: 'METHOD DEFECT: lean-direct consumer verification reads STALE oleans'
 status: completed
 type: task

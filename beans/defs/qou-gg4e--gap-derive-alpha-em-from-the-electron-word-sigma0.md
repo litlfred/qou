@@ -1,5 +1,6 @@
 ---
 # qou-gg4e
+$schema: bean/1.0.0
 title: 'GAP: derive alpha_EM from the electron word sigma0 sigma1 sigma0 (Hopf closure); none in corpus'
 status: todo
 type: task

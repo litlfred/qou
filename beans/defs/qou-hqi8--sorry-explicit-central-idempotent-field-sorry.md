@@ -1,5 +1,6 @@
 ---
 # qou-hqi8
+$schema: bean/1.0.0
 title: 'Sorry: explicit_central_idempotent field sorry'
 status: completed
 type: task

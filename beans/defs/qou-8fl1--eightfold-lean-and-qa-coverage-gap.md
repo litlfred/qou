@@ -1,5 +1,6 @@
 ---
 # qou-8fl1
+$schema: bean/1.0.0
 title: 'Eightfold chapter: Lean + QA coverage gap after the honesty pass'
 status: completed
 type: task

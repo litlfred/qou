@@ -1,5 +1,6 @@
 ---
 # b9ms
+$schema: bean/1.0.0
 title: 9b binding-side Lean formalization campaign — prove everything tractable around Step 9b
 status: completed
 type: feature

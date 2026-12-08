@@ -1,5 +1,6 @@
 ---
 # qou-08zf
+$schema: bean/1.0.0
 title: SM Lean best-practices sweep + hygiene-gap closure on the SM surface (vacuous carriers, md/lean formula mismatch, def-disguised-true)
 status: completed
 type: task

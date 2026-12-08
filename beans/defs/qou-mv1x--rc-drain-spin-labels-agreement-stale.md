@@ -1,5 +1,6 @@
 ---
 # qou-mv1x
+$schema: bean/1.0.0
 title: 'RC drain: spin-labels (agreement stale)'
 status: in-progress
 type: task

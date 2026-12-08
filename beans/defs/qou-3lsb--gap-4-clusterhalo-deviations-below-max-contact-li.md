@@ -1,5 +1,6 @@
 ---
 # qou-3lsb
+$schema: bean/1.0.0
 title: 'GAP-4: cluster/halo deviations below max-contact (⁶Li α+d, ⁹Be)'
 status: todo
 pr: 8327

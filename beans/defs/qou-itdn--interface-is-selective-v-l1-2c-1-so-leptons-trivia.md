@@ -1,5 +1,6 @@
 ---
 # qou-itdn
+$schema: bean/1.0.0
 title: 'Interface is SELECTIVE: V_L(1)=(-2)^{c-1} so leptons trivialise at q=1 but Borromean/Hopf do not — does a q=1 surface separate charge?'
 status: completed
 type: task

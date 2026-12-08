@@ -1,5 +1,6 @@
 ---
 # qou-1x56
+$schema: bean/1.0.0
 title: 'ROAST: knot convolution ⋈_{⟨knot_con, phase_space⟩} — light-cone bracket, negative-coefficient weighting = inverse-crossing mixture, no entanglement ⇒ free product, annihilation clause runs backwards'
 status: completed
 type: task

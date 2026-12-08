@@ -1,5 +1,6 @@
 ---
 # qou-j3gu
+$schema: bean/1.0.0
 title: 'B2a: CoxeterSystem/length review + T_w basis scaffolding over Mathlib GroupTheory.Coxeter. [track2]'
 status: scrapped
 type: task

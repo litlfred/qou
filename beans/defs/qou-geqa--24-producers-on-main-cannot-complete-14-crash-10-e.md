@@ -1,5 +1,6 @@
 ---
 # qou-geqa
+$schema: bean/1.0.0
 title: '24 producers on main cannot complete: 14 crash, 10 exceed 240s'
 status: completed
 type: task

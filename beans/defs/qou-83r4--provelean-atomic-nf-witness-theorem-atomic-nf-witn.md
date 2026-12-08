@@ -1,5 +1,6 @@
 ---
 # qou-83r4
+$schema: bean/1.0.0
 title: 'PROVE(lean): atomic_nf_witness — theorem atomic_nf_witness (ctx : AtomicNfWitnessContext) : (∀ π : ℕ, ctx.Phi_1 ctx.pi_star [cited manuscript]'
 status: todo
 type: task

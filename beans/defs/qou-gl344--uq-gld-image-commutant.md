@@ -1,5 +1,6 @@
 ---
 # qou-gl344
+$schema: bean/1.0.0
 title: 'G3.4d: complete reducibility at generic q; image = commutant'
 status: completed
 type: task

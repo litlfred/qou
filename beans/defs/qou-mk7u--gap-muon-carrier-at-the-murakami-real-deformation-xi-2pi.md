@@ -1,5 +1,6 @@
 ---
 # qou-mk7u
+$schema: bean/1.0.0
 title: 'GAP: muon carrier at the Murakami real deformation xi = 2 pi i + u of the 4_1 colored Jones (does a derived u exist?)'
 status: completed
 type: task

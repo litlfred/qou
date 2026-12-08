@@ -1,5 +1,6 @@
 ---
 # qou-lw9l
+$schema: bean/1.0.0
 title: 'Log-ratio channel is EXACTLY extensive: derived, with g-cancellation as the mechanism'
 status: completed
 type: task

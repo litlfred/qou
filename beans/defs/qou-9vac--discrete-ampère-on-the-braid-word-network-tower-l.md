@@ -1,5 +1,6 @@
 ---
 # qou-9vac
+$schema: bean/1.0.0
 title: Discrete Ampère on the braid-word network tower (link to Kirchhoff thread)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # expo
+$schema: bean/1.0.0
 title: Write the exposition blocks for the gluing / volume / surreal-transfer arc
 status: completed
 type: task

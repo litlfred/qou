@@ -1,5 +1,6 @@
 ---
 # qou-nc56
+$schema: bean/1.0.0
 title: 'Session: eightfold route-E follow-through (Sym2 gate, categorical_mass, class sweep, GGZ Lean)'
 status: completed
 type: task

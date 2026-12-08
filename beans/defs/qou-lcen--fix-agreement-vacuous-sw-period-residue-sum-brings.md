@@ -1,5 +1,6 @@
 ---
 # qou-lcen
+$schema: bean/1.0.0
 title: 'Fix agreement (vacuous): sw-period-residue-sum (Bring''s surface)'
 status: todo
 type: task

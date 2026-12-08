@@ -1,5 +1,6 @@
 ---
 # qou-tj98
+$schema: bean/1.0.0
 title: 'NO FLOAT64 sweep: 117 files launder an f64 substrate constant through mpf(str(...))'
 status: completed
 type: bug

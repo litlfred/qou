@@ -1,5 +1,6 @@
 ---
 # s013
+$schema: bean/1.0.0
 title: 'Keystone value-map: colored Lawrence-Rozansky S-matrix for Σ(2,3,5) → bwS0=d_q/D'
 status: completed
 type: task

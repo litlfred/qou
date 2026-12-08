@@ -1,5 +1,6 @@
 ---
 # qou-ak0i
+$schema: bean/1.0.0
 title: 'Issue #10991: def:categorical-reeb-derivation: Leibniz rule plus periodicity forces the aether to be zero'
 status: completed
 type: task

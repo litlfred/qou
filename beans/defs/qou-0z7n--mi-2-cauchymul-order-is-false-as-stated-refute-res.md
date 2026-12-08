@@ -1,5 +1,6 @@
 ---
 # qou-0z7n
+$schema: bean/1.0.0
 title: 'MI-2: cauchyMul_order is FALSE as stated — refute, restate, prove the envelope upper bound'
 status: completed
 type: task

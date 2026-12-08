@@ -1,5 +1,6 @@
 ---
 # qou-5el3
+$schema: bean/1.0.0
 title: 'R2-core opt 1: Lean Haar-forcing reduction (owner premises as conditional classes -> unit forced up to one constant)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hzhi
+$schema: bean/1.0.0
 title: 'Session: QCD-comparison structural gaps — three variances, five collisions, general ansatz-content theorem'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pmtm
+$schema: bean/1.0.0
 title: Extrapolate colored Lawrence-Rozansky Modulus to q0
 status: completed
 type: task

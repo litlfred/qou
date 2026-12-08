@@ -1,5 +1,6 @@
 ---
 # qou-bi43
+$schema: bean/1.0.0
 title: 'PORT PLAN: mu_p-isotypic chi block-decomposition to hecke-engine (derived-chi catalogue phase 2)'
 status: todo
 type: task

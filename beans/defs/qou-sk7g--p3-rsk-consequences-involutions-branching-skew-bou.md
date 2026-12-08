@@ -1,5 +1,6 @@
 ---
 # qou-sk7g
+$schema: bean/1.0.0
 title: 'P3: RSK consequences — involutions, branching, skew bound'
 status: scrapped
 type: task

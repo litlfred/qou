@@ -1,5 +1,6 @@
 ---
 # qou-gaoa
+$schema: bean/1.0.0
 title: GitHub strips bare <angle-bracket> placeholders from comment bodies, and coordinate.md's templates are full of them
 status: completed
 type: task

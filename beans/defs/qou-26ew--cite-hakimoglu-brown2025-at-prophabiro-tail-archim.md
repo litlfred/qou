@@ -1,5 +1,6 @@
 ---
 # qou-26ew
+$schema: bean/1.0.0
 title: Cite [hakimoglu-brown2025] at prop:habiro-tail-archimedean-action
 status: completed
 pr: 8289

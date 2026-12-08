@@ -1,5 +1,6 @@
 ---
 # qou-bbdr
+$schema: bean/1.0.0
 title: 'Brick A: hasDerivAt_LiTwo — d/dx Li₂(x) = -log(1-x)/x via hasDerivAt_tsum + neg_log_one_sub_hasSum closed form. The reusable dilog-derivative infra.'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-b6f1
+$schema: bean/1.0.0
 title: 'RC drain: three-strand-color-winding-rigidity (agreement stale)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pg2r
+$schema: bean/1.0.0
 title: durationSec is NOT in _EPHEMERAL_META_FIELDS — serializing seconds makes wall-clock substantive witness content
 status: completed
 type: task

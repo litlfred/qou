@@ -1,5 +1,6 @@
 ---
 # qou-e8o5
+$schema: bean/1.0.0
 title: 'CORRECT OR RETRACT: my ''no third comparably-canonical anchor'' claim — Whitehead is a candidate'
 status: completed
 type: task

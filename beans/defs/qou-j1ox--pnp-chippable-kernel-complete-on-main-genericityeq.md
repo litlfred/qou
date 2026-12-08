@@ -1,5 +1,6 @@
 ---
 # qou-j1ox
+$schema: bean/1.0.0
 title: 'P≠NP: chippable kernel COMPLETE on main (genericity+equivalence+χ=−6 chain+cited-complexity, all sorry-free); nothing more to chip'
 status: completed
 type: task

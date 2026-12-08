@@ -1,5 +1,6 @@
 ---
 # qou-z7oh
+$schema: bean/1.0.0
 title: 'Issue #11190: Speed up compute: replace large sums and approximations with exact formulas'
 status: todo
 type: task

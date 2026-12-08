@@ -1,5 +1,6 @@
 ---
 # 1ict
+$schema: bean/1.0.0
 title: 'Analyze: Elliott SU(3) shell↔collective equivalence vs QOU Schur-Weyl shell picture'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qrkf
+$schema: bean/1.0.0
 title: 'NEGATIVE: the a_D / Family-A production-wiring is correctly labelled — no laundering at this site'
 status: completed
 type: task

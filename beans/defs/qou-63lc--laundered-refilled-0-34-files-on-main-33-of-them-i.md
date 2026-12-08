@@ -1,5 +1,6 @@
 ---
 # qou-63lc
+$schema: bean/1.0.0
 title: LAUNDERED refilled 0 -> 34 files on main, 33 of them in the last 3 days
 status: scrapped
 type: bug

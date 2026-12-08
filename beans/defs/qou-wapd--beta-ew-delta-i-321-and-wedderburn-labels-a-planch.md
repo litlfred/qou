@@ -1,5 +1,6 @@
 ---
 # qou-wapd
+$schema: bean/1.0.0
 title: beta_ew_delta_I_321_and_wedderburn labels a Plancherel-weighted sum a 'Markov trace' — it sends the identity to 11.139, not 1
 status: completed
 type: task

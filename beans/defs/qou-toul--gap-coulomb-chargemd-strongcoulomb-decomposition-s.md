@@ -1,5 +1,6 @@
 ---
 # qou-toul
+$schema: bean/1.0.0
 title: 'GAP: coulomb-charge.md strong/Coulomb decomposition swaps (p+m)/(p-m) multiplicities — Lean-refuted, 5 blocks propagate'
 status: completed
 type: task

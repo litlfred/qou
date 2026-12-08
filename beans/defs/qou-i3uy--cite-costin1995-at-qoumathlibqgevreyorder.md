@@ -1,5 +1,6 @@
 ---
 # qou-i3uy
+$schema: bean/1.0.0
 title: Cite [costin1995] at QOU.Mathlib.QGevreyOrder
 status: scrapped
 type: task

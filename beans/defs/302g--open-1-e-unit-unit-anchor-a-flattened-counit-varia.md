@@ -1,5 +1,6 @@
 ---
 # 302g
+$schema: bean/1.0.0
 title: 'OPEN-1: E_unit unit anchor — A-flattened counit variant (per-interface normalization); the tested defect was A-exploding but not excluded (§2f)'
 status: completed
 type: task

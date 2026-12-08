@@ -1,5 +1,6 @@
 ---
 # qou-hdgf
+$schema: bean/1.0.0
 title: '[DEFERRED per owner] Public release 1a: evidence labels, Actions build.yml verification, & TeX PDF build replacement'
 status: draft
 type: task

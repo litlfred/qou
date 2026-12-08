@@ -1,5 +1,6 @@
 ---
 # qou-960k
+$schema: bean/1.0.0
 title: Quantum Teichmuller is held in 35 library dirs and used in ZERO content blocks
 status: completed
 type: task

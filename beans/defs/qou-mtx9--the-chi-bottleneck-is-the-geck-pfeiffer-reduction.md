@@ -1,5 +1,6 @@
 ---
 # qou-mtx9
+$schema: bean/1.0.0
 title: the chi bottleneck is the Geck-Pfeiffer reduction, it scales with WORD LENGTH, and a batched entry point already exists unused in 9 producers
 status: in-progress
 type: task

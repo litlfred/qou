@@ -1,5 +1,6 @@
 ---
 # qou-42jx
+$schema: bean/1.0.0
 title: 'SDP program inventory + analysis doc: what each program selects, what the picture needs'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fzdu
+$schema: bean/1.0.0
 title: 'Owner: keep full text of 3 unknown-licence ingests?'
 status: completed
 type: task

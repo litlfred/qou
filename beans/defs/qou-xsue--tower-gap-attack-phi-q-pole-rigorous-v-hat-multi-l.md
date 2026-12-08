@@ -1,5 +1,6 @@
 ---
 # qou-xsue
+$schema: bean/1.0.0
 title: 'Tower gap attack: Phi_q pole, rigorous V-hat, multi-level'
 status: completed
 type: epic

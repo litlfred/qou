@@ -1,5 +1,6 @@
 ---
 # qou-301d
+$schema: bean/1.0.0
 title: 'GAP: formalize Jones/Markov-trace multiplicativity under connected sum (discharge the ArchimedeanTraceBridge multiplicativity hypothesis)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4k93
+$schema: bean/1.0.0
 title: 'Yekutieli non-abelian Stokes on the DEC complex: abelian DEC vorticity as its specialisation'
 status: todo
 type: task

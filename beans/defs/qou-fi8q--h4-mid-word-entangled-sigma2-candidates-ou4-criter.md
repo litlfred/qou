@@ -1,5 +1,6 @@
 ---
 # qou-fi8q
+$schema: bean/1.0.0
 title: 'H4 mid-word-entangled sigma2 candidates: O(u^4) criterion screening'
 status: completed
 type: task

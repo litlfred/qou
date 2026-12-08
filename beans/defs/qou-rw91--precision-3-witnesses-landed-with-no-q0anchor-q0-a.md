@@ -1,5 +1,6 @@
 ---
 # qou-rw91
+$schema: bean/1.0.0
 title: 'PRECISION: 3 witnesses landed with no q0Anchor (Q0_ANCHOR_MISSING 1882 -> 1885)'
 status: completed
 type: task

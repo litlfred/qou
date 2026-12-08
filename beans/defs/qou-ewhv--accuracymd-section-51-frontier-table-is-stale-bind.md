@@ -1,5 +1,6 @@
 ---
 # qou-ewhv
+$schema: bean/1.0.0
 title: ACCURACY.md section 5.1 frontier table is stale (binding 4.48 % mean predates the corpus Coulomb)
 status: completed
 type: bug

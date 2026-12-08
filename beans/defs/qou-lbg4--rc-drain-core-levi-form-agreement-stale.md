@@ -1,5 +1,6 @@
 ---
 # qou-lbg4
+$schema: bean/1.0.0
 title: 'RC drain: core-levi-form (agreement stale)'
 status: completed
 type: task

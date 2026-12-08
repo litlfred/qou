@@ -1,5 +1,6 @@
 ---
 # qou-742w
+$schema: bean/1.0.0
 title: The M1 leading constants are typed into twelve scripts, not imported
 status: todo
 type: task

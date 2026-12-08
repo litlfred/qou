@@ -1,5 +1,6 @@
 ---
 # qou-y3bm
+$schema: bean/1.0.0
 title: 'OPEN DERIVATION: the E_0 tower sum 1/(1-hbar_q^2) is canonical by ruling but never derived'
 status: todo
 type: task

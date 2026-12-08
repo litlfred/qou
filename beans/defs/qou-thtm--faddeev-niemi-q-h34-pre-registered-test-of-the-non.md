@@ -1,5 +1,6 @@
 ---
 # qou-thtm
+$schema: bean/1.0.0
 title: 'Faddeev-Niemi |Q_H|^{3/4}: pre-registered test of the non-additive energy class'
 status: completed
 type: task

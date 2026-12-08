@@ -1,5 +1,6 @@
 ---
 # qou-cwdx
+$schema: bean/1.0.0
 title: '#6 counting LB: skein 3^{3n} tree → VNP/arithmetic-circuit lower bound for the Jones polynomial'
 status: todo
 type: task

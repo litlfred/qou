@@ -1,5 +1,6 @@
 ---
 # qou-vuaj
+$schema: bean/1.0.0
 title: 'GAP: the mass-channel two-row cap is transferred to the DECAY channel, and its own source forbids that'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ptgd
+$schema: bean/1.0.0
 title: 'PRUNE: a groupoid with a terminal object is trivial — "EP is the terminal object of the Ptolemy groupoid" is false as stated'
 status: completed
 type: task

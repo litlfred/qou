@@ -1,5 +1,6 @@
 ---
 # qou-1z28
+$schema: bean/1.0.0
 title: 'W1 route-1 prune: no rational base q-connection carries the SW roots — the colour cubic is irreducible over ℂ(z) (Lean), its roots are D-finite, and D-finite ∧ q-holonomic ⇒ rational (Bézivin–Ramis / Schäfke–Singer); the classical prolongation exists and is exact, the rational q-analogue does not exist'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4lx3
+$schema: bean/1.0.0
 title: '[LEANNODES L0] Lean parity baseline'
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-hxtv
+$schema: bean/1.0.0
 title: 'RC drain: ontological-transcription-counting-ring (agreement unreviewed)'
 status: in-progress
 type: task

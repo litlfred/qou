@@ -1,5 +1,6 @@
 ---
 # qou-8hw1
+$schema: bean/1.0.0
 title: Re-pin Li on two carrier_saturation_mechanism_probe assertions
 status: completed
 type: task

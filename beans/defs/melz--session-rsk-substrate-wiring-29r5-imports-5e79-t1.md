@@ -1,5 +1,6 @@
 ---
 # melz
+$schema: bean/1.0.0
 title: 'Session: RSK-substrate wiring + 29r5 imports + 5e79 T1 (owner picks 1,2,3)'
 status: completed
 type: epic

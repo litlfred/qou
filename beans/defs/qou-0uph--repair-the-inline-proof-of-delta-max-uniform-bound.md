@@ -1,5 +1,6 @@
 ---
 # qou-0uph
+$schema: bean/1.0.0
 title: "Repair the inline proof of delta-max-uniform-bound"
 status: completed
 type: task

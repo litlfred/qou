@@ -1,5 +1,6 @@
 ---
 # qou-hdub
+$schema: bean/1.0.0
 title: Drain fluid-dynamics + quantum-networks result-completeness
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-n2cl
+$schema: bean/1.0.0
 title: 'Route E for A_ω (Bring embedding → ideal triangulation → Neumann–Zagier data): the exact wall'
 status: todo
 type: task

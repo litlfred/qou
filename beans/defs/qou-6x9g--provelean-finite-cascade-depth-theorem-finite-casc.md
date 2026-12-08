@@ -1,5 +1,6 @@
 ---
 # qou-6x9g
+$schema: bean/1.0.0
 title: 'PROVE(lean): finite_cascade_depth — theorem finite_cascade_depth : (ctx.N_modes : ℝ) ≤ (3 : ℝ) / 4 * Real.log ctx.Re_q / Real. [cited manuscript]'
 status: todo
 type: task

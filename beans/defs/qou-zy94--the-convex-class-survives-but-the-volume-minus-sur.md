@@ -1,5 +1,6 @@
 ---
 # qou-zy94
+$schema: bean/1.0.0
 title: 'The convex class survives but the volume-minus-surface member does not: two zero-fit family filters'
 status: completed
 type: task

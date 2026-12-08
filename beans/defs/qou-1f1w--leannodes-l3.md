@@ -1,5 +1,6 @@
 ---
 # qou-1f1w
+$schema: bean/1.0.0
 title: '[LEANNODES L3] First full build and known-red baseline'
 status: todo
 type: feature

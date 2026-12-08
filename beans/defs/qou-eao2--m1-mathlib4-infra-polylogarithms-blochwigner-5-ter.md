@@ -1,5 +1,6 @@
 ---
 # qou-eao2
+$schema: bean/1.0.0
 title: 'M1 [Mathlib4 Infra]: Polylogarithms, Bloch–Wigner 5-Term Relation & Bloch–Suslin Groups B₂(ℂ)/B₃(ℂ)'
 status: todo
 type: feature

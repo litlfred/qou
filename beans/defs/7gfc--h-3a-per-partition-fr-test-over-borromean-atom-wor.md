@@ -1,5 +1,6 @@
 ---
 # 7gfc
+$schema: bean/1.0.0
 title: 'H_3A per-partition FR test over Borromean atom words [BLOCKED in sandbox: clarabel fork 403 even with git-CLI fetch + --no-default-features (patch resolved at metadata time); needs stub-crate recipe per pyhecke-native/README or an unrestricted env]'
 status: completed
 type: task

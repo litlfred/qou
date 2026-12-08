@@ -1,5 +1,6 @@
 ---
 # qou-i4ml
+$schema: bean/1.0.0
 title: 'Kummer-motivic enrichment section: misplaced in lifting-and-descent + bad section title'
 status: todo
 type: task

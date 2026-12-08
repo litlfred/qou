@@ -1,5 +1,6 @@
 ---
 # qou-53p1
+$schema: bean/1.0.0
 title: Triage mass_table_comprehensive.py — the one ppb consumer that timed out unchecked
 status: todo
 type: task

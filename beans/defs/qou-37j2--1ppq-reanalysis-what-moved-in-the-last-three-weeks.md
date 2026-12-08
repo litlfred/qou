@@ -1,5 +1,6 @@
 ---
 # qou-37j2
+$schema: bean/1.0.0
 title: '1ppQ reanalysis: what moved in the last three weeks and what the promising attacks are'
 status: completed
 type: task

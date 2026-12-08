@@ -1,5 +1,6 @@
 ---
 # qou-d5u4
+$schema: bean/1.0.0
 title: Remove trefoil probe narrative (Model T/S, 'overshooting CODATA', inline witness ref) from gluon-model-comparison.md + particle-nf-table.md — migrate to audit docs
 status: completed
 type: task

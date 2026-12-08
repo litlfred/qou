@@ -1,5 +1,6 @@
 ---
 # fwr4
+$schema: bean/1.0.0
 title: 'mass-theory carries the paper''s long-range ordering problem'
 status: completed
 type: task

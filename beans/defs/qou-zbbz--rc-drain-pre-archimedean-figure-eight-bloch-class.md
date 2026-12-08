@@ -1,5 +1,6 @@
 ---
 # qou-zbbz
+$schema: bean/1.0.0
 title: 'RC drain: pre-archimedean-figure-eight-bloch-class (agreement unreviewed)'
 status: in-progress
 type: task

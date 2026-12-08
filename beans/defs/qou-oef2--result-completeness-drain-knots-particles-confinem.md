@@ -1,5 +1,6 @@
 ---
 # qou-oef2
+$schema: bean/1.0.0
 title: 'Result-completeness drain: knots-particles-confinement (32 items)'
 status: in-progress
 type: task

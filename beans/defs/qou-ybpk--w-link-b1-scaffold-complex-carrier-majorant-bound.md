@@ -1,5 +1,6 @@
 ---
 # qou-ybpk
+$schema: bean/1.0.0
 title: 'W-link b=1 scaffold: complex carrier + majorant bound + vdV-Lemma-4 conditional class'
 status: completed
 type: task

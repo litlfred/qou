@@ -1,5 +1,6 @@
 ---
 # qou-urt1
+$schema: bean/1.0.0
 title: Remark interpreting 0110001v3.pdf at computations/gap2_borromean_triple_count.py
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # vutt
+$schema: bean/1.0.0
 title: Find and extract infrastructure/testing commentary from mass-theory .md files
 status: completed
 type: task

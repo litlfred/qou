@@ -1,5 +1,6 @@
 ---
 # qou-p88a
+$schema: bean/1.0.0
 title: 'GAP: metallic_q_symbolic_galois_proofs recommends Lean-formalising two identities its own check says are FALSE (0/5, 0/15), while reporting allPassed true'
 status: in-progress
 type: bug

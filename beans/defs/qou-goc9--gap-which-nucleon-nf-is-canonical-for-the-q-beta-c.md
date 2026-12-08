@@ -1,5 +1,6 @@
 ---
 # qou-goc9
+$schema: bean/1.0.0
 title: 'GAP: which nucleon NF is canonical for the Q_beta counit chain? single-wrap vs typed 6-term differ by 0.579%, 3.6x the phase'
 status: scrapped
 type: task

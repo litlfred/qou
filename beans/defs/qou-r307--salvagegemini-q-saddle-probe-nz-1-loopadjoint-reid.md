@@ -1,5 +1,6 @@
 ---
 # qou-r307
+$schema: bean/1.0.0
 title: 'Salvage(gemini q-saddle): probe NZ 1-loop/adjoint-Reidemeister-torsion vs nu_SDP {1,2} for 6_2, 8_11 (Garoufalidis-Yoon 2411.03801)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-k6a4
+$schema: bean/1.0.0
 title: Cite 0206161v1.pdf at content/quantum-observable-universe/bring_tetraplectic.md
 status: completed
 type: task

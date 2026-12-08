@@ -1,5 +1,6 @@
 ---
 # vsnv
+$schema: bean/1.0.0
 title: Replace sorry with proof in skein_finiteness_bound.lean
 status: completed
 type: task

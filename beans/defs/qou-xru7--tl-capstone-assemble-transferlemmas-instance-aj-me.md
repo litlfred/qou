@@ -1,5 +1,6 @@
 ---
 # qou-xru7
+$schema: bean/1.0.0
 title: 'TL-capstone: assemble TransferLemmas instance (aj_mem+division[DONE]+minimality) ⇒ instance-discharge strong_aj_figure_eight unconditional; BLOCKED on TL-aj_mem + TL-minimality'
 status: scrapped
 type: task

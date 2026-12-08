@@ -1,5 +1,6 @@
 ---
 # qou-gl341
+$schema: bean/1.0.0
 title: 'G3.4a: each Chevalley pair as a U_q(sl2) Rep on (K^d)^{⊗n}; its E is raiseOp, its K is the Cartan'
 status: completed
 type: task

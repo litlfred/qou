@@ -1,5 +1,6 @@
 ---
 # qou-dsif
+$schema: bean/1.0.0
 title: 'GAP: (P), the Pieri step of the Macdonald telescope — the induction over addable corners'
 status: completed
 type: task

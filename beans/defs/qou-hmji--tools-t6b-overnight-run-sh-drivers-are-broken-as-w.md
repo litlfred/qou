@@ -1,5 +1,6 @@
 ---
 # qou-hmji
+$schema: bean/1.0.0
 title: '[TOOLS T6b] overnight run-*.sh drivers are broken as written — repair or retire?'
 status: completed
 type: task

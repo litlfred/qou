@@ -1,5 +1,6 @@
 ---
 # qou-6trs
+$schema: bean/1.0.0
 title: 'GAP: QU axiom 3 (symmetric Frobenius) is prose-only — no Lean field'
 status: completed
 type: task

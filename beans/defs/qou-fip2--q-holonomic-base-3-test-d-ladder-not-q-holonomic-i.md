@@ -1,5 +1,6 @@
 ---
 # qou-fip2
+$schema: bean/1.0.0
 title: q-holonomic base-3 test — D-ladder not (q-)holonomic in its own 3-adic base (done)
 status: completed
 type: task

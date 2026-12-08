@@ -1,5 +1,6 @@
 ---
 # qcz7
+$schema: bean/1.0.0
 title: 'Attack A: reaches_cycle — convergence over the domain-stable cone'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-eqt3
+$schema: bean/1.0.0
 title: 'MEASURE: valueOnlyProjects false-positive class — own-module-only reading cannot see Mathlib work'
 status: completed
 type: task

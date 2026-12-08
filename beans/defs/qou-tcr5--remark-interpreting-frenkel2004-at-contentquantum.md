@@ -1,5 +1,6 @@
 ---
 # qou-tcr5
+$schema: bean/1.0.0
 title: Remark interpreting [frenkel2004] at folio/quantum-observable-universe/mass-theory/vertex-opera…
 status: todo
 type: task

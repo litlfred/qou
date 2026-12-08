@@ -1,5 +1,6 @@
 ---
 # qou-qnr5
+$schema: bean/1.0.0
 title: Add reference for 1511.00400v2.pdf at content/schema/references.ts (new id, e.g. porti2016)
 status: completed
 type: task

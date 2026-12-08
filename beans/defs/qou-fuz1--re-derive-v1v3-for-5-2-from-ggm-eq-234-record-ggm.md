@@ -1,5 +1,6 @@
 ---
 # qou-fuz1
+$schema: bean/1.0.0
 title: Re-derive V1,V3 for 5_2 from GGM eq (234) (record GGM-vs-GGMW normalization) and re-run B1
 status: todo
 type: task

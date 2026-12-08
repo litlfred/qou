@@ -1,5 +1,6 @@
 ---
 # qou-5y4k
+$schema: bean/1.0.0
 title: Add reference for descendants_colored_jones.pdf at content/schema/references.ts
 status: completed
 type: task

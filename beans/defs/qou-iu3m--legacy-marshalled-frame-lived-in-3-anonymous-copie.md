@@ -1,5 +1,6 @@
 ---
 # qou-iu3m
+$schema: bean/1.0.0
 title: Legacy-marshalled frame lived in 3 anonymous copies — one named home + guard
 status: completed
 type: task

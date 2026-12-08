@@ -1,5 +1,6 @@
 ---
 # qou-s5qs
+$schema: bean/1.0.0
 title: '5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route'
 status: in-progress
 type: task

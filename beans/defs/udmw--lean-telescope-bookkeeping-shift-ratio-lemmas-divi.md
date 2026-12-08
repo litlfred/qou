@@ -1,5 +1,6 @@
 ---
 # udmw
+$schema: bean/1.0.0
 title: 'Lean telescope bookkeeping: shift-ratio lemmas + division-free reformulation + Finset.sum telescope to fully discharge the AJFigureEight general-N sorry (certificate content already proved in AJFigureEightCertificate.lean)'
 status: completed
 type: task

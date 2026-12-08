@@ -1,5 +1,6 @@
 ---
 # qou-dgtq
+$schema: bean/1.0.0
 title: 'Sorry: log_one_add_taylor_bound cubic remainder'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ircb
+$schema: bean/1.0.0
 title: Producers that INHERIT a q0 from another witness are stamped from a manifest that cannot know it
 status: completed
 type: task

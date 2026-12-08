@@ -1,5 +1,6 @@
 ---
 # qou-j0j8
+$schema: bean/1.0.0
 title: 'PROVE(lean): neutron_proton_splitting — theorem neutron_proton_splitting [ctx : NeutronProtonSplittingContext] : (ctx.m_n - ctx.m_ [cited faddeev1994,manuscript]'
 status: todo
 type: task

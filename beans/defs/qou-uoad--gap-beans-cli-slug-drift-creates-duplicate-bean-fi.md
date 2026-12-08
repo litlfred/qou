@@ -1,5 +1,6 @@
 ---
 # qou-uoad
+$schema: bean/1.0.0
 title: 'GAP: beans CLI slug drift creates duplicate bean files on --body-append'
 status: completed
 type: task

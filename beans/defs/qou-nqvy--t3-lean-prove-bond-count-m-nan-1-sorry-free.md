@@ -1,5 +1,6 @@
 ---
 # qou-nqvy
+$schema: bean/1.0.0
 title: 'T3: Lean-prove bond-count M_n(A)=(n-1) sorry-free'
 status: completed
 type: task

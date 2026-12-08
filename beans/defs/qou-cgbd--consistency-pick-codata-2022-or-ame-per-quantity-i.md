@@ -1,5 +1,6 @@
 ---
 # qou-cgbd
+$schema: bean/1.0.0
 title: 'CONSISTENCY: pick CODATA-2022 or AME per quantity in compute and stop mixing'
 status: todo
 type: task

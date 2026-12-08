@@ -1,5 +1,6 @@
 ---
 # qou-dkm2
+$schema: bean/1.0.0
 title: _li_2_q_util.load_q_50dps() defaults to the MUON pin — 28 live no-arg call sites
 status: completed
 type: task

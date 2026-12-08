@@ -1,5 +1,6 @@
 ---
 # qou-9d3x
+$schema: bean/1.0.0
 title: 'Session: post-4598 workplan — Δ_λ ℓ¹-ceiling consolidation + PeriodMapWeight/MOC tighten + icosahedral-m probe'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-si8d
+$schema: bean/1.0.0
 title: 'Prove or refute conj:b1-torus-knot-rows-theorem (torus-knot rows of the depth correspondence)'
 status: todo
 type: task

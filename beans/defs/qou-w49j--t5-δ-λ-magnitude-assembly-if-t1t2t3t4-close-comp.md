@@ -1,5 +1,6 @@
 ---
 # qou-w49j
+$schema: bean/1.0.0
 title: 'T5: Δ_λ magnitude assembly — if T1+T2+T3+T4 close, compose the chain braid→cusp→(m,ℓ)→A_ω→S→Δ_λ'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0exp
+$schema: bean/1.0.0
 title: 'DEFECT (checker escape): proof-no-trivial-true / proof-statement-integrity / proof-substantive / proof-not-machine-trivial / proof-narrative-lean-equiv ALL PASSED on surreal-squeeze.lean''s ''theorem : 0<e and e<1 := <h_pos,h_inf>'' -- a hypothesis-repackaging tautology that also did not state the .md claim (which is over R(eps), not R). Detectors miss conclusion-equals-conjunction-of-hypotheses'
 status: completed
 type: bug

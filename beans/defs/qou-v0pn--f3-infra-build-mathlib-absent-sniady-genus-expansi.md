@@ -1,5 +1,6 @@
 ---
 # qou-v0pn
+$schema: bean/1.0.0
 title: 'F3-infra: build Mathlib-absent Sniady genus-expansion machinery for Delta_lambda covariance kernel T3<=0'
 status: todo
 type: task

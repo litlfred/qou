@@ -1,5 +1,6 @@
 ---
 # qou-1ngr
+$schema: bean/1.0.0
 title: Gluon stabiliser feasible set is restricted to L± without stating why
 status: completed
 type: task

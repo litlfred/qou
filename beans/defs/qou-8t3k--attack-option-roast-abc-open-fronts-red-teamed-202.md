@@ -1,5 +1,6 @@
 ---
 # qou-8t3k
+$schema: bean/1.0.0
 title: 'Attack-option roast: A/B/C open fronts red-teamed (2026-08-28)'
 status: completed
 type: task

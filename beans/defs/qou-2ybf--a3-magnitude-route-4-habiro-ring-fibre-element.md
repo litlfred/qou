@@ -1,5 +1,6 @@
 ---
 # qou-2ybf
+$schema: bean/1.0.0
 title: 'A=3 magnitude ROUTE 4: Habiro-ring fibre element'
 status: completed
 type: task

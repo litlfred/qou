@@ -1,5 +1,6 @@
 ---
 # qou-ur83
+$schema: bean/1.0.0
 title: Each content block gets its own page at its IRI, as a backup when the paper page fails to load
 status: completed
 type: task

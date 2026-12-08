@@ -1,5 +1,6 @@
 ---
 # qou-ct0m
+$schema: bean/1.0.0
 title: 'M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics'
 status: todo
 type: feature

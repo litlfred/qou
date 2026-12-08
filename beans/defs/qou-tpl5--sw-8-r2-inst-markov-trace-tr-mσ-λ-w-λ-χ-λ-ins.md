@@ -1,5 +1,6 @@
 ---
 # qou-tpl5
+$schema: bean/1.0.0
 title: 'SW-8 (=R2-inst): Markov trace + tr_M=Σ_λ w_λ χ_λ ⇒ instantiate HeckeWedderburnData for H_n(q)'
 status: completed
 type: task

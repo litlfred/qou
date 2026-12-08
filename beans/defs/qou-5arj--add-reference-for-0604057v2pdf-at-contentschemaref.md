@@ -1,5 +1,6 @@
 ---
 # qou-5arj
+$schema: bean/1.0.0
 title: Add reference for 0604057v2.pdf at content/schema/references.ts (new id, e.g. li-wang2006)
 status: completed
 type: task

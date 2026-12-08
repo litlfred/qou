@@ -1,5 +1,6 @@
 ---
 # qou-plb2
+$schema: bean/1.0.0
 title: lean-build-bg.sh anti-eviction guard is INERT in both directions on a trace-paired restore
 status: completed
 type: task

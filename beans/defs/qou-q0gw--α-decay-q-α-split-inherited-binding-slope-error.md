@@ -1,5 +1,6 @@
 ---
 # qou-q0gw
+$schema: bean/1.0.0
 title: 'α-decay Q_α: split inherited binding-slope error from α-specific (B_α, preformation)'
 status: todo
 type: task

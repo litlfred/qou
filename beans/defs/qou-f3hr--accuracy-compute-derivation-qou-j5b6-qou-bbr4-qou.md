@@ -1,5 +1,6 @@
 ---
 # qou-f3hr
+$schema: bean/1.0.0
 title: 'Accuracy compute & derivation (qou-j5b6, qou-bbr4, qou-tcl2/3): fix gg_scalar_per_step precision red, regenerate z_max=118 canonical-isotope shards, and wire derived T(T+1)+Coulomb composite beta/mass terms'
 status: completed
 type: task

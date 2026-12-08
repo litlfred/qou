@@ -1,5 +1,6 @@
 ---
 # qou-n93b
+$schema: bean/1.0.0
 title: 'Local Hamiltonian: is tr_M a sum of local projector terms that reproduces the per-generator volumes?'
 status: completed
 type: task

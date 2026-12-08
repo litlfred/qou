@@ -1,5 +1,6 @@
 ---
 # qou-mtrc
+$schema: bean/1.0.0
 title: 'Guess the q-difference recurrence in colour k of the nucleon colour towers; test q-Askey type'
 status: todo
 type: task

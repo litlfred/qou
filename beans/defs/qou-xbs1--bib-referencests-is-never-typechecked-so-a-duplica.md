@@ -1,5 +1,6 @@
 ---
 # qou-xbs1
+$schema: bean/1.0.0
 title: 'BIB: references.ts is never typechecked, so a duplicate object key silently clobbered a note'
 status: todo
 type: task

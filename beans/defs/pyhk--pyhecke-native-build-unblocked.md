@@ -1,5 +1,6 @@
 ---
 # pyhk
+$schema: bean/1.0.0
 title: pyhecke_native BUILDS in the web sandbox (≈42s) — q-deformed compute unblocked
 status: completed
 type: task

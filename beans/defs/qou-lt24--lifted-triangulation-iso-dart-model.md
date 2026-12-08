@@ -1,5 +1,6 @@
 ---
 # qou-lt24
+$schema: bean/1.0.0
 title: 'Prove BringLiftedTriangulation table isomorphic to deg3_icosahedral_surface; per-edge resistances via Kirchhoff thread'
 status: todo
 type: task

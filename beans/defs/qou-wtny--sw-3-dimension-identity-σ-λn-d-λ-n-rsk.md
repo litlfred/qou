@@ -1,5 +1,6 @@
 ---
 # qou-wtny
+$schema: bean/1.0.0
 title: 'SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK)'
 status: completed
 type: task

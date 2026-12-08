@@ -1,5 +1,6 @@
 ---
 # qou-9yt9
+$schema: bean/1.0.0
 title: 'A+C: land the ConfinementLevel refactor and the DressedParticle shadowing fix'
 status: completed
 type: task

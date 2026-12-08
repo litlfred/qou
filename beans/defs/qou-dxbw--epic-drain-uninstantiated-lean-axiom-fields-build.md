@@ -1,5 +1,6 @@
 ---
 # qou-dxbw
+$schema: bean/1.0.0
 title: 'EPIC: Drain Uninstantiated Lean Axiom-Fields & Build Missing Mathlib4 Infrastructure'
 status: todo
 type: epic

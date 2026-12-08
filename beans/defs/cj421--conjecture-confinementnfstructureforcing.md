@@ -1,5 +1,6 @@
 ---
 # cj421
+$schema: bean/1.0.0
 title: 'Conjecture carrier: ConfinementNfStructureForcing (ConfinementNfStructureForcing.lean) — §3b, framework/substrate §3b carrier'
 status: completed
 type: task

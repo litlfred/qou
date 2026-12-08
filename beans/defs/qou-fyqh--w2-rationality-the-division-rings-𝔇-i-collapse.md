@@ -1,5 +1,6 @@
 ---
 # qou-fyqh
+$schema: bean/1.0.0
 title: "W2: rationality — the division rings \U0001D507 i collapse to R (absolute irreducibility of Specht modules over char-0; Mathlib gives this only over alg-closed base)"
 status: completed
 type: task

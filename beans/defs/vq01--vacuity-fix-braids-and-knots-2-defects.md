@@ -1,5 +1,6 @@
 ---
 # vq01
+$schema: bean/1.0.0
 title: 'Vacuity fix: braids-and-knots (2 defects)'
 status: completed
 type: task

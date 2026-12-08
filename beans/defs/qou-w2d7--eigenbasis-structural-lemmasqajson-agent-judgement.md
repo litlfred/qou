@@ -1,5 +1,6 @@
 ---
 # qou-w2d7
+$schema: bean/1.0.0
 title: 'eigenbasis-structural-lemmas.qa.json: agent-judgement criteria (da-*, one-voice, q-usage, wall-side-correct) recorded needs-agent after the item-2 correction in PR #4826; supply verdicts'
 status: todo
 type: task

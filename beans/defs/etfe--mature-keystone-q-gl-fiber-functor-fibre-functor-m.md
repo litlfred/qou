@@ -1,5 +1,6 @@
 ---
 # etfe
+$schema: bean/1.0.0
 title: 'Mature keystone: q_gl_fiber_functor (fibre-functor mediation of q-Langlands)'
 status: completed
 type: task

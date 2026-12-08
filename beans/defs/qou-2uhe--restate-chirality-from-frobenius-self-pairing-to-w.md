@@ -1,5 +1,6 @@
 ---
 # qou-2uhe
+$schema: bean/1.0.0
 title: "Restate chirality-from-frobenius-self-pairing to what is proved"
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # 90jg
+$schema: bean/1.0.0
 title: Rewrite atom-knot-unique-proof to be strictly categorical
 status: completed
 type: task

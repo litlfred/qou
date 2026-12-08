@@ -1,5 +1,6 @@
 ---
 # qou-hbgk
+$schema: bean/1.0.0
 title: 'OPTION (needs owner spec): photon ''trivial knot representation vs unknot'' distinction — synonyms in standard knot theory; define intended operator-vs-curve distinction before any sweep-rename'
 status: completed
 type: task

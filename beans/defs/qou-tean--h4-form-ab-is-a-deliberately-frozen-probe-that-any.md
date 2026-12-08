@@ -1,5 +1,6 @@
 ---
 # qou-tean
+$schema: bean/1.0.0
 title: h4-form-AB is a deliberately frozen probe that any run silently overwrites
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-fb9y
+$schema: bean/1.0.0
 title: 'Corpus survey: HH/HKR/ch/K_0/trace/FM/Orlov/S^1/DG/na-Stokes/braided-rigid axioms: where each lives and what is assumed'
 status: completed
 type: task

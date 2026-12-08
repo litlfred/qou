@@ -1,5 +1,6 @@
 ---
 # bnyo
+$schema: bean/1.0.0
 title: 'Cache infra: add 4 Mathlib leaf oleans to lake-cache cone (5 cache-artifact files genuinely use them)'
 status: completed
 type: task

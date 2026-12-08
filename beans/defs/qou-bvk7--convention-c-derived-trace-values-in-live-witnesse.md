@@ -1,5 +1,6 @@
 ---
 # qou-bvk7
+$schema: bean/1.0.0
 title: Convention-C derived TRACE VALUES in live witnesses — invisible to both convention-C witness detectors
 status: todo
 type: task

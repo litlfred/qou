@@ -1,5 +1,6 @@
 ---
 # qou-z0bd
+$schema: bean/1.0.0
 title: 'A3: swing-difference gate — resolved-swing constraint as primary candidate-map filter (parent qou-82w7)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-e5jf
+$schema: bean/1.0.0
 title: 'BLOCKING: three inconsistent deuteron knot assignments block any Bloch-group magnitude'
 status: completed
 type: task

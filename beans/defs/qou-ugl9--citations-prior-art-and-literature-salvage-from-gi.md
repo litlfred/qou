@@ -1,5 +1,6 @@
 ---
 # qou-ugl9
+$schema: bean/1.0.0
 title: 'Citations: prior-art and literature salvage from gist 35e9fe5c'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-b86f
+$schema: bean/1.0.0
 title: 'Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R'
 status: scrapped
 type: epic

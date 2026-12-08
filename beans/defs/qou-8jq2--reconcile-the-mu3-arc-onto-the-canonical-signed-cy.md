@@ -1,5 +1,6 @@
 ---
 # qou-8jq2
+$schema: bean/1.0.0
 title: Reconcile the mu3 arc onto the canonical signed cyclic Markov trace (non-cyclic perblock vs tr_M)
 status: todo
 type: task

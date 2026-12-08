@@ -1,5 +1,6 @@
 ---
 # qou-zk51
+$schema: bean/1.0.0
 title: q0 gates are blind to witnesses that consume the anchor but record only derived numbers
 status: completed
 type: task

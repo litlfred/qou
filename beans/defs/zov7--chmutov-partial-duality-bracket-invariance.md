@@ -1,5 +1,6 @@
 ---
 # zov7
+$schema: bean/1.0.0
 title: 'Chmutov partial duality: state the correct invariant'
 status: todo
 type: task

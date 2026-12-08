@@ -1,5 +1,6 @@
 ---
 # qou-lsqk
+$schema: bean/1.0.0
 title: Add reference for MotivicPeriodsandP1minus3pointsv3.pdf at rem:transcendental-accounting
 status: completed
 type: task

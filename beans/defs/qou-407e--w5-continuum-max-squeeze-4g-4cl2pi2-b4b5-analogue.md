@@ -1,5 +1,6 @@
 ---
 # qou-407e
+$schema: bean/1.0.0
 title: 'W5: continuum max + squeeze -> 4G = 4*Cl2(pi/2) (B4/B5-analogue)'
 status: completed
 type: task

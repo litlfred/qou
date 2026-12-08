@@ -1,5 +1,6 @@
 ---
 # qou-8cwi
+$schema: bean/1.0.0
 title: 'PROVE(lean): Borel-Carathéodory inequality — Mathlib v4.24.0 gap, PI-5 prerequisite'
 status: completed
 type: task

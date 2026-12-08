@@ -1,5 +1,6 @@
 ---
 # qou-8tlx
+$schema: bean/1.0.0
 title: '[CONTENT C9] Bibliography and references migration (plan + stories B1-B6)'
 status: todo
 type: feature

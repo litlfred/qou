@@ -1,5 +1,6 @@
 ---
 # qou-bvo3
+$schema: bean/1.0.0
 title: Add disclosure — 20 bare projections that are NON-EXEMPT (live scanner defects)
 status: completed
 type: task

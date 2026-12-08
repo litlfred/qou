@@ -1,5 +1,6 @@
 ---
 # qou-mfdq
+$schema: bean/1.0.0
 title: 'The pole-to-cusp bijection: the .md clause is a cardinality mismatch, and the Lean named for it proves no bijection and no cusp'
 status: todo
 type: task

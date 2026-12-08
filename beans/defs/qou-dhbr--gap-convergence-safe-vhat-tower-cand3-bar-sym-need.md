@@ -1,5 +1,6 @@
 ---
 # qou-dhbr
+$schema: bean/1.0.0
 title: 'convergence_safe_vhat_tower: z_bar RESOLVED on main; only the cand3_bar_sym NAME is stale'
 status: completed
 type: task

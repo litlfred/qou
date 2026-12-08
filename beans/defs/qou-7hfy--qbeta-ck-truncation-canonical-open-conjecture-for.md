@@ -1,5 +1,6 @@
 ---
 # qou-7hfy
+$schema: bean/1.0.0
 title: 'qbeta-ck-truncation-canonical: Open conjecture for qbeta_ck_truncation_canonical_conjecture'
 status: scrapped
 type: task

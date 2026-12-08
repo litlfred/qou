@@ -1,5 +1,6 @@
 ---
 # qou-58rx
+$schema: bean/1.0.0
 title: 'SCOPE: axiom-discharged conjectures — 35 files total, 9+9 done, 17 remain (8 have consumers)'
 status: todo
 type: task

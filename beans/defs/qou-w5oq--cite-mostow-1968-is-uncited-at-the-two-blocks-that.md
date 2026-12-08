@@ -1,5 +1,6 @@
 ---
 # qou-w5oq
+$schema: bean/1.0.0
 title: 'CITE: Mostow 1968 is uncited at the two blocks that make it load-bearing — M — approach-to-exceptional-divisor, swampland-island-of-consistency'
 status: completed
 type: task

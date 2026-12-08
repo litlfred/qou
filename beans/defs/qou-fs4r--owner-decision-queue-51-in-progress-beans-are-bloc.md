@@ -1,5 +1,6 @@
 ---
 # qou-fs4r
+$schema: bean/1.0.0
 title: 'Owner-decision queue: 51 in-progress beans are blocked on a ruling, uncounted until now'
 status: todo
 type: task

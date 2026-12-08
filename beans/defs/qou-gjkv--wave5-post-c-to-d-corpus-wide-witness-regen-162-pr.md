@@ -1,5 +1,6 @@
 ---
 # qou-gjkv
+$schema: bean/1.0.0
 title: 'wave5: post-C-to-D corpus-wide witness regen (162 producers)'
 status: todo
 type: task

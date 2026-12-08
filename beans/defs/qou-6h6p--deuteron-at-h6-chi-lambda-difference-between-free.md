@@ -1,5 +1,6 @@
 ---
 # qou-6h6p
+$schema: bean/1.0.0
 title: 'Deuteron at H6: chi_lambda difference between free and bound (from #2485)'
 status: todo
 type: task

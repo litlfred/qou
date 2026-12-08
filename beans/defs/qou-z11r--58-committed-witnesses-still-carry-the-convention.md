@@ -1,5 +1,6 @@
 ---
 # qou-z11r
+$schema: bean/1.0.0
 title: 58 committed witnesses still carry the convention-C z value while source is migrated to D
 status: completed
 type: task

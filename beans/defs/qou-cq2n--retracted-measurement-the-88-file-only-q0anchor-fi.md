@@ -1,5 +1,6 @@
 ---
 # qou-cq2n
+$schema: bean/1.0.0
 title: 'RETRACTED measurement: the 88% file-only q0Anchor figure is an over-count'
 status: completed
 type: task

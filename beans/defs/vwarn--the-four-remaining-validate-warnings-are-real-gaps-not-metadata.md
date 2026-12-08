@@ -1,5 +1,6 @@
 ---
 # vwarn
+$schema: bean/1.0.0
 title: The 4 remaining validate warnings are content gaps, not metadata defects — and the tempting fix would manufacture vacuity
 status: completed
 type: task

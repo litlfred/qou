@@ -1,5 +1,6 @@
 ---
 # qou-y4c6
+$schema: bean/1.0.0
 title: Remark interpreting [garoufalidis-gu-marino2023peacock] at prop:stokes-dt-bps-bridge
 status: completed
 pr: 8435

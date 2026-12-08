@@ -1,5 +1,6 @@
 ---
 # qou-ti7p
+$schema: bean/1.0.0
 title: HeckeAlgebra class instances on H3A/H4A; retire the redundant InstanceH3/H4 carriers
 status: completed
 type: task

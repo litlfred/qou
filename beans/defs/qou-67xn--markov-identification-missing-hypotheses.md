@@ -1,5 +1,6 @@
 ---
 # qou-67xn
+$schema: bean/1.0.0
 title: markov identification missing hypotheses
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yh28
+$schema: bean/1.0.0
 title: 'GAP: pin τ_adj(5₂) adjoint Reidemeister torsion to 50 dps (NZ 1-loop / Tran closed form)'
 status: todo
 type: task

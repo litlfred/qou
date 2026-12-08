@@ -1,5 +1,6 @@
 ---
 # qou-snh8
+$schema: bean/1.0.0
 title: 'INFRA: lake-cache/qou paper-olean branch has ZERO SchurWeyl oleans — needs clean reseed'
 status: completed
 type: task

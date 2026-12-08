@@ -1,5 +1,6 @@
 ---
 # qou-hipg
+$schema: bean/1.0.0
 title: 'Tier A Compute 3: Add Route 2 Per-Nucleon Sector Characters, GPMT t_D, and Section 7-9 Borromean Checks to qbeta_utils.py & np_two_term_qed_mup_tension_probe.py'
 status: completed
 type: task

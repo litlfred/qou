@@ -1,5 +1,6 @@
 ---
 # qou-ha6c
+$schema: bean/1.0.0
 title: 'GAP: m_u, m_d — only m_d − m_u is extractable (δ_QCD = Δ_pn + E_EM); E_EM is gating object 4-B (m_s/m_c, m_b/m_t split out 2026-09-03)'
 status: todo
 type: task

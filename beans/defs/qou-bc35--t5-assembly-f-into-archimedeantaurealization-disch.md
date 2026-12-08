@@ -1,5 +1,6 @@
 ---
 # qou-bc35
+$schema: bean/1.0.0
 title: 'T5 assembly: F into ArchimedeanTauRealization -> discharge; state residual identification (F = framework tau) honestly'
 status: completed
 type: task

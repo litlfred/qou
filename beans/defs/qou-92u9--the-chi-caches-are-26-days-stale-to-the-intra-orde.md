@@ -1,5 +1,6 @@
 ---
 # qou-92u9
+$schema: bean/1.0.0
 title: The chi caches are 26 days stale to the intra-ordering change, and it refutes the O3' atom-independence result
 status: completed
 type: task

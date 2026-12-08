@@ -1,5 +1,6 @@
 ---
 # qou-xt5l
+$schema: bean/1.0.0
 title: 'Integral floats (X.0) are not precision loss: split them out of the float64 ratchet into a separate integer-field gate with a declared registry'
 status: completed
 type: task

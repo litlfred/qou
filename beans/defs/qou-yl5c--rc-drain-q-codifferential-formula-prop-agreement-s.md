@@ -1,5 +1,6 @@
 ---
 # qou-yl5c
+$schema: bean/1.0.0
 title: 'RC drain: q-codifferential-formula-prop (agreement stale)'
 status: in-progress
 type: task

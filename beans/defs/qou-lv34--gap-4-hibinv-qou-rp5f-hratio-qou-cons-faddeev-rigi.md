@@ -1,5 +1,6 @@
 ---
 # qou-lv34
+$schema: bean/1.0.0
 title: 'GAP-4: hibinv (qou-rp5f) + hratio (qou-cons) Faddeev rigidity — the only honest route to A_omega=3, now correctly labelled conditional (parent qou-xu6t)'
 status: todo
 type: task

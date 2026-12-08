@@ -1,5 +1,6 @@
 ---
 # qou-o43i
+$schema: bean/1.0.0
 title: 'qou-brng: the Pauli-lock closure has ZERO instantiation sites — its equal-scalars hypothesis is not a corpus claim a D9 witness could settle'
 status: completed
 type: task

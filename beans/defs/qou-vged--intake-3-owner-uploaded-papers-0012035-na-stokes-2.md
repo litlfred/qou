@@ -1,5 +1,6 @@
 ---
 # qou-vged
+$schema: bean/1.0.0
 title: 'intake: 3 owner-uploaded papers (0012035 NA-Stokes, 2509.02354 q-dilog holonomy, phys-rep09 Magnus) — source material for A/B'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0r4e
+$schema: bean/1.0.0
 title: 'Verify #5761''s 18 axiom-guard entries by proof term — build the 30-module cone'
 status: completed
 type: task

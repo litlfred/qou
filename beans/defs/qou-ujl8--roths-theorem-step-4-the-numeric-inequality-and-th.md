@@ -1,5 +1,6 @@
 ---
 # qou-ujl8
+$schema: bean/1.0.0
 title: 'Roth''s theorem step 4: the numeric inequality and the shared parameter record'
 status: completed
 type: task

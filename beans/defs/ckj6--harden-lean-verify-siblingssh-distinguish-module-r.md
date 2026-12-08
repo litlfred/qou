@@ -1,5 +1,6 @@
 ---
 # ckj6
+$schema: bean/1.0.0
 title: 'Harden lean-verify-siblings.sh: distinguish ''module removed from Mathlib'' (FAIL) from ''olean outside cache cone'' (neutral-skip) — this class was masked as neutral-skip'
 status: completed
 type: task

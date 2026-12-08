@@ -1,5 +1,6 @@
 ---
 # qou-ftmf
+$schema: bean/1.0.0
 title: 'WIRE: discharge StandardYoungTableau.numSYT_mul_hookProduct via GNW numSYTenum_mul_prodHooks + numSYT=numSYTenum∘rowLens (numSYTenum_eq_numStandardYoungTableaux + ofRowLens_to_rowLens_eq_self, numSYT=numStandardYoungTableaux rfl) + the hookProduct=prodHooks core + sz(rowLens)=card'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gyz2
+$schema: bean/1.0.0
 title: Fix Lean build failure in QOU.MassTheory.SU2SpinChannelTrace
 status: completed
 type: task

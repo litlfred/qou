@@ -1,5 +1,6 @@
 ---
 # qou-f64j
+$schema: bean/1.0.0
 title: DONE — the diagnosis was WRONG. Complex literals were already covered; CALL ARGUMENTS were not, and the guard reported CLEAN on seven of them
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # csae
+$schema: bean/1.0.0
 title: 'Census of S5xC2-invariant medial links on the Bring map'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-sn59
+$schema: bean/1.0.0
 title: 'Cable-shift law for non-positive words: the deficit lives in the multi-dimensional channels'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-m2b0
+$schema: bean/1.0.0
 title: 'RC drain: q-heat-equation-unique (agreement stale)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3xjy
+$schema: bean/1.0.0
 title: 'F1: full first-principles S(n)=Σ_λ dim_q(λ) Lean formalization — HLF-unlocked (606c6749bb); upgrade CyclotomicBoundaryKeystone from hardcoded D(n) to genuine q-involution tail. MINE, foreground, non-dup.'
 status: todo
 type: task

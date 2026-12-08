@@ -1,5 +1,6 @@
 ---
 # qou-wlaf
+$schema: bean/1.0.0
 title: 'STALE: gram-norm-binding-probe.witness.json on main fails its own cross-check assertion by 7 orders of magnitude'
 status: completed
 type: task

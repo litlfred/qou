@@ -1,5 +1,6 @@
 ---
 # qou-nmpr
+$schema: bean/1.0.0
 title: 'GAP (qou-ylot mirror): Delta_lambda DT-moduli — target under-determines it; concentration obstruction open'
 status: todo
 type: task

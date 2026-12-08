@@ -1,5 +1,6 @@
 ---
 # 0voz
+$schema: bean/1.0.0
 title: 'λ_A: migrate ~64 production scripts off vol_density_borromean → vol_density_per_block'
 status: completed
 type: task

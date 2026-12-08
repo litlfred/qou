@@ -1,5 +1,6 @@
 ---
 # qou-k41e
+$schema: bean/1.0.0
 title: 'Settle conj:one-sided-vertex-normalisation: A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ev3a
+$schema: bean/1.0.0
 title: 'D2: converse at v=n-1 — each of the three shapes achieves hookLen = n-1 at its stated cell'
 status: completed
 type: task

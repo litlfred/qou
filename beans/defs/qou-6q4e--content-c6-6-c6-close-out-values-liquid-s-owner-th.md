@@ -1,5 +1,6 @@
 ---
 # qou-6q4e
+$schema: bean/1.0.0
 title: '[CONTENT C6] Close out values → Liquid'
 status: todo
 type: feature

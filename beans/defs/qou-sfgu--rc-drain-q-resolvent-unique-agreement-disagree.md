@@ -1,5 +1,6 @@
 ---
 # qou-sfgu
+$schema: bean/1.0.0
 title: 'RC drain: q-resolvent-unique (agreement disagree)'
 status: in-progress
 type: task

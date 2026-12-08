@@ -1,5 +1,6 @@
 ---
 # msc1
+$schema: bean/1.0.0
 title: mis-aimed citations, a phantom attribution, and a weight-family collision in the Phi_q pair
 status: completed
 type: task

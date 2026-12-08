@@ -1,5 +1,6 @@
 ---
 # qou-a2d7
+$schema: bean/1.0.0
 title: 'Assess: is prop:qou-is-ccc real math or definitional restatement'
 status: completed
 type: task

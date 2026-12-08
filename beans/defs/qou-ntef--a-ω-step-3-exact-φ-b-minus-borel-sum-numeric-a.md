@@ -1,5 +1,6 @@
 ---
 # qou-ntef
+$schema: bean/1.0.0
 title: 'A_ω step 3: exact Φ_b minus Borel sum — numeric A_ω residual'
 status: scrapped
 type: task

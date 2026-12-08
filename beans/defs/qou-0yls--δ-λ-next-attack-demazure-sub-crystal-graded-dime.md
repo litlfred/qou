@@ -1,5 +1,6 @@
 ---
 # qou-0yls
+$schema: bean/1.0.0
 title: 'Δ_λ next attack: Demazure sub-crystal graded dimension (damped [A]_q! resonance state)'
 status: completed
 type: task

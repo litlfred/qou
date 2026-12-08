@@ -1,5 +1,6 @@
 ---
 # qou-zv2l
+$schema: bean/1.0.0
 title: 'GAP: canonical-ordering-dof witness is genuinely self-stale on scriptHash (producer re-run needed)'
 status: completed
 type: task

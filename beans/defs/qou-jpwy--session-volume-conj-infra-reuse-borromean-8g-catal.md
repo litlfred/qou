@@ -1,5 +1,6 @@
 ---
 # qou-jpwy
+$schema: bean/1.0.0
 title: 'Session: volume-conj infra reuse — Borromean 8G, Catalan bounds, 7xvy note'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-i0sr
+$schema: bean/1.0.0
 title: 'GAP WALL-3 lower bound: dH(z-axis) ≥ |log(b/a)| (FTC lower bound)'
 status: completed
 type: task

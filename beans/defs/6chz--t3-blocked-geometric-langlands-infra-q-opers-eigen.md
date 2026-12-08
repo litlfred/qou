@@ -1,5 +1,6 @@
 ---
 # 6chz
+$schema: bean/1.0.0
 title: 'T3 [BLOCKED]: geometric-Langlands infra (q-opers, eigensheaves, LocSys, Bun_G) → q-GL family'
 status: draft
 type: task

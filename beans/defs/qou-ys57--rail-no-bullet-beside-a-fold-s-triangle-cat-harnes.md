@@ -1,5 +1,6 @@
 ---
 # qou-ys57
+$schema: bean/1.0.0
 title: 'Rail: no bullet beside a fold''s triangle (cat-harness-tools)'
 status: completed
 type: task

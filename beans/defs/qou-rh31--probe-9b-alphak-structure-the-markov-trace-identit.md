@@ -1,5 +1,6 @@
 ---
 # qou-rh31
+$schema: bean/1.0.0
 title: 'probe_9b_alphak_structure: the Markov trace identity is broken at BOTH pins — stale witness, import-cone drift'
 status: completed
 type: task

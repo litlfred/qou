@@ -1,5 +1,6 @@
 ---
 # qou-30on
+$schema: bean/1.0.0
 title: Rename 'Yekutieli obstruction κn' -> 'obstruction κn'
 status: completed
 type: task

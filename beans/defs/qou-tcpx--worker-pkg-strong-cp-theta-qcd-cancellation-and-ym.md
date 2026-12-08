@@ -1,5 +1,6 @@
 ---
 # qou-tcpx
+$schema: bean/1.0.0
 title: 'SM/Eightfold Worker Pkg 5 (Q-Gap-11): Strong-CP theta_QCD=0 via 3x3 Singlet Writhe Cancellation & Multiscale Yang-Mills Freeze-Out'
 status: todo
 type: feature

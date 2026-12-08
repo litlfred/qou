@@ -1,5 +1,6 @@
 ---
 # qou-xufp
+$schema: bean/1.0.0
 title: 'GAP W2: extract principal symbol of D_q at ramified pole (Ramis-Sauloy-Zhang local q-difference classification)'
 status: todo
 type: task

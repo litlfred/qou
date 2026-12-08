@@ -1,5 +1,6 @@
 ---
 # qou-a8rj
+$schema: bean/1.0.0
 title: 'Intake: library/arxiv-1108.5286v3/1108.5286v3.pdf (Solleveld, Hochschild homology of affine Hecke algebras) — references.ts entry + sm-uploads-style registry row + targeted read: which trace functionals on H(R,q) exist (HH0), relevance to per-pair EM trace channel + Markov trace uniqueness'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ew8h
+$schema: bean/1.0.0
 title: 'predicted-spectra: fix 7 narrative/Lean disagreements'
 status: in-progress
 type: task

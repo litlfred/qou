@@ -1,5 +1,6 @@
 ---
 # qou-avtq
+$schema: bean/1.0.0
 title: 'MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)'
 status: in-progress
 type: epic

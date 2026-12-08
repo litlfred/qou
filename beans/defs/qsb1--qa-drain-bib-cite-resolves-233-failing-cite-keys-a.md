@@ -1,5 +1,6 @@
 ---
 # qsb1
+$schema: bean/1.0.0
 title: 'QA drain: bib-cite-resolves — 233 failing cite keys across 233 blocks'
 status: completed
 type: task

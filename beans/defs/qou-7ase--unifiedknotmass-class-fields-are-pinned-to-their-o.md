@@ -1,5 +1,6 @@
 ---
 # qou-7ase
+$schema: bean/1.0.0
 title: UnifiedKnotMass class fields are pinned to their own zero stubs
 status: completed
 type: task

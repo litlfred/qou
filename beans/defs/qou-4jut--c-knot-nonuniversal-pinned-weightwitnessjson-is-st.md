@@ -1,5 +1,6 @@
 ---
 # qou-4jut
+$schema: bean/1.0.0
 title: 'c-knot-nonuniversal-pinned-weight.witness.json is STALE at HEAD: re-running moves spread_factor 2.83 -> 59.1 and 4He C_knot 9.31 -> 290.01; scriptHash fcc009c4ce2802cd != sha256(HEAD script) 32fdfcc3ed1c4342'
 status: completed
 type: task

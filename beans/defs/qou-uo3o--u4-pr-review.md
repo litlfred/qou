@@ -1,5 +1,6 @@
 ---
 # qou-uo3o
+$schema: bean/1.0.0
 title: 'U4: PR + review'
 status: completed
 type: task

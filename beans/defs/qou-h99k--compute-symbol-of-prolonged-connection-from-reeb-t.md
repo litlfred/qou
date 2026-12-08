@@ -1,5 +1,6 @@
 ---
 # qou-h99k
+$schema: bean/1.0.0
 title: Evaluate alien derivative Δ_ω on Reeb-twisted jet filtration (na-Stokes)
 status: completed
 type: task

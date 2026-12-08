@@ -1,5 +1,6 @@
 ---
 # qou-50vf
+$schema: bean/1.0.0
 title: Cross-check Vassiliev fourTermSubmodule encoding vs Bar-Natan 1995 §3
 status: completed
 type: task

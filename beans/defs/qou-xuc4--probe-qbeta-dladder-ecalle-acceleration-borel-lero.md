@@ -1,5 +1,6 @@
 ---
 # qou-xuc4
+$schema: bean/1.0.0
 title: 'Probe: qbeta_dladder_ecalle_acceleration (Borel-Leroy + q-Borel + parity-split, estimator gate)'
 status: scrapped
 type: task

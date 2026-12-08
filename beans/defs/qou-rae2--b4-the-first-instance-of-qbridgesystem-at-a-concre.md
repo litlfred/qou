@@ -1,5 +1,6 @@
 ---
 # qou-rae2
+$schema: bean/1.0.0
 title: 'B4: THE FIRST INSTANCE of QBridgeSystem at a concrete object'
 status: scrapped
 type: task

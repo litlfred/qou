@@ -1,5 +1,6 @@
 ---
 # qou-pvu4
+$schema: bean/1.0.0
 title: 'GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)'
 status: todo
 type: task

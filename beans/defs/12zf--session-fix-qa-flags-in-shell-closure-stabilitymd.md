@@ -1,5 +1,6 @@
 ---
 # 12zf
+$schema: bean/1.0.0
 title: 'Session: Fix QA flags in shell-closure-stability.md'
 status: completed
 type: epic

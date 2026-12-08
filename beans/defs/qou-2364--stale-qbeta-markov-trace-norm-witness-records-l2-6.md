@@ -1,5 +1,6 @@
 ---
 # qou-2364
+$schema: bean/1.0.0
 title: 'STALE: qbeta-markov-trace-norm witness records L2 6.85e-14 but HEAD''s script gives 3.48e-09 — 50000x, and scriptHash differs'
 status: completed
 type: task

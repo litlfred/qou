@@ -1,5 +1,6 @@
 ---
 # qou-oots
+$schema: bean/1.0.0
 title: 'Phi_k weight family is unjustified: dim_q^2 misuses a quantum dimension where f^lambda*dim_q (Molien, Lean-proved exactly normalized) or y_lambda (Markov, canonical Frobenius pairing) may belong'
 status: todo
 type: task

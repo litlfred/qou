@@ -1,5 +1,6 @@
 ---
 # qou-qw7w
+$schema: bean/1.0.0
 title: 'Session: A1<->d_k correspondence — is the saddle 2-loop A1 the loop invariant kappa_1 (exponent) or a prefactor? Decides role (i)/(ii)'
 status: completed
 type: task

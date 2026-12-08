@@ -1,5 +1,6 @@
 ---
 # qou-e86p
+$schema: bean/1.0.0
 title: 'B3.3: left-Riemann-sum error bound |Σ h(qᵏ)(qᵏ−qᵏ⁺¹) − ∫_{qⁿ}^1 h| ≤ (1−q)(h(1)−h(qⁿ)) ≤ (1−q)(−log(1−x)) via monotonicity telescoping'
 status: completed
 type: task

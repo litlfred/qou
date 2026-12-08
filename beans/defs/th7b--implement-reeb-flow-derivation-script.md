@@ -1,5 +1,6 @@
 ---
 # th7b
+$schema: bean/1.0.0
 title: Implement Reeb-flow derivation script
 status: completed
 type: task

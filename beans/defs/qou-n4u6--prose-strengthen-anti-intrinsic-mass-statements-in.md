@@ -1,5 +1,6 @@
 ---
 # qou-n4u6
+$schema: bean/1.0.0
 title: 'Prose: strengthen anti-intrinsic-mass statements in mass-from-generators.md and mass-geometric-drag.md'
 status: todo
 type: task

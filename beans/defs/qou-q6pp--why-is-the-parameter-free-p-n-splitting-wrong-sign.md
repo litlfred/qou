@@ -1,5 +1,6 @@
 ---
 # qou-q6pp
+$schema: bean/1.0.0
 title: Why is the parameter-free p-n splitting wrong-signed? (and was my own test even valid)
 status: todo
 type: task

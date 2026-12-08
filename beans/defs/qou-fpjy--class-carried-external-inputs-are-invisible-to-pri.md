@@ -1,5 +1,6 @@
 ---
 # qou-fpjy
+$schema: bean/1.0.0
 title: 'Class-carried external inputs are invisible to #print axioms and the vacuity audit'
 status: todo
 type: task

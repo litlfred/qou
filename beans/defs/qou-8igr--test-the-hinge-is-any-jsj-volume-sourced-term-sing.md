@@ -1,5 +1,6 @@
 ---
 # qou-8igr
+$schema: bean/1.0.0
 title: 'Test the hinge: is any JSJ-volume-sourced term single-signed in B'
 status: completed
 type: task

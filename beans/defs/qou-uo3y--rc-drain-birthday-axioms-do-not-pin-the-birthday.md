@@ -1,5 +1,6 @@
 ---
 # qou-uo3y
+$schema: bean/1.0.0
 title: 'RC drain: birthday-axioms-do-not-pin-the-birthday (agreement)'
 status: in-progress
 type: task

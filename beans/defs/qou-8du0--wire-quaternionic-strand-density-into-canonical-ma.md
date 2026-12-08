@@ -1,5 +1,6 @@
 ---
 # qou-8du0
+$schema: bean/1.0.0
 title: Wire Quaternionic Strand Density into canonical_mass.py
 status: todo
 type: task

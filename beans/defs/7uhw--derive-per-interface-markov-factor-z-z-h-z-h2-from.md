@@ -1,5 +1,6 @@
 ---
 # 7uhw
+$schema: bean/1.0.0
 title: Derive per-interface Markov factor (z, z-h, z-h/2) from categorical action
 status: completed
 type: task

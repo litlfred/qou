@@ -1,5 +1,6 @@
 ---
 # qou-j6f9
+$schema: bean/1.0.0
 title: GAP HeckeCoset top-generator bubble reduction (spanning half dim H_n = n!)
 status: completed
 type: task

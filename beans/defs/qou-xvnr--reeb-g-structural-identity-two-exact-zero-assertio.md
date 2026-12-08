@@ -1,5 +1,6 @@
 ---
 # qou-xvnr
+$schema: bean/1.0.0
 title: 'reeb_g_structural_identity: two exact-zero assertions carry tolerance=None'
 status: completed
 type: task

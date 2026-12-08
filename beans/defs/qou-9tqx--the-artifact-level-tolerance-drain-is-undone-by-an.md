@@ -1,5 +1,6 @@
 ---
 # qou-9tqx
+$schema: bean/1.0.0
 title: The artifact-level tolerance drain is undone by any producer re-run — 26 of 33 producers hand-build
 status: completed
 type: task

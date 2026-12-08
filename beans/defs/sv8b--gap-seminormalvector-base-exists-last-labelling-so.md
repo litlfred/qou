@@ -1,5 +1,6 @@
 ---
 # sv8b
+$schema: bean/1.0.0
 title: 'GAP: seminormalVector_base_exists — the last labelling sorry (brick-5 OV)'
 status: completed
 type: task

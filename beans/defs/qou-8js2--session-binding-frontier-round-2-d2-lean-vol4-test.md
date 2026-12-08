@@ -1,5 +1,6 @@
 ---
 # qou-8js2
+$schema: bean/1.0.0
 title: 'Session: binding frontier round 2 (D2-Lean, Vol4 test, kappa-EM, theta-lambda)'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-zwax
+$schema: bean/1.0.0
 title: 'q-zero-stokes-region-identification.lean: encode 3 :True class fields'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4wjm
+$schema: bean/1.0.0
 title: 'Conjecture carrier: conj:gauge-hecke-realization (no instance of GaugeHeckeRealization)'
 status: todo
 type: task

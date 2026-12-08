@@ -1,5 +1,6 @@
 ---
 # qou-ntb2
+$schema: bean/1.0.0
 title: 'INGEST: archive (tar/zip) contents manifest as L1 KG nodes'
 status: completed
 type: task

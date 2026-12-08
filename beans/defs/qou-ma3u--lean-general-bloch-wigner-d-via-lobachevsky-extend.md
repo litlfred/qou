@@ -1,5 +1,6 @@
 ---
 # qou-ma3u
+$schema: bean/1.0.0
 title: 'Lean: general Bloch-Wigner D via Lobachevsky — extends the unit-circle filler, reaches 5_2'
 status: completed
 type: task

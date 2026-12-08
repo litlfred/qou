@@ -1,5 +1,6 @@
 ---
 # qou-wxey
+$schema: bean/1.0.0
 title: 'N6 [Z=0..118 Valley of Stability, Magic Numbers & Drip-Line Sweep]: 80-dps Isobar & Demand Audit Across 1 <= A <= 238 via O(A^2) Simplicial + Transfer-Matrix Groebner-Shirshov'
 status: completed
 type: task

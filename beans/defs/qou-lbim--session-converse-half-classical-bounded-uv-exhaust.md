@@ -1,5 +1,6 @@
 ---
 # qou-lbim
+$schema: bean/1.0.0
 title: 'Session: converse half — classical-bounded + UV-exhaustion ⇒ surreal-finite (wall → single hypothesis)'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-2583
+$schema: bean/1.0.0
 title: 'GAP: witten1988 is the wrong Witten 1988 — the 3d-gravity bridge paper is uncited'
 status: completed
 type: task

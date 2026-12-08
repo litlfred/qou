@@ -1,5 +1,6 @@
 ---
 # qou-0fxk
+$schema: bean/1.0.0
 title: 'qou-5vhf step 2: component count decides the q-adic order of a cross term — the n=4 pair is order 0 (component-changing), the Brunnian/Borromean words are order 4 (component-preserving)'
 status: completed
 type: task

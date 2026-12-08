@@ -1,5 +1,6 @@
 ---
 # qou-asp5
+$schema: bean/1.0.0
 title: 'Compute: BCS ASEP q-moments E[Q^{kN}] vs the tower Li2 / q-Pochhammer objects (direction 4, open)'
 status: todo
 type: task

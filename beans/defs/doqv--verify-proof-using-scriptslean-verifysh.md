@@ -1,5 +1,6 @@
 ---
 # doqv
+$schema: bean/1.0.0
 title: Verify proof using scripts/lean-verify.sh
 status: completed
 type: task

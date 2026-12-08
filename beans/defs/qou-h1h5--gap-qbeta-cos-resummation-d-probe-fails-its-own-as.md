@@ -1,5 +1,6 @@
 ---
 # qou-h1h5
+$schema: bean/1.0.0
 title: 'GAP: qbeta_cos_resummation_d_probe fails its own assertion after refresh'
 status: completed
 type: task

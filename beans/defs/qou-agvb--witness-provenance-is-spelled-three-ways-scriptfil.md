@@ -1,5 +1,6 @@
 ---
 # qou-agvb
+$schema: bean/1.0.0
 title: Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field
 status: todo
 type: task

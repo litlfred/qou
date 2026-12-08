@@ -1,5 +1,6 @@
 ---
 # qou-myk3
+$schema: bean/1.0.0
 title: 'Corpus audits rglob into .claude/worktrees: 40 of 41 scanners lack the exclusion; counts inflate ~2x when an agent worktree exists'
 status: completed
 type: bug

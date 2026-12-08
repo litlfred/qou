@@ -1,5 +1,6 @@
 ---
 # qou-do3a
+$schema: bean/1.0.0
 title: 'Fresh-look: uploaded-paper attack vectors on mass/binding gaps + q-diff order 2vs3 finding'
 status: completed
 type: task

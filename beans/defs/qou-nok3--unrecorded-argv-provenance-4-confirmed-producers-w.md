@@ -1,5 +1,6 @@
 ---
 # qou-nok3
+$schema: bean/1.0.0
 title: 'Unrecorded argv provenance: 4 confirmed producers whose flag changes the payload'
 status: completed
 type: task

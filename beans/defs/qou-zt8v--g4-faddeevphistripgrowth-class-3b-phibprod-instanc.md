@@ -1,5 +1,6 @@
 ---
 # qou-zt8v
+$schema: bean/1.0.0
 title: 'G4: FaddeevPhiStripGrowth class (§3b) + phiBProd instance from G3'
 status: completed
 type: task

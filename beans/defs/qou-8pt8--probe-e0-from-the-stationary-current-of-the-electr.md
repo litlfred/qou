@@ -1,5 +1,6 @@
 ---
 # qou-8pt8
+$schema: bean/1.0.0
 title: 'Probe: E0 from the stationary current of the electron word (Markov lens R1)'
 status: todo
 type: task

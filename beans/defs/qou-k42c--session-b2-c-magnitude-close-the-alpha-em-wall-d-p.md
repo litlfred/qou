@@ -1,5 +1,6 @@
 ---
 # qou-k42c
+$schema: bean/1.0.0
 title: 'Session: B2 |c| magnitude — close the alpha_EM wall (D primary, C try, E check; A/B backups)'
 status: scrapped
 type: epic

@@ -1,5 +1,6 @@
 ---
 # b9cj
+$schema: bean/1.0.0
 title: 'Open conjectures (formal mathematics)'
 status: in-progress
 type: milestone

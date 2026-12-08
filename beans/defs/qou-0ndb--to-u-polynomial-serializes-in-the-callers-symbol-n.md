@@ -1,5 +1,6 @@
 ---
 # qou-0ndb
+$schema: bean/1.0.0
 title: to_u_polynomial serializes in the CALLER's symbol name — two copies disagree (u vs check_q), 3 consumers broke
 status: completed
 type: bug

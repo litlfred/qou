@@ -1,5 +1,6 @@
 ---
 # qou-usft
+$schema: bean/1.0.0
 title: 'Light-nucleus regime: derive the Coulomb radius AND density shape from binding + q-CLT, not r0*A^(1/3)'
 status: todo
 type: task

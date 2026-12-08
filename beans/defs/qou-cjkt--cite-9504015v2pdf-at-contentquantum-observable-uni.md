@@ -1,5 +1,6 @@
 ---
 # qou-cjkt
+$schema: bean/1.0.0
 title: Cite 9504015v2.pdf at folio/quantum-observable-universe/lean/QOU/BraidKnot/KeystoneRTSurgeryCon…
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-30to
+$schema: bean/1.0.0
 title: "Reclassify operator-valued-combiner-convergence as a conjecture with its telescoping corollary"
 status: todo
 type: task

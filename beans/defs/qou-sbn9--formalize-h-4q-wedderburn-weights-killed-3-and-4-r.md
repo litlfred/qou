@@ -1,5 +1,6 @@
 ---
 # qou-sbn9
+$schema: bean/1.0.0
 title: Formalize H_4(q) Wedderburn Weights, Killed 3- and 4-Row GPMT Modified Quantum Dimensions d_D(S^{(2,1,1)}) & d_D(S^{(1^4)}), and Per-Partition A=4 Cumulant Weighting
 status: completed
 type: task

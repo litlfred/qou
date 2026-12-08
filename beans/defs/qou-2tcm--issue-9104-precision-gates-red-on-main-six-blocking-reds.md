@@ -1,5 +1,6 @@
 ---
 # qou-2tcm
+$schema: bean/1.0.0
 title: 'Issue #9104: Precision gates red on main: six blocking reds (q0 flip/drift, q0 refill, dps, reference-literal, value-copy)'
 status: in-progress
 type: task

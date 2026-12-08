@@ -1,5 +1,6 @@
 ---
 # qou-ulrx
+$schema: bean/1.0.0
 title: 'vndn-A3 (parent qou-vndn): Schur-trace bridge — Markov trace Gram nondegeneracy <-> semisimplicity at ranks 2,3 (trM exists on main)'
 status: completed
 type: task

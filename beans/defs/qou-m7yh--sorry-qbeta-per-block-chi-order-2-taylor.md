@@ -1,5 +1,6 @@
 ---
 # qou-m7yh
+$schema: bean/1.0.0
 title: 'Sorry: qbeta_per_block_chi order-2 Taylor'
 status: scrapped
 type: task

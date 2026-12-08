@@ -1,5 +1,6 @@
 ---
 # qou-7ue5
+$schema: bean/1.0.0
 title: homflypt_2strand returns the v -> v^-1 MIRROR of this module's own reference — owner convention call
 status: completed
 type: task

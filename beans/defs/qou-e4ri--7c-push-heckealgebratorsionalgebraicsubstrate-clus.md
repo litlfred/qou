@@ -1,5 +1,6 @@
 ---
 # qou-e4ri
+$schema: bean/1.0.0
 title: '§7c push: HeckeAlgebra/Torsion/AlgebraicSubstrate cluster (JonesMarkovWenzl, YekutieliTriple, quantum_dilogarithm, QVonMangoldtFunction, QChebyshevFunction, WedderburnBlockDecomposition) to generic R'
 status: todo
 type: task

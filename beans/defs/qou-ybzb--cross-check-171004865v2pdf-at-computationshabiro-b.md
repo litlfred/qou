@@ -1,5 +1,6 @@
 ---
 # qou-ybzb
+$schema: bean/1.0.0
 title: Cross-check 1710.04865v2.pdf at computations/habiro_borromean_colored_jones.py
 status: todo
 type: task

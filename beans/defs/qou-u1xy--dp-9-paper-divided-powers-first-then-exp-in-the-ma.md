@@ -1,5 +1,6 @@
 ---
 # qou-u1xy
+$schema: bean/1.0.0
 title: 'DP-9 Paper: divided powers first, then exp(), in the main paper'
 status: completed
 type: task

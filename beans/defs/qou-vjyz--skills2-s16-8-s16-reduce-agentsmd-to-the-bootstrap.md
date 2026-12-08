@@ -1,5 +1,6 @@
 ---
 # qou-vjyz
+$schema: bean/1.0.0
 title: '[SKILLS2 S16] Reduce AGENTS.md to the bootstrap pointer (≤150 lines, outline in §1)'
 status: todo
 type: feature

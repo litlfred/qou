@@ -1,5 +1,6 @@
 ---
 # qou-ejb9
+$schema: bean/1.0.0
 title: 'W6: covariance-kernel phase 3 — tilted-limit-shape LD bound for T3<=0'
 status: completed
 type: task

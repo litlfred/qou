@@ -1,5 +1,6 @@
 ---
 # vdy0
+$schema: bean/1.0.0
 title: Leonard-pair overlap theorem (eigencolumn = orthogonal polynomial column) sorry-free + ChannelLeonardDuality conjecture class
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2eum
+$schema: bean/1.0.0
 title: 'M6 [Mathlib4 Infra]: Siegel Upper Half-Space H_g, Theta Characteristics, Bring''s Curve S₅ & X₀(15) Period Isogeny'
 status: todo
 type: feature

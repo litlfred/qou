@@ -1,5 +1,6 @@
 ---
 # qou-xz6t
+$schema: bean/1.0.0
 title: 'Session: §7c stalled-claim takeover (qou-mtcx) + cluster triage + FR split — PR #5113'
 status: completed
 type: epic

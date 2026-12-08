@@ -1,5 +1,6 @@
 ---
 # qou-gzs0
+$schema: bean/1.0.0
 title: 'Downstream: can the ribbon axioms close mass/binding derivation gaps'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2fof
+$schema: bean/1.0.0
 title: 'Issue #7942: Instantiate (or narrow / refute) the three α_em Lean classes: ArchimedeanLimit, BlochSuslinUniqueness, BringZeroModeBlochClass'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-q64u
+$schema: bean/1.0.0
 title: Lean-formalize the Milnor = leading-Vassiliev bridge (Habegger–Masbaum 2000; Bar-Natan 1995; Meilhan–Yasuhara)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0ml9
+$schema: bean/1.0.0
 title: 'Phase 3 route 4: RSK increasing-subsequence combinatorial interpretation of χ^sh(w)(3-cyc)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-phlk
+$schema: bean/1.0.0
 title: 'DEFECT: prop:algebraic-gns-embedding claims faithfulness on H_inf(q); its proof gives H_inf/rad'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-7ukw
+$schema: bean/1.0.0
 title: 'q-NS T7: Yekutieli obstruction-level ↔ Sobolev regularity (n*=⌊s⌋+1) — sharpen Bridge B2'
 status: completed
 type: task

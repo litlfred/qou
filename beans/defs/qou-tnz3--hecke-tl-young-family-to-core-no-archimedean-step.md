@@ -1,5 +1,6 @@
 ---
 # qou-tnz3
+$schema: bean/1.0.0
 title: 'Hecke / TL / Young family to Core (no archimedean step)'
 status: todo
 type: task

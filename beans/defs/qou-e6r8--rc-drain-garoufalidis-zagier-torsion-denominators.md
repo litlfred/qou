@@ -1,5 +1,6 @@
 ---
 # qou-e6r8
+$schema: bean/1.0.0
 title: 'RC drain: garoufalidis-zagier-torsion-denominators (agreement)'
 status: in-progress
 type: task

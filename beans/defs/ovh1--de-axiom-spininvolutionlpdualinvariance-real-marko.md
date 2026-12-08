@@ -1,5 +1,6 @@
 ---
 # ovh1
+$schema: bean/1.0.0
 title: de-axiom SpinInvolutionLPDualInvariance — real Markov trace + bar-involution
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9v7t
+$schema: bean/1.0.0
 title: 'A=3 mirror splitting is Coulomb: the chirality 10-24x range was that leaking in'
 status: completed
 type: task

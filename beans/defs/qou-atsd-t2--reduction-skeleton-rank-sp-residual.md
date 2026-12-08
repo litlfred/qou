@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t2
+$schema: bean/1.0.0
 title: 'T2: reduction skeleton — compose [G<=Sp(V)]+[rank Sp(2m)=m]+[dim V=2] => Subsingleton S; wire to rankOne_of_chain_of_bridge; rank-Sp = single named residual (no instance)'
 status: completed
 type: task

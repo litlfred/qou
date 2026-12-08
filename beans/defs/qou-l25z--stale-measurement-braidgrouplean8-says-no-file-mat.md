@@ -1,5 +1,6 @@
 ---
 # qou-l25z
+$schema: bean/1.0.0
 title: 'STALE MEASUREMENT: BraidGroup.lean:8 says no file matches *braid* in Mathlib — four do (braided monoidal categories); verdict correct, evidence wrong'
 status: completed
 type: task

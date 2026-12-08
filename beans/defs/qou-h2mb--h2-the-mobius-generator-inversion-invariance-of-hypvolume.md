@@ -1,5 +1,6 @@
 ---
 # qou-h2mb
+$schema: bean/1.0.0
 title: 'H2 (Möbius): inversion invariance of hypVolume — the last generator, with the Jacobian already derived'
 status: completed
 type: task

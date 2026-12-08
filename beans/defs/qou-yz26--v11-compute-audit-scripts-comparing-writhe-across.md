@@ -1,5 +1,6 @@
 ---
 # qou-yz26
+$schema: bean/1.0.0
 title: 'V11: compute audit -- scripts comparing writhe ACROSS tower levels'
 status: completed
 type: task

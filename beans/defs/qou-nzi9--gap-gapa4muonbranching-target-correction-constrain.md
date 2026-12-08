@@ -1,5 +1,6 @@
 ---
 # qou-nzi9
+$schema: bean/1.0.0
 title: 'GAP: GapA4MuonBranching target_correction_constraint needs exact Wedderburn E_{3,2} polynomial evaluation to close the 210 ppb muon correction'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bn8e
+$schema: bean/1.0.0
 title: 'GAP: intra-nucleon EM self-energy E_EM is not derived — the pion sets the length scale but not the magnitude'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-79wa
+$schema: bean/1.0.0
 title: 'Bar symmetry does not pin the averaging weight: it admits the family q^-k/[2]_{q^k}, and the corpus assumes k=0'
 status: completed
 type: task

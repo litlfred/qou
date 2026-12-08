@@ -1,5 +1,6 @@
 ---
 # qou-jaqj
+$schema: bean/1.0.0
 title: 'Drain result-completeness: molecular-construction'
 status: in-progress
 type: task

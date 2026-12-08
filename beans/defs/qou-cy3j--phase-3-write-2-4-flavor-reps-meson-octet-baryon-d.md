@@ -1,5 +1,6 @@
 ---
 # qou-cy3j
+$schema: bean/1.0.0
 title: 'Phase 3: Write §2-§4 (flavor reps, meson octet, baryon decuplet)'
 status: completed
 type: task

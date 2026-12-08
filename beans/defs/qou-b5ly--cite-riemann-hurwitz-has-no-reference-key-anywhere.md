@@ -1,5 +1,6 @@
 ---
 # qou-b5ly
+$schema: bean/1.0.0
 title: 'CITE: Riemann-Hurwitz has no reference key anywhere in references.ts — M — brings-is-qou-verification.md:15 (no cites at all), CoveringDegreeRamification.lean:88-91'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-j3m4
+$schema: bean/1.0.0
 title: '37 unknown-field warnings triaged: one chapter contradiction, five lost author notes'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # b9sp
+$schema: bean/1.0.0
 title: Specht/S_n brick program (foundational, MULTI-SESSION) — unlock axiomatized Wedderburn facts
 status: completed
 type: task

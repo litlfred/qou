@@ -1,5 +1,6 @@
 ---
 # qou-ifhs
+$schema: bean/1.0.0
 title: 'Settle conj:hbar-derivative-reading: The hbar-derivative of the stripped log-mass reads as Vol over hbar squared'
 status: todo
 type: task

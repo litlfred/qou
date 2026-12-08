@@ -1,5 +1,6 @@
 ---
 # qou-v6so
+$schema: bean/1.0.0
 title: 'WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness'
 status: todo
 type: feature

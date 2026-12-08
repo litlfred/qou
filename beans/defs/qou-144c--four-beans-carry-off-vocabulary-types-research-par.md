@@ -1,5 +1,6 @@
 ---
 # qou-144c
+$schema: bean/1.0.0
 title: 'Four beans carry off-vocabulary types: research, parent, child'
 status: completed
 type: bug

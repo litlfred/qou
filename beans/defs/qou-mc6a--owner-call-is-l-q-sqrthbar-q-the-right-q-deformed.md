@@ -1,5 +1,6 @@
 ---
 # qou-mc6a
+$schema: bean/1.0.0
 title: 'OWNER CALL: is L_q = sqrt(hbar_q) the right q-deformed filament length? It fixes the whole E_0 tower factor'
 status: todo
 type: task

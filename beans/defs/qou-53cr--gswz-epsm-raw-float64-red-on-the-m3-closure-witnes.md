@@ -1,5 +1,6 @@
 ---
 # qou-53cr
+$schema: bean/1.0.0
 title: 'gswz-epsm: raw-float64 red on the m3 closure witness (wall-clock timing)'
 status: completed
 type: task

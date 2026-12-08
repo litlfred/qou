@@ -1,5 +1,6 @@
 ---
 # qou-sv7h
+$schema: bean/1.0.0
 title: 'Binding compute cannot scale: sparse path unreachable, zero Rust, float64 straddle'
 status: todo
 type: task

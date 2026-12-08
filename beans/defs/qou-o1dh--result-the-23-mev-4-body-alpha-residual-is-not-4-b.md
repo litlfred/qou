@@ -1,5 +1,6 @@
 ---
 # qou-o1dh
+$schema: bean/1.0.0
 title: 'RESULT: the "23 MeV 4-body alpha-residual" is not 4-body -- 3-body dominates 3.05x'
 status: completed
 type: task

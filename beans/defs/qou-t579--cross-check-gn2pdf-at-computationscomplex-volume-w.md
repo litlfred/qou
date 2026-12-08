@@ -1,5 +1,6 @@
 ---
 # qou-t579
+$schema: bean/1.0.0
 title: Cross-check gn2.pdf at computations/complex_volume_witness.py
 status: completed
 pr: 8397

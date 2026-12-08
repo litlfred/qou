@@ -1,5 +1,6 @@
 ---
 # qou-5gai
+$schema: bean/1.0.0
 title: Hyperbolic-volume theory Mathlib infra (tiered H1-H5) — the T2 blocker
 status: todo
 type: feature

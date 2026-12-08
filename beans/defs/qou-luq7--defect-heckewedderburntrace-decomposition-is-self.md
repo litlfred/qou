@@ -1,5 +1,6 @@
 ---
 # qou-luq7
+$schema: bean/1.0.0
 title: 'DEFECT: Hecke/Wedderburn.trace_decomposition is SELF-ASSUMING -- tr_M = sum y_lambda chi_lambda is a class FIELD, and the class has no instance'
 status: completed
 type: task

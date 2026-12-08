@@ -1,5 +1,6 @@
 ---
 # dsm1
+$schema: bean/1.0.0
 title: 'GAP: docstring-claims-a-sorry queue — DRAINED (13 → 1, and that 1 is a known FP)'
 status: completed
 type: task

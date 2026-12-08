@@ -1,5 +1,6 @@
 ---
 # qou-1cgk
+$schema: bean/1.0.0
 title: 'Infra: isolated Liouville / elliptic-boundedness lemma — doubly-periodic entire ⇒ constant (vr3q residual)'
 status: completed
 type: task

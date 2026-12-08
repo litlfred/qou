@@ -1,5 +1,6 @@
 ---
 # qou-cwl4
+$schema: bean/1.0.0
 title: 'RC drain: photon-vertex-sl2 (agreement unreviewed)'
 status: in-progress
 type: task

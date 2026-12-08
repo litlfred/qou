@@ -1,5 +1,6 @@
 ---
 # qou-lg05
+$schema: bean/1.0.0
 title: 'LG-5: Mass Analysis (mass-theory) Part B Semantic Lean Upgrades (54 blocks, m*-z*)'
 status: open
 type: task

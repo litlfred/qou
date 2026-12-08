@@ -1,5 +1,6 @@
 ---
 # qou-mcty
+$schema: bean/1.0.0
 title: Add reference for s40687-023-00400-3.pdf at computations/probes/borromean_nz_adjoint_torsion.py
 status: completed
 type: task

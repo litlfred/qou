@@ -1,5 +1,6 @@
 ---
 # qou-fq4y
+$schema: bean/1.0.0
 title: 'RC drain: substrate-parameter-unique (agreement stale)'
 status: in-progress
 type: task

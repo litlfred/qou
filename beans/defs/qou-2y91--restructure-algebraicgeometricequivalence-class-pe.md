@@ -1,5 +1,6 @@
 ---
 # qou-2y91
+$schema: bean/1.0.0
 title: Restructure AlgebraicGeometricEquivalence class per 3b-cond rule 5 (hypotheses in, conclusion derived)
 status: completed
 type: task

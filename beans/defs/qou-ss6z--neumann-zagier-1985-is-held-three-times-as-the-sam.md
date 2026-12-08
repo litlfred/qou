@@ -1,5 +1,6 @@
 ---
 # qou-ss6z
+$schema: bean/1.0.0
 title: 'Neumann-Zagier 1985 is held three times as the SAME 4-page tail (pp. 22-26, chars_total 5437): re-ingest 1-s20-0040938385900047-main with the full text so the volume formula, gluing equations and symplectic structure are greppable'
 status: scrapped
 type: task

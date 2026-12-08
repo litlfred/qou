@@ -1,5 +1,6 @@
 ---
 # qou-yz74
+$schema: bean/1.0.0
 title: 'PROVE(lean): SpechtClassification.lean — 2 cited sorries [cited james1984representation,sagan2001]'
 status: completed
 type: task

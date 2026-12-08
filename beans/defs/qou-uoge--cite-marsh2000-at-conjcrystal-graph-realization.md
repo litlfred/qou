@@ -1,5 +1,6 @@
 ---
 # qou-uoge
+$schema: bean/1.0.0
 title: Cite [marsh2000] at conj:crystal-graph-realization
 status: completed
 pr: 8412

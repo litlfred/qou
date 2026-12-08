@@ -1,5 +1,6 @@
 ---
 # qou-krtl
+$schema: bean/1.0.0
 title: Cite [garoufalidis-le-2011] at qou:QOU.Knot.FigureEightVolume.borromeanKashaev
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # cjo1
+$schema: bean/1.0.0
 title: 'Test hypothesis: two AJ saddles emit c_2=-1 (bar-odd) and c_2=-8 (bar-even) [may not match — honest]'
 status: completed
 type: task

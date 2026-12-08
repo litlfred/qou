@@ -1,5 +1,6 @@
 ---
 # qou-pvaz
+$schema: bean/1.0.0
 title: 'Issue #9154: Ingest two helon/preon papers into the library (Bilson-Thompson–Hackett–Kauffman 2009; Chester–Arsiwalla–Kauffman 2025)'
 status: completed
 type: task

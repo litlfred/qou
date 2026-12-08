@@ -1,5 +1,6 @@
 ---
 # qou-v6wz
+$schema: bean/1.0.0
 title: 'qbeta-ck-basis-constrained-pslq goes RED on re-run: c3 moves by 972, and the witness is stamped q0-independent while carrying q0_canonical'
 status: completed
 type: bug

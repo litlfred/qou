@@ -1,5 +1,6 @@
 ---
 # qou-crbo
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): complexified-cartan-modular-double-hitchin (Bring''s surface)'
 status: todo
 type: task

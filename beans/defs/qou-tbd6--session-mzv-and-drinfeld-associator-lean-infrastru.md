@@ -1,5 +1,6 @@
 ---
 # qou-tbd6
+$schema: bean/1.0.0
 title: 'Session: MZV and Drinfeld associator Lean infrastructure (2026-11-29)'
 status: completed
 type: epic

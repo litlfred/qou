@@ -1,5 +1,6 @@
 ---
 # qou-vva9
+$schema: bean/1.0.0
 title: Remark-interpreting queue (P5.CITE)
 status: todo
 type: feature

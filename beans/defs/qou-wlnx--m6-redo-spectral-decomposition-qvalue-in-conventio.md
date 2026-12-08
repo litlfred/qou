@@ -1,5 +1,6 @@
 ---
 # qou-wlnx
+$schema: bean/1.0.0
 title: 'M6: redo spectral-decomposition-qvalue in convention D'
 status: todo
 type: task

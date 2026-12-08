@@ -1,5 +1,6 @@
 ---
 # qou-dx7g
+$schema: bean/1.0.0
 title: 'GAP: axiom-field scanner cited by qou-dxbw is missing from the repo'
 status: completed
 type: task

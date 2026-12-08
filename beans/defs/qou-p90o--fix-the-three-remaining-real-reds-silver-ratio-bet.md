@@ -1,5 +1,6 @@
 ---
 # qou-p90o
+$schema: bean/1.0.0
 title: 'fix the three remaining real reds: silver_ratio_beta_decay_null (qou-4a7a), qz-bicompletion (zPochhammer undefined), spin-involution-lp-dual-invariance (qou-0xrn)'
 status: completed
 type: task

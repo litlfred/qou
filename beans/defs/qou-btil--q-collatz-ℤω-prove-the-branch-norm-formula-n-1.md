@@ -1,5 +1,6 @@
 ---
 # qou-btil
+$schema: bean/1.0.0
 title: 'q-Collatz ℤ[ω]: prove the branch-norm formula N = 1 + 6k + 12k²'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # mvcc
+$schema: bean/1.0.0
 title: Read QA feedback and markdown content
 status: completed
 type: task

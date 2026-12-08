@@ -1,5 +1,6 @@
 ---
 # qou-v2ef
+$schema: bean/1.0.0
 title: 'Issues-Cluster-5: Light Nuclei (A=2..4), Coulomb Unit, Markov Cross-Term & Many-Body Binding (7 Open GitHub Issues)'
 status: completed
 type: task

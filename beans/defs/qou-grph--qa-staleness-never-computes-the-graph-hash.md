@@ -1,5 +1,6 @@
 ---
 # qou-grph
+$schema: bean/1.0.0
 title: qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction
 status: in-progress
 type: task

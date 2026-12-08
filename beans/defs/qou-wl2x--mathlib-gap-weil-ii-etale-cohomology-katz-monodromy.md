@@ -1,5 +1,6 @@
 ---
 # qou-wl2x
+$schema: bean/1.0.0
 title: 'MATHLIB GAP: Deligne Weil II + étale cohomology (needed for Katz monodromy / Kowalski independence)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3bq6
+$schema: bean/1.0.0
 title: 'GAP: d_from_scratch emits 3 raw float64 fields — latent, newly visible now the producer can run'
 status: completed
 type: task

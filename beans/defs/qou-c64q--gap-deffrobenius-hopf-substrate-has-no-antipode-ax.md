@@ -1,5 +1,6 @@
 ---
 # qou-c64q
+$schema: bean/1.0.0
 title: 'GAP: def:frobenius-hopf-substrate has NO antipode axiom -- S is free data, so S^2 = id is independent (owner decision)'
 status: todo
 type: task

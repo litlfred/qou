@@ -1,5 +1,6 @@
 ---
 # qou-zymu
+$schema: bean/1.0.0
 title: Re-run the 507 li_2_q-reachable witness producers after the max_k truncation fix
 status: todo
 type: task

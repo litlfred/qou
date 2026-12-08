@@ -1,5 +1,6 @@
 ---
 # qou-k3te
+$schema: bean/1.0.0
 title: 'MISLABEL: two rows in gb-filtration-jet-order-reader name knots their braid words do not close to'
 status: completed
 type: task

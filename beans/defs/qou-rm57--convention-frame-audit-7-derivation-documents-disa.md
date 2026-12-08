@@ -1,5 +1,6 @@
 ---
 # qou-rm57
+$schema: bean/1.0.0
 title: 'Convention-frame audit: 7 derivation documents disagree with canon and do not say why'
 status: completed
 type: task

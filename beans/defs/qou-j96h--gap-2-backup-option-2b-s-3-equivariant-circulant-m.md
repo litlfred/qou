@@ -1,5 +1,6 @@
 ---
 # qou-j96h
+$schema: bean/1.0.0
 title: 'Gap 2 Backup (Option 2B): S_3-equivariant circulant mass matrix (algebraic Koide trace-to-norm test) on projGen3'
 status: completed
 type: task

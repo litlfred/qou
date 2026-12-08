@@ -1,5 +1,6 @@
 ---
 # qou-ywsk
+$schema: bean/1.0.0
 title: 'Phase 4: Move brings-surface blocks to eightfold-way'
 status: todo
 type: task

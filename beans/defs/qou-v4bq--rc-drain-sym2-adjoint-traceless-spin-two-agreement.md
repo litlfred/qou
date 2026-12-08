@@ -1,5 +1,6 @@
 ---
 # qou-v4bq
+$schema: bean/1.0.0
 title: 'RC drain: sym2-adjoint-traceless-spin-two (agreement unreviewed)'
 status: in-progress
 type: task

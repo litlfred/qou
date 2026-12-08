@@ -1,5 +1,6 @@
 ---
 # qou-qbe9x
+$schema: bean/1.0.0
 title: 'Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined'
 status: todo
 type: task

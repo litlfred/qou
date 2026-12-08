@@ -1,5 +1,6 @@
 ---
 # qou-sbd4
+$schema: bean/1.0.0
 title: "Restate confinement-nf-partial-proof over the actual operator-selection LP"
 status: completed
 type: task

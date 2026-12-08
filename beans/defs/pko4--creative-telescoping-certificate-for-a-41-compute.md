@@ -1,5 +1,6 @@
 ---
 # pko4
+$schema: bean/1.0.0
 title: Creative-telescoping certificate for A_41 (compute the certificate; Lean proof = follow-on)
 status: completed
 type: task

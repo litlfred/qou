@@ -1,5 +1,6 @@
 ---
 # qou-hcas
+$schema: bean/1.0.0
 title: drop y_eq_self_conjugate — the Wenzl-bridge class field, refuted 2026-09-02, dropped on owner ruling A
 status: completed
 type: task

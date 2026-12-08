@@ -1,5 +1,6 @@
 ---
 # qou-tq6j
+$schema: bean/1.0.0
 title: 'Selection rule: photon labels on two faces of a q-tetrahedron fix the admissible labels on the other two'
 status: todo
 type: task

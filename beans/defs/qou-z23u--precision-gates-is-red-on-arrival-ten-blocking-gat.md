@@ -1,5 +1,6 @@
 ---
 # qou-z23u
+$schema: bean/1.0.0
 title: 'precision-gates is red on arrival: ten blocking gates, all inherited debt'
 status: completed
 type: task

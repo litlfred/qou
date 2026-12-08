@@ -1,5 +1,6 @@
 ---
 # qou-q5pf
+$schema: bean/1.0.0
 title: 'Second laundering surface: pasted decimal literals in high-dps files (153 candidate files, defect rate UNMEASURED)'
 status: todo
 type: task

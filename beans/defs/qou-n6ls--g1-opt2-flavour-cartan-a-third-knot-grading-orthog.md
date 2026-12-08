@@ -1,5 +1,6 @@
 ---
 # qou-n6ls
+$schema: bean/1.0.0
 title: 'G1-opt2 (flavour Cartan): a third knot grading orthogonal to (n,T3) = the strangeness/charm axis; mirror of the T3=sign(writhe) derivation (#4618).'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-d8gq
+$schema: bean/1.0.0
 title: 'NO-FLOAT64: seminormal matrices were f64 BY ALLOCATION — np.zeros() truncated every mpf entry'
 status: completed
 type: bug

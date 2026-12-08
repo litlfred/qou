@@ -1,5 +1,6 @@
 ---
 # qou-4uhn
+$schema: bean/1.0.0
 title: 'Derivation-grade: RT shadow-world 1-loop propagator normalization on genus-4 -> 1/(pi dim H1)'
 status: todo
 type: task

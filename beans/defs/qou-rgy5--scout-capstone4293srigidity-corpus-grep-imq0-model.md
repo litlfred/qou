@@ -1,5 +1,6 @@
 ---
 # qou-rgy5
+$schema: bean/1.0.0
 title: 'Scout capstone/#4293/SRigidity + corpus-grep Im(q0) models'
 status: completed
 type: task

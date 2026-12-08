@@ -1,5 +1,6 @@
 ---
 # qou-e5dy
+$schema: bean/1.0.0
 title: 'EPIC: where Newton''s constant enters QOU, and the gravitational-coupling routes A–E (2026-11-29)'
 status: in-progress
 type: epic

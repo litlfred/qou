@@ -1,5 +1,6 @@
 ---
 # qou-9d51
+$schema: bean/1.0.0
 title: 'Session: continue timed-out work on copilot/eight-fold'
 status: completed
 type: task

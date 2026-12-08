@@ -1,5 +1,6 @@
 ---
 # qou-rhfy
+$schema: bean/1.0.0
 title: 'V10: corpus edits -- blocks asserting writhe-derived link invariance'
 status: completed
 type: task

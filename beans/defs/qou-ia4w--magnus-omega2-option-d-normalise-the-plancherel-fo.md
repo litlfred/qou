@@ -1,5 +1,6 @@
 ---
 # qou-ia4w
+$schema: bean/1.0.0
 title: 'Magnus Omega2 option D: normalise the Plancherel form to tr(1)=1'
 status: scrapped
 type: task

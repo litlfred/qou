@@ -1,5 +1,6 @@
 ---
 # qou-kg76
+$schema: bean/1.0.0
 title: Add reference for [braden-disney-hogg-2022] at content/schema/references.ts
 status: completed
 type: task

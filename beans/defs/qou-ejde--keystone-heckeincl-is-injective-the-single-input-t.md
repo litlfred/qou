@@ -1,5 +1,6 @@
 ---
 # qou-ejde
+$schema: bean/1.0.0
 title: 'KEYSTONE: heckeIncl is injective -- the single input to the colimit bridge (route mapped, all pieces sorry-free on main)'
 status: completed
 type: task

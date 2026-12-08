@@ -1,5 +1,6 @@
 ---
 # qou-93hu
+$schema: bean/1.0.0
 title: 'Conjecture carrier: CriticalExponent — fabricated trivial-zero instance, asserts nothing'
 status: completed
 type: task

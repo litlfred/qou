@@ -1,5 +1,6 @@
 ---
 # qou-mame
+$schema: bean/1.0.0
 title: 'Close the Lobachevsky-Catalan axiom: lobachevsky(pi/4) = catalan_G/2 via QOU.Knot.clausen_eq_series'
 status: completed
 type: task

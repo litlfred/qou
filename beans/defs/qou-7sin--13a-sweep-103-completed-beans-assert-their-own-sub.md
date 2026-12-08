@@ -1,5 +1,6 @@
 ---
 # qou-7sin
+$schema: bean/1.0.0
 title: '13a sweep: 103 completed beans assert their own subject is still open (candidates, NOT a violation count)'
 status: todo
 type: task

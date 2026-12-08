@@ -1,5 +1,6 @@
 ---
 # qou-2whe
+$schema: bean/1.0.0
 title: 'GAP: hardcoded-q0-literal audit is blind to bare floats and to the canonical pin itself'
 status: todo
 type: task

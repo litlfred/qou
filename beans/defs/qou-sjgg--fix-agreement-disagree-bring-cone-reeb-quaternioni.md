@@ -1,5 +1,6 @@
 ---
 # qou-sjgg
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): bring-cone-reeb-quaternionic-twist (Bring''s surface)'
 status: todo
 type: task

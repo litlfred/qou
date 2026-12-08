@@ -1,5 +1,6 @@
 ---
 # qou-ploj
+$schema: bean/1.0.0
 title: 'add_assertion(name, X, X): 9 witness assertions compare a value to itself and can never fail'
 status: scrapped
 type: task

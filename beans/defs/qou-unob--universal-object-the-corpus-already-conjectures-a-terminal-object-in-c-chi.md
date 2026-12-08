@@ -1,5 +1,6 @@
 ---
 # qou-unob
+$schema: bean/1.0.0
 title: 'Universal object: the corpus already conjectures a terminal object in C_chi (Bring at chi = -6) — different category from the Ptolemy groupoid'
 status: todo
 type: task

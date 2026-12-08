@@ -1,5 +1,6 @@
 ---
 # qou-hkgd
+$schema: bean/1.0.0
 title: Formalize Octonionic Colour SU(3) Le-Stable 1+3 Splitting (C + C^3) & 6D Colour Triplet Restriction
 status: completed
 type: task

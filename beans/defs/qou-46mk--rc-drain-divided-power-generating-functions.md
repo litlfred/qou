@@ -1,5 +1,6 @@
 ---
 # qou-46mk
+$schema: bean/1.0.0
 title: 'RC drain: divided-power-generating-functions (agreement)'
 status: in-progress
 type: task

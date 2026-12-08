@@ -1,5 +1,6 @@
 ---
 # qou-icx5
+$schema: bean/1.0.0
 title: Dilog Part-B cusp cancellation — reg_n(x;q) -> Li2(x)-pi^2/3 (uniform iπ-tower + linear-pole)
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-jopk
+$schema: bean/1.0.0
 title: 'ROUTE A: the 2=2+0 coproduct split - does bowtie_K ACT on the depth-2 volume stratum?'
 status: completed
 type: task

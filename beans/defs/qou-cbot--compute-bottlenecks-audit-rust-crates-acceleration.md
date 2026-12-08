@@ -1,5 +1,6 @@
 ---
 # qou-cbot
+$schema: bean/1.0.0
 title: "Compute bottlenecks audit & Rust crates/* acceleration map: profile slow Python producers/sweeps across computations/ and map exact crates/* targets"
 status: completed
 type: task

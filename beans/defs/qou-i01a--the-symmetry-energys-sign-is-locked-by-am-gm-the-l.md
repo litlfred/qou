@@ -1,5 +1,6 @@
 ---
 # qou-i01a
+$schema: bean/1.0.0
 title: 'The symmetry energy''s sign is locked by AM-GM: the log-sum wants a geometric mean and the construction delivers an arithmetic one'
 status: completed
 type: task

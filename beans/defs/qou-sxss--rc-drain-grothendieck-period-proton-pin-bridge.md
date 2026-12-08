@@ -1,5 +1,6 @@
 ---
 # qou-sxss
+$schema: bean/1.0.0
 title: 'RC drain: grothendieck-period-proton-pin-bridge (agreement)'
 status: in-progress
 type: task

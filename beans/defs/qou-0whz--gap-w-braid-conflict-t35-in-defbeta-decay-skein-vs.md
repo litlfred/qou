@@ -1,5 +1,6 @@
 ---
 # qou-0whz
+$schema: bean/1.0.0
 title: 'GAP: W braid conflict — T(3,5) in def:beta-decay-skein vs T(2,4)=σ₁⁴ in weak-spectral-completeness'
 status: todo
 type: task

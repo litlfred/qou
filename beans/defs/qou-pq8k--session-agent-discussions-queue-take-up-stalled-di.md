@@ -1,5 +1,6 @@
 ---
 # qou-pq8k
+$schema: bean/1.0.0
 title: 'Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)'
 status: completed
 type: epic

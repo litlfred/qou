@@ -1,5 +1,6 @@
 ---
 # qou-gl33
+$schema: bean/1.0.0
 title: 'G3.3: highest-weight spaces HW_μ = V_μ ∩ ⋂_i ker E_i (the d=2 Wmod); ρ(H) acts on them'
 status: todo
 type: task

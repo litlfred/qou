@@ -1,5 +1,6 @@
 ---
 # qou-4q7e
+$schema: bean/1.0.0
 title: 'Agent-voiced block titles (QA Q1): 12 to rename'
 status: completed
 type: task

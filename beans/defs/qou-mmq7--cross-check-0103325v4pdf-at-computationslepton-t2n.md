@@ -1,5 +1,6 @@
 ---
 # qou-mmq7
+$schema: bean/1.0.0
 title: Cross-check 0103325v4.pdf at computations/lepton_t2n_torus_tower.py
 status: completed
 pr: 8380

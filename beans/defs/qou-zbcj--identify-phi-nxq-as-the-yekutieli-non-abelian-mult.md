@@ -1,5 +1,6 @@
 ---
 # qou-zbcj
+$schema: bean/1.0.0
 title: 'Identify Phi_n(x;q) as the Yekutieli non-abelian multiplicative integral of the C-connection; verify refinement order = iterated (rho then q). Resolves MQ1: path-ordered exponential forbids the joint limit.'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vn6h
+$schema: bean/1.0.0
 title: 'A ≥ 6: the trace''s dominant block is two-row — typed Ursell decomposition of its log-weight on ⁶Li/⁷Li (qou-brng remainder after qou-m8f3)'
 status: completed
 type: task

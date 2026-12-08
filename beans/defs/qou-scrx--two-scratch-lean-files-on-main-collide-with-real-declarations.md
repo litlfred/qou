@@ -1,5 +1,6 @@
 ---
 # qou-scrx
+$schema: bean/1.0.0
 title: Two scratch_*.lean files on main duplicate real declarations — 6 collisions, 0 importers
 status: scrapped
 type: task

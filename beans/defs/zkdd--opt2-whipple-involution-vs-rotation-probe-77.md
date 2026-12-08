@@ -1,5 +1,6 @@
 ---
 # zkdd
+$schema: bean/1.0.0
 title: 'Opt2: Whipple involution vs rotation probe (7/7)'
 status: completed
 type: task

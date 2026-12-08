@@ -1,5 +1,6 @@
 ---
 # qou-zm9b
+$schema: bean/1.0.0
 title: 'Prove or refute: clean integer-u ladder iff kernel is bar-even (Q_beta)'
 status: todo
 type: task

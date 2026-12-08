@@ -1,5 +1,6 @@
 ---
 # qou-29hy
+$schema: bean/1.0.0
 title: 'law-of-sines Lean module has no lean.ref: QOU.Knot.IdealTetLawOfSines uncited corpus-wide'
 status: completed
 type: task

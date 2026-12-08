@@ -1,5 +1,6 @@
 ---
 # qou-fkmt
+$schema: bean/1.0.0
 title: Cite [riera-rodriguez-1992] at QOU.BraidKnot.TrBIntegerTracePrune
 status: completed
 type: task

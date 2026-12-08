@@ -1,5 +1,6 @@
 ---
 # qou-t0rf
+$schema: bean/1.0.0
 title: 'float64 entry point: whitehead_c_sigma_torsion.py reads shapes via mp.mpc(complex(s)) — capped at ~16 digits despite dps=40'
 status: completed
 type: task

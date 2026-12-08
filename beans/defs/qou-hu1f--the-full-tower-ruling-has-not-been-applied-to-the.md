@@ -1,5 +1,6 @@
 ---
 # qou-hu1f
+$schema: bean/1.0.0
 title: The full-tower ruling has not been applied to the mass/binding surface, where H_3 is the whole object
 status: completed
 pr: 8295

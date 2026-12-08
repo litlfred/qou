@@ -1,5 +1,6 @@
 ---
 # qou-wgyz
+$schema: bean/1.0.0
 title: 'SF10: complex-amplitude (Sabra) phase probe — does phase decorrelation help or hurt the per-amplitude modulus bounds? (epic qou-a3n3)'
 status: completed
 type: task

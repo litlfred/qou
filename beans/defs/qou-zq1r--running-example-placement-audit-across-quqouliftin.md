@@ -1,5 +1,6 @@
 ---
 # qou-zq1r
+$schema: bean/1.0.0
 title: Running-example placement audit across QU/QOU/lifting chapters
 status: completed
 type: task

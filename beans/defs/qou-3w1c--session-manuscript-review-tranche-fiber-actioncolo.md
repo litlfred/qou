@@ -1,5 +1,6 @@
 ---
 # qou-3w1c
+$schema: bean/1.0.0
 title: 'Session: manuscript-review tranche — fiber-action→color-tube wiring + C-involution + q0 probe'
 status: scrapped
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-yslf
+$schema: bean/1.0.0
 title: 'GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap'
 status: completed
 type: task

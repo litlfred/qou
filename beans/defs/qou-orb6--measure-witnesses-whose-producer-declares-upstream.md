@@ -1,5 +1,6 @@
 ---
 # qou-orb6
+$schema: bean/1.0.0
 title: 'MEASURE: witnesses whose producer declares upstreams but that record no edge are invisible to witness_dependency_drift'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-c3kt
+$schema: bean/1.0.0
 title: 'Colour-singlet framing phase for multi-baryon singlets (A,A,A): fix R-matrix normalisation κ and strand twist t separately'
 status: completed
 type: task

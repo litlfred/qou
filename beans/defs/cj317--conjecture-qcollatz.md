@@ -1,5 +1,6 @@
 ---
 # cj317
+$schema: bean/1.0.0
 title: 'Conjecture carrier: QCollatz (QCollatz.lean) — §3b, famous-open (aspirational §3b encoding)'
 status: todo
 type: task

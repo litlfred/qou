@@ -1,5 +1,6 @@
 ---
 # qou-8d98
+$schema: bean/1.0.0
 title: 'RC drain: jackson-q-bessel-contiguity-recurrence (agreement stale)'
 status: in-progress
 type: task

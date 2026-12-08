@@ -1,5 +1,6 @@
 ---
 # qou-1rgm
+$schema: bean/1.0.0
 title: Cite squier-burau-unitary-1984.pdf at folio/quantum-observable-universe/information-theory/q-ga…
 status: completed
 type: task

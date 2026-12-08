@@ -1,5 +1,6 @@
 ---
 # qou-ffwk
+$schema: bean/1.0.0
 title: 'GAP: 10 conjecture carriers use a trivially-inhabited ''residual = 0'' placeholder'
 status: todo
 type: task

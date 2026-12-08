@@ -1,5 +1,6 @@
 ---
 # qou-cjf3
+$schema: bean/1.0.0
 title: Add reference for 1204.4824v2.pdf at prop:sw-period-residue-sum
 status: completed
 type: task

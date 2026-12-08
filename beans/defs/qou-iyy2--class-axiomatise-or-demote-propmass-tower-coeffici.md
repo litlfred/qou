@@ -1,5 +1,6 @@
 ---
 # qou-iyy2
+$schema: bean/1.0.0
 title: Class-axiomatise or demote prop:mass-tower-coefficient-stratification
 status: completed
 type: task

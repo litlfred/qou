@@ -1,5 +1,6 @@
 ---
 # qou-u8at
+$schema: bean/1.0.0
 title: 'PR #4006 WIP (NOT ready): uploaded-papers ideas 1-4 — 5/6 checklist items open'
 status: completed
 type: task

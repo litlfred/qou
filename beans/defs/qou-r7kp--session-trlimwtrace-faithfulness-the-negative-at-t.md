@@ -1,5 +1,6 @@
 ---
 # qou-r7kp
+$schema: bean/1.0.0
 title: 'Session: trLim/wtrace faithfulness -- the negative at the carrier'
 status: completed
 type: epic

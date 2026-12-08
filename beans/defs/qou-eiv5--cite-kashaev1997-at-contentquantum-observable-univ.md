@@ -1,5 +1,6 @@
 ---
 # qou-eiv5
+$schema: bean/1.0.0
 title: Cite [kashaev1997] at folio/quantum-observable-universe/lean/QOU/LiftingDescent/tm_dilogarithm_…
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8274
+$schema: bean/1.0.0
 title: 'OWNER DECISION: is the level-local H_6 deuteron word the right binding object, or only the faster one? (qou-w6x3 residual)'
 status: todo
 type: task

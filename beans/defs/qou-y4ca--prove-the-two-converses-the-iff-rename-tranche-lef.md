@@ -1,5 +1,6 @@
 ---
 # qou-y4ca
+$schema: bean/1.0.0
 title: Prove the two converses the iff-rename tranche left one-directional
 status: completed
 type: task

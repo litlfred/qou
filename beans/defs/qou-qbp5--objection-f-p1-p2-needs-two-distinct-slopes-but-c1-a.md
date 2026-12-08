@@ -1,5 +1,6 @@
 ---
 # qou-qbp5
+$schema: bean/1.0.0
 title: 'OBJECTION: F(P1,P2) needs TWO distinct slopes, but C1 at infinity has ONE - is the ''two Stokes multipliers'' target well-posed?'
 status: completed
 type: task

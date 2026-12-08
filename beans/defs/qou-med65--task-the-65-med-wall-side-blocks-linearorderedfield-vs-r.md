@@ -1,5 +1,6 @@
 ---
 # qou-med65
+$schema: bean/1.0.0
 title: 'TASK: wall-side §7c drain — COMPLETE (and the count and the framing were both wrong)'
 status: completed
 type: task

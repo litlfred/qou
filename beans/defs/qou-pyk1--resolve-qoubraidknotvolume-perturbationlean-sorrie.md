@@ -1,5 +1,6 @@
 ---
 # qou-pyk1
+$schema: bean/1.0.0
 title: Resolve QOU/BraidKnot/volume_perturbation.lean sorries
 status: scrapped
 type: task

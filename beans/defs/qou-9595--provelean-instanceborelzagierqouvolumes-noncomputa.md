@@ -1,5 +1,6 @@
 ---
 # qou-9595
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:BorelZagierQouVolumes — noncomputable instance : BorelZagierQouVolumes  [cited manuscript]'
 status: scrapped
 type: task

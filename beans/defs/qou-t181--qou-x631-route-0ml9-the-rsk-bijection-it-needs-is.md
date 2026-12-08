@@ -1,5 +1,6 @@
 ---
 # qou-t181
+$schema: bean/1.0.0
 title: 'qou-x631 route 0ml9: the RSK bijection it needs is now available in Lean, axiom-clean'
 status: completed
 type: task

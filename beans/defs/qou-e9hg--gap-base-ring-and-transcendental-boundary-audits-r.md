@@ -1,5 +1,6 @@
 ---
 # qou-e9hg
+$schema: bean/1.0.0
 title: 'GAP: base-ring and transcendental-boundary audits red on main (grew past baseline)'
 status: todo
 type: bug

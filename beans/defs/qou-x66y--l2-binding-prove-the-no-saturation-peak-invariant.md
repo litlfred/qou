@@ -1,5 +1,6 @@
 ---
 # qou-x66y
+$schema: bean/1.0.0
 title: 'L2 binding: prove the no-saturation-peak invariant for the additive per-bond chain (upgrade probe_collective_binding_residual''s near-proof to Lean)'
 status: completed
 type: task

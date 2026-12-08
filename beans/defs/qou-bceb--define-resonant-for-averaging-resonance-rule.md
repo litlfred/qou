@@ -1,5 +1,6 @@
 ---
 # qou-bceb
+$schema: bean/1.0.0
 title: "Define 'resonant' for averaging-resonance-rule"
 status: todo
 type: task

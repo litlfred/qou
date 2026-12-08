@@ -1,5 +1,6 @@
 ---
 # qou-xzlt
+$schema: bean/1.0.0
 title: 'L4-1: refined s_n expansion — second-order Euler-Maclaurin for log-sine sums (the crux)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3saf
+$schema: bean/1.0.0
 title: 'Issue #11246: Ingest Foth–Leitner (arXiv math/0104104) fully into Lean'
 status: todo
 type: task

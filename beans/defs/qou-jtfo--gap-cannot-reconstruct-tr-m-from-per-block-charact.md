@@ -1,5 +1,6 @@
 ---
 # qou-jtfo
+$schema: bean/1.0.0
 title: 'GAP: cannot reconstruct tr_M from per-block characters — 5 weight/normalisation variants all fail (recon 2.30 vs true 1.63 at pp)'
 status: completed
 type: task

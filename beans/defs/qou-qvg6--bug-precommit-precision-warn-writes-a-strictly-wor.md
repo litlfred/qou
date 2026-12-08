@@ -1,5 +1,6 @@
 ---
 # qou-qvg6
+$schema: bean/1.0.0
 title: 'BUG: precommit-precision-warn writes a strictly-worse ratchet witness in a bare container'
 status: completed
 type: task

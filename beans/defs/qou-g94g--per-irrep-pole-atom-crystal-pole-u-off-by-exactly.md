@@ -1,5 +1,6 @@
 ---
 # qou-g94g
+$schema: bean/1.0.0
 title: 'per_irrep_pole_atom_crystal: pole_u off by exactly one at the first atom'
 status: todo
 type: bug

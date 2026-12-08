@@ -1,5 +1,6 @@
 ---
 # qou-q452
+$schema: bean/1.0.0
 title: Add reference for 2402.08782v1.pdf at def:brings-surface
 status: completed
 type: task

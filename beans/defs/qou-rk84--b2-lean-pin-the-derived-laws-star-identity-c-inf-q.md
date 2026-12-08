@@ -1,5 +1,6 @@
 ---
 # qou-rk84
+$schema: bean/1.0.0
 title: 'B2: Lean-pin the derived laws — (star) identity, c_inf = (qt;qt)_inf^2, denominator laws'
 status: completed
 type: task

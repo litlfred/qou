@@ -1,5 +1,6 @@
 ---
 # qou-cojh
+$schema: bean/1.0.0
 title: 'Settle conj:layer-spacing-law: Pauli-ladder spacing law over the tetrahedral fold layers'
 status: todo
 type: task

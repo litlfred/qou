@@ -1,5 +1,6 @@
 ---
 # qou-p3lm
+$schema: bean/1.0.0
 title: 'Drain a–h mass-theory: 5 cited results lacking provedIn, proof or Lean'
 status: in-progress
 type: task

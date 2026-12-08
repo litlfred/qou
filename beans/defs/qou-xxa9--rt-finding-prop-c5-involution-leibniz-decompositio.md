@@ -1,5 +1,6 @@
 ---
 # qou-xxa9
+$schema: bean/1.0.0
 title: 'RT finding: prop:c5-involution-leibniz-decomposition — Lean takes c5 := -b^2 - 1/2 as a definition (rung-5 identification not derived); narrative errors; R-specialised without need'
 status: completed
 type: bug

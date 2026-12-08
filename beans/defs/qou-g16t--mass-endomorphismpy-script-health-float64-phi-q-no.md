@@ -1,5 +1,6 @@
 ---
 # qou-g16t
+$schema: bean/1.0.0
 title: 'mass_endomorphism.py script health: float64 Phi_q, non-Molien weights, crashing diagnosis caller'
 status: completed
 type: task

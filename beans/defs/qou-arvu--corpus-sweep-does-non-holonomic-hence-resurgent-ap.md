@@ -1,5 +1,6 @@
 ---
 # qou-arvu
+$schema: bean/1.0.0
 title: "Corpus sweep: does 'non-holonomic hence resurgent' appear elsewhere?"
 status: completed
 type: task

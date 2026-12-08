@@ -1,5 +1,6 @@
 ---
 # qou-ok51
+$schema: bean/1.0.0
 title: 'SM status: fix sm-gating-objects 4-C ''third flavour grade'' contradiction vs orderedContent_injective (PR #5744 vs #5770)'
 status: completed
 type: task

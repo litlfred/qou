@@ -1,5 +1,6 @@
 ---
 # qou-7y1z
+$schema: bean/1.0.0
 title: Teraplectic z=0.99850030 is not an admissible Markov parameter under convention D
 status: completed
 type: task

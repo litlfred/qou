@@ -1,5 +1,6 @@
 ---
 # qou-sfwp
+$schema: bean/1.0.0
 title: 'GAP: driver-14 (character-variety Behrend-weighted DT moduli) is external — not a QOU scalar driver'
 status: todo
 pr: 8199

@@ -1,5 +1,6 @@
 ---
 # qou-tcfb
+$schema: bean/1.0.0
 title: 'CLOSABLE: Rivin Thm 1.4 uniqueness -> discharge qou-krvm(ii) via SymmetricOptimum wiring'
 status: completed
 type: task

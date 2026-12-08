@@ -1,5 +1,6 @@
 ---
 # qou-msp2
+$schema: bean/1.0.0
 title: setup-folio-assistant.sh links folio-assistant to cat-harness/, but all 46 importers expect the clone root
 status: completed
 type: bug

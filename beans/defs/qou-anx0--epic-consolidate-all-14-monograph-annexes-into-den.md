@@ -1,5 +1,6 @@
 ---
 # qou-anx0
+$schema: bean/1.0.0
 title: 'EPIC: Consolidate All 14 Monograph Appendices/Annexes & Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds & CODATA/PDG/AME2020 Errors)'
 status: in-progress
 type: epic

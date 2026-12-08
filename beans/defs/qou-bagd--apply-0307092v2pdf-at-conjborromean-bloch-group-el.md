@@ -1,5 +1,6 @@
 ---
 # qou-bagd
+$schema: bean/1.0.0
 title: Apply 0307092v2.pdf at conj:borromean-bloch-group-element
 status: completed
 type: task

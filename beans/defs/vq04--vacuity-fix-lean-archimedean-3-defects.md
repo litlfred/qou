@@ -1,5 +1,6 @@
 ---
 # vq04
+$schema: bean/1.0.0
 title: 'Vacuity fix: lean/Archimedean (3 defects)'
 status: completed
 type: task

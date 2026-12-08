@@ -1,5 +1,6 @@
 ---
 # qou-mtcx
+$schema: bean/1.0.0
 title: 'TASK: MarkovTraceContext generic base ring — 16 extenders'
 status: completed
 type: task

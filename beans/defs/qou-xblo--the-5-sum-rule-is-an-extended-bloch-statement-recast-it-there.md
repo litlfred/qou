@@ -1,5 +1,6 @@
 ---
 # qou-xblo
+$schema: bean/1.0.0
 title: The 5₂ sum rule is an EXTENDED Bloch statement — Σ R̂(y_σ; ε_σ, 0) = −π²/6, flattening supplied by the cubic
 status: todo
 type: task

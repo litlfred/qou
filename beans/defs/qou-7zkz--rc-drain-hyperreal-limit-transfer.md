@@ -1,5 +1,6 @@
 ---
 # qou-7zkz
+$schema: bean/1.0.0
 title: 'RC drain: hyperreal-limit-transfer (agreement)'
 status: in-progress
 type: task

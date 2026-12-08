@@ -1,5 +1,6 @@
 ---
 # qou-za3q
+$schema: bean/1.0.0
 title: magnus-Omega2 probes call the Plancherel weight y_lambda; 91% of their work is on shapes tr_M annihilates
 status: in-progress
 type: task

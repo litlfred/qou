@@ -1,5 +1,6 @@
 ---
 # qou-z9bx
+$schema: bean/1.0.0
 title: 'folio-assistant lake-cache: ''lake build'' after ''restore'' DESTROYS the restore'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3f7a
+$schema: bean/1.0.0
 title: 'Fix the two RED q0 gates: anchor flip + value drift ratchet'
 status: todo
 type: task

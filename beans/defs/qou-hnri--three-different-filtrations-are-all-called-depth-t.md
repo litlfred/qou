@@ -1,5 +1,6 @@
 ---
 # qou-hnri
+$schema: bean/1.0.0
 title: 'Three different filtrations are all called depth: transcendence n, partition depth(lambda), curvature-rank k'
 status: completed
 type: task

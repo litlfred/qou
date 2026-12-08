@@ -1,5 +1,6 @@
 ---
 # qou-r9ih
+$schema: bean/1.0.0
 title: 'Dilog conjecture: cusp closure + Part B toolkit + Part A convergence'
 status: todo
 type: epic

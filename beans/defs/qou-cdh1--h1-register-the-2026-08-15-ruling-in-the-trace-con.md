@@ -1,5 +1,6 @@
 ---
 # qou-cdh1
+$schema: bean/1.0.0
 title: 'H1 (hygiene): register the 2026-08-15 ruling in the trace-convention registry'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-mha1
+$schema: bean/1.0.0
 title: 'detector blindspot: pin-STAMPED is not pin-DEPENDENT (symbolic payloads)'
 status: todo
 type: task

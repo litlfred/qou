@@ -1,5 +1,6 @@
 ---
 # qou-yw6g
+$schema: bean/1.0.0
 title: 'RC drain: closure-unseen-subword (agreement unreviewed)'
 status: completed
 type: task

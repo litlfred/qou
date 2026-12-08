@@ -1,5 +1,6 @@
 ---
 # qou-i7ju
+$schema: bean/1.0.0
 title: hadron-knot-table.witness.json is stale on main and its producer cannot finish
 status: completed
 type: task

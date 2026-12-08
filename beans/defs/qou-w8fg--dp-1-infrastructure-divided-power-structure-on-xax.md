@@ -1,5 +1,6 @@
 ---
 # qou-w8fg
+$schema: bean/1.0.0
 title: 'DP-1 Infrastructure: divided-power structure on X·A[[X]] (compose exp, log with series)'
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-3rjj
+$schema: bean/1.0.0
 title: '7421 ruling (tr(id_A)=dim_q) vs the alternative: downstream implications, mathematical and physical contexts'
 status: completed
 type: task

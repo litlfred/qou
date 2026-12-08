@@ -1,5 +1,6 @@
 ---
 # qou-0yxl
+$schema: bean/1.0.0
 title: 'M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel & Conic SDP Duality'
 status: todo
 type: feature

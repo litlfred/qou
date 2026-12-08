@@ -1,5 +1,6 @@
 ---
 # qou-f4ye
+$schema: bean/1.0.0
 title: 'qou-x631: Q ~ P^{3/2} tempering; g''(0) -> -1/4; rho -> -0.170 retires the -1/(2pi) coincidence'
 status: completed
 type: task

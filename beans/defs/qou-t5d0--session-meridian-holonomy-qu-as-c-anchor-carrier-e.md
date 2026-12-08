@@ -1,5 +1,6 @@
 ---
 # qou-t5d0
+$schema: bean/1.0.0
 title: 'Session: meridian-holonomy q₀↦u as c₃ anchor-carrier (exact amplification bound)'
 status: completed
 type: epic

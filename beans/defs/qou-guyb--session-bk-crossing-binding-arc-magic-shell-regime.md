@@ -1,5 +1,6 @@
 ---
 # qou-guyb
+$schema: bean/1.0.0
 title: 'Session: bk-crossing binding arc — magic-shell regime switch + channel-taxonomy structural call'
 status: completed
 type: task

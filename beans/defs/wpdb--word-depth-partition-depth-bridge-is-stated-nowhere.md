@@ -1,5 +1,6 @@
 ---
 # wpdb
+$schema: bean/1.0.0
 title: The curvature-rank chain assumes a word-depth -> partition-depth bridge that is stated nowhere
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-op46
+$schema: bean/1.0.0
 title: 'RC drain: ns-singularity-descartes (agreement unreviewed)'
 status: completed
 type: task

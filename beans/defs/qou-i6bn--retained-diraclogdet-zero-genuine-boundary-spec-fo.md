@@ -1,5 +1,6 @@
 ---
 # qou-i6bn
+$schema: bean/1.0.0
 title: 'RETAINED: diracLogDet_zero — genuine boundary spec for opaque def'
 status: todo
 type: task

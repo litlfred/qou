@@ -1,5 +1,6 @@
 ---
 # qou-ctzi
+$schema: bean/1.0.0
 title: 'CITE: nearly-Kahler homogeneous classification (Butruille 2005; Gray; Fernandez-Gray) is neither held nor registered — U — the S^6 = G2/SU(3) leg'
 status: completed
 pr: 8209

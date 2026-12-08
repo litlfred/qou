@@ -1,5 +1,6 @@
 ---
 # qou-5o1v
+$schema: bean/1.0.0
 title: 'Constructive 2: mass valued in Q(q); norm and log only at comparison'
 status: completed
 type: task

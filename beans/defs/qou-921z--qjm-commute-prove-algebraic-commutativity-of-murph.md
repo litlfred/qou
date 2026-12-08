@@ -1,5 +1,6 @@
 ---
 # qou-921z
+$schema: bean/1.0.0
 title: 'qJM_commute: prove algebraic commutativity of Murphy elements'
 status: completed
 type: task

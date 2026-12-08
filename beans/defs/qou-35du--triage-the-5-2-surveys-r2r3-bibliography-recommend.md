@@ -1,5 +1,6 @@
 ---
 # qou-35du
+$schema: bean/1.0.0
 title: 'Triage: the 5_2 survey''s R2/R3 bibliography recommendations are much weaker than presented — corpus-grepped'
 status: completed
 type: task

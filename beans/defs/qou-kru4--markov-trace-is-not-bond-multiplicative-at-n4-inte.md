@@ -1,5 +1,6 @@
 ---
 # qou-kru4
+$schema: bean/1.0.0
 title: 'Markov trace is NOT bond-multiplicative at n=4: interleaved s0 s1 s0 s2 s1 carries the exact cross term z(z^2 - h z - 1)'
 status: completed
 type: task

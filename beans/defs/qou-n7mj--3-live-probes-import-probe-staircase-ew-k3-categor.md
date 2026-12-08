@@ -1,5 +1,6 @@
 ---
 # qou-n7mj
+$schema: bean/1.0.0
 title: 3 live probes import probe_staircase_ew_k3_categorical from _deprecated/
 status: completed
 type: task

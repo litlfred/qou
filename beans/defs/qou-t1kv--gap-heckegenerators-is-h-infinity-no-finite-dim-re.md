@@ -1,5 +1,6 @@
 ---
 # qou-t1kv
+$schema: bean/1.0.0
 title: 'GAP: HeckeGenerators is H_infinity — Schur cascade (PROVED, #5766) blocks stdRep3; dim>1 IsJMWeight witness needs a bounded-index class variant'
 status: completed
 type: task

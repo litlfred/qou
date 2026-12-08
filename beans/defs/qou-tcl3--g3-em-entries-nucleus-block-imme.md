@@ -1,5 +1,6 @@
 ---
 # qou-tcl3
+$schema: bean/1.0.0
 title: 'G3: EM ranks 0,1,2 on the nucleus block (Coulomb)'
 status: todo
 type: task

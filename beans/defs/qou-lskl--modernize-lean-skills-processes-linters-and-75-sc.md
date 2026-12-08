@@ -1,5 +1,6 @@
 ---
 # qou-lskl
+$schema: bean/1.0.0
 title: 'Lean KG Stage 1b: Modernize All 18 Lean/KG Skills, CI Processes, `#lint` Gates & Consolidate the 75 `scripts/*lean*` Tools for Mathlib4 / Reservoir Best Practices'
 status: completed
 type: task

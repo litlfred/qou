@@ -1,5 +1,6 @@
 ---
 # qou-y0xk
+$schema: bean/1.0.0
 title: rho-k witness merged with a STRIPPED environment — scipy/clarabel dropped, mpmath downgraded
 status: completed
 type: task

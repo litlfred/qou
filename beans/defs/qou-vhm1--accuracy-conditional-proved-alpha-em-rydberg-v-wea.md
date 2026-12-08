@@ -1,5 +1,6 @@
 ---
 # qou-vhm1
+$schema: bean/1.0.0
 title: 'Accuracy conditional->proved (alpha_EM, Rydberg & v_weak): discharge provable BringMapChain/LiTwo/loop-measure sub-hypotheses in AlphaEm & ElectroweakBringSchwingerBridge classes'
 status: completed
 type: task

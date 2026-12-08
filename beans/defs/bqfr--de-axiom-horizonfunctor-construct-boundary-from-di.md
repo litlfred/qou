@@ -1,5 +1,6 @@
 ---
 # bqfr
+$schema: bean/1.0.0
 title: de-axiom HorizonFunctor — construct boundary from directed limits with A₀=0
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-zsu6
+$schema: bean/1.0.0
 title: 'Agent QA verdicts assert a failure with empty evidence: 275 live, 304 permanently unanchored'
 status: completed
 type: task

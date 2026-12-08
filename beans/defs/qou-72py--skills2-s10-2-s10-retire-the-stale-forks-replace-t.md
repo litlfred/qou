@@ -1,5 +1,6 @@
 ---
 # qou-72py
+$schema: bean/1.0.0
 title: '[SKILLS2 S10] Retire the stale forks'
 status: todo
 type: feature

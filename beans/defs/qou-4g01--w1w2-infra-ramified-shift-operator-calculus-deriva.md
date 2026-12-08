@@ -1,5 +1,6 @@
 ---
 # qou-4g01
+$schema: bean/1.0.0
 title: 'W1/W2 infra: ramified shift-operator calculus — derivative-like q-prolongations of shift 1 or 2 cannot produce a residue'
 status: completed
 type: task

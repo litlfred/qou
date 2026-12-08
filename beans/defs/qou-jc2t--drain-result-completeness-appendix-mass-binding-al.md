@@ -1,5 +1,6 @@
 ---
 # qou-jc2t
+$schema: bean/1.0.0
 title: 'Drain result-completeness: appendix-mass-binding-algorithms'
 status: completed
 type: task

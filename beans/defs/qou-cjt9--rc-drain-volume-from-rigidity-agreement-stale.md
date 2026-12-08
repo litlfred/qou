@@ -1,5 +1,6 @@
 ---
 # qou-cjt9
+$schema: bean/1.0.0
 title: 'RC drain: volume-from-rigidity (agreement stale)'
 status: in-progress
 type: task

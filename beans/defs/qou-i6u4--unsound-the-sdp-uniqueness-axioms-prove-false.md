@@ -1,5 +1,6 @@
 ---
 # qou-i6u4
+$schema: bean/1.0.0
 title: 'UNSOUND: the SDP uniqueness axioms prove False'
 status: completed
 type: task

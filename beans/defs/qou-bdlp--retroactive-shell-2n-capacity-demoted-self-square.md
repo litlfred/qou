@@ -1,5 +1,6 @@
 ---
 # qou-bdlp
+$schema: bean/1.0.0
 title: 'Retroactive: shell 2n² capacity demoted; self-square conjecture opened (PR #5476)'
 status: completed
 type: task

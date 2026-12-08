@@ -1,5 +1,6 @@
 ---
 # qou-h3qk
+$schema: bean/1.0.0
 title: 'HAZARD: the H_3 transition cache is q-BLIND — a second q silently gets the first q''s amplitudes'
 status: completed
 type: bug

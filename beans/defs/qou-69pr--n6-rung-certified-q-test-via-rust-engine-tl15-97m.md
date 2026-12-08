@@ -1,5 +1,6 @@
 ---
 # qou-69pr
+$schema: bean/1.0.0
 title: 'N=6 rung: certified q*-test via Rust engine (TL15, 9.7M diagrams)'
 status: completed
 type: task

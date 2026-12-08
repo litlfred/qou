@@ -1,5 +1,6 @@
 ---
 # qou-d8de
+$schema: bean/1.0.0
 title: 'GAP W1: construct the q-difference prolongation D_q from the color spectral curve Σ'
 status: todo
 pr: 8200

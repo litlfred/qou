@@ -1,5 +1,6 @@
 ---
 # qou-u7hi
+$schema: bean/1.0.0
 title: Habiro drift
 status: completed
 type: task

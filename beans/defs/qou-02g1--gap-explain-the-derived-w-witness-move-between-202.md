@@ -1,5 +1,6 @@
 ---
 # qou-02g1
+$schema: bean/1.0.0
 title: 'GAP: explain the derived-w witness move between 2026-09-05 and 2026-11-22'
 status: completed
 type: task

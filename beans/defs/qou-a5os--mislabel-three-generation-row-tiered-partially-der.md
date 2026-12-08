@@ -1,5 +1,6 @@
 ---
 # qou-a5os
+$schema: bean/1.0.0
 title: 'MISLABEL: three-generation row tiered ''partially derived'' on {3,5,7,9} minus {9}; own status says bridge is open'
 status: completed
 type: task

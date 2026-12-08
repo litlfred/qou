@@ -1,5 +1,6 @@
 ---
 # qou-rgxe
+$schema: bean/1.0.0
 title: 'Audit doc: eigenfunction-relation -> weight-kernel link; wire scope note into conj:binding-manybody-eq-jet-filtration'
 status: completed
 type: task

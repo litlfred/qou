@@ -1,5 +1,6 @@
 ---
 # ae42
+$schema: bean/1.0.0
 title: Implement A=4 interface operator scaffolding for Option E
 status: completed
 type: task

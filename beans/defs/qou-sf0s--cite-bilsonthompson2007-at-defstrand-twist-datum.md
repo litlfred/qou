@@ -1,5 +1,6 @@
 ---
 # qou-sf0s
+$schema: bean/1.0.0
 title: Cite [bilsonthompson2007] at def:strand-twist-datum
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-74ip
+$schema: bean/1.0.0
 title: 'Step-2 C-prune: unit-modulus KZ eigenvalues vs the real pin q0 (Lean lemma + audit note)'
 status: completed
 type: task

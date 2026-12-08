@@ -1,5 +1,6 @@
 ---
 # qou-6eik
+$schema: bean/1.0.0
 title: 'FALSE: "UpperHalfPlane carries no Riemannian metric" — Mathlib Metric.lean gives ℍ the hyperbolic metric + isometries (2 sites: HyperbolicVolumeMeasure.lean:12 and bean qou-5gai)'
 status: completed
 type: task

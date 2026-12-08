@@ -1,5 +1,6 @@
 ---
 # qou-5t68
+$schema: bean/1.0.0
 title: 'GAP: borromean-binding-recompute.witness.json is 17-23% stale — and the assertion that should catch it passes because both sides are'
 status: completed
 type: task

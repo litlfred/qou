@@ -1,5 +1,6 @@
 ---
 # qou-ezhl
+$schema: bean/1.0.0
 title: Rydberg claim in shell-structure-eigenvalues-proof does not hold at q0
 status: todo
 type: bug

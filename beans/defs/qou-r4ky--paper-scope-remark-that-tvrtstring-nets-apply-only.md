@@ -1,5 +1,6 @@
 ---
 # qou-r4ky
+$schema: bean/1.0.0
 title: 'Paper: scope remark that TV/RT/string nets apply only at a root of unity'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-x9tm
+$schema: bean/1.0.0
 title: 'Compute closure (Double-slit Bach 2013): retire posited q=1.020 slider and compute wall-grazing Yukawa q_local(y) shift across 50 nm Au/Si slit'
 status: completed
 type: task

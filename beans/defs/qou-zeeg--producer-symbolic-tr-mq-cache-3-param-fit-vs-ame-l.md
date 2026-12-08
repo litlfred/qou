@@ -1,5 +1,6 @@
 ---
 # qou-zeeg
+$schema: bean/1.0.0
 title: 'Producer: symbolic tr_M(q) cache + 3-param fit vs AME low isotopes'
 status: completed
 type: task

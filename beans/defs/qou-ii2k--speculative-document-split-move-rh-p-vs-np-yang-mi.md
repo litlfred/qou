@@ -1,5 +1,6 @@
 ---
 # qou-ii2k
+$schema: bean/1.0.0
 title: 'Speculative document split: move RH, P vs NP, Yang-Mills, BSD, Collatz & Millennium unification to folio/speculative-open-problems and keep neutral algebra in main book'
 status: completed
 type: task

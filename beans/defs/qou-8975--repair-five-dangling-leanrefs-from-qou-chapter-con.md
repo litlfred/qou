@@ -1,5 +1,6 @@
 ---
 # qou-8975
+$schema: bean/1.0.0
 title: Repair five dangling lean.refs from QOU chapter consolidation
 status: completed
 type: task

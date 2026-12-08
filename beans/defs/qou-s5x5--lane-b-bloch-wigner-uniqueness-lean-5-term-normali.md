@@ -1,5 +1,6 @@
 ---
 # qou-s5x5
+$schema: bean/1.0.0
 title: 'Lane B: Bloch-Wigner uniqueness Lean (5-term + normalization => D) — alpha_EM leg for #3824'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # uer8
+$schema: bean/1.0.0
 title: 'Delta_lambda gate: s5-so3 keystone W_lambda geometric derivation (Track-A blocker)'
 status: todo
 type: task

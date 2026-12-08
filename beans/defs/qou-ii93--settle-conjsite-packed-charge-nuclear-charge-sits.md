@@ -1,5 +1,6 @@
 ---
 # qou-ii93
+$schema: bean/1.0.0
 title: 'Settle conj:site-packed-charge: Nuclear charge sits on packed sites one bond apart'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-a9s4
+$schema: bean/1.0.0
 title: 'nu_q lit: ingest Inoue-Funaki 1979, Nakagomi-Yasue-Zambrini 1981, Garbaczewski 1997, Juengel 2010, LBM Chapman-Enskog'
 status: todo
 type: task

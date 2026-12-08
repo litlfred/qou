@@ -1,5 +1,6 @@
 ---
 # qou-cds2
+$schema: bean/1.0.0
 title: 'S2 (SCIENCE): pyhecke.gram.z and the Gram singularity — the ruling answers the convention, not the singularity'
 status: completed
 type: task

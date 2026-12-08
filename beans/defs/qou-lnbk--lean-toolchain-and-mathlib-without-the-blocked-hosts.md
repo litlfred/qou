@@ -1,5 +1,6 @@
 ---
 # qou-lnbk
+$schema: bean/1.0.0
 title: 'INFRA: build Lean + Mathlib in a sandbox where release.lean-lang.org and the olean cache are blocked'
 status: completed
 type: task

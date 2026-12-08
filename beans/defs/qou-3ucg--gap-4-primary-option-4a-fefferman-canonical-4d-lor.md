@@ -1,5 +1,6 @@
 ---
 # qou-3ucg
+$schema: bean/1.0.0
 title: 'Gap 4 Primary (Option 4A): Fefferman canonical 4D Lorentzian CR circle-bundle metric + Bisognano-Wichmann / Raychaudhuri 1/4 horizon law'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-z4ti
+$schema: bean/1.0.0
 title: Retire or restate five conjectures whose own notes call them superseded
 status: completed
 type: task

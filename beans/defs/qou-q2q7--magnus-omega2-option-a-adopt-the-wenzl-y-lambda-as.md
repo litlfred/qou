@@ -1,5 +1,6 @@
 ---
 # qou-q2q7
+$schema: bean/1.0.0
 title: 'Magnus Omega2 option A: adopt the Wenzl y_lambda as the pairing'
 status: completed
 type: task

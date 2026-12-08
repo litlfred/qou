@@ -1,5 +1,6 @@
 ---
 # qou-cr3v
+$schema: bean/1.0.0
 title: 'GAP: two scratch_*.lean files on main duplicate real modules — 6 un-importable FQN collisions'
 status: scrapped
 type: task

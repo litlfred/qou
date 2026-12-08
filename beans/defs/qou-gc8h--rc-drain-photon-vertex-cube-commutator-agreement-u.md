@@ -1,5 +1,6 @@
 ---
 # qou-gc8h
+$schema: bean/1.0.0
 title: 'RC drain: photon-vertex-cube-commutator (agreement unreviewed)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gdtb
+$schema: bean/1.0.0
 title: 'ctype ''averaged'' discards the p-n colour weighting: chi wrong at 7e-4 on the interface crossing'
 status: completed
 type: task

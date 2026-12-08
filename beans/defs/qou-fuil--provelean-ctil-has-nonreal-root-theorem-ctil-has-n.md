@@ -1,5 +1,6 @@
 ---
 # qou-fuil
+$schema: bean/1.0.0
 title: 'PROVE(lean): Ctil_has_nonreal_root — theorem Ctil_has_nonreal_root : ∃ y : ℂ, Ctilℂ y = 0 ∧ y.im ≠ 0  [cited manuscript]'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ufms
+$schema: bean/1.0.0
 title: 'O3-M2: build closed-sector (Q,W) + BPS cohomology (bankable Route C math)'
 status: completed
 type: task

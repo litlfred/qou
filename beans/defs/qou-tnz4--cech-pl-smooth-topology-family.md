@@ -1,5 +1,6 @@
 ---
 # qou-tnz4
+$schema: bean/1.0.0
 title: 'Čech / PL / smooth topology family'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9wwu
+$schema: bean/1.0.0
 title: 'Write narrative proofs: physics-facing chapters (nuclear-interactions 26, predicted-spectra 20, molecular-construction 14, observations 8)'
 status: todo
 type: task

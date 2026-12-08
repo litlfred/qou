@@ -1,5 +1,6 @@
 ---
 # qou-q407
+$schema: bean/1.0.0
 title: 'GAP: 8 self-assuming projections — ''theorem (h : P) : P := h'' asserts nothing'
 status: completed
 type: task

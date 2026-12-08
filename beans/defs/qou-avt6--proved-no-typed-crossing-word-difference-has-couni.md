@@ -1,5 +1,6 @@
 ---
 # qou-avt6
+$schema: bean/1.0.0
 title: 'PROVED (scope-b): no typed-crossing word difference has counit epsNPq — Q_A''s element cannot exist as described'
 status: completed
 type: task

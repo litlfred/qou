@@ -1,5 +1,6 @@
 ---
 # qou-531z
+$schema: bean/1.0.0
 title: 'Session: stalled-agent-4834 pickup — unblock siblings, merge ready, triage 17 stalled PRs'
 status: completed
 type: epic

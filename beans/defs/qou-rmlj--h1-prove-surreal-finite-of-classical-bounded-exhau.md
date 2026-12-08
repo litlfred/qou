@@ -1,5 +1,6 @@
 ---
 # qou-rmlj
+$schema: bean/1.0.0
 title: 'H1: prove surreal_finite_of_classical_bounded (exhaustion + bounded classical ⇒ finite; sorry-free)'
 status: completed
 type: task

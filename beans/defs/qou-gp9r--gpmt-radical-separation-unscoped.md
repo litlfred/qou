@@ -1,5 +1,6 @@
 ---
 # qou-gp9r
+$schema: bean/1.0.0
 title: 'GPMT radical separation (from qou-2och): no statement or artifact exists'
 status: todo
 type: task

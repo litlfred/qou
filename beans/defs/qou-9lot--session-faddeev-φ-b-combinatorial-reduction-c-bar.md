@@ -1,5 +1,6 @@
 ---
 # qou-9lot
+$schema: bean/1.0.0
 title: 'Session: Faddeev Φ_b combinatorial reduction — c₃ bar-odd S (PR #3543)'
 status: scrapped
 type: epic

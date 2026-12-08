@@ -1,5 +1,6 @@
 ---
 # qou-nwhg
+$schema: bean/1.0.0
 title: 'FALSE STOP: the raw-float64 ratchet is REGRESSED:3 on PRISTINE main — a branch must diff against a main baseline, not the committed baseline JSON'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fr4d
+$schema: bean/1.0.0
 title: 'GAP: instantiate LPDuality.duality_gap_decomposition against emitted LP duals'
 status: todo
 type: task

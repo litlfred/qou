@@ -1,5 +1,6 @@
 ---
 # qou-9qef
+$schema: bean/1.0.0
 title: 'RC drain: electrical-network-constructive-strata (agreement unreviewed)'
 status: completed
 type: task

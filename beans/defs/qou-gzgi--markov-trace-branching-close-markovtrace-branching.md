@@ -1,5 +1,6 @@
 ---
 # qou-gzgi
+$schema: bean/1.0.0
 title: 'Markov trace branching: close markovTrace_branching field'
 status: completed
 type: task

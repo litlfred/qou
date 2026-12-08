@@ -1,5 +1,6 @@
 ---
 # qou-jfx8
+$schema: bean/1.0.0
 title: 'Formalize-first: state the structural claims the picture needs (shadow prices as directions of entanglement history; phase-space measure from the dual; relative Reeb angle as a jet-level datum) as Lean scaffolds or conjecture classes before any probe'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # zeu7
+$schema: bean/1.0.0
 title: 'Session: 4f2d lambda-A excision'
 status: completed
 type: epic

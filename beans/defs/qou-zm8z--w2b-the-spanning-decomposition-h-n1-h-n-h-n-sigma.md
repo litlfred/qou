@@ -1,5 +1,6 @@
 ---
 # qou-zm8z
+$schema: bean/1.0.0
 title: 'W2b: the spanning decomposition H_{n+1} = H_n + H_n sigma_n H_n as a content-bearing 3b class (W2''s undelivered third deliverable)'
 status: completed
 type: task

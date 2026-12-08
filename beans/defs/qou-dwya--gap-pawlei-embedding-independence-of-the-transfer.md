@@ -1,5 +1,6 @@
 ---
 # qou-dwya
+$schema: bean/1.0.0
 title: 'GAP: PawLei-embedding independence of the transfer matrix'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8gw5
+$schema: bean/1.0.0
 title: 'RC drain: ns-kummer-specialisation (agreement unreviewed)'
 status: completed
 type: task

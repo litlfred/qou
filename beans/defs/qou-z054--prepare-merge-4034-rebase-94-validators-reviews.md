@@ -1,5 +1,6 @@
 ---
 # qou-z054
+$schema: bean/1.0.0
 title: 'prepare-merge #4034 (rebase 94, validators, reviews)'
 status: completed
 type: task

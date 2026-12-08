@@ -1,5 +1,6 @@
 ---
 # qou-g7t2
+$schema: bean/1.0.0
 title: 'FALSIFIED: qou-gwe9 says Copilot review never arrives — it did, on #6121'
 status: scrapped
 type: task

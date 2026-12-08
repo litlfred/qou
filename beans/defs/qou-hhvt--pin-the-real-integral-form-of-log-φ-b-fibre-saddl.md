@@ -1,5 +1,6 @@
 ---
 # qou-hhvt
+$schema: bean/1.0.0
 title: Pin the real-integral form of log Φ_b (fibre saddle) against validated contour evaluator
 status: completed
 type: task

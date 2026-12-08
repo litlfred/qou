@@ -1,5 +1,6 @@
 ---
 # qou-ebld
+$schema: bean/1.0.0
 title: 'Exposition: qou''s GS engine is the Iwahori flag-graph action at q = 1'
 status: todo
 type: task

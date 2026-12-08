@@ -1,5 +1,6 @@
 ---
 # qou-nap3
+$schema: bean/1.0.0
 title: Add reference for 2412.04241v2.pdf at content/quantum-observable-universe/lean/QOU/Machinery/Heck…
 status: completed
 type: task

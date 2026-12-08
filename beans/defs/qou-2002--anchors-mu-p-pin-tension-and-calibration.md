@@ -1,5 +1,6 @@
 ---
 # qou-2002
+$schema: bean/1.0.0
 title: Anchors, mu-p pin tension and calibration
 status: todo
 type: epic

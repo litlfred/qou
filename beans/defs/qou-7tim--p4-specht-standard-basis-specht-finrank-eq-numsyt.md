@@ -1,5 +1,6 @@
 ---
 # qou-7tim
+$schema: bean/1.0.0
 title: 'P4: Specht standard basis (specht_finrank_eq_numSYT)'
 status: scrapped
 type: task

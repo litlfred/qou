@@ -1,5 +1,6 @@
 ---
 # qou-z03j
+$schema: bean/1.0.0
 title: Symbolic closed form for the colour-cubic saddle points via the palindromic reduction
 status: completed
 type: task

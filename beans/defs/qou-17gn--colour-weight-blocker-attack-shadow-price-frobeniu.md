@@ -1,5 +1,6 @@
 ---
 # qou-17gn
+$schema: bean/1.0.0
 title: 'Colour-weight blocker attack: shadow price + Frobenius projection; option 3 KILLED by trace conjugation-invariance; gram-matrix-dual is geometrically ill-posed'
 status: todo
 type: task

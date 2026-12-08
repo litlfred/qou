@@ -1,5 +1,6 @@
 ---
 # qou-ix9e
+$schema: bean/1.0.0
 title: De-axiomatise qSerreRewritingSystem far enough to prove its rules monic, discharging the hlc left hanging on ugb_pbw_corollary
 status: completed
 type: task

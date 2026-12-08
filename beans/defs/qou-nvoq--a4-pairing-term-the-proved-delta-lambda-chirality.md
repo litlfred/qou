@@ -1,5 +1,6 @@
 ---
 # qou-nvoq
+$schema: bean/1.0.0
 title: 'A4: pairing term = the proved Delta_lambda chirality sign'
 status: todo
 type: task

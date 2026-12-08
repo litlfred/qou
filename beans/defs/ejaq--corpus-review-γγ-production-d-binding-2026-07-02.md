@@ -1,5 +1,6 @@
 ---
 # ejaq
+$schema: bean/1.0.0
 title: 'Corpus review: γγ production + D binding + 2026-07-02 probes'
 status: completed
 type: task

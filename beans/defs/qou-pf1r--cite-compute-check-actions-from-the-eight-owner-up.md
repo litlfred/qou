@@ -1,5 +1,6 @@
 ---
 # qou-pf1r
+$schema: bean/1.0.0
 title: 'Cite / compute-check actions from the eight owner-uploaded PDFs (check sibling #6962 first)'
 status: todo
 type: task

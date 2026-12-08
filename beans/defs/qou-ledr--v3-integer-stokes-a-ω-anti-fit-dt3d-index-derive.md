@@ -1,5 +1,6 @@
 ---
 # qou-ledr
+$schema: bean/1.0.0
 title: "V3 integer Stokes A_ω (anti-fit DT/3d-index): derive A_ω=integer count (GGM=3), identify with corpus Im\U0001D519→N_odd. OWNER=#3805 (do NOT duplicate); coordinate + wiring field on SDeformedVolumeChannel."
 status: scrapped
 type: task

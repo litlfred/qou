@@ -1,5 +1,6 @@
 ---
 # qou-jh26
+$schema: bean/1.0.0
 title: 'Accuracy: map what is actually closeable in mass+binding (Delta_lambda magnitude, c_k under convention D)'
 status: completed
 type: task

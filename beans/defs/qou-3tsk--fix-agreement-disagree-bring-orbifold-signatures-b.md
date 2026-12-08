@@ -1,5 +1,6 @@
 ---
 # qou-3tsk
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): bring-orbifold-signatures (Bring''s surface)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-a5jk
+$schema: bean/1.0.0
 title: The row cap leaves exactly three self-conjugate partitions, so the Wigner mechanism has none past level 4
 status: completed
 type: task

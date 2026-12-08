@@ -1,5 +1,6 @@
 ---
 # qou-e81b
+$schema: bean/1.0.0
 title: 'Ingest Kuniba-Maruyama-Okado (multispecies TASEP / tetrahedron eq / stochastic R) for nu_q B* (iv) d=3 test'
 status: completed
 type: task

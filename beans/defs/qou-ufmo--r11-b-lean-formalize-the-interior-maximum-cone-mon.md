@@ -1,5 +1,6 @@
 ---
 # qou-ufmo
+$schema: bean/1.0.0
 title: 'R11-b: Lean-formalize the interior-maximum / cone-monotonicity obstruction (P1/P2), validated on 3 ladders'
 status: todo
 type: task

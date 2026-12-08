@@ -1,5 +1,6 @@
 ---
 # qou-60ga
+$schema: bean/1.0.0
 title: 'Brick 1: LiTwo_neg_one = -π²/12 + neg_LiTwo_one (bar-odd cusp partner)'
 status: completed
 type: task

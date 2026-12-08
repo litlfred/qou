@@ -1,5 +1,6 @@
 ---
 # qou-9elo
+$schema: bean/1.0.0
 title: Promote provable-narrative-proof from warning to gate once the backlog is zero
 status: todo
 type: task

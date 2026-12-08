@@ -1,5 +1,6 @@
 ---
 # qou-ek56
+$schema: bean/1.0.0
 title: 'RC drain: facet-stellar-area-split (agreement unreviewed)'
 status: completed
 type: task

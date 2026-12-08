@@ -1,5 +1,6 @@
 ---
 # q4e3
+$schema: bean/1.0.0
 title: Create wigner-su4-alpha-cluster-probe audit block
 status: completed
 type: task

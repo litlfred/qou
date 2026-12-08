@@ -1,5 +1,6 @@
 ---
 # qou-ontr
+$schema: bean/1.0.0
 title: "Ontological Aether-to-Counting-Ring Transcription Functor tau_R : A -> R & Constructivist Counting-Ring Tower"
 status: completed
 type: task

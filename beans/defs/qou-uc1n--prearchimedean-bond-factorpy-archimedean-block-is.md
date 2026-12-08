@@ -1,5 +1,6 @@
 ---
 # qou-uc1n
+$schema: bean/1.0.0
 title: prearchimedean_bond_factor.py archimedean block is float64 end-to-end
 status: completed
 type: task

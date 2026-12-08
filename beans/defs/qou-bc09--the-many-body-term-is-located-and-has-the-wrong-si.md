@@ -1,5 +1,6 @@
 ---
 # qou-bc09
+$schema: bean/1.0.0
 title: 'The many-body term is located and has the wrong sign: the alpha-free 4He ceiling'
 status: completed
 type: task

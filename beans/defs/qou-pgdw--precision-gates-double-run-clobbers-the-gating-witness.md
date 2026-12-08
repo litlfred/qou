@@ -1,5 +1,6 @@
 ---
 # qou-pgdw
+$schema: bean/1.0.0
 title: precision-gates.sh runs the raw-float64 audit twice and the advisory run overwrites the gating run's committed witness
 status: completed
 type: task

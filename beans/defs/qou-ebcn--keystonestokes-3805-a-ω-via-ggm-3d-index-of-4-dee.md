@@ -1,5 +1,6 @@
 ---
 # qou-ebcn
+$schema: bean/1.0.0
 title: 'Keystone/Stokes #3805 — A_ω via GGM 3d-index of 4₁ (deep-dive, next step)'
 status: scrapped
 type: task

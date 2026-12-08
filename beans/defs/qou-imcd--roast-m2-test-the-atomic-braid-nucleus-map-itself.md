@@ -1,5 +1,6 @@
 ---
 # qou-imcd
+$schema: bean/1.0.0
 title: 'ROAST-M2: test the atomic-braid -> nucleus map itself, not just the trace'
 status: completed
 type: task

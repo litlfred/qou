@@ -1,5 +1,6 @@
 ---
 # qou-fd9r
+$schema: bean/1.0.0
 title: 'RC drain: braid-prime-tests-are-frobenius-tests (agreement unreviewed)'
 status: todo
 type: task

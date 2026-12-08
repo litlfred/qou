@@ -1,5 +1,6 @@
 ---
 # qou-76a6
+$schema: bean/1.0.0
 title: 'LEAK: registry-blocked convention-C z escapes pyhecke into 25 production sites'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-w3yu
+$schema: bean/1.0.0
 title: C4-residual channel-attribution note
 status: completed
 type: task

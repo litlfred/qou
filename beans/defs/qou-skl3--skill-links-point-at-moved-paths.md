@@ -1,5 +1,6 @@
 ---
 # qou-skl3
+$schema: bean/1.0.0
 title: 'Skill files link to paths that moved; add a skill link checker'
 status: completed
 type: task

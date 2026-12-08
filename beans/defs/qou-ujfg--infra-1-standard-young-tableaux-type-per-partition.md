@@ -1,5 +1,6 @@
 ---
 # qou-ujfg
+$schema: bean/1.0.0
 title: 'Infra 1: Standard Young tableaux type per partition + content/axial-distance (Mathlib has only SemistandardTableau)'
 status: completed
 type: task

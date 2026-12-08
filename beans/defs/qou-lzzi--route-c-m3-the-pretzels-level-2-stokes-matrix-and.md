@@ -1,5 +1,6 @@
 ---
 # qou-lzzi
+$schema: bean/1.0.0
 title: 'Route C M3: the pretzel''s level-2 Stokes matrix and the s(x) adjoint-weight test'
 status: todo
 type: task

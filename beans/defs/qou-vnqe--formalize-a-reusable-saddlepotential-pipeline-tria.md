@@ -1,5 +1,6 @@
 ---
 # qou-vnqe
+$schema: bean/1.0.0
 title: Formalize a reusable saddle/potential pipeline (triangulation -> potential -> critical value) for QOU and for chipping at unproved knot volumes
 status: todo
 type: task

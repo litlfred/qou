@@ -1,5 +1,6 @@
 ---
 # qou-9iab
+$schema: bean/1.0.0
 title: '[SKILLS2 S14] Model qou-prepare-merge as BPMN. Use the skill-bound activities in §2, and wrap the dashboards as Tools'
 status: todo
 type: feature

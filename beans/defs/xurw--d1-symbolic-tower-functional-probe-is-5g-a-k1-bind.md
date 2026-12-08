@@ -1,5 +1,6 @@
 ---
 # xurw
+$schema: bean/1.0.0
 title: 'D1: symbolic tower-functional probe — is 5g a k=1 binding defect of the canonical H2 tower'
 status: completed
 type: task

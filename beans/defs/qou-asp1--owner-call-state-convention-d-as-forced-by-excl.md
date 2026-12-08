@@ -1,5 +1,6 @@
 ---
 # qou-asp1
+$schema: bean/1.0.0
 title: 'OWNER CALL: state convention D as forced by exclusion + Markov move (option A of the ASEP audit)'
 status: completed
 type: task

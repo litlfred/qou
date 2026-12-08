@@ -1,5 +1,6 @@
 ---
 # qou-eas4
+$schema: bean/1.0.0
 title: Audit downstream Lean/compute changes for Δm_QED two-term tracking and test impact on the 211 ppb μ–p anchor tension & 1ppQ c_k/d_k ladders
 status: completed
 type: task

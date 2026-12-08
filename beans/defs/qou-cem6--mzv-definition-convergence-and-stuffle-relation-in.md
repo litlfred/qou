@@ -1,5 +1,6 @@
 ---
 # qou-cem6
+$schema: bean/1.0.0
 title: MZV definition, convergence and stuffle relation in MathlibExt
 status: completed
 type: task

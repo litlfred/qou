@@ -1,5 +1,6 @@
 ---
 # qou-qssg
+$schema: bean/1.0.0
 title: 'QFT-5 (math): Clifford algebra Cl(1,3) — Weyl/Dirac trace identities'
 status: completed
 type: task

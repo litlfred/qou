@@ -1,5 +1,6 @@
 ---
 # qou-aspz
+$schema: bean/1.0.0
 title: 'NOT-LEAN-PROVED: Rademacher Phi((RL)^n)=0 rests on three agreeing computations'
 status: completed
 type: task

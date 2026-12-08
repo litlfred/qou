@@ -1,5 +1,6 @@
 ---
 # qou-s077
+$schema: bean/1.0.0
 title: Wire c_3 into Q_beta computations
 status: todo
 type: task

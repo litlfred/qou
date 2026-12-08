@@ -1,5 +1,6 @@
 ---
 # qou-xzd5
+$schema: bean/1.0.0
 title: 'confinement_categorical: MarkovTraceContext has NO instance anywhere — may be vacuously true, not unclosable'
 status: completed
 type: task

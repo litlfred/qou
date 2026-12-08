@@ -1,5 +1,6 @@
 ---
 # qou-6y1p
+$schema: bean/1.0.0
 title: 'CONJ (S-channel reframe): retarget arg-identification / u(q0) at the RESOLVED swing S(μ)−S(p)=0.0491, not the ill-posed individual values'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # c7vs
+$schema: bean/1.0.0
 title: 'EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)'
 status: todo
 type: epic

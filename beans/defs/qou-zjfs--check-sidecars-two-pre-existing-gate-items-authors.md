@@ -1,5 +1,6 @@
 ---
 # qou-zjfs
+$schema: bean/1.0.0
 title: 'check-sidecars: two pre-existing gate items (authors-note sidecar unreachable; canonical-mass guard false positive)'
 status: todo
 type: task

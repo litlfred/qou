@@ -1,5 +1,6 @@
 ---
 # qou-wy2h
+$schema: bean/1.0.0
 title: 'P≠NP #2: NP→Jones encoding — SAT instance → link L with J_L(q₀) deciding it (lands L∈P^#P)'
 status: scrapped
 type: task

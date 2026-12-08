@@ -1,5 +1,6 @@
 ---
 # qou-co63
+$schema: bean/1.0.0
 title: '[TOOLS T10] Upstream generic Lean audits to folio-assistant-sci (folio/pipeline Lean audits; scripts/lean-*…'
 status: todo
 type: feature

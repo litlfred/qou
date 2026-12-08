@@ -1,5 +1,6 @@
 ---
 # qou-ltan
+$schema: bean/1.0.0
 title: 'Always-vacuous assertions: 238 with identical computed==expected, 58 named as claims'
 status: completed
 type: task

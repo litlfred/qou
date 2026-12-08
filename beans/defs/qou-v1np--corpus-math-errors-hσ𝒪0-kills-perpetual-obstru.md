@@ -1,5 +1,6 @@
 ---
 # qou-v1np
+$schema: bean/1.0.0
 title: "Corpus math errors: H²(Σ,\U0001D4AA^×)=0 kills perpetual obstruction; H²(ℂP¹,\U0001D4AA^×)≠ℤ; Bring real dim is 2"
 status: completed
 type: bug

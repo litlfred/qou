@@ -1,5 +1,6 @@
 ---
 # qou-cdvx
+$schema: bean/1.0.0
 title: 'Triage the 19 producerless witnesses: write a producer, or retire — evidence per witness, no corpus-wide convention change'
 status: todo
 type: task

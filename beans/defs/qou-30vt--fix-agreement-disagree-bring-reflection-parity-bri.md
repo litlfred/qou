@@ -1,5 +1,6 @@
 ---
 # qou-30vt
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): bring-reflection-parity (Bring''s surface)'
 status: todo
 type: task

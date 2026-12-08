@@ -1,5 +1,6 @@
 ---
 # hypr
+$schema: bean/1.0.0
 title: Discharge conj:surreal-limit-transfer from Mathlib Hyperreal (ℝ* is a SurrealField)
 status: completed
 type: task

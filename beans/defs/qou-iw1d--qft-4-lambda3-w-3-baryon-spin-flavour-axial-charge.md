@@ -1,5 +1,6 @@
 ---
 # qou-iw1d
+$schema: bean/1.0.0
 title: 'QFT-4 (math): g_A⁽⁰⁾ = 5/3 and μ_p/μ_n = −3/2 on the symmetric cube of the 4-dim spin⊗flavour space'
 status: completed
 type: task

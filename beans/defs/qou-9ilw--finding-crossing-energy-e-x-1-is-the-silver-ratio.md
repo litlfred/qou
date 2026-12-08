@@ -1,5 +1,6 @@
 ---
 # qou-9ilw
+$schema: bean/1.0.0
 title: 'FINDING: crossing energy E_x = 1 IS the silver-ratio beta-decay null (h=2 branch); E_x=0 is the h=0 branch'
 status: todo
 type: task

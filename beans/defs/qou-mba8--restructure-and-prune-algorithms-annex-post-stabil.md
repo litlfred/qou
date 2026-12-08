@@ -1,5 +1,6 @@
 ---
 # qou-mba8
+$schema: bean/1.0.0
 title: Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)
 status: todo
 type: task

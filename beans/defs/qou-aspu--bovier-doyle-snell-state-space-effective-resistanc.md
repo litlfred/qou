@@ -1,5 +1,6 @@
 ---
 # qou-aspu
+$schema: bean/1.0.0
 title: Bovier-Doyle-Snell state-space effective resistance to minimax saddle, parameter-free exact penalty rho_star, d+d Coulomb mirror splitting & fair-use literature ingest
 status: completed
 type: task

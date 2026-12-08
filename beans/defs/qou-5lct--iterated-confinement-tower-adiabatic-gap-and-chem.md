@@ -1,5 +1,6 @@
 ---
 # qou-5lct
+$schema: bean/1.0.0
 title: 5-Layer Iterated Confinement Tower (ConfinementLayer RG), Adiabatic Gap Stability, & Layer-4 Chemical Toric/Diophantine Gröbner Stoichiometry
 status: completed
 type: feature

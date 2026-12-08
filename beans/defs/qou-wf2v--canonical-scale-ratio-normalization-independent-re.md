@@ -1,5 +1,6 @@
 ---
 # qou-wf2v
+$schema: bean/1.0.0
 title: 'canonical-scale-ratio: normalization-independent restatement of 25=deg^2 — outcome (iii) recorded; conditional theta_5 restatement + matching condition; Hodge pin blocked on Riera-Rodriguez Z'
 status: todo
 type: task

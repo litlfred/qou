@@ -1,5 +1,6 @@
 ---
 # qou-y7ek
+$schema: bean/1.0.0
 title: 'PPQ-1 (L1): 80-dps Newton Anchor Round-Trip Polish (2.85 ppt -> < 1e-80 on m_p/m_e -> q_0, q_2t)'
 status: completed
 type: task

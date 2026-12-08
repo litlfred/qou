@@ -1,5 +1,6 @@
 ---
 # qou-k8uf
+$schema: bean/1.0.0
 title: Add reference for Ohtsuki-99.pdf at content/schema/references.ts
 status: completed
 type: task

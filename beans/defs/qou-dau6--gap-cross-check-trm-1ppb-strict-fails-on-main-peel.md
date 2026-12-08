@@ -1,5 +1,6 @@
 ---
 # qou-dau6
+$schema: bean/1.0.0
 title: 'GAP: cross_check_trM_1ppb --strict fails on main — peel witness computed at proton q0 but gate expects the muon pin'
 status: todo
 type: task

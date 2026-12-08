@@ -1,5 +1,6 @@
 ---
 # qou-mpzw
+$schema: bean/1.0.0
 title: High-Energy Impact Topological Folding & Stiffened Rebound (0 < e_fold < 1, Hysteresis, Rayleigh Pleating Stiffening & Sawtooth Staircase)
 status: completed
 type: task

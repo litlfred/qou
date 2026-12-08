@@ -1,5 +1,6 @@
 ---
 # qou-nbz9
+$schema: bean/1.0.0
 title: Adjudicate the 38 projections de-exempted by the isDefProof narrowing
 status: completed
 type: task

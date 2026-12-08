@@ -1,5 +1,6 @@
 ---
 # qou-lpl9
+$schema: bean/1.0.0
 title: 'B4: assemble an instance of OffResonanceArchimedeanLimit'
 status: todo
 type: task

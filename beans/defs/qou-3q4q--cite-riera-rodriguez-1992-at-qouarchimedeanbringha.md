@@ -1,5 +1,6 @@
 ---
 # qou-3q4q
+$schema: bean/1.0.0
 title: Cite [riera-rodriguez-1992] at QOU.Archimedean.BringHauptmodulGate
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 4otm
+$schema: bean/1.0.0
 title: Resolve 16 placeholders/TODOs in qou/lean/QGeometricLanglands
 status: completed
 type: task

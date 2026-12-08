@@ -1,5 +1,6 @@
 ---
 # qou-i7f7
+$schema: bean/1.0.0
 title: 'PR #4009 READY: audit capstone exchange-det no-go — rebase onto main + /prepare-merge'
 status: completed
 type: task

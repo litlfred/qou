@@ -1,5 +1,6 @@
 ---
 # qou-pjfi
+$schema: bean/1.0.0
 title: '[REST S-REST-1] Declare qou''s undeclared directories'
 status: in-progress
 type: feature

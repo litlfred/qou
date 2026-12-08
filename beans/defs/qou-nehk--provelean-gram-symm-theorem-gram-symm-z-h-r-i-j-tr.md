@@ -1,5 +1,6 @@
 ---
 # qou-nehk
+$schema: bean/1.0.0
 title: 'PROVE(lean): gram_symm — theorem gram_symm (z h : R) : ∀ i j, trM z h (mulNF h (e i) (e j)) = trM z h (mulNF h (e j [cited manuscript]'
 status: completed
 type: task

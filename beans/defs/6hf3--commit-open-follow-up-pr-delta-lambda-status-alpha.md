@@ -1,5 +1,6 @@
 ---
 # 6hf3
+$schema: bean/1.0.0
 title: Commit + open follow-up PR (Delta_lambda status, alpha4pi audit, B3 probe)
 status: completed
 type: task

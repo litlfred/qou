@@ -1,5 +1,6 @@
 ---
 # qou-fr7j
+$schema: bean/1.0.0
 title: 'Certify n>=9 triangulations: iterate Fin.prod_univ_succ past Mathlib eight-tetrahedron ceiling'
 status: completed
 type: task

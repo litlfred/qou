@@ -1,5 +1,6 @@
 ---
 # qou-fiag
+$schema: bean/1.0.0
 title: 'Session: A_ω Route C M2 + O2 mechanism + conditional O1-remove'
 status: completed
 type: epic

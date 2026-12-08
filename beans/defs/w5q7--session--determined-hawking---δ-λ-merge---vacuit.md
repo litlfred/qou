@@ -1,5 +1,6 @@
 ---
 # w5q7
+$schema: bean/1.0.0
 title: 'Session: determined-hawking — Δ_λ merge + vacuity drains + Lean cascade drains'
 status: completed
 type: epic

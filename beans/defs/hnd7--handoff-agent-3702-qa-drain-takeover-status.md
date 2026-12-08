@@ -1,5 +1,6 @@
 ---
 # hnd7
+$schema: bean/1.0.0
 title: 'Handoff: agent-3702 QA drain — takeover status (f-bor + residual fails)'
 status: completed
 type: task

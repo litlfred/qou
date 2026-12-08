@@ -1,5 +1,6 @@
 ---
 # qou-3v8h
+$schema: bean/1.0.0
 title: authorNotes is silently dropped on prose/equation/diagram/table — AGENTS.md 4d says every block kind accepts it
 status: completed
 type: task

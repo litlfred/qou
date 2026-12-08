@@ -1,5 +1,6 @@
 ---
 # qou-qgnl
+$schema: bean/1.0.0
 title: 'Classify the 268 B-carrying witnesses: real staleness vs deliberate historical record'
 status: completed
 type: task

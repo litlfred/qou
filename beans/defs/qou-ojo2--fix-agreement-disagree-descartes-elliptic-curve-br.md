@@ -1,5 +1,6 @@
 ---
 # qou-ojo2
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): descartes-elliptic-curve (Bring''s surface)'
 status: todo
 type: task

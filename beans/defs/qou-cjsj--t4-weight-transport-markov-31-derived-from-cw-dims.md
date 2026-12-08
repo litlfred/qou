@@ -1,5 +1,6 @@
 ---
 # qou-cjsj
+$schema: bean/1.0.0
 title: 'T4 weight transport: Markov (3,1) <- derived from CW dims/polarization, not matched; the derivation leg'
 status: completed
 type: task

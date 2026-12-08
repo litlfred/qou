@@ -1,5 +1,6 @@
 ---
 # qou-840k
+$schema: bean/1.0.0
 title: 'EXCISE FLOAT64: 222 float()-casts of q-derived constants across 129 files; existing audit tier was too narrow and read clean'
 status: todo
 type: task

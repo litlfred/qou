@@ -1,5 +1,6 @@
 ---
 # qou-gljq
+$schema: bean/1.0.0
 title: 'Decide the 287 root-level ad-hoc QA review scripts: delete as debris or consolidate'
 status: completed
 type: task

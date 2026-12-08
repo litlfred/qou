@@ -1,5 +1,6 @@
 ---
 # qou-rbfr
+$schema: bean/1.0.0
 title: 'GAP-2: wire GB filtration -> winding class (m,l)/parity from the braid-word GS reduction certificate, turning the merged sign rule from analogy into a derived per-knot predictor (parent qou-xu6t)'
 status: completed
 type: task

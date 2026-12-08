@@ -1,5 +1,6 @@
 ---
 # qou-hnhg
+$schema: bean/1.0.0
 title: 'EPIC: Hecke-semisimplicity Mathlib infra — discharge WenzlCriterion (genericity⇒semisimple) end-to-end'
 status: scrapped
 type: epic

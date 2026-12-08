@@ -1,5 +1,6 @@
 ---
 # qou-xugx
+$schema: bean/1.0.0
 title: Cross-check cor-ma1.pdf at QOU.QBeta.StageC
 status: todo
 type: task

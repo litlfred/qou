@@ -1,5 +1,6 @@
 ---
 # qou-82mc
+$schema: bean/1.0.0
 title: 'The b3 sign is a convexity property of the aggregator: both known assembly failures are one failure'
 status: completed
 type: task

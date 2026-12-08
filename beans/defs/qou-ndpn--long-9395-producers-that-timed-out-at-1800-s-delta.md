@@ -1,5 +1,6 @@
 ---
 # qou-ndpn
+$schema: bean/1.0.0
 title: 'Long #9395 producers that timed out at 1800 s: delta_lambda_fr_identity_phase5c, lr_fusion_self_conj_test'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7vht
+$schema: bean/1.0.0
 title: The hook length formula at general n is what blocks finrank(H_n/rad) = catalan(n+1) — NOT the Catalan combinatorics (qou-7wf6 already closed that)
 status: completed
 type: task

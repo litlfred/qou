@@ -1,5 +1,6 @@
 ---
 # qou-xut3
+$schema: bean/1.0.0
 title: 'Session: phiBProd Lean instantiation + m-plane S inversion (post-#3540/#3543)'
 status: completed
 type: epic

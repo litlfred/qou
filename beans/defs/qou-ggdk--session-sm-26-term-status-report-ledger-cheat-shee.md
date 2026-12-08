@@ -1,5 +1,6 @@
 ---
 # qou-ggdk
+$schema: bean/1.0.0
 title: 'Session: SM 26-term status — report, ledger + cheat-sheet refresh, in-paper 4-C contradiction, Lean hygiene, per-term beans (claude/standard-model-terms-status-ftoejr)'
 status: completed
 type: task

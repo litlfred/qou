@@ -1,5 +1,6 @@
 ---
 # qou-vbyi
+$schema: bean/1.0.0
 title: '2H ATTACK A: derive the interface offset t from a SPACE index (3S1-3D1 tensor channel) - the only route past the proved flavour-only degeneracy'
 status: todo
 type: task

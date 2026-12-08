@@ -1,5 +1,6 @@
 ---
 # qou-0p2h
+$schema: bean/1.0.0
 title: never_raises_dps_audit is blind to a file that never NAMES mpmath — 5 live, 1 fixed, all computing at dps=15
 status: completed
 type: task

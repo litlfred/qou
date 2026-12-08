@@ -1,5 +1,6 @@
 ---
 # qou-bnq7
+$schema: bean/1.0.0
 title: '[REST S-REST-4] Route uploads/ out'
 status: in-progress
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-7xqs
+$schema: bean/1.0.0
 title: '5₂ bridge: part (B) proved sorry-free; the hinv hypothesis it replaced was FALSE'
 status: completed
 type: task

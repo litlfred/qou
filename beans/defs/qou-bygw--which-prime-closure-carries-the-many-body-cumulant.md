@@ -1,5 +1,6 @@
 ---
 # qou-bygw
+$schema: bean/1.0.0
 title: 'Which prime closure carries the many-body cumulants: the all-pairs band routing is not a chain'
 status: completed
 type: task

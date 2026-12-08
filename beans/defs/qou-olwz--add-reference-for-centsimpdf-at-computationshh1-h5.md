@@ -1,5 +1,6 @@
 ---
 # qou-olwz
+$schema: bean/1.0.0
 title: Add reference for centsim.pdf at computations/hh1_h5_cocenter_action.py
 status: completed
 type: task

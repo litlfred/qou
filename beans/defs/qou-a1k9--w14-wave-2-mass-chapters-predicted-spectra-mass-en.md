@@ -1,5 +1,6 @@
 ---
 # qou-a1k9
+$schema: bean/1.0.0
 title: 'W14 wave 2: mass chapters (predicted-spectra, mass-endomorphism, stochastic-mechanics, climax-volume-mass, appendix-mass-binding-algorithms)'
 status: todo
 type: task

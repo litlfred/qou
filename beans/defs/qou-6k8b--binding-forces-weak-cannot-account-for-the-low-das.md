@@ -1,5 +1,6 @@
 ---
 # qou-6k8b
+$schema: bean/1.0.0
 title: 'binding forces: weak cannot account for the low-dashboard error; charge-symmetry breaking is 2.97x too large'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-kvgn
+$schema: bean/1.0.0
 title: 'Merge sweep 2026-09-07: rebase-merge every non-draft open PR whose mergeable_state is clean, verify replay per PR, report the table'
 status: scrapped
 type: task

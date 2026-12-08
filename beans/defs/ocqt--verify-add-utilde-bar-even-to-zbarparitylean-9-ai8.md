@@ -1,5 +1,6 @@
 ---
 # ocqt
+$schema: bean/1.0.0
 title: Verify + add utilde_bar_even to ZBarParity.lean §9 (ai81 ũ=q·u, sorry-free)
 status: completed
 type: task

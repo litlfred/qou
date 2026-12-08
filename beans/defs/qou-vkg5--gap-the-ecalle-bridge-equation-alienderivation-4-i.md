@@ -1,5 +1,6 @@
 ---
 # qou-vkg5
+$schema: bean/1.0.0
 title: 'GAP: the Ecalle bridge equation (AlienDerivation §4) is unproved'
 status: completed
 pr: 8199

@@ -1,5 +1,6 @@
 ---
 # qou-ng7j
+$schema: bean/1.0.0
 title: Detector is blind to non-y_lambda convention-C quantities (tr_M, z); Schur-Weyl is the real per-weight test
 status: todo
 type: task

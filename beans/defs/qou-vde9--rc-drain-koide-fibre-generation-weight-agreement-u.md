@@ -1,5 +1,6 @@
 ---
 # qou-vde9
+$schema: bean/1.0.0
 title: 'RC drain: koide-fibre-generation-weight (agreement unreviewed)'
 status: in-progress
 type: task

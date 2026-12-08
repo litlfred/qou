@@ -1,5 +1,6 @@
 ---
 # qou-rdbr
+$schema: bean/1.0.0
 title: Reconcile topological-mass-trefoil to the 2026-06-30 muon-ID ruling (4_1 = Higgs) + Murakami cite
 status: completed
 type: task

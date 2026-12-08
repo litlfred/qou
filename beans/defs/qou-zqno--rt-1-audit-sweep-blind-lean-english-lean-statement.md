@@ -1,5 +1,6 @@
 ---
 # qou-zqno
+$schema: bean/1.0.0
 title: 'RT-1 (Audit Sweep): Blind `Lean -> English -> Lean` Statement Round-Trip & Paper Statement Equivalence Across Provable Claims'
 status: todo
 type: task

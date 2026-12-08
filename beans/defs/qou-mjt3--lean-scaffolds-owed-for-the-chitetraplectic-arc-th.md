@@ -1,5 +1,6 @@
 ---
 # qou-mjt3
+$schema: bean/1.0.0
 title: 'Lean scaffolds owed for the chi/tetraplectic arc (the ''all assertions lean proved?'' ledger): WignerAxiom class; equivariance no-go (S_5-equivariant map from a 1-dim space to HH^2(M_0) is zero); K_0 -> HH_0 -> k factorisation of dim_q; link Euler number = chi_eu'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gght
+$schema: bean/1.0.0
 title: 'Front 3: adopt SU(3)_c / SU(3)_f in the notation register and sweep the eightfold chapter'
 status: completed
 type: task

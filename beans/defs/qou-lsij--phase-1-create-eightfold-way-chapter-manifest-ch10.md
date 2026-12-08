@@ -1,5 +1,6 @@
 ---
 # qou-lsij
+$schema: bean/1.0.0
 title: 'Phase 1: Create eightfold-way chapter manifest (Ch10)'
 status: completed
 type: task

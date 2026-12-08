@@ -1,5 +1,6 @@
 ---
 # qou-onte
+$schema: bean/1.0.0
 title: 'Research doc: groupoid + derived-category attack routes on the binding gap, with lit requests'
 status: todo
 type: task

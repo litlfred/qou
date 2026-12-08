@@ -1,5 +1,6 @@
 ---
 # qou-ozeg
+$schema: bean/1.0.0
 title: 'GP2: mode-splitting — damping threshold (high modes non-growing) + split Gronwall persistence'
 status: completed
 type: task

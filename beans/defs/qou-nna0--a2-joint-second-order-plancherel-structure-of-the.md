@@ -1,5 +1,6 @@
 ---
 # qou-nna0
+$schema: bean/1.0.0
 title: 'A2: joint second-order Plancherel structure of the R_k entering Cov(Sum_h, R_4)'
 status: scrapped
 type: task

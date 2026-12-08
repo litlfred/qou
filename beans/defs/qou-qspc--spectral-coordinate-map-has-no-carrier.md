@@ -1,5 +1,6 @@
 ---
 # qou-qspc
+$schema: bean/1.0.0
 title: 'q-RH: the spectral coordinate map alpha_i = q^rho_i has no carrier'
 status: completed
 type: task

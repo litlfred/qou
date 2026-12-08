@@ -1,5 +1,6 @@
 ---
 # qou-rdmr
+$schema: bean/1.0.0
 title: 'Layer 3 candidate (parent: qnnq): braid word → cusp winding via the Rademacher symbol (Ghys modular knots). For geodesics on the modular orbifold, the cusp winding of the closed geodesic attached to a word in ⟨L,R⟩ (≅ B₃ up to center) IS the Rademacher function of the conjugacy class — an explicit combinatorial word→integer winding map, exactly the shape Layer 3 needs. Probe: compute Rademacher/linking data for the 4₁ and Borromean braid words and compare against the T4-inverted ϑ (does ϑ/(√3/2 ln q₀) track a Rademacher-type quasimorphism rather than an integer?). Lean: Rademacher symbol on words in two generators is finitary — formalizable.'
 status: completed
 type: task

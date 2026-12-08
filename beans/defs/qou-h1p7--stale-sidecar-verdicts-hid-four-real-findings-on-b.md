@@ -1,5 +1,6 @@
 ---
 # qou-h1p7
+$schema: bean/1.0.0
 title: Stale sidecar verdicts hid four real findings on blocks the voice fix touched
 status: completed
 type: task

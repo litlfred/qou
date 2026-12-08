@@ -1,5 +1,6 @@
 ---
 # qou-zt31
+$schema: bean/1.0.0
 title: 'PROVE(lean): nsi_q_kernel_identification — theorem nsi_q_kernel_identification {E : Type*} [NormedAddCommGroup E] [ctx : NsiQDeformed [cited manuscript]'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pkf3
+$schema: bean/1.0.0
 title: Wire BalancedCategory twist onto QuantumUniverse so q is derived not carried
 status: completed
 type: task

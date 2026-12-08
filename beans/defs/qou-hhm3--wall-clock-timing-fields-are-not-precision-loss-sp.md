@@ -1,5 +1,6 @@
 ---
 # qou-hhm3
+$schema: bean/1.0.0
 title: 'Wall-clock timing fields are not precision loss: split elapsed_sec out of the raw-float64 ratchet (same argument as qou-xt5l integral floats)'
 status: completed
 type: task

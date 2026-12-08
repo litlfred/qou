@@ -1,5 +1,6 @@
 ---
 # qou-84js
+$schema: bean/1.0.0
 title: Prove SpechtClassification.specht_exhausts_irreducibles
 status: completed
 type: task

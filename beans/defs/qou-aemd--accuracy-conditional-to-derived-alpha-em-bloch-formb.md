@@ -1,5 +1,6 @@
 ---
 # qou-aemd
+$schema: bean/1.0.0
 title: "ACCURACY Conditional -> Derived (alpha_EM & R_inf): discharge BlochSuslinUniqueness & ArchimedeanLimit on Form B & narrow Form C AlphaEmTwoLoopBlochSchwingerClass"
 status: completed
 type: task

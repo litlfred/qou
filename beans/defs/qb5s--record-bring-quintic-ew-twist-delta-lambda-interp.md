@@ -1,5 +1,6 @@
 ---
 # qb5s
+$schema: bean/1.0.0
 title: 'Record the Bring-quintic / EW-twist interpretation of the Δ_λ exponent (5 per chain-site) in the audit'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-j6i3
+$schema: bean/1.0.0
 title: 'A6: GSWZ Habiro-ring-of-number-field 5_2 element — archimedean evaluation (open problem, backlog)'
 status: todo
 type: task

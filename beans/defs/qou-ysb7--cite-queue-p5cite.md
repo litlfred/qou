@@ -1,5 +1,6 @@
 ---
 # qou-ysb7
+$schema: bean/1.0.0
 title: Cite queue (P5.CITE)
 status: todo
 type: feature

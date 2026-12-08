@@ -1,5 +1,6 @@
 ---
 # qou-bt3u
+$schema: bean/1.0.0
 title: Formalize fiber-adjoint-involution categorical machinery
 status: todo
 type: feature

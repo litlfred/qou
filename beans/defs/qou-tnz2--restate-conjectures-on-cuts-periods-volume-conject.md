@@ -1,5 +1,6 @@
 ---
 # qou-tnz2
+$schema: bean/1.0.0
 title: 'Restate conjectures on cuts (periods, volume conjecture, RH, Kontsevich–Zagier, …)'
 status: todo
 type: task

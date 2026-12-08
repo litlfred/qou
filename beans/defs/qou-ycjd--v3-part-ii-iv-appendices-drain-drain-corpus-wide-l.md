@@ -1,5 +1,6 @@
 ---
 # qou-ycjd
+$schema: bean/1.0.0
 title: 'V3 [Part II-IV & Appendices Drain]: Drain Corpus-Wide L1 (671), L2 (2,513) & L3 (1,135) Fourth-Wall & Voice Leaks Outside Ch 1-2'
 status: todo
 type: task

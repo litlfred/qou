@@ -1,5 +1,6 @@
 ---
 # qou-mpxa
+$schema: bean/1.0.0
 title: 'Conjecture q-heat-equation-unique: formalise initial-value uniqueness on each finite-dimensional V_j'
 status: todo
 type: task

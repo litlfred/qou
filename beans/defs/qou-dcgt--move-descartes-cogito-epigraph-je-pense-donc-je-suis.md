@@ -1,5 +1,6 @@
 ---
 # qou-dcgt
+$schema: bean/1.0.0
 title: "Move Descartes Cogito epigraph ('Je pense, donc je suis', 1637) from Intro to Intention section in Ch 21"
 status: completed
 type: task

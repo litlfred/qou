@@ -1,5 +1,6 @@
 ---
 # qou-uoo0
+$schema: bean/1.0.0
 title: Is the Phi_b volume-deficit -> |S| scale claim anchor-robust? (KC21)
 status: completed
 type: task

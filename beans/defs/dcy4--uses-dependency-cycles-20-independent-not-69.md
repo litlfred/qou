@@ -1,5 +1,6 @@
 ---
 # dcy4
+$schema: bean/1.0.0
 title: 'uses[] dependency cycles: 20 independent, not 69 — 16 are mutual pairs'
 status: completed
 type: task

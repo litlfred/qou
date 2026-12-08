@@ -1,5 +1,6 @@
 ---
 # bsgu
+$schema: bean/1.0.0
 title: 'Cross the E_unit bridge: open-bond/loop dichotomy (Lean) + scale-free structural argument'
 status: completed
 type: task

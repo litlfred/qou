@@ -1,5 +1,6 @@
 ---
 # qou-lkyq
+$schema: bean/1.0.0
 title: 'Deuteron-wall alien resummation: higher Stokes S_m / fluctuations Phi_m beyond m=1'
 status: completed
 type: task

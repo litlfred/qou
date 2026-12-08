@@ -1,5 +1,6 @@
 ---
 # qou-5iat
+$schema: bean/1.0.0
 title: STALE? fine-structure-observation.md says 'the O(alpha) self-energy coefficient remains open' but H=[2]_q/(8pi) is derived
 status: completed
 type: task

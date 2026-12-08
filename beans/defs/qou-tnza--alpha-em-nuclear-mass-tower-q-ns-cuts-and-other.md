@@ -1,5 +1,6 @@
 ---
 # qou-tnza
+$schema: bean/1.0.0
 title: 'α_EM, nuclear, mass tower, q-NS, cuts and other families'
 status: todo
 type: task

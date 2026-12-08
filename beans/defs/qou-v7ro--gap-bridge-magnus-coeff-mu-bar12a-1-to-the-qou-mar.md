@@ -1,5 +1,6 @@
 ---
 # qou-v7ro
+$schema: bean/1.0.0
 title: 'GAP: bridge Magnus coeff mu-bar(12..A)=+/-1 to the QOU Markov-trace deficit leading coefficient (close MilnorExactOrderConjecture)'
 status: todo
 type: task

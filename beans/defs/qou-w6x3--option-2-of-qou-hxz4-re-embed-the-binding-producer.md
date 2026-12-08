@@ -1,5 +1,6 @@
 ---
 # qou-w6x3
+$schema: bean/1.0.0
 title: 'Option 2 of qou-hxz4: re-embed the binding producer''s word on 3A strands — does it restore level-locality?'
 status: completed
 type: task

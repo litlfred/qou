@@ -1,5 +1,6 @@
 ---
 # qou-pwp9
+$schema: bean/1.0.0
 title: Decouple .github/workflows/build.yml from litlfred/folio-assistant publish.yml@main
 status: completed
 type: feature

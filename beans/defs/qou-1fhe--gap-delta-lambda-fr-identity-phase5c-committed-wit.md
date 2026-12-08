@@ -1,5 +1,6 @@
 ---
 # qou-1fhe
+$schema: bean/1.0.0
 title: 'GAP: delta-lambda-fr-identity-phase5c committed witness disagrees with a fresh run by ~3.85x and the cause is NOT y_lambda'
 status: todo
 type: task

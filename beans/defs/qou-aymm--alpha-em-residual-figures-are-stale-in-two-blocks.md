@@ -1,5 +1,6 @@
 ---
 # qou-aymm
+$schema: bean/1.0.0
 title: 'alpha_EM residual figures are stale in two blocks: open-problems table carries muon-pin order-2 values, hydrogen block cites the wrong prop and quotes an unsourceable 2.1 ppm'
 status: completed
 type: task

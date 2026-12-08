@@ -1,5 +1,6 @@
 ---
 # qou-sycn
+$schema: bean/1.0.0
 title: Vacuity ledger is DETECTOR-SEEDED — my 23 carriers cannot be added, only detected
 status: todo
 type: task

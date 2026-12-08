@@ -1,5 +1,6 @@
 ---
 # qou-7eb8
+$schema: bean/1.0.0
 title: 'Session: prepare-merge-auto on PR #5023 (SM/eightfold)'
 status: completed
 type: task

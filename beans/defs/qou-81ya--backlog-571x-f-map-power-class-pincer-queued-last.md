@@ -1,5 +1,6 @@
 ---
 # qou-81ya
+$schema: bean/1.0.0
 title: 'Backlog: 571x f-map power-class pincer (queued last)'
 status: completed
 type: task

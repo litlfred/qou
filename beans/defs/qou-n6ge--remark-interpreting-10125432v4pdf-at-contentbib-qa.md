@@ -1,5 +1,6 @@
 ---
 # qou-n6ge
+$schema: bean/1.0.0
 title: Remark interpreting 1012.5432v4.pdf at content/bib-qa-verifications.json
 status: completed
 type: task

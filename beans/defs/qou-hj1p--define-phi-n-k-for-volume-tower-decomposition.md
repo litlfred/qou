@@ -1,5 +1,6 @@
 ---
 # qou-hj1p
+$schema: bean/1.0.0
 title: "Define Phi_n(K) for volume-tower-decomposition"
 status: todo
 type: task

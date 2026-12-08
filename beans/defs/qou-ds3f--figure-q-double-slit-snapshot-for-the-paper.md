@@ -1,5 +1,6 @@
 ---
 # qou-ds3f
+$schema: bean/1.0.0
 title: 'Figure: q-double slit snapshot for the paper'
 status: todo
 type: task

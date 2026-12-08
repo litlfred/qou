@@ -1,5 +1,6 @@
 ---
 # qou-mzv5
+$schema: bean/1.0.0
 title: 'CITE: library/0803219 (Murakami, Introduction to the Volume Conjecture) is held but unregistered — M — qou-ic22 has no key to cite'
 status: completed
 type: task

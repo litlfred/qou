@@ -1,5 +1,6 @@
 ---
 # qou-a4u8
+$schema: bean/1.0.0
 title: 'RC drain: su2-emergence-volume-determinant (agreement unreviewed)'
 status: in-progress
 type: task

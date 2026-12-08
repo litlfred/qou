@@ -1,5 +1,6 @@
 ---
 # qou-gld3
+$schema: bean/1.0.0
 title: 'GAP (G3): Jimbo image = full U_q(gl_d) commutant on (K^d)^{⊗n} — not provable from the tree'
 status: completed
 type: task

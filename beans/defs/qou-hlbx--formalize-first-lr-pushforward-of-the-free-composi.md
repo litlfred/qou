@@ -1,5 +1,6 @@
 ---
 # qou-hlbx
+$schema: bean/1.0.0
 title: 'Formalize-first: LR-pushforward of the free composite, entangled deviation determines the binding, substrate-phase recursion class'
 status: todo
 type: task

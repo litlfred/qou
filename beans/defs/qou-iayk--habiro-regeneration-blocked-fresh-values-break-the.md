@@ -1,5 +1,6 @@
 ---
 # qou-iayk
+$schema: bean/1.0.0
 title: 'Habiro regeneration BLOCKED: fresh values break the landed D(u) closed-form law that the old witness satisfies exactly'
 status: completed
 type: task

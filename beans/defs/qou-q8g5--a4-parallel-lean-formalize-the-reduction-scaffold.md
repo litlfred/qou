@@ -1,5 +1,6 @@
 ---
 # qou-q8g5
+$schema: bean/1.0.0
 title: 'A4 (parallel): Lean-formalize the reduction scaffold (tau3=3/n eigenfn, Dirichlet id, Var=|C3|)'
 status: completed
 type: task

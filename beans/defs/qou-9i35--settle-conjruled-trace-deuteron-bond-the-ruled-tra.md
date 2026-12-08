@@ -1,5 +1,6 @@
 ---
 # qou-9i35
+$schema: bean/1.0.0
 title: 'Settle conj:ruled-trace-deuteron-bond: The ruled-trace deuteron bond'
 status: todo
 type: task

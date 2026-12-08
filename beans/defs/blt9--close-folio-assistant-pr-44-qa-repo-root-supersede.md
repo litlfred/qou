@@ -1,5 +1,6 @@
 ---
 # blt9
+$schema: bean/1.0.0
 title: 'Close folio-assistant PR #44 (QA_REPO_ROOT) — superseded by main findContentRepoRoot()'
 status: completed
 type: task

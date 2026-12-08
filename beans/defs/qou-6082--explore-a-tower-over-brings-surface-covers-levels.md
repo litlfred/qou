@@ -1,5 +1,6 @@
 ---
 # qou-6082
+$schema: bean/1.0.0
 title: Explore a tower over Bring's surface (covers / levels)
 status: completed
 type: task

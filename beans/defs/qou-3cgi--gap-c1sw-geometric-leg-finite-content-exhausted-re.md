@@ -1,5 +1,6 @@
 ---
 # qou-3cgi
+$schema: bean/1.0.0
 title: 'GAP: C1↔SW geometric leg — finite content exhausted, residual is W1-W3 geometric-analysis program'
 status: todo
 type: task

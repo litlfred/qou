@@ -1,5 +1,6 @@
 ---
 # yppu
+$schema: bean/1.0.0
 title: 'T7: prepare-merge PR 3445'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0nqs
+$schema: bean/1.0.0
 title: 'GAP: derive nu_q = hbar_q/2 or record it as a modelling choice'
 status: todo
 type: task

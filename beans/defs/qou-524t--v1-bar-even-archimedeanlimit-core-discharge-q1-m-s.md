@@ -1,5 +1,6 @@
 ---
 # qou-524t
+$schema: bean/1.0.0
 title: 'V1 bar-even ArchimedeanLimit core: discharge q→1⁻ × m-sum Tauberian exchange + dilog reflection FE (closes conj items 2-3). Coord #3787; wire to #3773 asymptotic_volume_of_vc. Pure Lean/Mathlib analysis.'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qb8c
+$schema: bean/1.0.0
 title: 'Q_beta anchor swing is 3.8x the L2 target -- settle the pin before any L2 claim'
 status: completed
 type: task

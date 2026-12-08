@@ -1,5 +1,6 @@
 ---
 # qou-f8lit
+$schema: bean/1.0.0
 title: MostowRigidity.figureEight carries a truncated literal, not the exact Vol(4_1)
 status: completed
 type: task

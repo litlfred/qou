@@ -1,5 +1,6 @@
 ---
 # qou-zf7n
+$schema: bean/1.0.0
 title: lean-verify.sh runs bare lean without -DautoImplicit=false -s 65536 (false green)
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-vdvP
+$schema: bean/1.0.0
 title: 'The phase of van der Veen E is unchecked — everything in qou-vdvS is moduli'
 status: completed
 type: task

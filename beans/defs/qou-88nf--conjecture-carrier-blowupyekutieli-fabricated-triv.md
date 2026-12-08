@@ -1,5 +1,6 @@
 ---
 # qou-88nf
+$schema: bean/1.0.0
 title: 'Conjecture carrier: BlowupYekutieli — fabricated trivial-zero instance, asserts nothing'
 status: completed
 type: task

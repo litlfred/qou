@@ -1,5 +1,6 @@
 ---
 # qou-sccd
+$schema: bean/1.0.0
 title: Triage 11 witnesses labelled q0Anchor=muon whose producer my migration moved to physical_proton
 status: completed
 type: task

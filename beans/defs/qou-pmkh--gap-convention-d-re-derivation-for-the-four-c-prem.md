@@ -1,5 +1,6 @@
 ---
 # qou-pmkh
+$schema: bean/1.0.0
 title: 'GAP: convention-D re-derivation for the four C-premised computations sites'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1n7g
+$schema: bean/1.0.0
 title: 'DEFECT: JetOrderIndependence full_rank was discharged by fabricated constant jetPivots = fun _ => (1/4,2,1/8) across ALL orders; the constant extension IS the open conjecture (instance removed PR #4884)'
 status: todo
 type: bug

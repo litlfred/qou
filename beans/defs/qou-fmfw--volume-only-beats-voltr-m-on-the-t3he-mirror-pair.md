@@ -1,5 +1,6 @@
 ---
 # qou-fmfw
+$schema: bean/1.0.0
 title: Volume-only beats Vol*tr_M on the T/3He mirror pair (2.90%, zero free params) — extend to all four L2 targets
 status: todo
 type: task

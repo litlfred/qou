@@ -1,5 +1,6 @@
 ---
 # qou-ahbz
+$schema: bean/1.0.0
 title: 'DEFECT: mba-step09b cites a producer-less witness whose numbers contradict the live pipeline by 38-226%'
 status: scrapped
 type: task

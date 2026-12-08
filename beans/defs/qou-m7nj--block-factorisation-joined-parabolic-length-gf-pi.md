@@ -1,5 +1,6 @@
 ---
 # qou-m7nj
+$schema: bean/1.0.0
 title: 'Block factorisation joined: parabolic length + gf_pi -> gf_blocks'
 status: completed
 type: task

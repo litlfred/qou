@@ -1,5 +1,6 @@
 ---
 # qou-vv6l
+$schema: bean/1.0.0
 title: 'RC drain: p1-spectral-sobolev (agreement unreviewed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # zpcf
+$schema: bean/1.0.0
 title: Create branch, commit, push, PR, and prepare merge
 status: scrapped
 type: task

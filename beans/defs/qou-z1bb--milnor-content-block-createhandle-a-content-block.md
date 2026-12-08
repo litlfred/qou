@@ -1,5 +1,6 @@
 ---
 # qou-z1bb
+$schema: bean/1.0.0
 title: 'Milnor content block: create/handle a content block documenting the Milnor-brevity convention (milnor-amalgamated-flow)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ls86
+$schema: bean/1.0.0
 title: 'Many-body collective term R: strictly positive and bounded on the well-bound regime'
 status: todo
 type: task

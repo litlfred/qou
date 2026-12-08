@@ -1,5 +1,6 @@
 ---
 # qou-incu
+$schema: bean/1.0.0
 title: 'Settle conj:edge-share-unknown-mechanism: Bulk edge share as a Markov power (unknown mechanism)'
 status: todo
 type: task

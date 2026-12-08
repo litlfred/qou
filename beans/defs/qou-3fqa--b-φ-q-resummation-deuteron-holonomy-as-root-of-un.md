@@ -1,5 +1,6 @@
 ---
 # qou-3fqa
+$schema: bean/1.0.0
 title: 'B: Φ_q resummation — deuteron holonomy as root-of-unity R-matrix 4-Φ_q product (2509.02354); resum beyond μ₀ leading term'
 status: todo
 type: task

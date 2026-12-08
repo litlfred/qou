@@ -1,5 +1,6 @@
 ---
 # qou-kc8h
+$schema: bean/1.0.0
 title: 'L4-3: Far-sum kill + (2n+1)->N swap (elementary given L4-2)'
 status: completed
 type: task

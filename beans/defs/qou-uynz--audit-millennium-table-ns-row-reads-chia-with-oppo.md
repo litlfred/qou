@@ -1,5 +1,6 @@
 ---
 # qou-uynz
+$schema: bean/1.0.0
 title: 'AUDIT: millennium table NS row reads chi(A) with opposite polarity and carries no free delta'
 status: completed
 type: task

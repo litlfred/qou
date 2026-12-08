@@ -1,5 +1,6 @@
 ---
 # qou-ieys
+$schema: bean/1.0.0
 title: 'Session: live-lean-stats + content-review batch (obubxk)'
 status: scrapped
 type: epic

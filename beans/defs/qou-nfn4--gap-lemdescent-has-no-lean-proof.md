@@ -1,5 +1,6 @@
 ---
 # qou-nfn4
+$schema: bean/1.0.0
 title: 'GAP: lem:descent has no Lean proof'
 status: todo
 type: task

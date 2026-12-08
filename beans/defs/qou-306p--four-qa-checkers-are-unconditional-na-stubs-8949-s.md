@@ -1,5 +1,6 @@
 ---
 # qou-306p
+$schema: bean/1.0.0
 title: Four QA checkers are unconditional n/a stubs — 8949 sidecar entries with zero information, two of them named proof-build-green / proof-no-axiom-growth; and they dilute the published M5 by 30-47 pp
 status: in-progress
 type: task

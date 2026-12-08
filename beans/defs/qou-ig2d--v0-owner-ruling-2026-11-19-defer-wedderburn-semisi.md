@@ -1,5 +1,6 @@
 ---
 # qou-ig2d
+$schema: bean/1.0.0
 title: 'V0 [Owner Ruling 2026-11-19]: Defer Wedderburn Semisimplicity Past QOU to Ch 5 (SemisimpleBlockData) & Move def:frobenius-hopf-substrate to Ch 1'
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-odkf
+$schema: bean/1.0.0
 title: 'ctype coverage guard is RED on main: 3 new family-blind sites, 3 stale baselines, and InterfaceKind cannot express the weighted family at all'
 status: completed
 type: bug

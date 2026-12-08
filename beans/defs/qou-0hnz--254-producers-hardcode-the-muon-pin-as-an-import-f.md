@@ -1,5 +1,6 @@
 ---
 # qou-0hnz
+$schema: bean/1.0.0
 title: 254 producers hardcode the MUON pin as an import fallback; 78 under a 'proton' comment
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 0g88
+$schema: bean/1.0.0
 title: 'LP-dual: option_b_proton_mass_full_chain.py missing active_set dual field (flagged by lp_dual_witness_validator)'
 status: completed
 type: task

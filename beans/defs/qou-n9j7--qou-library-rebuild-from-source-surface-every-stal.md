@@ -1,5 +1,6 @@
 ---
 # qou-n9j7
+$schema: bean/1.0.0
 title: 'QOU library rebuild from source: surface every stale-cache red at once'
 status: completed
 type: task

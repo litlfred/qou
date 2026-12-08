@@ -1,5 +1,6 @@
 ---
 # qou-87ms
+$schema: bean/1.0.0
 title: check-sidecars.sh reads only the working tree — a clean run on a committed branch proves nothing
 status: completed
 type: task

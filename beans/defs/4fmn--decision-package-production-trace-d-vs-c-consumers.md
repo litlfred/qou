@@ -1,5 +1,6 @@
 ---
 # 4fmn
+$schema: bean/1.0.0
 title: 'Decision package: production trace D vs C (consumers + magnitudes)'
 status: completed
 type: task

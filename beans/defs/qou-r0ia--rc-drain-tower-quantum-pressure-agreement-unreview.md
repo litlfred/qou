@@ -1,5 +1,6 @@
 ---
 # qou-r0ia
+$schema: bean/1.0.0
 title: 'RC drain: tower-quantum-pressure (agreement unreviewed)'
 status: completed
 type: task

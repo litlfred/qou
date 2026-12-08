@@ -1,5 +1,6 @@
 ---
 # qou-f1qs
+$schema: bean/1.0.0
 title: 'Lean: general-n normalisation and indexing for the two-row weights (yw_branching is done)'
 status: todo
 type: task

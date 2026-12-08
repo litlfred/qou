@@ -1,5 +1,6 @@
 ---
 # qou-wngo
+$schema: bean/1.0.0
 title: 'BUG: main is RED on lake build QOU — HyperbolicGeodesicZAxis.lean, 4 errors, 2 of them one-word fixes'
 status: completed
 type: bug

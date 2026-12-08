@@ -1,5 +1,6 @@
 ---
 # qou-d8c7
+$schema: bean/1.0.0
 title: Mass endomorphism
 status: todo
 type: epic

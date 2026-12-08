@@ -1,5 +1,6 @@
 ---
 # qou-b2or
+$schema: bean/1.0.0
 title: 'RC drain: substrate-massive-regime (agreement unreviewed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ftji
+$schema: bean/1.0.0
 title: 'RC drain: qou-exists-axiom-3 (agreement stale)'
 status: in-progress
 type: task

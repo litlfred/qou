@@ -1,5 +1,6 @@
 ---
 # qou-u8ji
+$schema: bean/1.0.0
 title: 'b_pred''s agreement with the measured mirror slope exists ONLY in the grouped ordering: canonical moves the plateau 1.42 -> 2.69 and flips the sign of kappa_AME'
 status: todo
 pr: 8321

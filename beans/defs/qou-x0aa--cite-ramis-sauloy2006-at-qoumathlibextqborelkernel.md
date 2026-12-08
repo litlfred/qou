@@ -1,5 +1,6 @@
 ---
 # qou-x0aa
+$schema: bean/1.0.0
 title: Cite [ramis-sauloy2006] at QOU/MathlibExt/QBorelKernel.lean — Thm 3.8/3.9 tie the level-δ q-Borel invariants to the alien derivations by theta multiplication
 status: completed
 pr: 8431

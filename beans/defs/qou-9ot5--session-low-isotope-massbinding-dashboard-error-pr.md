@@ -1,5 +1,6 @@
 ---
 # qou-9ot5
+$schema: bean/1.0.0
 title: 'Session: low-isotope mass+binding dashboard — error provenance, convention-D migration audit, cheat-sheet alignment, work plan'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-91qi
+$schema: bean/1.0.0
 title: Cite [freedman2003] at conj:quantum-computational-universality
 status: completed
 type: task

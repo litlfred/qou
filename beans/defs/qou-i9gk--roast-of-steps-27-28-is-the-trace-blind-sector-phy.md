@@ -1,5 +1,6 @@
 ---
 # qou-i9gk
+$schema: bean/1.0.0
 title: 'ROAST of Steps 27-28: is the trace-blind sector physical, and is E_2/E_1 a vertex or only a propagator?'
 status: todo
 type: task

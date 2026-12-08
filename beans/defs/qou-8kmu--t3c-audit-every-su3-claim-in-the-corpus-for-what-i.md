@@ -1,5 +1,6 @@
 ---
 # qou-8kmu
+$schema: bean/1.0.0
 title: 'T3c: audit every SU(3) claim in the corpus for what it acts on'
 status: completed
 type: task

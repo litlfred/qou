@@ -1,5 +1,6 @@
 ---
 # qou-t8bo
+$schema: bean/1.0.0
 title: General-rank tower inclusion H_n -> H_{n+1} via min coset reps
 status: completed
 type: task

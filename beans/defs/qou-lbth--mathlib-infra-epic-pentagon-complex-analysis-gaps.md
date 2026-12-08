@@ -1,5 +1,6 @@
 ---
 # qou-lbth
+$schema: bean/1.0.0
 title: 'MATHLIB-INFRA EPIC (pentagon): complex-analysis gaps blocking PentagonRigidity Φ₁/Φ₂-entire leg — Hadamard factorization + elliptic divisor-degree (both absent from Mathlib v4.24.0; audit docs/audits/2026-07-20-pentagon-entire-leg.md)'
 status: todo
 type: feature

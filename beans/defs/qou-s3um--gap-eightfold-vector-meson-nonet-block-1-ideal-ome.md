@@ -1,5 +1,6 @@
 ---
 # qou-s3um
+$schema: bean/1.0.0
 title: 'GAP: eightfold vector-meson nonet block (1-) — ideal omega-phi mixing is where the octet formula genuinely FAILS'
 status: completed
 type: task

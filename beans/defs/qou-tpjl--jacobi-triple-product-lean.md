@@ -1,5 +1,6 @@
 ---
 # qou-tpjl
+$schema: bean/1.0.0
 title: Jacobi triple product in Lean from the finite Rothe identity (F13)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # bind
+$schema: bean/1.0.0
 title: 'binding_link_volumes: the Hopf substitution tests the volume, not the hyperbolic flag'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ekox
+$schema: bean/1.0.0
 title: Add reference for 2412.02281v1.pdf at content/schema/references.ts
 status: completed
 type: task

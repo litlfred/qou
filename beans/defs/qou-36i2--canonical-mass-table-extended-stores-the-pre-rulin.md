@@ -1,5 +1,6 @@
 ---
 # qou-36i2
+$schema: bean/1.0.0
 title: canonical-mass-table-extended stores the PRE-RULING grouped word in braid_word_canonical, and qou-mass prefers it BY DESIGN
 status: todo
 type: bug

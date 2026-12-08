@@ -1,5 +1,6 @@
 ---
 # qou-joia
+$schema: bean/1.0.0
 title: 'q-NS probe arithmetic: 16 of 17 compute in float64 — wider than the two witness-tier beans, and the directive that scopes it postdates them'
 status: todo
 type: task

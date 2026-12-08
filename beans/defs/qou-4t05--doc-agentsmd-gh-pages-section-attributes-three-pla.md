@@ -1,5 +1,6 @@
 ---
 # qou-4t05
+$schema: bean/1.0.0
 title: 'DOC: AGENTS.md gh-pages section attributes three platform workflows to this repo'
 status: scrapped
 type: task

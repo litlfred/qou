@@ -1,5 +1,6 @@
 ---
 # qou-xtej
+$schema: bean/1.0.0
 title: 'B3: wire (star) as canonical compute path — exact-verified utility, cancellation-free Habiro-tail Borel (compute-infra only; D_odd stays scope-(a))'
 status: completed
 type: task

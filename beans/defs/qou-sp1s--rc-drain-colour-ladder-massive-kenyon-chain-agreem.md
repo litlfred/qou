@@ -1,5 +1,6 @@
 ---
 # qou-sp1s
+$schema: bean/1.0.0
 title: 'RC drain: colour-ladder-massive-kenyon-chain (agreement unreviewed)'
 status: todo
 type: task

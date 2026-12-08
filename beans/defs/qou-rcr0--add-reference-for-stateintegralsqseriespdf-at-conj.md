@@ -1,5 +1,6 @@
 ---
 # qou-rcr0
+$schema: bean/1.0.0
 title: Add reference for state.integrals.qseries.pdf at conj:stokes-dt-bps-bridge
 status: completed
 type: task

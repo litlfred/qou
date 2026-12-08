@@ -1,5 +1,6 @@
 ---
 # qou-zyov
+$schema: bean/1.0.0
 title: 'one-voice-style-guide: clarify the primary audience (2nd-year grad, core courses, no derived/monoidal/sheaves)'
 status: completed
 type: task

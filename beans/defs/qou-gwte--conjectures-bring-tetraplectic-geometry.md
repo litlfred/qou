@@ -1,5 +1,6 @@
 ---
 # qou-gwte
+$schema: bean/1.0.0
 title: 'Conjectures: Bring / tetraplectic geometry'
 status: completed
 type: epic

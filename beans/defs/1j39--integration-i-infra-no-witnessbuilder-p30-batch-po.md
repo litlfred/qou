@@ -1,5 +1,6 @@
 ---
 # 1j39
+$schema: bean/1.0.0
 title: 'Integration: I-infra-no-witnessbuilder-P30 batch port'
 status: scrapped
 type: task

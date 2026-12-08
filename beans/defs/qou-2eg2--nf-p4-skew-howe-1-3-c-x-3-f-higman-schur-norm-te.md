@@ -1,5 +1,6 @@
 ---
 # qou-2eg2
+$schema: bean/1.0.0
 title: 'NF-P4: Skew-Howe (1^3)_c x (3)_f Higman-Schur norm test on proton /q^3 normaliser'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9ohz
+$schema: bean/1.0.0
 title: 'PERF: per_generator_V_hat_3A -- one mpf coefficient forces an object-dtype O(dim^3) matmul; the word collapses to alpha*sigma+beta'
 status: completed
 type: task

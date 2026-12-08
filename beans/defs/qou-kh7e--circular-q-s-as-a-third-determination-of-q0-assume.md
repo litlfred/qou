@@ -1,5 +1,6 @@
 ---
 # qou-kh7e
+$schema: bean/1.0.0
 title: 'CIRCULAR: q*_S as a ''third determination of q0'' assumes (H1)'
 status: completed
 type: task

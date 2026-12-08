@@ -1,5 +1,6 @@
 ---
 # qou-w3jd
+$schema: bean/1.0.0
 title: 'S3 attack: S3-equivariant link-level EM coupling functional on B(3He) — derive the triple-channel coefficient'
 status: completed
 type: task

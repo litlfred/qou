@@ -1,5 +1,6 @@
 ---
 # qou-usol
+$schema: bean/1.0.0
 title: 'Construct wedderburnEmbed: block-diagonal is constructive, only the RSK count needs Fin (n!)'
 status: completed
 type: task

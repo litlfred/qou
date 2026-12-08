@@ -1,5 +1,6 @@
 ---
 # qou-u6n2
+$schema: bean/1.0.0
 title: 'GAP: the 3-way tr_M cross-check diverges 6-90% on 12/12 pairs -- likely a CONVENTION mismatch presented as a precision failure'
 status: todo
 type: task

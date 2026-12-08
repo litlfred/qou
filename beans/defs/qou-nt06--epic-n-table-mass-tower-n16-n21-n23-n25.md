@@ -1,5 +1,6 @@
 ---
 # qou-nt06
+$schema: bean/1.0.0
 title: 'N-table F: Mass tower (N16–N21, N23–N25)'
 status: todo
 type: epic

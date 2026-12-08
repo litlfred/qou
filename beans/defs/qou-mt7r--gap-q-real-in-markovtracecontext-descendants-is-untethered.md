@@ -1,5 +1,6 @@
 ---
 # qou-mt7r
+$schema: bean/1.0.0
 title: 'GAP: q_real in MarkovTraceContext descendants is untethered from the inherited q'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5qwb
+$schema: bean/1.0.0
 title: rho-k-co-casimir-extended is the last raw-float64 REGRESSED red; only a full re-run clears it
 status: completed
 type: task

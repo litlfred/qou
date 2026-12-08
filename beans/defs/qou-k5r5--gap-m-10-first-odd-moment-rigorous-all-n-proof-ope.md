@@ -1,5 +1,6 @@
 ---
 # qou-k5r5
+$schema: bean/1.0.0
 title: 'GAP: M_1>0 (first odd moment) — rigorous all-n proof OPEN; identity Lean-proved, Kerov-CLT gives asymptotic only'
 status: todo
 type: task

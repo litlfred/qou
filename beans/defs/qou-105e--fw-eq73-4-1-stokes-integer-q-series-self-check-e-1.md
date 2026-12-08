@@ -1,5 +1,6 @@
 ---
 # qou-105e
+$schema: bean/1.0.0
 title: FW eq(73) 4_1 Stokes integer q-series self-check (E_1 = divisor-fn Lambert series)
 status: completed
 type: task

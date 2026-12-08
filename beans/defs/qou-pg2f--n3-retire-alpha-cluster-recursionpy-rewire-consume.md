@@ -1,5 +1,6 @@
 ---
 # qou-pg2f
+$schema: bean/1.0.0
 title: 'N3 [Retire alpha_cluster_recursion.py & Rewire Consumers]: Excise Non-Lean 64 m_e G + Vol(7^2_1) Cluster Recursion & Wire Lean-Backed Simplicial/H_4 Compute'
 status: completed
 type: task

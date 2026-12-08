@@ -1,5 +1,6 @@
 ---
 # qou-floy
+$schema: bean/1.0.0
 title: 'qbeta Wenzl decomposition c3 = -2 - (3/2)W4: the ledger''s -0.0005 ppm ''exact match'' is convention-C; under canonical D it is +601 ppm'
 status: completed
 type: task

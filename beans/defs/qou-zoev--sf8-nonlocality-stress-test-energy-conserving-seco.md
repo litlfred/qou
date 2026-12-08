@@ -1,5 +1,6 @@
 ---
 # qou-zoev
+$schema: bean/1.0.0
 title: 'SF8: nonlocality stress test — energy-conserving second-neighbor transfer in the DN model; does the per-amplitude structure (r_n, dissipation-scale crossing) survive? (epic qou-a3n3)'
 status: completed
 type: task

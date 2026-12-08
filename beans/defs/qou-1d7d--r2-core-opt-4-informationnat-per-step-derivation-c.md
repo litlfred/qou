@@ -1,5 +1,6 @@
 ---
 # qou-1d7d
+$schema: bean/1.0.0
 title: 'R2-core opt 4: information/nat-per-step derivation (contingent on entropy hook from exploration)'
 status: scrapped
 type: task

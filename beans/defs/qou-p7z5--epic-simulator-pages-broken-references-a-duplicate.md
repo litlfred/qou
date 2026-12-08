@@ -1,5 +1,6 @@
 ---
 # qou-p7z5
+$schema: bean/1.0.0
 title: Simulator pages — broken references, a duplicated tree, and no live config reader
 status: completed
 type: feature

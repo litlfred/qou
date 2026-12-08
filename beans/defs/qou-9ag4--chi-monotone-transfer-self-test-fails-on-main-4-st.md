@@ -1,5 +1,6 @@
 ---
 # qou-9ag4
+$schema: bean/1.0.0
 title: 'chi_monotone_transfer._self_test fails on main: 4 strict_averaged oracle witnesses are pre-convention artifacts'
 status: completed
 type: bug

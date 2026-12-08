@@ -1,5 +1,6 @@
 ---
 # qou-col1
+$schema: bean/1.0.0
 title: 'C1 kernel: the LEVEL reading — L_K is a recurrence on the residue sequence across jet levels, not a t-shift operator; re-scope #6582/#6610'
 status: completed
 type: task

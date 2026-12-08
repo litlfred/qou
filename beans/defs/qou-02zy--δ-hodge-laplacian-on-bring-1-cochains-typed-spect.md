@@ -1,5 +1,6 @@
 ---
 # qou-02zy
+$schema: bean/1.0.0
 title: 'Δ₁ Hodge Laplacian on Bring 1-cochains: typed spectrum and Green function (60 = 29 + 23 + 8)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gh6m
+$schema: bean/1.0.0
 title: 'Door-ii: Gevrey-1/2 reframe — q-lift kernel IS the binding resurgent object (half-slope = proved Gevrey-1/2), NOT the colored-Jones module (Route C); is C1 itself the prolongation-symbol carrier?'
 status: completed
 type: task

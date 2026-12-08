@@ -1,5 +1,6 @@
 ---
 # qou-j0m5
+$schema: bean/1.0.0
 title: 'g_A / V_ud / mu_p/mu_n comparison scheme: literature verdict'
 status: completed
 type: task

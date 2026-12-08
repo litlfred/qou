@@ -1,5 +1,6 @@
 ---
 # qou-yd54
+$schema: bean/1.0.0
 title: Wire 3D Stacked alpha-Simplex + 4x4 Hankel Z_{3A}^{(4)} + Two-Term QED Across Z=0..118 Isotope Witnesses & Periodic-Table Atlas
 status: completed
 type: task

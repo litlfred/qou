@@ -1,5 +1,6 @@
 ---
 # qou-9l0d
+$schema: bean/1.0.0
 title: 120 tritangent planes + HC plane model — unexplored Bring structures from Braden-DH 2024
 status: todo
 type: task

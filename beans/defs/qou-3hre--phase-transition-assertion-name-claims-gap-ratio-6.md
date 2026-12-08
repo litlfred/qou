@@ -1,5 +1,6 @@
 ---
 # qou-3hre
+$schema: bean/1.0.0
 title: phase-transition assertion name claims gap ratio ~6-10x but the script computes 4.26-6.45x
 status: completed
 type: task

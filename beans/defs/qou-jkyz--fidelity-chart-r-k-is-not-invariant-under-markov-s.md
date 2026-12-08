@@ -1,5 +1,6 @@
 ---
 # qou-jkyz
+$schema: bean/1.0.0
 title: 'Fidelity chart: R̂_k is not invariant under Markov stabilisation; find a stabilisation-invariant chart'
 status: todo
 type: task

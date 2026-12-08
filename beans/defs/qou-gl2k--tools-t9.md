@@ -1,5 +1,6 @@
 ---
 # qou-gl2k
+$schema: bean/1.0.0
 title: '[TOOLS T9] Regenerate-and-diff process for the Lean content producers gen-gluing-lean.py and gen-hecke-corner-column.py'
 status: completed
 type: feature

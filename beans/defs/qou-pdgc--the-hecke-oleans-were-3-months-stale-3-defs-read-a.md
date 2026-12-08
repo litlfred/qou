@@ -1,5 +1,6 @@
 ---
 # qou-pdgc
+$schema: bean/1.0.0
 title: 'The Hecke oleans were 3 months stale: 3 defs read as AXIOMS and wenzlBridge carried a retracted form'
 status: completed
 type: task

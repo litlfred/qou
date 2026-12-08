@@ -1,5 +1,6 @@
 ---
 # qou-efzm
+$schema: bean/1.0.0
 title: '5 orphan QA sidecars: one block missing its .ts, four with no block at all'
 status: completed
 type: task

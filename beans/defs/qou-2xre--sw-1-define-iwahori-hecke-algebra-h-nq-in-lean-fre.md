@@ -1,5 +1,6 @@
 ---
 # qou-2xre
+$schema: bean/1.0.0
 title: 'SW-1: define Iwahori-Hecke algebra H_n(q) in Lean (FreeAlgebra quotient; σ_i, quadratic (σ_i-q)(σ_i+q⁻¹)=0 + braid relations)'
 status: completed
 type: task

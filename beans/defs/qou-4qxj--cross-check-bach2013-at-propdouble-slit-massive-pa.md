@@ -1,5 +1,6 @@
 ---
 # qou-4qxj
+$schema: bean/1.0.0
 title: Cross-check [bach2013] at prop:double-slit-massive-pattern
 status: completed
 type: task

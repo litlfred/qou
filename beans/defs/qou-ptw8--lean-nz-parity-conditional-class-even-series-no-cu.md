@@ -1,5 +1,6 @@
 ---
 # qou-ptw8
+$schema: bean/1.0.0
 title: 'Lean: NZ-parity conditional class + even-series no-cubic-rung lemma'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-l2xx
+$schema: bean/1.0.0
 title: 'PROVE(lean): elliptic_divisor_degree_zero — theorem elliptic_divisor_degree_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsElliptic f ω₁ ω₂) (hi [cited manuscript]'
 status: completed
 type: task

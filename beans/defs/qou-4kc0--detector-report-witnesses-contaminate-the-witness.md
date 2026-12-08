@@ -1,5 +1,6 @@
 ---
 # qou-4kc0
+$schema: bean/1.0.0
 title: Detector-report witnesses contaminate the witness-copy index — measured, only the self case fixed
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9d8p
+$schema: bean/1.0.0
 title: 'Constructive 9: computable model-quantity definitions; remove Float'
 status: completed
 type: task

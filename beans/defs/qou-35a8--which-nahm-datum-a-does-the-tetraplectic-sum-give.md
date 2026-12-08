@@ -1,5 +1,6 @@
 ---
 # qou-35a8
+$schema: bean/1.0.0
 title: Which Nahm datum A does the tetraplectic sum give beyond 4_1?
 status: todo
 type: task

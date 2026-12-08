@@ -1,5 +1,6 @@
 ---
 # qou-kyik
+$schema: bean/1.0.0
 title: 'PROVE(lean): parity_regime_selection — theorem parity_regime_selection [ctx : ParityRegimeSelectionContext] : ctx.sign_val = (-(1 [cited manuscript]'
 status: todo
 type: task

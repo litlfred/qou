@@ -1,5 +1,6 @@
 ---
 # qou-1ccx
+$schema: bean/1.0.0
 title: 'GAP (detector): lean-self-assuming-audit.py rule 2 misses the ANONYMOUS instance binder - [C X] + ClassName.field. Successor cause to qou-24m2, which fixed the NAMED [ctx : C] case'
 status: todo
 type: task

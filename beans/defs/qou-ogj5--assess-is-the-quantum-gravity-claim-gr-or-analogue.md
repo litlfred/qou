@@ -1,5 +1,6 @@
 ---
 # qou-ogj5
+$schema: bean/1.0.0
 title: 'Assess: is the quantum-gravity claim GR or analogue/acoustic gravity'
 status: completed
 type: task

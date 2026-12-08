@@ -1,5 +1,6 @@
 ---
 # qou-pdio
+$schema: bean/1.0.0
 title: 'NF-P2: Discharge MixedResidueZero in BridgeAColourSplit and prove FlavourWeightSplit equals pivotal skew-Howe trace'
 status: completed
 type: task

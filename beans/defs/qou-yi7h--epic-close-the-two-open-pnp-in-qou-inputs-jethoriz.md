@@ -1,5 +1,6 @@
 ---
 # qou-yi7h
+$schema: bean/1.0.0
 title: Close the two open P≠NP-in-QOU inputs — JetHorizonTransfer.transfer instance + det(Gram)=[n]_q!
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # 4f2d
+$schema: bean/1.0.0
 title: 'λ_A excision: per-knot Hecke density across QOU'
 status: completed
 type: epic

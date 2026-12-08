@@ -1,5 +1,6 @@
 ---
 # qou-m8zb
+$schema: bean/1.0.0
 title: 'GAP: deprecated aliases + call-site migration for the 10 cellContent / 3 axialDistance copies (cdup follow-up)'
 status: todo
 type: task

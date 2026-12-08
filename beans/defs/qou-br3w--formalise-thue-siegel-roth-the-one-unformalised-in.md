@@ -1,5 +1,6 @@
 ---
 # qou-br3w
+$schema: bean/1.0.0
 title: 'Formalise Thue-Siegel-Roth: the one unformalised input the trajectory lane takes as a hypothesis'
 status: completed
 type: task

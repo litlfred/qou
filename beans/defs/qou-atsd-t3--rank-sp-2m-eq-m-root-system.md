@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t3
+$schema: bean/1.0.0
 title: 'T3: rank Sp(2m)=m — m=1 torus fully pinned (lower + torus-upper + self-centralizing over a field); remaining gap = MAXIMALITY via connected-reductive structure theory (root count)'
 status: completed
 type: task

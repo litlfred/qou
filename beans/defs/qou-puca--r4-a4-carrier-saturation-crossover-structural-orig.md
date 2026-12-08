@@ -1,5 +1,6 @@
 ---
 # qou-puca
+$schema: bean/1.0.0
 title: 'R4: A~4 carrier saturation crossover — structural origin (new datum from 6Li discriminator)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-37mj
+$schema: bean/1.0.0
 title: Cite [bugeaud2011] at folio/quantum-observable-universe/lean/QOU/MathlibExt/RSZIsoformalInterfa…
 status: completed
 type: task

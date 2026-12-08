@@ -1,5 +1,6 @@
 ---
 # qou-zzu4
+$schema: bean/1.0.0
 title: 'Dispatch: Lean gap drain (background agent, non-C-frame sorry)'
 status: completed
 type: task

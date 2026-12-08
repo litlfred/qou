@@ -1,5 +1,6 @@
 ---
 # stv9
+$schema: bean/1.0.0
 title: 'λ_A: extend coordination broadcast to remaining open PRs (qbeta/alpha_em/infra)'
 status: completed
 type: task

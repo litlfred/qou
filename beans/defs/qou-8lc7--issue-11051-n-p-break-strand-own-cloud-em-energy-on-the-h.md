@@ -1,5 +1,6 @@
 ---
 # qou-8lc7
+$schema: bean/1.0.0
 title: 'Issue #11051: n–p break: strand own-cloud EM energy on the H-cell (follow-up to #10962)'
 status: completed
 type: task

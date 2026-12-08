@@ -1,5 +1,6 @@
 ---
 # qou-4tqt
+$schema: bean/1.0.0
 title: 'Ito 0805.1447: the atom-word non-hyperbolicity is an instance of Nielsen-Thurston - closures are periodic/reducible, not pseudo-Anosov'
 status: todo
 type: task

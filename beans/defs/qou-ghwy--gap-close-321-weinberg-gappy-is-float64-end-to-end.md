@@ -1,5 +1,6 @@
 ---
 # qou-ghwy
+$schema: bean/1.0.0
 title: 'GAP: close_321_weinberg_gap.py is float64 end to end (sympy → np.complex128 → eigvals) under a witness declaring compute_dps 70; no precision gate covers the sympy→numpy route'
 status: todo
 type: task

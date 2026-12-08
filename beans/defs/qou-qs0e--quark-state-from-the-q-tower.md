@@ -1,5 +1,6 @@
 ---
 # qou-qs0e
+$schema: bean/1.0.0
 title: 'Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence'
 status: todo
 type: epic

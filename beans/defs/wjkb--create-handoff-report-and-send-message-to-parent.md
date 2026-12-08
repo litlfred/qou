@@ -1,5 +1,6 @@
 ---
 # wjkb
+$schema: bean/1.0.0
 title: Create handoff report and send message to parent
 status: completed
 type: task

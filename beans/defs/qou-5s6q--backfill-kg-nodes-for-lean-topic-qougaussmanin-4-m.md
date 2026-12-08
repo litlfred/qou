@@ -1,5 +1,6 @@
 ---
 # qou-5s6q
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.GaussManin (4 modules)
 status: todo
 type: task

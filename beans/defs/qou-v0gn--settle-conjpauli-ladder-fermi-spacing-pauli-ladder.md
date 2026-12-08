@@ -1,5 +1,6 @@
 ---
 # qou-v0gn
+$schema: bean/1.0.0
 title: 'Settle conj:pauli-ladder-fermi-spacing: Pauli-ladder spacing at the radius-law Fermi energy'
 status: todo
 type: task

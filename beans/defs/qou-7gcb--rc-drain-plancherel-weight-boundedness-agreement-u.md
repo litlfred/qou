@@ -1,5 +1,6 @@
 ---
 # qou-7gcb
+$schema: bean/1.0.0
 title: 'RC drain: plancherel-weight-boundedness (agreement unreviewed)'
 status: in-progress
 type: task

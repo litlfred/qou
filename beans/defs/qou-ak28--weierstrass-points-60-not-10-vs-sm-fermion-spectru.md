@@ -1,5 +1,6 @@
 ---
 # qou-ak28
+$schema: bean/1.0.0
 title: Weierstrass points (60, not 10) vs SM fermion spectrum — explore S₅-orbit decomposition
 status: todo
 type: task

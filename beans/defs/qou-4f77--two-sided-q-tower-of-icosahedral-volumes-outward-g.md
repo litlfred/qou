@@ -1,5 +1,6 @@
 ---
 # qou-4f77
+$schema: bean/1.0.0
 title: 'Two-sided q-tower of icosahedral volumes: outward growth, inward refinement, Kron-reduction coarsening'
 status: todo
 type: task

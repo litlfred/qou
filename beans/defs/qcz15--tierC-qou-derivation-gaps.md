@@ -1,5 +1,6 @@
 ---
 # qcz15
+$schema: bean/1.0.0
 title: 'TIER C: q-Collatz-on-QOU derivation gaps (map from QOU, obstruction, Kummer)'
 status: todo
 type: feature

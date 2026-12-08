@@ -1,5 +1,6 @@
 ---
 # qou-ontj
+$schema: bean/1.0.0
 title: 'Check whether any production compute implements the defective EM decomposition (start: predicted-spectra/stable-nucleus-valley stable-(Z,N) selection)'
 status: todo
 type: task

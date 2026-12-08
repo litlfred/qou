@@ -1,5 +1,6 @@
 ---
 # qou-p5az
+$schema: bean/1.0.0
 title: 'GP5: Riccati lower growth (Lean) + Levi-lock ladder-scaling probe (corpus κ²=πν/Γ ⇒ β=1 tension)'
 status: completed
 type: task

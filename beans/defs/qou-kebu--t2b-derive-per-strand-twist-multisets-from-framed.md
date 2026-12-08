@@ -1,5 +1,6 @@
 ---
 # qou-kebu
+$schema: bean/1.0.0
 title: 'T2b: derive per-strand twist multisets from framed braid words'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-k7tj
+$schema: bean/1.0.0
 title: 'RC drain: r-matrix-braiding-structure (agreement stale)'
 status: completed
 type: task

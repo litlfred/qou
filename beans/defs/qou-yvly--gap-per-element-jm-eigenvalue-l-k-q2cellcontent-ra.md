@@ -1,5 +1,6 @@
 ---
 # qou-yvly
+$schema: bean/1.0.0
 title: 'GAP: per-element JM eigenvalue L_k -> q^{2*cellContent} (Ram Thm 4.1) — the last input to barSymJMSum_block_eigenvalue'
 status: completed
 type: task

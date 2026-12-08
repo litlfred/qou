@@ -1,5 +1,6 @@
 ---
 # qou-lv5t
+$schema: bean/1.0.0
 title: 'Session: vndn execution tranche — A2 rank-4 + A1 induction start + A4 upstream prep + A3 trace bridge (branch claude/vndn-execution-2026-07-19)'
 status: completed
 type: epic

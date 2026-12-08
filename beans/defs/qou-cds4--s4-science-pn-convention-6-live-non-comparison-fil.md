@@ -1,5 +1,6 @@
 ---
 # qou-cds4
+$schema: bean/1.0.0
 title: 'S4 (SCIENCE): p/n convention — 6 live non-comparison files + 28 witnesses off bring_color_weighted'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # fwr1
+$schema: bean/1.0.0
 title: 'adjudicate the 274 surviving same-chapter forward uses[] edges'
 status: completed
 type: task

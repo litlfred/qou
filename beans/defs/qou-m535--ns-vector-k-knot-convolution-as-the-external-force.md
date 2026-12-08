@@ -1,5 +1,6 @@
 ---
 # qou-m535
+$schema: bean/1.0.0
 title: 'NS vector K: knot convolution (#) as the external force — forced-NS reformulation via ILP/SDP operator selection'
 status: todo
 type: task

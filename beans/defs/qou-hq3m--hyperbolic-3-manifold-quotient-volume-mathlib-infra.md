@@ -1,5 +1,6 @@
 ---
 # qou-hq3m
+$schema: bean/1.0.0
 title: 'Mathlib infra: the volume of a hyperbolic 3-manifold as a quotient of H^3'
 status: completed
 type: task

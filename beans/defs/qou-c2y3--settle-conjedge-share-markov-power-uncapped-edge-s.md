@@ -1,5 +1,6 @@
 ---
 # qou-c2y3
+$schema: bean/1.0.0
 title: 'Settle conj:edge-share-markov-power-uncapped: Edge share as an uncapped Markov power of completed cells'
 status: todo
 type: task

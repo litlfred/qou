@@ -1,5 +1,6 @@
 ---
 # qou-r1wi
+$schema: bean/1.0.0
 title: 'GAP: discharge sorry in qGaussianSolvesQHeat and decide the δ0 limit form'
 status: completed
 type: task

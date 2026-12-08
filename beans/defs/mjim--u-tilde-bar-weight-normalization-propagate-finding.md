@@ -1,5 +1,6 @@
 ---
 # mjim
+$schema: bean/1.0.0
 title: 'u-tilde bar-weight normalization: propagate finding corpus-wide (1jrh ledger, c_k registry, channel-rotation-askey-lit cross-refs)'
 status: completed
 type: task

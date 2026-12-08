@@ -1,5 +1,6 @@
 ---
 # qou-5mkt
+$schema: bean/1.0.0
 title: Add reference for 1304.2705v1.pdf at content/schema/references.ts (new id, e.g. garoufalidis-kash…
 status: completed
 type: task

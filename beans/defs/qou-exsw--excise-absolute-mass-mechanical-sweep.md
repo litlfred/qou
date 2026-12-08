@@ -1,5 +1,6 @@
 ---
 # qou-exsw
+$schema: bean/1.0.0
 title: 'excise-absolute-mass: mechanical sweep (AGENTS.md, cheat-sheet, canonical_mass, content)'
 status: completed
 type: task

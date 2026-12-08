@@ -1,5 +1,6 @@
 ---
 # qou-580o
+$schema: bean/1.0.0
 title: 'UNDISCLOSED C->D FLIP: the PSLQ probe''s z was switched to convention D inside a Lambda-Cl2 naming commit, and its witness was never regenerated'
 status: completed
 type: task

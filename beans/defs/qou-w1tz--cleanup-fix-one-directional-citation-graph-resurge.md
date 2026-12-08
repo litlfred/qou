@@ -1,5 +1,6 @@
 ---
 # qou-w1tz
+$schema: bean/1.0.0
 title: 'Cleanup: fix one-directional citation graph — resurgence/compute thread rarely cites the surreal/Écalle home back (utilization audit E2/G5 partially done)'
 status: todo
 type: task

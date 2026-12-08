@@ -1,5 +1,6 @@
 ---
 # qou-w7yt
+$schema: bean/1.0.0
 title: 'Settle conj:deuteron-counit-skein-binding: Deuteron binding on the counit skein'
 status: todo
 type: task

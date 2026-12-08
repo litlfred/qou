@@ -1,5 +1,6 @@
 ---
 # qou-85c2
+$schema: bean/1.0.0
 title: Add reference for On the Garoufalidis-Kashaev State-Integral Invariant.pdf at rem:q-dilogarithm-p…
 status: completed
 type: task

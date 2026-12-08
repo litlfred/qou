@@ -1,5 +1,6 @@
 ---
 # qou-rgmv
+$schema: bean/1.0.0
 title: 'B3: truncated offset product tends to π²/6 − Li₂(1/x)'
 status: todo
 type: task

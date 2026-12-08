@@ -1,5 +1,6 @@
 ---
 # bwhk
+$schema: bean/1.0.0
 title: 'BWH-2: Beasley-Witten localization = Hecke MTC (the physics identification)'
 status: completed
 type: task

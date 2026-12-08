@@ -1,5 +1,6 @@
 ---
 # qou-wqst
+$schema: bean/1.0.0
 title: 'Step 4: prove drinfeldIso is monoidal (braided instance)'
 status: completed
 type: task

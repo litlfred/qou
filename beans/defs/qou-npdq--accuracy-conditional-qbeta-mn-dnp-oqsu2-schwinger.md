@@ -1,5 +1,6 @@
 ---
 # qou-npdq
+$schema: bean/1.0.0
 title: "ACCURACY Conditional (Q_beta, m_n, Delta m_np): discharge C1-C3 & test 2-scale O_q(SU(2)) Haar KMS + Schwinger/residue closure of -0.4569 MeV split"
 status: completed
 type: task

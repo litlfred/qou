@@ -1,5 +1,6 @@
 ---
 # qou-t1gv
+$schema: bean/1.0.0
 title: 'StandardYoungTableau (BraidKnot seed): Finite instance + hook positivity — CLOSED sorry-free'
 status: completed
 type: task

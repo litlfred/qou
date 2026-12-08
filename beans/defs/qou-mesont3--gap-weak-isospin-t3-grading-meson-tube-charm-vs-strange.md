@@ -1,5 +1,6 @@
 ---
 # qou-mesont3
+$schema: bean/1.0.0
 title: 'GAP: weak-isospin T₃ grading of the H₃(q) meson tube (charm vs strange; refines qou-qpj9)'
 status: completed
 type: task

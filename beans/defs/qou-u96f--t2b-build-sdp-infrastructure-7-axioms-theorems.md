@@ -1,5 +1,6 @@
 ---
 # qou-u96f
+$schema: bean/1.0.0
 title: 'T2B: Build SDP infrastructure (7 axioms → theorems)'
 status: scrapped
 type: task

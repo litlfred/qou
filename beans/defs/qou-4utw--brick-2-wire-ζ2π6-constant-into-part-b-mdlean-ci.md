@@ -1,5 +1,6 @@
 ---
 # qou-4utw
+$schema: bean/1.0.0
 title: 'Brick 2: wire ζ(2)=π²/6 constant into Part B .md/Lean (cite LiTwo_one)'
 status: completed
 type: task

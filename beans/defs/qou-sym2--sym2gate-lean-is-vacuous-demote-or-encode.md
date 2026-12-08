@@ -1,5 +1,6 @@
 ---
 # qou-sym2
+$schema: bean/1.0.0
 title: Sym2Gate.lean is vacuous — demote or encode the real decomposition claim
 status: completed
 type: task

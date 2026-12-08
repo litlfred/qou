@@ -1,5 +1,6 @@
 ---
 # qou-awwk
+$schema: bean/1.0.0
 title: chi_convention_from_values_audit does not cover the -at-qinv- family
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-g5sp
+$schema: bean/1.0.0
 title: The entire Bruhat / Coxeter-order component is unreachable from QOU.lean (9 modules, includes merged main work)
 status: completed
 pr: 8333

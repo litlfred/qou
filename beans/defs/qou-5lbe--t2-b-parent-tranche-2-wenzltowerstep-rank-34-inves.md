@@ -1,5 +1,6 @@
 ---
 # qou-5lbe
+$schema: bean/1.0.0
 title: 'T2-b (parent: tranche-2): WenzlTowerStep rank 3→4 — investigate proving semisimple_ascend concretely at n=3 (H3 semisimple + H4 Gram nondegeneracy ⇒ H4 semisimple) or via explicit wedderburn₄; identify what the honest Lean statement is'
 status: completed
 type: task

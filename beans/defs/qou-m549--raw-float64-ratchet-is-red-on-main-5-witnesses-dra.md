@@ -1,5 +1,6 @@
 ---
 # qou-m549
+$schema: bean/1.0.0
 title: 'Raw-float64 ratchet is RED on main: 5 witnesses, drained at the producer (PR #6453)'
 status: completed
 type: bug

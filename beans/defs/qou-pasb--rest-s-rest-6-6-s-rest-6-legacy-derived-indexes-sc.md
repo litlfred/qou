@@ -1,5 +1,6 @@
 ---
 # qou-pasb
+$schema: bean/1.0.0
 title: '[REST S-REST-6] Legacy derived indexes'
 status: todo
 type: feature

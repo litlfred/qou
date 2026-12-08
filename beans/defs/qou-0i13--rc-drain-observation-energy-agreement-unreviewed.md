@@ -1,5 +1,6 @@
 ---
 # qou-0i13
+$schema: bean/1.0.0
 title: 'RC drain: observation-energy (agreement unreviewed)'
 status: in-progress
 type: task

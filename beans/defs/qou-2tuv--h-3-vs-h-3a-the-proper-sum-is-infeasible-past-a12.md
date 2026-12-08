@@ -1,5 +1,6 @@
 ---
 # qou-2tuv
+$schema: bean/1.0.0
 title: 'H_3 vs H_{3A}: the proper sum is infeasible past A~12, so substitution cannot fix the heavy-atom rows'
 status: todo
 type: task

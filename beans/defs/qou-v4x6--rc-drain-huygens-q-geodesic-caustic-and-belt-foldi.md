@@ -1,5 +1,6 @@
 ---
 # qou-v4x6
+$schema: bean/1.0.0
 title: 'RC drain: huygens-q-geodesic-caustic-and-belt-folding (agreement unreviewed)'
 status: completed
 type: task

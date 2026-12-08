@@ -1,5 +1,6 @@
 ---
 # qou-d5eg
+$schema: bean/1.0.0
 title: 'q0 re-pin staleness on alpha-k-per-force-assembly.witness.json: committed witness is MUON-pinned, q_at() now returns PROTON - every delta_q_value_at_q0 digit moves'
 status: completed
 type: task

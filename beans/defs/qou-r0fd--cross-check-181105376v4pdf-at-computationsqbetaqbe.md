@@ -1,5 +1,6 @@
 ---
 # qou-r0fd
+$schema: bean/1.0.0
 title: Cross-check 1811.05376v4.pdf at computations/qbeta/qbeta_c3_borel_pade_resummation_probe.py
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # t6ba
+$schema: bean/1.0.0
 title: 'Data-integrity: path_b_habiro_mass_probe crashes on A>=3 (unsubstituted check_q free symbol)'
 status: completed
 type: task

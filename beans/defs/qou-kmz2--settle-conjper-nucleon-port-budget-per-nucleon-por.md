@@ -1,5 +1,6 @@
 ---
 # qou-kmz2
+$schema: bean/1.0.0
 title: 'Settle conj:per-nucleon-port-budget: Per-nucleon port budget of the binding network'
 status: todo
 type: task

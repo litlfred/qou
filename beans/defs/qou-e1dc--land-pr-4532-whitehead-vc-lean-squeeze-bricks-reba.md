@@ -1,5 +1,6 @@
 ---
 # qou-e1dc
+$schema: bean/1.0.0
 title: 'Land PR #4532 (Whitehead VC Lean squeeze bricks): rebase onto main (post-#4394 merge), prepare-merge, Copilot review, merge'
 status: completed
 type: task

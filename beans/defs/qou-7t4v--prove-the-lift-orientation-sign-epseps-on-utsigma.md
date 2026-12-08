@@ -1,5 +1,6 @@
 ---
 # qou-7t4v
+$schema: bean/1.0.0
 title: Prove the lift orientation sign eps*eps on UT(Sigma_4) in Lean (replaces the liftSign modelling input)
 status: todo
 type: task

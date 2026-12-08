@@ -1,5 +1,6 @@
 ---
 # qou-w0zn
+$schema: bean/1.0.0
 title: 'GAP: hup off-diagonal (DU-UD=I) on the Young lattice — the last brick of the RSK-free SW-3 route'
 status: scrapped
 type: task

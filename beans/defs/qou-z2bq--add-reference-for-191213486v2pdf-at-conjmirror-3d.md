@@ -1,5 +1,6 @@
 ---
 # qou-z2bq
+$schema: bean/1.0.0
 title: Add reference for 1912.13486v2.pdf at conj:mirror-3d-3d-correspondence
 status: completed
 type: task

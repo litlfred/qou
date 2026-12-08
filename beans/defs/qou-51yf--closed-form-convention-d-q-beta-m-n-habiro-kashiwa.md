@@ -1,5 +1,6 @@
 ---
 # qou-51yf
+$schema: bean/1.0.0
 title: Closed-Form Convention-D Q_beta / m_n Habiro-Kashiwara Rungs c_3, c_4 on Mirror-Projected alpha_D^proj + Two-Term QED
 status: scrapped
 type: task

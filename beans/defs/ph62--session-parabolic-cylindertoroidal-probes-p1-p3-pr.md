@@ -1,5 +1,6 @@
 ---
 # ph62
+$schema: bean/1.0.0
 title: 'Session: parabolic-cylinder/toroidal probes P1-P3 (PR #3445)'
 status: completed
 type: epic

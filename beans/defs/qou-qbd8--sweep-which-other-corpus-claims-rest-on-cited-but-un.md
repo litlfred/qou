@@ -1,5 +1,6 @@
 ---
 # qou-qbd8
+$schema: bean/1.0.0
 title: 'Sweep: which other corpus claims rest on cited-but-unchecked literature assertions?'
 status: todo
 type: task

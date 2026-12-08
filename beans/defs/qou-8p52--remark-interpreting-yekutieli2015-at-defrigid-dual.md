@@ -1,5 +1,6 @@
 ---
 # qou-8p52
+$schema: bean/1.0.0
 title: Remark interpreting [yekutieli2015] at def:rigid-dualizing-complex
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vsho
+$schema: bean/1.0.0
 title: Cite [sauloy2004] at QOU/MathlibExt/RSZIsoformalInterface.lean — Prop 4.1 gives the algebraic 'one slope ⇒ End^{>0}(M0)=0 ⇒ trivial Stokes sheaf' behind rszIsoformalDim_one
 status: completed
 type: task

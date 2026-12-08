@@ -1,5 +1,6 @@
 ---
 # qou-o35z
+$schema: bean/1.0.0
 title: Remark interpreting 9705010v1.pdf at prop:mi-sw-abelianisation
 status: completed
 type: task

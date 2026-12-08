@@ -1,5 +1,6 @@
 ---
 # 26pw
+$schema: bean/1.0.0
 title: Tighten SUPERSEDED-rho_q caveat (Kashaev-limit, not small corrections) [DONE]
 status: completed
 type: task

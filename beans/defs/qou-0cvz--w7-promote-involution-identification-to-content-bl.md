@@ -1,5 +1,6 @@
 ---
 # qou-0cvz
+$schema: bean/1.0.0
 title: 'W7: promote involution identification to content block + Lean (mass-theory)'
 status: completed
 type: task

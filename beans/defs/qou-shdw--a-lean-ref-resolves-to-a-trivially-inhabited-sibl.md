@@ -1,5 +1,6 @@
 ---
 # qou-shdw
+$schema: bean/1.0.0
 title: A lean.ref resolves to a trivially-inhabited sibling while the substantive theorem of the same name sits in the library
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yucw
+$schema: bean/1.0.0
 title: 'NZ deformation gap: smooth u(q₀) ruled out (ratio 1 vs -4.08)'
 status: completed
 type: task

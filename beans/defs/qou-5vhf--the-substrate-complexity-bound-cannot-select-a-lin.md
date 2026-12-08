@@ -1,5 +1,6 @@
 ---
 # qou-5vhf
+$schema: bean/1.0.0
 title: The substrate complexity bound cannot select a link — n_braid is a readout, and the slack grows with A
 status: completed
 type: task

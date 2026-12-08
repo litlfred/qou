@@ -1,5 +1,6 @@
 ---
 # qou-kzjb
+$schema: bean/1.0.0
 title: 'KZ braid representation vs Jimbo R-matrix on the Drinfeld category D_ℏ (split from qou-zoyv)'
 status: todo
 type: task

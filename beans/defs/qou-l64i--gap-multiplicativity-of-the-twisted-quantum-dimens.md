@@ -1,5 +1,6 @@
 ---
 # qou-l64i
+$schema: bean/1.0.0
 title: 'GAP: multiplicativity of the twisted quantum dimension, dim(X tensor Y) = dim X * dim Y'
 status: completed
 type: task

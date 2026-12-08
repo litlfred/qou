@@ -1,5 +1,6 @@
 ---
 # qou-2017
+$schema: bean/1.0.0
 title: 'W2: Ocneanu conditional-expectation tower E_n : H_{n+1} -> H_n in Lean — build on the cyclicity bricks (#4126/#4110)'
 status: completed
 type: task

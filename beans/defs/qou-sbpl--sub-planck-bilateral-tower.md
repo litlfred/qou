@@ -1,5 +1,6 @@
 ---
 # qou-sbpl
+$schema: bean/1.0.0
 title: 'Sub-Planck bilateral tower: Doob walk, Martin boundary, gravity notes (from owner paste)'
 status: todo
 type: task

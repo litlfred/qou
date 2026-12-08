@@ -1,5 +1,6 @@
 ---
 # 3v0v
+$schema: bean/1.0.0
 title: Audit quoted-physics kets case-by-case (Feynman dictionary 9 files, q-game-of-life, berry-vortex, e-hartree, borromean-h4, VOA vacuum)
 status: completed
 type: task

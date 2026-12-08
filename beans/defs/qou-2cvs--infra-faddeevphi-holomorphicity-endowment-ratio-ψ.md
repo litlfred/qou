@@ -1,5 +1,6 @@
 ---
 # qou-2cvs
+$schema: bean/1.0.0
 title: 'Infra: FaddeevPhi holomorphicity endowment — ratio Ψ/Φ entire (hratio; closes uniqueUpToScalar via the landed reduction)'
 status: completed
 type: task

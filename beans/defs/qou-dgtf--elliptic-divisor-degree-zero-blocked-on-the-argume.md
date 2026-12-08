@@ -1,5 +1,6 @@
 ---
 # qou-dgtf
+$schema: bean/1.0.0
 title: 'elliptic_divisor_degree_zero: blocked on the argument principle'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # aj81
+$schema: bean/1.0.0
 title: Resolve 5 placeholders/TODOs in qou/stochastic-mechanics
 status: completed
 type: task

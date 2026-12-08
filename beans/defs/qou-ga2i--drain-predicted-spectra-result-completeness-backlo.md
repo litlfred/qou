@@ -1,5 +1,6 @@
 ---
 # qou-ga2i
+$schema: bean/1.0.0
 title: Drain predicted-spectra result-completeness backlog
 status: in-progress
 type: epic

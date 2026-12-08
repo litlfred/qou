@@ -1,5 +1,6 @@
 ---
 # nk0s
+$schema: bean/1.0.0
 title: Run QA script against proposed changes
 status: completed
 type: task

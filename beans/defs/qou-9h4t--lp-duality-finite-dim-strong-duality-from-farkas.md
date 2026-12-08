@@ -1,5 +1,6 @@
 ---
 # qou-9h4t
+$schema: bean/1.0.0
 title: 'LP duality: finite-dim strong duality from Farkas'
 status: completed
 type: task

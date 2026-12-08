@@ -1,5 +1,6 @@
 ---
 # qou-922d
+$schema: bean/1.0.0
 title: 'Issue #10973: Attack the ³H Coulomb error: Cartan vs Hecke sector, graph-circuit Coulomb, cell radius c'
 status: completed
 type: task

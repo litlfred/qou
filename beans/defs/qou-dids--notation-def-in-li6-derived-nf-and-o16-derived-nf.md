@@ -1,5 +1,6 @@
 ---
 # qou-dids
+$schema: bean/1.0.0
 title: 'NOTATION: |def| in li6-derived-nf and o16-derived-nf is an undefined synonym for the formally-defined |dem| (demand magnitude); the Li6 ''table order'' complaint does not reproduce'
 status: completed
 type: task

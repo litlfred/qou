@@ -1,5 +1,6 @@
 ---
 # pk6c
+$schema: bean/1.0.0
 title: 'wall-side §7c: universal-braid-branching — de-R/acknowledge'
 status: completed
 type: task

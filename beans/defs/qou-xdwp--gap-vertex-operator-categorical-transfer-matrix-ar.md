@@ -1,5 +1,6 @@
 ---
 # qou-xdwp
+$schema: bean/1.0.0
 title: 'GAP: vertex-operator + categorical-transfer-matrix — architectural blockers behind the parse errors'
 status: completed
 type: task

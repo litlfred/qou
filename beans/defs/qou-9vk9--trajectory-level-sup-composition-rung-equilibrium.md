@@ -1,5 +1,6 @@
 ---
 # qou-9vk9
+$schema: bean/1.0.0
 title: 'Trajectory-level sup composition: rung_equilibrium chained by induction on rungs — closes amplitude-repair remainder (a) (epic qou-a3n3)'
 status: completed
 type: task

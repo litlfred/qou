@@ -1,5 +1,6 @@
 ---
 # qou-v6vp
+$schema: bean/1.0.0
 title: char_fast._compiled_sigmas returns a CONSTANT function of q; "mpmath50" is a label with no high-precision data
 status: completed
 type: task

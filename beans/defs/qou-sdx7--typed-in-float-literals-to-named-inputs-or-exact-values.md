@@ -1,5 +1,6 @@
 ---
 # qou-sdx7
+$schema: bean/1.0.0
 title: 'Typed-in float literals: named empirical inputs or exact values'
 status: todo
 type: task

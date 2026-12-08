@@ -1,5 +1,6 @@
 ---
 # qou-b2ie
+$schema: bean/1.0.0
 title: 'hecke-engine GP bug: chi_lambdas_via_gp wrong on some plain words (min reproducer [(1,6),(1,7),(-1,9),(1,8),(-1,7)] at H12, chi_[12] != q); seminormal mpfr correct — fix Rust GP path + add trivial-rep regression'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-z08b
+$schema: bean/1.0.0
 title: 'GAP: ruled-word context trace g is not bar-even; locate the bar-breaking part of nuc11_interleaved structurally'
 status: todo
 type: task

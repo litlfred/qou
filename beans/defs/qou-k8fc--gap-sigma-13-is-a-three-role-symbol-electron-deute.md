@@ -1,5 +1,6 @@
 ---
 # qou-k8fc
+$schema: bean/1.0.0
 title: 'GAP: sigma_1^3 is a three-role symbol (electron / deuteron / nucleon binding factor in H_3) and the deuteron role is unsupported'
 status: todo
 type: task

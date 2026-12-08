@@ -1,5 +1,6 @@
 ---
 # qou-sekl
+$schema: bean/1.0.0
 title: 'categorical-dq-squared-proof.lean: delete shadowing :True stub'
 status: completed
 type: task

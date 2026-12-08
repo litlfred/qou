@@ -1,5 +1,6 @@
 ---
 # qou-t7zg
+$schema: bean/1.0.0
 title: 'GAP: Markov-trace axioms had forall-bound parameters that collapsed tr_M to zero'
 status: completed
 type: task

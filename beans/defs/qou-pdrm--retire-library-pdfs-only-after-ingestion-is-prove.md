@@ -1,5 +1,6 @@
 ---
 # qou-pdrm
+$schema: bean/1.0.0
 title: Retire the library PDFs from main only after doc ingestion is proven
 status: todo
 type: task

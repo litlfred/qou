@@ -1,5 +1,6 @@
 ---
 # 4w5r
+$schema: bean/1.0.0
 title: Character-variety framing remark block (Pi_free=abelian rep, bound=discrete faithful, Im=holonomy)
 status: completed
 type: task

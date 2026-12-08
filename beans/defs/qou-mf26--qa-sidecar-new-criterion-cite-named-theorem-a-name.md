@@ -1,5 +1,6 @@
 ---
 # qou-mf26
+$schema: bean/1.0.0
 title: 'QA-sidecar NEW criterion cite-named-theorem: a named theorem/condition invoked in prose (e.g. ''Gröbner-Shirshov normal-form theorem'') must carry a citation — catches missing/mis-attributed refs'
 status: completed
 type: task

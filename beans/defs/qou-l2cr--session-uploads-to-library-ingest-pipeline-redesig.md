@@ -1,5 +1,6 @@
 ---
 # qou-l2cr
+$schema: bean/1.0.0
 title: 'Session: uploads to library ingest pipeline redesign'
 status: completed
 type: task

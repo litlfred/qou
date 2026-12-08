@@ -1,5 +1,6 @@
 ---
 # qou-4r5m
+$schema: bean/1.0.0
 title: '[TOOLS T2] qou: declare computations/ witnesses and fsh-guts/ in qou.json'
 status: completed
 type: feature

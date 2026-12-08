@@ -1,5 +1,6 @@
 ---
 # qou-ve5n
+$schema: bean/1.0.0
 title: 'Session: lean-formalization-closure-2026-08-03 (continued)'
 status: completed
 type: task

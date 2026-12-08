@@ -1,5 +1,6 @@
 ---
 # qou-akee
+$schema: bean/1.0.0
 title: 'Phase 3: Move SM appendix blocks to eightfold-way'
 status: todo
 type: task

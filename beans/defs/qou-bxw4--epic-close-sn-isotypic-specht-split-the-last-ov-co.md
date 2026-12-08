@@ -1,5 +1,6 @@
 ---
 # qou-bxw4
+$schema: bean/1.0.0
 title: 'EPIC: close sn_isotypic_specht_split — the last OV-cone gap'
 status: completed
 type: epic

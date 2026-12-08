@@ -1,5 +1,6 @@
 ---
 # qou-k8oj
+$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-5]: Q_beta c_k Ladder, n-p Splitting & Two-Loop 1-ppQ Radiative Dressings'
 status: todo
 type: epic

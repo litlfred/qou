@@ -1,5 +1,6 @@
 ---
 # qou-dgpz
+$schema: bean/1.0.0
 title: 'Option B: a DERIVED atom→knot rule at A ≥ 4 (conj:canonical-knot-id-sdp) — the one route that unblocks the EM-linking exponent p'
 status: todo
 type: task

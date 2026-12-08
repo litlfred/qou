@@ -1,5 +1,6 @@
 ---
 # qou-8mxc
+$schema: bean/1.0.0
 title: Add GPMT 3-Row Cumulant Sign-Window & A=3 Mirror Split Diagnostics to threerow_extensive_cumulant_forward_probe.py
 status: completed
 type: task

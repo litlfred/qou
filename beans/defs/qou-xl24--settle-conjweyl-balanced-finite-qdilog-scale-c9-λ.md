@@ -1,5 +1,6 @@
 ---
 # qou-xl24
+$schema: bean/1.0.0
 title: 'Settle conj:weyl-balanced-finite-qdilog-scale: C9-Λ (Weyl-balanced): the nine-strand release scale'
 status: todo
 type: task

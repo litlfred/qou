@@ -1,5 +1,6 @@
 ---
 # qou-wiub
+$schema: bean/1.0.0
 title: 'GAP: A=3 amplitude E — local Stokes route walled; derive E from the GLOBAL Birkhoff connection matrix'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # 5311
+$schema: bean/1.0.0
 title: 'Mature keystone: JointGaloisBraidAction (G_mot × B_n joint equivariant action)'
 status: completed
 type: task

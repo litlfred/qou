@@ -1,5 +1,6 @@
 ---
 # qou-na7x
+$schema: bean/1.0.0
 title: 'Port the one-strand trace law into the qou Lake package'
 status: todo
 type: task

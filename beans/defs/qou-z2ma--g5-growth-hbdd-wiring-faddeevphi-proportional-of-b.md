@@ -1,5 +1,6 @@
 ---
 # qou-z2ma
+$schema: bean/1.0.0
 title: 'G5: growth => hbdd wiring => faddeevPhi_proportional_of_bounded_ratio'
 status: completed
 type: task

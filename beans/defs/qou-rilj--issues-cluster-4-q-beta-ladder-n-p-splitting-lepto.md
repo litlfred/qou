@@ -1,5 +1,6 @@
 ---
 # qou-rilj
+$schema: bean/1.0.0
 title: 'Issues-Cluster-4: Q_beta Ladder, n-p Splitting, Lepton Normalisation & Octet/Weak Braids (15 Open GitHub Issues)'
 status: completed
 type: task

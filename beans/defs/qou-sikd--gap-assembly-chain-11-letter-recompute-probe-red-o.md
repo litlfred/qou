@@ -1,5 +1,6 @@
 ---
 # qou-sikd
+$schema: bean/1.0.0
 title: 'GAP: assembly_chain_11_letter_recompute_probe red on main (3/7) — LIVE literals predate the beta_Bor nucleon-word fix'
 status: completed
 type: task

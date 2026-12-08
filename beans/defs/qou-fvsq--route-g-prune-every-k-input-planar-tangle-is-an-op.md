@@ -1,5 +1,6 @@
 ---
 # qou-fvsq
+$schema: bean/1.0.0
 title: 'Route G prune: every k-input planar tangle is an operad composite of tangles with at most two input discs (Jones Prop 1.20) — no irreducibly 3-ary planar operation exists at degree zero'
 status: completed
 type: task

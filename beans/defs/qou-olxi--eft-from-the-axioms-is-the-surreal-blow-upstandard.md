@@ -1,5 +1,6 @@
 ---
 # qou-olxi
+$schema: bean/1.0.0
 title: 'EFT from the axioms: is the surreal blow-up/standard-part calculus a Weinberg-Wilson effective-field-theory filter, and which EFT characteristics follow from the QOU axioms'
 status: todo
 type: task

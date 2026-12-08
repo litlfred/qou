@@ -1,5 +1,6 @@
 ---
 # qou-4paj
+$schema: bean/1.0.0
 title: 'FALSE AXIOMS: the two nucleon-mass axioms assert propositions whose negations are provable'
 status: completed
 type: task

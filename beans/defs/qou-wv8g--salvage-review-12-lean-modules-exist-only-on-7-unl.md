@@ -1,5 +1,6 @@
 ---
 # qou-wv8g
+$schema: bean/1.0.0
 title: 'Salvage review: 12 Lean modules exist only on 7 unlanded branches'
 status: todo
 type: task

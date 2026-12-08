@@ -1,5 +1,6 @@
 ---
 # qou-aoav
+$schema: bean/1.0.0
 title: 'PROVE(lean): pbw_corollary — theorem pbw_corollary (ord : AdmissibleOrder G) (sys : RewritingSystem G k) (hgs : IsGrobn [cited manuscript]'
 status: completed
 type: task

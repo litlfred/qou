@@ -1,5 +1,6 @@
 ---
 # qou-jyqd
+$schema: bean/1.0.0
 title: convention-C audit skips _deprecated, but two deprecated producers are still named by content
 status: todo
 type: task

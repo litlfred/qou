@@ -1,5 +1,6 @@
 ---
 # qou-lmr1
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:ClassicalRiemannHypothesis — noncomputable instance : ClassicalRiemannHypothesis  [cited manuscript]'
 status: scrapped
 type: task

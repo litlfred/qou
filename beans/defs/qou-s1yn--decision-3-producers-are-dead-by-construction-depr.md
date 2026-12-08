@@ -1,5 +1,6 @@
 ---
 # qou-s1yn
+$schema: bean/1.0.0
 title: 'DECISION: 3 producers are dead by construction — deprecate, delete, or keep as tombstones?'
 status: completed
 type: task

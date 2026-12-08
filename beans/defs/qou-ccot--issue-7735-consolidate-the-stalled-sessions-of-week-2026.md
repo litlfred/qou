@@ -1,5 +1,6 @@
 ---
 # qou-ccot
+$schema: bean/1.0.0
 title: 'Issue #7735: Consolidate the stalled sessions of week 2026-10-05 into four work streams'
 status: completed
 type: task

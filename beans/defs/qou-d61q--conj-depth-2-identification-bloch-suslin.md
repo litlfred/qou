@@ -1,5 +1,6 @@
 ---
 # qou-d61q
+$schema: bean/1.0.0
 title: 'Prove or refute conj:depth-2-identification-bloch-suslin (tau_arch of G^(2) vs K_3^ind)'
 status: todo
 type: task

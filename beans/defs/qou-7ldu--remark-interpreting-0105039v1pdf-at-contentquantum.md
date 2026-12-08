@@ -1,5 +1,6 @@
 ---
 # qou-7ldu
+$schema: bean/1.0.0
 title: Remark interpreting 0105039v1.pdf at content/quantum-observable-universe/mass-endomorphism/comple…
 status: completed
 type: task

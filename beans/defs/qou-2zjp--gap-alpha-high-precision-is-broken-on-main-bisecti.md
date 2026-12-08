@@ -1,5 +1,6 @@
 ---
 # qou-2zjp
+$schema: bean/1.0.0
 title: 'GAP: alpha_high_precision is broken on main — bisection bracket no longer contains a root'
 status: scrapped
 type: task

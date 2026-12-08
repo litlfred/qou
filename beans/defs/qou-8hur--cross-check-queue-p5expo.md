@@ -1,5 +1,6 @@
 ---
 # qou-8hur
+$schema: bean/1.0.0
 title: Cross-check queue (P5.EXPO)
 status: todo
 type: feature

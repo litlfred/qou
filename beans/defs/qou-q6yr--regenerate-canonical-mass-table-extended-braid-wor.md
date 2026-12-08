@@ -1,5 +1,6 @@
 ---
 # qou-q6yr
+$schema: bean/1.0.0
 title: 'Regenerate canonical-mass-table-extended: braid_word_canonical carries the pre-split ctype vocabulary'
 status: completed
 type: task

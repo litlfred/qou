@@ -1,5 +1,6 @@
 ---
 # qou-8pl2
+$schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: Gell-Mann–Okubo from the crossing-energy splitting'
 status: todo
 type: task

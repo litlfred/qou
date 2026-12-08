@@ -1,5 +1,6 @@
 ---
 # qou-t5uj
+$schema: bean/1.0.0
 title: PROVE(lean) queue (P3.AN)
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-7d6u
+$schema: bean/1.0.0
 title: 'Audit: gather corpus resurgence state (existing Borel/saddle/Ohtsuki artifacts)'
 status: completed
 type: task

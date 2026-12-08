@@ -1,5 +1,6 @@
 ---
 # qou-i53k
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): quaternion-conjugation-orientation (Bring''s surface)'
 status: todo
 type: task

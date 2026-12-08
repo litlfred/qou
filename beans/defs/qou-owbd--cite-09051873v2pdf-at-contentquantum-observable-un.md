@@ -1,5 +1,6 @@
 ---
 # qou-owbd
+$schema: bean/1.0.0
 title: Cite 0905.1873v2.pdf at folio/quantum-observable-universe/lean/QOU/MassTheory/TjonSimplexForm.lean
 status: completed
 pr: 8386

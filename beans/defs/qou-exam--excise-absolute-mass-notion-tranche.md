@@ -1,5 +1,6 @@
 ---
 # qou-exam
+$schema: bean/1.0.0
 title: Excise the notion of absolute mass (owner ruling 2026-08-11)
 status: todo
 type: feature

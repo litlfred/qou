@@ -1,5 +1,6 @@
 ---
 # qou-gm5n
+$schema: bean/1.0.0
 title: 'RC drain: electrical-collision-rewrite-bridge (agreement unreviewed)'
 status: completed
 type: task

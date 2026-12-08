@@ -1,5 +1,6 @@
 ---
 # qou-zoyv
+$schema: bean/1.0.0
 title: 'GAP: the Drinfeld category D_ℏ (Rep gl2 with KZ associator) is a ribbon category'
 status: completed
 type: task

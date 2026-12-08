@@ -1,5 +1,6 @@
 ---
 # qou-myxi
+$schema: bean/1.0.0
 title: 'GAP: EW vev loop sign s=-1 and self-consistency alpha_loop = m_p/v are not derived'
 status: todo
 type: task

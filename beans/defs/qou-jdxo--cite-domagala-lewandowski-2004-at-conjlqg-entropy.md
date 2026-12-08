@@ -1,5 +1,6 @@
 ---
 # qou-jdxo
+$schema: bean/1.0.0
 title: Cite [domagala-lewandowski-2004] at conj:lqg-entropy-qdim-partition-pole
 status: completed
 type: task

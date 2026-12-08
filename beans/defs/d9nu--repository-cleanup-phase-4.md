@@ -1,5 +1,6 @@
 ---
 # d9nu
+$schema: bean/1.0.0
 title: Repository Cleanup (Phase 4)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qcz1
+$schema: bean/1.0.0
 title: 'B1 fibre reality structure: tau sends fibre parameter-conjugation (=bar on |q|=1) to Hodge conjugation — resolves a6d522e0a holo/anti-holo obstruction via the two-strata role-swap; probe + content-bearing 3b class'
 status: completed
 type: task

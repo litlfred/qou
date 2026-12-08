@@ -1,5 +1,6 @@
 ---
 # qou-9uto
+$schema: bean/1.0.0
 title: 'EPIC: intrinsic-mass excision — declare mass is relational, not intrinsic'
 status: scrapped
 type: epic

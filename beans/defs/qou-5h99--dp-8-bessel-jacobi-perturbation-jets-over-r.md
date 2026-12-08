@@ -1,5 +1,6 @@
 ---
 # qou-5h99
+$schema: bean/1.0.0
 title: DP-8 Bessel / Jacobi perturbation jets over R
 status: completed
 type: task

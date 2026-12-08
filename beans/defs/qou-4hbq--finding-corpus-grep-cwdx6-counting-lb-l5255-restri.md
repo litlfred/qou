@@ -1,5 +1,6 @@
 ---
 # qou-4hbq
+$schema: bean/1.0.0
 title: 'FINDING (corpus-grep): cwdx(#6 counting LB) + l525(#5 restrict-model) ALREADY substantially formalized -- SkeinHorizonLowerBound (query model treeSearch + no_horizon_cost algebrization flip), SkeinInfoLowerBound (entropy floor info=3^c), SkeinNPEncoding (NPSkeinReduction + decisionBudget + accepts<->observed), PhysicalIntractability (bandwidth model). Plus PNeqNpWallUnification unified them. DO NOT duplicate. cwdx/l525 are corpus-covered.'
 status: todo
 type: task

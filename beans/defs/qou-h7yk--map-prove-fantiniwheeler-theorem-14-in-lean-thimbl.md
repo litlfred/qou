@@ -1,5 +1,6 @@
 ---
 # qou-h7yk
+$schema: bean/1.0.0
 title: 'MAP: prove Fantini–Wheeler Theorem 1.4 in Lean (thimble→state-integral + Borel–Laplace summability + tail-algorithm termination) — the premise discharging [BorelSummableToStateIntegral]'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0wqd
+$schema: bean/1.0.0
 title: 'qou-4m9u closed into code: the YSN seminormal formula, and what it moves downstream'
 status: completed
 type: task

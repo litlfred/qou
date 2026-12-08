@@ -1,5 +1,6 @@
 ---
 # qou-9ibc
+$schema: bean/1.0.0
 title: 'RC drain: colour-relabel-singlet (agreement unreviewed)'
 status: completed
 type: task

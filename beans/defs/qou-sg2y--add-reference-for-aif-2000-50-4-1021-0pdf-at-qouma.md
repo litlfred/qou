@@ -1,5 +1,6 @@
 ---
 # qou-sg2y
+$schema: bean/1.0.0
 title: Add reference for AIF_2000__50_4_1021_0.pdf at QOU.MathlibExt.QCharacter
 status: completed
 type: task

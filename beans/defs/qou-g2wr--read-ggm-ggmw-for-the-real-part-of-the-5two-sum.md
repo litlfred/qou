@@ -1,5 +1,6 @@
 ---
 # qou-g2wr
+$schema: bean/1.0.0
 title: Read GGM 2012.00062 / GGMW 2111.04763 for the REAL part of the 5₂ sum rule
 status: completed
 type: task

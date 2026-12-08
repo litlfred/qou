@@ -1,5 +1,6 @@
 ---
 # qou-smyz
+$schema: bean/1.0.0
 title: '#3 GCT: map res(χ(A)) to a Wedderburn-multiplicity obstruction (formalize-first, long; contributes to open GCT)'
 status: todo
 type: task

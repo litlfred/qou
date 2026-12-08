@@ -1,5 +1,6 @@
 ---
 # qou-gbsa
+$schema: bean/1.0.0
 title: 'GAP: alpha_EM Chern-Simons kappa — no parameter-free q-deformed Gram pairing G_q reproduces 1/alpha (ChernSimonsCorrectionConjecture carries G_q as a parameter, no instance)'
 status: completed
 type: task

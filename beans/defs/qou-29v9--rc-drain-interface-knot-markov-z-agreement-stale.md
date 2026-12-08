@@ -1,5 +1,6 @@
 ---
 # qou-29v9
+$schema: bean/1.0.0
 title: 'RC drain: interface-knot-markov-z (agreement stale)'
 status: in-progress
 type: task

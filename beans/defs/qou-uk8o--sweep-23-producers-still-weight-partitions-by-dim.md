@@ -1,5 +1,6 @@
 ---
 # qou-uk8o
+$schema: bean/1.0.0
 title: 'Sweep: 23 producers still weight partitions by dim_q^2/[n]_q!; triage by CROSS-ATOM exposure (c_n cancels within one n)'
 status: completed
 type: task

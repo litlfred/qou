@@ -1,5 +1,6 @@
 ---
 # qou-8p1h
+$schema: bean/1.0.0
 title: 'qou-8p1x/h: Bruhat / GL_n(F_q) realisation of H_n(q) as a native route to PSL(2,7)'
 status: todo
 type: task

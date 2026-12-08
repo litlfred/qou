@@ -1,5 +1,6 @@
 ---
 # qou-5d6k
+$schema: bean/1.0.0
 title: 'GAP-1 (cheapest): 2H per-bond defect - derived colour weight gives t=0.4997, target needs t=0.1195'
 status: todo
 type: task

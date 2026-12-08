@@ -1,5 +1,6 @@
 ---
 # qou-t5ve
+$schema: bean/1.0.0
 title: 'Bridge: the corpus has TWO seminormal bases for shape (2,1) and nothing said so'
 status: completed
 type: task

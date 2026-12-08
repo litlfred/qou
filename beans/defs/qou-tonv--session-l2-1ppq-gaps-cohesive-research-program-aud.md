@@ -1,5 +1,6 @@
 ---
 # qou-tonv
+$schema: bean/1.0.0
 title: 'Session: l2-1ppq-gaps — cohesive research-program audit (mass, binding, Q_beta, open conjectures)'
 status: completed
 type: task

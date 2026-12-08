@@ -1,5 +1,6 @@
 ---
 # qou-rcgi
+$schema: bean/1.0.0
 title: General-word cycle forcing for q-Collatz — arbitrary-parity-word denominator equation + front-loaded-odd exclusion family
 status: completed
 type: task

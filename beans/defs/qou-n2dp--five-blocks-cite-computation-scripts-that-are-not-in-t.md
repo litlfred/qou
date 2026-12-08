@@ -1,5 +1,6 @@
 ---
 # qou-n2dp
+$schema: bean/1.0.0
 title: Five content blocks cite computation scripts that are not in the tree
 status: completed
 type: task

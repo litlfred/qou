@@ -1,5 +1,6 @@
 ---
 # qcz17
+$schema: bean/1.0.0
 title: 'C8: derive the Skein-Collatz map FROM the QOU (substrate -> q-arithmetic -> map)'
 status: completed
 type: task

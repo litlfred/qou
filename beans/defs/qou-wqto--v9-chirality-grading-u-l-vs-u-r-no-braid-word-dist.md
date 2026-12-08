@@ -1,5 +1,6 @@
 ---
 # qou-wqto
+$schema: bean/1.0.0
 title: 'V9: chirality grading u_L vs u_R -- no braid word distinguishes them'
 status: completed
 type: task

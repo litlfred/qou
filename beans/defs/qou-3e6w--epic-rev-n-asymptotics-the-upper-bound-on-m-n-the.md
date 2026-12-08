@@ -1,5 +1,6 @@
 ---
 # qou-3e6w
+$schema: bean/1.0.0
 title: 'EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)'
 status: in-progress
 type: epic

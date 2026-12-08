@@ -1,5 +1,6 @@
 ---
 # qou-r3sw
+$schema: bean/1.0.0
 title: GUT SU(5) is near-absent from content/ — decide whether to author it from baez-huerta2010
 status: completed
 type: task

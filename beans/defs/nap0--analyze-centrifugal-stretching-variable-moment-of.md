@@ -1,5 +1,6 @@
 ---
 # nap0
+$schema: bean/1.0.0
 title: 'Analyze: centrifugal stretching / variable moment of inertia absorbed by single q'
 status: completed
 type: task

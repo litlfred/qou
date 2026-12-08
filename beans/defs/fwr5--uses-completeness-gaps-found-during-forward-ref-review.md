@@ -1,5 +1,6 @@
 ---
 # fwr5
+$schema: bean/1.0.0
 title: 'uses[] completeness gaps turned up by the forward-ref review'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9nq9
+$schema: bean/1.0.0
 title: 'GAP: A=4 (4He) Delta_lambda magnitude OPEN — s5-so3 geometric W_lambda brackets but does not close'
 status: todo
 type: task

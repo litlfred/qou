@@ -1,5 +1,6 @@
 ---
 # qou-5ptp
+$schema: bean/1.0.0
 title: 'RC drain: palatini-trace-reversal (agreement unreviewed)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-78bm
+$schema: bean/1.0.0
 title: 'GAP: the qou-mass vendor mirror has RE-DRIFTED (7 modules, 2026-09-26) — qou-hp3g''s drain does not hold, because nothing blocks on --check'
 status: scrapped
 type: task

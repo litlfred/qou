@@ -1,5 +1,6 @@
 ---
 # qou-pa7n
+$schema: bean/1.0.0
 title: 'GAP: q-NS Part A needs a modal model of the actual nonlinearity (triads + Parseval) to be stated non-vacuously'
 status: todo
 type: task

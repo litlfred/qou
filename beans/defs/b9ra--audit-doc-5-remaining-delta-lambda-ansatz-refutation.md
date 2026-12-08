@@ -1,5 +1,6 @@
 ---
 # b9ra
+$schema: bean/1.0.0
 title: 'Audit doc: 5 remaining Delta_lambda-ansatz refutations at correct anchors (NON-Lean)'
 status: completed
 type: task

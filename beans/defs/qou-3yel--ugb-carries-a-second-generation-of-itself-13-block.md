@@ -1,5 +1,6 @@
 ---
 # qou-3yel
+$schema: bean/1.0.0
 title: UGB carries a second generation of itself — 13 blocks absent from the paper
 status: completed
 type: task

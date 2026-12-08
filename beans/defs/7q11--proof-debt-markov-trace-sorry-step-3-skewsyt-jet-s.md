@@ -1,5 +1,6 @@
 ---
 # 7q11
+$schema: bean/1.0.0
 title: 'Proof debt: markov_trace sorry (step 3), SkewSYT jet sorries (step 8), L-1/L-2/L-3 Wedderburn Lean debt'
 status: completed
 type: task

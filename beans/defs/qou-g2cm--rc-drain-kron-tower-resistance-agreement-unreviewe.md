@@ -1,5 +1,6 @@
 ---
 # qou-g2cm
+$schema: bean/1.0.0
 title: 'RC drain: kron-tower-resistance (agreement unreviewed)'
 status: completed
 type: task

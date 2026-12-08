@@ -1,5 +1,6 @@
 ---
 # qou-argp
+$schema: bean/1.0.0
 title: Argument principle on an annulus — the single missing lemma for the converse theta zero locus
 status: completed
 type: task

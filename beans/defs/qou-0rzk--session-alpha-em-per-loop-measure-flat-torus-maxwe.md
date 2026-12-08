@@ -1,5 +1,6 @@
 ---
 # qou-0rzk
+$schema: bean/1.0.0
 title: 'Session: alpha_EM per-loop measure — flat-torus Maxwell 1-loop partition function (pi + reciprocal)'
 status: scrapped
 type: epic

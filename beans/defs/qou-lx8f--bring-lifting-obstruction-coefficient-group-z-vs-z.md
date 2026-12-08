@@ -1,5 +1,6 @@
 ---
 # qou-lx8f
+$schema: bean/1.0.0
 title: 'Bring lifting obstruction: coefficient group (Z vs Z/2 vs O^x) and the Bring-specific vanishing claim'
 status: todo
 type: task

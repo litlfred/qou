@@ -1,5 +1,6 @@
 ---
 # qou-fpv0
+$schema: bean/1.0.0
 title: Derive mass-channel two-row cap from WenzlWeight
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-j6gb
+$schema: bean/1.0.0
 title: mpf_import_time_dps_audit is NOT wired into precision-gates.sh — 288 findings, 185 proven lossy, gate silent
 status: completed
 type: bug

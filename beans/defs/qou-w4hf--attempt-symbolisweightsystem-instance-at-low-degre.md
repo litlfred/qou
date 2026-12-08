@@ -1,5 +1,6 @@
 ---
 # qou-w4hf
+$schema: bean/1.0.0
 title: Attempt SymbolIsWeightSystem instance at low degree m<=2 (Kontsevich universality)
 status: todo
 type: task

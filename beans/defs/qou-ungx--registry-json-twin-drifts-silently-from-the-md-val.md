@@ -1,5 +1,6 @@
 ---
 # qou-ungx
+$schema: bean/1.0.0
 title: Registry JSON twin drifts silently from the .md — validator never compares them
 status: completed
 type: task

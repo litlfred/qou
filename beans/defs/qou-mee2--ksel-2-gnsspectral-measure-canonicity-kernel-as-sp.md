@@ -1,5 +1,6 @@
 ---
 # qou-mee2
+$schema: bean/1.0.0
 title: 'KSel-2: GNS/spectral-measure canonicity — kernel as spectral measure of the Markov-trace transfer operator (zero-convention route)'
 status: completed
 type: task

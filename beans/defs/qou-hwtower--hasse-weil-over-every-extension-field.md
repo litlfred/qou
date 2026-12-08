@@ -1,5 +1,6 @@
 ---
 # qou-hwtower
+$schema: bean/1.0.0
 title: 'q-RH: Hasse-Weil now holds over every extension field, not just F_q'
 status: completed
 type: task

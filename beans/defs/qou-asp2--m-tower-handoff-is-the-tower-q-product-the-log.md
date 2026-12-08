@@ -1,5 +1,6 @@
 ---
 # qou-asp2
+$schema: bean/1.0.0
 title: 'M_tower handoff: is the tower q-product the log grand partition function of the ASEP blocking measure? (R3)'
 status: todo
 type: task

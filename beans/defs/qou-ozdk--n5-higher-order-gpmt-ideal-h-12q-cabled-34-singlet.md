@@ -1,5 +1,6 @@
 ---
 # qou-ozdk
+$schema: bean/1.0.0
 title: 'N5 [Higher-Order GPMT Ideal & H_12(q) Cabled (3^4) Singlet Bridge]: Formalize (z - z_D)^m Filtration & Bridge H_12(q) supset H_3(q)^4 to H_4(q) Alpha Cell'
 status: completed
 type: task

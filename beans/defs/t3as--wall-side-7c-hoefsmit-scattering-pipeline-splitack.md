@@ -1,5 +1,6 @@
 ---
 # t3as
+$schema: bean/1.0.0
 title: 'wall-side §7c: hoefsmit-scattering-pipeline — split/acknowledge R lemma'
 status: completed
 type: task

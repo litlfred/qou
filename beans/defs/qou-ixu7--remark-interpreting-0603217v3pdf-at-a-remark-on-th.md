@@ -1,5 +1,6 @@
 ---
 # qou-ixu7
+$schema: bean/1.0.0
 title: Remark interpreting 0603217v3.pdf at a remark on the polarization convention attached to conj:bin…
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-jgew
+$schema: bean/1.0.0
 title: 'BLOCKER: 6 lepton/qbeta witnesses do not reproduce from main''s own producers'
 status: completed
 type: task

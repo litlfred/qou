@@ -1,5 +1,6 @@
 ---
 # 1eo6
+$schema: bean/1.0.0
 title: 'Tranche: narrow 67 bare `import Mathlib` cache-artifacts → cache-verifiable (PR #2845 follow-on)'
 status: completed
 type: task

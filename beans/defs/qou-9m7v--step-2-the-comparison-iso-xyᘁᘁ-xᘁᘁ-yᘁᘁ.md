@@ -1,5 +1,6 @@
 ---
 # qou-9m7v
+$schema: bean/1.0.0
 title: 'Step 2: the comparison iso (X⊗Y)ᘁᘁ ≅ Xᘁᘁ ⊗ Yᘁᘁ'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tekm
+$schema: bean/1.0.0
 title: 'SIDE QUESTION (owner): what does QOU say about a Boyle resonance at q_0?'
 status: todo
 type: task

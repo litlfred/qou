@@ -1,5 +1,6 @@
 ---
 # qou-no3a
+$schema: bean/1.0.0
 title: 'GAP: q0-dependent witnesses falsely stamped q0Anchor:independent (audit-escape); a3-magnitude fixed, toffoli suspect'
 status: scrapped
 type: task

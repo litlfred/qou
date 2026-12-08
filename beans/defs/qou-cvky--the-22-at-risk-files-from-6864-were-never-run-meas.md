@@ -1,5 +1,6 @@
 ---
 # qou-cvky
+$schema: bean/1.0.0
 title: 'The 22 at-risk files from #6864 were never run — measure which actually break, fix those'
 status: completed
 type: task

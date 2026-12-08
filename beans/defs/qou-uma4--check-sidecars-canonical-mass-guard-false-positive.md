@@ -1,5 +1,6 @@
 ---
 # qou-uma4
+$schema: bean/1.0.0
 title: 'check-sidecars canonical-mass guard: false positive on binding_hbarq_rung_forward_test.py'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-bm4i
+$schema: bean/1.0.0
 title: 12 blocks claimed computation.status verified while their witness FAILED — status corrected, the mathematics is not
 status: completed
 type: task

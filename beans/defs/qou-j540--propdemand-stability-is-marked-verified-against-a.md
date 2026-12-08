@@ -1,5 +1,6 @@
 ---
 # qou-j540
+$schema: bean/1.0.0
 title: prop:demand-stability is marked verified against a float64 witness blind at Z=82 — and its successor is not a drop-in replacement
 status: completed
 type: task

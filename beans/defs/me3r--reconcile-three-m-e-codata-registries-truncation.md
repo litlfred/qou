@@ -1,5 +1,6 @@
 ---
 # me3r
+$schema: bean/1.0.0
 title: 'Data-integrity: reconcile three m_e CODATA registries (two truncated)'
 status: completed
 type: task

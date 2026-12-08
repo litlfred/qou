@@ -1,5 +1,6 @@
 ---
 # qou-d9iv
+$schema: bean/1.0.0
 title: Salvage & re-scope Nov-24 uncommitted stability worktrees (5-layer Mulliken stoichiometry qou-5lct & exploratory SU(4)/FCC nuclear saturation probe) onto current main
 status: completed
 type: task

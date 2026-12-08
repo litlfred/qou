@@ -1,5 +1,6 @@
 ---
 # qou-ys29
+$schema: bean/1.0.0
 title: 'T3h: Fano plane from genus-3 restriction of Bring surface — derive octonions from geometry'
 status: todo
 type: task

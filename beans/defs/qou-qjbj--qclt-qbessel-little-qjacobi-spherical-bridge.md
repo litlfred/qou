@@ -1,5 +1,6 @@
 ---
 # qou-qjbj
+$schema: bean/1.0.0
 title: "[CommRing R] 1D q-CLT, Jackson q-Bessel, & Little q-Jacobi Quantum-Group Spherical Bridge"
 status: completed
 type: task

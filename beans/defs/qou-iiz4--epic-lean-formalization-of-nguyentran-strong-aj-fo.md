@@ -1,5 +1,6 @@
 ---
 # qou-iiz4
+$schema: bean/1.0.0
 title: Lean formalization of Nguyen–Tran strong AJ for 4₁ (library/arxiv-2006.02042v1/2006.02042v1.pdf) — q-Weyl/q-holonomy infra reusable for keystone q-lift identification + q-difference connections corpus-wide
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-w1g8
+$schema: bean/1.0.0
 title: QU axiom 4 Lean field omits idempotent orthogonality + completeness (needs Preadditive)
 status: completed
 type: task

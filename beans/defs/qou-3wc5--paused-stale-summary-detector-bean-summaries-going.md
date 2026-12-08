@@ -1,5 +1,6 @@
 ---
 # qou-3wc5
+$schema: bean/1.0.0
 title: 'PAUSED: stale-summary detector — bean summaries going stale against corpus work'
 status: todo
 type: task

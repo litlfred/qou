@@ -1,5 +1,6 @@
 ---
 # qou-coyy
+$schema: bean/1.0.0
 title: 'GAP: witness-reproducibility-check reports allPassed true while recording 4 drifting builders'
 status: completed
 type: task

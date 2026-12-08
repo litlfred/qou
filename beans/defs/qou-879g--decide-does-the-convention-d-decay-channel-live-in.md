@@ -1,5 +1,6 @@
 ---
 # qou-879g
+$schema: bean/1.0.0
 title: 'DECIDE: does the convention-D decay channel live in H_3(q) or its TL quotient?'
 status: completed
 type: task

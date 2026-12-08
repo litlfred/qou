@@ -1,5 +1,6 @@
 ---
 # qou-tzfm
+$schema: bean/1.0.0
 title: 'SM-lit: gerbe / non-neutral Tannakian literature is ABSENT from library/ (400 docs, 1 Tannakian hit, 0 gerbe)'
 status: completed
 type: task

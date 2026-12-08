@@ -1,5 +1,6 @@
 ---
 # qou-dqgp
+$schema: bean/1.0.0
 title: 'TRIAGE: which LAYER each mechanism-5 producer''s quantity belongs to'
 status: todo
 type: task

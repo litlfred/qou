@@ -1,5 +1,6 @@
 ---
 # qou-ue8e
+$schema: bean/1.0.0
 title: Cite 2203.17029v1.pdf at conj:qdifference-kernel-prolongation-symbol
 status: completed
 type: task

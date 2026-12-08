@@ -1,5 +1,6 @@
 ---
 # qou-7aum
+$schema: bean/1.0.0
 title: 'Unrun audit: witness provenance COMPLETENESS (computations/audits/) is red at 55 and is in no gate array'
 status: scrapped
 type: task

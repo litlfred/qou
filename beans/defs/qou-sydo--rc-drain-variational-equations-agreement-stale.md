@@ -1,5 +1,6 @@
 ---
 # qou-sydo
+$schema: bean/1.0.0
 title: 'RC drain: variational-equations (agreement stale)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ok7t
+$schema: bean/1.0.0
 title: 'Bring foundations: answer #7421-alternatives and make 3 content edits'
 status: todo
 type: task

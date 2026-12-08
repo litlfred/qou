@@ -1,5 +1,6 @@
 ---
 # qou-s6ka
+$schema: bean/1.0.0
 title: 'RC drain: cusp-shape-bar-parity (agreement unreviewed)'
 status: completed
 type: task

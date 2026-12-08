@@ -1,5 +1,6 @@
 ---
 # qou-nz8e
+$schema: bean/1.0.0
 title: chi-numpy-dtype-fix-benchmark flips allPassed under numpy 2.4.6
 status: completed
 type: task

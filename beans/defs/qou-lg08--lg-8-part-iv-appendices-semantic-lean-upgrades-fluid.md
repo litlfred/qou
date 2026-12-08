@@ -1,5 +1,6 @@
 ---
 # qou-lg08
+$schema: bean/1.0.0
 title: 'LG-8: Part IV & Appendices Semantic Lean Upgrades (Fluid 17, Stoch 4, Info 10, Meas 1, qGL 2, App 13 = 47 blocks)'
 status: open
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rtec
+$schema: bean/1.0.0
 title: 'Route C forward — DT count as (motivic) Euler characteristic / BPS cohomology (CoHA) of the knot character variety; R1 (#connections=A-poly L-degree) is the tractable decategorified shadow'
 status: todo
 pr: 8199

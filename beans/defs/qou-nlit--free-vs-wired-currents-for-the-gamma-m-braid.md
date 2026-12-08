@@ -1,5 +1,6 @@
 ---
 # qou-nlit
+$schema: bean/1.0.0
 title: Free vs wired currents for the gamma^m braid-word direct limit (recurrence of the strip)
 status: todo
 type: task

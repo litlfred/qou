@@ -1,5 +1,6 @@
 ---
 # qou-n5vg
+$schema: bean/1.0.0
 title: 'ATTACK #3: q0/substrate <- twist-knot A-polynomial distinguished point (Subgoal-2 geometric); Takata+Garoufalidis'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # rpnl
+$schema: bean/1.0.0
 title: 'Potts / Fortuin-Kasteleyn and Tutte specialisations on the Bring graph'
 status: todo
 type: task

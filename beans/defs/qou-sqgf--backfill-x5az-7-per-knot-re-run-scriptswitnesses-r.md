@@ -1,5 +1,6 @@
 ---
 # qou-sqgf
+$schema: bean/1.0.0
 title: 'Backfill x5az: 7 per-knot re-run scripts+witnesses regenerated on current main; close main''s open ''re-run'' loop'
 status: completed
 type: task

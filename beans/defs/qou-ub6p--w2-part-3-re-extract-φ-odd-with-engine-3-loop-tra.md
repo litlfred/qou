@@ -1,5 +1,6 @@
 ---
 # qou-ub6p
+$schema: bean/1.0.0
 title: 'W2 part 3: re-extract φ_odd with engine 3-loop transseries (c₁..c₃ from qbeta-g3-5two-deformed-loops witness) — replaces the flawed c1_printed input'
 status: completed
 type: task

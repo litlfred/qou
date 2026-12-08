@@ -1,5 +1,6 @@
 ---
 # qou-zhjs
+$schema: bean/1.0.0
 title: Lean-prove Hecke idempotent e_(2,1) projection & GPMT modified quantum dimension trace on H₃(q) nucleon weight spaces
 status: completed
 type: task

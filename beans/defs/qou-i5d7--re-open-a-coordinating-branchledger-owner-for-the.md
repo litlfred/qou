@@ -1,5 +1,6 @@
 ---
 # qou-i5d7
+$schema: bean/1.0.0
 title: Re-open a coordinating branch/ledger owner for the fragmented bk-crossing binding arc
 status: todo
 type: task

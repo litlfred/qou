@@ -1,5 +1,6 @@
 ---
 # qou-vu19
+$schema: bean/1.0.0
 title: AGENTS.md's y_lambda_at layer-straddle warning is stale — the cache path is dead
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-lz235
+$schema: bean/1.0.0
 title: 'The sqrt5 slot is Sigma(2,3,5): read Lawrence-Zagier and place the Bring constant'
 status: completed
 type: task

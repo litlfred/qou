@@ -1,5 +1,6 @@
 ---
 # qou-c20n
+$schema: bean/1.0.0
 title: 'Session: coordinator 2026-11-20 — consolidate stalled work'
 status: completed
 type: epic

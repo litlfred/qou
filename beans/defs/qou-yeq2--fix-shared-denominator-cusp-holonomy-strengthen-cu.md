@@ -1,5 +1,6 @@
 ---
 # qou-yeq2
+$schema: bean/1.0.0
 title: 'Fix shared-denominator-cusp-holonomy: strengthen CuspComplete, delete fabricated z=2 instance'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nczj
+$schema: bean/1.0.0
 title: 'Milnor exposition audit of ~1,112 blocks (redo of closed PR #3493)'
 status: todo
 type: task

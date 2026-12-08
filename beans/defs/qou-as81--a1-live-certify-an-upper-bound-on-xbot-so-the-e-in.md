@@ -1,5 +1,6 @@
 ---
 # qou-as81
+$schema: bean/1.0.0
 title: 'A1 (live): certify an UPPER bound on Xbot so the e_inf join needs no G1'
 status: completed
 type: task

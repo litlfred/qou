@@ -1,5 +1,6 @@
 ---
 # sp03
+$schema: bean/1.0.0
 title: 'B [TRACTABLE-restructure]: standardPolytabloid_triangular (SpechtStandardBasis.lean:258) relocation'
 status: completed
 type: task

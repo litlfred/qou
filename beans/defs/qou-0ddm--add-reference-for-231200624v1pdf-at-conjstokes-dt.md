@@ -1,5 +1,6 @@
 ---
 # qou-0ddm
+$schema: bean/1.0.0
 title: Add reference for 2312.00624v1.pdf at conj:stokes-dt-bps-bridge
 status: completed
 type: task

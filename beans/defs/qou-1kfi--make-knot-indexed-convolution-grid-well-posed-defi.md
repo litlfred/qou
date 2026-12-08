@@ -1,5 +1,6 @@
 ---
 # qou-1kfi
+$schema: bean/1.0.0
 title: "Make knot-indexed-convolution-grid well-posed: define the placement depth of an operation"
 status: completed
 type: task

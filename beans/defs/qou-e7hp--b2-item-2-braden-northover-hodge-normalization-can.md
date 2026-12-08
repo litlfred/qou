@@ -1,5 +1,6 @@
 ---
 # qou-e7hp
+$schema: bean/1.0.0
 title: 'B2 item 2: Braden-Northover Hodge normalization → candidate scalar c'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-w38f
+$schema: bean/1.0.0
 title: C1 conformal-mapped Borel-Pade probe
 status: completed
 type: task

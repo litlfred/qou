@@ -1,5 +1,6 @@
 ---
 # qou-523q
+$schema: bean/1.0.0
 title: 'GAP: full two-sided ℤ finite-generation of FW eq.(14) row-0 lattice (rank max{A,B})'
 status: todo
 type: task

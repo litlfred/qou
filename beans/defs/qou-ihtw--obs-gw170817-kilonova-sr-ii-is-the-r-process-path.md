@@ -1,5 +1,6 @@
 ---
 # qou-ihtw
+$schema: bean/1.0.0
 title: 'OBS: GW170817 kilonova Sr II — is the r-process path a nuclear-chart probe? (masses + beta-rates far from stability under shifted alpha)'
 status: todo
 pr: 8203

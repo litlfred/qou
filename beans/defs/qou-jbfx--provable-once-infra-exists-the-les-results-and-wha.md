@@ -1,5 +1,6 @@
 ---
 # qou-jbfx
+$schema: bean/1.0.0
 title: 'Provable once infra exists: the LES results and what each would buy'
 status: completed
 type: task

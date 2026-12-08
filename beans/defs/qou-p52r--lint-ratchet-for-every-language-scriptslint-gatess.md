@@ -1,5 +1,6 @@
 ---
 # qou-p52r
+$schema: bean/1.0.0
 title: 'Lint ratchet for every language: scripts/lint-gates.sh + lint-baseline.json + dispatch-only lint-report.yml'
 status: completed
 type: task

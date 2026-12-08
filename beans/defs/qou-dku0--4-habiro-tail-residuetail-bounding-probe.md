@@ -1,5 +1,6 @@
 ---
 # qou-dku0
+$schema: bean/1.0.0
 title: 4₁ Habiro-tail residue↔tail bounding probe
 status: todo
 type: task

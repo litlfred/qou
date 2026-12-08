@@ -1,5 +1,6 @@
 ---
 # mig1
+$schema: bean/1.0.0
 title: Package References & Routing
 status: completed
 type: task

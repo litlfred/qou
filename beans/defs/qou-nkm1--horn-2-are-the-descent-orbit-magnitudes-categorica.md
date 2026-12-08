@@ -1,5 +1,6 @@
 ---
 # qou-nkm1
+$schema: bean/1.0.0
 title: 'Horn 2: are the descent orbit-magnitudes categorical q-dims? Is GGM Stokes constant 3 = [3]_q|q=1 / a Wedderburn mult (ALGEBRAIC angle — fgte''s large-order amplitude route gave ≈1, not 3)'
 status: todo
 type: task

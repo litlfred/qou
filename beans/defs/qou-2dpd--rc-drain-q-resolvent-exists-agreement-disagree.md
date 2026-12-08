@@ -1,5 +1,6 @@
 ---
 # qou-2dpd
+$schema: bean/1.0.0
 title: 'RC drain: q-resolvent-exists (agreement disagree)'
 status: in-progress
 type: task

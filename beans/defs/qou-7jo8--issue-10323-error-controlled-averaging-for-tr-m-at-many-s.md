@@ -1,5 +1,6 @@
 ---
 # qou-7jo8
+$schema: bean/1.0.0
 title: 'Issue #10323: Error-controlled averaging for tr_M at many strands: cumulant linearity, cited Berry–Esseen, transfer matrix'
 status: completed
 type: task

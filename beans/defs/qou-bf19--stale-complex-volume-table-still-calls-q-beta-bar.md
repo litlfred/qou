@@ -1,5 +1,6 @@
 ---
 # qou-bf19
+$schema: bean/1.0.0
 title: 'Stale: complex-volume table still calls Q_beta bar-odd (excised 2026-11-15); needs owner OK'
 status: todo
 type: task

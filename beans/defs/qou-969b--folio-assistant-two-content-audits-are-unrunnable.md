@@ -1,5 +1,6 @@
 ---
 # qou-969b
+$schema: bean/1.0.0
 title: 'folio-assistant: two content audits are unrunnable against a multi-paper folio'
 status: completed
 type: task

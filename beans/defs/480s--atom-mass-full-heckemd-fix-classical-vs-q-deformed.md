@@ -1,5 +1,6 @@
 ---
 # 480s
+$schema: bean/1.0.0
 title: 'atom-mass-full-hecke.md: fix classical-vs-q-deformed Markov weight conflation (w_λ=d_λ²/|S₃| → q-deformed y_λ)'
 status: completed
 type: task

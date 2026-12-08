@@ -1,5 +1,6 @@
 ---
 # qou-5sg8
+$schema: bean/1.0.0
 title: 'float64-padding ratchet RED on main: categorical-bypass-volmatch-demo carries 4 padded binary64 after the mpf lift'
 status: completed
 type: bug

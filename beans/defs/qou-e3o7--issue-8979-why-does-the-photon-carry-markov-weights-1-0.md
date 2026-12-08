@@ -1,5 +1,6 @@
 ---
 # qou-e3o7
+$schema: bean/1.0.0
 title: 'Issue #8979: Why does the photon carry Markov weights (1,0,−1)? (α_em [10]_q linchpin)'
 status: completed
 type: task

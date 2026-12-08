@@ -1,5 +1,6 @@
 ---
 # qou-bwor
+$schema: bean/1.0.0
 title: "Direct 2-Component Braid-Word Readout of Seifert Genus g = (c-s)/2 = l, b_1 = 2l+1 Orbital Multiplicity, & Dipole Selection Rules"
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t0
+$schema: bean/1.0.0
 title: 'T0: dim V=2 arithmetic crux — n.choose 2 = 1 -> n = 2 (Lambda^2 V cong 1 nondeg => dim 2), Lean sorry-free'
 status: completed
 type: task

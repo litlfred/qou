@@ -1,5 +1,6 @@
 ---
 # qou-dvfy
+$schema: bean/1.0.0
 title: 'Lit-formalise: discrete Kelvin circulation (total + harmonic) as content block'
 status: todo
 type: task

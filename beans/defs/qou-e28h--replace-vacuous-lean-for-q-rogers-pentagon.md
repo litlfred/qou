@@ -1,5 +1,6 @@
 ---
 # qou-e28h
+$schema: bean/1.0.0
 title: Replace vacuous Lean for q-Rogers pentagon
 status: todo
 type: task

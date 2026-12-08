@@ -1,5 +1,6 @@
 ---
 # ciei
+$schema: bean/1.0.0
 title: 'z-ck-fmap: I-B cyclotomic re-basing — scoping doc (T2, multi-session)'
 status: completed
 type: task

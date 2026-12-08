@@ -1,5 +1,6 @@
 ---
 # qou-k8ek
+$schema: bean/1.0.0
 title: Asselmeyer-Maluga rejects the knot-identification programme our CAL-2 proxy depends on
 status: todo
 type: task

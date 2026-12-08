@@ -1,5 +1,6 @@
 ---
 # qou-rv6z
+$schema: bean/1.0.0
 title: 'Orphan witness a4-interface-magnitude-one-scalar-gate: no provenance, no producer, carries stale z_C; needs a producer before its number can be regenerated'
 status: completed
 type: task

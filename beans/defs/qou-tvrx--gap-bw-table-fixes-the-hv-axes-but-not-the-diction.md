@@ -1,5 +1,6 @@
 ---
 # qou-tvrx
+$schema: bean/1.0.0
 title: 'GAP: BW table fixes the H/V axes but not the dictionary lambda in [phi1 : lambda phi0]'
 status: todo
 type: task

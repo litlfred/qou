@@ -1,5 +1,6 @@
 ---
 # qou-1lr8
+$schema: bean/1.0.0
 title: 'A-operator H_9 extracts: precision_tier float64 — and the two wrong reachability answers I gave first'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-a28x
+$schema: bean/1.0.0
 title: 'AXIS: witness-substitution -- 217 blocks quote numbers no declared witness carries'
 status: todo
 type: task

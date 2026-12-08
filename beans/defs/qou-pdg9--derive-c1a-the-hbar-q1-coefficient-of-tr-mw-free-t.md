@@ -1,5 +1,6 @@
 ---
 # qou-pdg9
+$schema: bean/1.0.0
 title: 'DERIVE c1(A): the hbar_q^1 coefficient of tr_M(W_free) - tr_M(W_atom), exactly, from the Laurent trace'
 status: completed
 type: task

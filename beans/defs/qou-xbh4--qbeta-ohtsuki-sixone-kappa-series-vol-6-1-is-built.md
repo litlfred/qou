@@ -1,5 +1,6 @@
 ---
 # qou-xbh4
+$schema: bean/1.0.0
 title: qbeta_ohtsuki_sixone_kappa_series VOL_6_1 is built at mp.dps=15 — two blocking precision gates red on main
 status: completed
 type: bug

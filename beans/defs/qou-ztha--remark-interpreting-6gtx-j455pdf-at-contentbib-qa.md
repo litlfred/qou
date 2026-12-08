@@ -1,5 +1,6 @@
 ---
 # qou-ztha
+$schema: bean/1.0.0
 title: Remark interpreting 6gtx-j455.pdf at content/bib-qa-verifications.json
 status: completed
 type: task

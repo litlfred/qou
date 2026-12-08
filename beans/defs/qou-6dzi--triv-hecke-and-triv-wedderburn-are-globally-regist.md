@@ -1,5 +1,6 @@
 ---
 # qou-6dzi
+$schema: bean/1.0.0
 title: triv_hecke and triv_wedderburn are globally registered PUnit instances that discharge real hypotheses by typeclass search
 status: completed
 type: task

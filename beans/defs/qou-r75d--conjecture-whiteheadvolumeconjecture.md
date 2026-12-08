@@ -1,5 +1,6 @@
 ---
 # qou-r75d
+$schema: bean/1.0.0
 title: 'Conjecture: WhiteheadVolumeConjecture'
 status: todo
 type: task

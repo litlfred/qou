@@ -1,5 +1,6 @@
 ---
 # qou-w06d
+$schema: bean/1.0.0
 title: 'Yes: a vanishing Wedderburn weight kills the shadow price, so the Wigner mechanism is capped at k=4'
 status: completed
 type: task

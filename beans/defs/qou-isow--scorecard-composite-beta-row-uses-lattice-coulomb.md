@@ -1,5 +1,6 @@
 ---
 # qou-isow
+$schema: bean/1.0.0
 title: 'Scorecard: composite beta row uses lattice-Coulomb binding (B_3d_beta), production uses corpus Coulomb'
 status: completed
 type: bug

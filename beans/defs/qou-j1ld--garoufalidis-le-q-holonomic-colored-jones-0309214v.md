@@ -1,5 +1,6 @@
 ---
 # qou-j1ld
+$schema: bean/1.0.0
 title: 'Garoufalidis-Le q-holonomic colored Jones (0309214v3): C_{K,n} linear q-recursion for odd-channel Habiro element'
 status: todo
 type: task

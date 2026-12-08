@@ -1,5 +1,6 @@
 ---
 # qou-rv41
+$schema: bean/1.0.0
 title: Conjecture-carrier headers promise an instance the file no longer has
 status: todo
 type: task

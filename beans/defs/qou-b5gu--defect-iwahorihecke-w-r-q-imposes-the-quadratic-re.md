@@ -1,5 +1,6 @@
 ---
 # qou-b5gu
+$schema: bean/1.0.0
 title: 'DEFECT: IwahoriHecke W R q imposes the quadratic relation on ALL of W, not on simple reflections'
 status: completed
 type: task

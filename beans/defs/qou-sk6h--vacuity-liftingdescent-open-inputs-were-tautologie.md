@@ -1,5 +1,6 @@
 ---
 # qou-sk6h
+$schema: bean/1.0.0
 title: 'VACUITY: LiftingDescent ''open inputs'' were tautologies — RESOLVED'
 status: completed
 type: task

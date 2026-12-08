@@ -1,5 +1,6 @@
 ---
 # qou-am5t
+$schema: bean/1.0.0
 title: 'RE-AUDIT 2026-10-10: C->D migration state measured — 3 of 4 channels DONE, one science blocker, 57 todo beans against 6 live sites'
 status: todo
 type: epic

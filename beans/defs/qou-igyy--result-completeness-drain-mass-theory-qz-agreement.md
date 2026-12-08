@@ -1,5 +1,6 @@
 ---
 # qou-igyy
+$schema: bean/1.0.0
 title: 'Result-completeness drain: mass-theory q–z agreement reviews (24 items)'
 status: in-progress
 type: task

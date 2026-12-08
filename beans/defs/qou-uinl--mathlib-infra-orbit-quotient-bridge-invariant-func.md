@@ -1,5 +1,6 @@
 ---
 # qou-uinl
+$schema: bean/1.0.0
 title: 'Mathlib infra: orbit-quotient bridge + invariant-function count = the q=1 Schur-Weyl trace d^c(sigma)'
 status: todo
 type: task

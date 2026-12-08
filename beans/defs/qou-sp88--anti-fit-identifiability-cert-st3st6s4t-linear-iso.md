@@ -1,5 +1,6 @@
 ---
 # qou-sp88
+$schema: bean/1.0.0
 title: 'Anti-fit identifiability cert: (s,t)↦(3s−t,6s−4t) linear iso det=−6'
 status: completed
 type: task

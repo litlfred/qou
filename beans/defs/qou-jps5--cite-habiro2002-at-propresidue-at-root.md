@@ -1,5 +1,6 @@
 ---
 # qou-jps5
+$schema: bean/1.0.0
 title: Cite [habiro2002] at prop:residue-at-root
 status: completed
 type: task

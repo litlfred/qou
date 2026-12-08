@@ -1,5 +1,6 @@
 ---
 # qou-qnqf
+$schema: bean/1.0.0
 title: 'Fallback: retire L as a binding energy and say what it is instead'
 status: completed
 type: task

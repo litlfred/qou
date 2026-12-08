@@ -1,5 +1,6 @@
 ---
 # qou-5rzk
+$schema: bean/1.0.0
 title: 'predicted-spectra: add tracking beans to 6 untracked conjectures'
 status: completed
 type: task

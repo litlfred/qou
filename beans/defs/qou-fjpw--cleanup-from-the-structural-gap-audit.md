@@ -1,5 +1,6 @@
 ---
 # qou-fjpw
+$schema: bean/1.0.0
 title: 'Cleanup from the structural gap audit'
 status: todo
 type: task

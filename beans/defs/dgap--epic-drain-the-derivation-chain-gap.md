@@ -1,5 +1,6 @@
 ---
 # dgap
+$schema: bean/1.0.0
 title: Drain the derivation-chain gap (tiered, 1299 actionable)
 status: todo
 type: feature

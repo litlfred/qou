@@ -1,5 +1,6 @@
 ---
 # zslh
+$schema: bean/1.0.0
 title: Resolve 103 placeholders/TODOs in qou/mass-theory
 status: completed
 type: task

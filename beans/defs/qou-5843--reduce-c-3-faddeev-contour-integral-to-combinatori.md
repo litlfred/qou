@@ -1,5 +1,6 @@
 ---
 # qou-5843
+$schema: bean/1.0.0
 title: Reduce c_3 Faddeev contour integral to combinatorics via tetraplectic form
 status: scrapped
 type: task

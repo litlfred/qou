@@ -1,5 +1,6 @@
 ---
 # qou-gq2p
+$schema: bean/1.0.0
 title: '_habiro_coefficient_extract: 26 vacuous-green witnesses, unblocked by qou-wc8f'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-zu06
+$schema: bean/1.0.0
 title: 'Analysis doc: what the picture (q-distribution on phase space weighted by LP-dual shadow prices; relative Reeb angle at the ED cusp; SDP-selected O''Hara knot convolution) already has in the corpus, what is missing, and the downstream impact on mass/binding (jet tower, GS filtration, Ursell b3, qou-brng, qou-ales)'
 status: completed
 type: task

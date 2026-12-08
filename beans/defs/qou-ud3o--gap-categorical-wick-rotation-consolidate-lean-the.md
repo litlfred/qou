@@ -1,5 +1,6 @@
 ---
 # qou-ud3o
+$schema: bean/1.0.0
 title: 'GAP: categorical Wick rotation — consolidate + Lean the i↦-i braiding-flip / Laplace-Fourier collapse'
 status: todo
 type: task

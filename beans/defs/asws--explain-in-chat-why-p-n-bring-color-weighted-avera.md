@@ -1,5 +1,6 @@
 ---
 # asws
+$schema: bean/1.0.0
 title: 'Explain in chat: why p-n Bring color-weighted averaging is NotImplementedError (color-sheet<->flavor mapping open)'
 status: completed
 type: task

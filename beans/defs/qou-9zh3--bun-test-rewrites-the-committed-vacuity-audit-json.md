@@ -1,5 +1,6 @@
 ---
 # qou-9zh3
+$schema: bean/1.0.0
 title: bun test rewrites the committed vacuity audit json, and its content depends on Lean build state
 status: completed
 type: bug

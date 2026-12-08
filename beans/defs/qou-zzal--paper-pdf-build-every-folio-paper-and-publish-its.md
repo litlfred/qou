@@ -1,5 +1,6 @@
 ---
 # qou-zzal
+$schema: bean/1.0.0
 title: 'paper-pdf: build every folio paper and publish its per-chapter PDFs'
 status: completed
 type: task

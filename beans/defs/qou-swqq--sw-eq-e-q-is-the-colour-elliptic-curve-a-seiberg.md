@@ -1,5 +1,6 @@
 ---
 # qou-swqq
+$schema: bean/1.0.0
 title: 'SW = E_q: is the colour elliptic curve a Seiberg-Witten curve? (NOT new — the 2026-06-08 audit already names it; disc(E_q) is degree 12, irreducible, 0 real roots)'
 status: todo
 type: task

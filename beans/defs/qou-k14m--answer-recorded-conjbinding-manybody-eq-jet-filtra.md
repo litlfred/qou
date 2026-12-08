@@ -1,5 +1,6 @@
 ---
 # qou-k14m
+$schema: bean/1.0.0
 title: 'Answer (recorded): conj:binding-manybody-eq-jet-filtration NOT provable now (open weight kernel + owner-gated na-Stokes keystone)'
 status: completed
 type: task

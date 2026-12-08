@@ -1,5 +1,6 @@
 ---
 # qou-65jh
+$schema: bean/1.0.0
 title: 'SM status: record 2026-09-03 term-by-term report as audit doc + refresh cheat-sheet stale rows'
 status: completed
 type: task

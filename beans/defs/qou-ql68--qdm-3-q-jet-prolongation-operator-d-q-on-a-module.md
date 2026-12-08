@@ -1,5 +1,6 @@
 ---
 # qou-ql68
+$schema: bean/1.0.0
 title: 'QDM-3: q-jet prolongation operator D_q on a module + its symbol — the SW-connection application; the geometric wall (stated-open, needs q-jet-bundle theory absent from Mathlib+corpus)'
 status: todo
 type: task

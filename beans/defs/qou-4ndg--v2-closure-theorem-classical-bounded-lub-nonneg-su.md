@@ -1,5 +1,6 @@
 ---
 # qou-4ndg
+$schema: bean/1.0.0
 title: 'V2: closure theorem — classical-bounded + lub + nonneg ⇒ surreal finite, NO spectral hypothesis (sub-classical side)'
 status: completed
 type: task

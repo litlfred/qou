@@ -1,5 +1,6 @@
 ---
 # qou-m3tr
+$schema: bean/1.0.0
 title: 'Bring M3: G-equivariant cell structure of a compact Riemann surface, with chi = 2 - 2g (discharges hX/hY of genus_eq_four_of_cellular)'
 status: completed
 type: task

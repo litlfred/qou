@@ -1,5 +1,6 @@
 ---
 # qou-mbar
+$schema: bean/1.0.0
 title: 'GAP: Inv R_q -- braiding eigenvalue + q-ext-deriv written over a field, ground ring is now Z[q,q^-1]'
 status: completed
 type: task

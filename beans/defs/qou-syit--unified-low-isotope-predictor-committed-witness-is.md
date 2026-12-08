@@ -1,5 +1,6 @@
 ---
 # qou-syit
+$schema: bean/1.0.0
 title: 'unified_low_isotope_predictor: committed witness is 24.8x stale AND its refresh is blocked by the raw-float64 ratchet'
 status: completed
 type: task

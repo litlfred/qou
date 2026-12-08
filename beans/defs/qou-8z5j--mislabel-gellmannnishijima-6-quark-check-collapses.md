@@ -1,5 +1,6 @@
 ---
 # qou-8z5j
+$schema: bean/1.0.0
 title: 'MISLABEL: gellMannNishijima 6-quark check collapses to 2 distinct rows (Y constant, Q 2-valued)'
 status: completed
 type: task

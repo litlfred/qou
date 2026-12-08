@@ -1,5 +1,6 @@
 ---
 # 9h6x
+$schema: bean/1.0.0
 title: 'Reseed lake-cache/qou-v4-24-0: archive truncated (6 uniform 94MB parts, gzip EOF — parts beyond part05 missing); restore yields partial oleans (1649/~2919 mathlib, no ProofWidgets/Plausible pkgs)'
 status: completed
 type: task

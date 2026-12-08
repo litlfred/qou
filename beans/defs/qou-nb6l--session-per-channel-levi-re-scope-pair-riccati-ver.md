@@ -1,5 +1,6 @@
 ---
 # qou-nb6l
+$schema: bean/1.0.0
 title: 'Session: per-channel Levi re-scope + pair-Riccati verification + sustained-forcing candidate'
 status: completed
 type: epic

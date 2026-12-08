@@ -1,5 +1,6 @@
 ---
 # bwsa
+$schema: bean/1.0.0
 title: 'bwS0-closure: interpolation-rigidity engine + distinct root points (DONE)'
 status: completed
 type: task

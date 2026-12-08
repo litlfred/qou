@@ -1,5 +1,6 @@
 ---
 # qou-af6z
+$schema: bean/1.0.0
 title: 'Cleanup: confirm residue↔cyclotomic-tail identity carries OPEN banner (not ''proved'') in all siblings; add missing where absent'
 status: completed
 type: task

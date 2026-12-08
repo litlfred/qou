@@ -1,5 +1,6 @@
 ---
 # qou-l2fj
+$schema: bean/1.0.0
 title: 'Issue #10959: Quantum pressure on every level of the Hecke tower (restriction, induction, conserved vs flow)'
 status: completed
 type: task

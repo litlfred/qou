@@ -1,5 +1,6 @@
 ---
 # qou-myqw
+$schema: bean/1.0.0
 title: 'RC drain: spectral-loop-current-scale-bridge (agreement unreviewed)'
 status: completed
 type: task

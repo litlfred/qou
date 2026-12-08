@@ -1,5 +1,6 @@
 ---
 # qou-09mr
+$schema: bean/1.0.0
 title: 'Vacuous: CrystalRMatrixSubLemma.canonical picks poleIndicator to BE the function it is compared against'
 status: completed
 type: bug

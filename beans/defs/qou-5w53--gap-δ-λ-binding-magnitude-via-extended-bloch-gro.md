@@ -1,5 +1,6 @@
 ---
 # qou-5w53
+$schema: bean/1.0.0
 title: 'GAP: Δ_λ binding magnitude via extended Bloch group'
 status: todo
 type: task

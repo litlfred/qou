@@ -1,5 +1,6 @@
 ---
 # qou-ayzx
+$schema: bean/1.0.0
 title: 'Part C''s Q_MP sweep created 31 PRECISION STRADDLES: mpmath side moved to 70 digits, sympy side left at 50'
 status: completed
 type: task

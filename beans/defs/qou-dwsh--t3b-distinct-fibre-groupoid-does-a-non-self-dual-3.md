@@ -1,5 +1,6 @@
 ---
 # qou-dwsh
+$schema: bean/1.0.0
 title: 'T3b: distinct-fibre groupoid -- does a non-self-dual 3-object exist?'
 status: completed
 type: task

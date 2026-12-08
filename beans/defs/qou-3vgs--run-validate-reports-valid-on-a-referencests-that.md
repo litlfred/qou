@@ -1,5 +1,6 @@
 ---
 # qou-3vgs
+$schema: bean/1.0.0
 title: run-validate reports Valid on a references.ts that does not parse
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-oyty
+$schema: bean/1.0.0
 title: 'Two Hecke normalisations coexist and give different Ext^1: Z vs Z[i]'
 status: todo
 type: task

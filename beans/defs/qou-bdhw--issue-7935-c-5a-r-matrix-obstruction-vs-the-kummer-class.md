@@ -1,5 +1,6 @@
 ---
 # qou-bdhw
+$schema: bean/1.0.0
 title: 'Issue #7935: C-5a: R-matrix obstruction vs the Kummer class'
 status: todo
 type: task

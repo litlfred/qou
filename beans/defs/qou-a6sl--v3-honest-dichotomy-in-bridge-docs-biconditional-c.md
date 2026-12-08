@@ -1,5 +1,6 @@
 ---
 # qou-a6sl
+$schema: bean/1.0.0
 title: 'V3: honest dichotomy in bridge docs — biconditional CLOSES on q=1−ε side; q=1+ε side remains open; PR'
 status: completed
 type: task

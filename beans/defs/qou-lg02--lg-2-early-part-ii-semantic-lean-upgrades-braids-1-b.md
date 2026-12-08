@@ -1,5 +1,6 @@
 ---
 # qou-lg02
+$schema: bean/1.0.0
 title: 'LG-2: Early Part II Semantic Lean Upgrades (Braids 1, Bring 10, KPC 17, Eightfold Way 1 + 2 Conjecture Refs)'
 status: open
 type: task

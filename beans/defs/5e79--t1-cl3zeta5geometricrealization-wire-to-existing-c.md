@@ -1,5 +1,6 @@
 ---
 # 5e79
+$schema: bean/1.0.0
 title: 'T1: Cl3Zeta5GeometricRealization → wire to existing Cl3Zeta5OrbitSum / BringTrilogDepth3Witness'
 status: completed
 type: task

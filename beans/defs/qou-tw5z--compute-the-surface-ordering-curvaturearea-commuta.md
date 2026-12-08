@@ -1,5 +1,6 @@
 ---
 # qou-tw5z
+$schema: bean/1.0.0
 title: Compute the surface-ordering curvature/area (commutator) term of the na-Stokes multiplicative integral; verify it equals -pi^2/3. Upgrades MQ2/MQ3 from open to derived (anomaly = non-abelian curvature, not regulator artifact).
 status: completed
 type: task

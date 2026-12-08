@@ -1,5 +1,6 @@
 ---
 # qou-tlgn
+$schema: bean/1.0.0
 title: 'Open: rad(jimboTrace) = θ(ker π) on H_{n+1} iff [k]_q ≠ 0 for 3 ≤ k ≤ n + 2 (general n)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-z72v
+$schema: bean/1.0.0
 title: 'RC drain: stern-brocot-lawvere-cuts (agreement)'
 status: in-progress
 type: task

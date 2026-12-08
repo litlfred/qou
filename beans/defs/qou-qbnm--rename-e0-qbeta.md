@@ -1,5 +1,6 @@
 ---
 # qou-qbnm
+$schema: bean/1.0.0
 title: Rename the misnamed E0 = 0.78233 MeV constant to Q_beta(n) in producers and witnesses
 status: in-progress
 type: task

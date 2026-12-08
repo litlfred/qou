@@ -1,5 +1,6 @@
 ---
 # qou-qvpl
+$schema: bean/1.0.0
 title: 'T2: second crossing invariant (hypercharge) via ribbon twist'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4tsl
+$schema: bean/1.0.0
 title: 'HALF-FALSE: ContactDistributionRank.lean:97 says Mathlib has no exterior-power-of-an-object API — it has ⋀[R]^n M and ModuleCat; the abstract-monoidal case is the real gap'
 status: completed
 type: task

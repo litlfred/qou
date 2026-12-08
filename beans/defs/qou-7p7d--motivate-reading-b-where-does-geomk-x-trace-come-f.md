@@ -1,5 +1,6 @@
 ---
 # qou-7p7d
+$schema: bean/1.0.0
 title: 'Motivate reading (B): where does Geom(K) x trace come from, and what in the lit justifies pairing an algebraic invariant with a geometric one?'
 status: todo
 type: task

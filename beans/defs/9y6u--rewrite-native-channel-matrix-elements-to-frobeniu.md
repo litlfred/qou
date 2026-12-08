@@ -1,5 +1,6 @@
 ---
 # 9y6u
+$schema: bean/1.0.0
 title: Rewrite native channel matrix elements to Frobenius pairing (breit-wheeler-vertex, tritium-qvalue-audit, per-nucleon-channel-decomposition, categorical-quantity-map, +3 to check)
 status: completed
 type: task

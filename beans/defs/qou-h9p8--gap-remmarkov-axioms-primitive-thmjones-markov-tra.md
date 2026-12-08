@@ -1,5 +1,6 @@
 ---
 # qou-h9p8
+$schema: bean/1.0.0
 title: 'GAP: rem:markov-axioms-primitive + thm:jones-markov-trace stipulate convention C while the mass fibre forces D — the definitional-side half of the qou-3qrv owner decision'
 status: completed
 type: task

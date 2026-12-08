@@ -1,5 +1,6 @@
 ---
 # qou-58r5
+$schema: bean/1.0.0
 title: 'Real open content of rho_F=nu_SDP: prove/refute identity SDP-saturating-mult = bar-fixed-block sc(n) = bond count A-1 (NOT which integer)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-xeys
+$schema: bean/1.0.0
 title: Wire the derived Coulomb mirror term into the light-isotope binding
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-g6hb
+$schema: bean/1.0.0
 title: 'Compute: Fock–Goncharov / layered-triangulation volumes of qou braids as mapping tori'
 status: todo
 type: task

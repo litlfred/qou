@@ -1,5 +1,6 @@
 ---
 # qou-foh0
+$schema: bean/1.0.0
 title: 'GAP: A=4 (4He) >=4-body magnitude scalar m in (0,1/sqrt5) not fixed by a categorical driver'
 status: todo
 type: task

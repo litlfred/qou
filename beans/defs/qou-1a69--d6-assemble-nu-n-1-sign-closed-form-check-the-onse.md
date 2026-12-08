@@ -1,5 +1,6 @@
 ---
 # qou-1a69
+$schema: bean/1.0.0
 title: 'D6: assemble nu_{n-1} sign + closed form; check the onset n1=8 against the probe witness'
 status: completed
 type: task

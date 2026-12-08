@@ -1,5 +1,6 @@
 ---
 # qou-6lr1
+$schema: bean/1.0.0
 title: 'compute: name the braid index in the isotope writhe comparisons (delta_lambda_exponent_from_crossings, c_knot pinned-weight probe)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ikze
+$schema: bean/1.0.0
 title: Add reference for S0025-5718-07-02027-3.pdf at computations/probes/gswz_coleman_li2_full_precisio…
 status: completed
 type: task

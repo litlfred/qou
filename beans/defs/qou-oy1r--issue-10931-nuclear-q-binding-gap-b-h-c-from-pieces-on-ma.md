@@ -1,5 +1,6 @@
 ---
 # qou-oy1r
+$schema: bean/1.0.0
 title: 'Issue #10931: Nuclear Q_β binding gap: ΔB(³H, ¹⁴C) from pieces on main, ranked routes'
 status: completed
 type: task

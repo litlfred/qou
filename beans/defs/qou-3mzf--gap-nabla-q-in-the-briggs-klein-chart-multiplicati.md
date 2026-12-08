@@ -1,5 +1,6 @@
 ---
 # qou-3mzf
+$schema: bean/1.0.0
 title: 'GAP: nabla_q in the Briggs-Klein chart: multiplicative integral over E_i equals int ln_q(1+t)/t dt'
 status: todo
 type: task

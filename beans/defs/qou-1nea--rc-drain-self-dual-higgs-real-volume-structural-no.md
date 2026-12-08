@@ -1,5 +1,6 @@
 ---
 # qou-1nea
+$schema: bean/1.0.0
 title: 'RC drain: self-dual-higgs-real-volume (structural no-narrative-proof,cites-but-no-provedIn)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-adgd
+$schema: bean/1.0.0
 title: 'GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)'
 status: in-progress
 type: task

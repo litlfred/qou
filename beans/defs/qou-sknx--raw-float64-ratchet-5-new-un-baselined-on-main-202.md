@@ -1,5 +1,6 @@
 ---
 # qou-sknx
+$schema: bean/1.0.0
 title: 'raw-float64 ratchet: 5 NEW un-baselined on main (2026-09-04), and the committed audit witness again said 0'
 status: completed
 type: bug

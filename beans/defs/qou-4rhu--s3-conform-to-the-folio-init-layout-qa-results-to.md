@@ -1,5 +1,6 @@
 ---
 # qou-4rhu
+$schema: bean/1.0.0
 title: S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch
 status: in-progress
 type: feature

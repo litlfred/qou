@@ -1,5 +1,6 @@
 ---
 # qou-hatf
+$schema: bean/1.0.0
 title: Cite [avrin-2012] at rem:knot-formula-table
 status: completed
 type: task

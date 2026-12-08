@@ -1,5 +1,6 @@
 ---
 # qou-me6g
+$schema: bean/1.0.0
 title: 'Prove or refute conj:b1-figure-8-row-theorem (figure-8 row of the depth correspondence)'
 status: todo
 type: task

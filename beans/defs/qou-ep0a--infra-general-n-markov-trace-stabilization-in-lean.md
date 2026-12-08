@@ -1,5 +1,6 @@
 ---
 # qou-ep0a
+$schema: bean/1.0.0
 title: 'Infra: general-n Markov trace stabilization in Lean — τ-functor F3 (trace realization)'
 status: completed
 type: feature

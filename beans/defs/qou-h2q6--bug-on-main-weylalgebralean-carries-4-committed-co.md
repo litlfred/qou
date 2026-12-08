@@ -1,5 +1,6 @@
 ---
 # qou-h2q6
+$schema: bean/1.0.0
 title: 'BUG on main: WeylAlgebra.lean carries 4 committed conflict markers'
 status: completed
 type: task

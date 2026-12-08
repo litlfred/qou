@@ -1,5 +1,6 @@
 ---
 # qou-jocz
+$schema: bean/1.0.0
 title: Nucleon threshold and two-nucleon window in q (LRD aeon route)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7g4i
+$schema: bean/1.0.0
 title: 'Light-nuclei bond deficit: closed form 1 − r₂ = h⁴(1+h²)(3+h²)/(4+h²−3h⁴−h⁶); compile the Lean draft'
 status: todo
 type: task

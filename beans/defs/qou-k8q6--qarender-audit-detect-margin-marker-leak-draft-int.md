@@ -1,5 +1,6 @@
 ---
 # qou-k8q6
+$schema: bean/1.0.0
 title: 'QA/render audit: detect margin-marker leak (∀ draft ∇ # +) into rendered titles + title duplication artifacts'
 status: todo
 type: task

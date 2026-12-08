@@ -1,5 +1,6 @@
 ---
 # qou-345b
+$schema: bean/1.0.0
 title: 'RC drain: pawlowski-leitner-inner-product (agreement stale)'
 status: in-progress
 type: task

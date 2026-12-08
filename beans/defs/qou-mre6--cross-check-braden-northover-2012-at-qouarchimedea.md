@@ -1,5 +1,6 @@
 ---
 # qou-mre6
+$schema: bean/1.0.0
 title: Cross-check [braden-northover-2012] at QOU.Archimedean.BringHauptmodulGate
 status: completed
 type: task

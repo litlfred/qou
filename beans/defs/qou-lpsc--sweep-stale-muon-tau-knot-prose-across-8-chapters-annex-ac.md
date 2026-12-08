@@ -1,5 +1,6 @@
 ---
 # qou-lpsc
+$schema: bean/1.0.0
 title: "Sweep pre-2026-11-28 stale mu/tau knot prose across 8 chapters + Annex A/C (proton-pin & lepton two-colour currency)"
 status: completed
 type: task

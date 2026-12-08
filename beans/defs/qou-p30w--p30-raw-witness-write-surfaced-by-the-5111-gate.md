@@ -1,5 +1,6 @@
 ---
 # qou-p30w
+$schema: bean/1.0.0
 title: 'P30 raw-witness-write surfaced by the #5111 gate (pre-existing, not branch-introduced)'
 status: scrapped
 type: task

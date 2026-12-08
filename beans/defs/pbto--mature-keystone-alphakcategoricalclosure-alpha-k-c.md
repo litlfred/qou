@@ -1,5 +1,6 @@
 ---
 # pbto
+$schema: bean/1.0.0
 title: 'Mature keystone: AlphaKCategoricalClosure (alpha_k closed-form resummation)'
 status: completed
 type: task

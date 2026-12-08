@@ -1,5 +1,6 @@
 ---
 # qou-ovxx
+$schema: bean/1.0.0
 title: 'Lean-prove MilnorExactOrderConjecture (#4471): exact order 2(A−1) ⇔ leading μ̄ coefficient ≠ 0'
 status: completed
 type: task

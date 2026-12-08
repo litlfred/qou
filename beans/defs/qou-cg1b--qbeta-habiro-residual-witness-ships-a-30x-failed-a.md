@@ -1,5 +1,6 @@
 ---
 # qou-cg1b
+$schema: bean/1.0.0
 title: qbeta-habiro-residual witness ships a 30x failed assertion — the 112th recorded-failure witness
 status: completed
 type: bug

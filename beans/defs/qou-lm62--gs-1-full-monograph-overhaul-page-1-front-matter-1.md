@@ -1,5 +1,6 @@
 ---
 # qou-lm62
+$schema: bean/1.0.0
 title: 'GS-1: Monograph overhaul on current rulings (front matter, knot periodic table, glossary, block audit)'
 status: todo
 type: task

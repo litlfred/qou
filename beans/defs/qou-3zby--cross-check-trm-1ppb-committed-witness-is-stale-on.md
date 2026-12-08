@@ -1,5 +1,6 @@
 ---
 # qou-3zby
+$schema: bean/1.0.0
 title: cross-check-trM-1ppb committed witness is stale on main — C/D straddle across its four methods
 status: todo
 type: task

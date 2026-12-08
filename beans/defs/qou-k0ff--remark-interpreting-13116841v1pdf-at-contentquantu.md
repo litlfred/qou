@@ -1,5 +1,6 @@
 ---
 # qou-k0ff
+$schema: bean/1.0.0
 title: Remark interpreting 1311.6841v1.pdf at folio/quantum-observable-universe/observations/cfs-compa…
 status: completed
 type: task

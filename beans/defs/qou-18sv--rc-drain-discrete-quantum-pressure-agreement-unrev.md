@@ -1,5 +1,6 @@
 ---
 # qou-18sv
+$schema: bean/1.0.0
 title: 'RC drain: discrete-quantum-pressure (agreement unreviewed)'
 status: completed
 type: task

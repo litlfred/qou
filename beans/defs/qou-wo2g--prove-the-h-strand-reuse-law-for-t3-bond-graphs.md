@@ -1,5 +1,6 @@
 ---
 # qou-wo2g
+$schema: bean/1.0.0
 title: 'Prove the h⁶ strand-reuse law for T3 bond graphs with a remainder uniform in A'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fmyd
+$schema: bean/1.0.0
 title: 'STALE: sm-params-gauge-couplings omits the 1.67ppb proton-anchored alpha_EM ladder result'
 status: completed
 type: task

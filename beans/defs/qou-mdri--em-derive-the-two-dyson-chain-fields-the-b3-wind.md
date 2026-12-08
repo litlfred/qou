@@ -1,5 +1,6 @@
 ---
 # qou-mdri
+$schema: bean/1.0.0
 title: 'α_EM: derive the two Dyson-chain fields, the Δ_B3 window and the Form C normalisation'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # w9uk
+$schema: bean/1.0.0
 title: 'Session: cheat-sheet derivation gaps + currency (claude/cheat-sheet-derivation-gaps-0ykco4)'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-20v4
+$schema: bean/1.0.0
 title: Restore lake-cache + lean-direct verify DilogarithmArchimedeanLimit.lean
 status: completed
 type: task

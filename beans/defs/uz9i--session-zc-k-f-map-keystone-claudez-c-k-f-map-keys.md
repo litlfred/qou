@@ -1,5 +1,6 @@
 ---
 # uz9i
+$schema: bean/1.0.0
 title: 'Session: z→c_k f-map keystone (claude/z-c-k-f-map-keystone-ub5yix)'
 status: scrapped
 type: epic

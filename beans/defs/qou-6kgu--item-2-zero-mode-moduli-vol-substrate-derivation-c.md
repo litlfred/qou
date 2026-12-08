@@ -1,5 +1,6 @@
 ---
 # qou-6kgu
+$schema: bean/1.0.0
 title: 'Item 2: zero-mode moduli Vol substrate-derivation constraints (det′=2(1−g²) exact; Vol must be geometric, NOT e^π numerology)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-we5y
+$schema: bean/1.0.0
 title: Prove or refute conj:color-elliptic-monodromy
 status: todo
 type: task

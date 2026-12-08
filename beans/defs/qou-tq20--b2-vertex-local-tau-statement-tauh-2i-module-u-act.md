@@ -1,5 +1,6 @@
 ---
 # qou-tq20
+$schema: bean/1.0.0
 title: 'B2 vertex-local tau statement: tau(H_2(i)-module) = U-action on tangent line at V — 3b conjecture class carrying the functorial claim (arithmetic already Lean-locked in #3942)'
 status: completed
 type: task

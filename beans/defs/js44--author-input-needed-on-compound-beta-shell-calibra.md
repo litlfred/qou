@@ -1,5 +1,6 @@
 ---
 # js44
+$schema: bean/1.0.0
 title: Author input needed on compound-beta-shell-calibration (unit mismatch and curve fitting)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7wv0
+$schema: bean/1.0.0
 title: 'Gravity D: induced gravity from the categorical Dirac operator (spectral action) — open, unlikely'
 status: todo
 type: task

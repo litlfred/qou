@@ -1,5 +1,6 @@
 ---
 # qou-tciw
+$schema: bean/1.0.0
 title: 'RC drain: substrate-parameter-exists (agreement stale)'
 status: in-progress
 type: task

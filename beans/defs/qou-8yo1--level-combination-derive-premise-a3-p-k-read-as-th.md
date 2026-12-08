@@ -1,5 +1,6 @@
 ---
 # qou-8yo1
+$schema: bean/1.0.0
 title: 'Level combination: derive premise A3 (P_k read as ''the walk is still symmetric at level k'')'
 status: completed
 type: task

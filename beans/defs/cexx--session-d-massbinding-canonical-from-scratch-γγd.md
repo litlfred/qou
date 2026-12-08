@@ -1,5 +1,6 @@
 ---
 # cexx
+$schema: bean/1.0.0
 title: 'Session: D mass+binding canonical from scratch (γγ→D, SDP, witnessed, error ledger)'
 status: scrapped
 type: epic

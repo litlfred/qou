@@ -1,5 +1,6 @@
 ---
 # qou-y48h
+$schema: bean/1.0.0
 title: Triage beans whose status field lags their own recorded outcome
 status: todo
 type: task

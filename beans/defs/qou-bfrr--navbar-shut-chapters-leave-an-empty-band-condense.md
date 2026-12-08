@@ -1,5 +1,6 @@
 ---
 # qou-bfrr
+$schema: bean/1.0.0
 title: 'Navbar shut: chapters leave an empty band — condense the shut rail (owner choice)'
 status: completed
 type: task

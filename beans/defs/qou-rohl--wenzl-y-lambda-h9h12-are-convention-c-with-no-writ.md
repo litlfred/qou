@@ -1,5 +1,6 @@
 ---
 # qou-rohl
+$schema: bean/1.0.0
 title: wenzl-y-lambda-h9/h12 are convention C with no writer, feeding 6 live consumers
 status: completed
 type: task

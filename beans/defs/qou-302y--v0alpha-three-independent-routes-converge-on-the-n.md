@@ -1,5 +1,6 @@
 ---
 # qou-302y
+$schema: bean/1.0.0
 title: 'V0/alpha: three independent routes converge on the NN interface energy scale alpha being ~2.70x too large'
 status: todo
 pr: 8215

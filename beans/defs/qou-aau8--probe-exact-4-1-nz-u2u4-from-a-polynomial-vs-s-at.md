@@ -1,5 +1,6 @@
 ---
 # qou-aau8
+$schema: bean/1.0.0
 title: 'Probe: exact 4_1 NZ u2+u4 from A-polynomial vs S at both anchors'
 status: completed
 type: task

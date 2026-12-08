@@ -1,5 +1,6 @@
 ---
 # qou-11wz
+$schema: bean/1.0.0
 title: pyhecke/atom.py:691 is the last convention-C site in the producer layer — and it reaches the mass table
 status: completed
 type: task

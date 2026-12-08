@@ -1,5 +1,6 @@
 ---
 # qou-b1iz
+$schema: bean/1.0.0
 title: atomic nf witness missing hypotheses
 status: completed
 type: task

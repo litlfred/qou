@@ -1,5 +1,6 @@
 ---
 # qou-jchb
+$schema: bean/1.0.0
 title: 'Lean: carrier q-Gaussian closed form general-k induction (alpha_k = q^k, beta_k = q^{k-1}[k]_q)'
 status: completed
 type: task

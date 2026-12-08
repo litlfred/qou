@@ -1,5 +1,6 @@
 ---
 # qou-awls
+$schema: bean/1.0.0
 title: 'Session: mass-binding-errors closure (4 tracks)'
 status: completed
 type: epic

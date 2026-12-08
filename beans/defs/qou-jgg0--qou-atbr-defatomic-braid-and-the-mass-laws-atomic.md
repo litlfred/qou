@@ -1,5 +1,6 @@
 ---
 # qou-jgg0
+$schema: bean/1.0.0
 title: 'qou-atbr: def:atomic-braid and the mass law''s atomic braid are DIFFERENT objects sharing a name and a symbol'
 status: todo
 type: task

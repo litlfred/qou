@@ -1,5 +1,6 @@
 ---
 # qou-g5oz
+$schema: bean/1.0.0
 title: 'qbeta_level_k_binding_operator_probe is RED on main since the ordering ruling: both headline findings are grouped-only, and its witness still says allPassed'
 status: completed
 type: task

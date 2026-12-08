@@ -1,5 +1,6 @@
 ---
 # qou-mkgt
+$schema: bean/1.0.0
 title: 'Fitted-ideal calibration layer: 3 CAL values fit to low-isotope binding'
 status: todo
 type: feature

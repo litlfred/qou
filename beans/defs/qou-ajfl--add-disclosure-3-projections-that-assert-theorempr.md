@@ -1,5 +1,6 @@
 ---
 # qou-ajfl
+$schema: bean/1.0.0
 title: Add disclosure — 3 projections that assert **Theorem/Proposition** with none
 status: completed
 type: task

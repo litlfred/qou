@@ -1,5 +1,6 @@
 ---
 # qou-vspi
+$schema: bean/1.0.0
 title: 'UPSTREAM: contact structures and contact forms — Mathlib has none (measured 0 across five probes); blocked on manifold k-forms'
 status: todo
 type: task

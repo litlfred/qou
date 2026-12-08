@@ -1,5 +1,6 @@
 ---
 # qou-ah50
+$schema: bean/1.0.0
 title: '[SKILLS2 S11] Upstream the generic deltas'
 status: todo
 type: feature

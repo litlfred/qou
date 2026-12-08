@@ -1,5 +1,6 @@
 ---
 # qou-6tos
+$schema: bean/1.0.0
 title: Derive the MeV scale of the mass tower (binding unit Q_beta(n) is a chosen calibration)
 status: scrapped
 type: task

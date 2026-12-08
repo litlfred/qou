@@ -1,5 +1,6 @@
 ---
 # qou-6u53
+$schema: bean/1.0.0
 title: 'GAP: 6 witnesses land unstamped for q0Anchor — molien/fake-degree + gap2-he4-borromean-mu-bar'
 status: completed
 type: task

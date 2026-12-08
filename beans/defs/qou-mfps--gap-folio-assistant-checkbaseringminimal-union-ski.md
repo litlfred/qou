@@ -1,5 +1,6 @@
 ---
 # qou-mfps
+$schema: bean/1.0.0
 title: 'GAP: folio-assistant checkBaseRingMinimal — union skip + algebraic gate (321->137 hits, measured)'
 status: completed
 type: task

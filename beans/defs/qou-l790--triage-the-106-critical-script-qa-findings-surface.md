@@ -1,5 +1,6 @@
 ---
 # qou-l790
+$schema: bean/1.0.0
 title: Triage the 106 CRITICAL script-QA findings surfaced by the qou-z8x9 sweeper fix
 status: completed
 type: task

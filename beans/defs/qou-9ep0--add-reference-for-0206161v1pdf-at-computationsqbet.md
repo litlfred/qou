@@ -1,5 +1,6 @@
 ---
 # qou-9ep0
+$schema: bean/1.0.0
 title: Add reference for 0206161v1.pdf at computations/qbeta/qbeta_phib_cyclotomic_fibre_reduction_probe.py
 status: completed
 type: task

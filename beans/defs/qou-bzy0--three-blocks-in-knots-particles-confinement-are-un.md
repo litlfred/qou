@@ -1,5 +1,6 @@
 ---
 # qou-bzy0
+$schema: bean/1.0.0
 title: Three blocks in knots-particles-confinement are unregistered and never render
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-e1f4
+$schema: bean/1.0.0
 title: '4891 merged (0942cd1e30, rebase). Precision gates were RED on merge but attributed INHERITED from main, not the PR: route75 not flagged; NEW raw-float64 = cross-check-trM-1ppb only; q0 gate NEW=0. Root lake build NOT verifiable in sandbox. Copilot review requested but NOT waited for -- user authorised'
 status: completed
 type: task

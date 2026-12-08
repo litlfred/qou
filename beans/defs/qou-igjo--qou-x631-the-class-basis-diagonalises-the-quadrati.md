@@ -1,5 +1,6 @@
 ---
 # qou-igjo
+$schema: bean/1.0.0
 title: 'qou-x631: the class basis diagonalises the quadratic twist — the conjecture is one Fourier coefficient of f^lam'
 status: completed
 type: task

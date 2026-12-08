@@ -1,5 +1,6 @@
 ---
 # qou-ph1k
+$schema: bean/1.0.0
 title: 'GAP: complex Li₂ — extend LiTwo to ℂ and |z|>1, with the complex reflection identity'
 status: completed
 type: task

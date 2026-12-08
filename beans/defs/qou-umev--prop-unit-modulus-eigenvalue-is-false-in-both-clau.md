@@ -1,5 +1,6 @@
 ---
 # qou-umev
+$schema: bean/1.0.0
 title: prop:unit-modulus-eigenvalue is false in both clauses; its proof derives -2 from a theorem that gives +1.994
 status: completed
 type: task

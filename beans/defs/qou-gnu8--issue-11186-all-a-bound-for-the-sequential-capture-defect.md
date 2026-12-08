@@ -1,5 +1,6 @@
 ---
 # qou-gnu8
+$schema: bean/1.0.0
 title: 'Issue #11186: All-A bound for the sequential-capture defect: one receiver unit'
 status: completed
 type: task

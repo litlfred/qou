@@ -1,5 +1,6 @@
 ---
 # 3c2x
+$schema: bean/1.0.0
 title: 'Exposure sweep: witnesses generated 592eade9..strip (towered Q_50_DIGIT_STR, ~1 day) — identify via git log on *.witness.json + q-value grep, refresh offenders'
 status: completed
 type: task

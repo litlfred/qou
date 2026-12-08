@@ -1,5 +1,6 @@
 ---
 # qou-9aor
+$schema: bean/1.0.0
 title: 'Issue #10300: Bond rule for any number of particles: what holds, and why the three-particle rule stops at N=3'
 status: todo
 type: task

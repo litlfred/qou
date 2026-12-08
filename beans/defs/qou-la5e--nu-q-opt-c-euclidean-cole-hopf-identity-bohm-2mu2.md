@@ -1,5 +1,6 @@
 ---
 # qou-la5e
+$schema: bean/1.0.0
 title: 'nu_q opt C: Euclidean Cole-Hopf identity (Bohm -2mu^2 <-> Burgers nu=mu) in Lean + DEC'
 status: completed
 type: task

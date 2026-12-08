@@ -1,5 +1,6 @@
 ---
 # qou-tcre
+$schema: bean/1.0.0
 title: Wire B_{n+2} macroscopic recurrence and w_n weights into canonical_mass.py facade
 status: completed
 type: task

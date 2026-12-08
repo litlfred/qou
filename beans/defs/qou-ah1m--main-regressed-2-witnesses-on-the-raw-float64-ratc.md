@@ -1,5 +1,6 @@
 ---
 # qou-ah1m
+$schema: bean/1.0.0
 title: main regressed 2 witnesses on the raw-float64 ratchet (phase-transition-q-ideal-gas, seifert-volume-meson-n7-extension)
 status: completed
 pr: 8186

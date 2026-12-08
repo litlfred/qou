@@ -1,5 +1,6 @@
 ---
 # qou-w1u2
+$schema: bean/1.0.0
 title: Regenerate 4 drifted upstream dashboard witnesses, drain 4 raw-f64 fields & wire add_upstream() across all 7
 status: completed
 type: task

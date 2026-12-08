@@ -1,5 +1,6 @@
 ---
 # qou-o8ww
+$schema: bean/1.0.0
 title: 'Escape (a): does adding crossings per bond break the forced degeneracy?'
 status: completed
 type: task

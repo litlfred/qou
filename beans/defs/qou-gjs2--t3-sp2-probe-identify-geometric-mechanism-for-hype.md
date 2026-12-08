@@ -1,5 +1,6 @@
 ---
 # qou-gjs2
+$schema: bean/1.0.0
 title: 'T3: SP2 probe — identify geometric mechanism for hypersensitive spin part Im u > Re u at ~1e-8 anchor gap (resonance / fractional-part / moiré)'
 status: scrapped
 type: task

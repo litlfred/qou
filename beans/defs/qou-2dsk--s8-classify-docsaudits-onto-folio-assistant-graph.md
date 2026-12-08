@@ -1,5 +1,6 @@
 ---
 # qou-2dsk
+$schema: bean/1.0.0
 title: S8 Classify docs/audits onto folio-assistant graph kinds
 status: todo
 type: feature

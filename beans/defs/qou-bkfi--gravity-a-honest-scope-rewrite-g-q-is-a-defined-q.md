@@ -1,5 +1,6 @@
 ---
 # qou-bkfi
+$schema: bean/1.0.0
 title: 'Gravity A: honest-scope rewrite — G_q is a defined q-rational quantity, Einstein equation postulated'
 status: completed
 type: task

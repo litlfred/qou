@@ -1,5 +1,6 @@
 ---
 # qou-sq2f
+$schema: bean/1.0.0
 title: 'RC drain: operator-valued-combiner-convergence (structural no-narrative-proof,cites-but-no-provedIn)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1vu3
+$schema: bean/1.0.0
 title: 'DEFECT: the only concrete VolumeTowerDecompositions in HyperbolicVolumeTranscendence.lean (volumeTowerDecomp_4_1/5_2/B3) are baselineDecomposition = trivially closed at height 0 (Phi_n=0 for n>=1), which is INCONSISTENT with CSEvaluationFaithful + perpetual obstruction; no CSEvaluationFaithful instance can use them'
 status: todo
 type: bug

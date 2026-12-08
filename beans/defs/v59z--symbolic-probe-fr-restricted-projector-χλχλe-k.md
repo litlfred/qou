@@ -1,5 +1,6 @@
 ---
 # v59z
+$schema: bean/1.0.0
 title: 'Symbolic probe: FR-restricted projector χ^λ·χ^λ(e_K*) at D'
 status: completed
 type: task

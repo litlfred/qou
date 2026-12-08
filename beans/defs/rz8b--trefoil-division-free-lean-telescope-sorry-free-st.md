@@ -1,5 +1,6 @@
 ---
 # rz8b
+$schema: bean/1.0.0
 title: 'Trefoil: division-free Lean telescope -> sorry-free StrongAJTrefoil instance'
 status: completed
 type: task

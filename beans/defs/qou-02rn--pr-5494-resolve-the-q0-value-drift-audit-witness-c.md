@@ -1,5 +1,6 @@
 ---
 # qou-02rn
+$schema: bean/1.0.0
 title: 'PR #5494: resolve the q0-value-drift-audit witness conflict against main and re-verify'
 status: completed
 type: task

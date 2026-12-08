@@ -1,5 +1,6 @@
 ---
 # qou-ak8b
+$schema: bean/1.0.0
 title: 'Session: claude/lean-sorry-closure-7-2026-08-12'
 status: completed
 type: task

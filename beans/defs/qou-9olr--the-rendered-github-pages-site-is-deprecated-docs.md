@@ -1,5 +1,6 @@
 ---
 # qou-9olr
+$schema: bean/1.0.0
 title: The rendered GitHub Pages site is deprecated, docs-site is the only workflow that has ever succeeded since 2026-06-30, and AGENTS.md documented three workflows absent from the tree
 status: scrapped
 type: task

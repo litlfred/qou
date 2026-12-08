@@ -1,5 +1,6 @@
 ---
 # qou-yczq
+$schema: bean/1.0.0
 title: Cite murakami2004a at the torus-knot Vol=0 blocks + enrich bib note + backfill ledger id
 status: completed
 type: task

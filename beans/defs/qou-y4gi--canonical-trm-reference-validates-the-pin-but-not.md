@@ -1,5 +1,6 @@
 ---
 # qou-y4gi
+$schema: bean/1.0.0
 title: canonical_trm_reference validates the pin but not the intra-nucleon ordering
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dap4
+$schema: bean/1.0.0
 title: Q-D-module symbol calculus infra — the keystone geometric prolongation-symbol identification (conj:qdifference-kernel-prolongation-symbol) needs it; builds on the QuantumTorus q-Weyl algebra (NT-T2)
 status: todo
 type: feature

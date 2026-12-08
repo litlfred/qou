@@ -1,5 +1,6 @@
 ---
 # z61d
+$schema: bean/1.0.0
 title: 'Session: B3-U u-side transfer — run pre-stated gates'
 status: completed
 type: epic

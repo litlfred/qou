@@ -1,5 +1,6 @@
 ---
 # qou-fpz6
+$schema: bean/1.0.0
 title: 'RC drain: kenyon-angle-divided-powers (agreement unreviewed)'
 status: completed
 type: task

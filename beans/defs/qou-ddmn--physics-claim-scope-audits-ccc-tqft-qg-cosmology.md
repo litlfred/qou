@@ -1,5 +1,6 @@
 ---
 # qou-ddmn
+$schema: bean/1.0.0
 title: Physics-claim scope audits (CCC / TQFT / QG / cosmology)
 status: todo
 type: epic

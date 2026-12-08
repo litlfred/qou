@@ -1,5 +1,6 @@
 ---
 # qou-hr80
+$schema: bean/1.0.0
 title: 'Lit-formalise: enstrophy decay >= 2 nu lambda1 on Bring (prove gap 5-sqrt5 in Lean) as content block'
 status: todo
 type: task

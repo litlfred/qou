@@ -1,5 +1,6 @@
 ---
 # qou-os3o
+$schema: bean/1.0.0
 title: Three .md at the paper root render nowhere — misplaced as well as unmanifested
 status: scrapped
 type: task

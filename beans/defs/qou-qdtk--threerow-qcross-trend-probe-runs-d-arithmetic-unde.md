@@ -1,5 +1,6 @@
 ---
 # qou-qdtk
+$schema: bean/1.0.0
 title: threerow_qcross_trend_probe runs D arithmetic under a C narrative and prints 2.0 is not an integer
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-u55u
+$schema: bean/1.0.0
 title: 'Decide lean.ref convention: file path vs declaration namespace (12 refs)'
 status: completed
 type: task

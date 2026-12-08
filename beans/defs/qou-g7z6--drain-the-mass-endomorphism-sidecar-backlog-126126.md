@@ -1,5 +1,6 @@
 ---
 # qou-g7z6
+$schema: bean/1.0.0
 title: Drain the mass-endomorphism sidecar backlog (126/126 stale)
 status: todo
 type: task

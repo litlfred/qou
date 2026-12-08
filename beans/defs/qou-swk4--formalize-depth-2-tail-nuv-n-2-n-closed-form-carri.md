@@ -1,5 +1,6 @@
 ---
 # qou-swk4
+$schema: bean/1.0.0
 title: 'Formalize depth-2 tail: nuV (n-2) n = closed form (carrier classification + collapse)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9p9y
+$schema: bean/1.0.0
 title: 'T3: full GSWZ module-membership harness (Frobenius + dilog + eps_m); candidate data format'
 status: todo
 type: task

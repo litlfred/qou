@@ -1,5 +1,6 @@
 ---
 # qou-9c80
+$schema: bean/1.0.0
 title: 'Session: stalled-agent takeover round 3 — ratchet false stop, paper-tree olean gap, 4He Ω₂, far-commutativity port'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3oi0
+$schema: bean/1.0.0
 title: Formalize the FULL flavour-SU(3) baryon decuplet (dim Sym^3 = 10, needs N = 3) -- blocked by qou-j3w6 (split from nmib)
 status: completed
 type: task

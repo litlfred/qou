@@ -1,5 +1,6 @@
 ---
 # qou-j7ln
+$schema: bean/1.0.0
 title: Hook lengths under addCell — the first brick for the arbitrary-z corner identity
 status: completed
 type: task

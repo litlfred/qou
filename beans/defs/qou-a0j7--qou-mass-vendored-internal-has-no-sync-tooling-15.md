@@ -1,5 +1,6 @@
 ---
 # qou-a0j7
+$schema: bean/1.0.0
 title: 'qou-mass vendored _internal has no sync tooling: 15 hand-copied files, canonical_braid_crossings confirmed stale'
 status: completed
 type: task

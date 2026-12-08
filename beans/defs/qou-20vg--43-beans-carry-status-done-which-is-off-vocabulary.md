@@ -1,5 +1,6 @@
 ---
 # qou-20vg
+$schema: bean/1.0.0
 title: 43 beans carry status 'done', which is off-vocabulary and reads as OPEN work
 status: completed
 type: bug

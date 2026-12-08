@@ -1,5 +1,6 @@
 ---
 # qou-kgk4
+$schema: bean/1.0.0
 title: 'Session: agent-4656 takeover — C1 ramified blocks (Lean), D(y1)=Vol(5_2)/3, qou-mln9'
 status: completed
 type: task

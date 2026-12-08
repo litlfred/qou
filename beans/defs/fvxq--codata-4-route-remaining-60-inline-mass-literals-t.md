@@ -1,5 +1,6 @@
 ---
 # fvxq
+$schema: bean/1.0.0
 title: 'CODATA #4: route remaining ~60 inline mass literals through codata_constants registry'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3fjn
+$schema: bean/1.0.0
 title: 'EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)'
 status: completed
 type: epic

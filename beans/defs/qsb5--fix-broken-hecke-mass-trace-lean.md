@@ -1,5 +1,6 @@
 ---
 # qsb5
+$schema: bean/1.0.0
 title: Fix broken QOU/Braiding/hecke_mass_trace.lean (missing invR arg, pre-existing)
 status: completed
 type: task

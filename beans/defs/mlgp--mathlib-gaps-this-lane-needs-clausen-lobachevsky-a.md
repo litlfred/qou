@@ -1,5 +1,6 @@
 ---
 # mlgp
+$schema: bean/1.0.0
 title: 'Mathlib gaps this lane needs: Clausen/Lobachevsky, Λ″ = −cot, constrained concavity'
 status: completed
 type: feature

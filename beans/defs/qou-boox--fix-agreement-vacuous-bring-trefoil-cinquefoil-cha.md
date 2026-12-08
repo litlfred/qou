@@ -1,5 +1,6 @@
 ---
 # qou-boox
+$schema: bean/1.0.0
 title: 'Fix agreement (vacuous): bring-trefoil-cinquefoil-channel (Bring''s surface)'
 status: todo
 type: task

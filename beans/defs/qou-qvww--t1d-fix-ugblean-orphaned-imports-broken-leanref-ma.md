@@ -1,5 +1,6 @@
 ---
 # qou-qvww
+$schema: bean/1.0.0
 title: 'T1D: Fix UGB.lean orphaned imports + broken lean.ref + MatrixSemisimple docstring'
 status: completed
 type: task

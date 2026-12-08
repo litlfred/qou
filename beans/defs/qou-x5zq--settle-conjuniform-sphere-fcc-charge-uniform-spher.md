@@ -1,5 +1,6 @@
 ---
 # qou-x5zq
+$schema: bean/1.0.0
 title: 'Settle conj:uniform-sphere-fcc-charge: Uniform-sphere charge on the FCC cell volume'
 status: todo
 type: task

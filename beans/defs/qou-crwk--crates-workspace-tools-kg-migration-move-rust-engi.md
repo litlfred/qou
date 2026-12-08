@@ -1,5 +1,6 @@
 ---
 # qou-crwk
+$schema: bean/1.0.0
 title: "crates/ workspace & tools KG migration: move Rust engines to top-level crates/* + Cargo workspace + defineTool KG nodes + local skill"
 status: completed
 type: task

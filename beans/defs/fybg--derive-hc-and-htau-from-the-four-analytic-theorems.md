@@ -1,5 +1,6 @@
 ---
 # fybg
+$schema: bean/1.0.0
 title: Derive `hc` and `hτ` in OneLoopPrefactorInvariance from the four analytic theorems (the successor to qou-mlgp)
 status: todo
 type: task

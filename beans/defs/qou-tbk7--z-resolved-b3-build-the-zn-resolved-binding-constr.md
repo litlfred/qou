@@ -1,5 +1,6 @@
 ---
 # qou-tbk7
+$schema: bean/1.0.0
 title: 'Z-resolved b3: build the (Z,N)-resolved binding construction the per-atom word already distinguishes (takeover of #7005)'
 status: completed
 type: task

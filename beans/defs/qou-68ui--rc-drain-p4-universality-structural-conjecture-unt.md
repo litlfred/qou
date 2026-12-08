@@ -1,5 +1,6 @@
 ---
 # qou-68ui
+$schema: bean/1.0.0
 title: 'RC drain: p4-universality (structural conjecture-untracked)'
 status: completed
 type: task

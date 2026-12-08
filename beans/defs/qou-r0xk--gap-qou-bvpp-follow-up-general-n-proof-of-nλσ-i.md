@@ -1,5 +1,6 @@
 ---
 # qou-r0xk
+$schema: bean/1.0.0
 title: 'GAP (qou-bvpp follow-up): general-n proof of (†) n(λ)=Σ_i C(λ''_i,2) — nStatList=sumChoose2∘conjugate'
 status: completed
 type: task

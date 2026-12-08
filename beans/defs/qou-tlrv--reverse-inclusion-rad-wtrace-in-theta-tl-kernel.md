@@ -1,5 +1,6 @@
 ---
 # qou-tlrv
+$schema: bean/1.0.0
 title: 'Reverse inclusion: rad(wtrace) ⊆ θ(tlKernelPulled) — the remaining half of the Hecke radical = TL ideal equality'
 status: completed
 type: task

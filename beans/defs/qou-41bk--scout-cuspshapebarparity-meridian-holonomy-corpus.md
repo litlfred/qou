@@ -1,5 +1,6 @@
 ---
 # qou-41bk
+$schema: bean/1.0.0
 title: 'Scout: CuspShapeBarParity + meridian-holonomy corpus; localize the open q₀↦u link'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qzly
+$schema: bean/1.0.0
 title: 'PROVE(lean): specht_form_nondegenerate — theorem specht_form_nondegenerate {k : Type} [Field k] [CharZero k] (μ : YoungDiagram) (hμ [cited sagan2001]'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # kl2o
+$schema: bean/1.0.0
 title: Register ũ bar-even normalization as KC row + keystone-ledger note
 status: completed
 type: task

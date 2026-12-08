@@ -1,5 +1,6 @@
 ---
 # bmwh
+$schema: bean/1.0.0
 title: 'Finalize folio-asst beans handoff doc — reflect merged #2495/#2513 state'
 status: completed
 type: task

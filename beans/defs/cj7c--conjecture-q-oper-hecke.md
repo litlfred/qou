@@ -1,5 +1,6 @@
 ---
 # cj7c
+$schema: bean/1.0.0
 title: 'Conjecture carrier: q_oper_hecke (q_oper_hecke.lean) — §3b, framework/substrate §3b carrier'
 status: completed
 type: task

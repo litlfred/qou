@@ -1,5 +1,6 @@
 ---
 # qou-tol0
+$schema: bean/1.0.0
 title: Nine assertions pass with a computed mass of zero or negative — tolerance >= |expected| makes them unfalsifiable
 status: todo
 type: task

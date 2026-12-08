@@ -1,5 +1,6 @@
 ---
 # qou-cexc
+$schema: bean/1.0.0
 title: 'DONE: excise convention C from qbeta_utils — declared, not silent'
 status: completed
 type: task

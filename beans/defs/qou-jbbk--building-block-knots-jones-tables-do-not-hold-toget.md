@@ -1,5 +1,6 @@
 ---
 # qou-jbbk
+$schema: bean/1.0.0
 title: 'The building-block-knots Jones tables do not hold together: two printed values are unattainable by their own polynomials, and seven rows carry a q^{1-g^2} shift'
 status: completed
 type: task

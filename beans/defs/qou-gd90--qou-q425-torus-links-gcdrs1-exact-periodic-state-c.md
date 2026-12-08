@@ -1,5 +1,6 @@
 ---
 # qou-gd90
+$schema: bean/1.0.0
 title: 'qou-q425 torus links gcd(r,s)>1: exact periodic-state correction to MiddleWeightTraces, then prove'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-u0qy
+$schema: bean/1.0.0
 title: 'Skill: local/paper-relevance-triage (per-paper relevance + key results + linkage options + auto-beans)'
 status: completed
 type: task

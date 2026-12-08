@@ -1,5 +1,6 @@
 ---
 # qou-vdvE
+$schema: bean/1.0.0
 title: 'Bridge step 2: test van der Veen E against |tau_DG|^{-1/2} — the Gukov-Murakami conjecture, for links'
 status: todo
 type: task

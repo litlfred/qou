@@ -1,5 +1,6 @@
 ---
 # qou-0yln
+$schema: bean/1.0.0
 title: 'Session: conj:binding-qbeta-complex-volume assessment + work'
 status: scrapped
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-ceiu
+$schema: bean/1.0.0
 title: 'RC drain: qou-exists-axiom-4 (agreement disagree)'
 status: in-progress
 type: task

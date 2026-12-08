@@ -1,5 +1,6 @@
 ---
 # qou-silm
+$schema: bean/1.0.0
 title: AGENTS.md's frozen canonical muon pin is stale — the anchor moved to CODATA-2022 on 2026-08-28
 status: completed
 type: task

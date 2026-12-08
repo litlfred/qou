@@ -1,5 +1,6 @@
 ---
 # qou-pzwk
+$schema: bean/1.0.0
 title: confinement frobenius reciprocity missing hypotheses
 status: completed
 type: task

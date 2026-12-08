@@ -1,5 +1,6 @@
 ---
 # qou-67pe
+$schema: bean/1.0.0
 title: 'Execute idea B1: I_B3 Borromean 3D-index + 3 self-tests'
 status: completed
 type: task

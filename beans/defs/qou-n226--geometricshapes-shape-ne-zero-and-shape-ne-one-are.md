@@ -1,5 +1,6 @@
 ---
 # qou-n226
+$schema: bean/1.0.0
 title: GeometricShape's shape_ne_zero and shape_ne_one are redundant given im_pos
 status: todo
 type: task

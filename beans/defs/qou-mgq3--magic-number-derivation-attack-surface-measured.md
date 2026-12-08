@@ -1,5 +1,6 @@
 ---
 # qou-mgq3
+$schema: bean/1.0.0
 title: 'Magic-number derivation: measured attack surface, and the two walls'
 status: completed
 type: task

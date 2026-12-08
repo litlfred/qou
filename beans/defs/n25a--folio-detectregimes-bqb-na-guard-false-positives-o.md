@@ -1,5 +1,6 @@
 ---
 # n25a
+$schema: bean/1.0.0
 title: 'folio: detectRegimes \bq\b na-guard false-positives on uses[] labels containing ''q'' (e.g. rem:toffoli-q-and) — strip uses[]/label refs before regime detection'
 status: completed
 type: task

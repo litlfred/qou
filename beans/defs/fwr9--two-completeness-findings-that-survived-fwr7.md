@@ -1,5 +1,6 @@
 ---
 # fwr9
+$schema: bean/1.0.0
 title: 'two completeness findings that survived fwr7'
 status: completed
 type: task

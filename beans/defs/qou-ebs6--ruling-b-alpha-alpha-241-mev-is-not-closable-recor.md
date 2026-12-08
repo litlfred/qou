@@ -1,5 +1,6 @@
 ---
 # qou-ebs6
+$schema: bean/1.0.0
 title: 'RULING: b_alpha-alpha 2.41 MeV is NOT closable — record the non-closability and its falsification condition'
 status: todo
 type: task

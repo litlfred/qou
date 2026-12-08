@@ -1,5 +1,6 @@
 ---
 # qou-xidi
+$schema: bean/1.0.0
 title: 'GAP WALL-4: z-axis geodesic uniqueness (needs WALL-3 lower bound)'
 status: completed
 type: task

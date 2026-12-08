@@ -1,5 +1,6 @@
 ---
 # k9td
+$schema: bean/1.0.0
 title: Koide tau-forcing derivation — is Q=2/3 a categorical constraint or a fit?
 status: completed
 type: task

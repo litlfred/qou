@@ -1,5 +1,6 @@
 ---
 # qou-uq5x
+$schema: bean/1.0.0
 title: 'The G2 frame: S6 = G2/SU(3) isotropy is viable, and what it actually costs'
 status: todo
 type: task

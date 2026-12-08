@@ -1,5 +1,6 @@
 ---
 # qou-kpja
+$schema: bean/1.0.0
 title: 'The identity that fixes q0 is not the framework''s mass'
 status: todo
 type: task

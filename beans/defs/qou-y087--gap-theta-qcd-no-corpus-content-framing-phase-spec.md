@@ -1,5 +1,6 @@
 ---
 # qou-y087
+$schema: bean/1.0.0
 title: 'GAP: theta_QCD — no corpus content; framing-phase speculation unexplored'
 status: scrapped
 type: task

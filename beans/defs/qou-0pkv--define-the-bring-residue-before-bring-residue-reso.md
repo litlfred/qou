@@ -1,5 +1,6 @@
 ---
 # qou-0pkv
+$schema: bean/1.0.0
 title: "Define the Bring residue before bring-residue-resolvent can be proved"
 status: todo
 type: task

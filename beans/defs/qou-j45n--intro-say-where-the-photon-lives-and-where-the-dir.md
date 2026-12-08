@@ -1,5 +1,6 @@
 ---
 # qou-j45n
+$schema: bean/1.0.0
 title: 'Intro: say where the photon lives and where the Dirac operator and other named objects live'
 status: completed
 type: task

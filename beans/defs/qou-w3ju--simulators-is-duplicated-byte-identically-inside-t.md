@@ -1,5 +1,6 @@
 ---
 # qou-w3ju
+$schema: bean/1.0.0
 title: simulators/ is duplicated byte-identically inside the platform clone
 status: scrapped
 type: bug

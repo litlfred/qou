@@ -1,5 +1,6 @@
 ---
 # qou-hy6q
+$schema: bean/1.0.0
 title: qou-mass fork of canonical_braid_crossings is stale — no averaged_weighted
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gbuz
+$schema: bean/1.0.0
 title: 'Session: four-wall attack-options ledger (z(q0) A1-A4; A-binary B1-B4; swing C1-C3; Route C D1-D4)'
 status: completed
 type: task

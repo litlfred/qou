@@ -1,5 +1,6 @@
 ---
 # qou-5nj1
+$schema: bean/1.0.0
 title: 'Conjecture carrier: NSCounterexample — fabricated trivial-zero instance, asserts nothing'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rraz
+$schema: bean/1.0.0
 title: 'V2 finding: the 3-body cumulant sign is threshold-forced (b3>0 needs fpn>2/3) — independent of edge set, like-pair typing and energy scale'
 status: completed
 type: task

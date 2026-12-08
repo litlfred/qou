@@ -1,5 +1,6 @@
 ---
 # qou-oy4r
+$schema: bean/1.0.0
 title: 'main is RED: def:qou-motivic-galois-instance lost its .lean sibling in 73a21ac34a'
 status: completed
 type: task

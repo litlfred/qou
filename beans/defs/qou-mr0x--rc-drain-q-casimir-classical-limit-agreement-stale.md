@@ -1,5 +1,6 @@
 ---
 # qou-mr0x
+$schema: bean/1.0.0
 title: 'RC drain: q-casimir-classical-limit (agreement stale)'
 status: completed
 type: task

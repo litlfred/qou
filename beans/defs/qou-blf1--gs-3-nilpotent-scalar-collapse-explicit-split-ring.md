@@ -1,5 +1,6 @@
 ---
 # qou-blf1
+$schema: bean/1.0.0
 title: 'GS-3: Nilpotent Scalar Collapse & Explicit Split-Ring Non-Zero/Non-Unit FrobeniusHopfData Model'
 status: completed
 type: task

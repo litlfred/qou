@@ -1,5 +1,6 @@
 ---
 # qou-d9sk
+$schema: bean/1.0.0
 title: 'V1 formalize-first DONE: body-order recurrence depth >= 3 forced; 3-term target is unfalsifiable (first prediction at body order 2d >= 6)'
 status: completed
 type: task

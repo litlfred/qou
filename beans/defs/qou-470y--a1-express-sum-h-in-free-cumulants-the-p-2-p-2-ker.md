@@ -1,5 +1,6 @@
 ---
 # qou-470y
+$schema: bean/1.0.0
 title: 'A1: express Sum_h in free cumulants — the p_2 + p_2'' Kerov polynomial'
 status: completed
 type: task

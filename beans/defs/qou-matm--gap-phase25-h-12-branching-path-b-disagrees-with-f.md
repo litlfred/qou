@@ -1,5 +1,6 @@
 ---
 # qou-matm
+$schema: bean/1.0.0
 title: 'GAP: phase25 H_12 branching Path B disagrees with F1 at O(1) on every dim>1 irrep'
 status: completed
 type: task

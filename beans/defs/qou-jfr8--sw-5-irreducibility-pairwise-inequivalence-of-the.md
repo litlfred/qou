@@ -1,5 +1,6 @@
 ---
 # qou-jfr8
+$schema: bean/1.0.0
 title: 'SW-5: irreducibility + pairwise inequivalence of the ρ_λ'
 status: completed
 type: task

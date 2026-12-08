@@ -1,5 +1,6 @@
 ---
 # qou-22jr
+$schema: bean/1.0.0
 title: 'RC drain: meridian-holonomy-boost (agreement unreviewed)'
 status: completed
 type: task

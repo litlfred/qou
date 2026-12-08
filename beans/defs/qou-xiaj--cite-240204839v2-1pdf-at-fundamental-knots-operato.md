@@ -1,5 +1,6 @@
 ---
 # qou-xiaj
+$schema: bean/1.0.0
 title: Cite 2402.04839v2 (1).pdf at fundamental-knots-operator-basis
 status: completed
 pr: 8435

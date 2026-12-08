@@ -1,5 +1,6 @@
 ---
 # qou-rsrg
+$schema: bean/1.0.0
 title: 'SEPARATE LANE (not a dependency): resurgence / Stokes as an INDEPENDENT check on S(0) = 3·S(π) = −3π²/2'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yuyz
+$schema: bean/1.0.0
 title: Seminormal-matrix route at n=9
 status: todo
 type: task

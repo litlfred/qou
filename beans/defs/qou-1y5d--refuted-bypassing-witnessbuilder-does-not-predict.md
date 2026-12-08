@@ -1,5 +1,6 @@
 ---
 # qou-1y5d
+$schema: bean/1.0.0
 title: 'REFUTED: bypassing WitnessBuilder does not predict raw-float64 dirt — 1 of 84 vs 132 of 957'
 status: completed
 type: task

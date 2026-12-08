@@ -1,5 +1,6 @@
 ---
 # qou-ozts
+$schema: bean/1.0.0
 title: 'GAP: universal-ilp.py calls apply_atom_nf, which is defined nowhere'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1ugy
+$schema: bean/1.0.0
 title: 'lean-verify-changed --build-missing gives up one level deep: build_qou_module does not recurse on its own missing QOU upstreams'
 status: completed
 type: task

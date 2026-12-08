@@ -1,5 +1,6 @@
 ---
 # qou-zt3h
+$schema: bean/1.0.0
 title: 'T4: Lean ZetaFamily structure inhabited by bracketFamily (vegn family half)'
 status: completed
 type: task

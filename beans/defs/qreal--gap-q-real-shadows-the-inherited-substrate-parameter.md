@@ -1,5 +1,6 @@
 ---
 # qreal
+$schema: bean/1.0.0
 title: 'GAP: a redundant `q_real : ℝ` shadows the inherited substrate parameter `q : R`'
 status: completed
 type: task

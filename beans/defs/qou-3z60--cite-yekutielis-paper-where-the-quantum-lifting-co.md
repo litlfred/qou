@@ -1,5 +1,6 @@
 ---
 # qou-3z60
+$schema: bean/1.0.0
 title: Cite Yekutieli's paper where the (Quantum) Lifting Condition is introduced
 status: completed
 type: task

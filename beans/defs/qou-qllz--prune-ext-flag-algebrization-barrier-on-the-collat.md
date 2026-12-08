@@ -1,5 +1,6 @@
 ---
 # qou-qllz
+$schema: bean/1.0.0
 title: 'PRUNE-EXT: flag algebrization barrier on the Collatz and NS legs (corpus flags P-vs-NP only)'
 status: completed
 type: task

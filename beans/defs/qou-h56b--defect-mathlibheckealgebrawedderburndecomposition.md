@@ -1,5 +1,6 @@
 ---
 # qou-h56b
+$schema: bean/1.0.0
 title: 'DEFECT: Mathlib/HeckeAlgebra.WedderburnDecomposition asserts nothing (Prop-variable fields) and has a registered global trivial instance'
 status: completed
 type: task

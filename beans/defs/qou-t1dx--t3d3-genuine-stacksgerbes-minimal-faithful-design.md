@@ -1,5 +1,6 @@
 ---
 # qou-t1dx
+$schema: bean/1.0.0
 title: 'T3/D3: genuine stacks/gerbes, minimal faithful design + first milestone'
 status: todo
 type: task

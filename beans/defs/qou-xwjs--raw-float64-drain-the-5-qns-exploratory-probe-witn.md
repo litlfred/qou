@@ -1,5 +1,6 @@
 ---
 # qou-xwjs
+$schema: bean/1.0.0
 title: 'raw-float64 drain: the 5 qns exploratory probe witnesses (backscatter/tail-pileup/amplitude-step/crow-efolds/dissipation-scale/nonlocal-transfer — now 6) carry float64 — mpf-carry the summary fields at the producer or record a probe-tier disposition; NEW-dirty on the ratchet'
 status: todo
 type: task

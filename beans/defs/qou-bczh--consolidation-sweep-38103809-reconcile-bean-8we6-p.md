@@ -1,5 +1,6 @@
 ---
 # qou-bczh
+$schema: bean/1.0.0
 title: 'Consolidation sweep: #3810/#3809 reconcile + bean 8we6 post-gate-fail note + sibling intents'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-mu1h
+$schema: bean/1.0.0
 title: At A=2 the bond constants rank nn > pn > pp, but only pn binds
 status: completed
 type: task

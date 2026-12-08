@@ -1,5 +1,6 @@
 ---
 # qou-44wb
+$schema: bean/1.0.0
 title: 'RC drain: borromean-word-minimal (agreement unreviewed)'
 status: completed
 type: task

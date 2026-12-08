@@ -1,5 +1,6 @@
 ---
 # qou-jeae
+$schema: bean/1.0.0
 title: Remark interpreting 2304.07001v3.pdf at prop:habiro-tail-archimedean-action
 status: completed
 type: task

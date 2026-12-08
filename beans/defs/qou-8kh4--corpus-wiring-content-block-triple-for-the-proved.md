@@ -1,5 +1,6 @@
 ---
 # qou-8kh4
+$schema: bean/1.0.0
 title: 'Corpus wiring: content-block triple for the proved (star) identity'
 status: completed
 type: task

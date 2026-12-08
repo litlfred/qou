@@ -1,5 +1,6 @@
 ---
 # 1osq
+$schema: bean/1.0.0
 title: 'CLOSED (fully drained): qou/lean/Substrate — 0 actionable, sorry-free'
 status: completed
 type: task

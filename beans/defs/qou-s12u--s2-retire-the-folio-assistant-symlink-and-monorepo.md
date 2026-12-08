@@ -1,5 +1,6 @@
 ---
 # qou-s12u
+$schema: bean/1.0.0
 title: S2 Retire the folio-assistant symlink and monorepo paths
 status: in-progress
 type: feature

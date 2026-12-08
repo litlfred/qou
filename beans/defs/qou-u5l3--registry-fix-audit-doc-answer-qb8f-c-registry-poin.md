@@ -1,5 +1,6 @@
 ---
 # qou-u5l3
+$schema: bean/1.0.0
 title: 'Registry fix + audit doc: answer qb8f (c) registry pointer'
 status: completed
 type: task

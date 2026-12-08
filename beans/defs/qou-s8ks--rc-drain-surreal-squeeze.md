@@ -1,5 +1,6 @@
 ---
 # qou-s8ks
+$schema: bean/1.0.0
 title: 'RC drain: surreal-squeeze (agreement)'
 status: in-progress
 type: task

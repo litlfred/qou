@@ -1,5 +1,6 @@
 ---
 # qou-2akx
+$schema: bean/1.0.0
 title: 'Session: binding-gap groupoid / derived-category research survey (full tower)'
 status: completed
 type: feature

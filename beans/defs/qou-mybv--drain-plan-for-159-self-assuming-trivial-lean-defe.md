@@ -1,5 +1,6 @@
 ---
 # qou-mybv
+$schema: bean/1.0.0
 title: Drain plan for 159 self-assuming / trivial Lean defects (3 batches)
 status: todo
 type: task

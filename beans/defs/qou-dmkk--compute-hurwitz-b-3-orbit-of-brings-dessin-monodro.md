@@ -1,5 +1,6 @@
 ---
 # qou-dmkk
+$schema: bean/1.0.0
 title: 'Compute: Hurwitz B_3 orbit of Bring''s dessin monodromy triple'
 status: completed
 type: task

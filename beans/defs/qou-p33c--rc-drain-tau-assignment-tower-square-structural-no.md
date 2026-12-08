@@ -1,5 +1,6 @@
 ---
 # qou-p33c
+$schema: bean/1.0.0
 title: 'RC drain: tau-assignment-tower-square (structural no-narrative-proof,cites-but-no-provedIn)'
 status: completed
 type: task

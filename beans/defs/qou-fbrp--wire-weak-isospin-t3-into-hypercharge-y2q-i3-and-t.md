@@ -1,5 +1,6 @@
 ---
 # qou-fbrp
+$schema: bean/1.0.0
 title: 'Wire weak-isospin T3 into hypercharge Y=2(Q-I3) and the sin^2theta_W normalization. Consumes #4597 Milnor mu-bar_123=Y + #4561 writhe->I3. Closes the electroweak-mixing leg of the convergence.'
 status: completed
 type: task

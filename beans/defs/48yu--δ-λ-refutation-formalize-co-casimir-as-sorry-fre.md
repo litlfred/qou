@@ -1,5 +1,6 @@
 ---
 # 48yu
+$schema: bean/1.0.0
 title: 'Δ_λ refutation: formalize co-Casimir as sorry-free Lean (#2676)'
 status: completed
 type: task

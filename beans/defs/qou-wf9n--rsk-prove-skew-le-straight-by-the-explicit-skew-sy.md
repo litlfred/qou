@@ -1,5 +1,6 @@
 ---
 # qou-wf9n
+$schema: bean/1.0.0
 title: 'RSK: prove skew_le_straight by the explicit skew-SYT into straight-SYT injection'
 status: completed
 type: task

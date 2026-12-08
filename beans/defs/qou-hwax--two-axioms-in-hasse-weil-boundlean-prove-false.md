@@ -1,5 +1,6 @@
 ---
 # qou-hwax
+$schema: bean/1.0.0
 title: 'Two axioms in hasse-weil-bound.lean prove False — the qou-rhax defect class, one file over'
 status: completed
 type: task

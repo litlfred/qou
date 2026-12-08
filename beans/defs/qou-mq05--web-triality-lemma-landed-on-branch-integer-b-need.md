@@ -1,5 +1,6 @@
 ---
 # qou-mq05
+$schema: bean/1.0.0
 title: Web triality lemma landed on branch; integer B needs a non-colour input (Row 2)
 status: completed
 type: task

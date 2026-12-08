@@ -1,5 +1,6 @@
 ---
 # qou-gucy
+$schema: bean/1.0.0
 title: 'Conjecture qou-canonical-action-unique: fix the sense in which S_q is unique up to λ ∈ R×, then prove or refute'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5isd
+$schema: bean/1.0.0
 title: Cite 9504020v1.pdf at qou:QOU.QBeta.CyclicDilogPentagon
 status: completed
 type: task

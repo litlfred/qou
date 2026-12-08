@@ -1,5 +1,6 @@
 ---
 # qou-qsme
+$schema: bean/1.0.0
 title: Formalize Faddeev contour integral for c_3 in Lean
 status: scrapped
 type: task

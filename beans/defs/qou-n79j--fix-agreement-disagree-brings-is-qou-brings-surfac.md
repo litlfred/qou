@@ -1,5 +1,6 @@
 ---
 # qou-n79j
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): brings-is-qou (Bring''s surface)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fwqu
+$schema: bean/1.0.0
 title: 'Session: next-all — qou-oots Schur-Weyl object choice, qou-5pgl re-run discriminator, qou-hu1f atom_braid_word_3A blast radius'
 status: completed
 type: task

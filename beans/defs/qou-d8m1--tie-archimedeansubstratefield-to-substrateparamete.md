@@ -1,5 +1,6 @@
 ---
 # qou-d8m1
+$schema: bean/1.0.0
 title: Tie ArchimedeanSubstrateField to SubstrateParameter — here eval is constructible, unlike qou-mt7r
 status: completed
 type: task

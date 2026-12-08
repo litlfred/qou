@@ -1,5 +1,6 @@
 ---
 # qou-q8wh
+$schema: bean/1.0.0
 title: 'Conjecture q-heat-equation-exists: formalise the formal-series solution exp(-tΔ_q)u0 with u(0) = u0'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4x8r
+$schema: bean/1.0.0
 title: Sec.10b's 2H over-binding is +27.4% in convention D, not the recorded +74.9% (that figure is convention C)
 status: todo
 pr: 8205

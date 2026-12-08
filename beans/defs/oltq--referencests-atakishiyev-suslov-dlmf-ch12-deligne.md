@@ -1,5 +1,6 @@
 ---
 # oltq
+$schema: bean/1.0.0
 title: 'references.ts: Atakishiyev-Suslov, DLMF ch12, Deligne interpolation'
 status: completed
 type: task

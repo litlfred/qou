@@ -1,5 +1,6 @@
 ---
 # qou-sw4m
+$schema: bean/1.0.0
 title: 'swarm-monitor command points into the opt-in sdlc sub-graph qou does not mount'
 status: completed
 type: task

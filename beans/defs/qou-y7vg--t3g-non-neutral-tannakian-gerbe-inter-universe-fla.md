@@ -1,5 +1,6 @@
 ---
 # qou-y7vg
+$schema: bean/1.0.0
 title: 'T3g: non-neutral Tannakian / gerbe -- inter-universe flavour'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hee2
+$schema: bean/1.0.0
 title: 'Issue #7425: χ(A) = −6 is one component of a graded object — locate the implicit scalar assumption, and add the HH / HKR / Chern / trace exposition the chain needs'
 status: completed
 type: task

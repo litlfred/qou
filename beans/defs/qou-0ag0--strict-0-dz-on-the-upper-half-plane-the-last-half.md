@@ -1,5 +1,6 @@
 ---
 # qou-0ag0
+$schema: bean/1.0.0
 title: STRICT 0 < D(z) on the upper half plane — the last half of qou-f8lit item 3
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fddz
+$schema: bean/1.0.0
 title: 'O1-remove: if O2 fails, EXCISE A_ω→S from paper content blocks; retain only in audit doc as last-resort exploration'
 status: completed
 type: task

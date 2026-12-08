@@ -1,5 +1,6 @@
 ---
 # qou-8mmq
+$schema: bean/1.0.0
 title: He4 two-row signed sum is suppressed 29,000x — exact identity at some q, or coincidence?
 status: todo
 type: task

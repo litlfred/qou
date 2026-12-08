@@ -1,5 +1,6 @@
 ---
 # qou-q3rz
+$schema: bean/1.0.0
 title: 'Three-body gap: Pimsner–Popa bound λ(TL₉,TL₆) = δ⁻⁶ (land #10278) and find a sharper route'
 status: todo
 type: task

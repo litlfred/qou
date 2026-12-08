@@ -1,5 +1,6 @@
 ---
 # qou-npbr
+$schema: bean/1.0.0
 title: Add reference for 1203.6551v1.pdf at content/schema/references.ts (new id, e.g. hodgson-masai2012)
 status: completed
 type: task

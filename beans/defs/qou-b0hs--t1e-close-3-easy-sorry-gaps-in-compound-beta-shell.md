@@ -1,5 +1,6 @@
 ---
 # qou-b0hs
+$schema: bean/1.0.0
 title: 'T1E: Close 3 easy sorry gaps in compound-beta-shell-calibration.lean'
 status: completed
 type: task

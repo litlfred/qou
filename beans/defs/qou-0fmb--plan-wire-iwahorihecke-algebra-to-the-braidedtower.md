@@ -1,5 +1,6 @@
 ---
 # qou-0fmb
+$schema: bean/1.0.0
 title: 'PLAN: wire IwahoriHecke algebra to the BraidedTower theorem (#7153) -- discharge qou-301d instance (growing filtration + h!=0)'
 status: todo
 type: task

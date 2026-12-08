@@ -1,5 +1,6 @@
 ---
 # qou-nm6y
+$schema: bean/1.0.0
 title: pyhecke_native in this container is a 2026-08-09 wheel, two weeks behind source — it still exports the deleted gram_inverse
 status: completed
 type: task

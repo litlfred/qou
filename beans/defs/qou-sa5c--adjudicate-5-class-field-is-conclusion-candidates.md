@@ -1,5 +1,6 @@
 ---
 # qou-sa5c
+$schema: bean/1.0.0
 title: Adjudicate the 5 class-field-is-conclusion candidates the fixed self-assuming detector surfaced
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-amw3
+$schema: bean/1.0.0
 title: 'Route A step 1: is the n=4 interleaving cross term an Euler characteristic — HOMFLY-PT / Soergel-bimodule Hochschild homology of the two words'
 status: completed
 type: task

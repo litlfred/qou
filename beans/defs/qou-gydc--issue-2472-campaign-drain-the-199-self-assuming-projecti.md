@@ -1,5 +1,6 @@
 ---
 # qou-gydc
+$schema: bean/1.0.0
 title: 'Issue #2472: Campaign: drain the 199 self-assuming-projection vacuity defects (/integration-backlog proof)'
 status: todo
 type: task

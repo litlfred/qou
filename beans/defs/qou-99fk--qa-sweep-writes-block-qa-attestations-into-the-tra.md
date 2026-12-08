@@ -1,5 +1,6 @@
 ---
 # qou-99fk
+$schema: bean/1.0.0
 title: qa-sweep writes block-qa attestations into the TRACKED test/attestations store -- undeclared and unignored
 status: completed
 type: task

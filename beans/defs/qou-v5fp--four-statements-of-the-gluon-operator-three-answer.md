@@ -1,5 +1,6 @@
 ---
 # qou-v5fp
+$schema: bean/1.0.0
 title: Four statements of the gluon operator, three answers - min-cr vs min-|tr_M| disagree
 status: todo
 type: task

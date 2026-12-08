@@ -1,5 +1,6 @@
 ---
 # qou-wsha
+$schema: bean/1.0.0
 title: 'Witness provenance: scriptCommitSha dies on every rebase-merge — key staleness detection on scriptHash instead'
 status: completed
 type: task

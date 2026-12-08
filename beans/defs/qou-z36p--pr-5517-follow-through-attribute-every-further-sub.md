@@ -1,5 +1,6 @@
 ---
 # qou-z36p
+$schema: bean/1.0.0
 title: 'PR #5517 follow-through: attribute every further sublemma-2-1 witness move to the PR or to pre-existing staleness'
 status: completed
 type: task

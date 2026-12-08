@@ -1,5 +1,6 @@
 ---
 # qou-i6cn
+$schema: bean/1.0.0
 title: 'TRIAGE: 29 library files carry 59 standalone axioms — Mathlib-gap or laundering?'
 status: todo
 type: task

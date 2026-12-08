@@ -1,5 +1,6 @@
 ---
 # qou-xq3f
+$schema: bean/1.0.0
 title: 'GAP: Rosso-Jones product-collapse for spectral Q-value decomposition (Lean)'
 status: todo
 type: task

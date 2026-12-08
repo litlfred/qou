@@ -1,5 +1,6 @@
 ---
 # aoln
+$schema: bean/1.0.0
 title: 'Assess per-depth alpha_k assignment: structural invariant candidates before any probe'
 status: completed
 type: task

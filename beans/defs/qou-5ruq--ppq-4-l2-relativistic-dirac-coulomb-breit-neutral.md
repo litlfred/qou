@@ -1,5 +1,6 @@
 ---
 # qou-5ruq
+$schema: bean/1.0.0
 title: 'PPQ-4 (L2): Relativistic Dirac-Coulomb-Breit Neutral Atomic Electron Binding E_e^bind(Z alpha) for Z = 1..118'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6own
+$schema: bean/1.0.0
 title: 'RC drain: lagrange-resolvent-transform (agreement disagree)'
 status: todo
 type: task

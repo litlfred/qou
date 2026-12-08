@@ -1,5 +1,6 @@
 ---
 # qcz8
+$schema: bean/1.0.0
 title: 'Attack B: full nontrivial-cycle exclusion (affine A≠1 case)'
 status: completed
 type: task

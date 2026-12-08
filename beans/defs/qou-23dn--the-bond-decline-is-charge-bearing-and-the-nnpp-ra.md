@@ -1,5 +1,6 @@
 ---
 # qou-23dn
+$schema: bean/1.0.0
 title: 'The bond decline is CHARGE-BEARING and the nn/pp ratio crosses 1: pure-neutron chain measured at A=2,3,4'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qcov
+$schema: bean/1.0.0
 title: 'GAP: braid-covariant non-pairwise QED insertion with derived M-coefficient b and scale c_em'
 status: todo
 type: task

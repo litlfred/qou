@@ -1,5 +1,6 @@
 ---
 # qou-l9tj
+$schema: bean/1.0.0
 title: 'PR #5531: reconcile the body (claims 1 file) with the 11-file diff; 10 sibling bean files rode along'
 status: completed
 type: task

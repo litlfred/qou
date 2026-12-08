@@ -1,5 +1,6 @@
 ---
 # qou-db24
+$schema: bean/1.0.0
 title: 'import-time dps ratchet is RED on main: y_lambda_two_row_cap_gate.py builds mpf(''1e-30'') before dps is raised'
 status: completed
 type: bug

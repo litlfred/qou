@@ -1,5 +1,6 @@
 ---
 # qou-68e1
+$schema: bean/1.0.0
 title: 'B5b: hook-length/content product identities (consolidate WenzlSchurElement.schurElement product form). [track5]'
 status: todo
 type: task

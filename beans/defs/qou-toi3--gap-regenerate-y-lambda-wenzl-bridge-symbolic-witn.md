@@ -1,5 +1,6 @@
 ---
 # qou-toi3
+$schema: bean/1.0.0
 title: 'GAP: regenerate y-lambda-wenzl-bridge-symbolic-witness under D; 3 consumers still sympify its C strings past the gate'
 status: completed
 type: task

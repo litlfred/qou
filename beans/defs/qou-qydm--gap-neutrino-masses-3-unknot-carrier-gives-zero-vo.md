@@ -1,5 +1,6 @@
 ---
 # qou-qydm
+$schema: bean/1.0.0
 title: 'GAP: neutrino masses (3) — unknot carrier gives zero Vol; no mechanism for nonzero splittings'
 status: todo
 type: task

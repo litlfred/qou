@@ -1,5 +1,6 @@
 ---
 # qou-5n04
+$schema: bean/1.0.0
 title: Repoint 9 lean.refs whose qualified name matches no declaration
 status: completed
 type: task

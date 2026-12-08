@@ -1,5 +1,6 @@
 ---
 # qou-wfex
+$schema: bean/1.0.0
 title: 'RC drain: reeb-beltrami-regular-flow (agreement unreviewed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bxeb
+$schema: bean/1.0.0
 title: 'Issue #8902: Knot theory from PL topology in Lean: Reidemeister, Alexander, Markov without citation'
 status: todo
 type: task

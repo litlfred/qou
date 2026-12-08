@@ -1,5 +1,6 @@
 ---
 # qou-ckwt
+$schema: bean/1.0.0
 title: 'DEFECT: canonical c_k producer is convention D, its committed witness is C (471x regression pending)'
 status: completed
 type: task

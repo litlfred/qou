@@ -1,5 +1,6 @@
 ---
 # qou-enjz
+$schema: bean/1.0.0
 title: 'RC drain: transseries-instanton-beyond-all-orders (agreement)'
 status: in-progress
 type: task

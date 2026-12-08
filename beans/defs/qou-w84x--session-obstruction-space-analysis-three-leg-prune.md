@@ -1,5 +1,6 @@
 ---
 # qou-w84x
+$schema: bean/1.0.0
 title: 'Session: obstruction-space analysis — three-leg prune + NS polarity + counterfactuals'
 status: completed
 type: epic

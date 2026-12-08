@@ -1,5 +1,6 @@
 ---
 # qou-m8f3
+$schema: bean/1.0.0
 title: 'Dominant-summand extensive test: Ursell-invert log|y_λ χ^λ(β_A)| of the trace''s dominant summand alone (qou-brng live remainder)'
 status: todo
 type: task

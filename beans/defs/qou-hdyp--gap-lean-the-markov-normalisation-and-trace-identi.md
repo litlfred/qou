@@ -1,5 +1,6 @@
 ---
 # qou-hdyp
+$schema: bean/1.0.0
 title: 'GAP: Lean the Markov normalisation and trace identity that gate y_lambda'
 status: completed
 type: task

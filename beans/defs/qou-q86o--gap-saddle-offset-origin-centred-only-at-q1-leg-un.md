@@ -1,5 +1,6 @@
 ---
 # qou-q86o
+$schema: bean/1.0.0
 title: 'GAP: saddle offset ''origin-centred only at q=1'' leg untested — certified DT Stokes series diverge at q=1'
 status: todo
 type: task

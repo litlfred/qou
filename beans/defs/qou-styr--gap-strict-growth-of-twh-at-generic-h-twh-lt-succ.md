@@ -1,5 +1,6 @@
 ---
 # qou-styr
+$schema: bean/1.0.0
 title: 'GAP: strict growth of twH at generic h -- twH_lt_succ is char-zero-field + NotRootOfUnity only; a generic-h separator must be non-commutative'
 status: todo
 type: task

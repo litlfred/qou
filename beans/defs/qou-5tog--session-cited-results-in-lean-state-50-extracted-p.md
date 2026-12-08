@@ -1,5 +1,6 @@
 ---
 # qou-5tog
+$schema: bean/1.0.0
 title: 'Session: cited results in Lean (state 50 extracted, prove what can be proved)'
 status: in-progress
 type: epic

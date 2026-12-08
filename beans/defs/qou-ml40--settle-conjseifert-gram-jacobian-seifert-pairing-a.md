@@ -1,5 +1,6 @@
 ---
 # qou-ml40
+$schema: bean/1.0.0
 title: 'Settle conj:seifert-gram-jacobian: Seifert pairing as the Chern\u2013Simons Gram Jacobian'
 status: todo
 type: task

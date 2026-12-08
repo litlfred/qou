@@ -1,5 +1,6 @@
 ---
 # qou-9lxj
+$schema: bean/1.0.0
 title: 'Lit-formalise: incompressibility d*u = 0 and Hodge orthogonality as content block'
 status: todo
 type: task

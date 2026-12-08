@@ -1,5 +1,6 @@
 ---
 # qou-aczg
+$schema: bean/1.0.0
 title: "Seq-1: Im \U0001D519_q -> N_odd normalization capstone (geometric origin of the swing)"
 status: completed
 type: task

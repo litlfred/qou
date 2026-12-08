@@ -1,5 +1,6 @@
 ---
 # qou-dptz
+$schema: bean/1.0.0
 title: Cite [yekutieli2015] at content/schema/references.ts
 status: completed
 type: task

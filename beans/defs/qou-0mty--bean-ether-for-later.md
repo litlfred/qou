@@ -1,5 +1,6 @@
 ---
 # qou-0mty
+$schema: bean/1.0.0
 title: Bean ether for later
 status: todo
 type: task

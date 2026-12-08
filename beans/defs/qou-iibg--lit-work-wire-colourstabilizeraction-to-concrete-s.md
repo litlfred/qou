@@ -1,5 +1,6 @@
 ---
 # qou-iibg
+$schema: bean/1.0.0
 title: 'Lit-work: wire ColourStabilizerAction to concrete su3 e (import QOU.MathlibExt.OctonionSU3Stabilizer; needs the decide-heavy octonion olean cone built once)'
 status: completed
 type: task

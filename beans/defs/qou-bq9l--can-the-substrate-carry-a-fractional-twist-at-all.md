@@ -1,5 +1,6 @@
 ---
 # qou-bq9l
+$schema: bean/1.0.0
 title: Can the substrate carry a fractional twist at all?
 status: completed
 type: task

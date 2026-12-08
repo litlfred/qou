@@ -1,5 +1,6 @@
 ---
 # qou-7qjf
+$schema: bean/1.0.0
 title: 'A fail with no evidence: the schema requires a quote, nothing checks, 303 have none'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bhwy
+$schema: bean/1.0.0
 title: 'RC drain: divided-power-exp-log (agreement)'
 status: in-progress
 type: task

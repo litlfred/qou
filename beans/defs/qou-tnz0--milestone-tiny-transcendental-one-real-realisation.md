@@ -1,5 +1,6 @@
 ---
 # qou-tnz0
+$schema: bean/1.0.0
 title: 'Milestone: tiny Transcendental — one real realisation, isolated bridges, everything else on cuts'
 status: todo
 type: milestone

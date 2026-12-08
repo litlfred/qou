@@ -1,5 +1,6 @@
 ---
 # qou-mhij
+$schema: bean/1.0.0
 title: 'z-parameter-echo is NOT a safe class: C propagates into payload that never equals z_C'
 status: todo
 type: task

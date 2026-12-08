@@ -1,5 +1,6 @@
 ---
 # qou-8w8j
+$schema: bean/1.0.0
 title: 'Lean: rewrite UDeformFamilyPruning laws to corrected (sqrt3/4)(Re^2-Im^2) form (2026-07-26 flag)'
 status: completed
 type: task

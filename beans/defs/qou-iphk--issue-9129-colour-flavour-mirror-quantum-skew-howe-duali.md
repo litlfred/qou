@@ -1,5 +1,6 @@
 ---
 # qou-iphk
+$schema: bean/1.0.0
 title: 'Issue #9129: Colour–flavour mirror: quantum skew Howe duality on colour ⊗ flavour'
 status: todo
 type: task

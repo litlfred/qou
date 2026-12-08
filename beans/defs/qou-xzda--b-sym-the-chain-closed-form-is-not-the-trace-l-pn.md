@@ -1,5 +1,6 @@
 ---
 # qou-xzda
+$schema: bean/1.0.0
 title: 'B_sym: the chain closed form is NOT the trace — L_pn is overridden by a Reeb bound, worth a constant 1.6561 MeV'
 status: todo
 pr: 8265

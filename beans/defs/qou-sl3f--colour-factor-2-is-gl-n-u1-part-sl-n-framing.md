@@ -1,5 +1,6 @@
 ---
 # qou-sl3f
+$schema: bean/1.0.0
 title: 'G5 colour-factor 2: it is the u1 part of gl_N; sl_N framing q^(-1/N) is forced by singlet transparency. Owner: adopt SU(N) frame for colour observables?'
 status: completed
 type: task

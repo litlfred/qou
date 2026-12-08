@@ -1,5 +1,6 @@
 ---
 # qou-tgci
+$schema: bean/1.0.0
 title: Triage 11 decomposition claims
 status: todo
 type: task

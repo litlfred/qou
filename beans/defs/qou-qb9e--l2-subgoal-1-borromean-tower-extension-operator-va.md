@@ -1,5 +1,6 @@
 ---
 # qou-qb9e
+$schema: bean/1.0.0
 title: 'L2 Subgoal-1: Borromean-tower extension + operator-valued branching combiner (achievable 100x)'
 status: todo
 type: task

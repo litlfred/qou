@@ -1,5 +1,6 @@
 ---
 # qou-3bcc
+$schema: bean/1.0.0
 title: 'TASK: port the two §3b conjecture classes to a generic base ring'
 status: completed
 type: task

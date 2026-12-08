@@ -1,5 +1,6 @@
 ---
 # qou-o69o
+$schema: bean/1.0.0
 title: 'RC drain: mass-states-classification (agreement unreviewed)'
 status: in-progress
 type: task

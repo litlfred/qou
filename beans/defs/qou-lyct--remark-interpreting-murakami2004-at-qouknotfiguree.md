@@ -1,5 +1,6 @@
 ---
 # qou-lyct
+$schema: bean/1.0.0
 title: Remark interpreting [murakami2004] at QOU.Knot.FigureEightComplexVolume
 status: completed
 type: task

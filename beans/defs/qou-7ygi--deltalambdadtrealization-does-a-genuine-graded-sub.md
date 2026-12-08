@@ -1,5 +1,6 @@
 ---
 # qou-7ygi
+$schema: bean/1.0.0
 title: "DeltaLambdaDTRealization: does a genuine GRADED substrate structure force single-degree (top-cohomology) concentration of Δ_λ into H^top(\U0001D4D1_λ)?"
 status: todo
 type: task

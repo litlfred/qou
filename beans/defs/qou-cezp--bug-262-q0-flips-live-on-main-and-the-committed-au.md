@@ -1,5 +1,6 @@
 ---
 # qou-cezp
+$schema: bean/1.0.0
 title: 'BUG: 262 Q0_FLIPs live on main, and the committed audit witness reports a false green'
 status: completed
 type: bug

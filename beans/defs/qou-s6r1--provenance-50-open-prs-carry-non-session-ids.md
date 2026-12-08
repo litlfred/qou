@@ -1,5 +1,6 @@
 ---
 # qou-s6r1
+$schema: bean/1.0.0
 title: 'Provenance: 50 open batch PRs carry PR-body session links that are not claude.ai session ids'
 status: scrapped
 type: task

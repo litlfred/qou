@@ -1,5 +1,6 @@
 ---
 # qou-dke6
+$schema: bean/1.0.0
 title: 'LP/SDP witnesses: 107 of 241 dual records are f64-era or unattributable; re-running moves residuals ~36 orders'
 status: completed
 type: task

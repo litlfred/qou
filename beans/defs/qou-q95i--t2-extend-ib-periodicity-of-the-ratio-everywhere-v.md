@@ -1,5 +1,6 @@
 ---
 # qou-q95i
+$schema: bean/1.0.0
 title: 'T2: extend i/b-periodicity of the ratio everywhere via the identity theorem (hibinv input)'
 status: todo
 type: task

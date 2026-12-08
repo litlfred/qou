@@ -1,5 +1,6 @@
 ---
 # qou-u59p
+$schema: bean/1.0.0
 title: Apply 1104.0755v2.pdf at folio/quantum-observable-universe/lean/QOU/Archimedean/AwZeroLocalizat…
 status: todo
 type: task

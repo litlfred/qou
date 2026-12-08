@@ -1,5 +1,6 @@
 ---
 # qou-ykt7
+$schema: bean/1.0.0
 title: 'GAP WALL-5: assemble HypMinimizerUnique instance (needs WALL-2 + WALL-4)'
 status: completed
 type: task

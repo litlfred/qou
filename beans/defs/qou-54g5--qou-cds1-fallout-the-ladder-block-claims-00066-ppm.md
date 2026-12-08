@@ -1,5 +1,6 @@
 ---
 # qou-54g5
+$schema: bean/1.0.0
 title: 'qou-cds1 fallout: the ladder block claims -0.0066 ppm at the muon pin; the implementation gives +7.34 ppb'
 status: completed
 type: task

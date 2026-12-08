@@ -1,5 +1,6 @@
 ---
 # qou-jncu
+$schema: bean/1.0.0
 title: Cross-check 1101.0956v3.pdf at docs/audits/2026-08-01-em-linking-reads-round1.md
 status: todo
 type: task

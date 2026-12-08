@@ -1,5 +1,6 @@
 ---
 # qou-jm0v
+$schema: bean/1.0.0
 title: 'Probe: flavour C1 as two-species exclusion current (Markov lens R3)'
 status: todo
 type: task

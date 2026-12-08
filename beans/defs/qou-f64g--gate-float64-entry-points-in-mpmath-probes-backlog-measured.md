@@ -1,5 +1,6 @@
 ---
 # qou-f64g
+$schema: bean/1.0.0
 title: 'INFRA: drain f64_into_mpmath_audit F64_CAST/LAUNDERED/F64_ENGINE_ENTRY backlog to flip advisory gate blocking'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7o7h
+$schema: bean/1.0.0
 title: 'Register the balanced-convention Plancherel gap: dim_q^2/[n]_q! is not a probability measure (c_n up to 1.517 at H_12); re-read the k3-test 1.82x/1.55x figures against it'
 status: completed
 type: task

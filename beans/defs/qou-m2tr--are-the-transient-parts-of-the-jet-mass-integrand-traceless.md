@@ -1,5 +1,6 @@
 ---
 # qou-m2tr
+$schema: bean/1.0.0
 title: Are the transient parts of the jet mass integrand traceless? (conj:descended-level-zero)
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # mlnr
+$schema: bean/1.0.0
 title: Milnor exposition drain — whole-paper H1–H8 audit+resolve (expo-milnor-clarity) + milnor-brevity
 status: todo
 type: feature

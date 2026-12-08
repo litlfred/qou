@@ -1,5 +1,6 @@
 ---
 # qou-1g6q
+$schema: bean/1.0.0
 title: 'GAP: at the proton pin NO c_k rung resolves, not even c_2/c_3'
 status: completed
 type: task

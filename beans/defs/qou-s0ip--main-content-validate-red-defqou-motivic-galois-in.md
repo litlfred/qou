@@ -1,5 +1,6 @@
 ---
 # qou-s0ip
+$schema: bean/1.0.0
 title: 'main content_validate RED: def:qou-motivic-galois-instance requires Lean and its ref names a module that does not exist'
 status: completed
 type: task

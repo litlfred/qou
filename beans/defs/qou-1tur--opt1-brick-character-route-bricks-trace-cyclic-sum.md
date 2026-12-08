@@ -1,5 +1,6 @@
 ---
 # qou-1tur
+$schema: bean/1.0.0
 title: 'opt1-brick: character-route bricks (trace cyclic, sum-of-cyclic) — abstract foundation [DONE]'
 status: completed
 type: task

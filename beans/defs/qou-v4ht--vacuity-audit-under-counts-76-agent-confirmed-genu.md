@@ -1,5 +1,6 @@
 ---
 # qou-v4ht
+$schema: bean/1.0.0
 title: 'Vacuity audit UNDER-COUNTS: 76 agent-confirmed genuine defects are auto-exempted as ''type-matched projection, triage pending'''
 status: completed
 type: task

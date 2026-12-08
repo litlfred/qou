@@ -1,5 +1,6 @@
 ---
 # qou-eigb
+$schema: bean/1.0.0
 title: 'S4: localize the wall — state the N→∞ (UV) divergence-order question as THE open remainder of classical_regular_iff_finite; wire docs into qou_ns_surreal_bridge'
 status: completed
 type: task

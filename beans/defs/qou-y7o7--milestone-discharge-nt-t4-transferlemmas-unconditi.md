@@ -1,5 +1,6 @@
 ---
 # qou-y7o7
+$schema: bean/1.0.0
 title: Discharge NT-T4 TransferLemmas → UNCONDITIONAL strong-AJ (provide the class instance)
 status: todo
 type: feature

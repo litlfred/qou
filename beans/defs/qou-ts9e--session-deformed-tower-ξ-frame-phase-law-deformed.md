@@ -1,5 +1,6 @@
 ---
 # qou-ts9e
+$schema: bean/1.0.0
 title: 'Session: deformed-tower ξ-frame phase law + deformed Borel–Padé (post-week reeval picks 1+2)'
 status: completed
 type: epic

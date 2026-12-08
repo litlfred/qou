@@ -1,5 +1,6 @@
 ---
 # qou-jogb
+$schema: bean/1.0.0
 title: 'Gap 1: charge radius as a falloff coefficient -- five routes, and the proton-radius-puzzle block may be stale'
 status: todo
 pr: 8203

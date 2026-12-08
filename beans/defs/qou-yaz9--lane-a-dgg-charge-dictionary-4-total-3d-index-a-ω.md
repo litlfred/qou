@@ -1,5 +1,6 @@
 ---
 # qou-yaz9
+$schema: bean/1.0.0
 title: 'Lane A: DGG charge dictionary -> 4₁ total 3d-index -> A_ω value (uploads/ literature)'
 status: todo
 type: task

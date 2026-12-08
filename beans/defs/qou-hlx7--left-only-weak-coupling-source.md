@@ -1,5 +1,6 @@
 ---
 # qou-hlx7
+$schema: bean/1.0.0
 title: 'GAP: source of the left-only weak coupling (V-A) — not a single Hecke letter'
 status: todo
 type: task

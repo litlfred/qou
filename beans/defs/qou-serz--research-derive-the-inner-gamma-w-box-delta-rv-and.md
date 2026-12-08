@@ -1,5 +1,6 @@
 ---
 # qou-serz
+$schema: bean/1.0.0
 title: 'Research: derive the inner gamma-W box (Delta_R^V) and axial delta_RC^lambda from the B3(C) weak vertex'
 status: todo
 type: task

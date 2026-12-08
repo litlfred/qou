@@ -1,5 +1,6 @@
 ---
 # qou-rydq
+$schema: bean/1.0.0
 title: 'FINDING: the link of the Bring cone singularity is the unit tangent circle bundle of Sigma_4 (Euler number chi_eu = -6), NOT a 3-Sasakian S^3/Gamma; BringCone.lean models H = C^2, the cone over S^3'
 status: completed
 type: task

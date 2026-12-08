@@ -1,5 +1,6 @@
 ---
 # qou-om0t
+$schema: bean/1.0.0
 title: 'Lean cache consolidation: full lean-direct cone green, refresh addon reseeded, gap addon extended (PRs #9398 #9412 #9413)'
 status: completed
 type: task

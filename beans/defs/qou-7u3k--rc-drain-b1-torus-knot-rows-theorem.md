@@ -1,5 +1,6 @@
 ---
 # qou-7u3k
+$schema: bean/1.0.0
 title: 'RC drain: b1-torus-knot-rows-theorem (agreement)'
 status: in-progress
 type: task

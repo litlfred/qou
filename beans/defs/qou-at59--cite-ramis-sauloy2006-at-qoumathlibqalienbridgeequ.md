@@ -1,5 +1,6 @@
 ---
 # qou-at59
+$schema: bean/1.0.0
 title: Cite [ramis-sauloy2006] at QOU/Mathlib/QAlienBridgeEquation.lean — Thm 3.5/3.6 are the source of the q-alien derivations the file models
 status: completed
 type: task

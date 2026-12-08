@@ -1,5 +1,6 @@
 ---
 # qou-iars
+$schema: bean/1.0.0
 title: 10 \operatorname sites in content/ violate the render-QA gate
 status: completed
 type: bug

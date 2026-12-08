@@ -1,5 +1,6 @@
 ---
 # qou-i42w
+$schema: bean/1.0.0
 title: Prove Specht.specht_finrank_eq_numSYT
 status: completed
 type: task

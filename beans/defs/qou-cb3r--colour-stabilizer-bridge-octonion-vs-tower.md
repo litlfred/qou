@@ -1,5 +1,6 @@
 ---
 # qou-cb3r
+$schema: bean/1.0.0
 title: 'Bridge between the two SU(3)s: octonion su3 e vs tower gl3 Jimbo colour (conj:sm-colour-stabilizer-action)'
 status: todo
 type: task

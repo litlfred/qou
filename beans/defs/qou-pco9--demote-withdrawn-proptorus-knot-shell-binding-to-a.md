@@ -1,5 +1,6 @@
 ---
 # qou-pco9
+$schema: bean/1.0.0
 title: Demote withdrawn prop:torus-knot-shell-binding to an archival remark
 status: completed
 type: task

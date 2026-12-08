@@ -1,5 +1,6 @@
 ---
 # qou-z8x9
+$schema: bean/1.0.0
 title: script-QA sweeper audits ZERO qou producers — its only root is folio-assistant/computations, which holds no .py
 status: completed
 type: task

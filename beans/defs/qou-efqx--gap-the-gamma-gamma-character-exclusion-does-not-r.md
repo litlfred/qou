@@ -1,5 +1,6 @@
 ---
 # qou-efqx
+$schema: bean/1.0.0
 title: 'GAP: the gamma-gamma character exclusion does not reach the colour-weighted letter (four-letter alphabet)'
 status: todo
 type: task

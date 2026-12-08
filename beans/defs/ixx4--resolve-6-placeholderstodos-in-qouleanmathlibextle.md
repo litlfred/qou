@@ -1,5 +1,6 @@
 ---
 # ixx4
+$schema: bean/1.0.0
 title: 'CLOSED (misclassified): MathlibExt.lean — 0 actionable; 6 `-- TODO upstream:` markers on proved lemmas'
 status: completed
 type: task

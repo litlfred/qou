@@ -1,5 +1,6 @@
 ---
 # sp01
+$schema: bean/1.0.0
 title: 'A [CRITICAL PATH]: specht_form_nondegenerate (SpechtIrreducible.lean:705) — char-0 Gram non-degeneracy'
 status: completed
 type: task

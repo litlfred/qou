@@ -1,5 +1,6 @@
 ---
 # qou-j1of
+$schema: bean/1.0.0
 title: 'Conjecture conj:co2-lp-dual-binding: prove the symmetric linear O=C=O arrangement minimises Phi_1'
 status: todo
 type: task

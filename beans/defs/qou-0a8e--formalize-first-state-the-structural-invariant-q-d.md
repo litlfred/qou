@@ -1,5 +1,6 @@
 ---
 # qou-0a8e
+$schema: bean/1.0.0
 title: 'Formalize-first: state the structural invariant (q-diff eqn or its absence) + Lean if found'
 status: todo
 type: task

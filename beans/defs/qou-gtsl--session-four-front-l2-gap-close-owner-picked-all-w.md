@@ -1,5 +1,6 @@
 ---
 # qou-gtsl
+$schema: bean/1.0.0
 title: 'Session: four-front L2 gap-close (owner picked all: W1 D-ladder accel / W2 LR-modulus / W3 Bring-photon-det / #3805 Stokes)'
 status: scrapped
 type: epic

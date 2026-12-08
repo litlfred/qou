@@ -1,5 +1,6 @@
 ---
 # qou-ra4e
+$schema: bean/1.0.0
 title: 'Issues-Cluster-6: Mass Endomorphism, KZ/Drinfeld-Kohno Holonomy, Proton -12 & alpha_em Linchpin (12 Open GitHub Issues)'
 status: completed
 type: task

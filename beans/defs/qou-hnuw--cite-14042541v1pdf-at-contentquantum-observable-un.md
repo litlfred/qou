@@ -1,5 +1,6 @@
 ---
 # qou-hnuw
+$schema: bean/1.0.0
 title: Cite 1404.2541v1.pdf at folio/quantum-observable-universe/lean/QOU/MathlibExt/QBorelKernelLevel…
 status: completed
 type: task

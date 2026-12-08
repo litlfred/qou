@@ -1,5 +1,6 @@
 ---
 # qou-omuz
+$schema: bean/1.0.0
 title: QuantumUniverse is over [Field k] but the paper says commutative ring R — and R_q is not a field
 status: completed
 type: task

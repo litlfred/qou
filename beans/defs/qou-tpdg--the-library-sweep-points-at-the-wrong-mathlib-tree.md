@@ -1,5 +1,6 @@
 ---
 # qou-tpdg
+$schema: bean/1.0.0
 title: The library sweep points at the wrong Mathlib tree — 22 false REDs, and the 2.3GB shadow is redundant
 status: completed
 type: task

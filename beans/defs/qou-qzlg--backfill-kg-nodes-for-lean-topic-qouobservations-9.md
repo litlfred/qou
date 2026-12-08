@@ -1,5 +1,6 @@
 ---
 # qou-qzlg
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.Observations (92 modules)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-a3f3
+$schema: bean/1.0.0
 title: 'RC drain: substrate-radial-coordinate (agreement stale)'
 status: in-progress
 type: task

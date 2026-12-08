@@ -1,5 +1,6 @@
 ---
 # qou-g6vb
+$schema: bean/1.0.0
 title: 'F4 research: prove trM_cyclic on H4 via bilinearity ⇒ 24² basis identities'
 status: completed
 type: task

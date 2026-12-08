@@ -1,5 +1,6 @@
 ---
 # qou-fmoi
+$schema: bean/1.0.0
 title: Exact chi_lambda at A=4 needs a sparse-mpf character product (dense mpmath is ~571 h)
 status: completed
 type: task

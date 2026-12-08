@@ -1,5 +1,6 @@
 ---
 # qou-7d08
+$schema: bean/1.0.0
 title: 'Lean the Wenzl level family beyond r=2: z_C non-existence and general-r lemmas'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h0zz
+$schema: bean/1.0.0
 title: 'V6: braid words per chiral fermion -- the actual blocker for T(t)'
 status: todo
 type: task

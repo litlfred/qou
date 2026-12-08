@@ -1,5 +1,6 @@
 ---
 # qou-i03y
+$schema: bean/1.0.0
 title: 'Sorry: SpechtIrreducible sorry'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ibx1
+$schema: bean/1.0.0
 title: 'GAP: inner radiative box Delta_R^V needs model M_Z, m_A, C_Born, A_g (Y handled separately)'
 status: todo
 type: task

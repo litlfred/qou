@@ -1,5 +1,6 @@
 ---
 # qou-y8kx
+$schema: bean/1.0.0
 title: 'Uploads intake: 08c56228 batch (GGM 2208.14188, Davison-Meinhardt 1601.02479, 0506456v1, ki6c, A_census) — document-intake pipeline + source ledger'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-za1a
+$schema: bean/1.0.0
 title: 'Triage the 19 ''superseded'' conjectures: 1 refuted (cpt-d6-d7-d8-closure), 4 carry a misplaced rho_q banner, 4 partial, 10 false positives'
 status: completed
 type: task

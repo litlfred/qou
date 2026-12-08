@@ -1,5 +1,6 @@
 ---
 # qou-b7j7
+$schema: bean/1.0.0
 title: 'RETIRED — DO NOT PROVE: instance:QouPNeqNp was removed as laundering (#4687); supplying it would re-launder the conjecture'
 status: scrapped
 type: task

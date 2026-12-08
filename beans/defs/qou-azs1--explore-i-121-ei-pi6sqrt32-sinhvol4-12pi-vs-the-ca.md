@@ -1,5 +1,6 @@
 ---
 # qou-azs1
+$schema: bean/1.0.0
 title: Explore I_{1,2}(1) = (e^{i pi/6}/sqrt3)*2 sinh(Vol(4_1)/2pi) vs the CAL-2 anchor
 status: completed
 type: task

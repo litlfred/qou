@@ -1,5 +1,6 @@
 ---
 # qou-0ap1
+$schema: bean/1.0.0
 title: 'EPIC: Sₙ rep-theory Lean infra build-out (Specht / SYT / hook-length / seminormal)'
 status: scrapped
 type: epic

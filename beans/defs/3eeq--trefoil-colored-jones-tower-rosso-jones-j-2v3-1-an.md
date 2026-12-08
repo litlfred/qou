@@ -1,5 +1,6 @@
 ---
 # 3eeq
+$schema: bean/1.0.0
 title: 'Trefoil: colored Jones tower (Rosso-Jones, J_2=V(3_1) anchored) + AJ operator construct/verify + Lean statement'
 status: completed
 type: task

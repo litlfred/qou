@@ -1,5 +1,6 @@
 ---
 # qou-3kkl
+$schema: bean/1.0.0
 title: 'Conjectures: surreal / infinitesimal'
 status: completed
 type: epic

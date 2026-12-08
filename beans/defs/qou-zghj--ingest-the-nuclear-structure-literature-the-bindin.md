@@ -1,5 +1,6 @@
 ---
 # qou-zghj
+$schema: bean/1.0.0
 title: Ingest the nuclear-structure literature the binding leads need (library has none)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6g8w
+$schema: bean/1.0.0
 title: 'Settle conj:em-insertion-adds-to-qbeta: The raw all-pairs charge insertion adds to $Q_\\beta$'
 status: todo
 type: task

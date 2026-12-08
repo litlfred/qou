@@ -1,5 +1,6 @@
 ---
 # qou-68ge
+$schema: bean/1.0.0
 title: 'Task4: Q_β c₃ as fibre-level Habiro element — anti-fit, high-variance (4-session flip-flop history)'
 status: scrapped
 type: task

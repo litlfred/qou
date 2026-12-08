@@ -1,5 +1,6 @@
 ---
 # qou-hebw
+$schema: bean/1.0.0
 title: 'GAP: derive the muon pin — CAL-2 relation m_μ/m_e = Vol(4₁)/ℏ_q² is a calibration, not a derivation'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-00c5
+$schema: bean/1.0.0
 title: Six sites report the twist exponent q^{2c} as Lean-PROVED; ChiralityWritheRibbon axiomatizes it as an uninhabited class
 status: todo
 type: task

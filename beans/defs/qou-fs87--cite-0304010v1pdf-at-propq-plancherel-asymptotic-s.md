@@ -1,5 +1,6 @@
 ---
 # qou-fs87
+$schema: bean/1.0.0
 title: Cite 0304010v1.pdf at prop:q-plancherel-asymptotic-skeleton
 status: scrapped
 type: task

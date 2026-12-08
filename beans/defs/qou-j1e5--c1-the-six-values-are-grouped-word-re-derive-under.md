@@ -1,5 +1,6 @@
 ---
 # qou-j1e5
+$schema: bean/1.0.0
 title: 'c1: the six values are GROUPED-word — re-derive under Borromean, or scope them (blocks the probe going green)'
 status: completed
 type: task

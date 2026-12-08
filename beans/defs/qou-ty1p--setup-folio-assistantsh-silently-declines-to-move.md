@@ -1,5 +1,6 @@
 ---
 # qou-ty1p
+$schema: bean/1.0.0
 title: setup-folio-assistant.sh silently declines to move a dirty platform clone
 status: completed
 type: bug

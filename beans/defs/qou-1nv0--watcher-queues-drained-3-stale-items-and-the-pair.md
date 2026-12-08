@@ -1,5 +1,6 @@
 ---
 # qou-1nv0
+$schema: bean/1.0.0
 title: 'Watcher queues drained: 3 stale items, and the pair-gen .md published a vacuous carrier'
 status: completed
 type: task

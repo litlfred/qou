@@ -1,5 +1,6 @@
 ---
 # qou-rvse
+$schema: bean/1.0.0
 title: 'Repair candidate: build the pair factor from the H2 Wedderburn split (isospin 2x2 = 3+1), not from crossing signs'
 status: scrapped
 type: task

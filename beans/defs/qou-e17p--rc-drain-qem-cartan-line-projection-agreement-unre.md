@@ -1,5 +1,6 @@
 ---
 # qou-e17p
+$schema: bean/1.0.0
 title: 'RC drain: qem-cartan-line-projection (agreement unreviewed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-l2ob
+$schema: bean/1.0.0
 title: '1D-mechanics factorization (PR #7418)'
 status: todo
 type: task

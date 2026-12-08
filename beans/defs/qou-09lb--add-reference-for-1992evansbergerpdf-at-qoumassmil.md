@@ -1,5 +1,6 @@
 ---
 # qou-09lb
+$schema: bean/1.0.0
 title: Add reference for 1992EvansBerger.pdf at QOU.Mass.MilnorIndeterminacyGate
 status: completed
 type: task

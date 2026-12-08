@@ -1,5 +1,6 @@
 ---
 # qou-cins
+$schema: bean/1.0.0
 title: 'GAP S1: N-indexed Hecke tower as a MarkovTrace -- one R-algebra with g:N->A + growing H, from the IwahoriHecke type-A tower'
 status: completed
 type: task

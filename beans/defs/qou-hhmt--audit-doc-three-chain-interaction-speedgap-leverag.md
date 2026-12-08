@@ -1,5 +1,6 @@
 ---
 # qou-hhmt
+$schema: bean/1.0.0
 title: 'Audit doc: three-chain interaction + speed/gap leverage (Li₂/q-dilog Lean)'
 status: completed
 type: task

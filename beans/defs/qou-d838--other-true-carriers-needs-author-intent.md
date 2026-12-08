@@ -1,5 +1,6 @@
 ---
 # qou-d838
+$schema: bean/1.0.0
 title: Other :True carriers (needs author intent)
 status: completed
 type: task

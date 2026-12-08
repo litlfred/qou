@@ -1,5 +1,6 @@
 ---
 # qou-7n72
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): mi-sw-abelianisation-cartan (Bring''s surface)'
 status: todo
 type: task

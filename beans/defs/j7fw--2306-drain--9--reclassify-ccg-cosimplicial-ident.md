@@ -1,5 +1,6 @@
 ---
 # j7fw
+$schema: bean/1.0.0
 title: '#2306 drain #9: reclassify ccg_cosimplicial_identities lemma→definition (cosimplicial-object axioms)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gbvs
+$schema: bean/1.0.0
 title: Remark interpreting centsim.pdf at docs/workplans/2026-06-08-uploaded-paper-results-ingestion-bac…
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-m9km
+$schema: bean/1.0.0
 title: 'EPIC: CKM and PMNS mixing from S3 ⊂ S5 overlaps'
 status: in-progress
 type: epic

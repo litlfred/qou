@@ -1,5 +1,6 @@
 ---
 # qou-x341
+$schema: bean/1.0.0
 title: 'A2: modular-involution prune — Lean-constrain arg u(q0) from Phi_b self-duality before any scan (parent qou-82w7)'
 status: completed
 type: task

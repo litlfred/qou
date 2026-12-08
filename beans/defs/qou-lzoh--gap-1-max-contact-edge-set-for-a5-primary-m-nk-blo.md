@@ -1,5 +1,6 @@
 ---
 # qou-lzoh
+$schema: bean/1.0.0
 title: 'GAP-1: max-contact edge set for A≥5 (primary M_n(K) blocker)'
 status: todo
 type: task

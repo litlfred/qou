@@ -1,5 +1,6 @@
 ---
 # qou-a664
+$schema: bean/1.0.0
 title: 'Session: support #3927 A3 — σ3 bar-odd datum N_odd shape constraint'
 status: completed
 type: task

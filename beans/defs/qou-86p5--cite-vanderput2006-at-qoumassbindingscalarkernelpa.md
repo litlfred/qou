@@ -1,5 +1,6 @@
 ---
 # qou-86p5
+$schema: bean/1.0.0
 title: Cite [vanderput2006] at QOU/Mass/BindingScalarKernelParityExclusion.lean — fix the E(r,d,b) pointer (crmath-2011 is Bugeaud, not van der Put–Reversat); Thm 3.4/3.5 state it in English
 status: completed
 type: task

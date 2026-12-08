@@ -1,5 +1,6 @@
 ---
 # qou-174s
+$schema: bean/1.0.0
 title: Drop sorry instances of HiggsAsT28 and PeriodicTableDemand (instance-free hypothesis classes)
 status: completed
 type: task

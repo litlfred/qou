@@ -1,5 +1,6 @@
 ---
 # qou-74i5
+$schema: bean/1.0.0
 title: Cite 2304.07001v3.pdf at rem:st-is-median-resummation
 status: completed
 type: task

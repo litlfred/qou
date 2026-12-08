@@ -1,5 +1,6 @@
 ---
 # qou-jfkt
+$schema: bean/1.0.0
 title: 'hadron-half-life: convert to a definition'
 status: todo
 type: task

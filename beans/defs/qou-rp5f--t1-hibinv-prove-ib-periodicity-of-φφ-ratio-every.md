@@ -1,5 +1,6 @@
 ---
 # qou-rp5f
+$schema: bean/1.0.0
 title: 'T1: hibinv — prove i/b-periodicity of Φ₁/Φ₂ ratio everywhere (identity theorem off dual pole lattice)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qexu
+$schema: bean/1.0.0
 title: 'q-RH: QExplicitFormula is uninhabitable — proved for empty spectrum, general case open'
 status: completed
 type: task

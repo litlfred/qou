@@ -1,5 +1,6 @@
 ---
 # nezk
+$schema: bean/1.0.0
 title: 'Tranche 7: A=4 per-bond open/loop decomposition — spanning-tree open pn bonds (linear) + loop edges (det), E_unit calibrated on 2H, predict light series'
 status: completed
 type: task

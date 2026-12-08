@@ -1,5 +1,6 @@
 ---
 # qou-t9rd
+$schema: bean/1.0.0
 title: 'RC drain: milnor-total-curvature-bridge (structural no-lean,cites-but-no-provedIn)'
 status: in-progress
 type: task

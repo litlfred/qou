@@ -1,5 +1,6 @@
 ---
 # qou-2z9j
+$schema: bean/1.0.0
 title: 'Arc review 2026-08-19: vacuity/lean-QA plan'
 status: completed
 type: task

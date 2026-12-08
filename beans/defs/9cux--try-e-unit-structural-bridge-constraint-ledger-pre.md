@@ -1,5 +1,6 @@
 ---
 # 9cux
+$schema: bean/1.0.0
 title: 'Try: E_unit structural bridge — constraint ledger, predicted-first gate'
 status: completed
 type: task

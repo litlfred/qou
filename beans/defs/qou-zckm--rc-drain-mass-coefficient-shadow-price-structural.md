@@ -1,5 +1,6 @@
 ---
 # qou-zckm
+$schema: bean/1.0.0
 title: 'RC drain: mass-coefficient-shadow-price (structural conjecture-untracked)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-n1c4
+$schema: bean/1.0.0
 title: 'dual-path xref: the chi family straddles the ideal/experimental q0 layers (owner decision needed)'
 status: completed
 type: task

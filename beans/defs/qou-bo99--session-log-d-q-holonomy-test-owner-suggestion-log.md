@@ -1,5 +1,6 @@
 ---
 # qou-bo99
+$schema: bean/1.0.0
 title: 'Session: log-D q-holonomy test — owner suggestion (log closure class untested by C-negatives)'
 status: completed
 type: epic

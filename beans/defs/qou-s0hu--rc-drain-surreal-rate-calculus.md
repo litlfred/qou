@@ -1,5 +1,6 @@
 ---
 # qou-s0hu
+$schema: bean/1.0.0
 title: 'RC drain: surreal-rate-calculus (agreement)'
 status: in-progress
 type: task

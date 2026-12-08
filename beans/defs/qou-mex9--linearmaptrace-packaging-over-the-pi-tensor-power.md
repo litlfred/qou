@@ -1,5 +1,6 @@
 ---
 # qou-mex9
+$schema: bean/1.0.0
 title: LinearMap.trace packaging over the Pi tensor power — Free/Finite instances + trace = (card k)^orbitCount
 status: completed
 type: task

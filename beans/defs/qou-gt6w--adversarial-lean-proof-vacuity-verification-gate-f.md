@@ -1,5 +1,6 @@
 ---
 # qou-gt6w
+$schema: bean/1.0.0
 title: Adversarial Lean proof & vacuity verification gate for all Two-Term Epic modules (qou-qmoh, qou-zhjs, qou-dl1k)
 status: completed
 type: task

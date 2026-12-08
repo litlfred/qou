@@ -1,5 +1,6 @@
 ---
 # qou-lcgj
+$schema: bean/1.0.0
 title: 'RESEARCH: counting->decision transfer — FP != #P leg + TL quotient stratification at X = Q^-N > 0'
 status: completed
 type: task

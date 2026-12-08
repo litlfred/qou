@@ -1,5 +1,6 @@
 ---
 # hcnv
+$schema: bean/1.0.0
 title: Close/promote the closeable conjectures found by the sweep (one commit each)
 status: completed
 type: task

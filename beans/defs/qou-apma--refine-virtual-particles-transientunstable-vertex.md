@@ -1,5 +1,6 @@
 ---
 # qou-apma
+$schema: bean/1.0.0
 title: 'REFINE: virtual particles = transient/unstable vertex flows (Reeb flow + Demazure + width)'
 status: todo
 pr: 8209

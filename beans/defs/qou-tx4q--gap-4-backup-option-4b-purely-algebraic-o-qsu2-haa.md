@@ -1,5 +1,6 @@
 ---
 # qou-tx4q
+$schema: bean/1.0.0
 title: 'Gap 4 Backup (Option 4B): Purely algebraic O_q(SU(2)) Haar entanglement first law across N_Sigma braided boundary strands'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-m1bg
+$schema: bean/1.0.0
 title: 'Bring M1b: finite groups of holomorphic germs fixing a point are cyclic (discharges hstabA/hstabS of genus_eq_four_of_cellular)'
 status: completed
 type: task

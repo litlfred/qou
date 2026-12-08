@@ -1,5 +1,6 @@
 ---
 # qou-lg03
+$schema: bean/1.0.0
 title: 'LG-3: Mid Part II Semantic Lean Upgrades (Mass Endomorphism 13 + q-Hyperbolic Climax 13 = 26 blocks)'
 status: open
 type: task

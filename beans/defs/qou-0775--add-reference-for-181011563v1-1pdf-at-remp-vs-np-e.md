@@ -1,5 +1,6 @@
 ---
 # qou-0775
+$schema: bean/1.0.0
 title: Add reference for 1810.11563v1 (1).pdf at rem:p-vs-np-event-horizon
 status: completed
 type: task

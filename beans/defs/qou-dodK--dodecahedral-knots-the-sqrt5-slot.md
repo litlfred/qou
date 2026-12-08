@@ -1,5 +1,6 @@
 ---
 # qou-dodK
+$schema: bean/1.0.0
 title: 'The sqrt5 slot: do the Aitchison-Rubinstein dodecahedral knots carry a closed-form c_sigma?'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-z5cu
+$schema: bean/1.0.0
 title: Formalize 17 keV Deuteron topological gap vs AME
 status: completed
 type: task

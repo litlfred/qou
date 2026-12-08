@@ -1,5 +1,6 @@
 ---
 # 9ptz
+$schema: bean/1.0.0
 title: 'EPIC: toroidal->full-derivation program: 5g law + E_unit from canonical winding tower'
 status: completed
 type: epic

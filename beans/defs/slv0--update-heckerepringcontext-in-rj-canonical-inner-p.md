@@ -1,5 +1,6 @@
 ---
 # slv0
+$schema: bean/1.0.0
 title: Update HeckeRepRingContext in rj_canonical_inner_product.lean
 status: completed
 type: task

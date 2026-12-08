@@ -1,5 +1,6 @@
 ---
 # qou-i5yp
+$schema: bean/1.0.0
 title: 'GAP: does a depth-<=8 Bring Gauss-Manin recurrence admit body-order period ratio a2:a3:a4 = 1:-0.52:+4.45?'
 status: completed
 type: task

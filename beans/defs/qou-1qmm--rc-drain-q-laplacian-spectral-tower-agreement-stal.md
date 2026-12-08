@@ -1,5 +1,6 @@
 ---
 # qou-1qmm
+$schema: bean/1.0.0
 title: 'RC drain: q-laplacian-spectral-tower (agreement stale)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # r9hy
+$schema: bean/1.0.0
 title: 'Session: resolve qbeta trace post-hoc issue'
 status: completed
 type: epic

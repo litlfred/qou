@@ -1,5 +1,6 @@
 ---
 # qou-2swo
+$schema: bean/1.0.0
 title: 'EPIC: compute libraries for the GPU engine (skeletons, issue #11112)'
 status: in-progress
 type: epic

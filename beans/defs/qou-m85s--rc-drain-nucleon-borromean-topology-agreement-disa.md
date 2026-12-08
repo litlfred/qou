@@ -1,5 +1,6 @@
 ---
 # qou-m85s
+$schema: bean/1.0.0
 title: 'RC drain: nucleon-borromean-topology (agreement disagree)'
 status: in-progress
 type: task

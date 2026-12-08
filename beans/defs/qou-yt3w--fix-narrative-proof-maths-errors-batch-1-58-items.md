@@ -1,5 +1,6 @@
 ---
 # qou-yt3w
+$schema: bean/1.0.0
 title: Fix narrative-proof maths errors, batch 1 (58 items / 56 proofs)
 status: completed
 type: task

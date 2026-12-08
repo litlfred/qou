@@ -1,5 +1,6 @@
 ---
 # bwkg
+$schema: bean/1.0.0
 title: 'Fix 3 deep-broken frontier Lean files: CategoricalDqSquared, QHookBound, MarkovPeel'
 status: completed
 type: task

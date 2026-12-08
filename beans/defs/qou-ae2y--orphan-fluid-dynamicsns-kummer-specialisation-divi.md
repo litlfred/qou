@@ -1,5 +1,6 @@
 ---
 # qou-ae2y
+$schema: bean/1.0.0
 title: 'ORPHAN: fluid-dynamics/ns-kummer-specialisation-divisibility.md has no .ts manifest, no sidecar, zero references — duplicates the parent block''s proof section'
 status: completed
 type: task

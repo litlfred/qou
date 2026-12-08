@@ -1,5 +1,6 @@
 ---
 # qou-vf7d
+$schema: bean/1.0.0
 title: 'qou-mass vendor sync: 128 drifted _internal files (sync-qou-mass-vendor.py --apply, own PR)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-m9o4
+$schema: bean/1.0.0
 title: 'Conjectures: q-geometric Langlands'
 status: completed
 type: epic

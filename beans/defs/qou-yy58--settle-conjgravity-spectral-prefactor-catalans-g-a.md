@@ -1,5 +1,6 @@
 ---
 # qou-yy58
+$schema: bean/1.0.0
 title: 'Settle conj:gravity-spectral-prefactor: Catalan''s $G$ as the universal-residue prefactor of the unified mass formula'
 status: todo
 type: task

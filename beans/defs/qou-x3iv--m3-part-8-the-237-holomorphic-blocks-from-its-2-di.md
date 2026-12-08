@@ -1,5 +1,6 @@
 ---
 # qou-x3iv
+$schema: bean/1.0.0
 title: 'M3 Part 8: the (-2,3,7) holomorphic blocks from its 2-dim state integral (GK q-series route) — the tranche that answers item 1'
 status: todo
 type: task

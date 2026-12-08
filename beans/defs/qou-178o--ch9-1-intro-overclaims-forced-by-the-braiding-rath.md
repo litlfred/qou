@@ -1,5 +1,6 @@
 ---
 # qou-178o
+$schema: bean/1.0.0
 title: 'Ch9 §1 intro overclaims: ''forced by the braiding rather than assumed'' — the hexagon IS an axiom'
 status: completed
 type: task

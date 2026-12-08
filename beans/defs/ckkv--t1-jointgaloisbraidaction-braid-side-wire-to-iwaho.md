@@ -1,5 +1,6 @@
 ---
 # ckkv
+$schema: bean/1.0.0
 title: 'T1: JointGaloisBraidAction braid side → wire to IwahoriHecke / BraidLinkTypes'
 status: completed
 type: task

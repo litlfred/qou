@@ -1,5 +1,6 @@
 ---
 # qou-8foz
+$schema: bean/1.0.0
 title: 'Registry stale: pyhecke.gram.z migrated to D, registry still records C'
 status: completed
 type: task

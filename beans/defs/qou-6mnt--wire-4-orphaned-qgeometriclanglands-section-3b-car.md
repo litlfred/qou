@@ -1,5 +1,6 @@
 ---
 # qou-6mnt
+$schema: bean/1.0.0
 title: Wire 4 orphaned QGeometricLanglands section-3b carriers into QOU.lean
 status: completed
 type: task

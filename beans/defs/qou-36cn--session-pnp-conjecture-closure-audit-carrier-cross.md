@@ -1,5 +1,6 @@
 ---
 # qou-36cn
+$schema: bean/1.0.0
 title: 'Session: P≠NP conjecture-closure audit + carrier cross-link'
 status: completed
 type: epic

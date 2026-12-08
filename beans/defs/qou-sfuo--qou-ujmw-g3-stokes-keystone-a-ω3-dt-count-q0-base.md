@@ -1,5 +1,6 @@
 ---
 # qou-sfuo
+$schema: bean/1.0.0
 title: 'qou-ujmw G3 Stokes keystone: A_ω=3 DT-count — q→0 base case landed (PR #4534); internal categorical derivation still open'
 status: completed
 type: task

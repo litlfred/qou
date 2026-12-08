@@ -1,5 +1,6 @@
 ---
 # qou-n5kp
+$schema: bean/1.0.0
 title: 'main is RED on the raw-float64 ratchet: 3 REGRESSED witnesses, and one of them is a carve-out NAME miss not a precision defect'
 status: completed
 type: task

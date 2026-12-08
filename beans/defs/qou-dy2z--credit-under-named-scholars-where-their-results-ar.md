@@ -1,5 +1,6 @@
 ---
 # qou-dy2z
+$schema: bean/1.0.0
 title: Credit under-named scholars where their results are used (verified absences)
 status: completed
 type: task

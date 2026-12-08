@@ -1,5 +1,6 @@
 ---
 # qou-zmat
+$schema: bean/1.0.0
 title: '#7092: is the duality/σ ratio a coboundary? solve the vertex-gauge system over K exactly (falsifiable form of qou-qjhc)'
 status: completed
 type: task

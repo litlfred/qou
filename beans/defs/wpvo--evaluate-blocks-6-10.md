@@ -1,5 +1,6 @@
 ---
 # wpvo
+$schema: bean/1.0.0
 title: Evaluate blocks 6-10
 status: todo
 type: task

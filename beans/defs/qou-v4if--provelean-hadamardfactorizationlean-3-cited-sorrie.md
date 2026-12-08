@@ -1,5 +1,6 @@
 ---
 # qou-v4if
+$schema: bean/1.0.0
 title: 'PROVE(lean): HadamardFactorization.lean — 3 cited sorries [cited manuscript]'
 status: completed
 type: task

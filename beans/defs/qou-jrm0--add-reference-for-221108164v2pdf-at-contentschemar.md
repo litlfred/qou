@@ -1,5 +1,6 @@
 ---
 # qou-jrm0
+$schema: bean/1.0.0
 title: 'Add reference for 2211.08164v2.pdf at content/schema/references.ts (proposed id: reyes-carocca-sp…'
 status: completed
 type: task

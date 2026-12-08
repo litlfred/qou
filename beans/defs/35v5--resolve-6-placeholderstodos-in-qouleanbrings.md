@@ -1,5 +1,6 @@
 ---
 # 35v5
+$schema: bean/1.0.0
 title: Resolve 6 placeholders/TODOs in qou/lean/Brings
 status: completed
 type: task

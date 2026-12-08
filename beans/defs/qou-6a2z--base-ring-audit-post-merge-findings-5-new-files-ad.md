@@ -1,5 +1,6 @@
 ---
 # qou-6a2z
+$schema: bean/1.0.0
 title: 'base-ring-audit post-merge findings: 5 new files add Field on the algebraic side'
 status: completed
 type: task

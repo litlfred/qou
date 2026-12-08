@@ -1,5 +1,6 @@
 ---
 # qou-bred
+$schema: bean/1.0.0
 title: 'A-vs-C muon pin: B/C is SETTLED in corpus (CODATA edition); A is a FIXED POINT, not a vintage'
 status: completed
 type: task

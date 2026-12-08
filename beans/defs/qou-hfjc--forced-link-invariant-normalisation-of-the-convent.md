@@ -1,5 +1,6 @@
 ---
 # qou-hfjc
+$schema: bean/1.0.0
 title: 'Forced link-invariant normalisation of the convention-D Ocneanu trace (mu=[2]_q, nu=q^-2) equalises every single-crossing bond factor: the log law becomes pure bond counting, and the wrong-signed asymmetry is an artifact of the un-normalised trace'
 status: completed
 type: task

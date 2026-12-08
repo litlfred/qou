@@ -1,5 +1,6 @@
 ---
 # qou-gecf
+$schema: bean/1.0.0
 title: 'DRAIN: 57 witness-emitting files still use C(A,2)/clique bond sets after the corpus superseded them with the A-1 chain'
 status: completed
 type: task

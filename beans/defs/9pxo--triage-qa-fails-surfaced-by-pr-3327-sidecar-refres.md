@@ -1,5 +1,6 @@
 ---
 # 9pxo
+$schema: bean/1.0.0
 title: 'Triage QA fails surfaced by PR #3327 sidecar refresh'
 status: completed
 type: epic

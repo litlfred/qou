@@ -1,5 +1,6 @@
 ---
 # qou-8hm1
+$schema: bean/1.0.0
 title: Prove more hard cited sorries now infra is full (finite_cascade_depth q_turbulence; MassEndomorphism/FluidDynamics candidates)
 status: todo
 type: task

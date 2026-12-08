@@ -1,5 +1,6 @@
 ---
 # qou-rbqu
+$schema: bean/1.0.0
 title: 'Session: q-NS post-SF4 tranche — honest wellposedness/cascade re-treatment + pair-channel Lean brick + PDE-uniformity + doc currency'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-t0hl
+$schema: bean/1.0.0
 title: 'V1: close writhe-independence — w(B_3)=0 is DERIVABLE from the gluon unit'
 status: todo
 type: task

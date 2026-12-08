@@ -1,5 +1,6 @@
 ---
 # qou-0o6j
+$schema: bean/1.0.0
 title: 'Bridge: instantiate HeckeGeneratorsBelow from the real H_n(q) — promotes the whole JM/twist arc from ''any ring'' to ''the Hecke algebra'''
 status: completed
 type: task

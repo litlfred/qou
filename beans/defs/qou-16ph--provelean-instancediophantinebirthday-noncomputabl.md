@@ -1,5 +1,6 @@
 ---
 # qou-16ph
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:DiophantineBirthday — noncomputable instance : DiophantineBirthday  [cited manuscript]'
 status: scrapped
 type: task

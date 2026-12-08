@@ -1,5 +1,6 @@
 ---
 # qou-l4q3
+$schema: bean/1.0.0
 title: 'GAP: qbeta_habiro_integrality_kill_test''s hardcoded N3_WITNESS_* constants are stale'
 status: completed
 type: task

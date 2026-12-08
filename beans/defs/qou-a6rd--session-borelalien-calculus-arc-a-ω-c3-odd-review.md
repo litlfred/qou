@@ -1,5 +1,6 @@
 ---
 # qou-a6rd
+$schema: bean/1.0.0
 title: 'Session: Borel/alien-calculus arc (A_ω / c3-odd) — review + work plan (branch n24484)'
 status: completed
 type: task

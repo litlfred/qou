@@ -1,5 +1,6 @@
 ---
 # qou-gsgg
+$schema: bean/1.0.0
 title: "crates/gs-basis + crates/qou-gg-core: standalone non-commutative Groebner-Shirshov library + pure-Rust 4-photon & Z=0..118 T3/Hopf chart generator"
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bsqw
+$schema: bean/1.0.0
 title: 'PROVE(lean): seminormalVector_base_exists — theorem seminormalVector_base_exists {k : Type} [Field k] [CharZero k] (μ : YoungDiagram)  [cited vershik-kerov1977]'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-xjh4
+$schema: bean/1.0.0
 title: 'GAP: q-Beta eigenphase alpha has no branch-3 derivation (KZ/Kohno-Drinfeld holonomy)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vlow
+$schema: bean/1.0.0
 title: 'GAP (A): Ohtsuki saddle-point asymptotic -- decomposed, and NOT out of reach'
 status: todo
 type: task

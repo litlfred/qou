@@ -1,5 +1,6 @@
 ---
 # qou-gym0
+$schema: bean/1.0.0
 title: Real categorical τ-functor construction (genuine multi-week research; may not close)
 status: completed
 type: task

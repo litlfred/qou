@@ -1,5 +1,6 @@
 ---
 # 8ehe
+$schema: bean/1.0.0
 title: Resolve 5 placeholders/TODOs in qou/lean/MathlibExt
 status: completed
 type: task

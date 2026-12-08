@@ -1,5 +1,6 @@
 ---
 # qou-136p
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): photon-filtration-depth-bounds (Bring''s surface)'
 status: todo
 type: task

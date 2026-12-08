@@ -1,5 +1,6 @@
 ---
 # qou-syip
+$schema: bean/1.0.0
 title: 'RC drain: chi-sym-alt-closed-form (agreement disagree)'
 status: todo
 type: task

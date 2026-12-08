@@ -1,5 +1,6 @@
 ---
 # qou-nds9
+$schema: bean/1.0.0
 title: Define fitted-ideal as third calibration layer (math ideal / observational / fitted)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ikc9
+$schema: bean/1.0.0
 title: 'B2: first-factor estimate for the off-resonance limit above x = 1'
 status: todo
 type: task

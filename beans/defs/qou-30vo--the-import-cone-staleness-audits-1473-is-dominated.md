@@ -1,5 +1,6 @@
 ---
 # qou-30vo
+$schema: bean/1.0.0
 title: The import-cone staleness audit's 1473 is dominated by the witness-WRITING module
 status: scrapped
 type: task

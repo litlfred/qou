@@ -1,5 +1,6 @@
 ---
 # qou-q3em
+$schema: bean/1.0.0
 title: 'Annex figures: every Gröbner–Shirshov step as a graph move, one worked example'
 status: todo
 type: task

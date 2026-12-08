@@ -1,5 +1,6 @@
 ---
 # qou-visr
+$schema: bean/1.0.0
 title: "Rust+WASM QOU Double-Slit & Evolving Particle-Network Visualizers + reusable crate API (qou-visualizer-core, qou-visualizer-wasm, folio/visualizer/)"
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rtxm
+$schema: bean/1.0.0
 title: 'Lean / Mathlib foundations'
 status: in-progress
 type: milestone

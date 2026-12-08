@@ -1,5 +1,6 @@
 ---
 # qou-0yqu
+$schema: bean/1.0.0
 title: 'GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2'
 status: completed
 type: feature

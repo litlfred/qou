@@ -1,5 +1,6 @@
 ---
 # qou-g4m2
+$schema: bean/1.0.0
 title: Add reference for 0905.1873v2.pdf at content/schema/references.ts
 status: completed
 type: task

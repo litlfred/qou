@@ -1,5 +1,6 @@
 ---
 # qou-37kk
+$schema: bean/1.0.0
 title: 'Witness drift on main: carrier-saturation-mechanism flips 5 assertions pass->FAIL on a clean re-run'
 status: completed
 type: task

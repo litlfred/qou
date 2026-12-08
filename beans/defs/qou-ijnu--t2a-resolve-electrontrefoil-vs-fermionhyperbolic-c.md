@@ -1,5 +1,6 @@
 ---
 # qou-ijnu
+$schema: bean/1.0.0
 title: 'T2a: resolve electron=trefoil vs fermion=hyperbolic-complement conflict'
 status: scrapped
 type: task

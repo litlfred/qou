@@ -1,5 +1,6 @@
 ---
 # qou-2fdj
+$schema: bean/1.0.0
 title: 'F3: Δ_λ binding closure — non-dup formalize-first slice (scoping agent running). Swarm-owned: PRs #3808/#3802/#4006. Jet-filtration graded-dim derivation route (owner-opened 2026-07-13); anti-fit stands.'
 status: todo
 type: task

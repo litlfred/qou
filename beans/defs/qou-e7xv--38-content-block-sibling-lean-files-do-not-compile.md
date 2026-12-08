@@ -1,5 +1,6 @@
 ---
 # qou-e7xv
+$schema: bean/1.0.0
 title: 38 content-block sibling .lean files do not compile — nothing in the corpus checks them
 status: completed
 type: task

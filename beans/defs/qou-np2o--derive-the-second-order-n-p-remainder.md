@@ -1,5 +1,6 @@
 ---
 # qou-np2o
+$schema: bean/1.0.0
 title: 'Derive the second-order n–p remainder (−1.33 % after K2)'
 status: in-progress
 type: task

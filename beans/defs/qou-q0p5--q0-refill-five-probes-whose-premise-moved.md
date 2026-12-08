@@ -1,5 +1,6 @@
 ---
 # qou-q0p5
+$schema: bean/1.0.0
 title: 'q0-anchor refill: five probes whose premise has moved — re-run as failing record, update, or retire?'
 status: todo
 type: task

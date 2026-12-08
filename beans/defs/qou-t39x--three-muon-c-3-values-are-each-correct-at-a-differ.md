@@ -1,5 +1,6 @@
 ---
 # qou-t39x
+$schema: bean/1.0.0
 title: Three muon c_3 values are each correct at a different muon anchor; -2.0097 matches none, and four files pair it with three different pins
 status: todo
 type: bug

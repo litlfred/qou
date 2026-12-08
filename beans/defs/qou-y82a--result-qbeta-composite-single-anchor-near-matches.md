@@ -1,5 +1,6 @@
 ---
 # qou-y82a
+$schema: bean/1.0.0
 title: 'RESULT: qbeta composite single_anchor_near_matches collapses 25 -> 4 from muon to proton'
 status: completed
 type: task

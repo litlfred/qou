@@ -1,5 +1,6 @@
 ---
 # qou-mhj9
+$schema: bean/1.0.0
 title: 'Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha'
 status: completed
 type: task

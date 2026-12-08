@@ -1,5 +1,6 @@
 ---
 # qou-mbfv
+$schema: bean/1.0.0
 title: 'GAP: n-p EM term needs a derived energy-to-length map'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cuye
+$schema: bean/1.0.0
 title: 'Settle conj:em-coupling-form-b-additive: Form B: one-loop truncation of the two-loop fine-structure fixed point'
 status: todo
 type: task

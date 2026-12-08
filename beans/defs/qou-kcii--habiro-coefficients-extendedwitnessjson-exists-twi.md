@@ -1,5 +1,6 @@
 ---
 # qou-kcii
+$schema: bean/1.0.0
 title: habiro-coefficients-extended.witness.json exists twice, with different q0Anchor
 status: scrapped
 type: task

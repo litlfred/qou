@@ -1,5 +1,6 @@
 ---
 # cfee
+$schema: bean/1.0.0
 title: 'Session: Borromean AJ stage 1 + trefoil certificate telescope'
 status: completed
 type: epic

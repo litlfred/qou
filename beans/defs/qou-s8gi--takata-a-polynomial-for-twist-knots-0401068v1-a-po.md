@@ -1,5 +1,6 @@
 ---
 # qou-s8gi
+$schema: bean/1.0.0
 title: 'Takata A-polynomial for twist knots (0401068v1): A-poly from Masbaum recurrences — bridge to geometric rho_inf face'
 status: todo
 type: task

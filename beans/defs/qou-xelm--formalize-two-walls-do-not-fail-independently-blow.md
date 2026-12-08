@@ -1,5 +1,6 @@
 ---
 # qou-xelm
+$schema: bean/1.0.0
 title: 'FORMALIZE: two walls do not fail independently — blow-up implies non-halting (fixed normal form)'
 status: completed
 type: task

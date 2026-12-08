@@ -1,5 +1,6 @@
 ---
 # cnd4
+$schema: bean/1.0.0
 title: §3b-cond rule 4 is violated by 19 blocks — and obeying it collides with the detangler
 status: todo
 type: task

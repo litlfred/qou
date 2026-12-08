@@ -1,5 +1,6 @@
 ---
 # qou-ahss
+$schema: bean/1.0.0
 title: 'RETAINED: eigenvalue_norm_sq_axiom — needs complex analysis plumbing (Complex.abs_div etc)'
 status: completed
 type: task

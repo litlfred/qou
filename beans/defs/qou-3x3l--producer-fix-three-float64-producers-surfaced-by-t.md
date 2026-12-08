@@ -1,5 +1,6 @@
 ---
 # qou-3x3l
+$schema: bean/1.0.0
 title: 'PRODUCER FIX: three float64 producers surfaced by the q0 refresh (sublemma / toffoli / six-term)'
 status: completed
 type: task

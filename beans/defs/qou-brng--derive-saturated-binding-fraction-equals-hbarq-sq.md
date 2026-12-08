@@ -1,5 +1,6 @@
 ---
 # qou-brng
+$schema: bean/1.0.0
 title: 'OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)'
 status: in-progress
 type: task

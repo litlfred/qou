@@ -1,5 +1,6 @@
 ---
 # qou-kcm3
+$schema: bean/1.0.0
 title: 'Library claims: Drinfeld 1991 Thm A'''', Le-Murakami rationality, Bar-Natan rational associator'
 status: completed
 type: task

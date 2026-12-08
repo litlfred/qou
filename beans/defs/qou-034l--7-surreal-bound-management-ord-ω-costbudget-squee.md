@@ -1,5 +1,6 @@
 ---
 # qou-034l
+$schema: bean/1.0.0
 title: '#7 surreal bound-management: ord_ω cost/budget squeeze — grade algebra (super-poly ≻ poly, stable under +,·,∘)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-p6m1
+$schema: bean/1.0.0
 title: The q-D-module symbol calculus is PRESENT, not absent — split the conflated wall claim at every site
 status: todo
 type: task

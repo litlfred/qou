@@ -1,5 +1,6 @@
 ---
 # qou-tocm
+$schema: bean/1.0.0
 title: 'Site contents card: disclosure triangle drawn over the theme''s list counter (platform CSS, folio-assistant-core)'
 status: completed
 type: bug

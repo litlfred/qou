@@ -1,5 +1,6 @@
 ---
 # qou-8p1x
+$schema: bean/1.0.0
 title: Routes to a 3-dimensional fibre / colour SU(3) — assessed and roasted
 status: todo
 type: feature

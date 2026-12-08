@@ -1,5 +1,6 @@
 ---
 # qou-s7ld
+$schema: bean/1.0.0
 title: 'chi scaling wall: the Rust GP minimal-length reduction is the cost, not dim — a dim-free seminormal path-sum makes 5Li/6Li seconds'
 status: todo
 type: task

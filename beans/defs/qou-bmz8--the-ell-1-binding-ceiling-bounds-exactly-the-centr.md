@@ -1,5 +1,6 @@
 ---
 # qou-bmz8
+$schema: bean/1.0.0
 title: The ell-1 binding ceiling bounds exactly the CENTRE of H_n, not the family tr_M(.w) — qou-fvzm's 'not a Hecke-trace object at all' is broader than its evidence
 status: todo
 type: task

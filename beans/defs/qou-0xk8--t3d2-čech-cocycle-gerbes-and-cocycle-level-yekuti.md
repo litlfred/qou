@@ -1,5 +1,6 @@
 ---
 # qou-0xk8
+$schema: bean/1.0.0
 title: 'T3/D2: Čech-cocycle gerbes and cocycle-level Yekutieli Thm 4.17'
 status: completed
 type: task

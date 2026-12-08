@@ -1,5 +1,6 @@
 ---
 # qou-rs6t
+$schema: bean/1.0.0
 title: 'Correction: survey §7g claimed no resurgent tower series in the corpus — the Hecke n-tower period is Gevrey-1/2 with a level-1/2 Borel singularity at 1/√2 (qou-hok7 open)'
 status: completed
 type: task

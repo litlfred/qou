@@ -1,5 +1,6 @@
 ---
 # qou-uk58
+$schema: bean/1.0.0
 title: Prove or refute conj:tilting-module-rigidity
 status: todo
 type: task

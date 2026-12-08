@@ -1,5 +1,6 @@
 ---
 # qou-q62c
+$schema: bean/1.0.0
 title: Where does the heavy-isotope binding error come from? Errors peak at 6Li/7Li (+30-36%) and FALL to +5% at 12C — non-monotonic, so not a simple A-scaling defect
 status: completed
 type: task

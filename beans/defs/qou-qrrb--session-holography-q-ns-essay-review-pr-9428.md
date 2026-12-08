@@ -1,5 +1,6 @@
 ---
 # qou-qrrb
+$schema: bean/1.0.0
 title: 'Session: holography / q-NS essay review (PR #9428)'
 status: in-progress
 type: epic

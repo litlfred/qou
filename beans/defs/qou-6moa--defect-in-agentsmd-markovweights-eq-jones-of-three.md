@@ -1,5 +1,6 @@
 ---
 # qou-6moa
+$schema: bean/1.0.0
 title: 'DEFECT in AGENTS.md: markovWeights_eq_jones_of_threeRow_eq_zero is cited for its own HYPOTHESIS'
 status: completed
 type: task

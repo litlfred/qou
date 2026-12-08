@@ -1,5 +1,6 @@
 ---
 # qou-kbjc
+$schema: bean/1.0.0
 title: 'B5a: q-binomial (Gaussian) coefficients + Pascal/symmetry identities over a field. [track5]'
 status: completed
 type: task

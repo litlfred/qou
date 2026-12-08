@@ -1,5 +1,6 @@
 ---
 # qou-8v3k
+$schema: bean/1.0.0
 title: 'Route 8: transport the 5₂ sum rule along GGM''s deformation to the cyclotomic point x = −1'
 status: todo
 type: task

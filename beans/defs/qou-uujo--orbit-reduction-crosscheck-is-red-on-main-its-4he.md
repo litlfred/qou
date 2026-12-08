@@ -1,5 +1,6 @@
 ---
 # qou-uujo
+$schema: bean/1.0.0
 title: 'orbit_reduction_crosscheck is RED on main: its 4He smoke pin 0.05534833 predates the ordering ruling and its witness (2026-05-30) still claims allPassed'
 status: completed
 type: task

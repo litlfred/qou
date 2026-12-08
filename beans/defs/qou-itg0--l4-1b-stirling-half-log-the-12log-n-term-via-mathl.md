@@ -1,5 +1,6 @@
 ---
 # qou-itg0
+$schema: bean/1.0.0
 title: 'L4-1b: Stirling half-log — the -(1/2)log n term via Mathlib Stirling/log-factorial'
 status: completed
 type: task

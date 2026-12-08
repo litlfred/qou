@@ -1,5 +1,6 @@
 ---
 # qou-zpgk
+$schema: bean/1.0.0
 title: 'Session: golden-window UV exhaustion — q=1−ε in the classical band + uniform damping + exhaustion-from-tail'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-zsi2
+$schema: bean/1.0.0
 title: 'Prove or refute: Kummer specialisation of the NS obstruction (kappa vanishes iff divisibility, cohomological item iii)'
 status: todo
 type: task

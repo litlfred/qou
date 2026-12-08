@@ -1,5 +1,6 @@
 ---
 # qou-ckhd
+$schema: bean/1.0.0
 title: 'predicted-spectra: independent agreement review of 32 stale/unreviewed results'
 status: completed
 type: task

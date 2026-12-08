@@ -1,5 +1,6 @@
 ---
 # qou-d2cu
+$schema: bean/1.0.0
 title: 'Six choices the derivations make are not on the N-table'
 status: todo
 type: task

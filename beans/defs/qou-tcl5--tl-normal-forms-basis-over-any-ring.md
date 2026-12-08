@@ -1,5 +1,6 @@
 ---
 # qou-tcl5
+$schema: bean/1.0.0
 title: 'Spanning theorem: Jones normal forms are a basis of TL_n(δ) over any R; then blocks + Ext¹/HH² vanishing'
 status: todo
 type: task

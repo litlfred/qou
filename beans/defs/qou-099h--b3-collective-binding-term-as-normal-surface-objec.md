@@ -1,5 +1,6 @@
 ---
 # qou-099h
+$schema: bean/1.0.0
 title: 'B3: collective binding term as normal-surface object — consume W9''s 52-surface table (chi, cusp grading, pn-asymmetric classes)'
 status: completed
 type: task

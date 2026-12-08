@@ -1,5 +1,6 @@
 ---
 # aipm
+$schema: bean/1.0.0
 title: Move extracted commentary to docs/audits/2026-06-28-audit-move-mass-theory.md
 status: completed
 type: task

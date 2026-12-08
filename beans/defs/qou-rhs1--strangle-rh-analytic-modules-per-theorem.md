@@ -1,5 +1,6 @@
 ---
 # qou-rhs1
+$schema: bean/1.0.0
 title: 'STRANGLE: RH-thread analytic modules admitted over the per-theorem ratchet (Carlson, ζ growth, Hasse convergence, ...)'
 status: in-progress
 type: task

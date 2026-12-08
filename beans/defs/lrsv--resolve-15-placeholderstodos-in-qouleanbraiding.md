@@ -1,5 +1,6 @@
 ---
 # lrsv
+$schema: bean/1.0.0
 title: Resolve 15 placeholders/TODOs in qou/lean/Braiding
 status: completed
 type: task

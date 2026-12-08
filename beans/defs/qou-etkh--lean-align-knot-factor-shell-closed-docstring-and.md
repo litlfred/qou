@@ -1,5 +1,6 @@
 ---
 # qou-etkh
+$schema: bean/1.0.0
 title: 'Lean: align knot_factor_shell_closed docstring and drop unused weight_normalised'
 status: todo
 type: task

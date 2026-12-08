@@ -1,5 +1,6 @@
 ---
 # qou-dcvv
+$schema: bean/1.0.0
 title: 'Entanglement history in the GS filtration: is the trace the only lossy step, or is the normal form lossy too?'
 status: todo
 type: task

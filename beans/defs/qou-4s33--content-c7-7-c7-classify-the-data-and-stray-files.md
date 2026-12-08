@@ -1,5 +1,6 @@
 ---
 # qou-4s33
+$schema: bean/1.0.0
 title: '[CONTENT C7] Classify the data and stray files'
 status: completed
 type: feature

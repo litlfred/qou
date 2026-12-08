@@ -1,5 +1,6 @@
 ---
 # b9tc
+$schema: bean/1.0.0
 title: 'Trivial closers: id_comp (BraidKnot/ConfinementCategory.lean:110) + shellClosureMonotone_refl (BraidKnot/ShellClosureStability.lean:98)'
 status: completed
 type: task

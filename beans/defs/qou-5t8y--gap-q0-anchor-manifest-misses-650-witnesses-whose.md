@@ -1,5 +1,6 @@
 ---
 # qou-5t8y
+$schema: bean/1.0.0
 title: 'GAP: q0_anchor_manifest misses 650 witnesses whose producer filename is SUFFIXED (_probe/_derivation/_test) — _producer_stem matches the witness stem exactly, so fbor-normalisation-barsymmetry.witness.json never finds fbor_normalisation_barsymmetry_probe.py. Fix must re-key the manifest on the PRODUCER filename (q_parameter matches Path(sys.argv[0]).stem), and needs a disambiguation policy: a prefix match is ambiguous (stem ''foo'' would match ''foo_bar_probe.py'').'
 status: completed
 type: task

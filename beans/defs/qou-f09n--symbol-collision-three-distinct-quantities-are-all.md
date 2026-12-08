@@ -1,5 +1,6 @@
 ---
 # qou-f09n
+$schema: bean/1.0.0
 title: 'SYMBOL COLLISION: three distinct quantities are all called c_2, and AGENTS.md calls the wrong one Taylor-exact'
 status: completed
 type: task

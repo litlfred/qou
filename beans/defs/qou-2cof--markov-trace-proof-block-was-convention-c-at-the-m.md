@@ -1,5 +1,6 @@
 ---
 # qou-2cof
+$schema: bean/1.0.0
 title: markov-trace proof block was convention C at the muon pin while its statement was D at proton — 15% disagreement
 status: completed
 type: task

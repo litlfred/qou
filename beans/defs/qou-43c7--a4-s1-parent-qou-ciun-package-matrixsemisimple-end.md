@@ -1,5 +1,6 @@
 ---
 # qou-43c7
+$schema: bean/1.0.0
 title: 'A4-s1 (parent qou-ciun): package MatrixSemisimple + EndSemisimple as Mathlib-PR-ready doc under docs/'
 status: completed
 type: task

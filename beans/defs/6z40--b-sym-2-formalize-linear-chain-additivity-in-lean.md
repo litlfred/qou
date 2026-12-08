@@ -1,5 +1,6 @@
 ---
 # 6z40
+$schema: bean/1.0.0
 title: 'B_sym #2: formalize linear-chain additivity in Lean (B_sym not a theorem as stated; needs Lean env)'
 status: completed
 type: task

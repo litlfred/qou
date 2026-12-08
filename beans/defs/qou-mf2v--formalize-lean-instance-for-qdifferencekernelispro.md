@@ -1,5 +1,6 @@
 ---
 # qou-mf2v
+$schema: bean/1.0.0
 title: Formalize Lean instance for QDifferenceKernelIsProlongationSymbol (Unconditional Closure)
 status: todo
 type: task

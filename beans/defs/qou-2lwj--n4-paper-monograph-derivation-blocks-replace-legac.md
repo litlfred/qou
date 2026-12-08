@@ -1,5 +1,6 @@
 ---
 # qou-2lwj
+$schema: bean/1.0.0
 title: 'N4 [Paper + Monograph Derivation Blocks]: Replace Legacy Magic-A / Vol(7^2_1) Cluster Prose with Lean-Backed H_4(q) Full-Twist, GPMT & Inductive Groebner-Shirshov Derivations'
 status: completed
 type: task

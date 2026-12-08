@@ -1,5 +1,6 @@
 ---
 # qou-lnkg
+$schema: bean/1.0.0
 title: 'EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, & Lean Libraries Annex'
 status: completed
 type: epic

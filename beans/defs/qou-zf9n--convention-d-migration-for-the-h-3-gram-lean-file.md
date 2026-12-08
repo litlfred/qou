@@ -1,5 +1,6 @@
 ---
 # qou-zf9n
+$schema: bean/1.0.0
 title: Convention-D migration for the H_3 Gram Lean file and its spectrahedral-phase-collapse consumer
 status: todo
 type: task

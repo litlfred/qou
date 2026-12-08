@@ -1,5 +1,6 @@
 ---
 # qou-fb72
+$schema: bean/1.0.0
 title: 'RC drain: tarski-sign-decision-depth (agreement)'
 status: in-progress
 type: task

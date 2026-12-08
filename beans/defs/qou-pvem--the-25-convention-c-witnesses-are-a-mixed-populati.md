@@ -1,5 +1,6 @@
 ---
 # qou-pvem
+$schema: bean/1.0.0
 title: 'DEAD_TOL is a global constant, but noise depends on the witness''s own precision'
 status: completed
 type: task

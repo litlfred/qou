@@ -1,5 +1,6 @@
 ---
 # qou-q26y
+$schema: bean/1.0.0
 title: 'X2: saturated ⇒ surreal blow-up; the decision criterion ''Infinitesimal (ε·Ω)?'' as THE remaining α question'
 status: completed
 type: task

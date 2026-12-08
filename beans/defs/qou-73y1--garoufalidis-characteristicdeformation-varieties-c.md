@@ -1,5 +1,6 @@
 ---
 # qou-73y1
+$schema: bean/1.0.0
 title: 'Garoufalidis characteristic/deformation varieties (characteristic.pdf): A-poly vs SL2(C) character variety — two rho_inf faces bridge'
 status: completed
 type: task

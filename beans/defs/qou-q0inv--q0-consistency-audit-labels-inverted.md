@@ -1,5 +1,6 @@
 ---
 # qou-q0inv
+$schema: bean/1.0.0
 title: q0_consistency_audit labels the LIVE canonical q0 as "stale" — and contradicts itself
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ti1n
+$schema: bean/1.0.0
 title: 10 committed probes import build_hoefsmit_mpfr from an untracked scratch module; the canonical Hoefsmit builder is not in the repo
 status: completed
 type: bug

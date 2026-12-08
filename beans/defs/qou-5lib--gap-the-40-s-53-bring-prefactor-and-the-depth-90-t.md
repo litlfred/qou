@@ -1,5 +1,6 @@
 ---
 # qou-5lib
+$schema: bean/1.0.0
 title: 'GAP: the 40 = |S_5|/3 Bring prefactor and the depth-90 tower are not derived — only their arithmetic consequence is'
 status: todo
 type: task

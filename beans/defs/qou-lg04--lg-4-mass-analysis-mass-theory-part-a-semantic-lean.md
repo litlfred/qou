@@ -1,5 +1,6 @@
 ---
 # qou-lg04
+$schema: bean/1.0.0
 title: 'LG-4: Mass Analysis (mass-theory) Part A Semantic Lean Upgrades (55 blocks, a*-l*)'
 status: open
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9dvz
+$schema: bean/1.0.0
 title: 'GAP: median-Borel resummation of perturbative ϕ_σj(τ) for 5₂ (eq 20) to close FW↔GGM numeric equality'
 status: scrapped
 type: task

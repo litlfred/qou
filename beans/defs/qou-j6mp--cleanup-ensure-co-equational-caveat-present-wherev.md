@@ -1,5 +1,6 @@
 ---
 # qou-j6mp
+$schema: bean/1.0.0
 title: 'Cleanup: ensure co-equational caveat present wherever bridge equation Δ_ω f = A_ω df/dz is stated for the binding/entire-EGF side'
 status: todo
 type: bug

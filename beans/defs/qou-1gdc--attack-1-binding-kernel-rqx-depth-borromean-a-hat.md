@@ -1,5 +1,6 @@
 ---
 # qou-1gdc
+$schema: bean/1.0.0
 title: 'ATTACK #1: binding kernel R(q,x) depth <- Borromean A-hat (q-holonomic finite depth); feeds qou-6poy GAP-3'
 status: completed
 type: task

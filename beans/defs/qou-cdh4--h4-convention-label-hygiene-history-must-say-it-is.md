@@ -1,5 +1,6 @@
 ---
 # qou-cdh4
+$schema: bean/1.0.0
 title: 'H4 (hygiene): convention-label hygiene — history must say it is history'
 status: todo
 type: task

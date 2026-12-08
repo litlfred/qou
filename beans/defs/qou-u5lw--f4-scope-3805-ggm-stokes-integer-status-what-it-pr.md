@@ -1,5 +1,6 @@
 ---
 # qou-u5lw
+$schema: bean/1.0.0
 title: 'F4 [scope]: #3805 GGM Stokes integer status — what it provides to F1, coordination'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rwwa
+$schema: bean/1.0.0
 title: 'Session: Φ_b substrate-regime build + S-value argument search (faddeev-phi-b-construction)'
 status: completed
 type: epic

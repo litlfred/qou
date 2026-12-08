@@ -1,5 +1,6 @@
 ---
 # qou-89xc
+$schema: bean/1.0.0
 title: 'dpy1(b): LR channel-support probe — induce initial (H6xH9) and final (H12xH3) active sets into H15, compare supports (reuse he4_tensor_fusion machinery)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-e4yl
+$schema: bean/1.0.0
 title: 'PROVE(lean): mkDegLexOrder — noncomputable def mkDegLexOrder {G : Type u} [DecidableEq G] (rank : G → ℕ) (rank_inj : Fu [cited bergman1978]'
 status: completed
 type: task

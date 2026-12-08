@@ -1,5 +1,6 @@
 ---
 # qou-rt0a
+$schema: bean/1.0.0
 title: 'Route A EXECUTED — Newton polygon of A_4_1/C1 vs G3 DT spectrum {3,4} (partial; slope-reading refuted on 5_2, #connections survives)'
 status: completed
 type: task

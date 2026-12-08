@@ -1,5 +1,6 @@
 ---
 # qou-ev77
+$schema: bean/1.0.0
 title: 'qou-v986 bean still in-progress on main after #4548 merged — move to completed'
 status: completed
 type: task

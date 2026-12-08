@@ -1,5 +1,6 @@
 ---
 # woh4
+$schema: bean/1.0.0
 title: 'Session: q-bar norm eigenbasis answer + Gram-norm probe (claude/mass-binding-gap-review-bbml6m)'
 status: completed
 type: epic

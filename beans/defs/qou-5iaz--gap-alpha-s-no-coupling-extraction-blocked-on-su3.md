@@ -1,5 +1,6 @@
 ---
 # qou-5iaz
+$schema: bean/1.0.0
 title: 'GAP: alpha_s — no coupling extraction; blocked on SU(3) action (see qou-ni4b)'
 status: todo
 type: task

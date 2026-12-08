@@ -1,5 +1,6 @@
 ---
 # rtkt
+$schema: bean/1.0.0
 title: Rewrite markdown with scholarly tone
 status: completed
 type: task

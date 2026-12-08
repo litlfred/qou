@@ -1,5 +1,6 @@
 ---
 # qou-tjsm
+$schema: bean/1.0.0
 title: 'Owner decision: which word is the nuclear bond (V³, non-trivial-at-q=1 rule, σ−h/2, or TL e)'
 status: todo
 type: task

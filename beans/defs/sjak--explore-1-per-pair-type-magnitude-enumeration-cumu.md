@@ -1,5 +1,6 @@
 ---
 # sjak
+$schema: bean/1.0.0
 title: 'Explore: [1⁴] per-pair-type magnitude enumeration → cumulant profiles (GAP-A-4)'
 status: completed
 type: task

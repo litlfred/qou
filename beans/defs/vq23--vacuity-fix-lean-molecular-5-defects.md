@@ -1,5 +1,6 @@
 ---
 # vq23
+$schema: bean/1.0.0
 title: 'Vacuity fix: lean/Molecular (5 defects)'
 status: completed
 type: task

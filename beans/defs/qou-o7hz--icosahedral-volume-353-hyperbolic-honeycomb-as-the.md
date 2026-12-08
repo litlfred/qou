@@ -1,5 +1,6 @@
 ---
 # qou-o7hz
+$schema: bean/1.0.0
 title: 'Icosahedral volume: {3,5,3} hyperbolic honeycomb as the outward growth, Coxeter Poincare series as the q-generating function'
 status: todo
 type: task

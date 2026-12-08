@@ -1,5 +1,6 @@
 ---
 # qou-xzo8
+$schema: bean/1.0.0
 title: Measure live L1/L2 dashboards and trace each observable residual to its chain step
 status: completed
 type: task

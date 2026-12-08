@@ -1,5 +1,6 @@
 ---
 # qou-mcwm
+$schema: bean/1.0.0
 title: 'T3h: what independently selects the Schur-Weyl rank N?'
 status: completed
 type: task

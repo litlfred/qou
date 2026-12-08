@@ -1,5 +1,6 @@
 ---
 # qou-rh0m
+$schema: bean/1.0.0
 title: 'qou-x631 routes 8-9: the quadratic twist is conjugation -- it proves the odd-class vanishing but is sign-blind'
 status: completed
 type: task

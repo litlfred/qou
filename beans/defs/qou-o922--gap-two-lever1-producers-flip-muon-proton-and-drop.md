@@ -1,5 +1,6 @@
 ---
 # qou-o922
+$schema: bean/1.0.0
 title: 'GAP: two lever1 producers flip muon->proton and drop q0Anchor on re-run (qou-po7i, measured)'
 status: todo
 type: task

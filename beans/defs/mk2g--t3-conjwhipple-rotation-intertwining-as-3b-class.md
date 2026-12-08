@@ -1,5 +1,6 @@
 ---
 # mk2g
+$schema: bean/1.0.0
 title: 'T3: conj:whipple-rotation-intertwining as 3b class'
 status: completed
 type: task

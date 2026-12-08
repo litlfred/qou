@@ -1,5 +1,6 @@
 ---
 # qou-eej4
+$schema: bean/1.0.0
 title: '[CONTENT C1] Regenerate JSON-LD at the pin'
 status: completed
 type: feature

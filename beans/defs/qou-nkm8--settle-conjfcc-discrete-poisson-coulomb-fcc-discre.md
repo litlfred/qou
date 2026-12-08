@@ -1,5 +1,6 @@
 ---
 # qou-nkm8
+$schema: bean/1.0.0
 title: 'Settle conj:fcc-discrete-poisson-coulomb: FCC discrete Poisson Coulomb for the helium-3 to tritium split'
 status: todo
 type: task

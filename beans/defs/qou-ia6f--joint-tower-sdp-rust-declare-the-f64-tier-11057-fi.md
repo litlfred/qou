@@ -1,5 +1,6 @@
 ---
 # qou-ia6f
+$schema: bean/1.0.0
 title: 'joint-tower-sdp-rust: declare the f64 tier — 11,057 fields, but the q0 it evaluates at is 251 ppm off the pin'
 status: completed
 type: task

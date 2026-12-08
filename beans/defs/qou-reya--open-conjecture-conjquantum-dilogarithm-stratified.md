@@ -1,5 +1,6 @@
 ---
 # qou-reya
+$schema: bean/1.0.0
 title: 'Open conjecture conj:quantum-dilogarithm-stratified: settle or keep tracked'
 status: todo
 type: task

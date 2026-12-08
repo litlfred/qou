@@ -1,5 +1,6 @@
 ---
 # qou-jbo8
+$schema: bean/1.0.0
 title: 'Optional Mathlib-gap infra: Lean measure-realization of G_k via gaussianReal mgf — NOT cheap (cost estimate corrected 2026-08-01)'
 status: completed
 type: task

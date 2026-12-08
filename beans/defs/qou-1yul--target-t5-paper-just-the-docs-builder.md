@@ -1,5 +1,6 @@
 ---
 # qou-1yul
+$schema: bean/1.0.0
 title: '[TARGET T5] Paper just-the-docs builder'
 status: todo
 type: feature

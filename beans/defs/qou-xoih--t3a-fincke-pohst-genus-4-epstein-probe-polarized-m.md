@@ -1,5 +1,6 @@
 ---
 # qou-xoih
+$schema: bean/1.0.0
 title: 'T3a: Fincke-Pohst genus-4 Epstein probe — polarized M vs diagonal vs 8π targets'
 status: completed
 type: task

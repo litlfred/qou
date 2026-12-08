@@ -1,5 +1,6 @@
 ---
 # qou-eu44
+$schema: bean/1.0.0
 title: 'RC drain: homogeneous-lawvere-eudoxus-surreal-cuts (agreement)'
 status: in-progress
 type: task

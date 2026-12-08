@@ -1,5 +1,6 @@
 ---
 # qou-6p3b
+$schema: bean/1.0.0
 title: 'qfac/dim_q threading: 12 decisions, not 133 edits (scoped)'
 status: todo
 type: task

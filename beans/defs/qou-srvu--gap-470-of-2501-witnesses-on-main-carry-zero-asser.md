@@ -1,5 +1,6 @@
 ---
 # qou-srvu
+$schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
 status: todo
 type: task

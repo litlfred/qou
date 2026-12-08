@@ -1,5 +1,6 @@
 ---
 # qou-2szo
+$schema: bean/1.0.0
 title: 'Conjecture: kashaev_volume_conjecture (2 sorries)'
 status: todo
 type: task

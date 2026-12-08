@@ -1,5 +1,6 @@
 ---
 # qou-bybn
+$schema: bean/1.0.0
 title: 13 declarations named *_iff* state no biconditional -- the structure-word class, drained of its bijection member
 status: completed
 type: task

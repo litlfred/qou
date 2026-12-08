@@ -1,5 +1,6 @@
 ---
 # qou-6xvw
+$schema: bean/1.0.0
 title: 'Binding channel structural call: shipped channel is intensive; channels 3/4/5 are extensive+additive'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-lncp
+$schema: bean/1.0.0
 title: Formalise the eight q-Serre critical-pair resolutions to discharge qSerre_is_gs_basis
 status: todo
 type: task

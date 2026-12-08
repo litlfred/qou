@@ -1,5 +1,6 @@
 ---
 # qou-006b
+$schema: bean/1.0.0
 title: 'GAP: BringZeroModeBlochClass quantifies over the opaque BlochWigner_unit_circle; the Bloch class [Z] on Bring''s surface is not identified'
 status: todo
 type: task

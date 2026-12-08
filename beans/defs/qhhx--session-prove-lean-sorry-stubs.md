@@ -1,5 +1,6 @@
 ---
 # qhhx
+$schema: bean/1.0.0
 title: 'Session: Prove Lean sorry stubs'
 status: completed
 type: epic

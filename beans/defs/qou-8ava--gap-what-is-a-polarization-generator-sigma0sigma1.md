@@ -1,5 +1,6 @@
 ---
 # qou-8ava
+$schema: bean/1.0.0
 title: 'GAP: what is a ''polarization generator''? (sigma0,sigma1) is not an orthogonal pair under any H3 automorphism'
 status: todo
 type: task

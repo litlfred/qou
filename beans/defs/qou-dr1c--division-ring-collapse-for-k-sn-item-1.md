@@ -1,5 +1,6 @@
 ---
 # qou-dr1c
+$schema: bean/1.0.0
 title: division-ring collapse for k[S_n] (residual item 1 of sn_isotypic_specht_split)
 status: completed
 type: task

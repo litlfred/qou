@@ -1,5 +1,6 @@
 ---
 # qou-2rad
+$schema: bean/1.0.0
 title: Cite [zhao2010-standard-relations] at conj:cl3-zeta5-geometric-realization
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ughq
+$schema: bean/1.0.0
 title: 'Fallback: block-resolve the bond over H_2''s two Wenzl blocks (3S1 vs 1S0)'
 status: todo
 type: task

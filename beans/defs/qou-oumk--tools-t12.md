@@ -1,5 +1,6 @@
 ---
 # qou-oumk
+$schema: bean/1.0.0
 title: '[TOOLS T12] Upstream library/bib/uses tooling to folio-assistant-core, and beans/QA/SDLC hooks to cat-harness'
 status: todo
 type: feature

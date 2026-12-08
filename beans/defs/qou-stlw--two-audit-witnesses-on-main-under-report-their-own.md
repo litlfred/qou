@@ -1,5 +1,6 @@
 ---
 # qou-stlw
+$schema: bean/1.0.0
 title: 'Two audit witnesses on main under-report their own live counts (stale-low ratchets)'
 status: completed
 type: bug

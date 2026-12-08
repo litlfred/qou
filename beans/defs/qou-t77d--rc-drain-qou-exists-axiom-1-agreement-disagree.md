@@ -1,5 +1,6 @@
 ---
 # qou-t77d
+$schema: bean/1.0.0
 title: 'RC drain: qou-exists-axiom-1 (agreement disagree)'
 status: in-progress
 type: task

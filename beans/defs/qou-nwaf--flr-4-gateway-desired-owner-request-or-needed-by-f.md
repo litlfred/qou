@@ -1,5 +1,6 @@
 ---
 # qou-nwaf
+$schema: bean/1.0.0
 title: 'FLR 4: gateway: desired = owner request OR needed by folio conjecture (needed-by edge) OR external formalisation reuse'
 status: completed
 type: task

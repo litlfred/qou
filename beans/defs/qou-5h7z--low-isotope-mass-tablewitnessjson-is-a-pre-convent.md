@@ -1,5 +1,6 @@
 ---
 # qou-5h7z
+$schema: bean/1.0.0
 title: low-isotope-mass-table.witness.json is a pre-convention-D artifact (3 rows), needs regeneration where pyhecke_native exists
 status: completed
 type: task

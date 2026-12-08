@@ -1,5 +1,6 @@
 ---
 # qou-u96j
+$schema: bean/1.0.0
 title: Walk the canonical derivation chain step by step and catalogue where CONDITIONS emerge
 status: todo
 type: task

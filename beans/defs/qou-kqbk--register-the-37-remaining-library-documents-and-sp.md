@@ -1,5 +1,6 @@
 ---
 # qou-kqbk
+$schema: bean/1.0.0
 title: Register the 37 remaining library documents and split the bound Inventiones volume
 status: completed
 type: task

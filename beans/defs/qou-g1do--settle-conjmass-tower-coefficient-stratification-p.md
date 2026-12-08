@@ -1,5 +1,6 @@
 ---
 # qou-g1do
+$schema: bean/1.0.0
 title: 'Settle conj:mass-tower-coefficient-stratification: prove, refute, or narrow'
 status: todo
 type: task

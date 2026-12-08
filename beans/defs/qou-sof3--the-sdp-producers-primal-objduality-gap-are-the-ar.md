@@ -1,5 +1,6 @@
 ---
 # qou-sof3
+$schema: bean/1.0.0
 title: The SDP producer's primal_obj/duality_gap are the arithmetic floor, not a measurement — they track prec_bits
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tsd2
+$schema: bean/1.0.0
 title: 'Tarski sign certificates: dyadic 2^k-scaled restatement over a strictly ordered comm ring, plus generator change'
 status: todo
 type: task

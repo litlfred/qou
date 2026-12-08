@@ -1,5 +1,6 @@
 ---
 # qou-twq2
+$schema: bean/1.0.0
 title: 'AGENTS.md: ''Terse != compressed'' — short cuts ceremony, never evidence/implications/options'
 status: completed
 type: task

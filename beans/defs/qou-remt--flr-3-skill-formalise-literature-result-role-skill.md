@@ -1,5 +1,6 @@
 ---
 # qou-remt
+$schema: bean/1.0.0
 title: 'FLR 3: skill formalise-literature-result + role skill wiring'
 status: completed
 type: task

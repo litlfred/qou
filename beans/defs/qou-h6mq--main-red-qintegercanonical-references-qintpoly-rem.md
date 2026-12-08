@@ -1,5 +1,6 @@
 ---
 # qou-h6mq
+$schema: bean/1.0.0
 title: 'MAIN RED: QIntegerCanonical references qIntPoly, removed from QHookDimension'
 status: completed
 type: task

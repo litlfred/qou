@@ -1,5 +1,6 @@
 ---
 # qou-ad5s
+$schema: bean/1.0.0
 title: Cite 2302.08363v2.pdf at def:ecalle-borel-resummation
 status: completed
 type: task

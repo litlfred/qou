@@ -1,5 +1,6 @@
 ---
 # qou-7jl2
+$schema: bean/1.0.0
 title: 'FLR 1: BPMN processes/content/formalise-literature-result.bpmn + DI layout'
 status: completed
 type: task

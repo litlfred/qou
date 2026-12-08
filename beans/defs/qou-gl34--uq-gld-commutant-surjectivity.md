@@ -1,5 +1,6 @@
 ---
 # qou-gl34
+$schema: bean/1.0.0
 title: 'G3.4: V^{⊗n} = ⊕ W_λ ⊗ S_λ and ρ(H) = End_{U_q(gl_d)}(V^{⊗n}) — the hard direction'
 status: completed
 type: task

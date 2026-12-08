@@ -1,5 +1,6 @@
 ---
 # qou-xtnb
+$schema: bean/1.0.0
 title: 'MI-1: q-Gevrey order of a formal power series (a_n growth ~ q^{s·n²/2}) as a valuation — the analytic ''slope'' Mathlib lacks'
 status: completed
 type: task

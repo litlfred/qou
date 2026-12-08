@@ -1,5 +1,6 @@
 ---
 # qou-fj8u
+$schema: bean/1.0.0
 title: 'PROVE(lean): numSYT_mul_hookProduct — theorem numSYT_mul_hookProduct (μ : YoungDiagram) : numSYT μ * hookProduct μ = (μ.card).fa [cited sagan2001]'
 status: completed
 type: task

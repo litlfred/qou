@@ -1,5 +1,6 @@
 ---
 # qou-s16e
+$schema: bean/1.0.0
 title: 'T5: no-free-parameter certificate for the mass chain'
 status: todo
 type: task

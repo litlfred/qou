@@ -1,5 +1,6 @@
 ---
 # p3sh
+$schema: bean/1.0.0
 title: Patch cheat-sheet 9a rows to 2026-06-24 muon-anchor ruling (canonical_mass facade)
 status: completed
 type: task

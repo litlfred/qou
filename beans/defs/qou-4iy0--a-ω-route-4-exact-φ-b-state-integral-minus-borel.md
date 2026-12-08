@@ -1,5 +1,6 @@
 ---
 # qou-4iy0
+$schema: bean/1.0.0
 title: 'A_ω route 4: exact Φ_b state integral minus Borel sum — unsuppressed-instanton residual → numeric A_ω target datum'
 status: scrapped
 type: task

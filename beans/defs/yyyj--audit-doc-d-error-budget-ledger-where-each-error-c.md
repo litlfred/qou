@@ -1,5 +1,6 @@
 ---
 # yyyj
+$schema: bean/1.0.0
 title: 'Audit doc: D error-budget ledger (where each error comes from)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-um5h
+$schema: bean/1.0.0
 title: 'Measure the LEAN convention-C surface: the C detector is rglob(''*.py'') and has never scanned .lean'
 status: completed
 type: task

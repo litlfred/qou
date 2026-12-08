@@ -1,5 +1,6 @@
 ---
 # qou-p2ka
+$schema: bean/1.0.0
 title: 'VERIFY: A2 residual at the refreshed sample point (qou-vbw1 leftover)'
 status: completed
 type: task

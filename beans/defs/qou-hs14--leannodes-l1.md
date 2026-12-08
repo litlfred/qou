@@ -1,5 +1,6 @@
 ---
 # qou-hs14
+$schema: bean/1.0.0
 title: '[LEANNODES L1] Probe R1/R2'
 status: completed
 type: feature

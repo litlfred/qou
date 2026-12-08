@@ -1,5 +1,6 @@
 ---
 # qou-nfvn
+$schema: bean/1.0.0
 title: 'PROVE(lean): sn_isotypic_specht_split — theorem sn_isotypic_specht_split (n : ℕ) : ∃ e : MonoidAlgebra R (Equiv.Perm (Fin n)) ≃ₐ[R [cited vershik-kerov1977]'
 status: completed
 type: task

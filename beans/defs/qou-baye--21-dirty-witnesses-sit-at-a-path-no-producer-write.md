@@ -1,5 +1,6 @@
 ---
 # qou-baye
+$schema: bean/1.0.0
 title: 21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them
 status: todo
 type: task

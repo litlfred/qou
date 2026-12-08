@@ -1,5 +1,6 @@
 ---
 # qou-msof
+$schema: bean/1.0.0
 title: 'Infra: braided morphism action on H_n(q) reps in Lean — τ-functor F2'
 status: completed
 type: feature

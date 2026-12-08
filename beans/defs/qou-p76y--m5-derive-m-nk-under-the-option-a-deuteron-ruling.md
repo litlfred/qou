@@ -1,5 +1,6 @@
 ---
 # qou-p76y
+$schema: bean/1.0.0
 title: 'M5: derive M_n(K) under the Option-A deuteron ruling (Gram/SDP, not volume)'
 status: completed
 type: task

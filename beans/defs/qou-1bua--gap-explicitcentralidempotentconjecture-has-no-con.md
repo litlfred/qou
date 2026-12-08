@@ -1,5 +1,6 @@
 ---
 # qou-1bua
+$schema: bean/1.0.0
 title: 'GAP: ExplicitCentralIdempotentConjecture has no conj: content block, so its conjectural cone is invisible to the propagation audit'
 status: completed
 type: task

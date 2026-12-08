@@ -1,5 +1,6 @@
 ---
 # qou-m7zl
+$schema: bean/1.0.0
 title: prepare-merge-auto and merge PR 5194
 status: completed
 type: task

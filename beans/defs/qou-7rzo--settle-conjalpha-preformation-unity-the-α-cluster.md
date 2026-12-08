@@ -1,5 +1,6 @@
 ---
 # qou-7rzo
+$schema: bean/1.0.0
 title: 'Settle conj:alpha-preformation-unity: The α-cluster formation probability is one'
 status: todo
 type: task

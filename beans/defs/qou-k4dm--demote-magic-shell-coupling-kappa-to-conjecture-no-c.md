@@ -1,5 +1,6 @@
 ---
 # qou-k4dm
+$schema: bean/1.0.0
 title: 'Demote prop:magic-shell-coupling-kappa to conjecture — there is no CAL-4'
 status: completed
 type: task

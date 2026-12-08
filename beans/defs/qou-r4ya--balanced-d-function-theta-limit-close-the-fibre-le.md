@@ -1,5 +1,6 @@
 ---
 # qou-r4ya
+$schema: bean/1.0.0
 title: 'Balanced D-function theta-limit: derive the balanced lattice CLASS (not the extension — see scope note)'
 status: todo
 type: task

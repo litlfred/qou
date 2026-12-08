@@ -1,5 +1,6 @@
 ---
 # qou-xc7g
+$schema: bean/1.0.0
 title: 'Excited electron as a non-reduced GS word? Two corpus excitation constructions disagree'
 status: todo
 type: task

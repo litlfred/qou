@@ -1,5 +1,6 @@
 ---
 # qou-919t
+$schema: bean/1.0.0
 title: Bean mass follow-up for later
 status: scrapped
 type: task

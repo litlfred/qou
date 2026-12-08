@@ -1,5 +1,6 @@
 ---
 # qou-rvs7
+$schema: bean/1.0.0
 title: nucleon ordering factorization missing hypotheses
 status: completed
 pr: 8218

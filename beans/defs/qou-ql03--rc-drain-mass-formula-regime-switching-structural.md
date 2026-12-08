@@ -1,5 +1,6 @@
 ---
 # qou-ql03
+$schema: bean/1.0.0
 title: 'RC drain: mass-formula-regime-switching (structural conjecture-untracked)'
 status: in-progress
 type: task

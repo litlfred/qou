@@ -1,5 +1,6 @@
 ---
 # qou-kyh5
+$schema: bean/1.0.0
 title: 'GAP: corpus assigns no ν_SDP to 4₁ or 5₂ (muon anchor / candidate links only); confirmed atoms are 6₂/8₁₁/L6a4'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ld2a
+$schema: bean/1.0.0
 title: 'The Wigner coefficient''s menu is a singleton: (2,2) is the only partition of 4 with content sum zero'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4ads
+$schema: bean/1.0.0
 title: '[REST S-REST-3] Register or route the 248 unregistered library entries and dedupe codata'
 status: todo
 type: feature

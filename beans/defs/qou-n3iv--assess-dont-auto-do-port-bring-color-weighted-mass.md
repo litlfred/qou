@@ -1,5 +1,6 @@
 ---
 # qou-n3iv
+$schema: bean/1.0.0
 title: 'ASSESS (don''t auto-do): port bring_color_weighted mass convention to Rust hecke-engine — speed-neutral, re-opens the Py<->Rust divergence qou-m7py just closed'
 status: completed
 type: task

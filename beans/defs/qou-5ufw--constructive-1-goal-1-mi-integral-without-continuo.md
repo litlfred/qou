@@ -1,5 +1,6 @@
 ---
 # qou-5ufw
+$schema: bean/1.0.0
 title: 'Constructive 1: Goal #1 MI-integral without continuous KZ (discrete or formal h-adic associator)'
 status: completed
 type: task

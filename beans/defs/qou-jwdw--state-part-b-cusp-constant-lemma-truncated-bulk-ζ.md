@@ -1,5 +1,6 @@
 ---
 # qou-jwdw
+$schema: bean/1.0.0
 title: 'State Part B cusp-constant lemma: truncated bulk + ζ(2) = Li₂(x) (structure + -- Ref)'
 status: completed
 type: task

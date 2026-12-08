@@ -1,5 +1,6 @@
 ---
 # qou-qlou
+$schema: bean/1.0.0
 title: operator selection lp missing hypotheses
 status: completed
 pr: 8243

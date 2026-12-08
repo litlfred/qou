@@ -1,5 +1,6 @@
 ---
 # qou-y90y
+$schema: bean/1.0.0
 title: 'B2e: cell/Specht modules + Gram matrices (feeds B3 Gram-Schur). [track2]'
 status: completed
 type: task

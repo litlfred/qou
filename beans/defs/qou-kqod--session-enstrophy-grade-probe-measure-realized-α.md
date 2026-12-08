@@ -1,5 +1,6 @@
 ---
 # qou-kqod
+$schema: bean/1.0.0
 title: 'Session: enstrophy grade probe — measure realized α on the q→1⁺ ladder (2 amplitude models)'
 status: completed
 type: epic

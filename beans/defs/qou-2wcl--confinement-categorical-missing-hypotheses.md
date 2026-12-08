@@ -1,5 +1,6 @@
 ---
 # qou-2wcl
+$schema: bean/1.0.0
 title: confinement categorical missing hypotheses
 status: completed
 type: task

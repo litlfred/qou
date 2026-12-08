@@ -1,5 +1,6 @@
 ---
 # qou-ha3c
+$schema: bean/1.0.0
 title: 'GCT scaffold landed (#3): QouGCTObstruction conditional class, no instance, sorry-free separation logic'
 status: completed
 type: task

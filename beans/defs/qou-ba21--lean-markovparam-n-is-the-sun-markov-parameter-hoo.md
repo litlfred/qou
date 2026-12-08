@@ -1,5 +1,6 @@
 ---
 # qou-ba21
+$schema: bean/1.0.0
 title: 'Lean: markovParam N IS the SU(N) Markov parameter (hook-content principal specialisation)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pzsi
+$schema: bean/1.0.0
 title: 'GAP: no map from a braid word to a curve on the Bring surface — the embedding-energy selection rule cannot be built without it'
 status: todo
 type: task

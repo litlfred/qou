@@ -1,5 +1,6 @@
 ---
 # qou-w5fw
+$schema: bean/1.0.0
 title: 'T3f: is the Ocneanu/Markov trace parameter derived or chosen?'
 status: completed
 type: task

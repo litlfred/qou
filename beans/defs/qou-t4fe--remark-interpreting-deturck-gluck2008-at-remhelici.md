@@ -1,5 +1,6 @@
 ---
 # qou-t4fe
+$schema: bean/1.0.0
 title: Remark interpreting [deturck-gluck2008] at rem:helicity-physical
 status: completed
 type: task

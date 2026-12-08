@@ -1,5 +1,6 @@
 ---
 # qou-wlhe
+$schema: bean/1.0.0
 title: 'GAP: general C(n,2) crossing bound for the pairwise-interaction principle'
 status: completed
 type: task

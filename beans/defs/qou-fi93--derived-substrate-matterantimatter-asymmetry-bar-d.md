@@ -1,5 +1,6 @@
 ---
 # qou-fi93
+$schema: bean/1.0.0
 title: 'Derived substrate matter/antimatter asymmetry: bar_defect r(z)-r(-z) = (10/27)z(4z^2+3), 7.88% at q0; connect to number density or state the gap'
 status: todo
 type: task

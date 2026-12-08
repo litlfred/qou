@@ -1,5 +1,6 @@
 ---
 # qou-wp3h
+$schema: bean/1.0.0
 title: Step-9a chosen joints (m_p/m_e chain)
 status: in-progress
 type: epic

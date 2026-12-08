@@ -1,5 +1,6 @@
 ---
 # qou-xa9u
+$schema: bean/1.0.0
 title: 'Lean: faithfulness of rho_3 on V^{otimes 3} for transcendental q (cor:descartes-braid-structure item 1)'
 status: todo
 type: task

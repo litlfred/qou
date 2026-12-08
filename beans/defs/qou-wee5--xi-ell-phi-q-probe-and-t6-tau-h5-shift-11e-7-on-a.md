@@ -1,5 +1,6 @@
 ---
 # qou-wee5
+$schema: bean/1.0.0
 title: xi_ell_phi_q_probe and t6_tau_h5 shift 1.1e-7 on a manifest entry they never reference
 status: completed
 type: bug

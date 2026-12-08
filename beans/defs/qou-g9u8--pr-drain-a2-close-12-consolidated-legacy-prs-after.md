@@ -1,5 +1,6 @@
 ---
 # qou-g9u8
+$schema: bean/1.0.0
 title: 'PR-Drain-A2: Close 12 Consolidated Legacy PRs After Parent Queue PRs (#9189, #9191, #9200) Merge (Preserve Branches)'
 status: completed
 type: task

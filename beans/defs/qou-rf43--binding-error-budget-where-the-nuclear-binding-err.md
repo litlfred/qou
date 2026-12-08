@@ -1,5 +1,6 @@
 ---
 # qou-rf43
+$schema: bean/1.0.0
 title: 'Binding error budget: where the nuclear binding errors come from (2H-4He, 6Li/7Li vs AME2020)'
 status: todo
 type: task

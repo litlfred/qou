@@ -1,5 +1,6 @@
 ---
 # qou-xrla
+$schema: bean/1.0.0
 title: 'Execute idea A3: SL2(Z) integer-trace prune Lean + re-scope 2026-06-24 audit'
 status: completed
 type: task

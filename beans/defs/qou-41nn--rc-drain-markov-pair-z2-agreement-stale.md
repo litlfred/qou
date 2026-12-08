@@ -1,5 +1,6 @@
 ---
 # qou-41nn
+$schema: bean/1.0.0
 title: 'RC drain: markov-pair-z2 (agreement stale)'
 status: in-progress
 type: task

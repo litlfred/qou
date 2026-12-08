@@ -1,5 +1,6 @@
 ---
 # qou-60re
+$schema: bean/1.0.0
 title: 'O''Hara route 1 on the SIGNED nucleon terms, per term, no combining (issue #10885 part 2) — topology done, energies unfinished'
 status: todo
 type: task

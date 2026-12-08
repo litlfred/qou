@@ -1,5 +1,6 @@
 ---
 # qou-8d5e
+$schema: bean/1.0.0
 title: Remark interpreting 1108.5286v3.pdf at folio/quantum-observable-universe/braids-and-knots/marko…
 status: completed
 type: task

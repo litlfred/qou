@@ -1,5 +1,6 @@
 ---
 # qou-9x7m
+$schema: bean/1.0.0
 title: 'Issue #11071: Define the 17 undefined particle names in Lean and index them'
 status: todo
 type: task

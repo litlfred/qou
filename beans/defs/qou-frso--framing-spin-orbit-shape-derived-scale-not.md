@@ -1,5 +1,6 @@
 ---
 # qou-frso
+$schema: bean/1.0.0
 title: 'Framing spin-orbit: the 2l+1 shape is derived, the scale is not'
 status: todo
 type: task

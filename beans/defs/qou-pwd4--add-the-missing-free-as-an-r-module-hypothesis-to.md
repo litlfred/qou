@@ -1,5 +1,6 @@
 ---
 # qou-pwd4
+$schema: bean/1.0.0
 title: Add the missing 'free as an R-module' hypothesis to cor:pbw and cor:ugb-pbw, and cite [bokutchen2015pbw] §3.7
 status: completed
 type: bug

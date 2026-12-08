@@ -1,5 +1,6 @@
 ---
 # qou-v2aa
+$schema: bean/1.0.0
 title: 'Phase 1: Split PI into Ch9 (defs) + Ch11 (compute) manifests'
 status: completed
 type: task

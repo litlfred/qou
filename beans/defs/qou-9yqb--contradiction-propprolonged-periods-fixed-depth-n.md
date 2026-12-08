@@ -1,5 +1,6 @@
 ---
 # qou-9yqb
+$schema: bean/1.0.0
 title: 'CONTRADICTION: prop:prolonged-periods-fixed-depth (n-independent kernel) is inconsistent with a_D^(n)=I(n)/n growing super-exponentially — at most one holds'
 status: completed
 type: task

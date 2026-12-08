@@ -1,5 +1,6 @@
 ---
 # qou-pdfx
+$schema: bean/1.0.0
 title: markov_trace_axiomatic_multi_atom cross-check diverges 15.4% from a 2026-07-05 witness
 status: completed
 type: bug

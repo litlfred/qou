@@ -1,5 +1,6 @@
 ---
 # qou-jom1
+$schema: bean/1.0.0
 title: 'Session: four-front pickup — S(n) formal / Q_β-5₂ / Δ_λ / τ-functor (post-cyclotomic)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-grke
+$schema: bean/1.0.0
 title: 'RC drain: suq2-kirchhoff-gyrator-right-hand-rule (agreement unreviewed)'
 status: completed
 type: task

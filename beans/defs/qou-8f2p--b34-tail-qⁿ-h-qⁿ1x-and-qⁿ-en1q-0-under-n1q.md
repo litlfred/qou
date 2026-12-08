@@ -1,5 +1,6 @@
 ---
 # qou-8f2p
+$schema: bean/1.0.0
 title: 'B3.4: tail |∫₀^{qⁿ} h| ≤ qⁿ/(1−x) and qⁿ ≤ e^{−n(1−q)} → 0 under n(1−q)→∞'
 status: completed
 type: task

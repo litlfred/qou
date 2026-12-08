@@ -1,5 +1,6 @@
 ---
 # qou-vhe7
+$schema: bean/1.0.0
 title: Add reference for 0401068v1.pdf at content/schema/references.ts (new id, e.g. takata2004)
 status: completed
 type: task

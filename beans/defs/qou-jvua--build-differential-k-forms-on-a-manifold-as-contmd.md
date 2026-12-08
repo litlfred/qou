@@ -1,5 +1,6 @@
 ---
 # qou-jvua
+$schema: bean/1.0.0
 title: 'BUILD: differential k-forms on a manifold as ContMDiffSection of the alternating bundle — Mathlib has them on normed spaces only'
 status: todo
 type: task

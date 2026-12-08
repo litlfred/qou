@@ -1,5 +1,6 @@
 ---
 # qou-e2gh
+$schema: bean/1.0.0
 title: 'Settle conj:linear-spectral-measure: Linear spectral measure of the production pair weight'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ml0m
+$schema: bean/1.0.0
 title: 'qou-x631: Var_P(Sigma_3)=3(k)_3 exactly; the conjecture is a correlation coefficient near -0.164'
 status: completed
 type: task

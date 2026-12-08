@@ -1,5 +1,6 @@
 ---
 # qou-oeis
+$schema: bean/1.0.0
 title: "Online Sequence/Knot/Number-Theory Database Skill & BPMN Process (OEIS, KnotInfo/LinkInfo, LMFDB, SnapPy/Regina, PSLQ) + GaroufalidisZagierTorsionDenominators.lean"
 status: completed
 type: task

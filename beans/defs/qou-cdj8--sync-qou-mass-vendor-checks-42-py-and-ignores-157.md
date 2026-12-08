@@ -1,5 +1,6 @@
 ---
 # qou-cdj8
+$schema: bean/1.0.0
 title: sync-qou-mass-vendor checks 42 .py and ignores 157 .witness.json — 122 disagree with source on the q0 pin
 status: completed
 type: task

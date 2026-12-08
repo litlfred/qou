@@ -1,5 +1,6 @@
 ---
 # qou-733o
+$schema: bean/1.0.0
 title: phi_d_at_one_dim_irrep proves 4*1=4 while its docstring claims a structural proof
 status: completed
 type: task

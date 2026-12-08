@@ -1,5 +1,6 @@
 ---
 # qou-ywee
+$schema: bean/1.0.0
 title: raw-float64 ratchet counts wall-clock elapsed_sec as a precision finding
 status: completed
 type: bug

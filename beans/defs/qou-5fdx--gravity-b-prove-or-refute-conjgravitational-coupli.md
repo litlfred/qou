@@ -1,5 +1,6 @@
 ---
 # qou-5fdx
+$schema: bean/1.0.0
 title: 'Gravity B: prove or refute conj:gravitational-coupling-fefferman'
 status: completed
 type: task

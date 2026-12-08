@@ -1,5 +1,6 @@
 ---
 # qou-u8oy
+$schema: bean/1.0.0
 title: Vector 3 (multi-level jet tower) is NOT open — conj:binding-manybody-eq-jet-filtration already carries it
 status: todo
 pr: 8302

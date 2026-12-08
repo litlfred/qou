@@ -1,5 +1,6 @@
 ---
 # qou-q377
+$schema: bean/1.0.0
 title: 'GAP: hypercharge Y — second crossing invariant independent of writhe (U(1)_Y undefined; falsified as writhe map, 2026-06-02 audit)'
 status: scrapped
 type: task

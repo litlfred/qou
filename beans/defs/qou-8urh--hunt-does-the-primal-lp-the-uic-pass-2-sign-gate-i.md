@@ -1,5 +1,6 @@
 ---
 # qou-8urh
+$schema: bean/1.0.0
 title: 'HUNT: does the primal LP the UIC Pass-2 sign gate invokes exist, and does complementary slackness on it yield the gate?'
 status: completed
 type: task

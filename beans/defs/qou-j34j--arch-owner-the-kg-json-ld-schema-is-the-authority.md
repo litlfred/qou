@@ -1,5 +1,6 @@
 ---
 # qou-j34j
+$schema: bean/1.0.0
 title: 'ARCH (owner): the KG (JSON-LD + schema) is the AUTHORITY; .ts becomes a rendered artifact'
 status: todo
 type: feature

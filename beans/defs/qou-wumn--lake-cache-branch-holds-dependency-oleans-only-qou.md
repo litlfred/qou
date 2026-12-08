@@ -1,5 +1,6 @@
 ---
 # qou-wumn
+$schema: bean/1.0.0
 title: lake-cache branch holds DEPENDENCY oleans only — QOU's own modules are absent, blocking per-file lean-direct
 status: completed
 type: task

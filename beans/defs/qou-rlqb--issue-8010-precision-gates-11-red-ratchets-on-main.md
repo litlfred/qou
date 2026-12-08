@@ -1,5 +1,6 @@
 ---
 # qou-rlqb
+$schema: bean/1.0.0
 title: 'Issue #8010: Precision gates: 11 red ratchets on main'
 status: todo
 type: task

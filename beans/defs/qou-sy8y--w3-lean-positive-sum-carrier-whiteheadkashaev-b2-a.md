@@ -1,5 +1,6 @@
 ---
 # qou-sy8y
+$schema: bean/1.0.0
 title: 'W3: Lean positive-sum carrier whiteheadKashaev (B2-analogue)'
 status: completed
 type: task

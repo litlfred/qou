@@ -1,5 +1,6 @@
 ---
 # qou-rcn7
+$schema: bean/1.0.0
 title: Compute Borromean 3-body cluster sign+scale (0-fit)
 status: completed
 type: task

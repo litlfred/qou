@@ -1,5 +1,6 @@
 ---
 # qou-tsnp
+$schema: bean/1.0.0
 title: 'GAP: 12 conjecture carriers axiomatised as `holds : Prop` assert nothing'
 status: scrapped
 type: task

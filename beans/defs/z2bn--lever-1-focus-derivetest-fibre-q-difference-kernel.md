@@ -1,5 +1,6 @@
 ---
 # z2bn
+$schema: bean/1.0.0
 title: 'Lever 1 [FOCUS]: derive/test fibre q-difference kernel R(q,x) for binding genfun; kill-switch = magic-A ⁴He +5.87%'
 status: todo
 type: task

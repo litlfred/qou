@@ -1,5 +1,6 @@
 ---
 # qou-rn0v
+$schema: bean/1.0.0
 title: 'GAP: q-Gaussian Lean variance is halved (qGaussianVariance should be 2nt/q²)'
 status: todo
 type: task

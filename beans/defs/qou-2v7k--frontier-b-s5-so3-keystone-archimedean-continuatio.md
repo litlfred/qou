@@ -1,5 +1,6 @@
 ---
 # qou-2v7k
+$schema: bean/1.0.0
 title: 'FRONTIER B: s5-so3 keystone archimedean continuation — RT/WRT fibre root-of-unity → real q0 hyperbolic (τ=tr B geometric)'
 status: todo
 type: task

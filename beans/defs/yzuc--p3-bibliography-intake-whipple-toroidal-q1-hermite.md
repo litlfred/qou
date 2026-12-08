@@ -1,5 +1,6 @@
 ---
 # yzuc
+$schema: bean/1.0.0
 title: 'P3: bibliography intake Whipple toroidal + q>1 Hermite'
 status: completed
 type: task

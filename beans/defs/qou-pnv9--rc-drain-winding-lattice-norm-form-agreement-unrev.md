@@ -1,5 +1,6 @@
 ---
 # qou-pnv9
+$schema: bean/1.0.0
 title: 'RC drain: winding-lattice-norm-form (agreement unreviewed)'
 status: completed
 type: task

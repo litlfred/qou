@@ -1,5 +1,6 @@
 ---
 # qou-7l7j
+$schema: bean/1.0.0
 title: Prove Specht.specht_isSimple
 status: completed
 type: task

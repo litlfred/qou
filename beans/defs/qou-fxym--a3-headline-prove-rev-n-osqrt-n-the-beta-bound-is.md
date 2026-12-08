@@ -1,5 +1,6 @@
 ---
 # qou-fxym
+$schema: bean/1.0.0
 title: 'A3 (headline): prove REV_n = O(sqrt n) — the beta-bound is the weak step, not the (l,W) reduction'
 status: todo
 type: task

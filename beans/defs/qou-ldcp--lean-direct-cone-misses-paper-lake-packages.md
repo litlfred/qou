@@ -1,5 +1,6 @@
 ---
 # qou-ldcp
+$schema: bean/1.0.0
 title: lean-direct-cone.sh builds LEAN_PATH from root .lake/packages only, misses the paper-tree packages
 status: todo
 type: bug

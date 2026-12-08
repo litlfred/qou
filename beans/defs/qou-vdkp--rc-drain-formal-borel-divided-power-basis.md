@@ -1,5 +1,6 @@
 ---
 # qou-vdkp
+$schema: bean/1.0.0
 title: 'RC drain: formal-borel-divided-power-basis (agreement)'
 status: in-progress
 type: task

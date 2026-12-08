@@ -1,5 +1,6 @@
 ---
 # qou-51l1
+$schema: bean/1.0.0
 title: 'GAP: is chi(A) = -6 forced or read off Bring''s surface? two corpus statements disagree'
 status: completed
 type: task

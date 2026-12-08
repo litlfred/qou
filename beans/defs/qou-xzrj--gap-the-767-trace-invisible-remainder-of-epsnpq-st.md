@@ -1,5 +1,6 @@
 ---
 # qou-xzrj
+$schema: bean/1.0.0
 title: 'GAP: the 7.67% trace-invisible remainder of epsNPq (step 8)'
 status: scrapped
 type: task

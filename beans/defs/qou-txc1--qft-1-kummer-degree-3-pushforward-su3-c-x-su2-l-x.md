@@ -1,5 +1,6 @@
 ---
 # qou-txc1
+$schema: bean/1.0.0
 title: 'QFT-1 (math): S(U(3)×U(2)) ≅ (SU(3)×SU(2)×U(1))/Z₆ and sin²θ_W = 3/8 as a hypercharge trace ratio; Bring pushforward producing the embedding as a conjecture'
 status: completed
 type: task

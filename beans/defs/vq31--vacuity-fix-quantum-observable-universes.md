@@ -1,5 +1,6 @@
 ---
 # vq31
+$schema: bean/1.0.0
 title: 'Vacuity fix: quantum-observable-universes (1 defect)'
 status: completed
 type: task

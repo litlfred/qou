@@ -1,5 +1,6 @@
 ---
 # qou-0r9y
+$schema: bean/1.0.0
 title: 'Discrete quantum pressure on a finite graph: block + sorry-free Lean'
 status: todo
 type: task

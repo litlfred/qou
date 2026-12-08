@@ -1,5 +1,6 @@
 ---
 # qou-cxkc
+$schema: bean/1.0.0
 title: YT seminormal-sum Mathlib infra — discharge the 'not in Mathlib' character walls
 status: completed
 type: epic

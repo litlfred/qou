@@ -1,5 +1,6 @@
 ---
 # qou-6a7u
+$schema: bean/1.0.0
 title: Young Diagram Kernel conjecture (YoungDiagramKernel.lean)
 status: scrapped
 type: task

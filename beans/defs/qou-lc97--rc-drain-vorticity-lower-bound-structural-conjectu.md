@@ -1,5 +1,6 @@
 ---
 # qou-lc97
+$schema: bean/1.0.0
 title: 'RC drain: vorticity-lower-bound (structural conjecture-untracked)'
 status: completed
 type: task

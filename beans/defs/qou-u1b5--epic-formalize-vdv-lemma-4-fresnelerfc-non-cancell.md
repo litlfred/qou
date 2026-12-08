@@ -1,5 +1,6 @@
 ---
 # qou-u1b5
+$schema: bean/1.0.0
 title: Formalize vdV Lemma 4 (Fresnel/erfc non-cancellation) — discharge VdVWhiteheadLemma4
 status: completed
 type: feature

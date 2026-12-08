@@ -1,5 +1,6 @@
 ---
 # qou-cl94
+$schema: bean/1.0.0
 title: 'Session: 8-fold / mass bean handoff'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # j7t7
+$schema: bean/1.0.0
 title: Resolve 21 placeholders/TODOs in qou/lean/AlgebraicSubstrate
 status: completed
 type: task

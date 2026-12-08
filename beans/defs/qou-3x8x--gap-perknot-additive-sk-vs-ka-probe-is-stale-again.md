@@ -1,5 +1,6 @@
 ---
 # qou-3x8x
+$schema: bean/1.0.0
 title: 'GAP: perknot-additive-sk-vs-kA probe is stale against a 31x upstream move, and its verdict prose hardcodes the OLD numbers'
 status: todo
 type: task

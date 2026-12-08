@@ -1,5 +1,6 @@
 ---
 # qou-sogb
+$schema: bean/1.0.0
 title: 'r5-full-canonical-knot-solver: regenerate 637-f64 witness once R5/SDP & gamma-gamma atom-word premise settles (cause=import-cone)'
 status: completed
 type: bug

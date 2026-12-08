@@ -1,5 +1,6 @@
 ---
 # qou-jq13
+$schema: bean/1.0.0
 title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
 status: todo
 type: task

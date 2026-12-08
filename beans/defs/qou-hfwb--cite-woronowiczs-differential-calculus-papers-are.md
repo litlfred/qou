@@ -1,5 +1,6 @@
 ---
 # qou-hfwb
+$schema: bean/1.0.0
 title: 'CITE: Woronowicz''s differential-calculus papers are not held and the 4D bicovariant classification carries no Ref key — U+C — CalculusDimensionObstruction.lean:89-94, SelfDualityDegree.lean:89-90'
 status: todo
 type: task

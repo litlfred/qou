@@ -1,5 +1,6 @@
 ---
 # qou-ezqh
+$schema: bean/1.0.0
 title: S5 Retire legacy QOU rendering, including the deploy/ viewer
 status: completed
 type: feature

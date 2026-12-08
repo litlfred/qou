@@ -1,5 +1,6 @@
 ---
 # qou-r8zo
+$schema: bean/1.0.0
 title: 'rho_f_vol_binding_dashboard M_meas column is irreproducible: +-240 eV from every standard route'
 status: completed
 type: bug

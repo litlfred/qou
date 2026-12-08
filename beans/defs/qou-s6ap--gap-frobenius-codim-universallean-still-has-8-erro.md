@@ -1,5 +1,6 @@
 ---
 # qou-s6ap
+$schema: bean/1.0.0
 title: 'GAP: frobenius-codim-universal.lean still has 8 errors after the 100->8 repair'
 status: completed
 type: task

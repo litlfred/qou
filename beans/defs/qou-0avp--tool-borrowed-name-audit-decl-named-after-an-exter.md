@@ -1,5 +1,6 @@
 ---
 # qou-0avp
+$schema: bean/1.0.0
 title: 'TOOL: borrowed-name audit — decl named after an external theory whose statement is all local defs'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-52fu
+$schema: bean/1.0.0
 title: 'T3e: PGL(3) decoration of the knot complement (higher Teichmuller)'
 status: completed
 type: task

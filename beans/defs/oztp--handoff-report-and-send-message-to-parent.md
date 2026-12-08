@@ -1,5 +1,6 @@
 ---
 # oztp
+$schema: bean/1.0.0
 title: Handoff report and send message to parent
 status: completed
 type: task

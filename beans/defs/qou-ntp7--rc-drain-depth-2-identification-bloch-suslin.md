@@ -1,5 +1,6 @@
 ---
 # qou-ntp7
+$schema: bean/1.0.0
 title: 'RC drain: depth-2-identification-bloch-suslin (agreement)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6u92
+$schema: bean/1.0.0
 title: 'GAP: promote canonicalInstance to the default CanonicalMarkovWeightsH3 instance?'
 status: completed
 type: task

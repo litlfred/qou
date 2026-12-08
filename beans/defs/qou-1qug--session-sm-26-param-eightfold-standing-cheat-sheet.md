@@ -1,5 +1,6 @@
 ---
 # qou-1qug
+$schema: bean/1.0.0
 title: 'Session: SM 26-param + eightfold standing cheat-sheet + chapter org'
 status: completed
 type: task

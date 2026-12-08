@@ -1,5 +1,6 @@
 ---
 # qou-3l2l
+$schema: bean/1.0.0
 title: alpha_em chain (and the m_K/m_pi meson leg)
 status: todo
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-dv6g
+$schema: bean/1.0.0
 title: Remark interpreting 2604.16077v1.pdf at conj:kashaev-volume-conjecture
 status: completed
 type: task

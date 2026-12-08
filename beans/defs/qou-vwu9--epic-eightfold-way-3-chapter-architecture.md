@@ -1,5 +1,6 @@
 ---
 # qou-vwu9
+$schema: bean/1.0.0
 title: Eightfold Way 3-Chapter Architecture
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-xram
+$schema: bean/1.0.0
 title: 'hadron_knot_table producer crashes: missing scipy, then dtype=object into scipy.sparse'
 status: scrapped
 type: task

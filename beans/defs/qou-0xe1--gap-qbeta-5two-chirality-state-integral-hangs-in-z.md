@@ -1,5 +1,6 @@
 ---
 # qou-0xe1
+$schema: bean/1.0.0
 title: 'GAP: qbeta_5two_chirality_state_integral hangs in z_state_integral at G1 (pre-dates the qou-9ugp re-pin)'
 status: completed
 type: task

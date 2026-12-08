@@ -1,5 +1,6 @@
 ---
 # qou-c66b
+$schema: bean/1.0.0
 title: 'conj:im-q-physical-role: Q_beta IS an Im(q)-sensitive observable already in the framework — the conjecture''s stated obstacle is wrong'
 status: completed
 type: task

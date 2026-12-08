@@ -1,5 +1,6 @@
 ---
 # qou-im0j
+$schema: bean/1.0.0
 title: 'Issue #10237: Prove the cited results in Lean (cited-result escalation)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-94yt
+$schema: bean/1.0.0
 title: 'Magnus Omega2 option B: keep the Plancherel measure, rename and justify it'
 status: scrapped
 type: task

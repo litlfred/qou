@@ -1,5 +1,6 @@
 ---
 # qou-lvpi
+$schema: bean/1.0.0
 title: 'Classical theorems easier in QOU: relevant ones in the paper, the rest in an annex'
 status: completed
 type: task

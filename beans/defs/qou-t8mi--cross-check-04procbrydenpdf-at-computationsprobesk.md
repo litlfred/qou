@@ -1,5 +1,6 @@
 ---
 # qou-t8mi
+$schema: bean/1.0.0
 title: Cross-check 04procbryden.pdf at computations/probes/keystone_colored_sigma235_wrt.py
 status: completed
 pr: 8404

@@ -1,5 +1,6 @@
 ---
 # qou-sm2c
+$schema: bean/1.0.0
 title: folio.config.json carries a live-broken feedbackDir at the pinned platform
 status: completed
 type: bug

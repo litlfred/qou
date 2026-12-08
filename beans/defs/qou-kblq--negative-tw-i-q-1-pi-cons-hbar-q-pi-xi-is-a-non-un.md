@@ -1,5 +1,6 @@
 ---
 # qou-kblq
+$schema: bean/1.0.0
 title: 'Negative: T(w)-I = q^-1 Pi_cons + hbar_q Pi_xi is a non-unique tautology'
 status: todo
 type: task

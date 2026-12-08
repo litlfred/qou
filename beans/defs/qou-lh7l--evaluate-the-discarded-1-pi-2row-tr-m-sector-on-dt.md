@@ -1,5 +1,6 @@
 ---
 # qou-lh7l
+$schema: bean/1.0.0
 title: Evaluate the DISCARDED (1-pi_2row) tr_M sector on D/T/3He/4He -- the missing super-pairwise term
 status: completed
 type: task

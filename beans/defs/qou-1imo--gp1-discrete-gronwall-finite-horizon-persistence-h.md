@@ -1,5 +1,6 @@
 ---
 # qou-1imo
+$schema: bean/1.0.0
 title: 'GP1: discrete Gronwall + finite-horizon persistence + honest rate-wall (naive Λ~ε⁻¹ gives grade-exponential bound)'
 status: completed
 type: task

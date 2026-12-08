@@ -1,5 +1,6 @@
 ---
 # qou-ehgk
+$schema: bean/1.0.0
 title: 'DESIGN: library folder naming, Dublin Core records, and remote bib assets'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1ucq
+$schema: bean/1.0.0
 title: 'The 73x/122x tr_M contradiction is RESOLVED; the residue is six narrative chains describing a route nobody takes'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # lk05
+$schema: bean/1.0.0
 title: 'Lean drain: HeckeH3 — 11 errors, matrix simp<;>ring v4.24 drift (one-pattern fix candidate)'
 status: completed
 type: task

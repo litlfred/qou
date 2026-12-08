@@ -1,5 +1,6 @@
 ---
 # qou-bqrj
+$schema: bean/1.0.0
 title: 'RC drain: diophantine-birthday-trajectory (agreement)'
 status: in-progress
 type: task

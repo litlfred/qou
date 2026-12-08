@@ -1,5 +1,6 @@
 ---
 # qou-fita
+$schema: bean/1.0.0
 title: 'Lean: CartanContraction generic lemma (L_R w=0, dw=0 => d(i_R w)=0), sorry-free'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h4vj
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): torus-embeddable-complete (Bring''s surface)'
 status: in-progress
 type: task

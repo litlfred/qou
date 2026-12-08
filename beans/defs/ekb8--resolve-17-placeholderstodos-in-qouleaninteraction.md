@@ -1,5 +1,6 @@
 ---
 # ekb8
+$schema: bean/1.0.0
 title: 'CLOSED (misclassified): qou/lean/Interactions — 0 actionable; sole sorry is §3b conjecture fits_AME'
 status: completed
 type: task

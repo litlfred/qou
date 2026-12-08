@@ -1,5 +1,6 @@
 ---
 # qou-bvag
+$schema: bean/1.0.0
 title: float64 q0 laundered into trace_id_quantum_dimension_probe — 17 digits feeding a 50-dps probe
 status: completed
 type: task

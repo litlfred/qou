@@ -1,5 +1,6 @@
 ---
 # qou-6sts
+$schema: bean/1.0.0
 title: 'raw-float64 ratchet is RED on main again: 1 new + 1 regressed (2026-08-31)'
 status: completed
 type: bug

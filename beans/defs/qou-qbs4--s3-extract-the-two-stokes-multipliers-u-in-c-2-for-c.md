@@ -1,5 +1,6 @@
 ---
 # qou-qbs4
+$schema: bean/1.0.0
 title: 'S3: extract the two Stokes multipliers U in C^2 for C1 (RSZ-wild core; gated on S1+S2)'
 status: scrapped
 type: task

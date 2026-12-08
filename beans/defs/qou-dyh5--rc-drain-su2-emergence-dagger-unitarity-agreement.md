@@ -1,5 +1,6 @@
 ---
 # qou-dyh5
+$schema: bean/1.0.0
 title: 'RC drain: su2-emergence-dagger-unitarity (agreement unreviewed)'
 status: in-progress
 type: task

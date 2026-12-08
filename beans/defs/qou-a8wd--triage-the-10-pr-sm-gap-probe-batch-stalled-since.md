@@ -1,5 +1,6 @@
 ---
 # qou-a8wd
+$schema: bean/1.0.0
 title: Triage the 10-PR SM-gap probe batch stalled since 2026-08-02
 status: completed
 type: task

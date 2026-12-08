@@ -1,5 +1,6 @@
 ---
 # qou-wdh9
+$schema: bean/1.0.0
 title: 'GAP: the validate gate cannot RUN in a stock container — bun fails to resolve unist-util-visit-parents, so qou-mwmn and qou-mln9 are uncheckable'
 status: completed
 type: task

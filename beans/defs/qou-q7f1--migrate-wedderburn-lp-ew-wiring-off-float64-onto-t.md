@@ -1,5 +1,6 @@
 ---
 # qou-q7f1
+$schema: bean/1.0.0
 title: Migrate wedderburn_lp_ew_wiring off float64 onto the MPFR LP path (62 baselined f64 fields)
 status: completed
 type: task

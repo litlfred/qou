@@ -1,5 +1,6 @@
 ---
 # qou-br4t
+$schema: bean/1.0.0
 title: Closed-Form 4x4 Hankel/Cauchy Determinant Identity for 4-Row SU(4) q-Plancherel Normalization Z_{3A}^{(4)}(q)
 status: completed
 type: task

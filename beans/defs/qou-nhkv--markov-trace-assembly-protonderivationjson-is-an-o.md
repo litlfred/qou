@@ -1,5 +1,6 @@
 ---
 # qou-nhkv
+$schema: bean/1.0.0
 title: markov-trace-assembly-proton.derivation.json is an orphan with no live builder
 status: completed
 type: task

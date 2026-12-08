@@ -1,5 +1,6 @@
 ---
 # qou-qpge
+$schema: bean/1.0.0
 title: Add reference for Birkhoff-GeneralizedRiemannProblem-1913.pdf at content/quantum-observable-unive…
 status: completed
 type: task

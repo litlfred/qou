@@ -1,5 +1,6 @@
 ---
 # e5tn
+$schema: bean/1.0.0
 title: 'Integration: detangler watcher - cross-chapter-forward (12 items)'
 status: completed
 type: task

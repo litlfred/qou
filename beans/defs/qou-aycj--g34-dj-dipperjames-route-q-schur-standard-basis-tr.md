@@ -1,5 +1,6 @@
 ---
 # qou-aycj
+$schema: bean/1.0.0
 title: 'G3.4-DJ: Dipper–James route — q-Schur standard basis, triangularity, generation, image = commutant'
 status: todo
 type: task

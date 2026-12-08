@@ -1,5 +1,6 @@
 ---
 # qou-4lft
+$schema: bean/1.0.0
 title: 'SW-10: the root-of-unity regime — H_n(q) at q^2 = 1, where seminormal form fails'
 status: in-progress
 type: task

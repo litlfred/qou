@@ -1,5 +1,6 @@
 ---
 # qou-3quc
+$schema: bean/1.0.0
 title: 'GAP(lean): general-n Molien/fake-degree q-analogue -- concrete n<=4 proved, general blocked on #SYT + coinvariant grading'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8p1b
+$schema: bean/1.0.0
 title: 'qou-8pl1/b: find an invariant separating Klein from the other S_4-admitting genus-3 curves'
 status: completed
 type: task

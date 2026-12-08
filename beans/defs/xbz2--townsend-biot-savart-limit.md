@@ -1,5 +1,6 @@
 ---
 # xbz2
+$schema: bean/1.0.0
 title: 'Townsend Biot-Savart limit: kappa_squared_tends_to_zero'
 status: completed
 type: task

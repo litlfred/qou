@@ -1,5 +1,6 @@
 ---
 # qou-4r7y
+$schema: bean/1.0.0
 title: 'q-CLT: truncated cumulant sums converge to the log-mgf of exp(−βS_n)'
 status: todo
 type: task

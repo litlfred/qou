@@ -1,5 +1,6 @@
 ---
 # qou-6d9w
+$schema: bean/1.0.0
 title: 'raw-float64 ratchet RED on main: kappa-shell8-excess-convention + a-K-via-lp-dual-full'
 status: scrapped
 type: task

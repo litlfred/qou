@@ -1,5 +1,6 @@
 ---
 # qou-9h5f
+$schema: bean/1.0.0
 title: 'RC drain: linear-chain-bond-count (agreement unreviewed)'
 status: in-progress
 type: task

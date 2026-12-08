@@ -1,5 +1,6 @@
 ---
 # qou-f830
+$schema: bean/1.0.0
 title: 'Session: m(q0) assignment constraints — lever log-derivative law (probe + Lean)'
 status: completed
 type: epic

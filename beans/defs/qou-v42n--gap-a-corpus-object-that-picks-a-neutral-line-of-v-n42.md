@@ -1,5 +1,6 @@
 ---
 # qou-v42n
+$schema: bean/1.0.0
 title: 'GAP: a corpus object that picks a neutral line of V (derive N42)'
 status: todo
 type: task

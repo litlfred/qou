@@ -1,5 +1,6 @@
 ---
 # qou-skgn
+$schema: bean/1.0.0
 title: prop:skein-generation is a self-assuming projection — the class field IS the conclusion
 status: todo
 type: task

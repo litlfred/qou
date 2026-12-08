@@ -1,5 +1,6 @@
 ---
 # qou-s9zb
+$schema: bean/1.0.0
 title: 'Lean the q-deformed operator GMO: octet and isospin projectors of the weighted Murphy operator on the uud / uds weight blocks'
 status: completed
 type: task

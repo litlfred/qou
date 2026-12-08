@@ -1,5 +1,6 @@
 ---
 # qou-p2km
+$schema: bean/1.0.0
 title: 'SF3: N-scaling — does self-sustainment re-emerge as truncation N grows (the infinite-dim escape test)?'
 status: completed
 type: task

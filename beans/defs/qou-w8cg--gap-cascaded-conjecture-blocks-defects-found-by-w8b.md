@@ -1,5 +1,6 @@
 ---
 # qou-w8cg
+$schema: bean/1.0.0
 title: 'GAP: cascaded conjecture blocks (#8568) — defects found by W8b audit'
 status: todo
 type: task

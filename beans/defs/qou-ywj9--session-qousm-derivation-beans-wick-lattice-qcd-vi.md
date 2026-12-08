@@ -1,5 +1,6 @@
 ---
 # qou-ywj9
+$schema: bean/1.0.0
 title: 'Session: QOU→SM derivation beans — Wick / lattice-QCD / virtual particles / alpha_S / 8-fold'
 status: completed
 type: task

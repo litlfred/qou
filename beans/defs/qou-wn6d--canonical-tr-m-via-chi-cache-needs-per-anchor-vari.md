@@ -1,5 +1,6 @@
 ---
 # qou-wn6d
+$schema: bean/1.0.0
 title: 'canonical-tr-m-via-chi-cache needs per-anchor variants: one cache cannot serve a muon L1 cross-check and proton consumers'
 status: completed
 type: task

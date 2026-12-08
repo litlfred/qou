@@ -1,5 +1,6 @@
 ---
 # qou-k9fc
+$schema: bean/1.0.0
 title: Remark interpreting 2304.12545v1 (1).pdf at def:quantum-bloch-group
 status: completed
 type: task

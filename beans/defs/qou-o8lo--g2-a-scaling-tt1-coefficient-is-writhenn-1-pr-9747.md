@@ -1,5 +1,6 @@
 ---
 # qou-o8lo
+$schema: bean/1.0.0
 title: 'G2 A-scaling: T(T+1) coefficient is writhe/(N(N-1)) (PR #9747)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cj02
+$schema: bean/1.0.0
 title: "Wave C2: Bring's Surface, Surreal Standard-Part, & Dilogarithm / Bloch Bridges (16 blocks)"
 status: open
 type: task

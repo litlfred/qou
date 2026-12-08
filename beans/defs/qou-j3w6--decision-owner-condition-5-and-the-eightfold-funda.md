@@ -1,5 +1,6 @@
 ---
 # qou-j3w6
+$schema: bean/1.0.0
 title: 'DECISION (owner): condition 5 and the eightfold fundamental — keep N=2 + second object W, weaken to epimorphism, top-power Λ^N, or nothing'
 status: completed
 type: task

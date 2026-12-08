@@ -1,5 +1,6 @@
 ---
 # qou-nu01
+$schema: bean/1.0.0
 title: 'SM/Eightfold Worker Pkg 4 (Q-Gap-10): Non-Zero Neutrino Mass Lift Above Unknot Vol(0_1)=0 & Dirac vs. Majorana Framing Test'
 status: completed
 type: feature

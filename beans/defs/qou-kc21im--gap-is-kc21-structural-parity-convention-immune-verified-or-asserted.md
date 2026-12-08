@@ -1,5 +1,6 @@
 ---
 # qou-kc21im
+$schema: bean/1.0.0
 title: 'GAP: is KC21''s "structural parity is convention-immune" VERIFIED or asserted? c_3(q) is DEFINED BY the C-frame extractor'
 status: completed
 type: task

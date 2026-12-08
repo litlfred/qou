@@ -1,5 +1,6 @@
 ---
 # qou-72rd
+$schema: bean/1.0.0
 title: 'GAP: two probes label the MUON value A as proton_q0; their anchor-stability claims are 3-4 orders of magnitude off'
 status: todo
 type: task

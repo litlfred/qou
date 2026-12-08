@@ -1,5 +1,6 @@
 ---
 # qou-sib1
+$schema: bean/1.0.0
 title: 'FRONT-1: bridge RT/WRT value-map (roots of unity) to the state-integral q0 continuation'
 status: todo
 type: task

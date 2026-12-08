@@ -1,5 +1,6 @@
 ---
 # qou-xi16
+$schema: bean/1.0.0
 title: 'GAP: KS primitive wall-crossing <-> quantum pentagon link is unformalized (WallCrossing placeholder axiom)'
 status: todo
 type: task

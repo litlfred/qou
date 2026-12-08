@@ -1,5 +1,6 @@
 ---
 # qou-bgur
+$schema: bean/1.0.0
 title: 'Orbit3Braid docstring: size-3 orbit characterised by ADJACENCY, should be COMPARABILITY'
 status: completed
 type: task

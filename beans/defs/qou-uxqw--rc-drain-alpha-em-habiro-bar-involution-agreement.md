@@ -1,5 +1,6 @@
 ---
 # qou-uxqw
+$schema: bean/1.0.0
 title: 'RC drain: alpha-em-habiro-bar-involution (agreement stale)'
 status: completed
 type: task

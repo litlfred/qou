@@ -1,5 +1,6 @@
 ---
 # qou-40kk
+$schema: bean/1.0.0
 title: Przytycki and Bullock are held (15 and 3 library dirs) but unregistered in references.ts
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-em1j
+$schema: bean/1.0.0
 title: 'twwf n=3: Poincaré poly ∑_{w∈S_n} q^ℓ(w) = [n]_q! — the T_w Gram RHS'
 status: completed
 type: task

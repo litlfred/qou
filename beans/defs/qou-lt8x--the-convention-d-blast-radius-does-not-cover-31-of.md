@@ -1,5 +1,6 @@
 ---
 # qou-lt8x
+$schema: bean/1.0.0
 title: 'The convention-D blast radius does NOT cover 31 of the 43 structurally-C witnesses: read-set != write-set'
 status: completed
 type: task

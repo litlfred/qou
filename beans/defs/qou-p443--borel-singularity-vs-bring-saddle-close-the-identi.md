@@ -1,5 +1,6 @@
 ---
 # qou-p443
+$schema: bean/1.0.0
 title: 'Borel singularity vs Bring saddle: close the identification or refute it with the thimble action'
 status: completed
 type: task

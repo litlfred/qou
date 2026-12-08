@@ -1,5 +1,6 @@
 ---
 # qou-8qo6
+$schema: bean/1.0.0
 title: 'Fix agreement (vacuous): bring-spectral-sunset-selection (Bring''s surface)'
 status: todo
 type: task

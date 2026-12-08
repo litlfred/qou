@@ -1,5 +1,6 @@
 ---
 # qou-csdp
+$schema: bean/1.0.0
 title: Audit n >= 6 consumers treating G as a form on H_n rather than TL_n
 status: scrapped
 type: task

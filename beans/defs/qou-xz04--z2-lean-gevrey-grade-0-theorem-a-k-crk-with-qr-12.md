@@ -1,5 +1,6 @@
 ---
 # qou-xz04
+$schema: bean/1.0.0
 title: 'Z2: Lean — Gevrey grade-0 theorem: a_k ≤ C·r^k with q²r ≤ 1/2 ⇒ Ω_tot finite (geometric-sum closed form, sorry-free)'
 status: completed
 type: task

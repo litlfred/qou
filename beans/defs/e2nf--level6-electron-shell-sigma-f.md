@@ -1,5 +1,6 @@
 ---
 # e2nf
+$schema: bean/1.0.0
 title: Level-6 electron shell — σ_F dual, shell-closure fix, 2n² gap
 status: completed
 type: task

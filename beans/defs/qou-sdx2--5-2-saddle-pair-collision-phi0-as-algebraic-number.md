@@ -1,5 +1,6 @@
 ---
 # qou-sdx2
+$schema: bean/1.0.0
 title: '5_2 saddle-pair collision φ₀ as an algebraic number; discharge hcoll'
 status: completed
 type: task

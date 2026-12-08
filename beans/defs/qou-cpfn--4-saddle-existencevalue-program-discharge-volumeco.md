@@ -1,5 +1,6 @@
 ---
 # qou-cpfn
+$schema: bean/1.0.0
 title: '4₁ saddle EXISTENCE/VALUE program: discharge VolumeConjecture41.limit_eq_vol (Andersen–Hansen/Ohtsuki)'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # 3ly2
+$schema: bean/1.0.0
 title: 'Extract row_lt_card/rowPattern_lt_nOf to a shared module below SpechtDominanceCore + SpechtStandardBasisCore (Copilot #3427 dedup)'
 status: completed
 type: task

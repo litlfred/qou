@@ -1,5 +1,6 @@
 ---
 # qou-xyxc
+$schema: bean/1.0.0
 title: 'KZ Step 2: ribbon lemma (q−q⁻¹)·dim_q V = a−a⁻¹ from the curl identities, instantiated to dim_q V = [2]_q'
 status: completed
 type: task

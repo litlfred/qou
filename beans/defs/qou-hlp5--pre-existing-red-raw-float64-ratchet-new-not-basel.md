@@ -1,5 +1,6 @@
 ---
 # qou-hlp5
+$schema: bean/1.0.0
 title: 'Pre-existing RED: raw-float64 ratchet (new_not_baselined=4) + 2 stale q0 audit witnesses on main'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cvoq
+$schema: bean/1.0.0
 title: 'V8: the quark braid word -- the last genuinely missing carrier'
 status: completed
 type: task

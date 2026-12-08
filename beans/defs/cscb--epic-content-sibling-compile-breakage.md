@@ -1,5 +1,6 @@
 ---
 # cscb
+$schema: bean/1.0.0
 title: 'EPIC: repair content-sibling .lean standalone-compile breakage (~300+ files, ~57%)'
 status: completed
 type: epic

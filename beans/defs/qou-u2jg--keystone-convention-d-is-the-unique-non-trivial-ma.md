@@ -1,5 +1,6 @@
 ---
 # qou-u2jg
+$schema: bean/1.0.0
 title: 'KEYSTONE: convention D is the UNIQUE non-trivial Markov trace on H3 killing the antisymmetriser -- z is free at n=2, forced at n=3'
 status: completed
 type: task

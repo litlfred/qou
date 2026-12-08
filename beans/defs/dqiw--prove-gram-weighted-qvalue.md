@@ -1,5 +1,6 @@
 ---
 # dqiw
+$schema: bean/1.0.0
 title: Prove gram_weighted_qvalue
 status: completed
 type: task

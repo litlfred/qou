@@ -1,5 +1,6 @@
 ---
 # qou-9e3b
+$schema: bean/1.0.0
 title: Rivin/Farkas strong LP duality (Thm 3.2 full) — conditional on Mathlib Farkas
 status: completed
 type: task

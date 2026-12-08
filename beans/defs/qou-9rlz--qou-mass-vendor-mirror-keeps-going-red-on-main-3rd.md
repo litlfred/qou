@@ -1,5 +1,6 @@
 ---
 # qou-9rlz
+$schema: bean/1.0.0
 title: qou-mass vendor mirror keeps going red on main (3rd observation today)
 status: scrapped
 type: bug

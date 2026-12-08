@@ -1,5 +1,6 @@
 ---
 # qou-owzq
+$schema: bean/1.0.0
 title: Does the Sym2 parity exclusion survive root-of-unity truncation?
 status: completed
 type: task

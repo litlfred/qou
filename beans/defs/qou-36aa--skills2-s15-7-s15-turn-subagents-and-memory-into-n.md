@@ -1,5 +1,6 @@
 ---
 # qou-36aa
+$schema: bean/1.0.0
 title: '[SKILLS2 S15] Turn subagents and memory into nodes'
 status: todo
 type: feature

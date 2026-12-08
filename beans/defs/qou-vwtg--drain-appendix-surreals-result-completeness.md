@@ -1,5 +1,6 @@
 ---
 # qou-vwtg
+$schema: bean/1.0.0
 title: Drain appendix-surreals result-completeness (29 agreement items)
 status: in-progress
 type: epic

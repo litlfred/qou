@@ -1,5 +1,6 @@
 ---
 # qou-uazz
+$schema: bean/1.0.0
 title: 'Tropical transport: E-shift exact; perturbation lemma off the critical path'
 status: completed
 type: task

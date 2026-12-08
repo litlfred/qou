@@ -1,5 +1,6 @@
 ---
 # gwy3
+$schema: bean/1.0.0
 title: 'Consume #3407 Lk_R⁽ᵏ⁾: b₄ pn sign + sub-1/√5 per-pair magnitude (spec posted on #3407)'
 status: completed
 type: task

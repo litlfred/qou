@@ -1,5 +1,6 @@
 ---
 # qou-kp44
+$schema: bean/1.0.0
 title: 'Prove or refute: discrete vortex spectrum items 1-3 (q-Laplacian eigenvalues, intensity levels, ladder transitions)'
 status: todo
 type: task

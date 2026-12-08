@@ -1,5 +1,6 @@
 ---
 # 08a2
+$schema: bean/1.0.0
 title: 'EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)'
 status: todo
 type: epic

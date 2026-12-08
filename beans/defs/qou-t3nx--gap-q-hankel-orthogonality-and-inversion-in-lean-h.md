@@ -1,5 +1,6 @@
 ---
 # qou-t3nx
+$schema: bean/1.0.0
 title: 'GAP: q-Hankel orthogonality and inversion in Lean (Hahn-Exton, base p^2, p = 1/q0)'
 status: completed
 type: task

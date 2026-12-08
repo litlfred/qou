@@ -1,5 +1,6 @@
 ---
 # qou-x40x
+$schema: bean/1.0.0
 title: 'RC drain: habiro-tail-archimedean-action (agreement)'
 status: in-progress
 type: task

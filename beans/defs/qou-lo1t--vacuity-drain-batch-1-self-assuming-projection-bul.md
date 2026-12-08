@@ -1,5 +1,6 @@
 ---
 # qou-lo1t
+$schema: bean/1.0.0
 title: 'VACUITY drain batch 1: self-assuming-projection bulk (118 genuine remaining)'
 status: completed
 type: task

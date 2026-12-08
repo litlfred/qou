@@ -1,5 +1,6 @@
 ---
 # qou-ipnr
+$schema: bean/1.0.0
 title: Cross-check Equations_aux_q-differences.pdf at folio/quantum-observable-universe/lean/QOU/QBeta…
 status: completed
 pr: 8380

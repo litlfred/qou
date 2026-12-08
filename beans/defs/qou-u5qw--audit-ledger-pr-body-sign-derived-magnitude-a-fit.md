@@ -1,5 +1,6 @@
 ---
 # qou-u5qw
+$schema: bean/1.0.0
 title: 'Audit + ledger + PR body: sign derived, magnitude a fit, nothing wired'
 status: completed
 type: task

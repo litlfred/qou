@@ -1,5 +1,6 @@
 ---
 # qou-1knw
+$schema: bean/1.0.0
 title: 'The keystone axiom guard cannot report: exit 2 on ~104 stale/missing oleans in its own cone'
 status: completed
 type: task

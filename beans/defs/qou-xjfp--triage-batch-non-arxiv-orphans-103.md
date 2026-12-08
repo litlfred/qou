@@ -1,5 +1,6 @@
 ---
 # qou-xjfp
+$schema: bean/1.0.0
 title: 'Triage batch: non-arXiv orphans (103)'
 status: completed
 type: task

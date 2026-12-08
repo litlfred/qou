@@ -1,5 +1,6 @@
 ---
 # qou-janf
+$schema: bean/1.0.0
 title: y_lambda_at's FIRST call raises global mp.dps 40->50 via a lazy module-scope import (y_lambda_su_n:269, deliberate) — cache-served straddle since RESOLVED
 status: completed
 type: task

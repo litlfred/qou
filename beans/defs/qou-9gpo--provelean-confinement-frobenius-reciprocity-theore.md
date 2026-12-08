@@ -1,5 +1,6 @@
 ---
 # qou-9gpo
+$schema: bean/1.0.0
 title: 'PROVE(lean): confinement_frobenius_reciprocity — theorem confinement_frobenius_reciprocity [ctx : ConfinementFrobeniusReciprocityContext] : [cited bertsimas1997,manuscript]'
 status: todo
 type: task

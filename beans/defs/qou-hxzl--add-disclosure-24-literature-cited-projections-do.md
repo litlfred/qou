@@ -1,5 +1,6 @@
 ---
 # qou-hxzl
+$schema: bean/1.0.0
 title: Add disclosure — 24 literature-cited projections (do NOT bulk-convert to axioms)
 status: completed
 type: task

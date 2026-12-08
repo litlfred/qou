@@ -1,5 +1,6 @@
 ---
 # qou-2r42
+$schema: bean/1.0.0
 title: 'witness provenance COMPLETENESS audit: 55 missing engine/scriptFile/commitSha, and it is in no gate array'
 status: scrapped
 type: task

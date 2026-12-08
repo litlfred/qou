@@ -1,5 +1,6 @@
 ---
 # qou-kpx7
+$schema: bean/1.0.0
 title: 'content-scaling-correspondence: re-word to the JM-eigenvalue statement and demote the scaling table to a remark (options 1+2 of PR #6600)'
 status: completed
 type: task

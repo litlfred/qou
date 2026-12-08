@@ -1,5 +1,6 @@
 ---
 # qou-tw10
+$schema: bean/1.0.0
 title: Fix qu-to-qou exists-stub (∃ q, True) narrated in prose; state faithful proposition or demote
 status: completed
 type: task

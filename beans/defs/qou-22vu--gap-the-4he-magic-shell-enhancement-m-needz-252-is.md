@@ -1,5 +1,6 @@
 ---
 # qou-22vu
+$schema: bean/1.0.0
 title: 'GAP: the 4He magic-shell enhancement M_need/z ~ 2.52 is not derivable-and-checkable -- only one magic point exists'
 status: completed
 type: task

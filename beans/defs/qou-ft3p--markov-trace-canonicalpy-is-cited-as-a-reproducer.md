@@ -1,5 +1,6 @@
 ---
 # qou-ft3p
+$schema: bean/1.0.0
 title: markov_trace_canonical.py is cited as a reproducer but emits no witness
 status: completed
 type: task

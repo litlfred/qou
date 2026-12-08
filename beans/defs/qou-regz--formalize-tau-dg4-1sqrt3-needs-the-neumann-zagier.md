@@ -1,5 +1,6 @@
 ---
 # qou-regz
+$schema: bean/1.0.0
 title: 'Formalize tau_DG(4_1)=sqrt(3): needs the Neumann-Zagier gluing-equation determinant in Lean'
 status: todo
 type: task

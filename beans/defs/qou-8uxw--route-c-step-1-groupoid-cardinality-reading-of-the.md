@@ -1,5 +1,6 @@
 ---
 # qou-8uxw
+$schema: bean/1.0.0
 title: 'Route C step 1: groupoid-cardinality reading of the q=1 component-count cross term (Baez–Hoffnung–Walker)'
 status: todo
 type: task

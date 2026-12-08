@@ -1,5 +1,6 @@
 ---
 # qou-88l5
+$schema: bean/1.0.0
 title: 'Fix agreement (vacuous): mi-sw-abelianisation (Bring''s surface)'
 status: todo
 type: task

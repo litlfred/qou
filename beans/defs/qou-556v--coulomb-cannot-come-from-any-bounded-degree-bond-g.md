@@ -1,5 +1,6 @@
 ---
 # qou-556v
+$schema: bean/1.0.0
 title: Coulomb cannot come from ANY bounded-degree bond graph — the chain result is the handshake lemma
 status: completed
 type: task

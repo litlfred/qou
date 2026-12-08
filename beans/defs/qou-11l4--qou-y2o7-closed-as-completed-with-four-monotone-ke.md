@@ -1,5 +1,6 @@
 ---
 # qou-11l4
+$schema: bean/1.0.0
 title: 'qou-y2o7 closed as completed with four monotone-kernel consumers unlisted: four qbeta probes are locked to the grouped ordering and its blast radius never named them'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ba73
+$schema: bean/1.0.0
 title: 'Step-2 A: HeckeMonodromy §3b conjecture class for the stipulated curvature'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ns02
+$schema: bean/1.0.0
 title: 'Witness integrity: 1 unparseable, 1 non-object root, 2 anchor-without-value'
 status: completed
 type: task

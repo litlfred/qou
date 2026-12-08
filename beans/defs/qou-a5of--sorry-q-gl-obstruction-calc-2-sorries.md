@@ -1,5 +1,6 @@
 ---
 # qou-a5of
+$schema: bean/1.0.0
 title: 'Sorry: q_gl_obstruction_calc (2 sorries)'
 status: scrapped
 type: task

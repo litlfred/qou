@@ -1,5 +1,6 @@
 ---
 # qou-oqry
+$schema: bean/1.0.0
 title: 'RC drain: u1-equivariant-reduction (agreement stale)'
 status: in-progress
 type: task

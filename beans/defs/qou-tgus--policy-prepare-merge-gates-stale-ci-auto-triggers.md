@@ -1,5 +1,6 @@
 ---
 # qou-tgus
+$schema: bean/1.0.0
 title: 'Policy: /prepare-merge gates stale — CI auto-triggers disabled + Gemini sunset; update AGENTS.md rule 10'
 status: scrapped
 type: task

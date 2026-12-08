@@ -1,5 +1,6 @@
 ---
 # qou-yzp7
+$schema: bean/1.0.0
 title: 'Fluid dynamics chapter: tone down Navier-Stokes framing to a q-deformed model and scrub remaining Millennium/blowup-guarantee over-claims'
 status: completed
 type: task

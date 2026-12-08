@@ -1,5 +1,6 @@
 ---
 # qou-o29t
+$schema: bean/1.0.0
 title: 'PROVE(lean): covariance_kernel_conjecture — theorem covariance_kernel_conjecture (k : ℕ) : kernelValue k ≤ 0  [cited manuscript]'
 status: scrapped
 type: task

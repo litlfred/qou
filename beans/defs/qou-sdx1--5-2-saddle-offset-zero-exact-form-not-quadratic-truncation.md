@@ -1,5 +1,6 @@
 ---
 # qou-sdx1
+$schema: bean/1.0.0
 title: '5_2 saddle-offset zero: exact form, not the quadratic truncation root'
 status: completed
 type: task

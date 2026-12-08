@@ -1,5 +1,6 @@
 ---
 # qou-pdff
+$schema: bean/1.0.0
 title: 'Fix Paper PDF latexmk Errors on quantum-observable-universe (errors=20 -> 0) and visualizer (errors=1 -> 0)'
 status: completed
 type: bug

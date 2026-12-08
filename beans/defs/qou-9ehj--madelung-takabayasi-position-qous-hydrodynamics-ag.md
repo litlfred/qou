@@ -1,5 +1,6 @@
 ---
 # qou-9ehj
+$schema: bean/1.0.0
 title: 'Madelung-Takabayasi: position QOU''s hydrodynamics against Takabayasi''s spin/vorticity extension'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-t3qi
+$schema: bean/1.0.0
 title: Critique external AI discussion (3-DOF photon, su(2) triad, 1+I reading)
 status: completed
 type: task

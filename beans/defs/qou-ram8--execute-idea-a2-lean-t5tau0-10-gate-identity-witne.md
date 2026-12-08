@@ -1,5 +1,6 @@
 ---
 # qou-ram8
+$schema: bean/1.0.0
 title: 'Execute idea A2: Lean t5(tau0)=-10 gate identity + witness'
 status: completed
 type: task

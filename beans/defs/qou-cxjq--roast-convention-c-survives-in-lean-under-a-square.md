@@ -1,5 +1,6 @@
 ---
 # qou-cxjq
+$schema: bean/1.0.0
 title: 'ROAST: convention C survives in Lean under a square-root variable — the 2026-08-10 all-clear is false'
 status: completed
 type: task

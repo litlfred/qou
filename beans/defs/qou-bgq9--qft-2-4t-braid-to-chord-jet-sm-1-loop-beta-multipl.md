@@ -1,5 +1,6 @@
 ---
 # qou-bgq9
+$schema: bean/1.0.0
 title: 'QFT-2 (math): 4T relations and the braid-to-chord-diagram jet (Drinfeld–Kohno / Kontsevich)'
 status: completed
 type: task

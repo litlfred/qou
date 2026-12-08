@@ -1,5 +1,6 @@
 ---
 # qou-0nr6
+$schema: bean/1.0.0
 title: 'GAP: Radó triangulation of X/G with branch values as vertices (yslf step 1)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bffz
+$schema: bean/1.0.0
 title: 'Targeted rank-5 facts — ONLY on concrete consumer demand (no full iso; see rank-4 cost analysis in PR #4114 discussion)'
 status: completed
 type: task

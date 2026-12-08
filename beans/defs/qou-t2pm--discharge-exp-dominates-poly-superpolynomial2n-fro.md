@@ -1,5 +1,6 @@
 ---
 # qou-t2pm
+$schema: bean/1.0.0
 title: 'Discharge exp_dominates_poly: SuperPolynomial(2^n) from Mathlib analysis (isLittleO_pow_const_const_pow_of_one_lt) — makes qou_physical_intractability self-contained. Standard fact, small'
 status: completed
 type: task

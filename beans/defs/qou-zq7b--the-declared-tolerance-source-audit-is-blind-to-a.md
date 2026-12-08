@@ -1,5 +1,6 @@
 ---
 # qou-zq7b
+$schema: bean/1.0.0
 title: The declared-tolerance source audit is blind to a tolerance passed as a VARIABLE
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ev2b
+$schema: bean/1.0.0
 title: 'GAP: compound_shift_nf is convention C while both sources it claims to match are D — migration moves TR_M by 22.7-50.6%'
 status: completed
 type: task

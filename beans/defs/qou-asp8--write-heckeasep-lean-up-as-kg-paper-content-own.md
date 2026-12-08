@@ -1,5 +1,6 @@
 ---
 # qou-asp8
+$schema: bean/1.0.0
 title: 'Write HeckeASEP Lean up as KG paper content (owner ruling 2026-11-28), after qou-asp1'
 status: todo
 type: task

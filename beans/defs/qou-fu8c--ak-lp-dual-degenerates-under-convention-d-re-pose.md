@@ -1,5 +1,6 @@
 ---
 # qou-fu8c
+$schema: bean/1.0.0
 title: aK LP dual degenerates under convention D — re-pose on the two-row quotient
 status: completed
 type: task

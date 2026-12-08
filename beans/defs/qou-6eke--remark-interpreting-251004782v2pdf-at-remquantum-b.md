@@ -1,5 +1,6 @@
 ---
 # qou-6eke
+$schema: bean/1.0.0
 title: Remark interpreting 2510.04782v2.pdf at rem:quantum-bloch-group-framework-connection
 status: completed
 pr: 8305

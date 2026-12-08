@@ -1,5 +1,6 @@
 ---
 # qou-egxs
+$schema: bean/1.0.0
 title: Fix 8 narrative-proof links (proof exists, provable not linked)
 status: in-progress
 type: task

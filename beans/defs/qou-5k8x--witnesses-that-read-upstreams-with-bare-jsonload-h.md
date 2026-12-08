@@ -1,5 +1,6 @@
 ---
 # qou-5k8x
+$schema: bean/1.0.0
 title: witnesses that read upstreams with bare json.load have no drift edge — and pad float64 to 50 digits
 status: completed
 pr: 8186

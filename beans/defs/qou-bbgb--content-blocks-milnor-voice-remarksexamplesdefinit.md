@@ -1,5 +1,6 @@
 ---
 # qou-bbgb
+$schema: bean/1.0.0
 title: 'Content blocks (Milnor voice): remarks/examples/definitions covering HH, HKR, distinguished triangles, ch, K_0, categorical trace = Markov trace, S^1, FM, Orlov, DG/Cech-de Rham'
 status: todo
 type: task

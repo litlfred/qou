@@ -1,5 +1,6 @@
 ---
 # qou-fx71
+$schema: bean/1.0.0
 title: 'DEFECT: q-usage-audit.ts ignores its path argument and rewrites all 3573 sidecars'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-vgat
+$schema: bean/1.0.0
 title: 'The vacuity audit could not see the carriers most likely to be defective — gate + 3 compounding defects'
 status: completed
 type: task

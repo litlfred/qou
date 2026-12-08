@@ -1,5 +1,6 @@
 ---
 # qou-ix74
+$schema: bean/1.0.0
 title: 'W-squared table-wiring: replace s² by the derived W(q) in the half-life predictions and measure the heavy-nucleus residual — and the two trace engines disagree on the word'
 status: completed
 type: task

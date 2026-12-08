@@ -1,5 +1,6 @@
 ---
 # qou-w9s3
+$schema: bean/1.0.0
 title: 'Unrun audit: witness_provenance_audit (top-level) works, is wired nowhere, and finds 7 real defects'
 status: scrapped
 type: task

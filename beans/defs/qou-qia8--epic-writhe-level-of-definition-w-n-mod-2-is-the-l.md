@@ -1,5 +1,6 @@
 ---
 # qou-qia8
+$schema: bean/1.0.0
 title: 'EPIC: writhe level-of-definition -- (w-n) mod 2 is the link-level shadow'
 status: completed
 type: task

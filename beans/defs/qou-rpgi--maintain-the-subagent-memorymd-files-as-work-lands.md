@@ -1,5 +1,6 @@
 ---
 # qou-rpgi
+$schema: bean/1.0.0
 title: Maintain the subagent MEMORY.md files as work lands
 status: todo
 type: task

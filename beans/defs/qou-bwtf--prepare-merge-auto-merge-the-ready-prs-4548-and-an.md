@@ -1,5 +1,6 @@
 ---
 # qou-bwtf
+$schema: bean/1.0.0
 title: 'prepare-merge-auto + merge the ready PRs (#4548 and any other ready)'
 status: completed
 type: task

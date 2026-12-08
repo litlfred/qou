@@ -1,5 +1,6 @@
 ---
 # qou-zkkv
+$schema: bean/1.0.0
 title: Remark interpreting [habiro2000] at folio/quantum-observable-universe/lean/QOU/Knot/BorromeanVo…
 status: completed
 type: task

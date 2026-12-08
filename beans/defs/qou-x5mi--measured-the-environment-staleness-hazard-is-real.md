@@ -1,5 +1,6 @@
 ---
 # qou-x5mi
+$schema: bean/1.0.0
 title: 'MEASURED: the environment staleness hazard is REAL here — 4 producers do not reproduce in this container'
 status: todo
 type: task

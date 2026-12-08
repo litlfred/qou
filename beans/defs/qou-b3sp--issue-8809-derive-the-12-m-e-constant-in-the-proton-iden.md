@@ -1,5 +1,6 @@
 ---
 # qou-b3sp
+$schema: bean/1.0.0
 title: 'Issue #8809: Derive the −12 m_e constant in the proton identity'
 status: todo
 type: task

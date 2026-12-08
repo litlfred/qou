@@ -1,5 +1,6 @@
 ---
 # qou-r0dn
+$schema: bean/1.0.0
 title: Vol(6_2) literal disagrees with census in m_tau_knot_prediction.py
 status: completed
 type: task

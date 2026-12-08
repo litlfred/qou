@@ -1,5 +1,6 @@
 ---
 # qou-9w1u
+$schema: bean/1.0.0
 title: 'Formalize-first: state the per-loop measure invariant that BOTH L=1 and L=2 terms must satisfy'
 status: todo
 type: task

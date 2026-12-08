@@ -1,5 +1,6 @@
 ---
 # qou-khue
+$schema: bean/1.0.0
 title: m_n prediction moved 501 ppb in a drain commit on 2026-08-24, invisible because the canonical table had dropped its p/n rows
 status: completed
 type: bug

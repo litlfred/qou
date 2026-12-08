@@ -1,5 +1,6 @@
 ---
 # qou-cvu9
+$schema: bean/1.0.0
 title: 'Prior-Art Consolidated DOI-Verified Package: Ch.1 CQM/DHR, Ch.2 O_q(SU(2)) Geometry, & Remaining qou-tt2u Bibs (Owner OK Before PR)'
 status: completed
 type: task

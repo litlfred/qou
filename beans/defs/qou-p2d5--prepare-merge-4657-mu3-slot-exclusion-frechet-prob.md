@@ -1,5 +1,6 @@
 ---
 # qou-p2d5
+$schema: bean/1.0.0
 title: 'prepare-merge #4657 (mu3 slot exclusion + Frechet probe)'
 status: todo
 type: task

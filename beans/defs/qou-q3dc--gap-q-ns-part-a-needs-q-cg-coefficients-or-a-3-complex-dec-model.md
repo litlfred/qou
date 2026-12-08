@@ -1,5 +1,6 @@
 ---
 # qou-q3dc
+$schema: bean/1.0.0
 title: 'GAP: q-NS Part A needs the q-Clebsch-Gordan triad coefficients or a 3-complex DEC model'
 status: todo
 type: task

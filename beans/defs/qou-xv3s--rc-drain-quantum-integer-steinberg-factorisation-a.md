@@ -1,5 +1,6 @@
 ---
 # qou-xv3s
+$schema: bean/1.0.0
 title: 'RC drain: quantum-integer-steinberg-factorisation (agreement unreviewed)'
 status: completed
 type: task

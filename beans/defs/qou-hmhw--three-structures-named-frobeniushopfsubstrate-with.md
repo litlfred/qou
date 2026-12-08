@@ -1,5 +1,6 @@
 ---
 # qou-hmhw
+$schema: bean/1.0.0
 title: Three structures named FrobeniusHopfSubstrate with different field sets -- the markovZ overload defect again
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-mass
+$schema: bean/1.0.0
 title: atom-mass-full-hecke published table carries convention-C numbers; two derived columns have no producer
 status: scrapped
 type: task

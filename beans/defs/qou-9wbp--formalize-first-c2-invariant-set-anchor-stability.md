@@ -1,5 +1,6 @@
 ---
 # qou-9wbp
+$schema: bean/1.0.0
 title: 'Formalize-first: c2 invariant set (anchor-stability, parity, sign) before any construction'
 status: completed
 type: task

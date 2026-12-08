@@ -1,5 +1,6 @@
 ---
 # qou-4tui
+$schema: bean/1.0.0
 title: Pass the 50-digit q into the branching route; the D row is 16 digits, not 50
 status: completed
 type: task

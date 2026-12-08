@@ -1,5 +1,6 @@
 ---
 # qou-1tne
+$schema: bean/1.0.0
 title: Wire B_{n+2} macroscopic recurrence into canonical_mass.py
 status: scrapped
 type: task

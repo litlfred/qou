@@ -1,5 +1,6 @@
 ---
 # qou-hkaq
+$schema: bean/1.0.0
 title: Cite [jing-liu-2021] at prop:q-hecke-seminormal-character-closure
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-si72
+$schema: bean/1.0.0
 title: 'Meta: why did vacuity/one-voice QA miss the ∃q,True stub + axiomatization status-leaks'
 status: todo
 type: task

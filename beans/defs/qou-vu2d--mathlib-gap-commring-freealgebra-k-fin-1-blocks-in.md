@@ -1,5 +1,6 @@
 ---
 # qou-vu2d
+$schema: bean/1.0.0
 title: 'Mathlib gap: CommRing (FreeAlgebra K (Fin 1)) — blocks inverting the rank-1 Iwahori-Hecke comparison map'
 status: scrapped
 type: task

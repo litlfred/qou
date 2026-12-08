@@ -1,5 +1,6 @@
 ---
 # qou-feso
+$schema: bean/1.0.0
 title: 'S7 (home: folio-assistant-sci) Move PDF generation tooling and reusable styling to sci'
 status: in-progress
 type: feature

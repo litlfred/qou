@@ -1,5 +1,6 @@
 ---
 # qou-6kjt
+$schema: bean/1.0.0
 title: 'IDLE-PR TRIAGE: the 13 idle PRs (2026-08-31 to 09-05) the shallow clone could not merge-test — deepen, measure cleanliness, classify merge-ready vs needs-work'
 status: completed
 type: task

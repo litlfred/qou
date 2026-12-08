@@ -1,5 +1,6 @@
 ---
 # qou-aw45
+$schema: bean/1.0.0
 title: 'Settle conj:n-v-tower-depth-ninety: Brane-tower depth from $m_e$ to $v$ equals $90$'
 status: todo
 type: task

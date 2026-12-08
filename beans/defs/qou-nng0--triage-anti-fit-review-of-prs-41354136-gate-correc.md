@@ -1,5 +1,6 @@
 ---
 # qou-nng0
+$schema: bean/1.0.0
 title: 'Triage: anti-fit review of PRs #4135/#4136 (gate-correction multipliers wired to AME)'
 status: completed
 type: task

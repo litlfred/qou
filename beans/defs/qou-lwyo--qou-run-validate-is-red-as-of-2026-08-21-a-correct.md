@@ -1,5 +1,6 @@
 ---
 # qou-lwyo
+$schema: bean/1.0.0
 title: 'QOU run-validate is RED as of 2026-08-21: a correct de-laundering deleted a definition''s Lean sibling, and lake build cannot see it'
 status: completed
 type: task

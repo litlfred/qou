@@ -1,5 +1,6 @@
 ---
 # ldh7
+$schema: bean/1.0.0
 title: Survey corpus state of 4 Step-9b sub-gaps (residual, alpha_k, many-body, brane-tower)
 status: completed
 type: task

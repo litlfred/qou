@@ -1,5 +1,6 @@
 ---
 # qou-h5aw
+$schema: bean/1.0.0
 title: Project Yekutieli B3 Action onto the Local (2,1) Bond
 status: todo
 type: task

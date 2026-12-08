@@ -1,5 +1,6 @@
 ---
 # 8we6
+$schema: bean/1.0.0
 title: 'u-rung tie decision: genuine c4 rungs — H4 Hoefsmit build for c4^even + c4^odd beyond CAL-anchor (Casoratian W3 sign test)'
 status: completed
 pr: 8191

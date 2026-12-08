@@ -1,5 +1,6 @@
 ---
 # qou-4wl1
+$schema: bean/1.0.0
 title: 'A3 (leg 2): bound remainder |R|<|g''(0)| via mixed-cumulant (Sniady genus) scaling'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wf22
+$schema: bean/1.0.0
 title: 'R4: reframe levi_growth_trichotomy + dss_escapes_nrs to ''in a QOU'''
 status: completed
 type: task

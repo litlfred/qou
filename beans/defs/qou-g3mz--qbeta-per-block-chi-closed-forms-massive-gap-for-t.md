@@ -1,5 +1,6 @@
 ---
 # qou-g3mz
+$schema: bean/1.0.0
 title: 'qbeta-per-block-chi-closed-forms: Massive gap for Taylor expansion of delta_tau_M_surrogate'
 status: scrapped
 type: task

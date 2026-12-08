@@ -1,5 +1,6 @@
 ---
 # qou-dci2
+$schema: bean/1.0.0
 title: 'RC drain: q-syracuse-lift (agreement)'
 status: in-progress
 type: task

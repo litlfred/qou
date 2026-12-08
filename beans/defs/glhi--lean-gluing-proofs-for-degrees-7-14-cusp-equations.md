@@ -1,5 +1,6 @@
 ---
 # glhi
+$schema: bean/1.0.0
 title: 'Lean gluing proofs: degrees 7–14, cusp equations, and wiring to SatisfiesEdgeEquations'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-kl39
+$schema: bean/1.0.0
 title: 'GAP: lepton number has no state->L map, so Y = B - L cannot be assembled'
 status: completed
 type: task

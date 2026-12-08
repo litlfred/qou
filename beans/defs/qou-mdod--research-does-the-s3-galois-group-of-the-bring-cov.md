@@ -1,5 +1,6 @@
 ---
 # qou-mdod
+$schema: bean/1.0.0
 title: 'Research: does the S3 Galois group of the Bring cover realise W(SU(3)) inside the G2 colour stabilizer?'
 status: todo
 type: task

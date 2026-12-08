@@ -1,5 +1,6 @@
 ---
 # qou-zsg6
+$schema: bean/1.0.0
 title: 'Sorry: QGevreyOrder cauchyEnvelope'
 status: completed
 type: task

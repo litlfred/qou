@@ -1,5 +1,6 @@
 ---
 # qou-0tiw
+$schema: bean/1.0.0
 title: 'GAP: RankOneGaugeData fund_dim_two constrains nothing -- circular with SpinDecomposition'
 status: todo
 pr: 8209

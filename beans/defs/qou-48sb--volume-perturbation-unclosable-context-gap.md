@@ -1,5 +1,6 @@
 ---
 # qou-48sb
+$schema: bean/1.0.0
 title: 'volume_perturbation: unclosable context gap'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # fwr3
+$schema: bean/1.0.0
 title: '40 forward-ref defects are adjacent-block transpositions'
 status: completed
 type: task

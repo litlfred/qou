@@ -1,5 +1,6 @@
 ---
 # qou-qro1
+$schema: bean/1.0.0
 title: 'Orbit-count API for permutations: the additive core, and the one classical lemma Mathlib lacks'
 status: completed
 type: task

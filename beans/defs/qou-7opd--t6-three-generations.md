@@ -1,5 +1,6 @@
 ---
 # qou-7opd
+$schema: bean/1.0.0
 title: 'T6: three generations'
 status: todo
 pr: 8209

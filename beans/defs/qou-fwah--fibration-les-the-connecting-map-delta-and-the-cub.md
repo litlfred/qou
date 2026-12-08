@@ -1,5 +1,6 @@
 ---
 # qou-fwah
+$schema: bean/1.0.0
 title: 'Fibration LES: the connecting map delta, and the cube-pair bridge'
 status: completed
 type: task

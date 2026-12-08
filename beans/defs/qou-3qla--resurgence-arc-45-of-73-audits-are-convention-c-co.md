@@ -1,5 +1,6 @@
 ---
 # qou-3qla
+$schema: bean/1.0.0
 title: 'Resurgence arc: 45 of 73 audits are convention-C-conditional and none says so; the Borel singularity and the Bring saddle are never connected'
 status: todo
 type: task

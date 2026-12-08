@@ -1,5 +1,6 @@
 ---
 # qou-ds4k
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): colour-ratio-mobius-matrix (Bring''s surface)'
 status: in-progress
 type: task

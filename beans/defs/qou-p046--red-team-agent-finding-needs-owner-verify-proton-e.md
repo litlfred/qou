@@ -1,5 +1,6 @@
 ---
 # qou-p046
+$schema: bean/1.0.0
 title: 'RED-TEAM (agent finding, needs owner verify): proton_electron_ratio is false-as-stated + convention-C legacy + Lean/md desync'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8p1j
+$schema: bean/1.0.0
 title: 'qou-8p1x/j: is there a STRUCTURAL reason the colour sector is characteristic 2?'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-mlib
+$schema: bean/1.0.0
 title: 'Lean KG Stage 2: Mathlib4 Best-Practices Audit (`#lint`, Naming, Minimal Imports, §7c Generality) & Present Subgraph Refactor Options'
 status: completed
 type: task

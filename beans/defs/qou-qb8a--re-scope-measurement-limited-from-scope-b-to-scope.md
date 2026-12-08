@@ -1,5 +1,6 @@
 ---
 # qou-qb8a
+$schema: bean/1.0.0
 title: 'Re-scope "measurement-limited => not framework-closable" from scope-(b) to scope-(a)'
 status: completed
 type: task

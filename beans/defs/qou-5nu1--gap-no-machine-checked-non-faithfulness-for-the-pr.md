@@ -1,5 +1,6 @@
 ---
 # qou-5nu1
+$schema: bean/1.0.0
 title: 'GAP: no machine-checked non-faithfulness for the PRESENTED tower trace (~10-line wire via towerToColimit) + 3 stale claims in HeckeTowerWitness docstring'
 status: completed
 type: task

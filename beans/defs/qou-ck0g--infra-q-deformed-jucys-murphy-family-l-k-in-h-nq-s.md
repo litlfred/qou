@@ -1,5 +1,6 @@
 ---
 # qou-ck0g
+$schema: bean/1.0.0
 title: 'INFRA: q-deformed Jucys-Murphy family L_k in H_n(q) + seminormal eigenvalues'
 status: completed
 type: task

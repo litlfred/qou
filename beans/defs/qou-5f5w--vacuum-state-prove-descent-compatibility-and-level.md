@@ -1,5 +1,6 @@
 ---
 # qou-5f5w
+$schema: bean/1.0.0
 title: 'vacuum-state: prove descent compatibility and level-wise fixed-subalgebra rank'
 status: todo
 type: task

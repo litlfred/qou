@@ -1,5 +1,6 @@
 ---
 # qou-idmb
+$schema: bean/1.0.0
 title: Euler zeta(2,1)=zeta(3)
 status: completed
 type: task

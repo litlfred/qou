@@ -1,5 +1,6 @@
 ---
 # qou-ap3d
+$schema: bean/1.0.0
 title: 'RESULT: log Z(3A) is an entropy -- it needs a temperature and the framework has none'
 status: completed
 type: task

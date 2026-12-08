@@ -1,5 +1,6 @@
 ---
 # qou-93fi
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:SpectralNormalForm — noncomputable instance : SpectralNormalForm  [cited manuscript]'
 status: scrapped
 type: task

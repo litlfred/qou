@@ -1,5 +1,6 @@
 ---
 # qou-moy6
+$schema: bean/1.0.0
 title: 'R2: deformed higher-loop invariants of 4₁ (DG shape-functions) at substrate meridian — κ_k u-dependence'
 status: completed
 type: task

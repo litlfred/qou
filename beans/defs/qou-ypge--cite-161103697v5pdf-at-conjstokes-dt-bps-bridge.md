@@ -1,5 +1,6 @@
 ---
 # qou-ypge
+$schema: bean/1.0.0
 title: Cite 1611.03697v5.pdf at conj:stokes-dt-bps-bridge
 status: completed
 type: task

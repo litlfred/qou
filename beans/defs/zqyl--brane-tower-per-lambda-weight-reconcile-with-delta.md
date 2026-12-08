@@ -1,5 +1,6 @@
 ---
 # zqyl
+$schema: bean/1.0.0
 title: 'Brane-tower per-lambda weight: reconcile with Delta_lambda residual + magic-A'
 status: completed
 type: task

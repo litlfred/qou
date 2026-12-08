@@ -1,5 +1,6 @@
 ---
 # qou-ag9p
+$schema: bean/1.0.0
 title: sublemma_2_1_h12_he4_phase25 verifies 0 of 0 and reports success — its Path A cache key has never existed
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-zsw6
+$schema: bean/1.0.0
 title: Cross-check [oeis-A006752] at qou:QOU.Interactions.WedderburnMassFormula.catalan_G
 status: completed
 type: task

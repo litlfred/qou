@@ -1,5 +1,6 @@
 ---
 # qou-jbd5
+$schema: bean/1.0.0
 title: 'Brick 4: Part A uniform Tauberian convergence (1-q)logPhi_n(x;q) -> Li2(x) via hasSum_pow_div_log'
 status: completed
 type: task

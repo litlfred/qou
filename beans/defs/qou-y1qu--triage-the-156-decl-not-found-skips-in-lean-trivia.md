@@ -1,5 +1,6 @@
 ---
 # qou-y1qu
+$schema: bean/1.0.0
 title: Triage the 156 decl-not-found skips in lean-triviality.json
 status: completed
 type: task

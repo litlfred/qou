@@ -1,5 +1,6 @@
 ---
 # qou-eupd
+$schema: bean/1.0.0
 title: 'Audit: compute-axis opportunities (speed/accuracy via Borel-Pade/resurgence)'
 status: completed
 type: task

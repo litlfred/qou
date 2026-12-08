@@ -1,5 +1,6 @@
 ---
 # qou-6x46
+$schema: bean/1.0.0
 title: 'GAP: IsOhtsukiShape is not proved inhabited -- the 5_2 chain has no shape witness'
 status: completed
 type: task

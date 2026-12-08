@@ -1,5 +1,6 @@
 ---
 # qou-i2q5
+$schema: bean/1.0.0
 title: 13 references to computations/_deprecated/hecke_core_legacy.py — a path that never existed, from a split blocked on owner OK since 2026-05-24
 status: completed
 type: task

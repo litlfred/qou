@@ -1,5 +1,6 @@
 ---
 # qou-fp5t
+$schema: bean/1.0.0
 title: 'Result-completeness drain: eightfold-way (13 items)'
 status: completed
 type: task

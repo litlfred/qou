@@ -1,5 +1,6 @@
 ---
 # qou-cweq
+$schema: bean/1.0.0
 title: derivation_chain.Q_0 is proton-pinned but c-q-q0 target is muon (11.5ppb, derivation-chain audit FAIL)
 status: todo
 type: task

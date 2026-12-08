@@ -1,5 +1,6 @@
 ---
 # qou-0xmm
+$schema: bean/1.0.0
 title: 'Descartes knot eigenbasis: all_summands_detected discards the summand index'
 status: scrapped
 type: task

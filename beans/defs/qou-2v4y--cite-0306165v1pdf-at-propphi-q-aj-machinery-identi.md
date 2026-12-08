@@ -1,5 +1,6 @@
 ---
 # qou-2v4y
+$schema: bean/1.0.0
 title: Cite 0306165v1.pdf at prop:phi-q-aj-machinery-identification
 status: completed
 type: task

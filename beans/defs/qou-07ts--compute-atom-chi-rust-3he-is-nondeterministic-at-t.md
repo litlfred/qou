@@ -1,5 +1,6 @@
 ---
 # qou-07ts
+$schema: bean/1.0.0
 title: 'compute_atom_chi_rust 3He is nondeterministic at the 50th digit: 4 distinct outputs in 8 runs'
 status: completed
 type: task

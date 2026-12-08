@@ -1,5 +1,6 @@
 ---
 # qou-svnb
+$schema: bean/1.0.0
 title: 'F4 option-2: prove abstract cyclic_iff_gram_symm reduction; refactor trM_cyclic into proved-reduction + scoped Gram residual'
 status: todo
 type: task

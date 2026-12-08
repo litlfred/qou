@@ -1,5 +1,6 @@
 ---
 # qou-yx6b
+$schema: bean/1.0.0
 title: 'Session: use session insights to close mass/binding gaps'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-0e1t
+$schema: bean/1.0.0
 title: 'Six computations/ scripts cannot run standalone: import _path_bridge precedes the sys.path bootstrap that resolves it'
 status: completed
 type: task

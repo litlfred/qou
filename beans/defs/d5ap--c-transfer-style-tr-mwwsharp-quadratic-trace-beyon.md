@@ -1,5 +1,6 @@
 ---
 # d5ap
+$schema: bean/1.0.0
 title: 'C: transfer-style tr_M(W.Wsharp) — quadratic trace beyond n=12'
 status: completed
 type: task

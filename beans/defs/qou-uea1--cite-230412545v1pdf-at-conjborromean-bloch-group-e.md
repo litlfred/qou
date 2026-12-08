@@ -1,5 +1,6 @@
 ---
 # qou-uea1
+$schema: bean/1.0.0
 title: Cite 2304.12545v1.pdf at conj:borromean-bloch-group-element
 status: completed
 type: task

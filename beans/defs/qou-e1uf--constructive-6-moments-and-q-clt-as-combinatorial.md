@@ -1,5 +1,6 @@
 ---
 # qou-e1uf
+$schema: bean/1.0.0
 title: 'Constructive 6: moments and q-CLT as combinatorial identities'
 status: todo
 type: task

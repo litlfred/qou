@@ -1,5 +1,6 @@
 ---
 # bzry
+$schema: bean/1.0.0
 title: Counit/canonical-integral Δ_λ binding — vortex sign + He4 systematics
 status: completed
 type: epic

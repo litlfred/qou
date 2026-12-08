@@ -1,5 +1,6 @@
 ---
 # qou-fq0f
+$schema: bean/1.0.0
 title: 'Convention D is Wenzl level r=2 exactly: the row cap the closure block argues against'
 status: todo
 type: task

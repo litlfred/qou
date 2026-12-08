@@ -1,5 +1,6 @@
 ---
 # avwi
+$schema: bean/1.0.0
 title: 'Remap stale imports: mass-theory (7) + mass-endomorphism (4) siblings'
 status: completed
 type: task

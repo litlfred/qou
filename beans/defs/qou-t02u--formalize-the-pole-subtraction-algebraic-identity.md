@@ -1,5 +1,6 @@
 ---
 # qou-t02u
+$schema: bean/1.0.0
 title: Formalize the pole-subtraction algebraic identity log(1-xqᵏ)=log(xqᵏ)+log(1-(xqᵏ)⁻¹)+iπ
 status: completed
 type: task

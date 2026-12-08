@@ -1,5 +1,6 @@
 ---
 # qou-wpr6
+$schema: bean/1.0.0
 title: The classicalisation IS derived (delta>0, +1 crossing) but by 0.069%; and the bond-set disagreement blast radius
 status: completed
 type: task

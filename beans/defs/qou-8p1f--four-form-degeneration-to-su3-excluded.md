@@ -1,5 +1,6 @@
 ---
 # qou-8p1f
+$schema: bean/1.0.0
 title: "qou-8p1x/f: 'perhaps the 4-form degenerates' -> SU(3) — EXCLUDED by dimension count"
 status: completed
 type: task

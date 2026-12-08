@@ -1,5 +1,6 @@
 ---
 # qou-aswe
+$schema: bean/1.0.0
 title: P4 basis-constrained PSLQ per coefficient (trace-field basis, entropy-compliant)
 status: completed
 type: task

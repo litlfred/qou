@@ -1,5 +1,6 @@
 ---
 # qou-q1tk
+$schema: bean/1.0.0
 title: 'AGENTS.md''s own re-measure-don''t-quote figures drift: 3 instances measured in one session, 12 of 13 numbers stale'
 status: todo
 type: task

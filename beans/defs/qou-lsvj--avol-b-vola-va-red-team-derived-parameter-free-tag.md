@@ -1,5 +1,6 @@
 ---
 # qou-lsvj
+$schema: bean/1.0.0
 title: 'avol B_vol=a_V*A red-team: DERIVED-parameter-free tag is dishonest (contradicts own 2026-08-08 deprecation banner)'
 status: completed
 type: task

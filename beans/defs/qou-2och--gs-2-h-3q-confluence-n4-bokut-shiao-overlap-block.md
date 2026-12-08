@@ -1,5 +1,6 @@
 ---
 # qou-2och
+$schema: bean/1.0.0
 title: 'GS-2: H_3(q) Confluence, n=4 Bokut-Shiao Overlap, Block-Ordered Nuclear Induction, Critical Lyapunov alpha_crit = q_0 & GPMT Radical Separation'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-o201
+$schema: bean/1.0.0
 title: 'Triage PR #8054: lean-verifier memory: toolchain without elan, KZ Mathlib gap, unfold trap'
 status: completed
 type: task

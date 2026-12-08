@@ -1,5 +1,6 @@
 ---
 # qou-xyk3
+$schema: bean/1.0.0
 title: 'GAP: qbeta_ck_qholonomic_recurrence_test is BROKEN on main — TypeError: cannot create mpf from None at :359'
 status: completed
 type: task

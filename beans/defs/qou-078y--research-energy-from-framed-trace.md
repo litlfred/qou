@@ -1,5 +1,6 @@
 ---
 # qou-078y
+$schema: bean/1.0.0
 title: 'RESEARCH: is there a crossing-additive energy derived from the framed Markov trace?'
 status: todo
 type: task

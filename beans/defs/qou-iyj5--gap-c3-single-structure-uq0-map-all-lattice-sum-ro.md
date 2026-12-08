@@ -1,5 +1,6 @@
 ---
 # qou-iyj5
+$schema: bean/1.0.0
 title: 'REDUCED: c3 single-structure u(q0) map — lattice-sum routes closed (scope-b Thurston); on-anchor-singularity REFUTED (R=2logφ≈0.96, #4508); survivor is the NZ-½ boost factor A≈2 (c=√2), precision-ceilinged → successor qou-yh67'
 status: scrapped
 type: task

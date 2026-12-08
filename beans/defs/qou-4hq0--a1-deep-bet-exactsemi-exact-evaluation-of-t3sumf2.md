@@ -1,5 +1,6 @@
 ---
 # qou-4hq0
+$schema: bean/1.0.0
 title: 'A1 (deep bet): exact/semi-exact evaluation of T3=Sum(f)^2 chi(3-cyc) via content-sum formulas'
 status: completed
 type: task

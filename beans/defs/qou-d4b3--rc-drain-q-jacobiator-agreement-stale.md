@@ -1,5 +1,6 @@
 ---
 # qou-d4b3
+$schema: bean/1.0.0
 title: 'RC drain: q-jacobiator (agreement stale)'
 status: in-progress
 type: task

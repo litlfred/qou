@@ -1,5 +1,6 @@
 ---
 # qou-r1si
+$schema: bean/1.0.0
 title: Scaffold Quantum Dilog
 status: todo
 type: task

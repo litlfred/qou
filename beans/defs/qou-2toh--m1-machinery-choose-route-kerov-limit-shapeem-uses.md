@@ -1,5 +1,6 @@
 ---
 # qou-2toh
+$schema: bean/1.0.0
 title: 'M1 machinery: choose route — Kerov limit-shape+EM (uses CompositeEulerMaclaurin) vs discrete Bessel-J asymptotics'
 status: completed
 type: task

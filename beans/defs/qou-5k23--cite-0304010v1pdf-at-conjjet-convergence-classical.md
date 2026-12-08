@@ -1,5 +1,6 @@
 ---
 # qou-5k23
+$schema: bean/1.0.0
 title: Cite 0304010v1.pdf at conj:jet-convergence-classical-limit
 status: completed
 type: task

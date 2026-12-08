@@ -1,5 +1,6 @@
 ---
 # qou-6v5l
+$schema: bean/1.0.0
 title: sw_period_eq_residue_sum is a conclusion-typed projection, and its stated justification misuses the residue theorem
 status: completed
 type: task

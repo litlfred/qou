@@ -1,5 +1,6 @@
 ---
 # qou-merp
+$schema: bean/1.0.0
 title: 'G3: PR + Copilot review'
 status: completed
 type: task

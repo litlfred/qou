@@ -1,5 +1,6 @@
 ---
 # qou-8g5y
+$schema: bean/1.0.0
 title: 'GP3: low-mode bootstrap — discrete quadratic Riccati local persistence (horizon ~ 1/(cΩ₀), ε-free)'
 status: completed
 type: task

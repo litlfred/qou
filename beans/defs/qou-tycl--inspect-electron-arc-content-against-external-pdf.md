@@ -1,5 +1,6 @@
 ---
 # qou-tycl
+$schema: bean/1.0.0
 title: Inspect electron arc content against external PDF and current QOU claims
 status: completed
 type: task

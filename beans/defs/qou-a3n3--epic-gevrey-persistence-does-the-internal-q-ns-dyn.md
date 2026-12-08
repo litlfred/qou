@@ -1,5 +1,6 @@
 ---
 # qou-a3n3
+$schema: bean/1.0.0
 title: 'EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺'
 status: todo
 type: epic

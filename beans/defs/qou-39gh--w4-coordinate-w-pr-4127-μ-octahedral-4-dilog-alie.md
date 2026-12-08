@@ -1,5 +1,6 @@
 ---
 # qou-39gh
+$schema: bean/1.0.0
 title: 'W4: coordinate w/ PR #4127 (μ₀ octahedral 4-dilog / alien-derivative lane) — post intent before starting W2/W3 overlap'
 status: completed
 type: task

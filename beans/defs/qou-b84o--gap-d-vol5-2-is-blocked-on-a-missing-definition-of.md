@@ -1,5 +1,6 @@
 ---
 # qou-b84o
+$schema: bean/1.0.0
 title: 'GAP (D): Vol(5_2) is blocked on a missing DEFINITION of hyperbolic volume'
 status: draft
 type: task

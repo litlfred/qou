@@ -1,5 +1,6 @@
 ---
 # qou-u5xq
+$schema: bean/1.0.0
 title: 'A1: chirality-difference state integral Z_52 - Z_52* at real hbar0 (Faddeev Phi_b quadrature)'
 status: completed
 type: task

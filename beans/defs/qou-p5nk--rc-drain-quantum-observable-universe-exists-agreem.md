@@ -1,5 +1,6 @@
 ---
 # qou-p5nk
+$schema: bean/1.0.0
 title: 'RC drain: quantum-observable-universe-exists (agreement stale)'
 status: in-progress
 type: task

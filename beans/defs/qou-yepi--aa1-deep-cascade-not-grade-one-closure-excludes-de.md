@@ -1,5 +1,6 @@
 ---
 # qou-yepi
+$schema: bean/1.0.0
 title: 'AA1: deep_cascade_not_grade_one + closure_excludes_deep_cascade (sorry-free) + PR'
 status: completed
 type: task

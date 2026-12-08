@@ -1,5 +1,6 @@
 ---
 # qou-3q7t
+$schema: bean/1.0.0
 title: 'GAP (re-scoped 2026-12-05): derive A ≥ 3 binding in the connected channel of a split-multiplicative trace; C_knot retired as a target'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-afkd
+$schema: bean/1.0.0
 title: 'front-1 RESOLVED (#4610): Vol(T),Vol(³He) computed — ρ=tr_M radial handle refuted under every volume reading'
 status: completed
 type: task

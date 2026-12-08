@@ -1,5 +1,6 @@
 ---
 # qou-mcbf
+$schema: bean/1.0.0
 title: 'Infra 2: seminormal weight a_ρ = h/(1−q^{−2ρ}) + single-box σ-action diagonal weights (same-row q, same-col −q⁻¹, else axial)'
 status: completed
 type: task

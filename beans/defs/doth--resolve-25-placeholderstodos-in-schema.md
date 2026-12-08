@@ -1,5 +1,6 @@
 ---
 # doth
+$schema: bean/1.0.0
 title: Resolve 25 placeholders/TODOs in schema
 status: completed
 type: task

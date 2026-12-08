@@ -1,5 +1,6 @@
 ---
 # qou-64wu
+$schema: bean/1.0.0
 title: Formalize local quaternionic monodromy of SW connection at branch point in Lean
 status: completed
 type: task

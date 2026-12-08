@@ -1,5 +1,6 @@
 ---
 # qou-4dq1
+$schema: bean/1.0.0
 title: Resolve the 6 conflicting open PRs and land them
 status: completed
 type: task

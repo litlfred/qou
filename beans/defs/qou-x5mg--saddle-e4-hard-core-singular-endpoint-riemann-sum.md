@@ -1,5 +1,6 @@
 ---
 # qou-x5mg
+$schema: bean/1.0.0
 title: 'saddle E4 (hard core): singular-endpoint Riemann sum (π/N)Σⱼ≤ₖ log(2sin(πj/N)) → ∫₀^{πx}log(2sin) = −clausen(2πx)/2, uniform in k/N→x (split [0,δ]+[δ,πx]; monotone tail comparison at the log singularity)'
 status: completed
 type: task

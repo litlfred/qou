@@ -1,5 +1,6 @@
 ---
 # qou-nxxw
+$schema: bean/1.0.0
 title: free-neutron-decay.py writes its witness relative to CWD, so re-runs silently orphan at the repo root
 status: completed
 type: bug

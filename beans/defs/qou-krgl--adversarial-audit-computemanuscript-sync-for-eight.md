@@ -1,5 +1,6 @@
 ---
 # qou-krgl
+$schema: bean/1.0.0
 title: Adversarial Audit & Compute/Manuscript Sync for Eightfold Way & Standard Model Gap Closures
 status: completed
 type: task

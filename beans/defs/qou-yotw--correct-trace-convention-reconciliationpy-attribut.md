@@ -1,5 +1,6 @@
 ---
 # qou-yotw
+$schema: bean/1.0.0
 title: 'correct trace_convention_reconciliation.py attribution: z_C is not the canonical MASS convention'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-e58e
+$schema: bean/1.0.0
 title: 'FIBRE-D: q-parameterise the atom word builder so tr_M(q0^-1) is computable -- unblocks every bar-parity claim'
 status: todo
 type: task

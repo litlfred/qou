@@ -1,5 +1,6 @@
 ---
 # 4nse
+$schema: bean/1.0.0
 title: 'Gen-3 mesons eta/phi: compute chi^(2,1)(sigma_1^7)*Seifert^2 (parallel proved kaon 290ppm)'
 status: completed
 type: task

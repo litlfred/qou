@@ -1,5 +1,6 @@
 ---
 # qou-8kn5
+$schema: bean/1.0.0
 title: Cite 2412.02281v1.pdf at folio/quantum-observable-universe/lean/QOU/QBeta/C1ConnectionPoles.lean
 status: completed
 type: task

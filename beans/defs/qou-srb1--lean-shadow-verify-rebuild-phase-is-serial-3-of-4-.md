@@ -1,5 +1,6 @@
 ---
 # qou-srb1
+$schema: bean/1.0.0
 title: 'PERF: lean-shadow-verify.sh rebuild phase is SERIAL — 3 of 4 cores idle for the whole shadow build'
 status: completed
 type: task

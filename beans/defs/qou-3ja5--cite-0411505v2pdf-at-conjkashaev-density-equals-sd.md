@@ -1,5 +1,6 @@
 ---
 # qou-3ja5
+$schema: bean/1.0.0
 title: Cite 0411505v2.pdf at conj:kashaev-density-equals-sdp-multiplicity
 status: completed
 type: task

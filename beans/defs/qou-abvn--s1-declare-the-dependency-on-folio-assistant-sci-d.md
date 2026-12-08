@@ -1,5 +1,6 @@
 ---
 # qou-abvn
+$schema: bean/1.0.0
 title: 'S1 Declare the dependency on folio-assistant-sci; drop folio.config.json (#7484)'
 status: completed
 type: feature

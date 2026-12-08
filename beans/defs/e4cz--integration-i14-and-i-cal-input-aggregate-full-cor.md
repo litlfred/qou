@@ -1,5 +1,6 @@
 ---
 # e4cz
+$schema: bean/1.0.0
 title: 'Integration: I14 and I-cal-input aggregate full-corpus re-runs'
 status: todo
 type: task

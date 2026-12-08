@@ -1,5 +1,6 @@
 ---
 # qou-533l
+$schema: bean/1.0.0
 title: Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)
 status: completed
 type: feature

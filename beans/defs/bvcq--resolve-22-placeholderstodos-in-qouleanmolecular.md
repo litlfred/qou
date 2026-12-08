@@ -1,5 +1,6 @@
 ---
 # bvcq
+$schema: bean/1.0.0
 title: Resolve 22 placeholders/TODOs in qou/lean/Molecular
 status: completed
 type: task

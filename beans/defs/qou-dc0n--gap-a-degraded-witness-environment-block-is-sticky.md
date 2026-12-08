@@ -1,5 +1,6 @@
 ---
 # qou-dc0n
+$schema: bean/1.0.0
 title: 'GAP: a degraded witness environment block is sticky and the guard goes silent'
 status: completed
 type: task

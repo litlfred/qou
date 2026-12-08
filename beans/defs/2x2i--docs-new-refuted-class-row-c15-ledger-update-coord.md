@@ -1,5 +1,6 @@
 ---
 # 2x2i
+$schema: bean/1.0.0
 title: 'Docs: new refuted-class row C15 + ledger update + coordinate w/ 5nx8+s5bb'
 status: completed
 type: task

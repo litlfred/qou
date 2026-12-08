@@ -1,5 +1,6 @@
 ---
 # qou-qrsp
+$schema: bean/1.0.0
 title: 'PRODUCER FIX: drain remaining option_e_* / qbeta_* float64 re-padding producers on fresh re-run (qou-gqt5 follow-up)'
 status: todo
 type: task

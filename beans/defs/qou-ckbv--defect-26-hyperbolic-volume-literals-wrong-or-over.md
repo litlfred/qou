@@ -1,5 +1,6 @@
 ---
 # qou-ckbv
+$schema: bean/1.0.0
 title: 'DEFECT: 26 hyperbolic-volume literals wrong or over-claiming precision (corpus-wide)'
 status: todo
 type: task

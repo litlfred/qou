@@ -1,5 +1,6 @@
 ---
 # qou-y7ss
+$schema: bean/1.0.0
 title: Add reference for 2302.08363v2.pdf at def:ecalle-borel-resummation
 status: completed
 type: task

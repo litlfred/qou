@@ -1,5 +1,6 @@
 ---
 # qou-u8fj
+$schema: bean/1.0.0
 title: Week-in-review 2026-07-24 + workplan refresh (492 commits)
 status: scrapped
 type: epic

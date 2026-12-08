@@ -1,5 +1,6 @@
 ---
 # qou-cfxs
+$schema: bean/1.0.0
 title: 'HyperbolicVolumeIndependence: OPEN CONJECTURE, not actionable'
 status: draft
 type: task

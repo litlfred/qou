@@ -1,5 +1,6 @@
 ---
 # qou-wk5c
+$schema: bean/1.0.0
 title: 'GAP: weak couplings g_A, |V_ud|, mu_p/mu_n and the electroweak fixed point (ACCURACY frontier #5)'
 status: todo
 type: epic

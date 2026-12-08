@@ -1,5 +1,6 @@
 ---
 # qou-ca7s
+$schema: bean/1.0.0
 title: q0 staleness gate scans 55 of 2848 witnesses — 3 stale reported, 454 real
 status: scrapped
 type: bug

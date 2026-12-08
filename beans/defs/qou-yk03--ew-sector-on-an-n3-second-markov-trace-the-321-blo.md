@@ -1,5 +1,6 @@
 ---
 # qou-yk03
+$schema: bean/1.0.0
 title: 'RESCOPED: does H_n(q) admit a SECOND Markov trace at N=3 — the Ocneanu-parameter question, NOT the fibre-dimension one (that is qou-8p1x)'
 status: completed
 type: task

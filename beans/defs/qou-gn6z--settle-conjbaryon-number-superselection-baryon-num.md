@@ -1,5 +1,6 @@
 ---
 # qou-gn6z
+$schema: bean/1.0.0
 title: 'Settle conj:baryon-number-superselection: Baryon number modulo three and the proton ground state'
 status: todo
 type: task

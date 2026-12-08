@@ -1,5 +1,6 @@
 ---
 # qou-mbm9
+$schema: bean/1.0.0
 title: 'T2C: Build IwahoriHecke algebra from scratch (36 axioms → Phase A-D)'
 status: completed
 type: task

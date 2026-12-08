@@ -1,5 +1,6 @@
 ---
 # qou-8irr
+$schema: bean/1.0.0
 title: 'B2f: INSTANTIATE track3 at H_n(q): trace form nondegenerate ⟺ [n]_q!≠0 ⟹ semisimple. Discharges WenzlCriterion as a THEOREM. [track2+track3]'
 status: completed
 type: task

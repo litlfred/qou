@@ -1,5 +1,6 @@
 ---
 # qou-lg01
+$schema: bean/1.0.0
 title: 'LG-1: Part I Foundations Semantic Lean Upgrades (QU 7, QOU 50, Models 5, Lifting & Descent 14 = 76 blocks)'
 status: open
 type: task

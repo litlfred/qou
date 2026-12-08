@@ -1,5 +1,6 @@
 ---
 # qcz10
+$schema: bean/1.0.0
 title: 'HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack)'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # cj8c
+$schema: bean/1.0.0
 title: 'Conjecture carrier: jet_convergence_classical_limit (jet_convergence_classical_limit.lean) — §3b, framework/substrate §3b carrier'
 status: todo
 type: task

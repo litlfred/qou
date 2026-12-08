@@ -1,5 +1,6 @@
 ---
 # qou-6zxq
+$schema: bean/1.0.0
 title: 'A4: X0(50)/50a integer Hecke gates (a_p + Atkin-Lehner) as second discrete dictionary filter'
 status: completed
 type: task

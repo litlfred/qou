@@ -1,5 +1,6 @@
 ---
 # qou-gsdb
+$schema: bean/1.0.0
 title: 'Front 2a: element-level lemmas for FGModuleCat''s induced monoidal structure'
 status: scrapped
 type: task

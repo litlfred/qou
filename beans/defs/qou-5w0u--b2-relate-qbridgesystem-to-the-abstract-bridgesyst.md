@@ -1,5 +1,6 @@
 ---
 # qou-5w0u
+$schema: bean/1.0.0
 title: 'B2: relate QBridgeSystem to the abstract BridgeSystem, or state why there is no map'
 status: completed
 type: task

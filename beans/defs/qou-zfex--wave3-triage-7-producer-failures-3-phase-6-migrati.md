@@ -1,5 +1,6 @@
 ---
 # qou-zfex
+$schema: bean/1.0.0
 title: 'wave3 triage: 7 producer failures — 3 Phase-6 migration stragglers + 4 timeouts'
 status: todo
 type: task

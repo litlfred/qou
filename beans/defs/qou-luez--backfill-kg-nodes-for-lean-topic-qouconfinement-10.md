@@ -1,5 +1,6 @@
 ---
 # qou-luez
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.Confinement (106 modules)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7dzg
+$schema: bean/1.0.0
 title: 'V6: T(t) cannot be BOTH the ribbon framing AND the writhe-separating coordinate -- the block''s two load-bearing sentences are incompatible'
 status: completed
 type: task

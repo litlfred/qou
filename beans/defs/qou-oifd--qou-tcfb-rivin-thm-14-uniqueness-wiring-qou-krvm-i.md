@@ -1,5 +1,6 @@
 ---
 # qou-oifd
+$schema: bean/1.0.0
 title: 'qou-tcfb: Rivin Thm 1.4 uniqueness wiring -> qou-krvm (ii)'
 status: scrapped
 type: task

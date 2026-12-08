@@ -1,5 +1,6 @@
 ---
 # qou-ylxw
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:QouInfraDischargesGoncharovZeta5 — noncomputable instance : QouInfraDischargesGoncharovZeta5  [cited manuscript]'
 status: scrapped
 type: task

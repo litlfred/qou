@@ -1,5 +1,6 @@
 ---
 # qou-181p
+$schema: bean/1.0.0
 title: 'q-value-transition: .md defines a MASS difference, .lean + title define an ACTION difference — statement-integrity defect'
 status: completed
 type: task

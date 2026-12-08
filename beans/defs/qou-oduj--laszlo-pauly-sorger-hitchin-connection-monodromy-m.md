@@ -1,5 +1,6 @@
 ---
 # qou-oduj
+$schema: bean/1.0.0
 title: 'Laszlo-Pauly-Sorger Hitchin connection monodromy (MonodromyHitchinY): WZW/Stokes monodromy — hbar<->2pi i/N wall + s5-so3 keystone'
 status: completed
 type: task

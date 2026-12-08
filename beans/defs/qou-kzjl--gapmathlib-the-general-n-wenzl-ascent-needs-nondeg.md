@@ -1,5 +1,6 @@
 ---
 # qou-kzjl
+$schema: bean/1.0.0
 title: 'GAP(mathlib): the general-n Wenzl ascent needs ''nondegenerate trace form => semisimple'' for a NON-COMMUTATIVE finite-dim algebra — Mathlib has only the field-extension converse'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nsme
+$schema: bean/1.0.0
 title: 'pentagon_uv_commutation.lean: unknown PentagonInterLevelDescent.tau_hat'
 status: completed
 type: bug

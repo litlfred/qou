@@ -1,5 +1,6 @@
 ---
 # qou-s42j
+$schema: bean/1.0.0
 title: 'Session: two-nucleon sign defect — prune the (S,L) tensor-coupling route (qou-vbyi route 1)'
 status: completed
 type: epic

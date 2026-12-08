@@ -1,5 +1,6 @@
 ---
 # qou-48dw
+$schema: bean/1.0.0
 title: Cross-check PhysRevD.108.106023.pdf at computations/probes/aomega_bps_sector_nondegeneracy.py
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # vta3
+$schema: bean/1.0.0
 title: Derive explicit Frobenius-Hopf kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nvok
+$schema: bean/1.0.0
 title: Scout ρ_F / interface-operator + s5-so3 W_λ infra availability
 status: completed
 type: task

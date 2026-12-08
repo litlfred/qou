@@ -1,5 +1,6 @@
 ---
 # qou-212w
+$schema: bean/1.0.0
 title: 'T1: q-adic order of the n=4 interleaving cross term z(z^2-hz-1) at convention D — exact in Q(q), no float'
 status: completed
 type: task

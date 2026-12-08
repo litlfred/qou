@@ -1,5 +1,6 @@
 ---
 # qou-yf02
+$schema: bean/1.0.0
 title: 'Derive k: only k=0 and k=1 have arguments, and neither gives the SEMF sign'
 status: completed
 type: task

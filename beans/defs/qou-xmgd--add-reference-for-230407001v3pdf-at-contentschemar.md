@@ -1,5 +1,6 @@
 ---
 # qou-xmgd
+$schema: bean/1.0.0
 title: 'Add reference for 2304.07001v3.pdf at content/schema/references.ts (proposed id: crew-fantini-gos…'
 status: completed
 type: task

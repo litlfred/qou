@@ -1,5 +1,6 @@
 ---
 # qou-drag
+$schema: bean/1.0.0
 title: The value-fingerprint audit swept only the ordering axis; the colour ruling of 2026-08-15 was invisible to it
 status: completed
 type: task

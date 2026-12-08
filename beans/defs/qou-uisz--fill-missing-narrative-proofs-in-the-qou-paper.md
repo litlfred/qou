@@ -1,5 +1,6 @@
 ---
 # qou-uisz
+$schema: bean/1.0.0
 title: Fill missing narrative proofs in the QOU paper
 status: todo
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-1aqc
+$schema: bean/1.0.0
 title: 'Prior art & finite-A phase-kink gap closure: spectrahedral collapse, Sturmfels-Thomas Grobner chambers, Laurent-Bachoc-Vinzant rank drops & Perdew-Parr magic-shell shadow-price jumps'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-xx9f
+$schema: bean/1.0.0
 title: 'GAP: GSWZ (287) input-series identification — printed digits unreproduced'
 status: completed
 type: task

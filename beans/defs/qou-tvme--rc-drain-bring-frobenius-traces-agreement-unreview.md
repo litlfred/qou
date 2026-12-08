@@ -1,5 +1,6 @@
 ---
 # qou-tvme
+$schema: bean/1.0.0
 title: 'RC drain: bring-frobenius-traces (agreement unreviewed)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ij0m
+$schema: bean/1.0.0
 title: 'Backlog: 5lcg zeta4-residue Lean certificate + surviving cubic C(y)'
 status: completed
 type: task

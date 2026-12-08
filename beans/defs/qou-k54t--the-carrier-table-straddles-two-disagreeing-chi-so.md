@@ -1,5 +1,6 @@
 ---
 # qou-k54t
+$schema: bean/1.0.0
 title: The carrier table straddles TWO disagreeing chi sources — A<=4 reads a rust chain whose witness records 8ms for a 15-minute computation
 status: todo
 type: task

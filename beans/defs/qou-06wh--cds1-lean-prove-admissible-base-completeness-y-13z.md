@@ -1,5 +1,6 @@
 ---
 # qou-06wh
+$schema: bean/1.0.0
 title: 'cds1: Lean-prove admissible-base completeness — y_(1^3)(z) has exactly two roots {q, z_D}, net excluded'
 status: completed
 type: task

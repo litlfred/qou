@@ -1,5 +1,6 @@
 ---
 # qou-9bei
+$schema: bean/1.0.0
 title: 'GAP: he_nu_sdp_saturation_obstruction''s indefiniteness premise is contradicted by its own witness'
 status: todo
 type: task

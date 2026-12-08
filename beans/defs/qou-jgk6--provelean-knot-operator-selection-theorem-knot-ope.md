@@ -1,5 +1,6 @@
 ---
 # qou-jgk6
+$schema: bean/1.0.0
 title: 'PROVE(lean): knot_operator_selection — theorem knot_operator_selection [ctx : KnotOperatorSelectionContext] : ctx.tr_Phi = (Finse [cited manuscript,wenzl1990]'
 status: todo
 type: task

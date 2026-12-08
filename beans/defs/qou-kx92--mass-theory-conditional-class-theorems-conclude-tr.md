@@ -1,5 +1,6 @@
 ---
 # qou-kx92
+$schema: bean/1.0.0
 title: mass-theory conditional-class theorems conclude :True (2)
 status: todo
 type: task

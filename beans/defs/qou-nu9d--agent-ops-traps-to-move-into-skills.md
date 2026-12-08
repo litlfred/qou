@@ -1,5 +1,6 @@
 ---
 # qou-nu9d
+$schema: bean/1.0.0
 title: Agent-ops traps to move into skills
 status: todo
 type: epic

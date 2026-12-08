@@ -1,5 +1,6 @@
 ---
 # tnjb
+$schema: bean/1.0.0
 title: 'Data-integrity: per-observable-100x-status.witness.json stale on main (m_mu/Q_beta/m_n)'
 status: completed
 type: task

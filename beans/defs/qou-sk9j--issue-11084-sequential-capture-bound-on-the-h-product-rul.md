@@ -1,5 +1,6 @@
 ---
 # qou-sk9j
+$schema: bean/1.0.0
 title: 'Issue #11084: Sequential capture: bound on the h⁶ product-rule defect (states carried between nucleons)'
 status: completed
 type: task

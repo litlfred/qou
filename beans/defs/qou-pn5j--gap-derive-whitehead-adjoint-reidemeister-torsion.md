@@ -1,5 +1,6 @@
 ---
 # qou-pn5j
+$schema: bean/1.0.0
 title: 'GAP: derive Whitehead adjoint Reidemeister torsion |tau(L5a1)|=2sqrt2 from octahedron NZ data (upgrades c_sigma=2^{-3/4} from identification to derivation)'
 status: completed
 type: task

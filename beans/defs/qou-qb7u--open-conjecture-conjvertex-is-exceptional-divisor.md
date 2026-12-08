@@ -1,5 +1,6 @@
 ---
 # qou-qb7u
+$schema: bean/1.0.0
 title: 'Open conjecture conj:vertex-is-exceptional-divisor: settle or keep tracked'
 status: todo
 type: task

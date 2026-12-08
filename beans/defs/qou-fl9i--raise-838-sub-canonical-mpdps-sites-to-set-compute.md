@@ -1,5 +1,6 @@
 ---
 # qou-fl9i
+$schema: bean/1.0.0
 title: Raise 838 sub-canonical mp.dps sites to set_compute_dps() — producers serialize 10 digits past what they compute
 status: todo
 type: task

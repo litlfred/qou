@@ -1,5 +1,6 @@
 ---
 # qou-f7g2
+$schema: bean/1.0.0
 title: 'Pentagon rigidity Lean: L4 Faddeev-Volkov uniqueness -> two-route A_ω rigidity'
 status: todo
 type: task

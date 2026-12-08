@@ -1,5 +1,6 @@
 ---
 # uc3n
+$schema: bean/1.0.0
 title: 'Integration: I2 Mass Table and KLR positivity deep math gaps'
 status: completed
 type: task

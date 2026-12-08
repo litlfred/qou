@@ -1,5 +1,6 @@
 ---
 # qou-tnz1
+$schema: bean/1.0.0
 title: 'Bridges sub-KG: one naming bridge per Mathlib function (exp, log, π, Γ, ζ, Li_s, θ, Φ_b)'
 status: todo
 type: task

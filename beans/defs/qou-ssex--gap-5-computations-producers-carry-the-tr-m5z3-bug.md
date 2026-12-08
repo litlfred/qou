@@ -1,5 +1,6 @@
 ---
 # qou-ssex
+$schema: bean/1.0.0
 title: 'GAP: 5 computations/ producers carry the TR_M[5]=z^3 bug — a third surface qou-m7py does not list'
 status: completed
 type: task

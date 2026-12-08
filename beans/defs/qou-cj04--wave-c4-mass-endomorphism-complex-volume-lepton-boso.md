@@ -1,5 +1,6 @@
 ---
 # qou-cj04
+$schema: bean/1.0.0
 title: 'Wave C4: Mass Endomorphism, Complex Volume, & Lepton / Boson Bridges (16 blocks)'
 status: open
 type: task

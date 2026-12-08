@@ -1,5 +1,6 @@
 ---
 # qou-pfh7
+$schema: bean/1.0.0
 title: 'coupling normalisation: s² IS [2]_q − 2, so the coupling is a classical-value deviation — and W − W(1) vanishes at the wrong ORDER'
 status: completed
 type: task

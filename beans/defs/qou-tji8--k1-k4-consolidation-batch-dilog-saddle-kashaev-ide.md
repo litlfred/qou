@@ -1,5 +1,6 @@
 ---
 # qou-tji8
+$schema: bean/1.0.0
 title: K1-K4 consolidation batch (dilog saddle, Kashaev identity, Cluster-B, Phi_q hub)
 status: completed
 type: task

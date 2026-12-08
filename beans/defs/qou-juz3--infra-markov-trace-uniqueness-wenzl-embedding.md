@@ -1,5 +1,6 @@
 ---
 # qou-juz3
+$schema: bean/1.0.0
 title: 'Infra: Markov trace uniqueness + Wenzl embedding'
 status: completed
 type: task

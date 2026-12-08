@@ -1,5 +1,6 @@
 ---
 # qou-7t08
+$schema: bean/1.0.0
 title: Resolve QOU/ParticleInteractions/parity_regime_selection.lean sorries
 status: scrapped
 type: task

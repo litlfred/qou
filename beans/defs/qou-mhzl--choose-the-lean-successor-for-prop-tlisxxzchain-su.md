@@ -1,5 +1,6 @@
 ---
 # qou-mhzl
+$schema: bean/1.0.0
 title: Choose the Lean successor for prop TLIsXXZChain (substrate-massive-regime)
 status: completed
 type: task

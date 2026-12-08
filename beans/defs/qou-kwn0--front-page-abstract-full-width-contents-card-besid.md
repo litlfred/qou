@@ -1,5 +1,6 @@
 ---
 # qou-kwn0
+$schema: bean/1.0.0
 title: 'Front page: abstract full width; Contents card beside author, languages and PDF (owner choice of layout)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7q3s
+$schema: bean/1.0.0
 title: Cross-check 0401068v1 (1).pdf at computations/aj_masbaum_crosscheck.py
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # cj151
+$schema: bean/1.0.0
 title: 'Conjecture carrier: jet_filtered_knot_factor (jet_filtered_knot_factor.lean) — §3b, framework/substrate §3b carrier'
 status: todo
 type: task

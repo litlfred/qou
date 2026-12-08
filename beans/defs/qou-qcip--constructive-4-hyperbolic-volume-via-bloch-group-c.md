@@ -1,5 +1,6 @@
 ---
 # qou-qcip
+$schema: bean/1.0.0
 title: 'Constructive 4: hyperbolic volume via Bloch-group class instead of real integrals'
 status: completed
 type: task

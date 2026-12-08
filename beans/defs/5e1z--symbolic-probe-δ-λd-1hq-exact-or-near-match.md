@@ -1,5 +1,6 @@
 ---
 # 5e1z
+$schema: bean/1.0.0
 title: 'Symbolic probe: Δ_λ(D) ≈ 1/h(q₀) — exact or near-match'
 status: completed
 type: task

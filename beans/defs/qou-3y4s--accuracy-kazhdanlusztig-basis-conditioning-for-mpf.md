@@ -1,5 +1,6 @@
 ---
 # qou-3y4s
+$schema: bean/1.0.0
 title: 'Accuracy: Kazhdan–Lusztig basis conditioning for MPFR evaluation at real q'
 status: todo
 type: task

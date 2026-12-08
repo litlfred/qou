@@ -1,5 +1,6 @@
 ---
 # qou-4m9u
+$schema: bean/1.0.0
 title: Which seminormal family is correct? python off-diagonal vs rust (braid defect 0.7315)
 status: completed
 type: task

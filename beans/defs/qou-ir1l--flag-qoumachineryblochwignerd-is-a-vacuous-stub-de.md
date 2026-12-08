@@ -1,5 +1,6 @@
 ---
 # qou-ir1l
+$schema: bean/1.0.0
 title: 'FLAG: QOU.Machinery.blochWignerD is a vacuous stub — def := 0 with a rfl ''theorem'' and an unused hypothesis'
 status: completed
 type: bug

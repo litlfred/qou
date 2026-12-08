@@ -1,5 +1,6 @@
 ---
 # qou-7q0a
+$schema: bean/1.0.0
 title: wall-side-statement verdicts are not predicted by banner presence — 5 live fails need re-adjudication, oldest 2026-07-07
 status: completed
 type: task

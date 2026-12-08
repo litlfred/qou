@@ -1,5 +1,6 @@
 ---
 # qou-v1eu
+$schema: bean/1.0.0
 title: 'Route C M3: derive the pretzel''s GL(r) normalisation from the q-Wronskian pairing (GGM 92/93)'
 status: todo
 pr: 8352

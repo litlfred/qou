@@ -1,5 +1,6 @@
 ---
 # qou-o16c
+$schema: bean/1.0.0
 title: 'GAP: binding asymmetry term is about half the textbook size in the 3D tetrahedral network'
 status: in-progress
 type: task

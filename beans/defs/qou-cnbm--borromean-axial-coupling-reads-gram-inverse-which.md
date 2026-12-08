@@ -1,5 +1,6 @@
 ---
 # qou-cnbm
+$schema: bean/1.0.0
 title: 'borromean-axial-coupling reads gram_inverse, which no longer exists: the Gram matrix is singular and the substitute is a different object'
 status: completed
 type: task

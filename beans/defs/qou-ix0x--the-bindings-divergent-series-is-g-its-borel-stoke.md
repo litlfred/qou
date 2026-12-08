@@ -1,5 +1,6 @@
 ---
 # qou-ix0x
+$schema: bean/1.0.0
 title: The binding's divergent series is G, its Borel-Stokes plane is EMPTY, and the untried summation is the Habiro/cyclotomic one
 status: completed
 type: task

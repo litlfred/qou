@@ -1,5 +1,6 @@
 ---
 # qou-mfx2
+$schema: bean/1.0.0
 title: 'EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)'
 status: in-progress
 type: epic

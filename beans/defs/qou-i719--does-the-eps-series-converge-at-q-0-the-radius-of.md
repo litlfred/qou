@@ -1,5 +1,6 @@
 ---
 # qou-i719
+$schema: bean/1.0.0
 title: Does the eps-series converge at q_0? The radius of convergence of the insertion expansion
 status: completed
 type: task

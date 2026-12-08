@@ -1,5 +1,6 @@
 ---
 # qou-gpwk
+$schema: bean/1.0.0
 title: q0 proton layer agrees only to ~1e-16, four orders coarser than the muon layer's 9.111e-20
 status: completed
 type: bug

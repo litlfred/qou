@@ -1,5 +1,6 @@
 ---
 # qou-b9c3
+$schema: bean/1.0.0
 title: 22 PDFs sit in library/ never sectioned — a third un-ingested population, invisible to every path-5 tier
 status: completed
 type: task

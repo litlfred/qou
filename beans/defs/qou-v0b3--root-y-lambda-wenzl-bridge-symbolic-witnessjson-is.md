@@ -1,5 +1,6 @@
 ---
 # qou-v0b3
+$schema: bean/1.0.0
 title: 'ROOT: y-lambda-wenzl-bridge-symbolic-witness.json is convention C and has no producer'
 status: completed
 type: task

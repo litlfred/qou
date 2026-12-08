@@ -1,5 +1,6 @@
 ---
 # qou-ltmt
+$schema: bean/1.0.0
 title: 'Session: L2 derivation-gap drain — CODATA vintage straddle in the 100x dashboard (qou-2an8)'
 status: completed
 type: task

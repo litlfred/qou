@@ -1,5 +1,6 @@
 ---
 # qou-6m79
+$schema: bean/1.0.0
 title: Remark interpreting [gauthier2019] at folio/quantum-observable-universe/observations/bec-vortex…
 status: todo
 type: task

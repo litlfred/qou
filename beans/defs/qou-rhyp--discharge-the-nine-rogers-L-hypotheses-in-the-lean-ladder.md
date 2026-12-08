@@ -1,5 +1,6 @@
 ---
 # qou-rhyp
+$schema: bean/1.0.0
 title: Discharge the nine Rogers-L hypotheses in FiveTwoLevelSevenLadder (reflection / inversion / Landen / five-term)
 status: completed
 type: task

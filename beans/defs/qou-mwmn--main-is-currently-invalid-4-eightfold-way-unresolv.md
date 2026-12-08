@@ -1,5 +1,6 @@
 ---
 # qou-mwmn
+$schema: bean/1.0.0
 title: 'main is currently INVALID: 4 eightfold-way unresolved-uses errors — PR #4640 owns the fix'
 status: completed
 type: task

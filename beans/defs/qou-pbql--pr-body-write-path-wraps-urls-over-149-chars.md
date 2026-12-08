@@ -1,5 +1,6 @@
 ---
 # qou-pbql
+$schema: bean/1.0.0
 title: 'PR-body write path wraps any link URL of >= 150 characters in double backticks, breaking the link'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-gvuu
+$schema: bean/1.0.0
 title: 'Constructive 8: fence fluid-dynamics (q-NS) as analytic chapter or q-difference lattice'
 status: completed
 type: task

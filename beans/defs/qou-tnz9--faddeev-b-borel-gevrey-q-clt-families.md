@@ -1,5 +1,6 @@
 ---
 # qou-tnz9
+$schema: bean/1.0.0
 title: 'Faddeev Φ_b, Borel / Gevrey, q-CLT, θ families'
 status: todo
 type: task

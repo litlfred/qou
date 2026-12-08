@@ -1,5 +1,6 @@
 ---
 # qou-p2p6
+$schema: bean/1.0.0
 title: 'RC drain: coxeter-tits-residue-collapse (agreement unreviewed)'
 status: completed
 type: task

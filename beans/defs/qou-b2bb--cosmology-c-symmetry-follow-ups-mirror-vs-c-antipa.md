@@ -1,5 +1,6 @@
 ---
 # qou-b2bb
+$schema: bean/1.0.0
 title: 'Cosmology / C-symmetry follow-ups: mirror vs C antiparticle; Vol(mirror) lemma for bare_mass_invariance; density bar-parity; C-equivariance of gamma-gamma production'
 status: todo
 type: task

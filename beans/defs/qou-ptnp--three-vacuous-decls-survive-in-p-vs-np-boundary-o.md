@@ -1,5 +1,6 @@
 ---
 # qou-ptnp
+$schema: bean/1.0.0
 title: Three vacuous decls survive in p-vs-np-boundary.lean; one is cited as the warrant for the intractability input
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gnow
+$schema: bean/1.0.0
 title: 'MAGNITUDE ATTACK A: the y_lambda*chi^lambda weighting is NOT applied in B_sym - measure the gap between the chain and the full Frobenius pairing'
 status: todo
 pr: 8306

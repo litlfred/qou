@@ -1,5 +1,6 @@
 ---
 # qou-rjuj
+$schema: bean/1.0.0
 title: 'VACUOUS: qbeta_phase_bar_parity_completeness_probe''s two defect assertions cannot fail'
 status: completed
 type: task

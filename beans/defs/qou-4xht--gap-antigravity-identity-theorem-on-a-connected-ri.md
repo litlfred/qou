@@ -1,5 +1,6 @@
 ---
 # qou-4xht
+$schema: bean/1.0.0
 title: 'GAP (Antigravity): identity theorem on a connected Riemann surface, to discharge hloc of ChartStep'
 status: completed
 type: task

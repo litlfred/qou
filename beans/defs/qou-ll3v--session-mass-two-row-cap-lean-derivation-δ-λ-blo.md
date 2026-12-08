@@ -1,5 +1,6 @@
 ---
 # qou-ll3v
+$schema: bean/1.0.0
 title: 'Session: mass two-row cap Lean derivation + Δ_λ Bloch-group magnitude'
 status: completed
 type: task

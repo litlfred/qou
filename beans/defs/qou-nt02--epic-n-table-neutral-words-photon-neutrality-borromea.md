@@ -1,5 +1,6 @@
 ---
 # qou-nt02
+$schema: bean/1.0.0
 title: 'N-table B: Neutral words — photon, neutrality, Borromean selection (N1–N3)'
 status: todo
 type: epic

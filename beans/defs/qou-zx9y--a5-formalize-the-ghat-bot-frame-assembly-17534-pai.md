@@ -1,5 +1,6 @@
 ---
 # qou-zx9y
+$schema: bean/1.0.0
 title: 'A5: formalize the Ghat_bot frame assembly — 17,534 pairs measured, 0 proved'
 status: completed
 type: task

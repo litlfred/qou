@@ -1,5 +1,6 @@
 ---
 # qou-tp3j
+$schema: bean/1.0.0
 title: Remark interpreting [chlouveraki2016-hdr] at qou:QOU.MassTheory.wenzl_bridge_applicability_qou
 status: completed
 type: task

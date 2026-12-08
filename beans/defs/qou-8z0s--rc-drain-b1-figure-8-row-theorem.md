@@ -1,5 +1,6 @@
 ---
 # qou-8z0s
+$schema: bean/1.0.0
 title: 'RC drain: b1-figure-8-row-theorem (agreement)'
 status: in-progress
 type: task

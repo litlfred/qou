@@ -1,5 +1,6 @@
 ---
 # qou-7cll
+$schema: bean/1.0.0
 title: 'Lean: shellVolume initial conditions disagree with prop:shell-structure-eigenvalues'
 status: todo
 type: task

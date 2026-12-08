@@ -1,5 +1,6 @@
 ---
 # qou-yos9
+$schema: bean/1.0.0
 title: 'RSKDimIdentity may be dischargeable: rskBurnsideHolds proves it for all n, unverified by print axioms'
 status: completed
 type: task

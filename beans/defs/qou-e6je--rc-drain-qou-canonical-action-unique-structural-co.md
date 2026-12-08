@@ -1,5 +1,6 @@
 ---
 # qou-e6je
+$schema: bean/1.0.0
 title: 'RC drain: qou-canonical-action-unique (structural conjecture-untracked)'
 status: in-progress
 type: task

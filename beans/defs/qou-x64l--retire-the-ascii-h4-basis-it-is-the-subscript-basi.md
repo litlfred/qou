@@ -1,5 +1,6 @@
 ---
 # qou-x64l
+$schema: bean/1.0.0
 title: Retire the ASCII H4 basis — it is the subscript basis relabelled, and the permutation is explicit
 status: completed
 type: task

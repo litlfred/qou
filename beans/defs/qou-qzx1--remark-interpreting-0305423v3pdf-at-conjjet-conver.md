@@ -1,5 +1,6 @@
 ---
 # qou-qzx1
+$schema: bean/1.0.0
 title: Remark interpreting 0305423v3.pdf at conj:jet-convergence-classical-limit
 status: completed
 type: task

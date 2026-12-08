@@ -1,5 +1,6 @@
 ---
 # qou-1mz8
+$schema: bean/1.0.0
 title: 'OWNER RULING: is the Borromean proton meant to satisfy E_cross < 0?'
 status: completed
 type: task

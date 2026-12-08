@@ -1,5 +1,6 @@
 ---
 # zil4
+$schema: bean/1.0.0
 title: 'Item 2 fuller: evaluate C_λ q-integer products for charge-type H_6 blocks; does it supply the pp-Coulomb magnitude?'
 status: completed
 type: task

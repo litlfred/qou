@@ -1,5 +1,6 @@
 ---
 # qou-v57s
+$schema: bean/1.0.0
 title: 'The cusp shape parameter is INDEX-BLIND: tau_arch is not a function of the algebraic seed (scope-(b), pigeonhole)'
 status: todo
 type: task

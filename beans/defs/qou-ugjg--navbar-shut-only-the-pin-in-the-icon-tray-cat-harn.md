@@ -1,5 +1,6 @@
 ---
 # qou-ugjg
+$schema: bean/1.0.0
 title: 'Navbar shut: only the pin [>] in the icon tray (cat-harness)'
 status: completed
 type: task

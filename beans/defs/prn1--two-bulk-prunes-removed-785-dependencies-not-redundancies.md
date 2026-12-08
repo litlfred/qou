@@ -1,5 +1,6 @@
 ---
 # prn1
+$schema: bean/1.0.0
 title: two bulk prunes removed 785 dependencies, not redundancies
 status: todo
 type: bug

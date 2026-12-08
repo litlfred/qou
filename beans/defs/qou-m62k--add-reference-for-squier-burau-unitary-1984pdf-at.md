@@ -1,5 +1,6 @@
 ---
 # qou-m62k
+$schema: bean/1.0.0
 title: Add reference for squier-burau-unitary-1984.pdf at QOU.Machinery.HeckeMonodromyJordan
 status: completed
 type: task

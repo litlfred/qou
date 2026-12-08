@@ -1,5 +1,6 @@
 ---
 # qou-dsmi
+$schema: bean/1.0.0
 title: 'What is τ: lepton word via linking-number generation grading'
 status: todo
 type: task

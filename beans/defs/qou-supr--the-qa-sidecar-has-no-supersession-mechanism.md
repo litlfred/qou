@@ -1,5 +1,6 @@
 ---
 # qou-supr
+$schema: bean/1.0.0
 title: 'The QA sidecar has no supersession mechanism: 28 criterion-slots carry two contradictory verdicts on identical source'
 status: todo
 type: task

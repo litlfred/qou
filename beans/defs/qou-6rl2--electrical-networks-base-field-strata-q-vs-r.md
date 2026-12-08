@@ -1,5 +1,6 @@
 ---
 # qou-6rl2
+$schema: bean/1.0.0
 title: 'Electrical networks: which stratum each result needs (ordered field, Q-cuts, R)'
 status: completed
 type: task

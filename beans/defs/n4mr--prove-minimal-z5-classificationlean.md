@@ -1,5 +1,6 @@
 ---
 # n4mr
+$schema: bean/1.0.0
 title: Prove minimal_z5_classification.lean
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tho9
+$schema: bean/1.0.0
 title: 'GAP: content multiset determines the Young diagram — last step of q-deformed pairwise inequivalence'
 status: completed
 type: task

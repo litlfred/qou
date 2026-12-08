@@ -1,5 +1,6 @@
 ---
 # qou-cpgt
+$schema: bean/1.0.0
 title: 'Lean countermodel gate: reject formulas whose denominators leave QouUniversalInput R (char-p points)'
 status: completed
 type: task

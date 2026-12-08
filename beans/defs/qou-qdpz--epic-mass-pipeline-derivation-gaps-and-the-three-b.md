@@ -1,5 +1,6 @@
 ---
 # qou-qdpz
+$schema: bean/1.0.0
 title: 'EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)'
 status: in-progress
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-t6hc
+$schema: bean/1.0.0
 title: 'M1 tranche A+B+C: effective one-sided bound, Lean edge-calculus, and the kappa_n correction exponent'
 status: todo
 type: task

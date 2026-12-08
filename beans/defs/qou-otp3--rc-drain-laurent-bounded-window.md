@@ -1,5 +1,6 @@
 ---
 # qou-otp3
+$schema: bean/1.0.0
 title: 'RC drain: laurent-bounded-window (agreement)'
 status: in-progress
 type: task

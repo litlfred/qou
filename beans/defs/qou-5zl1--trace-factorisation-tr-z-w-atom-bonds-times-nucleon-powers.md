@@ -1,5 +1,6 @@
 ---
 # qou-5zl1
+$schema: bean/1.0.0
 title: 'Lean: trace factorisation tr_z(W_atom) = prod_bonds (z+d_k) * P_p(z)^Z * P_n(z)^N on a concrete braided Hecke tower'
 status: completed
 type: task

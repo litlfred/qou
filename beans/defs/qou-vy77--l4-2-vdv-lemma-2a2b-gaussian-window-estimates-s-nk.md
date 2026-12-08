@@ -1,5 +1,6 @@
 ---
 # qou-vy77
+$schema: bean/1.0.0
 title: 'L4-2: vdV Lemma 2a/2b — Gaussian window estimates S_nk/S~N'
 status: completed
 type: task

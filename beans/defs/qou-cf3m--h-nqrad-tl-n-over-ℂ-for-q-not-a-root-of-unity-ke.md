@@ -1,5 +1,6 @@
 ---
 # qou-cf3m
+$schema: bean/1.0.0
 title: H_n(q)/rad ≅ TL_n over ℂ for q not a root of unity; kernel of the Hecke action on (ℂ²)^{⊗n} (also OS kernel r>n at n=2)
 status: completed
 type: task

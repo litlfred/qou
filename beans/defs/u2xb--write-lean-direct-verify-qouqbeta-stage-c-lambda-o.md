@@ -1,5 +1,6 @@
 ---
 # u2xb
+$schema: bean/1.0.0
 title: Write + lean-direct verify QOU/QBeta Stage-C Lambda obligation file
 status: completed
 type: task

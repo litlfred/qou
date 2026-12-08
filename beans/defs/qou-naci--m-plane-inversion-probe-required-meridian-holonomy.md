@@ -1,5 +1,6 @@
 ---
 # qou-naci
+$schema: bean/1.0.0
 title: 'm-plane inversion probe: required meridian holonomy per anchor + canonical m(q0) candidate test'
 status: completed
 type: task

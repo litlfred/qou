@@ -1,5 +1,6 @@
 ---
 # 08ds
+$schema: bean/1.0.0
 title: 'ORD-17 bar-split: E(u~) persistence + h^3*F(u~) discriminant with DOF accounting'
 status: completed
 type: task

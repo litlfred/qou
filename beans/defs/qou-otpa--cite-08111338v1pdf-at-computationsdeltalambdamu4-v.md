@@ -1,5 +1,6 @@
 ---
 # qou-otpa
+$schema: bean/1.0.0
 title: Cite 0811.1338v1.pdf at computations/deltalambda/mu4_vs_nuclear_4n_force_bound_probe.py
 status: completed
 pr: 8386

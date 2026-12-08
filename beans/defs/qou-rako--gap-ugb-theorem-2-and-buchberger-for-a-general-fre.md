@@ -1,5 +1,6 @@
 ---
 # qou-rako
+$schema: bean/1.0.0
 title: 'GAP: UGB Theorem 2 and Buchberger for a general free R-algebra (not only k<G>)'
 status: todo
 type: task

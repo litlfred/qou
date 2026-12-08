@@ -1,5 +1,6 @@
 ---
 # qou-w1j9
+$schema: bean/1.0.0
 title: Habiro's twisting element omega settles qou-7dzg's (A)-vs-(B) — the ribbon twist is colour-determined, not a free label
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-umw8
+$schema: bean/1.0.0
 title: 'Paper formalization: content-block props for no_linear_selection + rogers_szego_even (+ A≥1 nuance in corpus)'
 status: completed
 type: task

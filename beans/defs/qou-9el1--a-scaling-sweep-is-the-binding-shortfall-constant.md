@@ -1,5 +1,6 @@
 ---
 # qou-9el1
+$schema: bean/1.0.0
 title: 'A-scaling sweep: is the binding shortfall constant or growing with A?'
 status: completed
 type: task

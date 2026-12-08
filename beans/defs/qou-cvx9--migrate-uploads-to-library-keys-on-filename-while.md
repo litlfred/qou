@@ -1,5 +1,6 @@
 ---
 # qou-cvx9
+$schema: bean/1.0.0
 title: migrate-uploads-to-library keys on filename while pdf-structure keys on the arXiv stamp — divergence silently creates orphan doc dirs
 status: completed
 type: task

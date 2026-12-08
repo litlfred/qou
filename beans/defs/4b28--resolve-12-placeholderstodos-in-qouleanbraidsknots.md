@@ -1,5 +1,6 @@
 ---
 # 4b28
+$schema: bean/1.0.0
 title: Resolve 12 placeholders/TODOs in qou/lean/BraidsKnots
 status: completed
 type: task

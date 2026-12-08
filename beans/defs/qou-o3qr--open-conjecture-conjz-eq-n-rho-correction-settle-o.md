@@ -1,5 +1,6 @@
 ---
 # qou-o3qr
+$schema: bean/1.0.0
 title: 'Open conjecture conj:z-eq-n-rho-correction: settle or keep tracked'
 status: todo
 type: task

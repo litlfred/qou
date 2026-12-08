@@ -1,5 +1,6 @@
 ---
 # qou-gz37
+$schema: bean/1.0.0
 title: 'Third knot found in-corpus: GZ rank grading is NOT s(x) (guard), a source erratum adjudicated, and W_0 as S_3 partition blocks'
 status: completed
 type: task

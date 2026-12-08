@@ -1,5 +1,6 @@
 ---
 # qou-yw40
+$schema: bean/1.0.0
 title: 'beans check fails on main: 13 orphaned parent links to two IDs that never existed'
 status: scrapped
 type: task

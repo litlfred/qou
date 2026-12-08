@@ -1,5 +1,6 @@
 ---
 # qou-25zr
+$schema: bean/1.0.0
 title: 'Session: binding-magnitude MeV map + moduli Vol + keystone NSC coord (post #4084/#4093)'
 status: scrapped
 type: epic

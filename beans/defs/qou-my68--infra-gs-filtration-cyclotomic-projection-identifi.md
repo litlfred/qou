@@ -1,5 +1,6 @@
 ---
 # qou-my68
+$schema: bean/1.0.0
 title: 'Infra: GS-filtration ↔ cyclotomic-projection identification (b3ix residual same_element)'
 status: todo
 pr: 8250

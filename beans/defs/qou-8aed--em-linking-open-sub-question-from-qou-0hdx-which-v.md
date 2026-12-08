@@ -1,5 +1,6 @@
 ---
 # qou-8aed
+$schema: bean/1.0.0
 title: 'EM-linking open sub-question (from qou-0hdx): WHICH volume enters the Freedman-He Vol^{-1/3} template for a proton-PAIR energy — the whole nucleus (Vol ~ A, 6.10% scatter) or the proton subsystem (Vol ~ Z, 5.17%)? Four points cannot discriminate; Z is physically defensible since the pp Coulomb domain is arguably the proton subsystem. Resolved by the same mirror-pair extension as qou-i6rg (A and Z decouple more strongly at higher A) or by deriving the template''s domain from the corpus braid geometry'
 status: scrapped
 type: task

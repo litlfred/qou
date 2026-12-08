@@ -1,5 +1,6 @@
 ---
 # qou-owft
+$schema: bean/1.0.0
 title: 'V12: (w-n) mod 2 = component parity = statistics -- wire or decline'
 status: completed
 type: task

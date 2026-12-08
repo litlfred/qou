@@ -1,5 +1,6 @@
 ---
 # qou-8rg5
+$schema: bean/1.0.0
 title: 'Ruling: nucleon labelling and which strands of the newer nucleon a bond lands on'
 status: todo
 type: task

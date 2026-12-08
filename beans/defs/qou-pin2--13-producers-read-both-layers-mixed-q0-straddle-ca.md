@@ -1,5 +1,6 @@
 ---
 # qou-pin2
+$schema: bean/1.0.0
 title: 'Producers reading BOTH q0 layers: 3 IMPLICIT crossings stamped proton are the real hazard (explicit q_muon_at probes ruled OK)'
 status: completed
 type: task

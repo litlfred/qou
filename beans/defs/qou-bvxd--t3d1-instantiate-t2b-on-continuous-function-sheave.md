@@ -1,5 +1,6 @@
 ---
 # qou-bvxd
+$schema: bean/1.0.0
 title: 'T3/D1: instantiate T2b on continuous-function sheaves + Čech first Chern class infrastructure'
 status: completed
 type: task

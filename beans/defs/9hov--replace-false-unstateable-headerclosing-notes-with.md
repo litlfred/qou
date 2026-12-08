@@ -1,5 +1,6 @@
 ---
 # 9hov
+$schema: bean/1.0.0
 title: Replace false 'unstateable' header+closing notes with honest faithful-(B) framing
 status: completed
 type: task

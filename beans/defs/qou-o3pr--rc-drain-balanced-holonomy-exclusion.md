@@ -1,5 +1,6 @@
 ---
 # qou-o3pr
+$schema: bean/1.0.0
 title: 'RC drain: balanced-holonomy-exclusion (agreement)'
 status: in-progress
 type: task

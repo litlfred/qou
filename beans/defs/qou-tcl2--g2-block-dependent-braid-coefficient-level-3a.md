@@ -1,5 +1,6 @@
 ---
 # qou-tcl2
+$schema: bean/1.0.0
 title: 'G2: block-dependent braid coefficient at level 3A (T(T+1) term)'
 status: todo
 type: task

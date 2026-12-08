@@ -1,5 +1,6 @@
 ---
 # qou-e2fi
+$schema: bean/1.0.0
 title: 'qou-oq5r route (b): full formalization of mass-categorical-descent — additive carrier + linear binding functional + centre/divisor decomposition (owner-selected 2026-08-14)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-sdx8
+$schema: bean/1.0.0
 title: 'Root finders, fits and PSLQ identifications to algebraic numbers and proofs'
 status: todo
 type: task

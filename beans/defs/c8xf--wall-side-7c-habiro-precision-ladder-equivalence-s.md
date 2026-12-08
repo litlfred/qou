@@ -1,5 +1,6 @@
 ---
 # c8xf
+$schema: bean/1.0.0
 title: 'wall-side §7c: habiro-precision-ladder-equivalence — split R-valued coeff axioms'
 status: completed
 type: task

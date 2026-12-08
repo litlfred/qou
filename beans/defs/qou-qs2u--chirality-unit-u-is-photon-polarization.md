@@ -1,5 +1,6 @@
 ---
 # qou-qs2u
+$schema: bean/1.0.0
 title: 'Test: chirality unit u in S^2 is the photon polarization point [v1:v2]'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7ylg
+$schema: bean/1.0.0
 title: 'BUG: main is RED on validate — alg:delta-lambda-closure cites only a remark'
 status: completed
 type: bug

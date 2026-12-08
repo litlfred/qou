@@ -1,5 +1,6 @@
 ---
 # qou-9g14
+$schema: bean/1.0.0
 title: Remark interpreting 1909.06744v1.pdf at folio/quantum-observable-universe/appendix-mass-binding…
 status: completed
 type: task

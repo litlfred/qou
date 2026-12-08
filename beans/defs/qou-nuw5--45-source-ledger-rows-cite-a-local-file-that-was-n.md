@@ -1,5 +1,6 @@
 ---
 # qou-nuw5
+$schema: bean/1.0.0
 title: 45 source-ledger rows cite a local file that was never committed (43 'verified-clean') — re-fetch or downgrade
 status: todo
 type: task

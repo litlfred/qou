@@ -1,5 +1,6 @@
 ---
 # qou-y5rr
+$schema: bean/1.0.0
 title: Remark interpreting 1803.04009v2.pdf at conj:mirror-3d-3d-correspondence
 status: completed
 pr: 8438

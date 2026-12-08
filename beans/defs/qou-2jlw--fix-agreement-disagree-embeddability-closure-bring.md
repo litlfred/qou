@@ -1,5 +1,6 @@
 ---
 # qou-2jlw
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): embeddability-closure (Bring''s surface)'
 status: todo
 type: task

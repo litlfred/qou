@@ -1,5 +1,6 @@
 ---
 # qou-16nw
+$schema: bean/1.0.0
 title: 'Unblock #4834''s two stalled sibling asks (#4886 overlap, #4857 H4 bar-law premise)'
 status: completed
 type: task

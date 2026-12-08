@@ -1,5 +1,6 @@
 ---
 # qou-ogrk
+$schema: bean/1.0.0
 title: 'A2 (leg 1): prove Cov_Planch(ln f, omega3) <= 0 via Ivanov-Olshanski 2nd-order covariance'
 status: todo
 type: task

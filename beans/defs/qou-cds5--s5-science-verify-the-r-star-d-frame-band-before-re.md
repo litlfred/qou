@@ -1,5 +1,6 @@
 ---
 # qou-cds5
+$schema: bean/1.0.0
 title: 'S5 (SCIENCE): verify the r* D-frame band BEFORE re-scoring the six Delta_lambda ansaetze'
 status: completed
 type: task

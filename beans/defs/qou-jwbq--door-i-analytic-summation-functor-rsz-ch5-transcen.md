@@ -1,5 +1,6 @@
 ---
 # qou-jwbq
+$schema: bean/1.0.0
 title: 'Door-i: analytic summation functor (RSZ ch.5 transcendental q-Borel/q-Laplace) — the ONLY surviving C1<->GGM bridge class (slope-changing); investigate + probe'
 status: todo
 type: task

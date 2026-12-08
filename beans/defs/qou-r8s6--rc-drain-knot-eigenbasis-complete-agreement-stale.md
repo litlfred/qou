@@ -1,5 +1,6 @@
 ---
 # qou-r8s6
+$schema: bean/1.0.0
 title: 'RC drain: knot-eigenbasis-complete (agreement stale)'
 status: todo
 type: task

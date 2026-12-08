@@ -1,5 +1,6 @@
 ---
 # qou-v3u2
+$schema: bean/1.0.0
 title: 'Two-nucleon falsification: can any Wedderburn channel unbind pp/nn?'
 status: completed
 type: task

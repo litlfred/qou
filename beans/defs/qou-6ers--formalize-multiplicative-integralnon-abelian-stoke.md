@@ -1,5 +1,6 @@
 ---
 # qou-6ers
+$schema: bean/1.0.0
 title: Formalize multiplicative-integral/non-abelian Stokes for tm_transient_localisation
 status: todo
 type: feature

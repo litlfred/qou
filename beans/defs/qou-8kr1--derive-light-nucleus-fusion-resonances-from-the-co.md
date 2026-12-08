@@ -1,5 +1,6 @@
 ---
 # qou-8kr1
+$schema: bean/1.0.0
 title: Derive light-nucleus fusion resonances from the collision landscape
 status: in-progress
 type: task

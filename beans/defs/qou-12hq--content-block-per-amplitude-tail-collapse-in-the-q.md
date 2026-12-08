@@ -1,5 +1,6 @@
 ---
 # qou-12hq
+$schema: bean/1.0.0
 title: 'Content block: per-amplitude tail collapse in the q-shell hierarchy (prop + scope remark, sec:ns-approaches) (epic qou-a3n3)'
 status: completed
 type: task

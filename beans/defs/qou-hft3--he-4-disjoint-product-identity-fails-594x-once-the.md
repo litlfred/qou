@@ -1,5 +1,6 @@
 ---
 # qou-hft3
+$schema: bean/1.0.0
 title: He-4 disjoint-product identity fails 5.94x once the 480s timeout stops masking it
 status: completed
 type: bug

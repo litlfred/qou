@@ -1,5 +1,6 @@
 ---
 # qou-2c1w
+$schema: bean/1.0.0
 title: deuteron_octahedral_gluing silently dropped its Vol=0 assertion when snappy is absent, keeping allPassed=True
 status: completed
 type: task

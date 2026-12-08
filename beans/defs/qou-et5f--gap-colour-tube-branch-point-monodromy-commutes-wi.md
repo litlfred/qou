@@ -1,5 +1,6 @@
 ---
 # qou-et5f
+$schema: bean/1.0.0
 title: 'GAP: colour-tube branch-point monodromy commutes with the Jimbo colour braiding (conj:colour-tube-monodromy-braided)'
 status: todo
 type: task

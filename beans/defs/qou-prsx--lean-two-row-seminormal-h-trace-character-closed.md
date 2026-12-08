@@ -1,5 +1,6 @@
 ---
 # qou-prsx
+$schema: bean/1.0.0
 title: 'Lean: two-row seminormal H₆ trace, character closed forms, and the B10 reading-3 threshold'
 status: todo
 type: task

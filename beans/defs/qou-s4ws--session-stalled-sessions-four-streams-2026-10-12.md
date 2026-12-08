@@ -1,5 +1,6 @@
 ---
 # qou-s4ws
+$schema: bean/1.0.0
 title: 'Session: consolidate the week''s stalled sessions into four streams (2026-10-12)'
 status: scrapped
 type: epic

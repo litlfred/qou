@@ -1,5 +1,6 @@
 ---
 # qou-sdbm
+$schema: bean/1.0.0
 title: 'Prove or refute conj:b1-soft-sharpness-theorem (non-vanishing depth-2 regulator)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yl2x
+$schema: bean/1.0.0
 title: 'RC drain: tetrahedron-plaquette-hinge-spectral-bridge (agreement unreviewed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-a0gr
+$schema: bean/1.0.0
 title: 'Session: eightfold-way / SU3 queue attack'
 status: completed
 type: task

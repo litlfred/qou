@@ -1,5 +1,6 @@
 ---
 # qou-9x7j
+$schema: bean/1.0.0
 title: 'Drain a–h mass-theory: agreement review of 54 stale/unreviewed blocks'
 status: in-progress
 type: task

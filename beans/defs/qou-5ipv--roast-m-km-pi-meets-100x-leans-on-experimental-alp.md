@@ -1,5 +1,6 @@
 ---
 # qou-5ipv
+$schema: bean/1.0.0
 title: 'ROAST: m_K/m_pi ''meets 100x'' leans on experimental alpha_em (derived alpha_em=609 -> 157000 ppb miss); EM factor full-log fits WORSE than the 2-term truncation — re-scope claim'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pan0
+$schema: bean/1.0.0
 title: 'Mathlib infra absent: spectral sequences, fibration LES, octonions and G2'
 status: todo
 type: task

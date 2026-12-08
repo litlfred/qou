@@ -1,5 +1,6 @@
 ---
 # qou-kz9i
+$schema: bean/1.0.0
 title: 'embeddability-closure: spectral-filter remark genus claims and localisation hypothesis'
 status: todo
 type: task

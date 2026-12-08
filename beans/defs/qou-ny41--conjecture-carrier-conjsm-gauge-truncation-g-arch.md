@@ -1,5 +1,6 @@
 ---
 # qou-ny41
+$schema: bean/1.0.0
 title: 'Conjecture carrier: conj:sm-gauge-truncation (G_arch undefined; class satisfied by any G)'
 status: todo
 type: task

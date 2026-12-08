@@ -1,5 +1,6 @@
 ---
 # qou-e84s
+$schema: bean/1.0.0
 title: 'R3: experimental Qβ sensitivity budget (dq*/dQβ≈−0.54 vs current σ(Qβ))'
 status: completed
 type: task

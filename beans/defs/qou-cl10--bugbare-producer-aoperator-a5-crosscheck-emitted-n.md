@@ -1,5 +1,6 @@
 ---
 # qou-cl10
+$schema: bean/1.0.0
 title: 'BUG(bare producer): aoperator_a5_crosscheck emitted no scriptFile/scriptHash and re-running would DELETE the backfilled q0Anchor/q0Value'
 status: completed
 type: task

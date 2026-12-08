@@ -1,5 +1,6 @@
 ---
 # qou-nt10
+$schema: bean/1.0.0
 title: 'Route A follow-up: re-derive the sites that use the positron as the mirror word'
 status: todo
 type: task

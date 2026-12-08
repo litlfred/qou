@@ -1,5 +1,6 @@
 ---
 # qou-mq3p
+$schema: bean/1.0.0
 title: 'M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition & Complex Contour/Hadamard'
 status: todo
 type: feature

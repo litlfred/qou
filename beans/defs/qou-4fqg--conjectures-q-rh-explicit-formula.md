@@ -1,5 +1,6 @@
 ---
 # qou-4fqg
+$schema: bean/1.0.0
 title: 'Conjectures: q-RH / explicit formula'
 status: completed
 type: epic

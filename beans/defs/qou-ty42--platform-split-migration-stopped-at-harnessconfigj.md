@@ -1,5 +1,6 @@
 ---
 # qou-ty42
+$schema: bean/1.0.0
 title: 'EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)'
 status: scrapped
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-3i7m
+$schema: bean/1.0.0
 title: Reconcile the 35 prefix-less references reported by gen-block-jsonld
 status: completed
 type: task

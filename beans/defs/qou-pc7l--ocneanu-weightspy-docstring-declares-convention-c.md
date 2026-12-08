@@ -1,5 +1,6 @@
 ---
 # qou-pc7l
+$schema: bean/1.0.0
 title: ocneanu_weights.py docstring declares convention C while its code runs convention D
 status: completed
 type: task

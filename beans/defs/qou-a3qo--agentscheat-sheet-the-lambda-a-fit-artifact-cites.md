@@ -1,5 +1,6 @@
 ---
 # qou-a3qo
+$schema: bean/1.0.0
 title: 'AGENTS/cheat-sheet: "the lambda_A fit artifact" cites an audit measured 6-of-7 ROBUST'
 status: completed
 type: task

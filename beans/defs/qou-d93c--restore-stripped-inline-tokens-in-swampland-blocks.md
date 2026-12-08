@@ -1,5 +1,6 @@
 ---
 # qou-d93c
+$schema: bean/1.0.0
 title: 'RESTORE: stripped inline tokens in swampland blocks (5 sites — dropped math/cross-refs, content loss; recover from git history) + regime-table rem:/def: mismatches + duplicate Deep-quantum labels (trap-drain it-b5)'
 status: completed
 type: task

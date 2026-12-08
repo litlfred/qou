@@ -1,5 +1,6 @@
 ---
 # nbnx
+$schema: bean/1.0.0
 title: Review blocks 21-25
 status: completed
 type: task

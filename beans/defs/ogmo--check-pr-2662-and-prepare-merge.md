@@ -1,5 +1,6 @@
 ---
 # ogmo
+$schema: bean/1.0.0
 title: Check PR 2662 and prepare merge
 status: completed
 type: task

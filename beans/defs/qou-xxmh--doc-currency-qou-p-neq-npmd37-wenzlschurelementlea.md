@@ -1,5 +1,6 @@
 ---
 # qou-xxmh
+$schema: bean/1.0.0
 title: 'DOC-CURRENCY: qou-p-neq-np.md:37 + WenzlSchurElement.lean:153-157 call the TL stratification a ''follow-on''; it landed on main'
 status: completed
 type: task

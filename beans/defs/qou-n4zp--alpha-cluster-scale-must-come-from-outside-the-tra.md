@@ -1,5 +1,6 @@
 ---
 # qou-n4zp
+$schema: bean/1.0.0
 title: 'Alpha-cluster scale must come from outside the trace channel: 20.6-33.8% supplied'
 status: completed
 type: task

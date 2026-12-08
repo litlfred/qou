@@ -1,5 +1,6 @@
 ---
 # qou-paak
+$schema: bean/1.0.0
 title: Canonical c4^even rung via H4 Hoefsmit (coordinate w/ bean 8we6)
 status: completed
 type: task

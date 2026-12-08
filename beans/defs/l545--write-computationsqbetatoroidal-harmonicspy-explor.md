@@ -1,5 +1,6 @@
 ---
 # l545
+$schema: bean/1.0.0
 title: Write computations/qbeta/toroidal_harmonics.py exploratory script
 status: completed
 type: task

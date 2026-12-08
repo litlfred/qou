@@ -1,5 +1,6 @@
 ---
 # qou-xgt8
+$schema: bean/1.0.0
 title: 'JointGaloisBraidFigure8: kappa_commutes_bar'
 status: todo
 type: task

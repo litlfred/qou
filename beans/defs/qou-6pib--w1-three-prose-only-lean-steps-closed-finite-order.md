@@ -1,5 +1,6 @@
 ---
 # qou-6pib
+$schema: bean/1.0.0
 title: 'W1: three prose-only Lean steps closed — finite order by pigeonhole, Mobius three-point rigidity, the gauge/spectral-curve dictionary'
 status: todo
 type: task

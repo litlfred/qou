@@ -1,5 +1,6 @@
 ---
 # qou-4w5b
+$schema: bean/1.0.0
 title: GitHub PR create, update AND merge all 5xx intermittently — and a 5xx does NOT mean the write failed; re-read before retrying
 status: completed
 type: task

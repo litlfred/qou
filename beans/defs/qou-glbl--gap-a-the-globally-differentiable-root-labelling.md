@@ -1,5 +1,6 @@
 ---
 # qou-glbl
+$schema: bean/1.0.0
 title: 'GAP A CLOSED, UNCONDITIONALLY: envelopeS_total_concrete_final proves S(pi) = S(0) + pi^2 with NO hypotheses.'
 status: completed
 type: task

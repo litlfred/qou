@@ -1,5 +1,6 @@
 ---
 # qou-p4fr
+$schema: bean/1.0.0
 title: y_lambda_wenzl_bridge_numeric lowers global mpmath precision and never restores it
 status: completed
 type: task

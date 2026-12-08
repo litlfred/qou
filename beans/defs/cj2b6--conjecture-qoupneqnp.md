@@ -1,5 +1,6 @@
 ---
 # cj2b6
+$schema: bean/1.0.0
 title: 'Conjecture carrier: QouPNeqNp (QouPNeqNp.lean) — §3b, framework/substrate §3b carrier'
 status: completed
 type: task

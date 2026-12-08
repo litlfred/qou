@@ -1,5 +1,6 @@
 ---
 # qou-5vkl
+$schema: bean/1.0.0
 title: Stability
 status: in-progress
 type: milestone

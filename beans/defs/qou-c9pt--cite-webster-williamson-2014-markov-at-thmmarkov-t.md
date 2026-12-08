@@ -1,5 +1,6 @@
 ---
 # qou-c9pt
+$schema: bean/1.0.0
 title: Cite [webster-williamson-2014-markov] at thm:markov-trace-factorization
 status: completed
 type: task

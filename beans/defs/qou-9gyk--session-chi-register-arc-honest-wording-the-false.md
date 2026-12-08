@@ -1,5 +1,6 @@
 ---
 # qou-9gyk
+$schema: bean/1.0.0
 title: 'Session: chi register arc — honest wording, the false rank claim, and the three tr(id_A) values'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vv8v
+$schema: bean/1.0.0
 title: 'Session: alg-geom proof hardening (dilog equivalence)'
 status: completed
 type: epic

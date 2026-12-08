@@ -1,5 +1,6 @@
 ---
 # dt0z
+$schema: bean/1.0.0
 title: Prove tm_transient_localisation.lean
 status: completed
 type: task

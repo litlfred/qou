@@ -1,5 +1,6 @@
 ---
 # qou-1v9j
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): photon-augmentation-jet (Bring''s surface)'
 status: todo
 type: task

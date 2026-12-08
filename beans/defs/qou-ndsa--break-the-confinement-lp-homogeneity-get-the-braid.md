@@ -1,5 +1,6 @@
 ---
 # qou-ndsa
+$schema: bean/1.0.0
 title: 'Break the confinement-LP homogeneity: get the braid into t or G, not just n_target'
 status: todo
 type: task

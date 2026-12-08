@@ -1,5 +1,6 @@
 ---
 # qou-t1n8
+$schema: bean/1.0.0
 title: 'GAP: reconcile the three complex readings of tr_M (modulus/phase, Re/Im binding-Q_beta, Re/Im mass-width)'
 status: todo
 type: task

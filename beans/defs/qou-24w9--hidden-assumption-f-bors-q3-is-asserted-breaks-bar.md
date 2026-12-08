@@ -1,5 +1,6 @@
 ---
 # qou-24w9
+$schema: bean/1.0.0
 title: 'HIDDEN ASSUMPTION: F_Bor''s /q^3 is asserted, breaks bar-symmetry, and carries 37% of m_p'
 status: completed
 type: task

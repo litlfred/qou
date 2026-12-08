@@ -1,5 +1,6 @@
 ---
 # qou-xsv8
+$schema: bean/1.0.0
 title: 'ROAST: prf:quantum-dilogarithm-stratified Step 1 pairing is diagonal, not anti-diagonal'
 status: completed
 pr: 8217

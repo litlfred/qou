@@ -1,5 +1,6 @@
 ---
 # qou-fls0
+$schema: bean/1.0.0
 title: Cross-check [bujack2022] at folio/quantum-observable-universe/predicted-spectra/schrodinger-col…
 status: completed
 type: task

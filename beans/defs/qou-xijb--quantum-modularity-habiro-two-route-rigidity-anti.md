@@ -1,5 +1,6 @@
 ---
 # qou-xijb
+$schema: bean/1.0.0
 title: Quantum-modularity / Habiro two-route rigidity — anti-fit lever on S (combinatorial ζ_N algebraic + analytic q₀ transcendental)
 status: todo
 pr: 8245

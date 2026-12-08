@@ -1,5 +1,6 @@
 ---
 # qou-89f9
+$schema: bean/1.0.0
 title: 'Session: alien-calculus ↔ Habiro connection deep-dives + overclaim cleanup'
 status: scrapped
 type: epic

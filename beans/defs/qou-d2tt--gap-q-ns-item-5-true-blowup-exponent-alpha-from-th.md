@@ -1,5 +1,6 @@
 ---
 # qou-d2tt
+$schema: bean/1.0.0
 title: 'GAP: q-NS item 5, true blowup exponent alpha from the q-NS spectrum'
 status: todo
 type: task

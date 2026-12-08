@@ -1,5 +1,6 @@
 ---
 # 4lss
+$schema: bean/1.0.0
 title: 'Session: Elliott SU(3) + q-deformed nuclear/atomic screening — incorporation analysis'
 status: completed
 type: epic

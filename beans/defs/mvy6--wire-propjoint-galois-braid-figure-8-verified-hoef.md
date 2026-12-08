@@ -1,5 +1,6 @@
 ---
 # mvy6
+$schema: bean/1.0.0
 title: 'Wire prop:joint-galois-braid-figure-8-verified: Hoefsmit (2,2) bar-vs-braid commutation probe + fix vacuous Lean'
 status: todo
 type: task

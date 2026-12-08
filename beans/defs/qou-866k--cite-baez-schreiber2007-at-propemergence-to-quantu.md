@@ -1,5 +1,6 @@
 ---
 # qou-866k
+$schema: bean/1.0.0
 title: Cite [baez-schreiber2007] at prop:emergence-to-quantum-flat
 status: completed
 type: task

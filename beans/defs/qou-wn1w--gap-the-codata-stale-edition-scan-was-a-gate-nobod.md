@@ -1,5 +1,6 @@
 ---
 # qou-wn1w
+$schema: bean/1.0.0
 title: 'GAP: the CODATA stale-edition scan was a gate nobody ran'
 status: completed
 type: task

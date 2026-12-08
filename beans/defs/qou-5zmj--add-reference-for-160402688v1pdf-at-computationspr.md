@@ -1,5 +1,6 @@
 ---
 # qou-5zmj
+$schema: bean/1.0.0
 title: Add reference for 1604.02688v1.pdf at computations/probes/deltalambda_normal_surface_classes_prob…
 status: completed
 type: task

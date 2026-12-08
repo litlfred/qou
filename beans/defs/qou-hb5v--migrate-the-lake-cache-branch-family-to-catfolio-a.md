@@ -1,5 +1,6 @@
 ---
 # qou-hb5v
+$schema: bean/1.0.0
 title: Migrate the lake-cache branch family to cat/folio-assistant-sci/lake-cache/ (declared in qou.json)
 status: completed
 type: task

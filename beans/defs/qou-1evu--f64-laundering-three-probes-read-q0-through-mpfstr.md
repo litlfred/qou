@@ -1,5 +1,6 @@
 ---
 # qou-1evu
+$schema: bean/1.0.0
 title: 'f64 laundering: three probes read q0 through mpf(str(f64)), freezing a 17-digit floor'
 status: completed
 type: task

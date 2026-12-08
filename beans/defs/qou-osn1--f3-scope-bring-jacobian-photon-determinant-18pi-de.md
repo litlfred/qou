@@ -1,5 +1,6 @@
 ---
 # qou-osn1
+$schema: bean/1.0.0
 title: 'F3 [scope]: Bring-Jacobian photon determinant 1/(8pi) — decidable next step after zeta_Delta1(0)=-b1 lead'
 status: completed
 type: task

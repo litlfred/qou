@@ -1,5 +1,6 @@
 ---
 # qou-pwz4
+$schema: bean/1.0.0
 title: Formalize Eightfold Way U-Spin Charge Invariance, Microscopic Coleman-Glashow Borromean V3 QED Identity, & Lambda-Sigma0 e_{(2,1)} Sub-Projector Resolution
 status: completed
 type: task

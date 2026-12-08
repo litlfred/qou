@@ -1,5 +1,6 @@
 ---
 # qou-c7lf
+$schema: bean/1.0.0
 title: Cite 1003.4808v2.pdf at prop:phi-q-aj-machinery-identification
 status: completed
 type: task

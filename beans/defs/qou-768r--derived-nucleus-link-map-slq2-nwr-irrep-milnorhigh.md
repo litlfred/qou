@@ -1,5 +1,6 @@
 ---
 # qou-768r
+$schema: bean/1.0.0
 title: 'Derived nucleus->link map: SLq(2) (N,w,r)->irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list'
 status: todo
 type: task

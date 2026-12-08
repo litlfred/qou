@@ -1,5 +1,6 @@
 ---
 # qou-jh3m
+$schema: bean/1.0.0
 title: 'M1 machinery: ratio propagation m=rho_P-sigma_D/sigma_A -> explicit C -> verify N0<=78'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # x7h8
+$schema: bean/1.0.0
 title: 'Rogers-dilog Li2q <-> Rogers q-ultraspherical duality: make the absent connection explicit (compact bar-even Askey)'
 status: todo
 type: task

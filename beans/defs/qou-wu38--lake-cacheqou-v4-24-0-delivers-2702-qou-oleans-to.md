@@ -1,5 +1,6 @@
 ---
 # qou-wu38
+$schema: bean/1.0.0
 title: lake-cache/qou-v4-24-0 delivers 2702 QOU oleans to the PRE-RENAME content/ path and exits 0
 status: completed
 type: task

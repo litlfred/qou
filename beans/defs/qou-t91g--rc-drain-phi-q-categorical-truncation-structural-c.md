@@ -1,5 +1,6 @@
 ---
 # qou-t91g
+$schema: bean/1.0.0
 title: 'RC drain: phi-q-categorical-truncation (structural conjecture-untracked)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-slfm
+$schema: bean/1.0.0
 title: Length/Time Reconciliation (Reeb Flow, Computation Time, E = m c_q^2, L_cal) & Bekenstein-Hawking Entropy via Light-Cone (LCQ) Approach
 status: todo
 type: feature

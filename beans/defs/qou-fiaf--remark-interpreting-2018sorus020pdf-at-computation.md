@@ -1,5 +1,6 @@
 ---
 # qou-fiaf
+$schema: bean/1.0.0
 title: Remark interpreting 2018SORUS020.pdf at computations/whitehead_c_sigma_torsion.py
 status: completed
 type: task

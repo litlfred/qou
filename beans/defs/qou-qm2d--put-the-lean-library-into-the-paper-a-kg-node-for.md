@@ -1,5 +1,6 @@
 ---
 # qou-qm2d
+$schema: bean/1.0.0
 title: 'Put the Lean library into the paper: a KG node for every library module'
 status: todo
 type: epic

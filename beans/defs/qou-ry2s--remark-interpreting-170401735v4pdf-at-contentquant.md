@@ -1,5 +1,6 @@
 ---
 # qou-ry2s
+$schema: bean/1.0.0
 title: Remark interpreting 1704.01735v4.pdf at folio/quantum-observable-universe/mass-theory/cyclotomi…
 status: completed
 type: task

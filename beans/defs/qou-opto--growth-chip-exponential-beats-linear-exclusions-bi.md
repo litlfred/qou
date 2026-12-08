@@ -1,5 +1,6 @@
 ---
 # qou-opto
+$schema: bean/1.0.0
 title: 'Growth chip: exponential-beats-linear exclusions (BindingQBesselKernel + other tower-growth prose)'
 status: completed
 type: task

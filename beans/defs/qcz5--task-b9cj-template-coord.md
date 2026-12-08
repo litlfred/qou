@@ -1,5 +1,6 @@
 ---
 # qcz5
+$schema: bean/1.0.0
 title: 'Coord: b9cj epic template — content-bearing (no instance) vs instance:=sorry'
 status: completed
 type: task

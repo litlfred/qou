@@ -1,5 +1,6 @@
 ---
 # ylgh
+$schema: bean/1.0.0
 title: 'Session: amazing-mendel — frontier triage + bean-backlog hygiene'
 status: scrapped
 type: epic

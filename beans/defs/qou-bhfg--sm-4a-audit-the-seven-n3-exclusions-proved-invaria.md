@@ -1,5 +1,6 @@
 ---
 # qou-bhfg
+$schema: bean/1.0.0
 title: 'SM-4A: audit the seven N=3 exclusions — proved-invariant vs probe, flag convention-C/float64 provenance'
 status: completed
 type: task

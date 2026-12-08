@@ -1,5 +1,6 @@
 ---
 # qou-v7ms
+$schema: bean/1.0.0
 title: 'The (2,1) shape objection is a theorem under linearity: trace-factoring functionals at one partition are 1-dimensional'
 status: completed
 type: task

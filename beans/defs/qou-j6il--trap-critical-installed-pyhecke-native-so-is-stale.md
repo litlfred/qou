@@ -1,5 +1,6 @@
 ---
 # qou-j6il
+$schema: bean/1.0.0
 title: 'TRAP (critical): installed pyhecke_native .so is STALE and returns convention C -- any producer run silently reintroduces C'
 status: completed
 type: task

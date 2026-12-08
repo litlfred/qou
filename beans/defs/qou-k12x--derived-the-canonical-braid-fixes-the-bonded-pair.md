@@ -1,5 +1,6 @@
 ---
 # qou-k12x
+$schema: bean/1.0.0
 title: 'DERIVED: the canonical braid fixes the bonded-pair linking number — non-uniformly, and undefined for p-n'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-lr57
+$schema: bean/1.0.0
 title: block_swap_binding's June value is explained — and June's y_lambda table violated the two-row cap by 7%
 status: todo
 type: task

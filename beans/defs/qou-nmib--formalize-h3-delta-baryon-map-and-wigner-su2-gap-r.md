@@ -1,5 +1,6 @@
 ---
 # qou-nmib
+$schema: bean/1.0.0
 title: 'Delta(1232) quartet at N=2: the I_3 labelling is DONE and sorry-free; open only on a wiring decision (no content block cites QOU/EightfoldWay/)'
 status: completed
 type: task

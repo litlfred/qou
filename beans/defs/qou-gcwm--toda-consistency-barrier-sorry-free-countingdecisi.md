@@ -1,5 +1,6 @@
 ---
 # qou-gcwm
+$schema: bean/1.0.0
 title: 'Toda-consistency barrier: sorry-free CountingDecisionBarrier.lean (transfer not entailed by Toda)'
 status: todo
 type: task

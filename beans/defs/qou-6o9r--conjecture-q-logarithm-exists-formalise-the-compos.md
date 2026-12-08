@@ -1,5 +1,6 @@
 ---
 # qou-6o9r
+$schema: bean/1.0.0
 title: 'Conjecture q-logarithm-exists: formalise the compositional inverse of exp_q in R[[y]]'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3wxk
+$schema: bean/1.0.0
 title: 'A7: chiral-EFT power counting / Tjon-line placement as magnitude diagnostic'
 status: todo
 pr: 8327

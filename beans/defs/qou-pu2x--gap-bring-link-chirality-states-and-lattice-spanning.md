@@ -1,5 +1,6 @@
 ---
 # qou-pu2x
+$schema: bean/1.0.0
 title: 'GAP: Bring-link chirality — which object are the states, and does Γ₄ span M₂(ℝ) (Borel density)'
 status: todo
 type: task

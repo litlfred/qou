@@ -1,5 +1,6 @@
 ---
 # qou-uhzk
+$schema: bean/1.0.0
 title: 'Knowledge graph was empty: generate it, and the two generator defects that found'
 status: completed
 type: task

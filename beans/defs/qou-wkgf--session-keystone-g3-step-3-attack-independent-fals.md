@@ -1,5 +1,6 @@
 ---
 # qou-wkgf
+$schema: bean/1.0.0
 title: 'Session: keystone G3 step-3 attack — independent falsifiable test of GGM 4₁ Stokes integer substrate-eval → N_odd (parallel to qou-vr3q)'
 status: completed
 type: epic

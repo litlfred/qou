@@ -1,5 +1,6 @@
 ---
 # qou-hp3g
+$schema: bean/1.0.0
 title: qou-mass vendor mirror is drifted on main — 1 missing + 9 drifted, sources moved 2-4 days ago
 status: completed
 type: task

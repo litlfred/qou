@@ -1,5 +1,6 @@
 ---
 # qou-bmyx
+$schema: bean/1.0.0
 title: 'ArgPrinciple: argument-principle scaffold for PI-3 (zero-counting via contour/residues) — the least-Analysis-blocked of the three walls'
 status: completed
 type: task

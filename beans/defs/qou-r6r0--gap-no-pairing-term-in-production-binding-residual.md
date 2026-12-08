@@ -1,5 +1,6 @@
 ---
 # qou-r6r0
+$schema: bean/1.0.0
 title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task

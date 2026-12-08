@@ -1,5 +1,6 @@
 ---
 # qou-yhod
+$schema: bean/1.0.0
 title: 'GAP: dimHLF is not known to be transpose-invariant — the two-row/two-column bridge is proved only at n = 3..6'
 status: completed
 type: task

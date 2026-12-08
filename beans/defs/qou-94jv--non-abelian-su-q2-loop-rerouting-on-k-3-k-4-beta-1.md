@@ -1,5 +1,6 @@
 ---
 # qou-94jv
+$schema: bean/1.0.0
 title: Non-abelian SU_q(2) loop rerouting on K_3 / K_4 (beta_1 = 1, 3 skein cycles) vs classical Kirchhoff concavity (D(4) <= 3 D(2)) against AME2020 super-pairwise binding
 status: completed
 type: task

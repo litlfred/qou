@@ -1,5 +1,6 @@
 ---
 # qou-cbnq
+$schema: bean/1.0.0
 title: 'RC drain: q-dilogarithm-unique (agreement stale)'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tqr9
+$schema: bean/1.0.0
 title: Agent-adjudicated QA axes are silently lost by "regenerate rather than merge" conflict resolution
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-b88x
+$schema: bean/1.0.0
 title: 'Session: PR 4928 convention D — prepmerge'
 status: completed
 type: epic

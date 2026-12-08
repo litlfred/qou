@@ -1,5 +1,6 @@
 ---
 # qou-btqh
+$schema: bean/1.0.0
 title: 'GAP: drain upstream float64 feeding braid-encoding-audit cross-check (option_b_proton_mass_full_chain + markov-trace-assembly)'
 status: completed
 type: task

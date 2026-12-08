@@ -1,5 +1,6 @@
 ---
 # qou-58w3
+$schema: bean/1.0.0
 title: he4-two-row-dominance pins a convention-C 866/1000 that D makes exactly 1
 status: completed
 type: task

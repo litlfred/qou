@@ -1,5 +1,6 @@
 ---
 # qou-ard8
+$schema: bean/1.0.0
 title: 'N=7 rung (TL18): rank/unrank + dd engine per 2026-07-25 design note (parked)'
 status: scrapped
 type: task

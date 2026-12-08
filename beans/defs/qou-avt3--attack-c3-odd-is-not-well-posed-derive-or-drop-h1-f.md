@@ -1,5 +1,6 @@
 ---
 # qou-avt3
+$schema: bean/1.0.0
 title: 'ATTACK 3 (blocked upstream): c3^odd is not well-posed until (H1) is derived or dropped'
 status: todo
 type: task

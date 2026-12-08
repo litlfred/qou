@@ -1,5 +1,6 @@
 ---
 # qou-93ap
+$schema: bean/1.0.0
 title: 'ALPHA-2 reopened: 1/alpha best derived form is -468 ppb, not resolved at 6.7'
 status: completed
 type: task

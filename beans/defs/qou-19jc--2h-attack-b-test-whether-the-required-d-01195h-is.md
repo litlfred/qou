@@ -1,5 +1,6 @@
 ---
 # qou-19jc
+$schema: bean/1.0.0
 title: '2H ATTACK B: test whether the required d = -0.1195h is the sigma^2 stacked crossing or another Hecke-admissible element, NOT a free parameter'
 status: todo
 type: task

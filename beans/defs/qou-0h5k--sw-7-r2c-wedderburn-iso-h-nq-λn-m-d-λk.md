@@ -1,5 +1,6 @@
 ---
 # qou-0h5k
+$schema: bean/1.0.0
 title: 'SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)'
 status: completed
 type: task

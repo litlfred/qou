@@ -1,5 +1,6 @@
 ---
 # qou-zwz6
+$schema: bean/1.0.0
 title: 'Route 2: U_q(su2) lattice gauge Hamiltonian on the 4-valent Bring graph at real q (generalise Levin-Wen)'
 status: completed
 type: task

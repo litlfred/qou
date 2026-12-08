@@ -1,5 +1,6 @@
 ---
 # qou-tpt6
+$schema: bean/1.0.0
 title: QIntegerMassFormula launders its conjecture into IsAMEValue.fits_bound, a class with zero instances
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-fngs
+$schema: bean/1.0.0
 title: 'Vacuous: instance canonical makes GBFiltrationCollapsesAtE2 free for every R'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-8q0u
+$schema: bean/1.0.0
 title: 'Rust hecke-engine: stale muon q0 in doc-comments + gp_cross_validate bin (f64 Q_0 already proton; NO production muon literal)'
 status: completed
 type: task

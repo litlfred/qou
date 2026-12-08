@@ -1,5 +1,6 @@
 ---
 # qou-yu4s
+$schema: bean/1.0.0
 title: Audit substrate-parameter-brings.md and substrate-parameter-unique.md — q₀ is observed/varying, NOT derived
 status: completed
 type: task

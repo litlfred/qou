@@ -1,5 +1,6 @@
 ---
 # qou-85aj
+$schema: bean/1.0.0
 title: 'lean-axiom-guard: 54/59 registry modules have no source (pre-Q3 paths); missing source must fail freshness'
 status: in-progress
 type: bug

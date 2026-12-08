@@ -1,5 +1,6 @@
 ---
 # qou-r6ki
+$schema: bean/1.0.0
 title: Cite 0006156v1.pdf at prop:faddeev-phib-uniqueness
 status: completed
 pr: 8397

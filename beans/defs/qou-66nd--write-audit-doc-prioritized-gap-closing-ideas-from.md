@@ -1,5 +1,6 @@
 ---
 # qou-66nd
+$schema: bean/1.0.0
 title: 'Write audit doc: prioritized gap-closing ideas from uploads'
 status: completed
 type: task

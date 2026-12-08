@@ -1,5 +1,6 @@
 ---
 # qou-noj1
+$schema: bean/1.0.0
 title: 'QA-sidecar NEW criterion refs-prose-mentions (user ask): agent audit validating named objects mentioned in prose resolve to a uses[]/defterm ref OR are introduced-before-use — catches forward-refs detangler misses (DAG-only, e.g. ''Bring''s surface specialisation'' in ch4)'
 status: completed
 type: task

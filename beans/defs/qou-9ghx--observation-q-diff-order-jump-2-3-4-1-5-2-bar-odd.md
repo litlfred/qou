@@ -1,5 +1,6 @@
 ---
 # qou-9ghx
+$schema: bean/1.0.0
 title: 'OBSERVATION: q-diff order jump 2->3 (4_1->5_2) = bar-odd chiral locus; c_k q-Bessel is 2nd-order (bar-even)'
 status: completed
 type: task

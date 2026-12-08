@@ -1,5 +1,6 @@
 ---
 # qou-qc3e
+$schema: bean/1.0.0
 title: 'Error-controlled averaging for tr_M at many strands: cumulant linearity, cited Berry-Esseen, transfer matrix'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # vaud
+$schema: bean/1.0.0
 title: The committed vacuity-audit JSON is stale by 78 defects — it reports 44 where the corpus has 122
 status: completed
 type: bug

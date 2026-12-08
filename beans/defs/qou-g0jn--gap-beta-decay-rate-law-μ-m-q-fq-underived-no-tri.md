@@ -1,5 +1,6 @@
 ---
 # qou-g0jn
+$schema: bean/1.0.0
 title: 'GAP: beta-decay rate law — μ₀, |M_q|², f(Q) underived; no trigger/probability mechanism; no SDP→rate link'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-aei3
+$schema: bean/1.0.0
 title: Resolve QOU/ParticleInteractions/atomic_lp_stability.lean sorries
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # w50e
+$schema: bean/1.0.0
 title: '#2306 #12: geom_yekutieli §3b-cond restructure (own follow-up PR + mass-binding appendix sync)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ccbg
+$schema: bean/1.0.0
 title: 'G1: phiBProd numerator strip upper bound (Multipliable.norm_tprod + add_one_le_exp)'
 status: completed
 type: task

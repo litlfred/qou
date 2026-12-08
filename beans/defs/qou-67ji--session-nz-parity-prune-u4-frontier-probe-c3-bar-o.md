@@ -1,5 +1,6 @@
 ---
 # qou-67ji
+$schema: bean/1.0.0
 title: 'Session: NZ-parity prune + u4 frontier probe (c3 bar-odd S)'
 status: completed
 type: epic

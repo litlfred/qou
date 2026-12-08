@@ -1,5 +1,6 @@
 ---
 # qou-m4fp
+$schema: bean/1.0.0
 title: 'V2: fix the framing convention — CWF decides whether T(t) is the writhe in disguise'
 status: todo
 type: task

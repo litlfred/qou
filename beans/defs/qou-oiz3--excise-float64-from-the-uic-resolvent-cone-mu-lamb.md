@@ -1,5 +1,6 @@
 ---
 # qou-oiz3
+$schema: bean/1.0.0
 title: excise float64 from the UIC resolvent cone (mu_lambda, s_*) -- owner directive 2026-09-12
 status: todo
 type: task

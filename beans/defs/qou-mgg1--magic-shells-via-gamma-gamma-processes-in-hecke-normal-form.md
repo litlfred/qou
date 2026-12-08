@@ -1,5 +1,6 @@
 ---
 # qou-mgg1
+$schema: bean/1.0.0
 title: Magic shells via gamma-gamma processes in Hecke normal form (capture, photon excitation, e-e interaction)
 status: completed
 type: task

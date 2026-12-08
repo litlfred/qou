@@ -1,5 +1,6 @@
 ---
 # qou-o2fv
+$schema: bean/1.0.0
 title: 'Coulomb ρ_A: shape factor and more mirror quartets'
 status: todo
 type: task

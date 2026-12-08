@@ -1,5 +1,6 @@
 ---
 # qou-6he8
+$schema: bean/1.0.0
 title: Formalize κ-verdict in Lean (residual ≥3-body, deuteron refutation)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-eptr
+$schema: bean/1.0.0
 title: EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end
 status: todo
 type: task

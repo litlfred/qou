@@ -1,5 +1,6 @@
 ---
 # qou-694w
+$schema: bean/1.0.0
 title: 'GAP: q0 proton pin carries factor 2, F_Bor normalisation and fitted -12'
 status: todo
 type: task

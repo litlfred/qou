@@ -1,5 +1,6 @@
 ---
 # qou-plck
+$schema: bean/1.0.0
 title: 'Planck length: already ruled a CAL-4 violation in the corpus — the live reading is categorical, not metric'
 status: todo
 type: task

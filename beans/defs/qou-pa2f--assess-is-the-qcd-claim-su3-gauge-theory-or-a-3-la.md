@@ -1,5 +1,6 @@
 ---
 # qou-pa2f
+$schema: bean/1.0.0
 title: 'Assess: is the QCD claim SU(3) gauge theory or a 3-label colour index'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-sdx6
+$schema: bean/1.0.0
 title: 'Production compute exact: qou-mass and hecke-engine over Q(q), evaluate only at the end'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-r1yj
+$schema: bean/1.0.0
 title: Lift the (T,S) grading into the 3-strands-per-nucleon construction
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7wf6
+$schema: bean/1.0.0
 title: 'qou-0cyu G5 CLOSED: sum_j m_j(n)^2 = catalan n proved for general n by reflection + Vandermonde'
 status: completed
 type: task

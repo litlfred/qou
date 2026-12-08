@@ -1,5 +1,6 @@
 ---
 # qou-hy2t
+$schema: bean/1.0.0
 title: 'PC3: sustained-forcing channel note as surviving classical-blowup candidate (regularity-breakdown authorNote)'
 status: completed
 type: task

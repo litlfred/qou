@@ -1,5 +1,6 @@
 ---
 # qou-8x1l
+$schema: bean/1.0.0
 title: 'y_lambda symbolic witnesses are convention C (sqrt-q): blocks rho_k_h3a_refinement Schur-Weyl and 5 downstream'
 status: completed
 type: task

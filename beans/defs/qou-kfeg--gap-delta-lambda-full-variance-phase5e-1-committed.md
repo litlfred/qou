@@ -1,5 +1,6 @@
 ---
 # qou-kfeg
+$schema: bean/1.0.0
 title: 'GAP: delta-lambda-full-variance-phase5e-1 committed witness is not reproducible (~1e-8), cause unidentified'
 status: todo
 type: task

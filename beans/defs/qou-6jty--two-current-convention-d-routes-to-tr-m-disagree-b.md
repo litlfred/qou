@@ -1,5 +1,6 @@
 ---
 # qou-6jty
+$schema: bean/1.0.0
 title: RETRACTED before it was ever filed — the "two convention-D tr_M routes disagree by 0.92" question is closed, and was closed in a docstring since 2026-05-17
 status: completed
 type: task

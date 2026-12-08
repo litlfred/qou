@@ -1,5 +1,6 @@
 ---
 # foxn
+$schema: bean/1.0.0
 title: 'Integration: detangler watcher - forward-ref (3 items)'
 status: completed
 type: task

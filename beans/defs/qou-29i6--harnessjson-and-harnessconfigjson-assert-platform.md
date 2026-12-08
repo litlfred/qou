@@ -1,5 +1,6 @@
 ---
 # qou-29i6
+$schema: bean/1.0.0
 title: harness.json and harness.config.json assert platform-main behaviour as present-tense fact
 status: completed
 type: bug

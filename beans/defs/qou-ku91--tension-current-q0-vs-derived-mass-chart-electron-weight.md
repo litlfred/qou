@@ -1,5 +1,6 @@
 ---
 # qou-ku91
+$schema: bean/1.0.0
 title: 'Tension: current q0 (hand-placed electron weight) vs derived mass-chart weight w_e'
 status: in-progress
 type: task

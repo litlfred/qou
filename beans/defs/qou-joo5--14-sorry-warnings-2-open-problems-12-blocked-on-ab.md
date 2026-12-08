@@ -1,5 +1,6 @@
 ---
 # qou-joo5
+$schema: bean/1.0.0
 title: '14 sorry warnings: 2 open problems, 12 blocked on absent Mathlib theory'
 status: completed
 type: task

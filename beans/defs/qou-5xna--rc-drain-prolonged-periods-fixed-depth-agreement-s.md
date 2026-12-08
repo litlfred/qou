@@ -1,5 +1,6 @@
 ---
 # qou-5xna
+$schema: bean/1.0.0
 title: 'RC drain: prolonged-periods-fixed-depth (agreement stale)'
 status: in-progress
 type: task

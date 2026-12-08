@@ -1,5 +1,6 @@
 ---
 # qou-uf0p
+$schema: bean/1.0.0
 title: 'P2: Frame-Robinson-Thrall hook-length formula (numSYT_mul_hookProduct)'
 status: scrapped
 type: task

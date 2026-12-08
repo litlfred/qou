@@ -1,5 +1,6 @@
 ---
 # qou-xotg
+$schema: bean/1.0.0
 title: Matrix-tree theorem, KVL converse, and pi_0 / b_1 / ends per tower level
 status: todo
 type: task

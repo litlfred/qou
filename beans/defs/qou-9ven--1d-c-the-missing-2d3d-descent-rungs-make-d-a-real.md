@@ -1,5 +1,6 @@
 ---
 # qou-9ven
+$schema: bean/1.0.0
 title: '1D-C: the missing 2D/3D descent rungs — make d a real binder'
 status: completed
 type: task

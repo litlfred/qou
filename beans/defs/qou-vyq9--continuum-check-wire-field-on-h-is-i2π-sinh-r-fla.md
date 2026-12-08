@@ -1,5 +1,6 @@
 ---
 # qou-vyq9
+$schema: bean/1.0.0
 title: 'Continuum check: wire field on H² is I/(2π sinh r), flat limit I/(2π r)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yhvj
+$schema: bean/1.0.0
 title: Remark interpreting 1203.2182v1.pdf at QOU.MassTheory.WhiteheadHH
 status: completed
 type: task

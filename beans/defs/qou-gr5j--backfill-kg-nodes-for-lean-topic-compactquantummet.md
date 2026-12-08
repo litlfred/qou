@@ -1,5 +1,6 @@
 ---
 # qou-gr5j
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic CompactQuantumMetrics (37 modules)
 status: todo
 type: task

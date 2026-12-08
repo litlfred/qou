@@ -1,5 +1,6 @@
 ---
 # qou-r2nh
+$schema: bean/1.0.0
 title: 'Close the Δ_λ chirality-sign gap (resurgent bridge; from PR #4525 descent verdict)'
 status: scrapped
 type: epic

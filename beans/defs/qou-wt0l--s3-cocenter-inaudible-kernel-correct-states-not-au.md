@@ -1,5 +1,6 @@
 ---
 # qou-wt0l
+$schema: bean/1.0.0
 title: 'S3: cocenter / inaudible kernel — correct ''states not audible'' (radical of the trace form, not [H,H]); mutants vs characters'
 status: todo
 type: task

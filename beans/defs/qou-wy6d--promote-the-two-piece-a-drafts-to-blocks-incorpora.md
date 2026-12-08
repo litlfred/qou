@@ -1,5 +1,6 @@
 ---
 # qou-wy6d
+$schema: bean/1.0.0
 title: Promote the two Piece A drafts to blocks; incorporate bring_tetraplectic into brings-surface
 status: completed
 type: task

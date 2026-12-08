@@ -1,5 +1,6 @@
 ---
 # qou-7e1t
+$schema: bean/1.0.0
 title: 'low_isotope_mass_table clobbers its own canonical upstream: default re-runs it at target-dps 11 over a committed 60-dps table'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-2re6
+$schema: bean/1.0.0
 title: Cite [li2026-two-sphere] Thm 1.0.8 at rem:tqft-context — 'A carries the 2d cobordism data' is Cob(2) ≅ Cob(3)_{S²,CF}
 status: completed
 type: task

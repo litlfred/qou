@@ -1,5 +1,6 @@
 ---
 # qou-an21
+$schema: bean/1.0.0
 title: 'Cited-but-not-held sources: 411 keys, and the ledger is wrong in both directions'
 status: completed
 type: task

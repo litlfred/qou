@@ -1,5 +1,6 @@
 ---
 # qou-tlru
+$schema: bean/1.0.0
 title: 'Hecke radical vs TL kernel at roots of unity: first failure (n = 2, q² a primitive cube root)'
 status: completed
 type: task

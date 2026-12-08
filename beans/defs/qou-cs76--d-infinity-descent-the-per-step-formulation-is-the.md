@@ -1,5 +1,6 @@
 ---
 # qou-cs76
+$schema: bean/1.0.0
 title: 'D-infinity descent: the per-step formulation is the wrong shape — block descent reduction + candidate heights'
 status: completed
 type: task

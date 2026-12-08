@@ -1,5 +1,6 @@
 ---
 # kpzd
+$schema: bean/1.0.0
 title: Finalize GitHub Workflows Migration
 status: completed
 type: task

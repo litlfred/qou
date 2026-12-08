@@ -1,5 +1,6 @@
 ---
 # qou-zck8
+$schema: bean/1.0.0
 title: sublemma_2_1_A_operator_extract is float64-by-construction — blocks the weighted H6 regeneration
 status: completed
 type: bug

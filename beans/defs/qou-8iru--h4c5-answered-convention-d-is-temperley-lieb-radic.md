@@ -1,5 +1,6 @@
 ---
 # qou-8iru
+$schema: bean/1.0.0
 title: 'H4/C5 answered: convention D IS Temperley-Lieb. Radical = TL ideal, dim H_n/rad = Catalan(n). Interface gain 2->5 params.'
 status: completed
 type: task

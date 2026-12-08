@@ -1,5 +1,6 @@
 ---
 # qou-4670
+$schema: bean/1.0.0
 title: CriticalExponent carrier boxed alpha=4/3, a value p2-critical-exponent.md calls OPEN
 status: completed
 type: task

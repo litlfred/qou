@@ -1,5 +1,6 @@
 ---
 # nq3m
+$schema: bean/1.0.0
 title: 'Author input needed on b1-hyperbolic-rows-theorem: da-vacuous and da-circular require formalizing VC or demoting Lean struct'
 status: completed
 type: task

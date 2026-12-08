@@ -1,5 +1,6 @@
 ---
 # qou-8321
+$schema: bean/1.0.0
 title: Bump .folio-assistant-pin off df28d02 — and the target is moving ~80 commits/hour
 status: completed
 type: feature

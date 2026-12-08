@@ -1,5 +1,6 @@
 ---
 # qou-rsbf
+$schema: bean/1.0.0
 title: 'SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau'
 status: completed
 type: task

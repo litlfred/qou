@@ -1,5 +1,6 @@
 ---
 # qou-efcv
+$schema: bean/1.0.0
 title: Triage the ~20 canonical-mass guard --scan-py docstring hits, then wire it on by default
 status: completed
 type: task

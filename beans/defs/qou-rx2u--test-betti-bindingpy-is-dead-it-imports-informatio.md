@@ -1,5 +1,6 @@
 ---
 # qou-rx2u
+$schema: bean/1.0.0
 title: 'test_betti_binding.py is dead: it imports information_wenzl_markov_trace, which does not exist anywhere in the repo'
 status: completed
 type: task

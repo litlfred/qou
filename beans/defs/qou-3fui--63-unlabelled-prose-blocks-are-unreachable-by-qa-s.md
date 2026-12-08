@@ -1,5 +1,6 @@
 ---
 # qou-3fui
+$schema: bean/1.0.0
 title: 63 unlabelled prose blocks are unreachable by qa-sweep
 status: completed
 type: bug

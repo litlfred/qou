@@ -1,5 +1,6 @@
 ---
 # qou-bhrx
+$schema: bean/1.0.0
 title: 'F4-opt1: abstract Ocneanu cyclic-trace lemma on MarkovStabilization (light permanent closure, all-n)'
 status: completed
 type: task

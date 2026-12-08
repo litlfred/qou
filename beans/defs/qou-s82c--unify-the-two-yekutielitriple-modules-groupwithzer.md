@@ -1,5 +1,6 @@
 ---
 # qou-s82c
+$schema: bean/1.0.0
 title: Unify the two YekutieliTriple modules (GroupWithZero R vs R_q = Z[q,q-1])
 status: completed
 type: task

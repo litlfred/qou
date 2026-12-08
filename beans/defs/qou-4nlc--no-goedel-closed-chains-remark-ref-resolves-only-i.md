@@ -1,5 +1,6 @@
 ---
 # qou-4nlc
+$schema: bean/1.0.0
 title: 'no-goedel-closed-chains-remark: ref resolves only into another block''s sibling'
 status: completed
 type: task

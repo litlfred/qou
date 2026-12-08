@@ -1,5 +1,6 @@
 ---
 # m1y5
+$schema: bean/1.0.0
 title: 'wall-side §7c: phi-q-aj-machinery-identification — acknowledge (interwoven R)'
 status: completed
 type: task

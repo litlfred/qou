@@ -1,5 +1,6 @@
 ---
 # qou-j377
+$schema: bean/1.0.0
 title: 'SW-6 (=R2b): semisimplicity of H_n(q) at generic q (Tits deformation / ρ_λ separate points)'
 status: completed
 type: task

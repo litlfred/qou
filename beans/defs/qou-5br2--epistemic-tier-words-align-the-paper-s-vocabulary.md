@@ -1,5 +1,6 @@
 ---
 # qou-5br2
+$schema: bean/1.0.0
 title: 'Epistemic tier words: align the paper''s vocabulary with the SKOS schemes (QA Q3): 12 hits'
 status: completed
 type: task

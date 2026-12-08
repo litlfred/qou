@@ -1,5 +1,6 @@
 ---
 # qou-eqwg
+$schema: bean/1.0.0
 title: The type-two asymmetry needs two independent scales and the framework has one
 status: completed
 type: task

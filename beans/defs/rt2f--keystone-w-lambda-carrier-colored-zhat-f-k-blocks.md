@@ -1,5 +1,6 @@
 ---
 # rt2f
+$schema: bean/1.0.0
 title: 'Keystone W_λ carrier, route 2: colored Ẑ / F_K(x,q) knot-complement blocks (owner-gated)'
 status: todo
 type: task

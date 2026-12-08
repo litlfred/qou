@@ -1,5 +1,6 @@
 ---
 # qou-7p8r
+$schema: bean/1.0.0
 title: 'Rebase #4834 (convention D bar law) onto current main + re-verify Lean, then prepare-merge'
 status: completed
 type: task

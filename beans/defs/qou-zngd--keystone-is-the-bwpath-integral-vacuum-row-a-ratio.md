@@ -1,5 +1,6 @@
 ---
 # qou-zngd
+$schema: bean/1.0.0
 title: 'Keystone: is the BW/path-integral vacuum row a RATIONAL function of q? (the load-bearing hypothesis of the roots-of-unity reduction)'
 status: completed
 type: task

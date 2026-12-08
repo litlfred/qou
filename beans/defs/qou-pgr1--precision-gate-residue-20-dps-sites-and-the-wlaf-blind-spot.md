@@ -1,5 +1,6 @@
 ---
 # qou-pgr1
+$schema: bean/1.0.0
 title: Precision-gate residue — the 20 dps sites are all safe; qou-wlaf's blind spot is 72% closable
 status: todo
 type: task

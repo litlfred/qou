@@ -1,5 +1,6 @@
 ---
 # qou-wyy9
+$schema: bean/1.0.0
 title: 'G1-opt3 (flavour Cartan): flavour SU(3)/SU(4) eightfold-way weight lattice from the Bring/icosahedral SUBSTRATE geometry (qou-d7h1 #4600; Elliott SU(3) q=1 corner). S,C = weights in the framework''s own geometry. Framework-native, harder.'
 status: todo
 type: task

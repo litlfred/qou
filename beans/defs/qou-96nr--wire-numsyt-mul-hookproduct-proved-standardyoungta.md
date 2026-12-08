@@ -1,5 +1,6 @@
 ---
 # qou-96nr
+$schema: bean/1.0.0
 title: 'Wire HookProductHLF.numSYT_mul_hookProduct into burnside — re-point RSKBurnsideDischarge; the in-place StandardYoungTableau:149 sorry is removed by PR #4692, not here'
 status: completed
 type: task

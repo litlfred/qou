@@ -1,5 +1,6 @@
 ---
 # qou-wnqy
+$schema: bean/1.0.0
 title: 'C: make |c| convention-independent — derive c as an intrinsic modular period ratio (principal-polarization determinant) so the tau0 convention factors CANCEL; would moot input (a)'
 status: completed
 type: task

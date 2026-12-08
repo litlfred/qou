@@ -1,5 +1,6 @@
 ---
 # qou-nzyr
+$schema: bean/1.0.0
 title: Redefine NS(A) on a non-degenerate invariant (owner option 2)
 status: completed
 type: task

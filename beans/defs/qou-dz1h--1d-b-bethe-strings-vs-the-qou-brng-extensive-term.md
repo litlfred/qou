@@ -1,5 +1,6 @@
 ---
 # qou-dz1h
+$schema: bean/1.0.0
 title: '1D-B: Bethe strings vs the qou-brng extensive term / b3<0 Ursell wall'
 status: completed
 type: task

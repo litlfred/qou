@@ -1,5 +1,6 @@
 ---
 # qou-q4mj
+$schema: bean/1.0.0
 title: 'raw-float64 REGRESSED on main: onepb-status-dashboard 5 -> 6 fields, from the set_compute_dps fix'
 status: completed
 type: task

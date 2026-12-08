@@ -1,5 +1,6 @@
 ---
 # b3pe
+$schema: bean/1.0.0
 title: qou/lean/Archimedean — track 3 intentional research-grade TODO markers (0 actionable sorries; §3b excluded) [re-scoped from 87]
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # q701
+$schema: bean/1.0.0
 title: 'T-gate: write bar-parity selection rule into Delta_lambda gating doc'
 status: completed
 type: task

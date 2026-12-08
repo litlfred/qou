@@ -1,5 +1,6 @@
 ---
 # qou-3ipl
+$schema: bean/1.0.0
 title: 'Item 2: status note — record LiTwo_reflection'' proved in conj:dilogarithm-archimedean-limit block (no overclaim, Tauberian core stays open)'
 status: completed
 type: task

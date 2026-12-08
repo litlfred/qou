@@ -1,5 +1,6 @@
 ---
 # qou-9adr
+$schema: bean/1.0.0
 title: 'RC drain: jones-markov-trace (agreement stale)'
 status: completed
 type: task

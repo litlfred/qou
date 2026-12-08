@@ -1,5 +1,6 @@
 ---
 # 090o
+$schema: bean/1.0.0
 title: 'Session: Verify Heisenberg Commutator lean proof'
 status: scrapped
 type: epic

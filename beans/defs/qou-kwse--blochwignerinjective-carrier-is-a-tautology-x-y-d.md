@@ -1,5 +1,6 @@
 ---
 # qou-kwse
+$schema: bean/1.0.0
 title: BlochWignerInjective carrier is a tautology (x = y -> D x = D y -> x = y)
 status: completed
 type: task

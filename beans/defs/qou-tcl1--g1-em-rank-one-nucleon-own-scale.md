@@ -1,5 +1,6 @@
 ---
 # qou-tcl1
+$schema: bean/1.0.0
 title: 'G1: EM rank-1 term of m_n − m_p with its own scale'
 status: todo
 type: task

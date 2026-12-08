@@ -1,5 +1,6 @@
 ---
 # qou-s1gi
+$schema: bean/1.0.0
 title: 'Strong binding chart is not a trace, and one nucleus is read in two states'
 status: todo
 type: task

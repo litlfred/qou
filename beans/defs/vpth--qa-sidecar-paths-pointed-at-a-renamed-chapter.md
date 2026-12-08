@@ -1,5 +1,6 @@
 ---
 # vpth
+$schema: bean/1.0.0
 title: QA sidecar `paths` pointed into a chapter directory that no longer exists — 598 dead entries across 252 files
 status: completed
 type: bug

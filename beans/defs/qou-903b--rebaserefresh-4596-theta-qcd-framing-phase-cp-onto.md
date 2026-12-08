@@ -1,5 +1,6 @@
 ---
 # qou-903b
+$schema: bean/1.0.0
 title: 'Rebase+refresh #4596 theta-QCD framing-phase CP onto current main'
 status: completed
 type: task

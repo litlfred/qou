@@ -1,5 +1,6 @@
 ---
 # qou-v0t8
+$schema: bean/1.0.0
 title: precision-gates.sh tells you to commit a regenerated audit witness without checking whether your branch is behind main
 status: completed
 type: task

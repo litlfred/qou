@@ -1,5 +1,6 @@
 ---
 # qou-puqo
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:q_gl_kummer_filtration — noncomputable instance : q_gl_kummer_filtration  [cited manuscript]'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wn75
+$schema: bean/1.0.0
 title: 'PC4: overlap-race ANALYTIC solution — u=1−(V₁₀/d₀²)^{2/3}<1 always; sweep verification + Lean brick queued'
 status: completed
 type: task

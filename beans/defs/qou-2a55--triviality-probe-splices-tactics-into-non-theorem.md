@@ -1,5 +1,6 @@
 ---
 # qou-2a55
+$schema: bean/1.0.0
 title: Triviality probe splices tactics into non-theorem declarations
 status: completed
 type: task

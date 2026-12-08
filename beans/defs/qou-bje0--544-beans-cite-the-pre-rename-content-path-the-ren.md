@@ -1,5 +1,6 @@
 ---
 # qou-bje0
+$schema: bean/1.0.0
 title: 544 beans cite the pre-rename content/ path; the rename bean closed without sweeping them
 status: scrapped
 type: task

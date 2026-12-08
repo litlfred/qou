@@ -1,5 +1,6 @@
 ---
 # qou-ubsl
+$schema: bean/1.0.0
 title: 'A3: symmetry energy = isospin/SU(4) Casimir on the Wedderburn partition'
 status: completed
 type: task

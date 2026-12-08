@@ -1,5 +1,6 @@
 ---
 # qou-l99f
+$schema: bean/1.0.0
 title: 'OPEN: the derived nucleon closures are hyperbolic (Vol 4.75–16.19 per sign branch) — does an ABSOLUTE per-branch volume enter the mass law, now that the difference is identically zero?'
 status: todo
 pr: 8302

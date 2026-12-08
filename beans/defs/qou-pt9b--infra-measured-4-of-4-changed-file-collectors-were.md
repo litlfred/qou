@@ -1,5 +1,6 @@
 ---
 # qou-pt9b
+$schema: bean/1.0.0
 title: 'INFRA (measured): 4 of 4 changed-file collectors were narrower than the branch'
 status: completed
 type: task

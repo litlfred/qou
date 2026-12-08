@@ -1,5 +1,6 @@
 ---
 # qou-xt9z
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:SingleVolumeIrrationality — noncomputable instance : SingleVolumeIrrationality  [cited manuscript]'
 status: scrapped
 type: task

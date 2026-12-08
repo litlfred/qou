@@ -1,5 +1,6 @@
 ---
 # qou-pmgw
+$schema: bean/1.0.0
 title: Fix check-references-bib regeneration and summarize-library rewriting existing entries
 status: completed
 type: bug

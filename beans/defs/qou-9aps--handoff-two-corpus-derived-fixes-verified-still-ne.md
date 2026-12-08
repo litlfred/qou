@@ -1,5 +1,6 @@
 ---
 # qou-9aps
+$schema: bean/1.0.0
 title: 'HANDOFF: two corpus-derived fixes verified still-needed on main but UNPUSHED — the force-with-lease push was denied; patches inline'
 status: completed
 type: task

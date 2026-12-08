@@ -1,5 +1,6 @@
 ---
 # pl1u
+$schema: bean/1.0.0
 title: 'Session: deuterium derived binding proof'
 status: completed
 type: epic

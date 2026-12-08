@@ -1,5 +1,6 @@
 ---
 # ae43
+$schema: bean/1.0.0
 title: Evaluate Option E binding formula closure for A=4
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5h5x
+$schema: bean/1.0.0
 title: 'D4: convention-D completion — class B drained, class A (gram.py) documented blocked'
 status: todo
 type: task

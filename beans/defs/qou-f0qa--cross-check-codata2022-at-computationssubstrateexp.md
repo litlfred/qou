@@ -1,5 +1,6 @@
 ---
 # qou-f0qa
+$schema: bean/1.0.0
 title: Cross-check [codata2022] at computations/substrate/experimental_constants.py
 status: completed
 type: task

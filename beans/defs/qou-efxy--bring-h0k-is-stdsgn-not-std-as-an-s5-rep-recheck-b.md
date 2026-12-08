@@ -1,5 +1,6 @@
 ---
 # qou-efxy
+$schema: bean/1.0.0
 title: 'Bring H0(K) is std⊗sgn, not std, as an S5-rep: recheck BringPrymRiemannRochGenerations (S4 pairing, Pic[3] count)'
 status: todo
 type: bug

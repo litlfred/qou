@@ -1,5 +1,6 @@
 ---
 # qou-ggtb
+$schema: bean/1.0.0
 title: "crates/qou-gg-eval + crates/qou-clarabel + Annex A gamma-gamma hadron/light-nuclei datum table (A=1..4)"
 status: completed
 type: task

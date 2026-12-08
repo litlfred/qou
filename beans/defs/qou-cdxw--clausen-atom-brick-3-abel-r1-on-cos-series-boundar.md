@@ -1,5 +1,6 @@
 ---
 # qou-cdxw
+$schema: bean/1.0.0
 title: 'Clausen atom brick 3: Abel r→1⁻ on cos series + boundary log -(1/2)log(2-2cosθ)=-log(2sin(θ/2))'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-18s7
+$schema: bean/1.0.0
 title: 'Run the six S-polynomial computations against the concrete q-Serre rules: discharge or refute qSerre_is_gs_basis'
 status: completed
 type: task

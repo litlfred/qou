@@ -1,5 +1,6 @@
 ---
 # qou-i7rk
+$schema: bean/1.0.0
 title: 'theta-graph 2-loop candidate: promote-or-refute — phase-4 measure derivation + dressed-propagator inversion + sharper sigma_alpha watch'
 status: todo
 type: task

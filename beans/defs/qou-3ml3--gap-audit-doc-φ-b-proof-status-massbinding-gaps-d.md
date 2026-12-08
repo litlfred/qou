@@ -1,5 +1,6 @@
 ---
 # qou-3ml3
+$schema: bean/1.0.0
 title: 'Gap-audit doc: Φ_b proof-status + mass/binding gaps (dependency-ordered) + narrowing-tools map'
 status: completed
 type: task

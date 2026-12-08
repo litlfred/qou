@@ -1,5 +1,6 @@
 ---
 # qou-91w7
+$schema: bean/1.0.0
 title: 'OWNER CALL: global reading of def:mass-energy (c_q^2 converts mass to energy, or pure number); E0 pole'
 status: todo
 type: task

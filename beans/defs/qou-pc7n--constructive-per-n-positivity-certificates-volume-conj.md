@@ -1,5 +1,6 @@
 ---
 # qou-pc7n
+$schema: bean/1.0.0
 title: 'Constructive: per-N positivity certificates for the volume conjecture in Q(zeta_N)+'
 status: todo
 type: task

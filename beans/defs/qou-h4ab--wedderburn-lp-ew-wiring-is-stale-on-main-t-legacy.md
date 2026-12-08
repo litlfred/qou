@@ -1,5 +1,6 @@
 ---
 # qou-h4ab
+$schema: bean/1.0.0
 title: 'wedderburn-lp-ew-wiring is stale on main: t_legacy_matrix_entries moves ~13% on re-run'
 status: completed
 type: task

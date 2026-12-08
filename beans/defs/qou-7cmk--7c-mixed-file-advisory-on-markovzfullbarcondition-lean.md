@@ -1,5 +1,6 @@
 ---
 # qou-7cmk
+$schema: bean/1.0.0
 title: '§7c mixed-file advisory on MarkovZFullBarCondition.lean (branch-introduced by #5111) — split or justify'
 status: todo
 type: task

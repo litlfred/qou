@@ -1,5 +1,6 @@
 ---
 # qou-fqzs
+$schema: bean/1.0.0
 title: 'Session: standard-model QOU derivation — 4 fronts (EM-linking, N=3 gerbe, GMO deviation, SM reference surface)'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-nyo9
+$schema: bean/1.0.0
 title: 'Mass-tower binding: piece-local B gives 3H/2H = 2 and 4He/2H = 3 by construction (bond count)'
 status: todo
 type: task

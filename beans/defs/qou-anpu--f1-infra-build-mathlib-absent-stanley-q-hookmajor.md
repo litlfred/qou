@@ -1,5 +1,6 @@
 ---
 # qou-anpu
+$schema: bean/1.0.0
 title: 'F1-infra: build Mathlib-absent Stanley q-hook/major-index + RSK machinery for general-n involution identity'
 status: todo
 type: task

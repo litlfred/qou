@@ -1,5 +1,6 @@
 ---
 # qou-jn4w
+$schema: bean/1.0.0
 title: 'GAP: no shell term in production binding (residual ~ -0.6 MeV per unit distance to magic)'
 status: in-progress
 type: task

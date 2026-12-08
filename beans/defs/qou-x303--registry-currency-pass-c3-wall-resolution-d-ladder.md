@@ -1,5 +1,6 @@
 ---
 # qou-x303
+$schema: bean/1.0.0
 title: 'Registry currency pass: c3-wall resolution + D-ladder negatives into ck-dk registry + 1ppq ledger'
 status: completed
 type: task

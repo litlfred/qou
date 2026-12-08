@@ -1,5 +1,6 @@
 ---
 # 4a8f
+$schema: bean/1.0.0
 title: 'Session: Use of symbolic closed forms and workarounds to bypass lake build errors'
 status: completed
 type: task

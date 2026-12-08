@@ -1,5 +1,6 @@
 ---
 # qou-18tl
+$schema: bean/1.0.0
 title: 'Fix agreement (vacuous): descartes (Bring''s surface)'
 status: todo
 type: task

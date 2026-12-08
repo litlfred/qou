@@ -1,5 +1,6 @@
 ---
 # qou-10v9
+$schema: bean/1.0.0
 title: Compute & accuracy
 status: in-progress
 type: milestone

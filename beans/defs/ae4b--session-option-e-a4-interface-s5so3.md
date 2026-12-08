@@ -1,5 +1,6 @@
 ---
 # ae4b
+$schema: bean/1.0.0
 title: 'Session: Option-E A=4 interface operator and S5-SO3 fiber action'
 status: completed
 type: epic

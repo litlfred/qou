@@ -1,5 +1,6 @@
 ---
 # qou-324i
+$schema: bean/1.0.0
 title: The `independent` q0 disposition tests override-sensitivity, not q0-independence — 7 false positives
 status: todo
 type: task

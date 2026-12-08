@@ -1,5 +1,6 @@
 ---
 # qou-fl4t
+$schema: bean/1.0.0
 title: 'REPAIR: restore the DG flattening + 1/2 so |det J| is triangulation-invariant, then re-derive the per-cusp factor'
 status: todo
 type: task

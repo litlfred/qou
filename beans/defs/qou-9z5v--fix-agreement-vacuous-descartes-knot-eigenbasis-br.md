@@ -1,5 +1,6 @@
 ---
 # qou-9z5v
+$schema: bean/1.0.0
 title: 'Fix agreement (vacuous): descartes-knot-eigenbasis (Bring''s surface)'
 status: todo
 type: task

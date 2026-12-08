@@ -1,5 +1,6 @@
 ---
 # qou-bdpo
+$schema: bean/1.0.0
 title: 'DECISION: discharge the alg-geom opaque BlochWignerD with the corpus''s concrete BlochWigner_lob'
 status: completed
 type: task

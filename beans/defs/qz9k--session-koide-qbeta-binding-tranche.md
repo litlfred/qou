@@ -1,5 +1,6 @@
 ---
 # qz9k
+$schema: bean/1.0.0
 title: 'Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)'
 status: completed
 type: epic

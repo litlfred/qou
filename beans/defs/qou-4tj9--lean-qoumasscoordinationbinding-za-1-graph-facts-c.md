@@ -1,5 +1,6 @@
 ---
 # qou-4tj9
+$schema: bean/1.0.0
 title: 'Lean: QOU.Mass.CoordinationBinding — z=A-1 graph facts + conditional BondExtensiveBinding class (needs full Lean env)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bvol
+$schema: bean/1.0.0
 title: "ACCURACY Binding Gap (A=2..4 & A>=5): close E_0 keV vs E_osc MeV scale & Selected M3a gap via canonical quantum triangulation Delta Vol / na-Stokes / state-integral residues"
 status: completed
 type: task

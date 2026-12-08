@@ -1,5 +1,6 @@
 ---
 # 17jw
+$schema: bean/1.0.0
 title: 'one-voice: strip voice-editorializing from appendix-atomic-mass-calculations/amc-method.md (drain-rewritten prose; pass→fail on main)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9ym0
+$schema: bean/1.0.0
 title: 'FLR 2: checklist + svg + .pot + kg-bpmn-activities glossary regen'
 status: completed
 type: task

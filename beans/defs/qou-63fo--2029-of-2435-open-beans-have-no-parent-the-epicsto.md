@@ -1,5 +1,6 @@
 ---
 # qou-63fo
+$schema: bean/1.0.0
 title: 2029 of 2435 open beans have no parent — the epic/story layer is 10 epics deep
 status: completed
 type: task

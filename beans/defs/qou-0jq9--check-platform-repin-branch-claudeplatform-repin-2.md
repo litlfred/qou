@@ -1,5 +1,6 @@
 ---
 # qou-0jq9
+$schema: bean/1.0.0
 title: Check platform repin branch claude/platform-repin-2026-10-11 landed
 status: completed
 type: task

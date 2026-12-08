@@ -1,5 +1,6 @@
 ---
 # qou-a2q5
+$schema: bean/1.0.0
 title: 'Witness staleness blind spot: imported-module drift (neither SELF nor UPSTREAM catches it)'
 status: completed
 type: task

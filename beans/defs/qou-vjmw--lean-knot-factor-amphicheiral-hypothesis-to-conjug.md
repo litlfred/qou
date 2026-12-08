@@ -1,5 +1,6 @@
 ---
 # qou-vjmw
+$schema: bean/1.0.0
 title: 'Lean: knot_factor_amphicheiral hypothesis to conjugacy of mirror braid'
 status: todo
 type: task

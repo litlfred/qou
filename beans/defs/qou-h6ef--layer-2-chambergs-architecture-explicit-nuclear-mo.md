@@ -1,5 +1,6 @@
 ---
 # qou-h6ef
+$schema: bean/1.0.0
 title: 'Layer-2 ChamberGS architecture: explicit nuclear motif conservation matrix A, universal Grobner / Graver basis, odd-even monomer staggering & capacitated Mayer-Jensen shell flips'
 status: completed
 type: feature

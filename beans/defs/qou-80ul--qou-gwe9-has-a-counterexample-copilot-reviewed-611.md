@@ -1,5 +1,6 @@
 ---
 # qou-80ul
+$schema: bean/1.0.0
 title: 'qou-gwe9 has a COUNTEREXAMPLE: Copilot reviewed #6112 (5 comments). n=5 zero-review measurement is falsified'
 status: completed
 type: task

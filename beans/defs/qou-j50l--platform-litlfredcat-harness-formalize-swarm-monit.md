@@ -1,5 +1,6 @@
 ---
 # qou-j50l
+$schema: bean/1.0.0
 title: 'Platform (litlfred/cat-harness): Formalize swarm-monitor skill, human-consumable milestone/epic status contract, & BPMN dispatch/monitor process'
 status: todo
 type: feature

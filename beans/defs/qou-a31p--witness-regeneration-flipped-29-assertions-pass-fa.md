@@ -1,5 +1,6 @@
 ---
 # qou-a31p
+$schema: bean/1.0.0
 title: Witness regeneration flipped 29 assertions PASS->FAIL and every blocking gate stayed green
 status: scrapped
 type: task

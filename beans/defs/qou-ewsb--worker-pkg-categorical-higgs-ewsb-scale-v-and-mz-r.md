@@ -1,5 +1,6 @@
 ---
 # qou-ewsb
+$schema: bean/1.0.0
 title: 'SM/Eightfold Worker Pkg 3 (Q-Gap-9): Categorical Higgs Mechanism, EWSB Scale v_EW & m_H, and UV-to-M_Z RG Thresholds (sin^2 theta_W, alpha_s)'
 status: completed
 type: feature

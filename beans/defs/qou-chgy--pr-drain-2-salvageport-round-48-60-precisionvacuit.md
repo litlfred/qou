@@ -1,5 +1,6 @@
 ---
 # qou-chgy
+$schema: bean/1.0.0
 title: 'PR-Drain-2: Salvage/Port Round 48-60 Precision/Vacuity/QA Infrastructure Fix PRs (4 PRs, #8290..#8350)'
 status: completed
 type: task

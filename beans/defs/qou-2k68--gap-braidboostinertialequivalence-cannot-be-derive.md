@@ -1,5 +1,6 @@
 ---
 # qou-2k68
+$schema: bean/1.0.0
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
 status: in-progress
 type: task

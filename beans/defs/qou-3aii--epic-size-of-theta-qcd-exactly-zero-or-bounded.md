@@ -1,5 +1,6 @@
 ---
 # qou-3aii
+$schema: bean/1.0.0
 title: 'EPIC: Size of theta_QCD: exactly zero or bounded'
 status: in-progress
 type: epic

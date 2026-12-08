@@ -1,5 +1,6 @@
 ---
 # qou-qb8b
+$schema: bean/1.0.0
 title: 'Is the HH^1 outer class bar-ODD? The decisive cheap c_3 prune'
 status: completed
 type: task

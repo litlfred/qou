@@ -1,5 +1,6 @@
 ---
 # qou-xued
+$schema: bean/1.0.0
 title: 'S5: Bring {5,4} map combinatorics (24/60/30, chi=-6), dim ker Delta_1 = 8, Lean-decidable parts'
 status: completed
 type: task

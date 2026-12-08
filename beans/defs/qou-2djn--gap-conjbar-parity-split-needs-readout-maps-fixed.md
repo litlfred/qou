@@ -1,5 +1,6 @@
 ---
 # qou-2djn
+$schema: bean/1.0.0
 title: 'GAP: conj:bar-parity-split needs readout maps fixed in advance (identity readouts provably fail)'
 status: todo
 type: task

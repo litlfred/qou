@@ -1,5 +1,6 @@
 ---
 # qou-irzg
+$schema: bean/1.0.0
 title: raw-float64 ratchet scans computations/ only — docs/audits/scripts/ witnesses are ungated (5 carry raw floats)
 status: completed
 type: task

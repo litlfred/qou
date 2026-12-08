@@ -1,5 +1,6 @@
 ---
 # qou-f4el
+$schema: bean/1.0.0
 title: 'Ledger: extend bib-qa-verifications into single source ledger (discriminated source union + relevance block)'
 status: completed
 type: task

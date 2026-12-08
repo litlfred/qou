@@ -1,5 +1,6 @@
 ---
 # qou-qsti
+$schema: bean/1.0.0
 title: "Restate knot-operator-transition: title, table and text disagree"
 status: completed
 type: task

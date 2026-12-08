@@ -1,5 +1,6 @@
 ---
 # qou-lk7v
+$schema: bean/1.0.0
 title: The rho-k co-casimir witness gained a raw float64 (3 -> 4) in the convention-D cascade
 status: completed
 type: task

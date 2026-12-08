@@ -1,5 +1,6 @@
 ---
 # qou-8y9n
+$schema: bean/1.0.0
 title: 'RC drain: markov-theorem (agreement unreviewed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # ce18
+$schema: bean/1.0.0
 title: 'Data-integrity: binding_alpha_shift_witness.py uses stale CODATA-2018 m_e (0.5109989461)'
 status: completed
 type: task

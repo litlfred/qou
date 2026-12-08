@@ -1,5 +1,6 @@
 ---
 # qou-pvsb
+$schema: bean/1.0.0
 title: 'rem:golden-ratio-degeneration is false: E_q is smooth at q = 1/φ²'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cxlo
+$schema: bean/1.0.0
 title: Remark interpreting [kashaev1997] at content/bib-qa-verifications.json
 status: completed
 type: task

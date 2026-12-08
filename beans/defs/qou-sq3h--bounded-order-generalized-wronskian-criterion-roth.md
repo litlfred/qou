@@ -1,5 +1,6 @@
 ---
 # qou-sq3h
+$schema: bean/1.0.0
 title: Bounded-order generalized Wronskian criterion (Roth's lemma blocker)
 status: completed
 type: task

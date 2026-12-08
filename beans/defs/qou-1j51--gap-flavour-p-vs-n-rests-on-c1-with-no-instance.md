@@ -1,5 +1,6 @@
 ---
 # qou-1j51
+$schema: bean/1.0.0
 title: 'GAP: flavour p vs n rests on C1 with no instance'
 status: todo
 type: task

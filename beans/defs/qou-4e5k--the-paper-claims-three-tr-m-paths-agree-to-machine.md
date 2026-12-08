@@ -1,5 +1,6 @@
 ---
 # qou-4e5k
+$schema: bean/1.0.0
 title: The paper claims three tr_M paths agree to machine epsilon; two committed witnesses disagree at 1.4e-4 on the deuteron
 status: completed
 type: bug

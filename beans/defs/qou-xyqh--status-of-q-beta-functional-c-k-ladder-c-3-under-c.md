@@ -1,5 +1,6 @@
 ---
 # qou-xyqh
+$schema: bean/1.0.0
 title: Status of Q_beta functional, c_k ladder / c_3 under convention D, and the z->c_k f-map
 status: completed
 type: task

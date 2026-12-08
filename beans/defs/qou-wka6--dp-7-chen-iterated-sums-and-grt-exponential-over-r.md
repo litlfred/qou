@@ -1,5 +1,6 @@
 ---
 # qou-wka6
+$schema: bean/1.0.0
 title: DP-7 Chen iterated sums and GRT exponential over R
 status: in-progress
 type: feature

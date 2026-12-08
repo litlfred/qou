@@ -1,5 +1,6 @@
 ---
 # qou-7r6d
+$schema: bean/1.0.0
 title: 'Session: dark-matter / antimatter-domain feasibility (gamma-gamma C-symmetry, QOU cosmology)'
 status: completed
 type: task

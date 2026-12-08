@@ -1,5 +1,6 @@
 ---
 # qou-i52l
+$schema: bean/1.0.0
 title: 'prop-rigid-monoidal-structural-gap-invariance: Open conjecture for Layer-1 Jones-Wenzl Markov-trace uniqueness'
 status: completed
 type: task

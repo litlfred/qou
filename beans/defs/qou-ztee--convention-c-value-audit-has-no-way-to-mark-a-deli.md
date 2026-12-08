@@ -1,5 +1,6 @@
 ---
 # qou-ztee
+$schema: bean/1.0.0
 title: convention-c-value-audit has no way to mark a deliberate comparison — the census floor will look drainable
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # b9c3
+$schema: bean/1.0.0
 title: 'Author + prove chi21_garside_zero (NEW file) — the alpha_3-break prune'
 status: completed
 type: task

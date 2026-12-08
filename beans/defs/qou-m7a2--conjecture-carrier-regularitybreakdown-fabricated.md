@@ -1,5 +1,6 @@
 ---
 # qou-m7a2
+$schema: bean/1.0.0
 title: 'Conjecture carrier: RegularityBreakdown — fabricated trivial-zero instance, asserts nothing'
 status: completed
 type: task

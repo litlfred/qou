@@ -1,5 +1,6 @@
 ---
 # qou-rqg9
+$schema: bean/1.0.0
 title: 'Issue #11008: Prove the crossing rule: vector current dressed by one crossing, axial not'
 status: todo
 type: task

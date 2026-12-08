@@ -1,5 +1,6 @@
 ---
 # gob0
+$schema: bean/1.0.0
 title: de-axiom CMBFunctor — construct jet-quotient colimit in Mod_R
 status: completed
 type: task

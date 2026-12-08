@@ -1,5 +1,6 @@
 ---
 # qou-mjo7
+$schema: bean/1.0.0
 title: W10 Braid-to-Bring Continuum E_cat Subdivision, Proton (k=-3,2,12) & Intra-Nucleon m_d-m_u
 status: completed
 type: task

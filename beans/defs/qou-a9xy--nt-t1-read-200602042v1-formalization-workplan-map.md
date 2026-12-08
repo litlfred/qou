@@ -1,5 +1,6 @@
 ---
 # qou-a9xy
+$schema: bean/1.0.0
 title: 'NT-T1: read 2006.02042v1 + formalization workplan — map thms/lemmas to Lean bricks, Mathlib gap analysis (q-Weyl, Ore localization, q-holonomic ideals)'
 status: completed
 type: task

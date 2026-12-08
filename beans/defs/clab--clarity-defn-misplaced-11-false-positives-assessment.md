@@ -1,5 +1,6 @@
 ---
 # clab
+$schema: bean/1.0.0
 title: 'Clarity: clarity-defn-misplaced bucket assessment — all 11 candidates are false positives (do not restructure)'
 status: completed
 type: task

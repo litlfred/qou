@@ -1,5 +1,6 @@
 ---
 # qou-rjyt
+$schema: bean/1.0.0
 title: 'GAP-row sentinel scoring: audit other producers for the 0.0-means-no-prediction pattern'
 status: completed
 type: task

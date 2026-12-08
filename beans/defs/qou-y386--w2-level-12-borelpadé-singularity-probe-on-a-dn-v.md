@@ -1,5 +1,6 @@
 ---
 # qou-y386
+$schema: bean/1.0.0
 title: 'W2: level-1/2 Borel–Padé singularity probe on a_D^(n) vs color-cubic branch geometry'
 status: completed
 type: task

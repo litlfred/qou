@@ -1,5 +1,6 @@
 ---
 # qou-2cz1
+$schema: bean/1.0.0
 title: Four local imports in computations/ name a module-level name that does not exist -- two producers cannot be imported, and scriptHash reports them IN SYNC
 status: completed
 type: task

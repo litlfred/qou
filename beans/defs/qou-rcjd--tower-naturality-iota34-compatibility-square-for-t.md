@@ -1,5 +1,6 @@
 ---
 # qou-rcjd
+$schema: bean/1.0.0
 title: 'Tower naturality: iota34 compatibility square for tau assignments (H3->H4)'
 status: completed
 type: task

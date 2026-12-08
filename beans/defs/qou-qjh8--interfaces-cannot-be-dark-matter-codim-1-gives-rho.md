@@ -1,5 +1,6 @@
 ---
 # qou-qjh8
+$schema: bean/1.0.0
 title: 'Interfaces CANNOT be dark matter: codim-1 gives rho ~ a^-1 vs DM a^-3; 8.25e-7 short at recombination; sigma^(1/3)=18.9 MeV vs ZKO bound 1 MeV (6775x)'
 status: todo
 type: task

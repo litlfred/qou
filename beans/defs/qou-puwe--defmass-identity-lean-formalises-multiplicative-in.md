@@ -1,5 +1,6 @@
 ---
 # qou-puwe
+$schema: bean/1.0.0
 title: def:mass-identity — Lean formalises multiplicative integration, prose defines a categorical trace; and MassIdentity is ℝ-valued inside a generic-k tree
 status: completed
 type: task

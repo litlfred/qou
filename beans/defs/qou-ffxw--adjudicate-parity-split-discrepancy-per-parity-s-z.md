@@ -1,5 +1,6 @@
 ---
 # qou-ffxw
+$schema: bean/1.0.0
 title: 'Adjudicate parity-split discrepancy: per-parity s* zeta^2-plane gate-pass vs shared-s unresolved (two #3818 probes)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-jsx5
+$schema: bean/1.0.0
 title: 'DERIVE: lattice-QCD works from QOU — q-probability + q-CLT + O-S reflection positivity'
 status: todo
 type: task

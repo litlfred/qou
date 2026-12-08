@@ -1,5 +1,6 @@
 ---
 # qou-tnz5
+$schema: bean/1.0.0
 title: 'KZ / Drinfeld associator family'
 status: todo
 type: task

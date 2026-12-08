@@ -1,5 +1,6 @@
 ---
 # qou-bcuy
+$schema: bean/1.0.0
 title: '[TARGET T6] Downstream Tool discovery'
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-rfq9
+$schema: bean/1.0.0
 title: Merge the shared machinery of the two Lean vacuity text-detectors
 status: completed
 type: task

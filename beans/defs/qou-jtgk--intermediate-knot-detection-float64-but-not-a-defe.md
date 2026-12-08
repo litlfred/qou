@@ -1,5 +1,6 @@
 ---
 # qou-jtgk
+$schema: bean/1.0.0
 title: 'intermediate_knot_detection: float64 but NOT a defect — 1.2e-14 worst error at A=40, both verdicts robust, and draining needs hecke_core'
 status: todo
 type: task

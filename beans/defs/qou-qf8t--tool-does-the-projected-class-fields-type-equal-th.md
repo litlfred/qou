@@ -1,5 +1,6 @@
 ---
 # qou-qf8t
+$schema: bean/1.0.0
 title: 'TOOL: does the projected class field''s TYPE equal the theorem''s conclusion (the computable half of the 3b-cond reading)'
 status: completed
 type: task

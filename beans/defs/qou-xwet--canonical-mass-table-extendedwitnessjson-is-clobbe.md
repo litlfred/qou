@@ -1,5 +1,6 @@
 ---
 # qou-xwet
+$schema: bean/1.0.0
 title: canonical-mass-table-extended.witness.json is CLOBBERED by low_isotope_mass_table.py -- and B_2H_AME_MeV is pinned POSITIONALLY over the shifting row set
 status: completed
 type: bug

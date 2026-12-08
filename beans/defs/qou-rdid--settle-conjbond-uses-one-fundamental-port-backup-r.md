@@ -1,5 +1,6 @@
 ---
 # qou-rdid
+$schema: bean/1.0.0
 title: 'Settle conj:bond-uses-one-fundamental-port: Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port'
 status: todo
 type: task

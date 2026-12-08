@@ -1,5 +1,6 @@
 ---
 # qou-6gdb
+$schema: bean/1.0.0
 title: raw-float64 in docs/audits/2026-08-26-kernel-defeq-sample.witness.json (2 coverage pcts) — takes the audits-tree ratchet red; not my domain
 status: scrapped
 type: task

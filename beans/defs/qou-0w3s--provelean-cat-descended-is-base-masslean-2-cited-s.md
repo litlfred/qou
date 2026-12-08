@@ -1,5 +1,6 @@
 ---
 # qou-0w3s
+$schema: bean/1.0.0
 title: 'Descent inputs of CatDescendedInputs (cat_descended_is_base_mass.lean): no sorries remain, two open inputs'
 status: todo
 type: task

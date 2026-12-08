@@ -1,5 +1,6 @@
 ---
 # qou-ijse
+$schema: bean/1.0.0
 title: '[SKILLS2 S13] Build the rulings graph'
 status: todo
 type: feature

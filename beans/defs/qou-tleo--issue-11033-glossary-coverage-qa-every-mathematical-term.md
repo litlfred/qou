@@ -1,5 +1,6 @@
 ---
 # qou-tleo
+$schema: bean/1.0.0
 title: 'Issue #11033: Glossary coverage QA: every mathematical term in the glossary with a Lean link'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qu2w
+$schema: bean/1.0.0
 title: H3 constituents disagree between the two canonical tr_M(4He) producers by 2.157x
 status: completed
 type: task

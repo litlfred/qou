@@ -1,5 +1,6 @@
 ---
 # bwse
+$schema: bean/1.0.0
 title: 'bwS0-closure: WRT = BW-localization identification (irreducible cited input)'
 status: todo
 type: task

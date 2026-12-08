@@ -1,5 +1,6 @@
 ---
 # qou-4uk9
+$schema: bean/1.0.0
 title: 'Item 1: cumulant→MeV map reconciliation — deuteron B=5g (linear) vs b₄=−ln det (log); which is the observable, how sub-critical(deut) & at-pole(⁴He) share one scale'
 status: completed
 type: task

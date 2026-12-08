@@ -1,5 +1,6 @@
 ---
 # qou-cdlj
+$schema: bean/1.0.0
 title: 'Lean: construct PhiB via real-integral rep + sorry-free self-duality/unitarity/inversion'
 status: completed
 type: task

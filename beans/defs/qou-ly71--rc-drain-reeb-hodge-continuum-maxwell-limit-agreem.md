@@ -1,5 +1,6 @@
 ---
 # qou-ly71
+$schema: bean/1.0.0
 title: 'RC drain: reeb-hodge-continuum-maxwell-limit (agreement unreviewed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ltwg
+$schema: bean/1.0.0
 title: 'M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace & Macdonald/Plancherel'
 status: todo
 type: feature

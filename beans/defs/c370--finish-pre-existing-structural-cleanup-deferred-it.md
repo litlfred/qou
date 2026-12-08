@@ -1,5 +1,6 @@
 ---
 # c370
+$schema: bean/1.0.0
 title: Finish pre-existing structural cleanup — deferred items (blocked by active PRs / author judgment)
 status: completed
 type: task

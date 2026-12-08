@@ -1,5 +1,6 @@
 ---
 # qou-7ph7
+$schema: bean/1.0.0
 title: 'Tier A Compute 1: Add 50-dps Borromean V^3 Two-Term & Connected QED Helpers to qou_substrate (constants.py & __init__.py) and m_p_substrate_identity_50dps.py'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-k6is
+$schema: bean/1.0.0
 title: 'FLAG: DerivedAtom.confinement_universality is definitional (polarization argument discarded)'
 status: todo
 type: task

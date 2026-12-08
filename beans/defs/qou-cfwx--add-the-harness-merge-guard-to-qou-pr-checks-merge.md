@@ -1,5 +1,6 @@
 ---
 # qou-cfwx
+$schema: bean/1.0.0
 title: Add the harness merge guard to qou (PR checks + merge-guard callers)
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-7jhl
+$schema: bean/1.0.0
 title: GroundStateOrderingRefutation is convention-independent; qa-sweep sidecar left stale
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5t4b
+$schema: bean/1.0.0
 title: 'groupoid-level structure: su5-hypercharge-n3-gate climbing + conj:sm-gauge-truncation SU(3)/U(1)'
 status: completed
 type: task

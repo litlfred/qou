@@ -1,5 +1,6 @@
 ---
 # qou-b3nk
+$schema: bean/1.0.0
 title: Q_beta channel UNREGISTERED in the trace-convention registry — the ladder is convention-C end-to-end; settle its convention
 status: completed
 type: task

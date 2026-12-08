@@ -1,5 +1,6 @@
 ---
 # qou-yc05
+$schema: bean/1.0.0
 title: 'SDP duality: PSD cone strong duality under Slater'
 status: todo
 type: task

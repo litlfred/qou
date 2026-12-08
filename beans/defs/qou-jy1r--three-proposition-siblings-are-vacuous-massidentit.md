@@ -1,5 +1,6 @@
 ---
 # qou-jy1r
+$schema: bean/1.0.0
 title: 'Three proposition siblings are vacuous: MassIdentity.exists, MassIdentity.unique, CategoricalAction.unique'
 status: completed
 type: task

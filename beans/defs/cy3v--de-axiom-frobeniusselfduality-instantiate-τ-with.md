@@ -1,5 +1,6 @@
 ---
 # cy3v
+$schema: bean/1.0.0
 title: de-axiom FrobeniusSelfDuality — instantiate τ with real Markov trace + non-degeneracy
 status: completed
 type: task

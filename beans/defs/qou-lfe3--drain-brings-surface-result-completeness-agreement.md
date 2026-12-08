@@ -1,5 +1,6 @@
 ---
 # qou-lfe3
+$schema: bean/1.0.0
 title: 'Drain Bring''s surface result-completeness: agreement reviews (46 blocks)'
 status: in-progress
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-ximf
+$schema: bean/1.0.0
 title: 'Xi_k cyclotomic moment family — the even channel''s only derived source'
 status: completed
 type: task

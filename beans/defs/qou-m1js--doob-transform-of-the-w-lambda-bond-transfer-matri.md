@@ -1,5 +1,6 @@
 ---
 # qou-m1js
+$schema: bean/1.0.0
 title: 'Doob transform of the W_lambda bond transfer matrix: spectral gap as correlation length for the binding connected part'
 status: todo
 type: task

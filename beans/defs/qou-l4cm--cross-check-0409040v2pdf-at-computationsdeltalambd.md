@@ -1,5 +1,6 @@
 ---
 # qou-l4cm
+$schema: bean/1.0.0
 title: Cross-check 0409040v2.pdf at computations/deltalambda/gap10_tjon_correlation_probe.py
 status: completed
 type: task

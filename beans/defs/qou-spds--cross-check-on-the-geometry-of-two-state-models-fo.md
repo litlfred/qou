@@ -1,5 +1,6 @@
 ---
 # qou-spds
+$schema: bean/1.0.0
 title: Cross-check On_the_geometry_of_two_state_models_for_the_colore.pdf at computations/aj_borromean_c…
 status: completed
 pr: 8397

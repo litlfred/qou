@@ -1,5 +1,6 @@
 ---
 # qou-rz8m
+$schema: bean/1.0.0
 title: 'GAP: lean-coverage tool version drift — refresh-authors-note rewrites 97.2%->93.9% from platform version alone'
 status: completed
 type: task

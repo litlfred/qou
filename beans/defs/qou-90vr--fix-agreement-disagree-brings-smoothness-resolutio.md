@@ -1,5 +1,6 @@
 ---
 # qou-90vr
+$schema: bean/1.0.0
 title: 'Fix agreement (disagree): brings-smoothness-resolution (Bring''s surface)'
 status: todo
 type: task

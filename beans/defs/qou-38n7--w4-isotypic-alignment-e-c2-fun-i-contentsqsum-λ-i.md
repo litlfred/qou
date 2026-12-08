@@ -1,5 +1,6 @@
 ---
 # qou-38n7
+$schema: bean/1.0.0
 title: 'W4: isotypic alignment — e C2 = fun i => contentSqSum λ_i • 1, via JucysMurphy.centralC2_acts_by_contentSqSum (Schur per isotypic component); TRACTABLE ENTRY'
 status: completed
 type: task

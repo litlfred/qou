@@ -1,5 +1,6 @@
 ---
 # qou-bwst
+$schema: bean/1.0.0
 title: "Reshetikhin-Turaev Categorical 2pi-Ribbon Twist (-1)^{2j} Spin-Statistics Readout on Braid Words (Closing Issue #8822)"
 status: completed
 type: task

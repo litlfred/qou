@@ -1,5 +1,6 @@
 ---
 # qou-mfas
+$schema: bean/1.0.0
 title: 'Route 76 reaches 10_100 under modStd: correct the G6 ceiling to scope-(a)'
 status: completed
 type: task

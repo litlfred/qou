@@ -1,5 +1,6 @@
 ---
 # qou-5fd0
+$schema: bean/1.0.0
 title: 'PRECISION: rho-k-co-casimir-extended stale accumulator — regen blocked on compute, not on a producer defect'
 status: completed
 type: task

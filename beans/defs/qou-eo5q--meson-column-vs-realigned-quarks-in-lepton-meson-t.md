@@ -1,5 +1,6 @@
 ---
 # qou-eo5q
+$schema: bean/1.0.0
 title: 'Meson column vs realigned quarks in lepton-meson-torus-knot-dictionary: phi = s-sbar carries generation-2 flavour content while sitting in the generation-3 row. Left unharmonised deliberately in the 2026-08-01 realignment; resolve or document.'
 status: completed
 type: task

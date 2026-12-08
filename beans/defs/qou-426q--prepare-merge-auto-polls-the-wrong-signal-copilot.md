@@ -1,5 +1,6 @@
 ---
 # qou-426q
+$schema: bean/1.0.0
 title: 'prepare-merge-auto polls the wrong signal: Copilot reviews without ever creating a check run'
 status: scrapped
 type: task

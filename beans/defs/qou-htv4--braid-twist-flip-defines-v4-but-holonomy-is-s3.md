@@ -1,5 +1,6 @@
 ---
 # qou-htv4
+$schema: bean/1.0.0
 title: 'def:braid-twist-flip encodes V4 (commuting involutions) but the trefoil holonomy is S3 — Lean twist_flip_comm is the root error'
 status: completed
 type: bug

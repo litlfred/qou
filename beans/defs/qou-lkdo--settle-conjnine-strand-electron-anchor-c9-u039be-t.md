@@ -1,5 +1,6 @@
 ---
 # qou-lkdo
+$schema: bean/1.0.0
 title: 'Settle conj:nine-strand-electron-anchor: C9-\u039be: the electron anchors the release temperature'
 status: todo
 type: task

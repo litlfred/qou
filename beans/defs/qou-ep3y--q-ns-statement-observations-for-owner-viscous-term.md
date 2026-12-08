@@ -1,5 +1,6 @@
 ---
 # qou-ep3y
+$schema: bean/1.0.0
 title: 'q-NS statement observations for owner: viscous-term sign, double viscous term, q-heat D, #quantum-pressure id collision'
 status: todo
 type: task

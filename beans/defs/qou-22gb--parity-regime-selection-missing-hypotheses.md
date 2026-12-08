@@ -1,5 +1,6 @@
 ---
 # qou-22gb
+$schema: bean/1.0.0
 title: parity regime selection missing hypotheses
 status: completed
 type: task

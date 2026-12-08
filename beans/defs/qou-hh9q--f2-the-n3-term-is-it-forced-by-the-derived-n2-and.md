@@ -1,5 +1,6 @@
 ---
 # qou-hh9q
+$schema: bean/1.0.0
 title: 'F2 the n=3 term: is it FORCED by the derived n=2 and n=4 anchors?'
 status: completed
 type: task

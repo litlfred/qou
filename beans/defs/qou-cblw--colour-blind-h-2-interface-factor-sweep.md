@@ -1,5 +1,6 @@
 ---
 # qou-cblw
+$schema: bean/1.0.0
 title: 'p-n interface factor: colour-BLIND z - h/2 where canonical is z - h*(1/2 - delta/4)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nr8y
+$schema: bean/1.0.0
 title: pyhecke.gram.z is convention C in float64 — the shared root under the remaining 25
 status: completed
 type: task

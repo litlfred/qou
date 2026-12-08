@@ -1,5 +1,6 @@
 ---
 # qou-6poy
+$schema: bean/1.0.0
 title: 'GAP-3: derived R(q,x) q-difference weight kernel (formalize-first)'
 status: todo
 type: task

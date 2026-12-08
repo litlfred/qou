@@ -1,5 +1,6 @@
 ---
 # qou-ttb1
+$schema: bean/1.0.0
 title: witness environment guard treats pyhecke_native_build as ORDERED, but a .so content hash is not
 status: completed
 type: task

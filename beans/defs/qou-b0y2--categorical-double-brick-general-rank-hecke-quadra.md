@@ -1,5 +1,6 @@
 ---
 # qou-b0y2
+$schema: bean/1.0.0
 title: 'Categorical double brick: general-rank Hecke quadratic + e+/e- channels (both walls)'
 status: completed
 type: task

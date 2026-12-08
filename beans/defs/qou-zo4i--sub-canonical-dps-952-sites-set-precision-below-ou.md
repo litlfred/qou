@@ -1,5 +1,6 @@
 ---
 # qou-zo4i
+$schema: bean/1.0.0
 title: 'Sub-canonical dps: 952 sites set precision below OUTPUT_DPS=60 after the 2026-05-31 bump'
 status: scrapped
 type: task

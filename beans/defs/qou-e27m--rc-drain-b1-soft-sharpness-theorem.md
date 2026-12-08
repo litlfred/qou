@@ -1,5 +1,6 @@
 ---
 # qou-e27m
+$schema: bean/1.0.0
 title: 'RC drain: b1-soft-sharpness-theorem (agreement)'
 status: in-progress
 type: task

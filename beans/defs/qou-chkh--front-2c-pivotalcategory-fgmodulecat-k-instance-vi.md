@@ -1,5 +1,6 @@
 ---
 # qou-chkh
+$schema: bean/1.0.0
 title: 'Front 2c: PivotalCategory (FGModuleCat K) instance via Module.evalEquiv'
 status: completed
 type: task

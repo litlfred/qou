@@ -1,5 +1,6 @@
 ---
 # qou-606a
+$schema: bean/1.0.0
 title: 'Session: exact D(u) ladder — q-holonomic recurrence test (the missing tool for the q-Gevrey series)'
 status: scrapped
 type: epic

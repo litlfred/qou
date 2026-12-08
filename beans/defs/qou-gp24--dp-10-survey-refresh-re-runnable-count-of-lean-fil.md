@@ -1,5 +1,6 @@
 ---
 # qou-gp24
+$schema: bean/1.0.0
 title: 'DP-10 Survey refresh: re-runnable count of Lean files dividing by n! over ℚ/ℝ'
 status: completed
 type: task

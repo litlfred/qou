@@ -1,5 +1,6 @@
 ---
 # qou-vbw1
+$schema: bean/1.0.0
 title: Refresh 7 consumers of the T4 theta values after the q0 unit-conflation fix
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ss88
+$schema: bean/1.0.0
 title: 'S4: instantiate BraidedTower from IwahoriHecke + fire disjointBlock_of_braided (payoff; gated on S1-S3)'
 status: completed
 type: task

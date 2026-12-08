@@ -1,5 +1,6 @@
 ---
 # qou-ekgf
+$schema: bean/1.0.0
 title: fix the four content-block sibling reds outside qou-e7xv's sweep (confinement-level-exists, euler-char-stability, localized-knot, qz-bicompletion)
 status: completed
 type: task

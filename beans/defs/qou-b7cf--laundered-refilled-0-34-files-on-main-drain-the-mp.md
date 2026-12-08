@@ -1,5 +1,6 @@
 ---
 # qou-b7cf
+$schema: bean/1.0.0
 title: LAUNDERED refilled 0 -> 34 files on main -- drain the mpf(str(f64)) sites
 status: todo
 type: task

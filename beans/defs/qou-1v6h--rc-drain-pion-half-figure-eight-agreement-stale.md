@@ -1,5 +1,6 @@
 ---
 # qou-1v6h
+$schema: bean/1.0.0
 title: 'RC drain: pion-half-figure-eight (agreement stale)'
 status: todo
 type: task

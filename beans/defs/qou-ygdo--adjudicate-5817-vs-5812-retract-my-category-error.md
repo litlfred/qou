@@ -1,5 +1,6 @@
 ---
 # qou-ygdo
+$schema: bean/1.0.0
 title: 'Adjudicate 5817-vs-5812: retract my category error, record both as compatible'
 status: completed
 type: task

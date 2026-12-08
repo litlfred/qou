@@ -1,5 +1,6 @@
 ---
 # qou-5zjp
+$schema: bean/1.0.0
 title: 'Settle conj:magic-numbers-from-q: Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure'
 status: todo
 type: task

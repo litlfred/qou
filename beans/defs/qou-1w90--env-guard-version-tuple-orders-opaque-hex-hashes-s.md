@@ -1,5 +1,6 @@
 ---
 # qou-1w90
+$schema: bean/1.0.0
 title: 'env guard: _version_tuple orders opaque hex hashes, so pyhecke_native_build flags a false ''downgrade'''
 status: completed
 type: task

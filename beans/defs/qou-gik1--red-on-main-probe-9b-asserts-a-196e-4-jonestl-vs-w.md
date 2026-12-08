@@ -1,5 +1,6 @@
 ---
 # qou-gik1
+$schema: bean/1.0.0
 title: 'RED on main: probe_9b asserts a 1.96e-4 Jones/TL-vs-Wenzl trace gap that convention D closed to EXACTLY zero'
 status: completed
 pr: 8226

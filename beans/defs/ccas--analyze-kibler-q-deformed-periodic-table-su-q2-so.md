@@ -1,5 +1,6 @@
 ---
 # ccas
+$schema: bean/1.0.0
 title: 'Analyze: Kibler q-deformed periodic table (SU_q(2), SO_q(4,2)) — screening as q-deformation'
 status: completed
 type: task

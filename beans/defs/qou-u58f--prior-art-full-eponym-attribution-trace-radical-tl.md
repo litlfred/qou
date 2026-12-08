@@ -1,5 +1,6 @@
 ---
 # qou-u58f
+$schema: bean/1.0.0
 title: 'Prior art & full-eponym attribution: trace-radical TL_n(q) quotient (Orellana, Geck-Lambropoulou, Jones, BHMV, Barrett-Westbury), Leibniz PII / GNS null ideal, and Rieffel-Connes-Kantorovich-Rubinstein metric finiteness'
 status: completed
 type: task

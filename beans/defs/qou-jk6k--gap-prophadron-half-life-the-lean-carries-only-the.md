@@ -1,5 +1,6 @@
 ---
 # qou-jk6k
+$schema: bean/1.0.0
 title: 'GAP: prop:hadron-half-life — the Lean carries only the q-prefactor shape; the Γ_β rate formula is unformalised'
 status: completed
 type: task

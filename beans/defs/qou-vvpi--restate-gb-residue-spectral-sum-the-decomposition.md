@@ -1,5 +1,6 @@
 ---
 # qou-vvpi
+$schema: bean/1.0.0
 title: "Restate gb-residue-spectral-sum: the decomposition is assumed, not derived"
 status: completed
 type: task

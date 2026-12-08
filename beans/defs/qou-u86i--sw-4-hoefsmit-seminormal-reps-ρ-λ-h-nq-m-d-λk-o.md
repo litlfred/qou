@@ -1,5 +1,6 @@
 ---
 # qou-u86i
+$schema: bean/1.0.0
 title: 'SW-4: Hoefsmit seminormal reps ρ_λ : H_n(q) → M_{d_λ}(K) on the SYT basis (explicit σ_i matrices)'
 status: completed
 type: task

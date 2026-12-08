@@ -1,5 +1,6 @@
 ---
 # qou-xp08
+$schema: bean/1.0.0
 title: 'Bridge A: derive the braiding from the action (P1 to P3)'
 status: todo
 type: task

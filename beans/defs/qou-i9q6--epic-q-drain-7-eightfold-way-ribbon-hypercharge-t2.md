@@ -1,5 +1,6 @@
 ---
 # qou-i9q6
+$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-7]: Eightfold Way, Ribbon Hypercharge T2 & Math-Only QFT / Standard Model Cores'
 status: in-progress
 type: epic

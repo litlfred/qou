@@ -1,5 +1,6 @@
 ---
 # qou-3s5e
+$schema: bean/1.0.0
 title: Does the rational-twist quantisation have any discriminating power?
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ut5r
+$schema: bean/1.0.0
 title: 'Bean ID collision RECURRED: qou-rrgk names two different beans; `beans show` silently serves the wrong one'
 status: completed
 type: task

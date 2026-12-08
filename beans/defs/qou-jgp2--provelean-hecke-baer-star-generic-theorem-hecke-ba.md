@@ -1,5 +1,6 @@
 ---
 # qou-jgp2
+$schema: bean/1.0.0
 title: 'De-axiomatise hecke_baer_star_generic: claim rests on two axioms in the sibling .lean'
 status: completed
 type: task

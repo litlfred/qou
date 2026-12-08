@@ -1,5 +1,6 @@
 ---
 # qou-rxen
+$schema: bean/1.0.0
 title: Remark interpreting [berarducci2018] at qou:QOU.AppendixSurreals.PolynomialEval
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wgnx
+$schema: bean/1.0.0
 title: 'GAP: theta-normalised canonical solutions for C1 — the genuine untried route to the Stokes multipliers'
 status: completed
 type: task

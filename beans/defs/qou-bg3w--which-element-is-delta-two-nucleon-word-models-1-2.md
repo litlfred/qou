@@ -1,5 +1,6 @@
 ---
 # qou-bg3w
+$schema: bean/1.0.0
 title: Which element is Delta? Two nucleon-word models (1-/2-crossing vs 11-crossing) both carry the name, and a possible third in pyhecke
 status: todo
 type: task

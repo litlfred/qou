@@ -1,5 +1,6 @@
 ---
 # qou-lpih
+$schema: bean/1.0.0
 title: 'Settle conj:neutron-outer-radiative-dressing: Outer radiative dressing of the neutron-decay electron'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-r1sr
+$schema: bean/1.0.0
 title: 'k(A) extensivity: coordinate with siblings #3808/#3802, scope b4-Ursell A=4 / deuteron alien-calculus wall (post gate-reversal)'
 status: completed
 type: task

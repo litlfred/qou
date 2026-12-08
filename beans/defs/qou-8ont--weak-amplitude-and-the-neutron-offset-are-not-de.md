@@ -1,5 +1,6 @@
 ---
 # qou-8ont
+$schema: bean/1.0.0
 title: 'Weak amplitude and the neutron offset are not derived'
 status: todo
 type: task

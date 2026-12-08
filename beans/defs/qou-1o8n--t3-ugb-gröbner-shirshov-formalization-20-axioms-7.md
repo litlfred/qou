@@ -1,5 +1,6 @@
 ---
 # qou-1o8n
+$schema: bean/1.0.0
 title: 'T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)'
 status: todo
 type: epic

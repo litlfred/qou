@@ -1,5 +1,6 @@
 ---
 # qou-trns
+$schema: bean/1.0.0
 title: 'Route 8 transport: branch integer now PINNED by the base point; envelope theorem still open'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8p1a
+$schema: bean/1.0.0
 title: 'qou-8pl1/a: enumerate ALL genus-3 curves admitting S_4 (no heavy infra needed)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hitc
+$schema: bean/1.0.0
 title: Drain mass-theory result-completeness, blocks i–p
 status: in-progress
 type: epic

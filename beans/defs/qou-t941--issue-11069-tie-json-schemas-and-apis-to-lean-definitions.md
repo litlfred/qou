@@ -1,5 +1,6 @@
 ---
 # qou-t941
+$schema: bean/1.0.0
 title: 'Issue #11069: Tie JSON schemas and APIs to Lean definitions (design + mockups)'
 status: todo
 type: task

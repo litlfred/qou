@@ -1,5 +1,6 @@
 ---
 # qcz13
+$schema: bean/1.0.0
 title: 'qcz13 (HARD, likely WALL): attempt a well-founded descent mu for reaches_cycle'
 status: completed
 type: task

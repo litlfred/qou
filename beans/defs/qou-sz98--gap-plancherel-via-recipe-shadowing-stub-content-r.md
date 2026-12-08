@@ -1,5 +1,6 @@
 ---
 # qou-sz98
+$schema: bean/1.0.0
 title: 'GAP: plancherel_via_recipe shadowing stub + content-ref points at the vacuous twin'
 status: completed
 pr: 8206

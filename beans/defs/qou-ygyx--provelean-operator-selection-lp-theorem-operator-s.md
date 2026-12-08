@@ -1,5 +1,6 @@
 ---
 # qou-ygyx
+$schema: bean/1.0.0
 title: 'PROVE(lean): operator_selection_lp — theorem operator_selection_lp [ctx : OperatorSelectionLpContext] : OperatorSelectionLpCont [cited bertsimas1997,manuscript]'
 status: todo
 type: task

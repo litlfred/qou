@@ -1,5 +1,6 @@
 ---
 # qou-afzu
+$schema: bean/1.0.0
 title: Cite 1511.00400v2.pdf at folio/quantum-observable-universe/lean/QOU/OneLoopEdgeLattice.lean (--…
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dma0
+$schema: bean/1.0.0
 title: The KG has ZERO domain vocabulary — all 40 context terms are structural
 status: scrapped
 type: task

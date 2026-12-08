@@ -1,5 +1,6 @@
 ---
 # qou-16yn
+$schema: bean/1.0.0
 title: 'MAIN IS BROKEN: 70ae502091 gutted the deuteron chi witness 2h ago -- consumer crashes, values match nothing'
 status: completed
 type: task

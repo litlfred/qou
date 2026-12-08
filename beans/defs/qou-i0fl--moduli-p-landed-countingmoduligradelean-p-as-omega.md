@@ -1,5 +1,6 @@
 ---
 # qou-i0fl
+$schema: bean/1.0.0
 title: 'moduli #P landed: CountingModuliGrade.lean -- #P as omega-graded section over problem moduli; counting axis proved unconditional (physical hard point), decision axis = PhotonicDecisionHard no-instance wall. Plus PolyGrowthAlgebra bound-management algebra.'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3dh1
+$schema: bean/1.0.0
 title: 'Prior-art positioning: GS bases for Hecke / TL, Bergman, Dipper-James (link qou-qspu)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5lsb
+$schema: bean/1.0.0
 title: 'Migration: content data, QA sidecars and library'
 status: todo
 type: epic

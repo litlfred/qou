@@ -1,5 +1,6 @@
 ---
 # qou-9b50
+$schema: bean/1.0.0
 title: Label every k=3 knot conclusion with the weight family it was computed under - three families give three winners, so an unlabelled claim is meaningless
 status: completed
 type: task

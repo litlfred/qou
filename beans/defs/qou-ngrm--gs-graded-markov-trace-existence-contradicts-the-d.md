@@ -1,5 +1,6 @@
 ---
 # qou-ngrm
+$schema: bean/1.0.0
 title: gs-graded-markov-trace-existence contradicts the descent iff
 status: todo
 type: task

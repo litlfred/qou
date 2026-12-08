@@ -1,5 +1,6 @@
 ---
 # qou-w1bi
+$schema: bean/1.0.0
 title: Add filtration-completeness to Domination so INFINITE towers work (val_add_sum_eq is finite-only)
 status: completed
 type: task

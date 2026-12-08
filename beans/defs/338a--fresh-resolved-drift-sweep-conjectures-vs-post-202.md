@@ -1,5 +1,6 @@
 ---
 # 338a
+$schema: bean/1.0.0
 title: 'Fresh resolved-drift sweep: conjectures vs post-2026-06-25 corpus evidence'
 status: completed
 type: task

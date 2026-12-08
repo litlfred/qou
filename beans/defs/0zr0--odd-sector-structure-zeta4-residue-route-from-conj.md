@@ -1,5 +1,6 @@
 ---
 # 0zr0
+$schema: bean/1.0.0
 title: 'Odd-sector structure: zeta4-residue route from conj:binding-qbeta-complex-volume (post h*D+h^3*F refutation)'
 status: completed
 type: task

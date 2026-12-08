@@ -1,5 +1,6 @@
 ---
 # qou-vnqx
+$schema: bean/1.0.0
 title: qa-sweep / render of the 3 convention-C content blocks
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ai7v
+$schema: bean/1.0.0
 title: The q-Gaussian fallback tier zeroes delta_g on the SAME disproved complementary-slackness argument
 status: todo
 type: task

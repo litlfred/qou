@@ -1,5 +1,6 @@
 ---
 # qou-kemt
+$schema: bean/1.0.0
 title: 'Session: L2 closure attacks — the missing non-EM terms (PR #4664)'
 status: completed
 type: task

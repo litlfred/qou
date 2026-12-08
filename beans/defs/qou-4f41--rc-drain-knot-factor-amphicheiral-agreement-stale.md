@@ -1,5 +1,6 @@
 ---
 # qou-4f41
+$schema: bean/1.0.0
 title: 'RC drain: knot-factor-amphicheiral (agreement stale)'
 status: in-progress
 type: task

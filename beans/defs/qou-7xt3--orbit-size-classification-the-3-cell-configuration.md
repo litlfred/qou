@@ -1,5 +1,6 @@
 ---
 # qou-7xt3
+$schema: bean/1.0.0
 title: 'Orbit-size classification: the 3-cell configuration to size map (1/2/3/6) with the size-2 hook'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1gix
+$schema: bean/1.0.0
 title: 'Derivation route qou-ni4b: instantiate ColourStabilizerAction via the DV-Todorov M3(C) column module — build the Q-form of O = C + C^3 at the corpus fixed imaginary unit, exhibit injective Phi: su3 e -> End(C^3-analogue) (DV-T 1808.08110 Sec 3)'
 status: scrapped
 type: task

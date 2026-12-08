@@ -1,5 +1,6 @@
 ---
 # qou-b2cl
+$schema: bean/1.0.0
 title: beans check reported 13 'broken links' — the parents EXIST; the hierarchy was ILLEGAL (task parenting task)
 status: completed
 type: bug

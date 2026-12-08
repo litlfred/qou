@@ -1,5 +1,6 @@
 ---
 # qou-vibo
+$schema: bean/1.0.0
 title: 'Session: M_n(K) magnitude gap -- can new 24h math close it'
 status: completed
 type: task

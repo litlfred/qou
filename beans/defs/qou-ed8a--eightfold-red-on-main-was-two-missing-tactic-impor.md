@@ -1,5 +1,6 @@
 ---
 # qou-ed8a
+$schema: bean/1.0.0
 title: Eightfold RED on main was two missing tactic imports -- and the library root's red is a container segfault, not a defect
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ejfy
+$schema: bean/1.0.0
 title: The three Markov-trace assembly chain builders cast a 60-digit mpf to float64
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-1xck
+$schema: bean/1.0.0
 title: 'author intent: noether-theorem-callout assigns p_q = w as the conserved charge of the move that changes it'
 status: todo
 type: task

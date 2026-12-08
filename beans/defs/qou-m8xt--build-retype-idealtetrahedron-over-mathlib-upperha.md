@@ -1,5 +1,6 @@
 ---
 # qou-m8xt
+$schema: bean/1.0.0
 title: 'BUILD: retype IdealTetrahedron over Mathlib UpperHalfPlane (ℍ) — 62 QOU files hand-roll 0 < im, zero use ℍ'
 status: completed
 type: task

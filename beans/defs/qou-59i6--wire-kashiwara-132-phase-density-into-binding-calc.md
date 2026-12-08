@@ -1,5 +1,6 @@
 ---
 # qou-59i6
+$schema: bean/1.0.0
 title: Wire Kashiwara 1/32 Phase Density into binding calculations
 status: todo
 type: task

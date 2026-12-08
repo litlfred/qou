@@ -1,5 +1,6 @@
 ---
 # qou-nc74
+$schema: bean/1.0.0
 title: 'Lean-prove fusion-process assertions: strand/charge/baryon conservation (decide) + LR support containment (decide or certified), sorry-free target'
 status: completed
 type: task

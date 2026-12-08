@@ -1,5 +1,6 @@
 ---
 # qou-undc
+$schema: bean/1.0.0
 title: 'KZPullbackGenerators n=3: parked alternatives B (construct substrate connection as KZ pull-back) and C (common conjugator for all lassos)'
 status: todo
 type: task

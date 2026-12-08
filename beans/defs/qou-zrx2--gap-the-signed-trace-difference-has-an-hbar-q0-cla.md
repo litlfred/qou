@@ -1,5 +1,6 @@
 ---
 # qou-zrx2
+$schema: bean/1.0.0
 title: 'GAP: the signed trace difference has an hbar_q^0 classical floor -- it is not a pure deformation observable'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-rat8
+$schema: bean/1.0.0
 title: 'Rational associator tower: explicit even forms + APŠ natural denominators'
 status: in-progress
 type: feature

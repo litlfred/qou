@@ -1,5 +1,6 @@
 ---
 # qou-0bmx
+$schema: bean/1.0.0
 title: 'SURVEY: can a NON-polynomial / non-algebraic obstruction escape the genericity prune? + lit check'
 status: completed
 type: task

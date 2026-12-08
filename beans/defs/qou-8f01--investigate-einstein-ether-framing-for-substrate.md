@@ -1,5 +1,6 @@
 ---
 # qou-8f01
+$schema: bean/1.0.0
 title: Investigate Einstein ether framing for substrate naming / inclusion
 status: completed
 type: task

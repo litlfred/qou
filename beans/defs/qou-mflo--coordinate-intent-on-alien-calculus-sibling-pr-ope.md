@@ -1,5 +1,6 @@
 ---
 # qou-mflo
+$schema: bean/1.0.0
 title: 'Coordinate: intent on alien-calculus sibling PR + open PR for this branch'
 status: completed
 type: task

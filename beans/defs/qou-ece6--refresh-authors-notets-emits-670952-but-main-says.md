@@ -1,5 +1,6 @@
 ---
 # qou-ece6
+$schema: bean/1.0.0
 title: 'RETRACTED: there is no authors-note script/file divergence — do not commit generated stats from a branch'
 status: completed
 type: task

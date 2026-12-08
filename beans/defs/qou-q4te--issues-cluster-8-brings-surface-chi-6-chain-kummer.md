@@ -1,5 +1,6 @@
 ---
 # qou-q4te
+$schema: bean/1.0.0
 title: 'Issues-Cluster-8: Bring''s Surface chi=-6 Chain, Kummer/Yekutieli Gerbes & Axiom-1..4 Volume Form (13 Open GitHub Issues)'
 status: completed
 type: task

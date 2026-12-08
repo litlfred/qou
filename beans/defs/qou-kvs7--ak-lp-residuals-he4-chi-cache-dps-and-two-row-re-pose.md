@@ -1,5 +1,6 @@
 ---
 # qou-kvs7
+$schema: bean/1.0.0
 title: 'a-K LP residuals: He-4 chi-cache producer at 50 dps, and the LP re-pose on the two-row quotient'
 status: todo
 type: task

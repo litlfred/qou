@@ -1,5 +1,6 @@
 ---
 # qou-ru5n
+$schema: bean/1.0.0
 title: 'W3: bridge docs — 1+ε forward proved + grade-capped; open = grade-1 vs grade-0 (the α content); PR'
 status: completed
 type: task

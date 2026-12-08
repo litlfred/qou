@@ -1,5 +1,6 @@
 ---
 # qou-wdij
+$schema: bean/1.0.0
 title: 'REGRESSION: the Borromean atom word is non-monotone, so every monotone-transfer consumer is dead on main'
 status: todo
 pr: 8327

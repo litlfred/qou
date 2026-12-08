@@ -1,5 +1,6 @@
 ---
 # qou-5rnm
+$schema: bean/1.0.0
 title: 'Settle conj:folded-yukawa-shell-term: Shell term of the folded-Yukawa well at the strand-pair bond range'
 status: todo
 type: task

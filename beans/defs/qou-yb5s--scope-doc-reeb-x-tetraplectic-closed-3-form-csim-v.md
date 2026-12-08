@@ -1,5 +1,6 @@
 ---
 # qou-yb5s
+$schema: bean/1.0.0
 title: 'Scope doc: Reeb x tetraplectic -> closed 3-form -> CS/Im-Vol identification + m(q*)=1 consistency check'
 status: completed
 type: task

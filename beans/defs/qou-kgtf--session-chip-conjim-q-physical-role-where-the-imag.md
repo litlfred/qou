@@ -1,5 +1,6 @@
 ---
 # qou-kgtf
+$schema: bean/1.0.0
 title: 'Session: chip conj:im-q-physical-role — where the imaginarity comes from'
 status: completed
 type: task

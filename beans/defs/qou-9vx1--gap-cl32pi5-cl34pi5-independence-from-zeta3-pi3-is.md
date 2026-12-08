@@ -1,5 +1,6 @@
 ---
 # qou-9vx1
+$schema: bean/1.0.0
 title: 'GAP: Cl3(2pi/5)-Cl3(4pi/5) independence from zeta(3), pi^3 is not provable here'
 status: todo
 type: task

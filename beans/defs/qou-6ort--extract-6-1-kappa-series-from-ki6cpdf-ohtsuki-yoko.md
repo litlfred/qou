@@ -1,5 +1,6 @@
 ---
 # qou-6ort
+$schema: bean/1.0.0
 title: Extract 6_1 kappa-series from ki6c.pdf (Ohtsuki-Yokota 6-crossing) — Ohtsuki-tower third-knot leg
 status: completed
 type: task

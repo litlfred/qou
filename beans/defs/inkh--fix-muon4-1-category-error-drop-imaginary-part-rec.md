@@ -1,5 +1,6 @@
 ---
 # inkh
+$schema: bean/1.0.0
 title: Fix muon=4_1 category error + drop-imaginary-part recurrence guards (owner-ruled)
 status: todo
 type: task

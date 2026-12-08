@@ -1,5 +1,6 @@
 ---
 # wcvk
+$schema: bean/1.0.0
 title: Prove tm_eigenspace_decomp.lean
 status: completed
 type: task

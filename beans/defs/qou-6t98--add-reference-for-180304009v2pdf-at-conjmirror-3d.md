@@ -1,5 +1,6 @@
 ---
 # qou-6t98
+$schema: bean/1.0.0
 title: Add reference for 1803.04009v2.pdf at conj:mirror-3d-3d-correspondence
 status: completed
 type: task

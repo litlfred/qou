@@ -1,5 +1,6 @@
 ---
 # qou-3f60
+$schema: bean/1.0.0
 title: 'RC drain: staged-surreal-lawvere-cuts (agreement)'
 status: in-progress
 type: task

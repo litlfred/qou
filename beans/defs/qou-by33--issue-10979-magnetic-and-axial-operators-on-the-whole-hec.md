@@ -1,5 +1,6 @@
 ---
 # qou-by33
+$schema: bean/1.0.0
 title: 'Issue #10979: Magnetic and axial operators on the whole Hecke tower (n = 3, 4, 5)'
 status: todo
 type: task

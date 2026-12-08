@@ -1,5 +1,6 @@
 ---
 # qou-lg99
+$schema: bean/1.0.0
 title: 'Epic: Corpus-Wide Semantic Lean Gap Elimination (351 flagged provable blocks + 5 conjecture refs across LG-1..LG-8)'
 status: open
 type: epic

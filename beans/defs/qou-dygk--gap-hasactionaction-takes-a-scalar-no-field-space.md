@@ -1,5 +1,6 @@
 ---
 # qou-dygk
+$schema: bean/1.0.0
 title: 'GAP: HasAction.action takes a scalar — no field space, so no variation, so no rank-2 Einstein tensor'
 status: scrapped
 type: task

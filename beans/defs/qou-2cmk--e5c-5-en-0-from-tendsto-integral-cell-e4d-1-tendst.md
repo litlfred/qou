@@ -1,5 +1,6 @@
 ---
 # qou-2cmk
+$schema: bean/1.0.0
 title: 'E5c-5: E(N) → 0 — from tendsto_integral_cell (E4d-1), tendsto_first_term (E4d-2, abs), (π/N)log2 → 0'
 status: completed
 type: task

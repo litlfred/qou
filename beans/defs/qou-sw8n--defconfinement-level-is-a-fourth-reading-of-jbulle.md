@@ -1,5 +1,6 @@
 ---
 # qou-sw8n
+$schema: bean/1.0.0
 title: def:confinement-level is a FOURTH reading of J^bullet that no audit has, and it evades both exclusion routes
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ufm1
+$schema: bean/1.0.0
 title: 'DEFECT: SurrealParallelTransportBound is self-dischargeable - transportShadow is a class FIELD so any instance picks the shadow it should constrain (all-zero instance removed PR #4884, class still trivially satisfiable)'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # agpx
+$schema: bean/1.0.0
 title: Update audit doc with derivation
 status: completed
 type: task

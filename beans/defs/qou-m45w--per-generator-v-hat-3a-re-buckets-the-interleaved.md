@@ -1,5 +1,6 @@
 ---
 # qou-m45w
+$schema: bean/1.0.0
 title: per_generator_V_hat_3A re-buckets the interleaved nucleon word by generator; v_p = V0·V1 is the grouped-word trace
 status: todo
 type: bug

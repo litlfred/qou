@@ -1,5 +1,6 @@
 ---
 # qou-jl8h
+$schema: bean/1.0.0
 title: 'Triage batch: QOU-core arXiv orphans (~40)'
 status: completed
 type: task

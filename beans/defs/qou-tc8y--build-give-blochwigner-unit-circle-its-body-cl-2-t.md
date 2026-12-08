@@ -1,5 +1,6 @@
 ---
 # qou-tc8y
+$schema: bean/1.0.0
 title: 'BUILD: give BlochWigner_unit_circle its body (Cl_2) — the opaque seal is stale and collides with the proved def'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 5ldf
+$schema: bean/1.0.0
 title: 'T2: q-analog module — consolidate q-int/q-factorial/Gaussian binomial'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-w8zz
+$schema: bean/1.0.0
 title: 'D1(b): move pyhecke gram.py to convention D, invert G on the quotient H3/rad'
 status: completed
 type: task

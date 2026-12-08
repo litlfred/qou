@@ -1,5 +1,6 @@
 ---
 # qcz3
+$schema: bean/1.0.0
 title: 'Content: clarify q-Collatz "reaches 1" -> reaches 2-cycle {q^-1,1+q^-1}'
 status: completed
 type: task

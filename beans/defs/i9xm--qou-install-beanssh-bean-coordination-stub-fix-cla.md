@@ -1,5 +1,6 @@
 ---
 # i9xm
+$schema: bean/1.0.0
 title: 'qou: install-beans.sh + bean-coordination stub fix + AGENTS.md beans wiring'
 status: completed
 type: task

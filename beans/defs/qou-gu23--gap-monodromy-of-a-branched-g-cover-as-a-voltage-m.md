@@ -1,5 +1,6 @@
 ---
 # qou-gu23
+$schema: bean/1.0.0
 title: 'GAP: monodromy of a branched G-cover as a voltage map (yslf step 2)'
 status: todo
 type: task

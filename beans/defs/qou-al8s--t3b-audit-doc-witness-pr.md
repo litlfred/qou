@@ -1,5 +1,6 @@
 ---
 # qou-al8s
+$schema: bean/1.0.0
 title: 'T3b: audit doc + witness + PR'
 status: completed
 type: task

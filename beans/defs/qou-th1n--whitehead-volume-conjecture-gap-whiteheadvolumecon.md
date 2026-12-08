@@ -1,5 +1,6 @@
 ---
 # qou-th1n
+$schema: bean/1.0.0
 title: Whitehead Volume Conjecture gap (WhiteheadVolumeConjecture.lean)
 status: scrapped
 type: task

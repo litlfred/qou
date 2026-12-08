@@ -1,5 +1,6 @@
 ---
 # qou-idvt
+$schema: bean/1.0.0
 title: 'MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g)'
 status: scrapped
 type: task

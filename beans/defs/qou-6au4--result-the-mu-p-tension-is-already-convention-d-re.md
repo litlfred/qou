@@ -1,5 +1,6 @@
 ---
 # qou-6au4
+$schema: bean/1.0.0
 title: 'RESULT: the mu-p tension is already convention-D — re-deriving the pins is a no-op'
 status: completed
 type: task

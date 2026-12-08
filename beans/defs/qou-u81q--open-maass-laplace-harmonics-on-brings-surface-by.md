@@ -1,5 +1,6 @@
 ---
 # qou-u81q
+$schema: bean/1.0.0
 title: 'OPEN: Maass (Laplace) harmonics on Bring''s surface by S5 type (Transcendental)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2an8
+$schema: bean/1.0.0
 title: Cross-check [codata2022] at computations/per-observable-100x-status.witness.json
 status: completed
 type: task

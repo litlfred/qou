@@ -1,5 +1,6 @@
 ---
 # qou-jcmw
+$schema: bean/1.0.0
 title: 'PROBE A1: compute HH^1(H_5(zeta_5)) at the Bring root of unity'
 status: completed
 type: task

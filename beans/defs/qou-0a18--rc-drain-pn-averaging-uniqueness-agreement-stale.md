@@ -1,5 +1,6 @@
 ---
 # qou-0a18
+$schema: bean/1.0.0
 title: 'RC drain: pn-averaging-uniqueness (agreement stale)'
 status: in-progress
 type: task

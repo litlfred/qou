@@ -1,5 +1,6 @@
 ---
 # qou-7ypv
+$schema: bean/1.0.0
 title: 'QFT-3 (math): Herm₂(ℂ) ≅ ℝ^{1,3} with det the Minkowski form; SL₂(ℂ) acts by isometries (double cover of SO⁺(1,3))'
 status: completed
 type: task

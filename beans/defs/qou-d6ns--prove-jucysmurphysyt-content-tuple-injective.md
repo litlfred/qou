@@ -1,5 +1,6 @@
 ---
 # qou-d6ns
+$schema: bean/1.0.0
 title: Prove JucysMurphy.syt_content_tuple_injective
 status: completed
 type: task

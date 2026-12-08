@@ -1,5 +1,6 @@
 ---
 # qou-kljb
+$schema: bean/1.0.0
 title: 795 QOU library modules are never built — lake build QOU cannot see them (270 load-bearing)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-o6ov
+$schema: bean/1.0.0
 title: 'RESEARCH: does |tr(rho_lambda Omega2^P)|/dim decay in b across the <=2-row column? (NOT a truncation blocker)'
 status: todo
 type: task

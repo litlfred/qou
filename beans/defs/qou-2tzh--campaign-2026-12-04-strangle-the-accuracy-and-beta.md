@@ -1,5 +1,6 @@
 ---
 # qou-2tzh
+$schema: bean/1.0.0
 title: 'Campaign 2026-12-04: strangle the accuracy and beta-decay unknowns'
 status: in-progress
 type: epic

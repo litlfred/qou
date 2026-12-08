@@ -1,5 +1,6 @@
 ---
 # us7g
+$schema: bean/1.0.0
 title: 'q-usage (low/warn): review q-regime narrative mismatch in measurement-observation/observation-braid.md'
 status: completed
 type: task

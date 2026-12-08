@@ -1,5 +1,6 @@
 ---
 # qou-iakc
+$schema: bean/1.0.0
 title: Cite 1304.2705v1.pdf at conj:stokes-dt-bps-bridge
 status: completed
 type: task

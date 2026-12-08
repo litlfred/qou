@@ -1,5 +1,6 @@
 ---
 # qou-4ohh
+$schema: bean/1.0.0
 title: mass_binding_dashboard computes in float64 — and its own accuracy claim is the f64 floor
 status: completed
 type: task

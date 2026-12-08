@@ -1,5 +1,6 @@
 ---
 # qou-t29k
+$schema: bean/1.0.0
 title: '18 sites hand-assemble the grouped intra-nucleon word: a third mechanism, distinct from qou-cgyn and qou-y2o7'
 status: todo
 pr: 8344

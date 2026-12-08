@@ -1,5 +1,6 @@
 ---
 # qou-kptp
+$schema: bean/1.0.0
 title: "ACCURACY Conditional -> Derived (m_tau/m_e & m_mu): discharge KoideTopologicalProtectionHypothesis & test Whitehead 5^2_1 -> 4_1 (-1)-Dehn surgery mass bridge"
 status: completed
 type: task

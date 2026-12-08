@@ -1,5 +1,6 @@
 ---
 # qou-xauh
+$schema: bean/1.0.0
 title: 'PR #3683 CLOSED-unmerged: Borel/alien-calculus 8/8 — owner decision to reopen/re-land'
 status: completed
 type: task

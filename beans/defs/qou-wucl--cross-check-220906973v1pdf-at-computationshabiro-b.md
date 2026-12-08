@@ -1,5 +1,6 @@
 ---
 # qou-wucl
+$schema: bean/1.0.0
 title: Cross-check 2209.06973v1.pdf at computations/habiro_borromean_colored_jones.py
 status: todo
 type: task

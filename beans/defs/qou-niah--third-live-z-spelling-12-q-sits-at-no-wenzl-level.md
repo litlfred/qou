@@ -1,5 +1,6 @@
 ---
 # qou-niah
+$schema: bean/1.0.0
 title: Third live z spelling 1/[2]_q sits at no Wenzl level
 status: todo
 type: task

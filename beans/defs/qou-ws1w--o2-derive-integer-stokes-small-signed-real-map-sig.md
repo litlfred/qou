@@ -1,5 +1,6 @@
 ---
 # qou-ws1w
+$schema: bean/1.0.0
 title: 'O2: derive integer-Stokes → small-signed-real map (sign asymmetry + co-occurring 4 + tower); PARAMETER-FREE or it is a fit'
 status: completed
 type: task

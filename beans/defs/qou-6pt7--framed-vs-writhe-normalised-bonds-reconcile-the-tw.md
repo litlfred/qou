@@ -1,5 +1,6 @@
 ---
 # qou-6pt7
+$schema: bean/1.0.0
 title: 'Framed vs writhe-normalised bonds: reconcile the two arcs and fix the pn writhe sign'
 status: completed
 type: task

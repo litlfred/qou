@@ -1,5 +1,6 @@
 ---
 # qou-q0dr
+$schema: bean/1.0.0
 title: 'DRAIN: 329 stale q_0 anchors across witnesses (ratchet baselined)'
 status: todo
 type: task

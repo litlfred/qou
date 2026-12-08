@@ -1,5 +1,6 @@
 ---
 # qou-9ttb
+$schema: bean/1.0.0
 title: 'PROVE(lean): the two Morton-Franks-Williams inequalities — currently hypotheses on MFWWitness'
 status: completed
 type: task

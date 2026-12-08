@@ -1,5 +1,6 @@
 ---
 # qou-jpe2
+$schema: bean/1.0.0
 title: Add reference for 50067518.pdf at conj:binding-manybody-eq-jet-filtration
 status: completed
 type: task

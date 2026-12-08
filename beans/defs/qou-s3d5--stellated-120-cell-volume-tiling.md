@@ -1,5 +1,6 @@
 ---
 # qou-s3d5
+$schema: bean/1.0.0
 title: 'Volume tiling of S^3 by stellated dodecahedra: {5/2,5,3} as the recommended route (3d)'
 status: todo
 type: task

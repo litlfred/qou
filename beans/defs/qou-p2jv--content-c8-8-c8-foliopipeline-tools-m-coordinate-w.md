@@ -1,5 +1,6 @@
 ---
 # qou-p2jv
+$schema: bean/1.0.0
 title: '[CONTENT C8] folio/pipeline → Tools'
 status: todo
 type: feature

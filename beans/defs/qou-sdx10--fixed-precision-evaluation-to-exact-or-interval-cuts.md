@@ -1,5 +1,6 @@
 ---
 # qou-sdx10
+$schema: bean/1.0.0
 title: 'Fixed-precision evaluation (mp.dps) to exact arithmetic or rational interval cuts'
 status: todo
 type: task

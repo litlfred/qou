@@ -1,5 +1,6 @@
 ---
 # qou-sgd1
+$schema: bean/1.0.0
 title: Re-prove specht_gram_diag + Stage-1 nondegeneracy (LinearOrderedField)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-j5rx
+$schema: bean/1.0.0
 title: 'W5: Delta_lambda magnitude two-sided graded-dimension search (formalize-first; intent on #4131/#4132/#4134)'
 status: scrapped
 type: task

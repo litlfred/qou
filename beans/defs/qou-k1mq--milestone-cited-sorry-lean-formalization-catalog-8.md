@@ -1,5 +1,6 @@
 ---
 # qou-k1mq
+$schema: bean/1.0.0
 title: 'MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)'
 status: completed
 type: epic

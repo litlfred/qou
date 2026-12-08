@@ -1,5 +1,6 @@
 ---
 # qou-sdx12
+$schema: bean/1.0.0
 title: 'Typed measured values that disagree with AME2020 (flagged, not corrected)'
 status: completed
 type: task

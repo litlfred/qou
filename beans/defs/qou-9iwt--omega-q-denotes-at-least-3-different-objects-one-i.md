@@ -1,5 +1,6 @@
 ---
 # qou-9iwt
+$schema: bean/1.0.0
 title: Omega_q denotes at least 3 different objects — one is a topological space
 status: completed
 type: bug

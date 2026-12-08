@@ -1,5 +1,6 @@
 ---
 # qou-y3q5
+$schema: bean/1.0.0
 title: 'Conjecture q-logarithm-unique: state and prove uniqueness of the q-logarithm primitive with a non-self-assuming rigidity'
 status: todo
 type: task

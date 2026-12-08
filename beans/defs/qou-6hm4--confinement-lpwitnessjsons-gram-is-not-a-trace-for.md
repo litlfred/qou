@@ -1,5 +1,6 @@
 ---
 # qou-6hm4
+$schema: bean/1.0.0
 title: 'confinement-topological-proof part (i): wrong lambda_-, unlabelled lambda_0 = 0, and a descent mechanism that cannot hold'
 status: completed
 type: bug

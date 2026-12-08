@@ -1,5 +1,6 @@
 ---
 # qou-b23c
+$schema: bean/1.0.0
 title: 'RC drain: quantum-weyl-colour-swap (agreement unreviewed)'
 status: todo
 type: task

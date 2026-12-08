@@ -1,5 +1,6 @@
 ---
 # qou-hok7
+$schema: bean/1.0.0
 title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
 status: completed
 type: task

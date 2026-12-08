@@ -1,5 +1,6 @@
 ---
 # qou-mkdv
+$schema: bean/1.0.0
 title: "ACCURACY Selected -> Derived (m_K/m_pi): derive (3,4) fusion pair & EM factor without scan selection"
 status: completed
 type: task

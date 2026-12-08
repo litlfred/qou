@@ -1,5 +1,6 @@
 ---
 # qou-0pe3
+$schema: bean/1.0.0
 title: 'GAP: SpechtDimension assumes a dimension that Partition.dimIrrep already proves -- blocked by a Partition type collision'
 status: completed
 type: task

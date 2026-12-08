@@ -1,5 +1,6 @@
 ---
 # qou-wjw8
+$schema: bean/1.0.0
 title: H2 molecular binding was a +3.2% parameter-free match under convention C; under D it is -80.7%
 status: todo
 type: task

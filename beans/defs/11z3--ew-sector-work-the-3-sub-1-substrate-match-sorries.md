@@ -1,5 +1,6 @@
 ---
 # 11z3
+$schema: bean/1.0.0
 title: 'EW sector: work the 3 sub-1% substrate-match sorries in SubstrateEWHypotheses.lean'
 status: completed
 type: task

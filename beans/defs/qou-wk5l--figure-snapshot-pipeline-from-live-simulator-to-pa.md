@@ -1,5 +1,6 @@
 ---
 # qou-wk5l
+$schema: bean/1.0.0
 title: 'Figure: snapshot pipeline from live simulator to paper figure block'
 status: todo
 type: task

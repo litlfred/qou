@@ -1,5 +1,6 @@
 ---
 # qou-joi7
+$schema: bean/1.0.0
 title: 'f^λ genus expansion: Śniady on (f^λ)³-biased measure (T₃ = Σ_{w∈S_k} χ^{sh(w)}(3-cycle))'
 status: completed
 type: task

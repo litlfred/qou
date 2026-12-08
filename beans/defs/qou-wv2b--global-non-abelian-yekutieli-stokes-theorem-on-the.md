@@ -1,5 +1,6 @@
 ---
 # qou-wv2b
+$schema: bean/1.0.0
 title: 'Global non-abelian (Yekutieli) Stokes theorem on the Bring {5,4} map: spanning tree + face order in Lean'
 status: todo
 type: task

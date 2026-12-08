@@ -1,5 +1,6 @@
 ---
 # qou-7br7
+$schema: bean/1.0.0
 title: 'RETRACTED: pdf-structure.py IS present (find does not follow the folio-assistant symlink). Kept as: the dangling-path selector needs a symlink class.'
 status: completed
 type: task

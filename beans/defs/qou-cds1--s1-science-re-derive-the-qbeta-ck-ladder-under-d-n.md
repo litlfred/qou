@@ -1,5 +1,6 @@
 ---
 # qou-cds1
+$schema: bean/1.0.0
 title: 'S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved'
 status: todo
 type: task

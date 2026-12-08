@@ -1,5 +1,6 @@
 ---
 # qou-0wj8
+$schema: bean/1.0.0
 title: 'Session: qb8f close-out — two-S collision, q*/h* glyph split, Phi_b scale is muon-only'
 status: completed
 type: task

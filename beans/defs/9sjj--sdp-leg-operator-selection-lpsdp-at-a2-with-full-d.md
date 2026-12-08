@@ -1,5 +1,6 @@
 ---
 # 9sjj
+$schema: bean/1.0.0
 title: 'SDP leg: operator-selection LP/SDP at A=2 with full duals'
 status: completed
 type: task

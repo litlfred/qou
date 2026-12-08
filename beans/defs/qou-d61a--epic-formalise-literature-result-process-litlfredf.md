@@ -1,5 +1,6 @@
 ---
 # qou-d61a
+$schema: bean/1.0.0
 title: 'Epic: formalise-literature-result process (litlfred/folio-assistant-sci)'
 status: in-progress
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-zn2c
+$schema: bean/1.0.0
 title: 'Session: mathlib-infra build + hard-gap Lean proofs (do-slow-do-right)'
 status: completed
 type: epic

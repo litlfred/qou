@@ -1,5 +1,6 @@
 ---
 # qou-d5fo
+$schema: bean/1.0.0
 title: 'Conjecture q-harmonic-flow: derive the aether heat flow ∂ₜq = −Δ_q q from an action, or reclassify it as a definition'
 status: todo
 type: task

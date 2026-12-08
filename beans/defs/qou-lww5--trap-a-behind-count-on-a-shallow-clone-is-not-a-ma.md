@@ -1,5 +1,6 @@
 ---
 # qou-lww5
+$schema: bean/1.0.0
 title: 'TRAP: a behind-count on a shallow clone is not a main-advance count'
 status: completed
 type: task

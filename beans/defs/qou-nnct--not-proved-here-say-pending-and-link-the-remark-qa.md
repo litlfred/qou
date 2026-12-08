@@ -1,5 +1,6 @@
 ---
 # qou-nnct
+$schema: bean/1.0.0
 title: '"Not proved here" → say pending and link the remark (QA Q2): 42 hits'
 status: in-progress
 type: task

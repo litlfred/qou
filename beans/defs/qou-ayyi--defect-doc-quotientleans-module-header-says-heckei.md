@@ -1,5 +1,6 @@
 ---
 # qou-ayyi
+$schema: bean/1.0.0
 title: 'DEFECT (doc): Quotient.lean''s module header says heckeIdeal contains the braid relations; heckeQuadraticGenerators shows it does not'
 status: completed
 type: task

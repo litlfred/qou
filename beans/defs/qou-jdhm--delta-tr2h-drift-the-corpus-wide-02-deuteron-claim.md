@@ -1,5 +1,6 @@
 ---
 # qou-jdhm
+$schema: bean/1.0.0
 title: 'Delta-tr(2H) drift: the corpus-wide +0.2% deuteron claim needs 0.5952, binding_canonical returns 0.5566'
 status: completed
 type: task

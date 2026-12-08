@@ -1,5 +1,6 @@
 ---
 # qou-dnev
+$schema: bean/1.0.0
 title: 'qou-x631: the conjecture has ~40% slack uniformly in k (A/B ~ 0.59) — tight order-theoretic tools are the wrong tools'
 status: completed
 type: task

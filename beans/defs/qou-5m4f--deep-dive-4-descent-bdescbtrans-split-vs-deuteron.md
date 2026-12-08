@@ -1,5 +1,6 @@
 ---
 # qou-5m4f
+$schema: bean/1.0.0
 title: 'Deep-dive 4: descent B^desc/B^trans split vs deuteron 37× transseries refutation — reconcile'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dbau
+$schema: bean/1.0.0
 title: 'GAP: barodd HS matrix-resolvent probe — scope-(a) refutation was derived from the buggy TR_M[5]; bar-parity argument needs redoing'
 status: todo
 type: task

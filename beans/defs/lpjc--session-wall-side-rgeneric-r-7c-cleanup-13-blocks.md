@@ -1,5 +1,6 @@
 ---
 # lpjc
+$schema: bean/1.0.0
 title: 'Session: wall-side R+generic-R §7c cleanup (13 blocks + checker broaden)'
 status: completed
 type: epic

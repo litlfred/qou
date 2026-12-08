@@ -1,5 +1,6 @@
 ---
 # qou-2udt
+$schema: bean/1.0.0
 title: 'Wire weak-isospin T3 into the meson operator-selection to break charm(n=5)/strange(n=5) degeneracy (windingContent non-injective, Lean-proved #4614). Resolves qou-mesont3 / D-meson under-determination; enables D-meson observable mass.'
 status: completed
 type: task

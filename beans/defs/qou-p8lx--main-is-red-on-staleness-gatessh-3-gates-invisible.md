@@ -1,5 +1,6 @@
 ---
 # qou-p8lx
+$schema: bean/1.0.0
 title: main is RED on staleness-gates.sh — 3 gates, invisible because --changed was skipping
 status: completed
 type: bug

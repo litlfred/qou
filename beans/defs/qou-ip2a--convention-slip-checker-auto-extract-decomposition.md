@@ -1,5 +1,6 @@
 ---
 # qou-ip2a
+$schema: bean/1.0.0
 title: 'Convention-slip checker: auto-extract decompositions from .md display math so R1/R2 detect rather than only verify hand-curated entries'
 status: todo
 type: task

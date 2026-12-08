@@ -1,5 +1,6 @@
 ---
 # qou-xhjl
+$schema: bean/1.0.0
 title: 'Session: 1ppq path reevaluation post-week (faddeev branch)'
 status: completed
 type: epic

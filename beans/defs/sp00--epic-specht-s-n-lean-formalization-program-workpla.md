@@ -1,5 +1,6 @@
 ---
 # sp00
+$schema: bean/1.0.0
 title: 'EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)'
 status: completed
 type: epic

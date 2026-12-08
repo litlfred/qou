@@ -1,5 +1,6 @@
 ---
 # qou-5op4
+$schema: bean/1.0.0
 title: 'Muon q0 has no canonical home: 336 files carry a stranded literal, three values now live'
 status: todo
 type: task

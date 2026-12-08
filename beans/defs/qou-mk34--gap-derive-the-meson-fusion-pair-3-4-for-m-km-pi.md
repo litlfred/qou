@@ -1,5 +1,6 @@
 ---
 # qou-mk34
+$schema: bean/1.0.0
 title: 'GAP: derive the pair (3,4) in m_K^2/m_pi^2 = [3]_q[4]_q from a definition of K and pi (currently scan-selected)'
 status: todo
 type: task

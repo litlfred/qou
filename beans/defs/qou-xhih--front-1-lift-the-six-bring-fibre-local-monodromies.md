@@ -1,5 +1,6 @@
 ---
 # qou-xhih
+$schema: bean/1.0.0
 title: 'Front 1: lift the six Bring-fibre local monodromies from S3 to B3 and compute the subgroup (PR #6449 F5 residual, qou-dg07)'
 status: completed
 type: task

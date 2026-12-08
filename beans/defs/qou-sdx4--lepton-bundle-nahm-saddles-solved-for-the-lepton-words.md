@@ -1,5 +1,6 @@
 ---
 # qou-sdx4
+$schema: bean/1.0.0
 title: 'Lepton-bundle Nahm saddles solved exactly for the lepton words'
 status: completed
 type: task

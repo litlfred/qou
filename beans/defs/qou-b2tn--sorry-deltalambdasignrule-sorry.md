@@ -1,5 +1,6 @@
 ---
 # qou-b2tn
+$schema: bean/1.0.0
 title: 'Sorry: DeltaLambdaSignRule sorry'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-slpd
+$schema: bean/1.0.0
 title: 'ROAST: slope ½ is a definition, not a derivation — and the two ½s are order vs level'
 status: completed
 type: task

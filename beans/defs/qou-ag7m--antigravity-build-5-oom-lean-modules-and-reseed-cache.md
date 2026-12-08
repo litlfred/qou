@@ -1,5 +1,6 @@
 ---
 # qou-ag7m
+$schema: bean/1.0.0
 title: 'Antigravity: build the 5 Lean modules that run out of memory here, then reseed the lake cache'
 status: todo
 type: task

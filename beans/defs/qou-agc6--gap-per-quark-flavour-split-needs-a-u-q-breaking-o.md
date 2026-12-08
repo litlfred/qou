@@ -1,5 +1,6 @@
 ---
 # qou-agc6
+$schema: bean/1.0.0
 title: 'GAP: per-quark flavour split needs a U_q-breaking object with a triple zero at q=1'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qx6u
+$schema: bean/1.0.0
 title: 'T1A: Close 5 vacuous axioms (one_pow, rfl, def replacement)'
 status: completed
 type: task

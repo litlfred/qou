@@ -1,5 +1,6 @@
 ---
 # qou-x99o
+$schema: bean/1.0.0
 title: 'Fix: h_A ''discriminant'' -> ''trace'' in notation-register-table3-data'
 status: completed
 type: task

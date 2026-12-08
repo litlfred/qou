@@ -1,5 +1,6 @@
 ---
 # qou-z3q9
+$schema: bean/1.0.0
 title: Magnus Omega2 resume caches answer 'is this entry PRESENT?' not 'is it CURRENT?' w.r.t. the PRODUCER SOURCE — triton stamps q0 only, he4 stamps nothing
 status: completed
 type: bug

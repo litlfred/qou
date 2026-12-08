@@ -1,5 +1,6 @@
 ---
 # qou-rhsm
+$schema: bean/1.0.0
 title: Lean pole-structure theorem (qPochDenom vanishes at q^{-k}) — algebraic half of alg-geom-dilog conj
 status: completed
 type: task

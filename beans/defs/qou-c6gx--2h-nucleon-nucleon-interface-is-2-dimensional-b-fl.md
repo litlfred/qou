@@ -1,5 +1,6 @@
 ---
 # qou-c6gx
+$schema: bean/1.0.0
 title: '2H: nucleon-nucleon interface is 2-dimensional -- B floor is alpha*ln(1/z) = 2.907 MeV, ABOVE AME 2.2246'
 status: todo
 pr: 8219

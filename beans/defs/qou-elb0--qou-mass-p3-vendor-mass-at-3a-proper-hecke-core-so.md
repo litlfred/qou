@@ -1,5 +1,6 @@
 ---
 # qou-elb0
+$schema: bean/1.0.0
 title: 'qou-mass P3: vendor mass_at_3A_proper + hecke_core so canonical_braid has a live path'
 status: completed
 type: task

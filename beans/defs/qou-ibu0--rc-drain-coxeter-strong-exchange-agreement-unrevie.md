@@ -1,5 +1,6 @@
 ---
 # qou-ibu0
+$schema: bean/1.0.0
 title: 'RC drain: coxeter-strong-exchange (agreement unreviewed)'
 status: completed
 type: task

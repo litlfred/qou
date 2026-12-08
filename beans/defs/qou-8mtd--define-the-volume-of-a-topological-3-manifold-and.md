@@ -1,5 +1,6 @@
 ---
 # qou-8mtd
+$schema: bean/1.0.0
 title: Define the volume of a topological 3-manifold and connect it to the triangulation volume
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-uiii
+$schema: bean/1.0.0
 title: 'Session: claude/lean-formalization-closure-3-2026-08-03'
 status: completed
 type: task

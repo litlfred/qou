@@ -1,5 +1,6 @@
 ---
 # qou-bni2
+$schema: bean/1.0.0
 title: 'De-intensify sweep: uniform synonym-inflation register across ns-obstruction/Kummer cluster + root-of-unity-truncation + torus-ns-regular (~100 sites, 9 blocks) — proposed fixes in trap-* sidecar notes'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-v1jg
+$schema: bean/1.0.0
 title: 'q-gradient interface: matter/antimatter boundary forced through q=1; branch swap s -> -s'
 status: todo
 type: task

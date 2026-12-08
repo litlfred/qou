@@ -1,5 +1,6 @@
 ---
 # qou-lvux
+$schema: bean/1.0.0
 title: 'Front 4: eightfold housekeeping — retire stale qou-8fl1 items, fix cheat-sheet 4-C title, Sym2Gate vacuity'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-moda
+$schema: bean/1.0.0
 title: 'Reader-orientation QA: drain the six new checks (69 reader-orientation, 96 statement-exposition, 428 proof-title, 552 in-block heading, 1623 bold-density)'
 status: todo
 type: task

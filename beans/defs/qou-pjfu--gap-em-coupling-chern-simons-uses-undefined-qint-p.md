@@ -1,5 +1,6 @@
 ---
 # qou-pjfu
+$schema: bean/1.0.0
 title: 'GAP: em-coupling-chern-simons uses undefined qInt (pre-existing red on main)'
 status: completed
 type: task

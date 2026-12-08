@@ -1,5 +1,6 @@
 ---
 # qou-mhx0
+$schema: bean/1.0.0
 title: Polytabloid/base-vector machinery toward seminormalVector_base_exists
 status: todo
 type: task

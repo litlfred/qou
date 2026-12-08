@@ -1,5 +1,6 @@
 ---
 # qou-1p1l
+$schema: bean/1.0.0
 title: 'Settle conj:phi-q-categorical-truncation: prove, refute, or narrow'
 status: todo
 type: task

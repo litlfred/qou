@@ -1,5 +1,6 @@
 ---
 # qou-96jx
+$schema: bean/1.0.0
 title: 'Figure: Bring''s surface tessellation seen from an exceptional-divisor point'
 status: todo
 type: task

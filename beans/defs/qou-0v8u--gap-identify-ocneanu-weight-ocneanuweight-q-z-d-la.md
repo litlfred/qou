@@ -1,5 +1,6 @@
 ---
 # qou-0v8u
+$schema: bean/1.0.0
 title: 'GAP: identify Ocneanu weight ocneanuWeight q z_D lambda with the Wenzl y_lambda'
 status: completed
 type: task

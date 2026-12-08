@@ -1,5 +1,6 @@
 ---
 # qou-ziag
+$schema: bean/1.0.0
 title: 'DESIGN: L1 knowledge-graph citation precision and the ingestion BPMN'
 status: todo
 type: task

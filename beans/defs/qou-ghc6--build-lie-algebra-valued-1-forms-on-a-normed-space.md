@@ -1,5 +1,6 @@
 ---
 # qou-ghc6
+$schema: bean/1.0.0
 title: 'BUILD: Lie-algebra-valued 1-forms on a normed space from Mathlib DifferentialForm/extDeriv (replaces the NonAbelianStokes abstract carrier)'
 status: completed
 type: task

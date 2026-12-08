@@ -1,5 +1,6 @@
 ---
 # qou-gqt5
+$schema: bean/1.0.0
 title: 'DRAIN: 452 float64-padded witness values (fake precision) + source-level mpf(float) detector'
 status: completed
 type: task

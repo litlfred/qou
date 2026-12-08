@@ -1,5 +1,6 @@
 ---
 # qou-wfiy
+$schema: bean/1.0.0
 title: Derive the vacuum form of the mass tower (unsubtracted F vs subtracted S/D)
 status: completed
 type: task

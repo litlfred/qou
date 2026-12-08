@@ -1,5 +1,6 @@
 ---
 # qou-58zw
+$schema: bean/1.0.0
 title: 'Two untrustworthiness classes no existing audit covers: tolerance-below-arithmetic-floor, and producers that SHRANK'
 status: completed
 type: task

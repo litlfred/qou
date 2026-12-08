@@ -1,5 +1,6 @@
 ---
 # qou-80bn
+$schema: bean/1.0.0
 title: Remark interpreting [faddeev_kashaev1994] at QOU.LiftingDescent.tm_dilogarithm_evaluation
 status: completed
 type: task

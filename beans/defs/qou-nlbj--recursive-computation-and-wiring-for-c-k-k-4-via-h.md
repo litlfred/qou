@@ -1,5 +1,6 @@
 ---
 # qou-nlbj
+$schema: bean/1.0.0
 title: Recursive computation and wiring for c_k (k >= 4) via Habiro equation
 status: scrapped
 type: task

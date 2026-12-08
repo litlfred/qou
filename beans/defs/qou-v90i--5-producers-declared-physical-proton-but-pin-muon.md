@@ -1,5 +1,6 @@
 ---
 # qou-v90i
+$schema: bean/1.0.0
 title: 5 producers declared physical_proton but pin muon — disposition is per-file, not mechanical
 status: completed
 type: task

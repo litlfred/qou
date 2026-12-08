@@ -1,5 +1,6 @@
 ---
 # qou-1uul
+$schema: bean/1.0.0
 title: Is the c5 sign robust across bond orderings, and what is c6?
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-e6db
+$schema: bean/1.0.0
 title: Formalize HOMFLY + braid closure in Lean — the sole residue of MFW (split from qou-9ttb)
 status: todo
 type: task

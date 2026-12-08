@@ -1,5 +1,6 @@
 ---
 # qou-ruo1
+$schema: bean/1.0.0
 title: 'Lean env trap: 6-week-stale oleans make correct source look broken'
 status: completed
 type: task

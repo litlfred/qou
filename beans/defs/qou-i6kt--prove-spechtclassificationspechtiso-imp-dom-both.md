@@ -1,5 +1,6 @@
 ---
 # qou-i6kt
+$schema: bean/1.0.0
 title: Prove SpechtClassification.spechtIso_imp_dom_both
 status: completed
 type: task

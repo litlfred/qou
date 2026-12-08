@@ -1,5 +1,6 @@
 ---
 # qou-k6b3
+$schema: bean/1.0.0
 title: 'GAP: chi_lambda_braid and np.linalg.det enter float64 — blocks 2 producers from the proton migration'
 status: completed
 type: task

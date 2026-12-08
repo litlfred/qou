@@ -1,5 +1,6 @@
 ---
 # qou-lecl
+$schema: bean/1.0.0
 title: 'Explore R2-core: the Schwinger proper-time measure normalization — framework proper-time candidates (q-ladder/Reeb/tower) vs dt/t Haar unit + the half from the doubled pair'
 status: completed
 type: task

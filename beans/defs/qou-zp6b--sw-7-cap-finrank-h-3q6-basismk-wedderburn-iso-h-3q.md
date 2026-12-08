@@ -1,5 +1,6 @@
 ---
 # qou-zp6b
+$schema: bean/1.0.0
 title: 'SW-7-cap: finrank H_3(q)=6 (Basis.mk) + Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ (R2-inst n=3)'
 status: completed
 type: task

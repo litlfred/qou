@@ -1,5 +1,6 @@
 ---
 # qou-cp1x
+$schema: bean/1.0.0
 title: Cross-check 1104.0755v2.pdf at computations/probes/awzero_asymptotics_probe.py
 status: completed
 pr: 8347

@@ -1,5 +1,6 @@
 ---
 # m9j4
+$schema: bean/1.0.0
 title: 'B3 u-side transfer: scope how fibre parity (KC15/KC16) descends through ladder eval u=b·ℏ_q²'
 status: completed
 type: task

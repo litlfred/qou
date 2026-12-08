@@ -1,5 +1,6 @@
 ---
 # qou-4h26
+$schema: bean/1.0.0
 title: The paper mathlib olean tree is ~1678 modules short of the root tree, so scripts/lean-content-sweep.sh emits ~855 phantom MISSING-OLEAN REDs
 status: completed
 type: task

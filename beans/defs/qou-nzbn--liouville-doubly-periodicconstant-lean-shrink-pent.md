@@ -1,5 +1,6 @@
 ---
 # qou-nzbn
+$schema: bean/1.0.0
 title: 'Liouville doubly-periodic=>constant Lean: shrink PentagonRigidity open input'
 status: completed
 type: task

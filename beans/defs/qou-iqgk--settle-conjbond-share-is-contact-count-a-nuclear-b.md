@@ -1,5 +1,6 @@
 ---
 # qou-iqgk
+$schema: bean/1.0.0
 title: 'Settle conj:bond-share-is-contact-count: A nuclear bond keeps the bulk share at every contact'
 status: todo
 type: task

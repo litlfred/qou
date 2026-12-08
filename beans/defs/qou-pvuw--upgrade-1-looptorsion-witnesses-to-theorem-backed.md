@@ -1,5 +1,6 @@
 ---
 # qou-pvuw
+$schema: bean/1.0.0
 title: Upgrade 1-loop/torsion witnesses to theorem-backed (GY 2411.03801 Thm 1.1 + PW fundamental shadow links) + register refs
 status: completed
 type: task

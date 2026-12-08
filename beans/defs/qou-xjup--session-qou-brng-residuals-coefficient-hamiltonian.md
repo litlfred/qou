@@ -1,5 +1,6 @@
 ---
 # qou-xjup
+$schema: bean/1.0.0
 title: 'Session: qou-brng residuals — coefficient, Hamiltonian assignment, hbarq2 saturation'
 status: scrapped
 type: epic

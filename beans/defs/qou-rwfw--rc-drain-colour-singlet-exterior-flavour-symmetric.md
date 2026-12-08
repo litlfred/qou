@@ -1,5 +1,6 @@
 ---
 # qou-rwfw
+$schema: bean/1.0.0
 title: 'RC drain: colour-singlet-exterior-flavour-symmetric (agreement unreviewed)'
 status: completed
 type: task

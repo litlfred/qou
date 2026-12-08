@@ -1,5 +1,6 @@
 ---
 # cldt
+$schema: bean/1.0.0
 title: 'Clarity EPIC: clarity-defn-tight bucket — 61 genuine editorial cases (drain deliberately, per-block rewriting)'
 status: todo
 type: task

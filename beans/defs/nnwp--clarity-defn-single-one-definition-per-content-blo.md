@@ -1,5 +1,6 @@
 ---
 # nnwp
+$schema: bean/1.0.0
 title: 'clarity-defn-single: one definition per content block'
 status: completed
 type: task

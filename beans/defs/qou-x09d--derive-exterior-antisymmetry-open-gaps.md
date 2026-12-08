@@ -1,5 +1,6 @@
 ---
 # qou-x09d
+$schema: bean/1.0.0
 title: 'GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2row
+$schema: bean/1.0.0
 title: 'HARD THREAD: derive ρ_F(⁴He)≈1.889 from the two-row Frobenius stratum (item 2 surviving route)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ytmz
+$schema: bean/1.0.0
 title: 'Reframe P≠NP as CONDITIONAL on QOU: every statement ''Given a QOU, then P≠NP'' — never bare P≠NP. .md conjecture + QouPNeqNp class carry QOU hypothesis explicitly'
 status: completed
 type: task

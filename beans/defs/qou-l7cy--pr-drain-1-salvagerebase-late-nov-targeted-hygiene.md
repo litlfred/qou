@@ -1,5 +1,6 @@
 ---
 # qou-l7cy
+$schema: bean/1.0.0
 title: 'PR-Drain-1: Salvage/Rebase Late-Nov Targeted Hygiene, Precision Gates, Library & Policy PRs (9 PRs, #8560..#9159)'
 status: completed
 type: task

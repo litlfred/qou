@@ -1,5 +1,6 @@
 ---
 # qou-qb8d
+$schema: bean/1.0.0
 title: 'Pin the normalization: bar-parity of the tr_M-paired NUMBER, not the class'
 status: completed
 type: task

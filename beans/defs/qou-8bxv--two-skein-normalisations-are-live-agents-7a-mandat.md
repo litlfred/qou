@@ -1,5 +1,6 @@
 ---
 # qou-8bxv
+$schema: bean/1.0.0
 title: 'Two Skein normalisations are live: AGENTS 7a mandates h=q-1/q, the beta rate uses s=sqrt-q'
 status: completed
 type: task

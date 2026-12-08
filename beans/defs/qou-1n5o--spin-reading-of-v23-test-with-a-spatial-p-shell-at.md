@@ -1,5 +1,6 @@
 ---
 # qou-1n5o
+$schema: bean/1.0.0
 title: 'Spin reading of V(2)^3: test with a spatial p-shell at A = 6, 8'
 status: completed
 type: task

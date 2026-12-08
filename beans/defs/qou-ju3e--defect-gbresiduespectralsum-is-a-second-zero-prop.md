@@ -1,5 +1,6 @@
 ---
 # qou-ju3e
+$schema: bean/1.0.0
 title: 'DEFECT: GBResidueSpectralSum is a second zero-Prop-field carrier, in mass-theory'
 status: completed
 type: task

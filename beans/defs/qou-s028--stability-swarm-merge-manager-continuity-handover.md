@@ -1,5 +1,6 @@
 ---
 # qou-s028
+$schema: bean/1.0.0
 title: 'Stability: Swarm & Merge-Manager Continuity Handover'
 status: in-progress
 type: epic

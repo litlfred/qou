@@ -1,5 +1,6 @@
 ---
 # qou-mpq5
+$schema: bean/1.0.0
 title: 'R2: prove (1)↔(2) Schur-Weyl — tr over (ℂ^N)^{⊗n} = Σ_{λ⊢n}(dim V_λ)χ_λ (partition fn = character sum)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-znz5
+$schema: bean/1.0.0
 title: 'Sorry: FormalGroups confluence (GS basis)'
 status: completed
 type: task

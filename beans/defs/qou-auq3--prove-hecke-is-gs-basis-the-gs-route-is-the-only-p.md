@@ -1,5 +1,6 @@
 ---
 # qou-auq3
+$schema: bean/1.0.0
 title: Prove hecke_is_gs_basis — the GS route is the only path from n<=4 to general n
 status: completed
 type: task

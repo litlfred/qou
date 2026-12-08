@@ -1,5 +1,6 @@
 ---
 # qou-h0ou
+$schema: bean/1.0.0
 title: 'GAP: HasAction.action is scalar->scalar, so einsteinTensor cannot be rank-2 — wire FrobeniusPairingData'
 status: completed
 type: task

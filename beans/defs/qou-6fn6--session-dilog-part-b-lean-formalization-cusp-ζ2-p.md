@@ -1,5 +1,6 @@
 ---
 # qou-6fn6
+$schema: bean/1.0.0
 title: 'Session: dilog Part B Lean formalization (cusp ζ(2) + pole-subtraction)'
 status: completed
 type: epic

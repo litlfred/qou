@@ -1,5 +1,6 @@
 ---
 # qou-5d0x
+$schema: bean/1.0.0
 title: 'RT finding: 4 provable blocks whose lean.ref does not name a proof of the block (module name, structure, Prop def, def-as-proof)'
 status: completed
 type: bug

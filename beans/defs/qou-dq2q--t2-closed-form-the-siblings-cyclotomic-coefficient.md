@@ -1,5 +1,6 @@
 ---
 # qou-dq2q
+$schema: bean/1.0.0
 title: 'T2: closed-form the sibling''s cyclotomic-coefficient-asymmetry odd datum — run it over the trace field (cubic disc −23) / its ℚ(√−23) resolvent, NOT the ℚ(√−7) ladders [corrected 2026-08-11, qou-ynff]'
 status: completed
 type: task

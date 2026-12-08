@@ -1,5 +1,6 @@
 ---
 # tps9
+$schema: bean/1.0.0
 title: de-axiom ObservableSubcategory — wire A0section to real degree-0 section
 status: completed
 type: task

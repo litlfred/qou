@@ -1,5 +1,6 @@
 ---
 # qou-z4jb
+$schema: bean/1.0.0
 title: 'Argument principle for parallelogram: close HasArgumentPrinciple'
 status: completed
 type: task

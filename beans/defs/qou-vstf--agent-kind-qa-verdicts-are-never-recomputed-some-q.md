@@ -1,5 +1,6 @@
 ---
 # qou-vstf
+$schema: bean/1.0.0
 title: Agent-kind QA verdicts are never recomputed — some quote prose that was never in the block
 status: todo
 type: task

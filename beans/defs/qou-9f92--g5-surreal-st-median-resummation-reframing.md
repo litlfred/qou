@@ -1,5 +1,6 @@
 ---
 # qou-9f92
+$schema: bean/1.0.0
 title: G5 surreal st = median resummation reframing
 status: completed
 type: task

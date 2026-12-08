@@ -1,5 +1,6 @@
 ---
 # qou-jm5i
+$schema: bean/1.0.0
 title: UNREGISTERED convention C in pyhecke/atom.py::z_mark — 31 callers never got the D ruling
 status: completed
 type: bug

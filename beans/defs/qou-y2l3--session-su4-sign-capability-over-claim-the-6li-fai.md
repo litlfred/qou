@@ -1,5 +1,6 @@
 ---
 # qou-y2l3
+$schema: bean/1.0.0
 title: 'Session: SU(4) sign-capability over-claim + the 6Li failure is a multiplicity failure'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qhrw
+$schema: bean/1.0.0
 title: 'T4: root-of-unity truncation as the freeze-out mechanism'
 status: todo
 pr: 8203

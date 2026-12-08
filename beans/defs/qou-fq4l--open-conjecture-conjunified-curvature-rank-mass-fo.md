@@ -1,5 +1,6 @@
 ---
 # qou-fq4l
+$schema: bean/1.0.0
 title: 'Open conjecture conj:unified-curvature-rank-mass-formula: settle or keep tracked'
 status: todo
 type: task

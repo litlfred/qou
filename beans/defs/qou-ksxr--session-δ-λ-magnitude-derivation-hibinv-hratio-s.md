@@ -1,5 +1,6 @@
 ---
 # qou-ksxr
+$schema: bean/1.0.0
 title: 'Session: Δ_λ magnitude derivation — hibinv + hratio + SP2'
 status: scrapped
 type: epic

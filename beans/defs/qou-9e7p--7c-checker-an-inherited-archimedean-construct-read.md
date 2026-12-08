@@ -1,5 +1,6 @@
 ---
 # qou-9e7p
+$schema: bean/1.0.0
 title: '§7c checker: an inherited archimedean construct reads as gratuitous R'
 status: todo
 type: task

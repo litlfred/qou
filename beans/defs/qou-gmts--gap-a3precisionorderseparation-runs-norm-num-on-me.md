@@ -1,5 +1,6 @@
 ---
 # qou-gmts
+$schema: bean/1.0.0
 title: 'GAP: A3PrecisionOrderSeparation runs norm_num on measured AME literals'
 status: todo
 type: task

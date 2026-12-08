@@ -1,5 +1,6 @@
 ---
 # qou-2361
+$schema: bean/1.0.0
 title: 'LIVE SPLIT: q_muon_at() yields C (CODATA-2022) but the anchor-defining witness still holds A'
 status: scrapped
 type: task

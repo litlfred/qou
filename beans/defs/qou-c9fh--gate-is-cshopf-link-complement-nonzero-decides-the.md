@@ -1,5 +1,6 @@
 ---
 # qou-c9fh
+$schema: bean/1.0.0
 title: 'GATE: is CS(Hopf link complement) nonzero? Decides the deuteron complex-volume resolution'
 status: completed
 type: task

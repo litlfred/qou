@@ -1,5 +1,6 @@
 ---
 # qou-upyp
+$schema: bean/1.0.0
 title: Add reference for 2402.04839v2 (1).pdf at fundamental-knots-operator-basis
 status: completed
 type: task

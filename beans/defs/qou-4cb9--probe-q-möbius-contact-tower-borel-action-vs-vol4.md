@@ -1,5 +1,6 @@
 ---
 # qou-4cb9
+$schema: bean/1.0.0
 title: 'Probe: q-Möbius contact tower Borel action vs Vol(4₁)/π'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-s9au
+$schema: bean/1.0.0
 title: 'The rank-N Ocneanu family: z_N = q^(2N-1)(q^2-1)/(q^(2N)-1); D is N=2'
 status: completed
 type: task

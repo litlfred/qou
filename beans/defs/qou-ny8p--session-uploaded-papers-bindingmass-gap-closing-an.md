@@ -1,5 +1,6 @@
 ---
 # qou-ny8p
+$schema: bean/1.0.0
 title: 'Session: uploaded-papers binding/mass gap-closing analysis (Bring + 3D-index clusters)'
 status: completed
 type: epic

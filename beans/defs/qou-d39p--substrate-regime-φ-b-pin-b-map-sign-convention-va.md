@@ -1,5 +1,6 @@
 ---
 # qou-d39p
+$schema: bean/1.0.0
 title: 'Substrate-regime Φ_b: pin b-map sign convention + validate contour evaluator at q₀ (shift eqs + compact/dual decomposition)'
 status: completed
 type: task

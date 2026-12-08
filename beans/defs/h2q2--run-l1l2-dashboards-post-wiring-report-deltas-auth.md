@@ -1,5 +1,6 @@
 ---
 # h2q2
+$schema: bean/1.0.0
 title: 'Run L1/L2 dashboards post-wiring; report deltas (author request: show impact once wired)'
 status: completed
 type: task

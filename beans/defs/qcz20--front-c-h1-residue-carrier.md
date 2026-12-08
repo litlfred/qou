@@ -1,5 +1,6 @@
 ---
 # qcz20
+$schema: bean/1.0.0
 title: 'Front C (P!=NP gate): H1(Sigma_4) non-algebraic residue carrier'
 status: todo
 type: task

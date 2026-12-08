@@ -1,5 +1,6 @@
 ---
 # qou-q3q2
+$schema: bean/1.0.0
 title: 'GAP: Schur element c_λ(Q) divides [n]_Q! (fake-degree polynomiality)'
 status: completed
 type: task

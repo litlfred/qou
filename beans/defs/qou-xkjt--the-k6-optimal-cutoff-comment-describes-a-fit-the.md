@@ -1,5 +1,6 @@
 ---
 # qou-xkjt
+$schema: bean/1.0.0
 title: The K=6 'OPTIMAL cutoff' comment describes a fit the code does NOT implement (live cap is 11)
 status: completed
 type: task

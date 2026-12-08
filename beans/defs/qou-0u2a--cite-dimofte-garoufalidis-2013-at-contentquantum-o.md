@@ -1,5 +1,6 @@
 ---
 # qou-0u2a
+$schema: bean/1.0.0
 title: Cite [dimofte-garoufalidis-2013] at folio/quantum-observable-universe/lean/QOU/OneLoopEdgeLatti…
 status: completed
 pr: 8305

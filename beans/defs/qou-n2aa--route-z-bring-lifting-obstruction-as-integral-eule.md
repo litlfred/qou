@@ -1,5 +1,6 @@
 ---
 # qou-n2aa
+$schema: bean/1.0.0
 title: 'Route Z: Bring lifting obstruction as integral Euler class; derive kappa_0 = e'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-s2gm
+$schema: bean/1.0.0
 title: precision-gates.sh --changed silently passes after a commit; full run stamps sandbox lib versions into an audit witness
 status: todo
 type: bug

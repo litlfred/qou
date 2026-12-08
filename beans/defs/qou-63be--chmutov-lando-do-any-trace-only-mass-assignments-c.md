@@ -1,5 +1,6 @@
 ---
 # qou-63be
+$schema: bean/1.0.0
 title: 'Chmutov-Lando: do any trace-only mass assignments claim to separate mutant knots?'
 status: completed
 type: task

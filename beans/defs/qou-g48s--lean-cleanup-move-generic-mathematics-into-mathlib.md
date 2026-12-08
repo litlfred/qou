@@ -1,5 +1,6 @@
 ---
 # qou-g48s
+$schema: bean/1.0.0
 title: 'Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)'
 status: todo
 type: epic

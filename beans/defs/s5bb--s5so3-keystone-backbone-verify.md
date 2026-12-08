@@ -1,5 +1,6 @@
 ---
 # s5bb
+$schema: bean/1.0.0
 title: s5-so3 keystone — combinatorial backbone VERIFIED (14/14); functor IDENTIFIED, q-closure OPEN
 status: completed
 type: task

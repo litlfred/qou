@@ -1,5 +1,6 @@
 ---
 # qou-saop
+$schema: bean/1.0.0
 title: qbeta_habiro_depth15 still claims u^15 in prose but computes u^4 after the C-to-D upstream regen
 status: completed
 type: task

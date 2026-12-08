@@ -1,5 +1,6 @@
 ---
 # qou-dpy1
+$schema: bean/1.0.0
 title: 'Fusion-channel gap: D+T->4He+n Q-value bookkeeping now; SDP channel model as research follow-up'
 status: completed
 type: task

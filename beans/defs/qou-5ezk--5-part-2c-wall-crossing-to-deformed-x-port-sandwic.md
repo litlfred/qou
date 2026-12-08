@@ -1,5 +1,6 @@
 ---
 # qou-5ezk
+$schema: bean/1.0.0
 title: '5₂ part 2c: wall-crossing to deformed x — port sandwich onto #3951 Theorem-22 blocks; sharpen φ_odd'
 status: completed
 type: task

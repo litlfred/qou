@@ -1,5 +1,6 @@
 ---
 # qou-dnk5
+$schema: bean/1.0.0
 title: 'RC drain: colour-singlet-flavour-generator (agreement unreviewed)'
 status: todo
 type: task

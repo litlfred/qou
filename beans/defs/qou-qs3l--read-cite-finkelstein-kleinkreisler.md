@@ -1,5 +1,6 @@
 ---
 # qou-qs3l
+$schema: bean/1.0.0
 title: 'Read and assess Finkelstein (Knots and preons) and Klein-Kreisler (q-deformed quark wavefunctions)'
 status: completed
 type: task

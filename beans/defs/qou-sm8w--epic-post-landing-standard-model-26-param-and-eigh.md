@@ -1,5 +1,6 @@
 ---
 # qou-sm8w
+$schema: bean/1.0.0
 title: 'EPIC: Post-Landing Standard Model (26-Param & Lagrangian) + Eightfold Way Structural Gap Closure'
 status: in-progress
 type: epic

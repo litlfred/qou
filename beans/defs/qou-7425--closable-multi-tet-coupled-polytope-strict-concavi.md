@@ -1,5 +1,6 @@
 ---
 # qou-7425
+$schema: bean/1.0.0
 title: 'CLOSABLE: multi-tet coupled-polytope strict concavity (m004/L6a4) -> full qou-krvm(ii)'
 status: completed
 type: task

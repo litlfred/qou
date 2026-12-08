@@ -1,5 +1,6 @@
 ---
 # qou-f1e0
+$schema: bean/1.0.0
 title: 'Sorry: delta_q_decoration Specht modules'
 status: completed
 type: task

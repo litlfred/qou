@@ -1,5 +1,6 @@
 ---
 # qou-yc8m
+$schema: bean/1.0.0
 title: 'RC drain: q-harmonic-flow (structural conjecture-untracked)'
 status: in-progress
 type: task

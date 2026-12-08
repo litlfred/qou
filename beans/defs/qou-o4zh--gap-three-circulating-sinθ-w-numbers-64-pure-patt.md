@@ -1,5 +1,6 @@
 ---
 # qou-o4zh
+$schema: bean/1.0.0
 title: 'GAP: three circulating sin²θ_W numbers — 64 % pure-pattern miss, 0.127 % best-of-74 (inconclusive), and 1−([10]_q/[11]_q)² = 0.22998 in docs/beta-decay-handoff.md; plus q^-1/[7]_q alpha_s fit there'
 status: scrapped
 type: task

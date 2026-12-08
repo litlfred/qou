@@ -1,5 +1,6 @@
 ---
 # bca6
+$schema: bean/1.0.0
 title: 'Vol(4_1) volume-conjecture LIMIT proof: VolumeConjecture41 class -> sorry-free, BLOCKED on Borel-resummation Mathlib infra'
 status: completed
 type: task

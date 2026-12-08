@@ -1,5 +1,6 @@
 ---
 # qou-dgsw
+$schema: bean/1.0.0
 title: Explicit weight-preserving KZ→Jimbo intertwiner ⊕U_k; linear independence of Jones words in Pres
 status: completed
 type: task

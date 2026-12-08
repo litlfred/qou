@@ -1,5 +1,6 @@
 ---
 # qou-byzu
+$schema: bean/1.0.0
 title: 'NS vector 5: contact topology / Beltrami flows — the regular Reeb solution and its scope'
 status: completed
 type: task

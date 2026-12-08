@@ -1,5 +1,6 @@
 ---
 # qou-goj5
+$schema: bean/1.0.0
 title: '#4514 landing status undetermined — no merge-base at depth 2000, needs full-history compare'
 status: completed
 type: task

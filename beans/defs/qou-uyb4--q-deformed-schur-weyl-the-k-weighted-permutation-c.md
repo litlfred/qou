@@ -1,5 +1,6 @@
 ---
 # qou-uyb4
+$schema: bean/1.0.0
 title: 'q-deformed Schur-Weyl: the K-weighted permutation character over the tensor power (the TRACE-WEIGHT half of q!=1)'
 status: completed
 type: task

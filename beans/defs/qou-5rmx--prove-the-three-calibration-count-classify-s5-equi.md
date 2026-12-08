@@ -1,5 +1,6 @@
 ---
 # qou-5rmx
+$schema: bean/1.0.0
 title: 'Prove the three-calibration count: classify S5-equivariant polarised Hodge structures on 2W'
 status: todo
 type: task

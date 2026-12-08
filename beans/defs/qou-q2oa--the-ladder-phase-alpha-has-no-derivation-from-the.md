@@ -1,5 +1,6 @@
 ---
 # qou-q2oa
+$schema: bean/1.0.0
 title: The ladder phase alpha has no derivation from the actual Wedderburn weights
 status: scrapped
 type: task

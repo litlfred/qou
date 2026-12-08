@@ -1,5 +1,6 @@
 ---
 # qou-b9i5
+$schema: bean/1.0.0
 title: 'RC drain: q-exponential-exists (agreement disagree)'
 status: in-progress
 type: task

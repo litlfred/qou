@@ -1,5 +1,6 @@
 ---
 # qou-wcff
+$schema: bean/1.0.0
 title: 'GAP: genus-filtration-ideal.lean carries two definitional-tautology decls the vacuity ledger never saw'
 status: completed
 type: task

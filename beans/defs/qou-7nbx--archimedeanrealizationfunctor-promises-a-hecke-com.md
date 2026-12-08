@@ -1,5 +1,6 @@
 ---
 # qou-7nbx
+$schema: bean/1.0.0
 title: ArchimedeanRealizationFunctor promises a Hecke-compatible functor and carries a real number
 status: completed
 type: bug

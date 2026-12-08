@@ -1,5 +1,6 @@
 ---
 # qou-vv3z
+$schema: bean/1.0.0
 title: 'Session: lean renames + trefoil prop + QA + prepare-merge'
 status: completed
 type: epic
