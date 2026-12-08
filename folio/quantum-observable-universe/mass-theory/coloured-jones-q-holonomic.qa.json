@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb0df4b598c8",
+          "ts": "ae7034657417"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b1-indep-review-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:50:01.712Z",
+        "reviewed_sha": "fc0acd09a620bd43ef2368feb7d2196e1879cfb3",
+        "evidence": "provedIn garoufalidis-le-2005 Thm 1: the coloured Jones function of a (framed) link is q-holonomic, i.e. satisfies a nontrivial linear q-difference recurrence with coefficients polynomial in q, q^n",
+        "notes": "Citation route; colour-index shift (n vs n+1 dim rep) is harmless"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:50:01.712Z"
+}

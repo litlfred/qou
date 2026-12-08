@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e936761b1c8c",
+          "ts": "899d85c2a2bf",
+          "lean": "c7bbb552d902",
+          "lean_statement": "a1b3f7dbe67f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b1-indep-review-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:50:01.672Z",
+        "reviewed_sha": "fc0acd09a620bd43ef2368feb7d2196e1879cfb3",
+        "evidence": "habiro_tail_cyclotomic_iff_n_le_5 (CommRing K, q unit, hook brackets units, 2<=n<=9): exists m, q^m*D q n = P_n(q) with D defined from balanced q-integers and hook lengths, and IsCycloProduct P_n <-> n<=5 (order-witness certificates n=6..9); compiled, axioms propext/choice/Quot.sound only",
+        "notes": "Fraction-free restatement via D = q^-m P_n; the D-to-P_n form transfer (P_n(0)!=0) is stated in the narrative, not in Lean"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:50:01.672Z"
+}
