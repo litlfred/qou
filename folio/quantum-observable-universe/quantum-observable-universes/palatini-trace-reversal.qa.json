@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6cdee6477acb",
+          "ts": "2dcaeeaa0e00",
+          "lean": "68c48d3dc82d",
+          "lean_statement": "6a46459a174e"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:16.957Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "palatini-trace-reversal.ts:6 lean.ref = QOU.Gravity.PalatiniTraceReversal.palatini_contraction, which states only the first identity of item 1 (epsEpsR = 2 kron Scal - 4 Ric); the trace-reversed form (palatini_trace_reversal) and item 2 (QOU/Gravity/PalatiniFrameVariation.lean palatini_first_variation) are separate declarations not named by the ref.",
+        "notes": "Agreement is substantive and complete across the module: palatini_contraction + palatini_trace_reversal (PalatiniTraceReversal.lean) and palatini_first_variation (PalatiniFrameVariation.lean) match items 1 and 2 with the same hypotheses (2 invertible, double antisymmetry, R-module); grep finds no sorry/axiom in either file (not compiled here). Inline proof follows the same generalised-delta argument. Proposed fix: point lean.ref at a conjunction theorem (or list all three decls). Ring-first note: Lean uses the invertible 1/2 (invOf 2) rather than a divided-power form."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:46:16.957Z"
+}

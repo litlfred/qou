@@ -17,7 +17,26 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e5e22c321f99",
+          "ts": "1a64a6fae75a",
+          "lean": "5a4e67231d42",
+          "lean_statement": "1c78ccdb0c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:25.912Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Conditional statement matches: strandCount_eq_five (:43) takes 'e : Equiv.Perm (Fin n) ≃ Equiv.Perm (Fin 5)' (a bare bijection, as the .md says 'in bijection'), proves n = 5 via card = n!, Nat.factorial_inj for n > 1 and interval_cases for n <= 1, matching the proof paragraph. isospin_count (:52), five_odd (:55). Genus route: bring_genus_eq_four (:59), strandCount_of_genus (:67) with hn : n = g + 1 as hypothesis and χ = -6 from bring_chi (BringMapChain.lean:117, sorry-free, counted on the map). The compatibility remark ([2,1,1,1] = std⊗sgn) is attributed to other modules and is context, not a "
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.708Z"
+  "updated_at": "2026-12-07T23:36:25.912Z"
 }
