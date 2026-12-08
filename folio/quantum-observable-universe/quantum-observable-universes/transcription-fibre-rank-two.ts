@@ -17,7 +17,7 @@ export default proposition({
   cites: ["bichon2003"],
   tags: ["fibre-functor", "unitarity", "volume-constraint"],
   authorNotes: [
-    { kind: "note", date: "2026-12-08", body: "The Lean reference transcription_fibre_rank_two_statement bundles item 1 (C(n,2) = 1 ⇔ n = 2, and n = 2 under RankNaturality n s 1), item 2 (bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity) and item 3 (rank_two_of_clebschGordan with eq_succ_of_two, from the Clebsch–Gordan rule and polynomial growth). Item 3 of the statement now names the Clebsch–Gordan rule as its hypothesis, as the Lean does." },
+    { kind: "note", date: "2026-12-08", body: "The Lean reference transcription_fibre_rank_two_statement (QOU/Core/TranscriptionFibreRankTwo.lean, ring- and ℕ-level) bundles item 1 (C(n,2) = 1 ⇔ n = 2, and n = 2 under RankNaturality n s 1) and item 3 (rank_two_of_clebschGordan with eq_succ_of_two, from the Clebsch–Gordan rule and polynomial growth). Item 2 is over an ordered field and is proved by bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity in QOU.Core.FunctorialModels; it is kept out of the bundle so no field-typed theorem is added outside the analytic boundary (strangler base-ring ratchet)." },
     {
       kind: "status",
       date: "2026-12-08",
