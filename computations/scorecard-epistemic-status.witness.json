@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-08T14:42:44.253542+00:00",
-  "commitSha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+  "computedAt": "2026-12-08T19:20:55.884649+00:00",
+  "commitSha": "cc6e41c2f13f4c5ceea5232e58f504ccc6e31b16",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "5ae6b3ecfedd",
-  "scriptCommitSha": "d02b06bf16a75e692497014186e391c47ab7c9bd",
+  "scriptHash": "d6503b1b441f",
+  "scriptCommitSha": "3414d5133c9333a0676ca6949bfbe92f1cea64fd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -601,6 +601,51 @@
           "A12"
         ],
         "name": "beta-decay Q-values with Pauli ladder and pairing"
+      },
+      "rank_two_fermi_hop_qbeta": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "basis_excerpt": "theorem rank_two_fermi_hop_sylvester",
+        "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
+        "conjectures": [
+          {
+            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
+            "md": "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
+            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
+            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
+          },
+          {
+            "label": "conj:fcc-discrete-poisson-coulomb",
+            "md": "folio/quantum-observable-universe/observations/fcc-discrete-poisson-coulomb.md",
+            "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
+            "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
+          }
+        ],
+        "conjecture_missing": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)"
+      },
+      "sylvester_blob_qbeta_qalpha": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "basis_excerpt": "class SylvesterBoundaryDecayClass",
+        "gloss": "no fitted parameter, conditional on SylvesterBoundaryDecayClass, Jackson 0s wavepacket overlap f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction",
+        "conjectures": [
+          {
+            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
+            "md": "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
+            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
+            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
+          },
+          {
+            "label": "conj:watson-fcc-thomson-blob-coulomb",
+            "md": "folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.md",
+            "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
+            "title": "Watson–FCC Thomson ground state with the annular blob"
+          }
+        ]
       },
       "binding_w6_fundamental_port": {
         "status": "Unclassified",
@@ -1873,7 +1918,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 49,
+      "Conditional": 51,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
