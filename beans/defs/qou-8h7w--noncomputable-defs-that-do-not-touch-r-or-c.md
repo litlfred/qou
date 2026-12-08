@@ -28,3 +28,5 @@ Batch 2 is in PR #12969, under the owner's standing go (2026-12-05). It covers 6
 
 Batch 3 (40 files with no olean, cone-build each first, ~5 min/file): 5 done and merged in #13019 (82 keywords: HeckeBraidedMonoidalCategory 51, HeckeCarrierInstancesAndFormalDischarge 16, HeckeReverseLimitZeroHeckeDuality 11, TLGluedMonoidal 2, GGMFigureEightWronskian 2). The remaining 35 are listed in /mnt/project-files/constructive-strata-2026-12-07/nc-batch3-remaining.txt. Background runners are stopped when the cloud session idles, so the rest needs attended turns or a run on the owner's computer.
 
+
+2026-12-08: batch 3c in PR #13249 (head 76857652744): 57 keywords dropped in 17 files, verified on the warm cache. 14 files had none to drop. Skipped (broken on main): MathlibExt/AffineGroupPoints, MathlibExt/DividedPowerSL2Tower, QOU/BraidsAndKnots/HAdicDrinfeld/TowerBase, QOU/Core/HeckeBlockBondCubicY311. 69 modules fail to compile on main (report: /mnt/project-files/constructive-strata-2026-12-07/lean-direct-all-2026-12-08.tsv).
