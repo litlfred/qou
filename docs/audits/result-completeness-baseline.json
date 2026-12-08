@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 165,
-  "agreement": 767
+  "agreement": 759
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -738,17 +738,9 @@
   "agreement|folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature.ts": "stale",
   "agreement|folio/quantum-observable-universe/quantum-observable-universes/heisenberg-commutator-prop.ts": "stale",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/palatini-trace-reversal.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-figure-eight-bloch-class.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/q-jacobiator.ts": "stale",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.ts": "stale",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.ts": "disagree",
   "agreement|folio/quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap.ts": "stale",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.ts": "stale",
   "agreement|folio/quantum-observable-universe/quantum-observable-universes/substrate-radial-coordinate.ts": "stale",
   "agreement|folio/quantum-observable-universe/quantum-observable-universes/variational-equations.ts": "stale",
-  "agreement|folio/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.ts": "stale",
   "agreement|folio/quantum-observable-universe/quantum-universes/categorical-connection-exists.ts": "disagree",
   "agreement|folio/quantum-observable-universe/quantum-universes/categorical-connection-unique.ts": "stale",
   "agreement|folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists.ts": "stale",

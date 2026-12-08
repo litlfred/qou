@@ -54,8 +54,23 @@
         "severity": "minor",
         "evidence": "pre-archimedean-figure-eight-bloch-class.md:22: 'Every statement is algebraic over F; ... The Bloch-Wigner function D is a homomorphism B(C) -> R, and D(e^{i pi/3}) = 1/2 Vol(4_1).' (no Remark marker)",
         "notes": "figure_eight_bloch_class_statement matches items 1-4 (ring form specialises to the field form: x != y is Suslin admissibility over F), the proof now explains the shift ratio and the -(1-X)^2 step, and the math is right. Remaining: the paragraph after the end-of-proof mark is not marked as outside the proved statement although it asserts D(e^{i pi/3}) = Vol(4_1)/2 and the hyperbolic-class identification. Fix: open md line 22 with '**Remark (not part of the proved statement).**' (as in palatini-trace-reversal)."
+      },
+      {
+        "field_hash": {
+          "md": "14ffe6c3caf5",
+          "ts": "48226c94f383"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review5-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:14.983Z",
+        "reviewed_sha": "d27ce13a0cdd1f16c576e7c9e4e9c776e9bcf304",
+        "notes": "figure_eight_bloch_class_statement matches items 1-4 (Suslin ring form with unit hypotheses specialises to the field form; fiveRel argument order matches the displayed relation), the proof explains the shift ratio, the -(1-X)^2 step and delta[X] = X ^ X^{-1} = 0, and the math is correct. The post-proof paragraph is now marked as a Remark outside the proved statement; no measured numbers or history wording."
       }
     ]
   },
-  "updated_at": "2026-12-08T01:04:57.419Z"
+  "updated_at": "2026-12-08T01:07:14.983Z"
 }

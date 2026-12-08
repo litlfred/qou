@@ -2,13 +2,13 @@ import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Tactic.Ring
 
 /-!
-# Axiom 4 of a quantum observable universe: the determinant volume form on `R²`
+# The volume constraint (condition 5) of a quantum observable universe: the determinant volume form on `R²`
 
 Content block `lem:qou-exists-axiom-4`. On `V = R²` over any commutative ring
 `R`, the volume form `ε(v, w) = v₀w₁ − v₁w₀` is the determinant of the pair
 `(v, w)`. It is alternating, it is non-zero on the standard basis, and a linear
 map `g` scales it by `det g`. So every `g ∈ SL₂(R)` preserves it, which is the
-volume constraint `ε ∘ Λ²(g) = ε` of axiom 4. Ring-first: no field, no `ℂ`.
+volume constraint `ε ∘ Λ²(g) = ε` of condition (5). Ring-first: no field, no `ℂ`.
 The `q`-deformed determinant of `SL_q(2)` is the cited case [kassel1995, IV.6].
 -/
 
@@ -36,7 +36,7 @@ theorem volumeForm_mulVec (g : Matrix (Fin 2) (Fin 2) R) (v w : Fin 2 → R) :
   simp only [volumeForm, mulVec, dotProduct, Fin.sum_univ_two, det_fin_two]
   ring
 
-/-- **Axiom 4 for the standard representation.** Every `g ∈ SL₂(R)` preserves
+/-- **The volume constraint (condition 5) for the standard representation.** Every `g ∈ SL₂(R)` preserves
 the determinant volume form: `ε ∘ Λ²(g) = ε`. -/
 theorem exists_axiom_4_volume (g : SpecialLinearGroup (Fin 2) R) (v w : Fin 2 → R) :
     volumeForm ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ v) ((g : Matrix (Fin 2) (Fin 2) R) *ᵥ w)
