@@ -92,6 +92,9 @@ export default chapter({
       renamedFrom: ["sec:introduction-why-not-the-reals"],
       blocks: [
         "intro-why-not-the-reals",
+        "intro-functor-boundary-architecture",
+        "pre-transcription-functor-boundary-spine",
+        "pre-transcription-functor-boundary-spine-proof",
         "intro-math-highlights",
         "intro-named-choices",
       ],

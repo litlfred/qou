@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lakshmibai-seshadri1991",
+  "type": "chapter",
+  "title": "Standard monomial theory",
+  "author": [
+    {
+      "family": "Lakshmibai",
+      "given": "Venkatramani"
+    },
+    {
+      "family": "Seshadri",
+      "given": "Conjeevaram S."
+    }
+  ],
+  "container-title": "Proceedings of the Hyderabad Conference on Algebraic Groups (Hyderabad, 1989)",
+  "publisher": "Manoj Prakashan",
+  "publisher-place": "Madras",
+  "page": "279-323",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "note": "Edited by S. Ramanan. Characteristic-free Z-form standard monomial bases over arbitrary commutative base rings prior to field specialization (beans qou-5vkl, qou-pt01)."
+}
