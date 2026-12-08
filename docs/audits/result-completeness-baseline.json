@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 124,
-  "agreement": 554
+  "agreement": 549
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -16,8 +16,6 @@
   "agreement|folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.ts": "stale",
   "agreement|folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions.ts": "stale",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-trace-field.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-standard-model/bring-twist-flips-hypercharge.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-standard-model/complex-volume-sign-placement.ts": "unreviewed",
@@ -362,10 +360,7 @@
   "agreement|folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.ts": "stale",
   "agreement|folio/quantum-observable-universe/models-of-qous/skew-poisson-integration.ts": "disagree",
   "agreement|folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse.ts": "stale",
-  "agreement|folio/quantum-observable-universe/molecular-construction/co-lp-dual-binding.ts": "stale",
-  "agreement|folio/quantum-observable-universe/molecular-construction/shell-capacity-self-square.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/molecular-construction/shell-filling-rule.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts": "stale",
   "agreement|folio/quantum-observable-universe/nuclear-interactions/atomic-lp-stability.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/nuclear-interactions/beta-stability.ts": "stale",
   "agreement|folio/quantum-observable-universe/nuclear-interactions/binding-functional-is-the-log.ts": "unreviewed",

@@ -25,9 +25,9 @@ system, in any order, is a reduction sequence of the Hecke-only system
 from `Ξ` reaches a normal form: `Ξ` has two non-normal words, `σ₀σ₀σ₁` and
 `σ₀σ₀`, and one step rewrites one of them. The `C(A − 1, 2)` count is the number
 of block multiplications in the transfer-matrix computation (`heckeStepBound` in
-`QOU/TransferMatrices/GSNormalForm.lean`), not a bound on rewriting steps.
+`QOU/BraidsAndKnots/GSNormalForm.lean`), not a bound on rewriting steps.
 
--- Ref: [leitner2026] folio/quantum-observable-universe/appendix-transfer-matrices/tm-gs-normal-form.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.md
 -/
 
 set_option linter.unusedSectionVars false
