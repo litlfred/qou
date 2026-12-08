@@ -190,8 +190,18 @@ def agreement(ts: Path) -> str | None:
     stem = ts.with_suffix("").relative_to(ROOT)
     v = verdicts(stem)
     fresh = [e for e in v if e["freshness"] == "FRESH"]
-    if any(e["criterion"] in NONVACUOUS and e["result"] == "fail" for e in fresh):
-        return "vacuous"
+    # A non-vacuity FAIL counts unless a later agent/human pass of the same
+    # criterion supersedes it (the block-qa/v1 "freshest entry wins" convention;
+    # a script or heuristic pass never clears an agent's fail). Freshness is
+    # keyed on the .md only, so without this a re-reviewed block whose Lean was
+    # fixed stays "vacuous" forever.
+    def reviewed(e: dict) -> bool:
+        return e["reviewer_kind"] in ("agent", "human") and not HEURISTIC.search(e["reviewer_id"] or "")
+    for e in fresh:
+        if e["criterion"] in NONVACUOUS and e["result"] == "fail" and not any(
+                f["criterion"] == e["criterion"] and f["result"] == "pass" and reviewed(f)
+                and (f["reviewed_at"] or "") > (e["reviewed_at"] or "") for f in fresh):
+            return "vacuous"
     agree = [e for e in v if e["criterion"] == AGREE and e["reviewer_kind"] in ("agent", "human")
              and not HEURISTIC.search(e["reviewer_id"] or "")]
     if not agree:
