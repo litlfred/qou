@@ -93,11 +93,9 @@ and linear trace readouts fail:
   Selecting `V = Vol(𝓑₃) = 8G` among `q`-regular coefficients remains open (`NineStrandKMSScale`).
 * `c9_lambda_scale_hierarchy_rat`: certified rational separation over `ℚ` across the proton-pin
   window `q ∈ [11099/10000, 11100/10000]`: `1 < 8G < E₀^{(0)}(q) < E₀^{tower}(q)`.
-* `schwinger_slot_discrimination_commRing` and `schwinger_vs_hecke_sinh_sandwich_rat`: compares
-  multiplicative 1-loop dressing `1 + a` on the modular temperature (`+a ΔF`) versus internal Hopf
-  self-energy (`+a m_e`) versus asymptotic threshold subtraction (`−a m_e`, opposite sign), and
-  certifies over `ℚ` that the algebraic Hecke sinh excess `(q − q⁻¹)/(2 ln q) − 1` strictly
-  exceeds `a_e^{(1)} = α/(2π)`.
+* `schwinger_slot_discrimination_commRing` and `schwinger_slot_ordering`: compare the
+  multiplicative 1-loop dressing `1 + a` on the modular temperature (`+a ΔF`) with the internal Hopf
+  self-energy (`+a m_e`) and the asymptotic threshold subtraction (`−a m_e`, opposite sign).
 
 ## 4. `C9-Λ` Gaussian `ℚ(i)` Commensurability vs Eisenstein `ℚ(√−3)` Disjointness (`§5`)
 
@@ -1256,29 +1254,8 @@ theorem schwinger_slot_ordering
   have hdiff : 0 < a * (ΔF - me) := mul_pos ha (sub_pos.mpr hΔ)
   exact ⟨by linarith, by linarith, by linarith⟩
 
-/-- **Rational Proton-Pin Sandwich (`2 ln q₀ < 2 ln q₀ (1 + α/(2π)) < q₀ − q₀⁻¹` over `ℚ`):**
-Using certified rational brackets `ln_q ∈ [104342/1000000, 104343/1000000]` for `ln q₀^{(p)}`,
-`a_e ∈ [11614/10000000, 11615/10000000]` for `α/(2π)`, and `q ∈ [1109978/1000000, 1109979/1000000]`,
-the 1-loop Schwinger-dressed factor `2 * ln_q * (1 + a_e)` lies strictly between bare `2 * ln_q`
-and the algebraic Hecke skein difference `q − q⁻¹` (`+1161.4 ppm < +1815.5 ppm`). -/
-theorem schwinger_vs_hecke_sinh_sandwich_rat (q ln_q a_e : ℚ)
-    (hq_lo : 1109978 / 1000000 ≤ q) (_hq_hi : q ≤ 1109979 / 1000000)
-    (hln_lo : 104342 / 1000000 ≤ ln_q) (hln_hi : ln_q ≤ 104343 / 1000000)
-    (hae_lo : 11614 / 10000000 ≤ a_e) (hae_hi : a_e ≤ 11615 / 10000000) :
-    2 * ln_q < 2 * ln_q * (1 + a_e) ∧
-    2 * ln_q * (1 + a_e) < q - 1 / q := by
-  have hq_pos : (0 : ℚ) < q := by linarith
-  refine ⟨by nlinarith, ?_⟩
-  have hupper : 2 * ln_q * (1 + a_e) ≤
-      2 * (104343 / 1000000 : ℚ) * (1 + 11615 / 10000000) := by nlinarith
-  have hq_diff : (1109978 / 1000000 : ℚ) - 1 / (1109978 / 1000000) ≤ q - 1 / q := by
-    have h1pos : (0 : ℚ) < 1109978 / 1000000 := by norm_num
-    have hinv : 1 / q ≤ 1 / (1109978 / 1000000 : ℚ) :=
-      one_div_le_one_div_of_le h1pos hq_lo
-    linarith
-  have hnum : 2 * (104343 / 1000000 : ℚ) * (1 + 11615 / 10000000) <
-      (1109978 / 1000000 : ℚ) - 1 / (1109978 / 1000000) := by norm_num
-  linarith
+-- `schwinger_vs_hecke_sinh_sandwich_rat` (a q₀-window sandwich with a measured a_e) is retired to
+-- the Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07 (bin commit 771c48bcf); owner card 2026-12-07.
 
 end VolumeScaleVsTowerAndSchwinger
 
