@@ -33,7 +33,6 @@ export default chapter({
         "interactions-are-pairwise-intro",
         "pairwise-interaction-decomposition",
         "pairwise-interaction-decomposition-proof",
-        "two-particle-sufficiency",
       ],
     }),
 
@@ -49,6 +48,8 @@ export default chapter({
     // ahead of the electroweak consumers, so decision 5 of 2026-08-09 (which
     // put them there to stop the electroweak results forward-referencing
     // their own definitions) is preserved: its constraint is an order.
+    // `gluon-stabiliser-ledger` was here on landing (2026-08-24) and moved
+    // to §12 the same day — see the note there.
     //
     // KEEP EXPLANATORY COMMENTS OUTSIDE THE BLOCK LIST, as here.
     // content-graph-analysis parses this file with regexes, not a TS parser,
@@ -68,10 +69,7 @@ export default chapter({
         "coulomb-charge",
         "up-quark",
         "down-quark",
-        "up-quark-properties",
-        "down-quark-properties",
         "quark-antiquark-production",
-        "quark-antiquark-production-reduction",
         "four-term-pair-nucleon",
         "four-term-pair-nucleon-table1-data",
         "four-term-pair-nucleon-table2-data",
@@ -79,12 +77,8 @@ export default chapter({
         "confinement-universality",
         "confinement-universality-proof",
         "derived-atom",
-        "derived-atom-normal-form",
         "confinement-layer-operator-selection",
         "nucleon-from-photons-summary",
-        // `gluon-stabiliser-ledger` was here on landing (2026-08-24) and moved
-        // to §12 the same day — see the note there. Placed by `interprets`,
-        // measured by the detangler, and the two disagree.
       ],
     }),
 
@@ -101,16 +95,14 @@ export default chapter({
         "hadron-exists-proof",
         "hadron-unique",
         "hadron-unique-proof",
-        "hadron-interpretation",
-        "hadron-operations",
-        "knot-factorization",
         "localized-hadron",
         "hadron-fibre-embedding",
-        "hadron-fibre-embedding-remark",
       ],
     }),
 
     // ── §4. Skein generation and particle correspondence ─────────
+    // Includes blocks merged from the former auto-split "Skein Generation and
+    // Particle Correspondence : generation" (the knot-particle dictionary).
     section({
       title: "Skein Generation and Particle Correspondence",
       label: "sec:skein-particle-generation",
@@ -123,15 +115,8 @@ export default chapter({
         "knot-particle-generation",
         "linking-operations",
         "knot-particle-generation-table-data",
-        "knot-particle-generation-consequences",
-        // Merged from the former auto-split "Skein Generation and
-        // Particle Correspondence : generation" (small base,
-        // strongly-related continuation — the knot-particle dictionary;
-        // reorg policy: strongly-related -> merge).
         "skein-particle-generation-knot-particle-generation-intro",
-        "knot-particle-generation-interpretation",
         "knot-particle-correspondence",
-        "knot-particle-correspondence-hadron-reading",
         "knot-particle-dictionary",
         "knot-particle-dictionary-table1-data",
         "knot-particle-dictionary-table2-data",
@@ -162,9 +147,6 @@ export default chapter({
         "tau-excluded-braid-closure-figure",
         "interaction-sector-taxonomy",
         "fusion-process",
-        "binding-knots-visual-inventory",
-        "binding-knots-visual-inventory-table2-data",
-        "binding-knots-visual-inventory-table1-data",
       ],
     }),
 
@@ -177,19 +159,12 @@ export default chapter({
         "borromean-baryon",
         "borromean-topological-confinement",
         "brunnian-property-of-borromean",
-        "figure-8-muon-mass-cross-check",
         "typed-crossing-operator",
-        "typed-crossing-operator-motivation",
         "nucleon-hecke-element",
-        "nucleon-hecke-element-examples",
-        "nucleon-hecke-element-normal-form",
         "colour-factor-nucleon-blind",
         "colour-factor-nucleon-blind-proof",
-        "colour-factor-nucleon-blind-remark",
         "nucleon-block-spectral-coordinates",
         "nucleon-block-spectral-coordinates-proof",
-        "nucleon-block-spectral-coordinates-remark",
-        "hadron-proton-example",
         "fermion-boson-knot-link",
         "fermion-boson-knot-link-proof",
         "fermion-boson-weight",
@@ -198,7 +173,6 @@ export default chapter({
         "shell-transition-knot-table1-data",
         "shell-transition-knot-table2-data",
         "shell-transition-knot-table3-data",
-        "shell-transition-knot-interpretation",
       ],
     }),
 
@@ -209,19 +183,14 @@ export default chapter({
       blocks: [
         "intro-confinement-level",
         "confinement-level",
-        "confinement-level-properties",
         "confinement-level-exists",
         "confinement-level-exists-proof",
         "confinement-level-unique",
-        "confinement-level-unique-local-constancy",
         "cemetery-group",
-        "cemetery-group-remark",
         "crystal-graph-realization",
         "confinement-grading-correspondence",
         "confinement-grading-correspondence-conditional",
-        "confinement-grading-correspondence-conditional-witness",
         "cemetery-group-emergence",
-        "ontological-agnosticism",
       ],
     }),
 
@@ -415,6 +384,48 @@ export default chapter({
         "pion-mass-hyperbolic-threshold",
         "gamma-gamma-endpoint-selection",
         "gamma-gamma-endpoint-selection-proof",
+      ],
+    }),
+
+    section({
+      title: "Задачи: Worked Problems",
+      label: "sec:kpc-zadachi",
+      blocks: [
+        "nucleon-hecke-element-examples",
+        "nucleon-hecke-element-normal-form",
+        "hadron-proton-example",
+      ],
+    }),
+
+    section({
+      title: "Notes et remarques: Notes and Remarks",
+      label: "sec:kpc-complements",
+      blocks: [
+        "two-particle-sufficiency",
+        "up-quark-properties",
+        "down-quark-properties",
+        "quark-antiquark-production-reduction",
+        "derived-atom-normal-form",
+        "hadron-interpretation",
+        "hadron-operations",
+        "knot-factorization",
+        "hadron-fibre-embedding-remark",
+        "knot-particle-generation-consequences",
+        "knot-particle-generation-interpretation",
+        "knot-particle-correspondence-hadron-reading",
+        "binding-knots-visual-inventory",
+        "binding-knots-visual-inventory-table2-data",
+        "binding-knots-visual-inventory-table1-data",
+        "figure-8-muon-mass-cross-check",
+        "typed-crossing-operator-motivation",
+        "colour-factor-nucleon-blind-remark",
+        "nucleon-block-spectral-coordinates-remark",
+        "shell-transition-knot-interpretation",
+        "confinement-level-properties",
+        "confinement-level-unique-local-constancy",
+        "cemetery-group-remark",
+        "confinement-grading-correspondence-conditional-witness",
+        "ontological-agnosticism",
       ],
     }),
   ],

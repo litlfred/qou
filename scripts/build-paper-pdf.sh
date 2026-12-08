@@ -86,10 +86,12 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
   # the declaration's page in the Lean viewer on gh-pages; else source search.
   # The lookups are written below.
   cat <<'TEX'
-% Lean's composition arrow, written inside code spans in proof prose
-% (categorical-q-ext-deriv-unique-proof, categorical-archimedean-bridge-proof);
-% without a mapping pdflatex stops on it and the bibliography never runs.
+% Lean's composition arrow and lattice top/bottom, written inside code spans in
+% proof prose (categorical-q-ext-deriv-unique-proof, qou-exists-axiom-2-proof);
+% without a mapping pdflatex stops on them and the bibliography never runs.
 \newunicodechar{≫}{\unimathsafe{\gg}}
+\DeclareUnicodeCharacter{22A5}{\unimathsafe{\bot}}
+\DeclareUnicodeCharacter{22A4}{\unimathsafe{\top}}
 \makeatletter
 % paper-preamble.tex passes #1 unbraced into \item[\hskip\labelsep\itshape #1.],
 % which prematurely closes \item[...] on any ']' inside a proof title (such as

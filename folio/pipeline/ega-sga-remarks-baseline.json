@@ -4,15 +4,11 @@
   "chapters": {
     "appendix-surreals": {
       "midSpineSinkEx": 1,
-      "midSpineSinkRem": 23
-    },
-    "braids-and-knots": {
-      "midSpineSinkEx": 2,
-      "midSpineSinkRem": 72
+      "midSpineSinkRem": 20
     },
     "brings-surface": {
       "midSpineSinkEx": 6,
-      "midSpineSinkRem": 76
+      "midSpineSinkRem": 74
     },
     "climax-volume-mass": {
       "midSpineSinkEx": 2,
@@ -22,37 +18,17 @@
       "midSpineSinkEx": 0,
       "midSpineSinkRem": 27
     },
-    "knots-particles-confinement": {
-      "midSpineSinkEx": 3,
-      "midSpineSinkRem": 24
-    },
-    "lifting-and-descent": {
-      "midSpineSinkEx": 13,
-      "midSpineSinkRem": 35
-    },
-    "mass-endomorphism": {
-      "midSpineSinkEx": 2,
-      "midSpineSinkRem": 50
-    },
     "mass-theory": {
       "midSpineSinkEx": 0,
-      "midSpineSinkRem": 227
-    },
-    "models-of-qous": {
-      "midSpineSinkEx": 8,
-      "midSpineSinkRem": 11
+      "midSpineSinkRem": 210
     },
     "quantum-networks-and-entanglement": {
       "midSpineSinkEx": 0,
       "midSpineSinkRem": 5
     },
     "quantum-observable-universes": {
-      "midSpineSinkEx": 24,
-      "midSpineSinkRem": 97
-    },
-    "quantum-universes": {
-      "midSpineSinkEx": 9,
-      "midSpineSinkRem": 15
+      "midSpineSinkEx": 20,
+      "midSpineSinkRem": 95
     }
   }
 }
