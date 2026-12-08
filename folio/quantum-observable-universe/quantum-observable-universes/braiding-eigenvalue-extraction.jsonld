@@ -30,7 +30,7 @@
     "hecke-algebra",
     "categorical"
   ],
-  "leanRef": "qou:QOU.braiding_eigenvalue_extraction",
+  "leanRef": "qou:QOU.BraidingHecke.braiding_hecke_extraction",
   "text": "braiding-eigenvalue-extraction.md",
   "leanSource": "braiding-eigenvalue-extraction.lean",
   "provenance": "authored"
