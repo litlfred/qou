@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "saito1969",
+  "type": "article-journal",
+  "title": "Interaction between Clusters and Pauli Principle",
+  "author": [
+    {
+      "family": "Saito",
+      "given": "Sakae"
+    }
+  ],
+  "container-title": "Progress of Theoretical Physics",
+  "volume": "41",
+  "issue": "3",
+  "page": "705-722",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "DOI": "10.1143/PTP.41.705",
+  "URL": "https://doi.org/10.1143/PTP.41.705",
+  "note": "Establishes the orthogonality condition model (OCM) for inter-alpha Pauli forbidden states and repulsive core exchange in multi-alpha cluster nuclei (bean qou-5p3j)."
+}

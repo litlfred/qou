@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cherednik1992",
+  "type": "article-journal",
+  "title": "Double affine Hecke algebras, Knizhnik-Zamolodchikov equations, and Macdonald's operators",
+  "author": [
+    {
+      "family": "Cherednik",
+      "given": "Ivan"
+    }
+  ],
+  "container-title": "International Mathematics Research Notices",
+  "volume": "1992",
+  "issue": "9",
+  "page": "171-180",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1155/S1073792892000199",
+  "URL": "https://doi.org/10.1155/S1073792892000199",
+  "note": "Introduces double affine Hecke algebras and commutative multiplicative Cherednik / Jucys-Murphy Y-operators governing quantum Gelfand-Tsetlin spectra (UNC Chapel Hill; bean qou-5p3j)."
+}

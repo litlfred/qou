@@ -3365,3 +3365,4 @@ import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
 import QOU.Nuclear.TypeBHiggsPoleSplit
 import QOU.Core.ObserverCoendColimit
 import QOU.Core.CausalGlideAndSpiroidOpening
+import QOU.Nuclear.JucysMurphyFourRowWigner
