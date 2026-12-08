@@ -6,7 +6,7 @@ Two kinds of classical mathematics appear in this paper. Results that a derivati
 
 **The Littlewood–Richardson rule.** Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \cite{macdonald1995}. The fusion process uses the rule in this form ([fusion process](#def:fusion-process), [double-magic fusion](#rem:diagrammatic-double-magic-lr-fusion-context)).
 
-**The Cauchy–Schwarz inequality.** For a positive state, $|\omega(a^*b)|^2 \le \omega(a^*a)\,\omega(b^*b)$ \cite{horn-johnson-2013}. It is used in the GNS embedding ([GNS embedding](#prf:algebraic-gns-embedding)) and in the Sobolev estimates of the fluid chapter ([spectral Sobolev](#prf:q-spectral-sobolev), [proof details](#rem:q-ns-proof-details)).
+**The Cauchy–Schwarz inequality.** For a positive state, $|\omega(a^*b)|^2 \le \omega(a^*a)\,\omega(b^*b)$ \cite{horn-johnson-2013}. It is used in the GNS embedding ([GNS embedding](#prf:algebraic-gns-embedding)) and in the Sobolev estimates of the fluid chapter ([spectral Sobolev](#rem:q-spectral-sobolev-sketch), [proof details](#rem:q-ns-proof-details)).
 
 **The Perron–Frobenius theorem.** A nonnegative irreducible matrix has a simple positive eigenvalue of largest modulus with a positive eigenvector \cite{horn-johnson-2013}. It underlies the numerical fallback for the heat kernel ([computational fallback](#rem:q-heat-kernel-computational-fallback)), the Gaussian obstruction at $q_0$ ([Gaussian obstruction](#prop:q-gaussian-obstruction-at-q0)) and the fluctuation analysis of the Markov chain ([Markov fluctuations](#rem:markov-chain-fluctuations)).
 

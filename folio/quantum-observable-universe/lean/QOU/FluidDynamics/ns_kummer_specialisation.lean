@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.Ring.Abs
 /-!
 # QOU.FluidDynamics.ns_kummer_specialisation — Kummer-level specialisation of the obstruction
 
-**Proposition** ([`prop:ns-kummer-specialisation`](../../../quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.md)).
+**Proposition** ([`conj:ns-kummer-specialisation`](../../../quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.md)).
 
 *Let `κ₀ = e(ξ)` with `tr(κ₀) = χ(A)`.  Then (i) the specialisation
 `κ₀|_{q=1}` is non-zero in `H²(S, G_m)/n` for every `n ∤ χ(A)`; (ii) the
@@ -44,7 +44,7 @@ class NsKummerSpecialisationContext where
       at level `n ≥ 1` exactly when `n ∣ χ(A)` (Kummer levels). -/
   kappa_iff_dvd : ∀ n : ℕ, 1 ≤ n → (kappa_vanishes n ↔ (n : ℤ) ∣ chi_A)
 
-/-- **Kummer specialisation** ([`prop:ns-kummer-specialisation`]).
+/-- **Kummer specialisation** ([`conj:ns-kummer-specialisation`]).
 
     (i) non-divisor levels have non-vanishing obstruction — *proved* as the
     contrapositive of `kappa_iff_dvd`; (ii) non-divisor levels are
