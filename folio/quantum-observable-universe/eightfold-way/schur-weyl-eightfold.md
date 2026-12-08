@@ -1,7 +1,11 @@
 *The eightfold-way multiplets --- decuplet ($\mathbf{10}$), octet
 ($\mathbf{8}$), and singlet ($\mathbf{1}$) --- are the quantum
 Schur--Weyl partners of the Hecke algebra $H_3(q)$ acting on
-$V^{\otimes 3}$.*
+$V^{\otimes 3}$, conditional on $\dim V = 3$, on quantum Schur--Weyl
+duality \cite{jimbo1986} and on the hook-content dimension formula
+\cite{fulton1997}, both cited.  What is proved is the row-cap arithmetic:
+the alternating channel $\dim V_{(1^3)} = \binom{N}{3}$ vanishes if and
+only if $N < 3$, and the channel sums close at $N = 2$ and $N = 3$.*
 
 By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)
 \cite{jimbo1986}, $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
@@ -128,7 +132,7 @@ $A_5 \subset \mathrm{SO}(3)$, hence real --- fails
 , while the octonionic $\mathbf{3}$ of the decomposition
 $\mathrm{Im}(\mathbb{O}) \cong \mathbb{R} \oplus \mathbb{C}^3$
 \cite{gunaydin-gursey1973} **passes**.  That the Günaydin--Gürsey triple is
-complex type is now proved rather than cited: on the colour triplet
+complex type is proved ([Proposition](#prop:color-su3-from-g2)): on the colour triplet
 $(\mathbb{Q}^6, J_6)$ with the stabilizer $\mathfrak{su}(3) \subset
 \mathrm{Der}(\mathbb{O})$ acting, every $J_6$-compatible invariant bilinear
 form vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and

@@ -1,0 +1,46 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4501918e795e",
+          "ts": "9bd58813a490",
+          "lean": "38ad6e2cfc66",
+          "lean_statement": "65dc2a4cef79"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:27.463Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "grothendieck-period-proton-pin-bridge.md:31 '2. ***Unconditional Artin, prime-logarithm, pure-Tate, and formal-jet special cases.***' and :47 '3. ***Conditional four-period discharge.***' vs lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean:252-253 conclusion '(IsAlgebraic ℚ V ↔ IsAlgebraic ℚ q₀) ∧ (Transcendental ℚ V ↔ Transcendental ℚ q₀)'",
+        "notes": "lean.ref unconditional_cds1_transcendental_iff faithfully proves part 1's equivalence (IsAlgebraic Q V <-> IsAlgebraic Q q0 and the Transcendental form, over any field K with Algebra Q K, same hypotheses incl. the nonzero cleared polynomial; sorry-free, standard axioms). But the block is a three-part theorem and the ref'd declaration states none of part 1's exclusion corollaries, part 2 (weight-0, prime logs, pure Tate trdeg 1, formal-jet independence of X, -ln(1-X), Li2) or part 3 (GPC four-period discharge, Schanuel n=1); those live in separate declarations or were not located, so the ref'd Lean claims strictly less than the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "4501918e795e",
+          "ts": "9bd58813a490",
+          "lean": "38ad6e2cfc66",
+          "lean_statement": "65dc2a4cef79"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:35.942Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "grothendieck-period-proton-pin-bridge.md:25 '2. ***Unconditional Artin, prime-logarithm, pure-Tate, and formal-jet special cases.***' and :37 '3. ***Conditional four-period discharge.***' vs lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean:252-253 conclusion '(IsAlgebraic ℚ V ↔ IsAlgebraic ℚ q₀) ∧ (Transcendental ℚ V ↔ Transcendental ℚ q₀)'",
+        "notes": "lean.ref unconditional_cds1_transcendental_iff faithfully proves part 1's equivalence (IsAlgebraic Q V <-> IsAlgebraic Q q0 and the Transcendental form, over any field K with Algebra Q K, same hypotheses incl. the nonzero cleared polynomial; sorry-free, standard axioms). But the block is a three-part theorem and the ref'd declaration states none of part 1's exclusion corollaries, part 2 (weight-0, prime logs, pure Tate trdeg 1, formal-jet independence) or part 3 (GPC four-period discharge, Schanuel n=1), so the ref'd Lean claims strictly less than the narrative. (Re-recorded to correct evidence line numbers.)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:55:35.942Z"
+}

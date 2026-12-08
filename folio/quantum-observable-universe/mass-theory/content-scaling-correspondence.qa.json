@@ -1270,6 +1270,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "96379b1ad543",
+          "ts": "bfb019d02e70",
+          "lean": "b14a6ce89ca5",
+          "lean_statement": "2575edc7fa4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:24.837Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: on the seminormal basis, L_k v_T = q^{2c} v_T with c the content of the box holding k (generic q). Lean seminormalRep_qJM (K a field, q ≠ 0, NotRootOfUnity q): the seminormal representation sends qJM k to jmDiagVal q (k+1) = diagonal(q^(2·cellContent(cellOf T (k+1)))), the same eigenvalue with Lean's 0-based index. Narrative proof is the same induction L_{k+1} = σ_k L_k σ_k through the seminormal rational identity. The 'sorry' strings in QJucysMurphyEigen.lean are in comments only.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2491,6 +2509,6 @@
       }
     ]
   },
-  "updated_at": "2026-09-04T12:37:42.838Z",
+  "updated_at": "2026-12-07T23:37:24.837Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

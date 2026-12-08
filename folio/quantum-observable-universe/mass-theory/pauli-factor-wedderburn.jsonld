@@ -24,7 +24,7 @@
     "trace-ratio",
     "fermion-statistics"
   ],
-  "leanRef": "qou:QOU.BraidKnot.pauli_factor_wedderburn",
+  "leanRef": "qou:QOU.MassTheory.Backing.PauliFactorWedderburn.sign_eq_pauli_mul_triv",
   "text": "pauli-factor-wedderburn.md",
   "leanSource": "pauli-factor-wedderburn.lean",
   "provenance": "authored"

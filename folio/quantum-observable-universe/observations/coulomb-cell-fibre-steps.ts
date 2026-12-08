@@ -10,4 +10,11 @@ export default conjecture({
   title: "The Coulomb cell is two meridian steps",
   lean: { ref: "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps" },
   tags: ["coulomb", "nuclear-radius", "mirror-nuclei"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-fcct: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

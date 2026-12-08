@@ -23,7 +23,7 @@
     "quantum-group",
     "howe-duality"
   ],
-  "leanRef": "qou:QOU.Braiding.ColourFlavourMirror.singlet_exterior_iff",
+  "leanRef": "qou:QOU.Braiding.ColourFlavourMirror.colour_singlet_exterior_flavour_symmetric",
   "text": "colour-singlet-exterior-flavour-symmetric.md",
   "provenance": "authored"
 }
