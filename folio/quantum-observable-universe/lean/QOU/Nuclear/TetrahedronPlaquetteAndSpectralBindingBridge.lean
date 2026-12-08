@@ -272,85 +272,8 @@ end NonAbelianHingeStokes
 
 section CertifiedEnclosures
 
-/-- The four cleared bracket inequalities behind `spectral_deuteron_scale_enclosures`, on the
-rational window `110997 ≤ 100000 q ≤ 110998` that theorem assumes. -/
-private theorem deuteron_bracket_polys {K : Type*} [CommRing K] [LinearOrder K]
-    [IsStrictOrderedRing K] {q : K} (hlo : 110997 ≤ 100000 * q) (hhi : 100000 * q ≤ 110998) :
-    1954 * (q - 1) ^ 3 < (q + 1) * q ^ 2 ∧ (q + 1) * q ^ 2 < 1955 * (q - 1) ^ 3 ∧
-      2169 * (q - 1) ^ 3 < (q + 1) * q ^ 3 ∧ (q + 1) * q ^ 3 < 2170 * (q - 1) ^ 3 := by
-  have h1 : 12320334009 ≤ 10000000000 * q ^ 2 := by nlinarith
-  have h2 : 10000000000 * q ^ 2 ≤ 12320556004 := by nlinarith
-  have a := mul_nonneg (sub_nonneg.2 hlo) (sub_nonneg.2 hhi)
-  have b := mul_nonneg (sub_nonneg.2 hlo) (sub_nonneg.2 hlo)
-  exact ⟨by nlinarith [sq_nonneg (q - 1)], by nlinarith [sq_nonneg (q - 1)],
-    by nlinarith [sq_nonneg (q - 1)], by nlinarith [sq_nonneg (q - 1)]⟩
-
-/-- **Spectral Loop-Current Deuteron Scale Enclosures (`spectral_deuteron_scale_enclosures`).**
-Over any strict ordered field `K`, on the substrate bracket `110997/100000 ≤ q ≤ 110998/100000`
-(where `SpectralLoopCurrentBridge` proves `1954 < ℳ₁(q⁻¹) < 1955` and `2169 < q ℳ₁(q⁻¹) < 2170`),
-combining with the 85-dps slot-1 deuteron energy `10334/10000000 ≤ b1_d ≤ 10336/10000000`
-(`0.00103350 MeV`) against any comparison benchmark `22245/10000 ≤ b_ref ≤ 22246/10000` yields:
-1. Forward Reeb multiplier `q * ℳ₁(q⁻¹)`:
-   `2.2414 < (q * ℳ₁(q⁻¹)) * b1_d < 2.2430` and `1.007 < Pred / b_ref < 1.009` (`+0.78%`).
-2. Backward Reeb multiplier `ℳ₁(q⁻¹)`:
-   `2.0192 < ℳ₁(q⁻¹) * b1_d < 2.0207` and `0.907 < Pred / b_ref < 0.909` (`-9.21%`). -/
-theorem spectral_deuteron_scale_enclosures
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q b1_d b_ref : K}
-    (hq_lo : (110997 / 100000 : K) ≤ q) (hq_hi : q ≤ (110998 / 100000 : K))
-    (hb1_lo : (10334 / 10000000 : K) ≤ b1_d) (hb1_hi : b1_d ≤ (10336 / 10000000 : K))
-    (href_lo : (22245 / 10000 : K) ≤ b_ref) (href_hi : b_ref ≤ (22246 / 10000 : K)) :
-    (22414 / 10000 : K) < (q * spectralMultiplierM1 q⁻¹) * b1_d ∧
-    (q * spectralMultiplierM1 q⁻¹) * b1_d < (22430 / 10000 : K) ∧
-    (1007 / 1000 : K) < ((q * spectralMultiplierM1 q⁻¹) * b1_d) / b_ref ∧
-    ((q * spectralMultiplierM1 q⁻¹) * b1_d) / b_ref < (1009 / 1000 : K) ∧
-    (20192 / 10000 : K) < spectralMultiplierM1 q⁻¹ * b1_d ∧
-    spectralMultiplierM1 q⁻¹ * b1_d < (20207 / 10000 : K) ∧
-    (907 / 1000 : K) < (spectralMultiplierM1 q⁻¹ * b1_d) / b_ref ∧
-    (spectralMultiplierM1 q⁻¹ * b1_d) / b_ref < (909 / 1000 : K) := by
-  have hq_lo' : (110997 : K) ≤ 100000 * q := by
-    have := mul_le_mul_of_nonneg_left hq_lo (by norm_num : (0 : K) ≤ 100000)
-    linarith [show (100000 : K) * (110997 / 100000) = 110997 by norm_num]
-  have hq_hi' : 100000 * q ≤ (110998 : K) := by
-    have := mul_le_mul_of_nonneg_left hq_hi (by norm_num : (0 : K) ≤ 100000)
-    linarith [show (100000 : K) * (110998 / 100000) = 110998 by norm_num]
-  have hq1 : (1 : K) < q := lt_of_lt_of_le (by norm_num) hq_lo
-  obtain ⟨pA, pB, pC, pD⟩ := deuteron_bracket_polys hq_lo' hq_hi'
-  have hc := spectral_pole_enhances_k1_by_inv_hbar_cubed.2.2 hq1
-    (isUnit_iff_ne_zero.mpr (by linarith)) (isUnit_iff_ne_zero.mpr (by linarith))
-    (isUnit_iff_ne_zero.mpr (by linarith))
-  have hM_lo := ((hc 1954).1).2 (by exact_mod_cast pA)
-  have hM_hi := ((hc 1955).2.1).2 (by exact_mod_cast pB)
-  have hqM_lo := ((hc 2169).2.2.1).2 (by exact_mod_cast pC)
-  have hqM_hi := ((hc 2170).2.2.2.1).2 (by exact_mod_cast pD)
-  simp only [Ring.inverse_eq_inv'] at hM_lo hM_hi hqM_lo hqM_hi
-  have hb_pos : 0 < b_ref := by linarith
-  have hb1_pos : (0 : K) < b1_d := by linarith
-  have h1 : (22414 / 10000 : K) < (q * spectralMultiplierM1 q⁻¹) * b1_d :=
-    calc (22414 / 10000 : K)
-        < (2169 : K) * (10334 / 10000000 : K) := by norm_num
-      _ ≤ (2169 : K) * b1_d := mul_le_mul_of_nonneg_left hb1_lo (by norm_num)
-      _ < (q * spectralMultiplierM1 q⁻¹) * b1_d := mul_lt_mul_of_pos_right hqM_lo hb1_pos
-  have h2 : (q * spectralMultiplierM1 q⁻¹) * b1_d < (22430 / 10000 : K) :=
-    calc (q * spectralMultiplierM1 q⁻¹) * b1_d
-        < (2170 : K) * b1_d := mul_lt_mul_of_pos_right hqM_hi hb1_pos
-      _ ≤ (2170 : K) * (10336 / 10000000 : K) := mul_le_mul_of_nonneg_left hb1_hi (by norm_num)
-      _ < (22430 / 10000 : K) := by norm_num
-  have h3 : (20192 / 10000 : K) < spectralMultiplierM1 q⁻¹ * b1_d :=
-    calc (20192 / 10000 : K)
-        < (1954 : K) * (10334 / 10000000 : K) := by norm_num
-      _ ≤ (1954 : K) * b1_d := mul_le_mul_of_nonneg_left hb1_lo (by norm_num)
-      _ < spectralMultiplierM1 q⁻¹ * b1_d := mul_lt_mul_of_pos_right hM_lo hb1_pos
-  have h4 : spectralMultiplierM1 q⁻¹ * b1_d < (20207 / 10000 : K) :=
-    calc spectralMultiplierM1 q⁻¹ * b1_d
-        < (1955 : K) * b1_d := mul_lt_mul_of_pos_right hM_hi hb1_pos
-      _ ≤ (1955 : K) * (10336 / 10000000 : K) := mul_le_mul_of_nonneg_left hb1_hi (by norm_num)
-      _ < (20207 / 10000 : K) := by norm_num
-  refine ⟨h1, h2, ?_, ?_, h3, h4, ?_, ?_⟩
-  · rw [lt_div_iff₀ hb_pos]; linarith
-  · rw [div_lt_iff₀ hb_pos]; linarith
-  · rw [lt_div_iff₀ hb_pos]; linarith
-  · rw [div_lt_iff₀ hb_pos]; linarith
+-- `spectral_deuteron_scale_enclosures` (an enclosure at a q₀ window against a measured deuteron
+-- benchmark) is retired to the Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07 (bin commit 771c48bcf); owner card 2026-12-07.
 
 /-- **2-Complex `K₄` Plaquette & Hinge-Fold Cheek Enclosures (`k4_plaquette_and_hinge_enclosures`).**
 Over any strict ordered field `K`, given the 85-dps 1-skeleton ratios
