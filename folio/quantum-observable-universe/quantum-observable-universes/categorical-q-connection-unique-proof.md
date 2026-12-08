@@ -1,13 +1,12 @@
-A categorical $q$-connection consists of its objects, its classical data $(\nabla, \iota_\xi\nabla, \theta_\nabla, q, q^{-1})$, the relation $q\,q^{-1} = 1$, and one further morphism $\nabla_q$. That last morphism is not free: the [definition](#def:categorical-q-connection) ties it to the classical data by its defining formula. So once the objects and the classical data agree, there is nothing left that could differ, and the two $q$-connections coincide.
+**Proof.** The scaling law says that the deviation of $\nabla_q$ from the Reeb-flow term $\Theta$ is the deviation of $\nabla$ from $\Theta$, divided by $q$; it is written with $q$ on the other side so that no inverse appears. Because $q$ is a unit, multiplication by $q$ on a hom-set is a bijection, with inverse multiplication by $q^{-1}$. So the law fixes $\nabla_q - \Theta$, hence $\nabla_q$, and solving it recovers the defining formula. Everything below takes place in the $R$-module $\mathrm{Hom}(A, A \otimes \Omega^1)$.
 
-**The objects and the classical data.** By hypothesis the two $q$-connections have the same $A$ and $\Omega^1$. With the objects identified, the morphisms $\nabla$, $\iota_\xi\nabla$ and $\theta_\nabla$ of the two structures live in the same hom-sets $A \to A \otimes \Omega^1$ and $A \to A$, so the hypothesis that they agree is an equality of morphisms, and the scalars $q$ and $q^{-1}$ agree as elements of $R_q$.
-
-**The $q$-connection morphism is forced.** Each structure satisfies
-
+**The scaling law forces the formula.** Suppose $q\,(\nabla_q - \Theta) = \nabla - \Theta$. Multiplying by $q^{-1}$ and using $q^{-1}q = 1$ gives $\nabla_q - \Theta = q^{-1}(\nabla - \Theta)$. Adding $\Theta$ back and collecting the two multiples of $\Theta$,
 $$
-  \nabla_q \;=\; q^{-1}\,\nabla + (1 - q^{-1})\,(\iota_\xi\nabla \mathbin{;} \theta_\nabla),
+  \nabla_q \;=\; q^{-1}\nabla - q^{-1}\Theta + \Theta \;=\; q^{-1}\nabla + (1 - q^{-1})\,\Theta .
 $$
 
-and the right-hand side is built only from data already shown to agree, using the $R_q$-module structure on hom-sets and composition. Reading the formula for the first structure forwards and for the second backwards gives $\nabla_q^{(1)} = \nabla_q^{(2)}$.
+**The formula satisfies the scaling law.** Conversely, if $\nabla_q = q^{-1}\nabla + (1 - q^{-1})\Theta$, then subtracting $\Theta$ leaves $\nabla_q - \Theta = q^{-1}(\nabla - \Theta)$, and multiplying by $q$ with $q q^{-1} = 1$ gives back $\nabla - \Theta$. So the scaling law and the formula are equivalent.
 
-**The remaining field.** The relation $q\,q^{-1} = 1$ is a proposition, not data, so any two witnesses of it are equal. Every component of the two structures now agrees, and the structures are equal. $\square$
+**Uniqueness.** If two morphisms both obey the scaling law for the same $(\nabla, \iota_\xi\nabla, \theta_\nabla, q)$, each equals $q^{-1}\nabla + (1 - q^{-1})\Theta$ by the first step, so they are equal. For two $q$-connections characterised by the scaling law on the same objects, with the same $\nabla$, $\iota_\xi\nabla$, $\theta_\nabla$, $q$ and $q^{-1}$, every data field then agrees, and the remaining fields, the relation $q\,q^{-1} = 1$ and the scaling law itself, are propositions, any two witnesses of which are equal. So the two $q$-connections coincide.
+
+**Agreement with the definition.** A categorical $q$-connection specifies $\nabla_q$ by the formula $q^{-1}\nabla + (1 - q^{-1})(\iota_\xi\nabla \mathbin{;} \theta_\nabla)$. By the second step, that morphism obeys the scaling law. The defining formula is therefore not an extra choice: it is the unique solution of an equation stated without inverses. $\square$

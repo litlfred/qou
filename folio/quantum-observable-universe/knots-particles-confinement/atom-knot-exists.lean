@@ -39,13 +39,17 @@ end QOU.BraidKnot
    `Algebra.TensorProduct.lift`; it is well defined because the first block commutes with
    the shifted remaining blocks (far commutation, `heckeShift_commute`).
 3. `atomBraid`: the product of the `Z` proton blocks, the `N` neutron blocks and the
-   connector crossings `σ_{3k+2}^{χ}` between adjacent blocks `k`, `k+1`.
+   connector crossings `σ_{3k+2}^{ε k}` between adjacent blocks `k`, `k+1`, with an
+   arbitrary exponent `ε k` for each crossing; the crossing table of `def:atomic-braid`
+   (one sign per pair of nucleon types) is the instance `typeTable Z χ`.
 4. `atom_knot_exists`: the braid exists on `3(Z + N)` strands, splits as
    proton part · neutron part · connector, and its image in `H_{3(Z+N)}(q)` is the
    block-diagonal image of `T_p^{⊗Z} ⊗ T_n^{⊗N}` times the connector image.
 -/
 
 namespace QOU.BraidKnot.AtomKnotExists
+
+noncomputable section
 
 open QOU.MathlibExt.Braid QOU.SchurWeyl
 
@@ -271,14 +275,20 @@ def neutronPart (M Z N : ℕ) (n : BraidGroup 2) : BraidGroup (3 * M + 2) :=
 def connector (M k : ℕ) (e : ℤ) : BraidGroup (3 * M + 2) :=
   if h : 3 * k + 2 < 3 * M + 2 then σ ⟨3 * k + 2, h⟩ ^ e else 1
 
-/-- Inter-nucleon connector `w_inter`: one crossing between each pair of adjacent blocks, with
-    exponent `χ (type k) (type (k+1))` read from the crossing table (`pp ↦ 1`, `nn ↦ -1`, …). -/
-def interPart (M Z : ℕ) (χ : Bool → Bool → ℤ) : BraidGroup (3 * M + 2) :=
-  ((List.range M).map fun k => connector M k (χ (isProton Z k) (isProton Z (k + 1)))).prod
+/-- Inter-nucleon connector `w_inter`: one crossing between each pair of adjacent blocks, the
+    crossing between blocks `k` and `k+1` carrying its own exponent `ε k`. -/
+def interPart (M : ℕ) (ε : ℕ → ℤ) : BraidGroup (3 * M + 2) :=
+  ((List.range M).map fun k => connector M k (ε k)).prod
+
+/-- The crossing-table signs of `def:atomic-braid`: the crossing between blocks `k` and `k+1`
+    gets the exponent `χ (type k) (type (k+1))` (`pp ↦ 1`, `nn ↦ -1`, …). One instance of the
+    per-crossing exponents `ε` of `interPart`. -/
+def typeTable (Z : ℕ) (χ : Bool → Bool → ℤ) : ℕ → ℤ :=
+  fun k => χ (isProton Z k) (isProton Z (k + 1))
 
 /-- **The atom braid of type `(Z, N)`**: proton part · neutron part · connector. -/
-def atomBraid (M Z N : ℕ) (p n : BraidGroup 2) (χ : Bool → Bool → ℤ) : BraidGroup (3 * M + 2) :=
-  protonPart M Z p * neutronPart M Z N n * interPart M Z χ
+def atomBraid (M Z N : ℕ) (p n : BraidGroup 2) (ε : ℕ → ℤ) : BraidGroup (3 * M + 2) :=
+  protonPart M Z p * neutronPart M Z N n * interPart M ε
 
 /-- The intra-nucleon blocks taken together, block `k` carrying `p` or `n` by type. -/
 theorem protonPart_mul_neutronPart (M Z N : ℕ) (p n : BraidGroup 2) :
@@ -362,7 +372,7 @@ theorem heckeImage_blockBraid (M k : ℕ) (hk : k ≤ M) (x : BraidGroup 2) :
 /-- **`prop:atom-knot-exists`.** For every `(Z, N)` with `Z + N = M + 1` (so `Z + N ≥ 1`), every
     choice of three-strand proton and neutron braids `p, n` (the narrative takes both to be the
     Borromean braid `𝓑₃`, `borromean`, which differ only in strand weights) and every
-    connector crossing table `χ`, the atom braid `β = w_{q^Z} · w_{q̄^N} · w_inter` exists in the
+    choice `ε` of exponents for the connector crossings (one per crossing), the atom braid `β = w_{q^Z} · w_{q̄^N} · w_inter` exists in the
     braid group on `3(Z + N)` strands, and its image in `H_{3(Z+N)}(q)` (`q` invertible) is
 
         T_β = blockEmbed (T_p ⊗ ⋯ ⊗ T_p ⊗ T_n ⊗ ⋯ ⊗ T_n) · T_{w_inter},
@@ -370,15 +380,15 @@ theorem heckeImage_blockBraid (M k : ℕ) (hk : k ≤ M) (x : BraidGroup 2) :
     the block-diagonal image of the disconnected tensor product `T_p^{⊗Z} ⊗ T_n^{⊗N}` times the
     connector. The atom-knot is the Markov closure of `β`. -/
 theorem atom_knot_exists (M Z N : ℕ) (hZN : Z + N = M + 1) (p n : BraidGroup 2)
-    (χ : Bool → Bool → ℤ) :
+    (ε : ℕ → ℤ) :
     ∃ β : BraidGroup (3 * M + 2),
       strandCount (3 * M + 2) = 3 * (Z + N) ∧
-      β = protonPart M Z p * neutronPart M Z N n * interPart M Z χ ∧
+      β = protonPart M Z p * neutronPart M Z N n * interPart M ε ∧
       heckeImage K q qi hqi (3 * M + 2) β =
         blockEmbed K q qi M (pureTensor K q qi M fun k =>
             heckeImage K q qi hqi 2 (if isProton Z k then p else n)) *
-          heckeImage K q qi hqi (3 * M + 2) (interPart M Z χ) := by
-  refine ⟨atomBraid M Z N p n χ, by simp [strandCount]; omega, rfl, ?_⟩
+          heckeImage K q qi hqi (3 * M + 2) (interPart M ε) := by
+  refine ⟨atomBraid M Z N p n ε, by simp [strandCount]; omega, rfl, ?_⟩
   rw [blockEmbed_pureTensor, atomBraid, heckeImage_mul, protonPart_mul_neutronPart,
     heckeImage_list_prod, List.map_map, hZN]
   congr 1
@@ -391,20 +401,24 @@ theorem atom_knot_exists (M Z N : ℕ) (hZN : Z + N = M + 1) (p n : BraidGroup 2
 
 /-- **`prop:atom-knot-exists`, as stated**: for every `(Z, N)` with `Z + N ≥ 1`, the atom-knot of
     type `(Z, N)` built from Borromean baryons exists as a braid on `3(Z + N)` strands with the
-    block decomposition above. -/
-theorem atom_knot_exists_borromean (Z N : ℕ) (hZN : 1 ≤ Z + N) (χ : Bool → Bool → ℤ) :
+    block decomposition above, for every choice `ε` of exponents of the connector crossings
+    (`ε k` on the crossing between blocks `k` and `k+1`; the crossing table of
+    `def:atomic-braid` is the instance `typeTable Z χ`). -/
+theorem atom_knot_exists_borromean (Z N : ℕ) (hZN : 1 ≤ Z + N) (ε : ℕ → ℤ) :
     ∃ M : ℕ, Z + N = M + 1 ∧ ∃ β : BraidGroup (3 * M + 2),
       strandCount (3 * M + 2) = 3 * (Z + N) ∧
-      β = protonPart M Z borromean * neutronPart M Z N borromean * interPart M Z χ ∧
+      β = protonPart M Z borromean * neutronPart M Z N borromean * interPart M ε ∧
       heckeImage K q qi hqi (3 * M + 2) β =
         blockEmbed K q qi M (pureTensor K q qi M fun _ =>
             heckeImage K q qi hqi 2 borromean) *
-          heckeImage K q qi hqi (3 * M + 2) (interPart M Z χ) := by
+          heckeImage K q qi hqi (3 * M + 2) (interPart M ε) := by
   obtain ⟨M, hM⟩ : ∃ M, Z + N = M + 1 := ⟨Z + N - 1, by omega⟩
-  obtain ⟨β, h1, h2, h3⟩ := atom_knot_exists K q qi hqi M Z N hM borromean borromean χ
+  obtain ⟨β, h1, h2, h3⟩ := atom_knot_exists K q qi hqi M Z N hM borromean borromean ε
   refine ⟨M, hM, β, h1, h2, ?_⟩
   simpa using h3
 
 end HeckeImage
+
+end
 
 end QOU.BraidKnot.AtomKnotExists

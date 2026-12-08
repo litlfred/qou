@@ -20,8 +20,26 @@
         "severity": "major",
         "evidence": "Item 1 concludes 'Hence V satisfies the photon-pair cubic' in H_3(q) (photon-pair-cubic.md:3) and asserts 'On the two one-dimensional blocks V = 1'. Lean photon-pair-cubic.lean:50-53 proves tr/det/quadratic/cubic only for the explicit 2×2 matrices 'V q' (PhotonPairPolygon.lean:155-166, s0 = !![q,1;0,-q⁻¹], s1 = !![-q⁻¹,0;1,q]); docstring :19-21 'Not formalised here: that V acts by 1 on the two one-dimensional blocks, and the passage from the blocks to H₃(q) itself'. So item 1 is formalised as a special case (one block). Items 2 (pow_eq_coeff), 3 (pow_mul_pow_mul_pow_expand, 27 terms) and 4 (V_trace_rec, V_trace_chebyshev with 2t = -(1+h²), ring-first, no fraction) are faithful and substantive. Narrative proof is explanatory.",
         "notes": "Smallest fix: add the trivial 1-dim-block lemma (σ0 = σ1 = c scalar ⇒ c·c⁻¹ = 1 satisfies the cubic) and state the cubic in a Hecke-algebra model (e.g. on the product of the three blocks, or on QOU's H_3 if one exists); otherwise narrow item 1 to 'on each block V satisfies the cubic', with the passage to H_3(q) as a cited remark [geckpfeiffer2000]."
+      },
+      {
+        "field_hash": {
+          "md": "08bf560984b3",
+          "ts": "840aa53e75f2",
+          "lean": "96d0a4a0c022",
+          "lean_statement": "224220ed6bcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:50.637Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "photon_pair_cubic (photon-pair-cubic.lean:140-179) states item 1 on V_(2,1) (tr=-(1+h^2), det=1, quadratic, cubic), on scalar blocks and on product K x K x M2(K) with Hecke relations (bs_quad, bs_braid, bs1_mul_bs1inv, bV_eq=(1,1,V), bV_cubic); item 2 pow_eq_coeff with central x via algebraMap and photonPairCoeff = def:photon-pair-transfer recurrence; item 3 27-word expansion; item 4 trace recurrence and Chebyshev form with 2t=-(1+h^2) (fraction-free). V = sigma0 sigma1^-1 per photon ruling. Passage product->H3(q) is a cited remark outside the statement. Proof opens with mechanism (cubic = product of block minimal polynomials).",
+        "notes": "Minor: 'coefficients in Z[h^2]' in the closing sentence is not stated formally (follows from the integer recurrence); scalar_block_cubic repeats its hypothesis but bV_cubic carries the substance."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:14.430Z"
+  "updated_at": "2026-12-08T00:38:50.637Z"
 }

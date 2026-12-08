@@ -15,7 +15,7 @@ export default remark({
   ],
   uses: [
     "prop:q-exponential-unique",
-    "prop:q-dilogarithm-unique",
+    "conj:q-dilogarithm-unique",
     "conj:categorical-fourier-exists",
     "conj:vertex-is-exceptional-divisor",
     "prop:thurston-volume-additivity",

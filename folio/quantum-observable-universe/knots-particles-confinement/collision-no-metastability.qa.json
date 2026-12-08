@@ -20,8 +20,45 @@
         "severity": "major",
         "evidence": "First paragraph matches collision-no-metastability.lean:24-31 (allowed_iff_of_bottom, metastable_iff_global_min; IsBottom = ∀ x, Reach (h x) x z; symmetric moves from def:collision-transition). But the italic statement's second paragraph (collision-no-metastability.md:3) asserts 'The hypothesis holds when the height is the crossing count and moves lower or raise one power' and concludes 'the only metastable confined state is the ground state'; Lean header l.13-14: 'is an instance of the hypothesis, not part of this theorem' (ts: not formalised, bean qou-4b23).",
         "notes": "Move the second paragraph out of the italic statement into a remark marked unformalised (bean qou-4b23), or prove IsBottom for the crossing-count height on braid words and conjoin it."
+      },
+      {
+        "field_hash": {
+          "md": "03d6acfa291f",
+          "ts": "c04b5d6d2852",
+          "lean": "3322a3a4f990",
+          "lean_statement": "ae84e41a87ec"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:53.993Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "severity": "major",
+        "evidence": "Paragraph 1 and the crossing-count bottom now match collision-no-metastability.lean:101-127 (allowed_iff_of_bottom, metastable_iff_global_min, (iii) contrapositive, crossCount_isBottom proved by strong induction). Residual: the italic statement collision-no-metastability.md:3 says 'every collision gap is just the height difference of its endpoints'. gap is in ℕ (CollisionBarrier.lean:129, Nat.find), so when ht(b) < ht(a) the gap is 0, not the (negative) height difference: the sentence is false as written, and no conjunct of collision_no_metastability states any formula for gap.",
+        "notes": "Smallest fix: reword to 'a collision transition at energy E exists exactly when ht(b) ≤ ht(a) + E, so gap(a,b) = max(0, ht(b) - ht(a))' and add one conjunct to (iv), e.g. gap a b hc = crossCount b - crossCount a (ℕ truncated subtraction), from allowed_iff_gap_le + allowed_iff_of_bottom; or drop the gap clause."
+      },
+      {
+        "field_hash": {
+          "md": "8a4744af8b26",
+          "ts": "7af09be0da55",
+          "lean": "344655f8c1f7",
+          "lean_statement": "795d8f39e13d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:51:05.595Z",
+        "reviewed_sha": "81bd5a45b1a084ee323b60033bdc69bd0363976a",
+        "evidence": "Statement para 1 = collision-no-metastability.lean:104-111 conjunct (i): allowed_iff_of_bottom ('Allowed ... E a b ↔ h b ≤ h a + E'), gap_eq_of_bottom ('gap a b hc = h b - h a', truncated ℕ = max(0, ht b - ht a), fixing R4's fail), metastable_iff_global_min; symmetric moves come from def:collision-transition. Para 2: (iv) :118-126 crossCount = Σ|x_i| on ι→ℤ, powAdj one power ±1, crossCount_isBottom proved by strong induction (:60-82), same three conclusions; 'Conversely' = (iii) :113-116. Metastable def (CollisionBarrier.lean:163) matches def:collision-transition. No sorry/axiom; lean-verify-siblings pass. Narrative proof explains the drain-to-bottom/reverse mechanism.",
+        "notes": "Final 'cannot be the crossing count' sentence is (iii)+(iv) combined, not one conjunct; acceptable."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:45:51.742Z"
+  "updated_at": "2026-12-08T00:51:05.595Z"
 }
