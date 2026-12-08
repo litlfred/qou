@@ -9,7 +9,7 @@ tags:
     - lean
     - cache
 created_at: 2026-12-07T21:15:00Z
-updated_at: 2026-12-08T00:20:00Z
+updated_at: 2026-12-08T02:55:00Z
 parent: qou-8h7w
 ---
 
@@ -32,3 +32,7 @@ Running: `scripts/lean-direct-cone.sh --all -k -j4` on main 81793729054 (7,078 m
 ## 2026-12-08T00:20Z progress
 
 The build hit this session's 2-hour background limit at 2,791 of 7,078 modules (29 errors, 74 blocked on them). Everything built so far stays on disk, and a rerun of the same command resumes from there. Next: publish what is built as a partial refresh, then resume. ETA and failure deadline unchanged (05:30Z / 07:30Z).
+
+## 2026-12-08T02:55Z partial publish
+
+Piece 2 ended at 4,588 of 7,078. **Published**: `cat/folio-assistant-sci/lake-cache/qou-v4-24-0-lean-direct-refresh` is now at 2790eb4 (6,644 stamped oleans from main 81793729054, 2.6 GB in 28 parts). Restore it with `scripts/lean-restore-refresh-oleans.sh --force`; lean-direct-cone decides per module from the .srcsha stamps what is still stale. Publisher: `scripts/lean-publish-refresh-oleans.sh` (PR #13148). Piece 3 is running. New ETA for the full build: about 06:00Z; failure deadline 08:00Z.
