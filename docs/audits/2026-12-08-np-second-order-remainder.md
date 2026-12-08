@@ -69,3 +69,34 @@ Probe and output: `probe_lq_shunt.py`, `result_lq_shunt.json` (sympy exact; A4 c
 **The shunts do not supply the remainder.** Inside the tower the shunt moves the cell by 0.01 % (S1). As an overall factor only `1 + m₁²` comes near (−0.26 %, already scored on 2026-12-07), and it has no derivation as a factor on the n–p cell. That A5's `L_q² = h²` equals the sl₃ fundamental shunt (S3) was noticed after A5's value was known, and the order-counting argument above applies to it unchanged.
 
 **Where this leaves the remainder.** With the tower placed and `L_q` either the wired fibre reading or excluded, the −1.33 % is not in the tower's length, its placement, the nucleon count, the electromagnetic part, or the shunts. What is left at second order are the two remaining pieces of the cell, `t/3` (the plain trace on `V³` over the classical count) and `[2]/2` (from the electron count over the rewrite class mass), and the tower's amplitude reading (every level populated with unit weight, `qou-y3bm`). Those are the next places to derive from.
+
+## Part 3: the second-order budget, and the tower placement as a theorem (owner 00:35Z *"Derive what you can"*)
+
+Preregistration: `PREREGISTRATION-budget.md`, commit `07cc2926e`. Probe `probe_budget.py`, output `result_budget.json`. Lean `QOU/Nuclear/NPSecondOrderBudget.lean` (lean-direct exit 0, no sorry, axioms ⊆ {propext, Classical.choice, Quot.sound}).
+
+| id | result |
+|---|---|
+| B1 | **Holds, exactly.** `t = 3 − (q − q⁻¹)⁴·[3]`, i.e. `q⁶(t − 3) = −(q² − 1)⁴(q⁴ + q² + 1)` (Lean `negP_eq`, `trace_eq`). The nucleon trace over 3 is fourth order: `ln(t/3) = −16ℓ⁴ + O(ℓ⁶)`, `ℓ = ln q`. |
+| B2 | **Holds.** `ln((m_n − m_p)/2m_e) = 2ℓ + (3/2)ℓ² − ℓ³ − 15ℓ⁴ + …`. The `3/2` is exactly `1/2` from `[2]/2` (the K2 count over `z_D = q²/[2]`) plus `1` from the tower. |
+| B3 | Diagnostic only: as a pure `exp(Δc·ℓ²)`, the remainder needs `Δc = 1.2328`, so the data's second-order coefficient is about `2.733` against the model's `3/2`. No candidate is drawn from this. |
+| B4 | **Proved** (Lean `dressed_unit_weight`, `dressed_free`, `split_one_tower`, `ratio_cancels_if_unit_dressed`): in the jet-tower form with unit level weight, a bound mass is `T·m⁽⁰⁾`, a free mass is `m⁽⁰⁾`, a bound difference carries `T` once, and a dressed unit would cancel it. That the electron is "free" (`Δ⁽ⁿ⁾ = 0`) is the reading of `prop:jet-tower-convergence`, stated in the file and not proved. |
+
+**What it says.** The second order of the cell is fully accounted for by two pieces: the count ratio `[2]/2` (`ℓ²/2`) and the tower (`ℓ²`). The nucleon trace cannot hold the remainder; it starts at fourth order. So the missing `≈ 1.23 ℓ²` must come from a piece not yet in the cell, or from the count or the tower having a different second-order coefficient than the readings ruled so far.
+
+## Part 4: vertex operators and the associator (owner 00:37Z *"Check vertex operators and associator"*)
+
+Preregistration: `PREREGISTRATION-vertex-associator.md`, commit `f8a176043`. Probe `probe_vertex.py`, output `result_vertex.json`. Inputs: the braided charge insertion of PR #13044 (`BraidedChargeInsertion.lean`).
+
+| id | result |
+|---|---|
+| V1 | **Holds.** Needed `+0.03374 m_e`. Single braided forms at q₀: `+6.1·10⁻⁴`, `−9.2·10⁻⁴`, `+7.5·10⁻⁴`, `−1.14·10⁻³ m_e` (30× to 56× short); the bar-symmetric average `−1.8·10⁻⁴ m_e` (192× short). |
+| V2 | **Holds.** The singles are `O((q−1)³)`, the average `O((q−1)⁴)`; the remainder is `O((q−1)²)`. No coefficient can fix the order. |
+| V3 | EM insertions; the literature sign of the EM part is negative, the remainder positive. |
+| A1 | **Proved** (Lean `trace_twist_invariant`): `tr(J X J⁻¹) = tr X`. |
+| A2 | **Reading.** The cell is built from strict Jimbo `R`-matrices. By Drinfeld–Kohno the KZ category with associator `Φ_KZ = 1 + O(ħ²)` is equivalent to it through a weight-zero twist `J`, which preserves the nucleon weight spaces. Every piece of the cell (the plain trace `t` on a weight space, `[2]`, the tower) is a trace or a scalar, so it is the same in both gauges. The associator's second-order term, though of the right order, contributes zero. |
+
+**What it says.** Neither source supplies the remainder: the charge vertex is the wrong order (and sign), and the associator is gauge-trivial on traces. A nonzero associator effect would need a mass functional that is **not** a trace on a twist-invariant subspace, and none of the ruled functionals is of that kind.
+
+## Status after parts 1–4
+
+The −1.33 % is **not** in: the nucleon count or trace (fourth order, B1), the electromagnetic part or the charge vertex (sign, order), the tower's length `L_q`, placement or shunts (parts 1–2), or the associator (gauge-trivial). The cell's second order is exactly `3/2` from two derived pieces. The data asks for about `2.73`. The remainder is therefore a second-order piece that the cell does not contain yet; no candidate in the corpus supplies it.
