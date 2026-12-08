@@ -330,7 +330,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/b2802eee53a5969cdb9bbeb60ccfd42dba709a47}{\texttt{b2802eee5}})}
+\date{2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/7b3b3c30d684204a0b34895d40a5f487c9518911}{\texttt{7b3b3c30d}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -349,7 +349,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/b2802eee53a5969cdb9bbeb60ccfd42dba709a47}{\texttt{b2802eee5}})}
+{\large 2026-12-08 (commit \href{https://github.com/litlfred/qou/commit/7b3b3c30d684204a0b34895d40a5f487c9518911}{\texttt{7b3b3c30d}})}
 \end{center}
 
 \vspace{0.8em}
@@ -29224,7 +29224,7 @@ The two candidates therefore agree at $v = 1$ and separate only at the order of 
 
 \begin{proposition}[{Bar-parity energy decomposition: retained ($\cosh$) $\oplus$ emitted ($\sinh$, the $\mathfrak{D}$ channel)}]
   \label{prop:frakD-energy-decomposition}
-  \blockannot[compiled]{prop:frakD-energy-decomposition}{QOU.MassTheory.FrakD.even_add_odd}{quantum-observable-universe/mass-theory/frakD-energy-decomposition.md}
+  \blockannot[compiled]{prop:frakD-energy-decomposition}{QOU.MassTheory.FrakD.bar_parity_decomposition}{quantum-observable-universe/mass-theory/frakD-energy-decomposition.md}
   \uses{prop:deuteron-fusion-frame}
 \emph{Let $\sigma$ be the \refterm{bar-involution}{bar involution} (the \refterm{aether} $q \mapsto q^{-1}$, an
 order-2 ring endomorphism) on a field $F$ of characteristic $\neq 2$. Every
@@ -29238,6 +29238,18 @@ E \;=\; \underbrace{\tfrac{1}{2}(E + \sigma E)}_{\text{retained } (\cosh)}
 \emph{with the retained part bar-even ($\sigma$-fixed) and the emitted part
 bar-odd ($\sigma$-negated). The emitted (bar-odd, $\sinh$) channel is the
 bar-skew sector $P_{\mathrm{skew}}$; it vanishes iff $E$ is purely retained.}
+
+\emph{Proof.} The decomposition is the eigenspace splitting of an operator whose square is
+the identity. Since $\sigma$ is a ring endomorphism it fixes $2$, and so it fixes $\tfrac12$: the
+inverse of a fixed unit is fixed. Adding the two parts gives
+$\tfrac12(E+\allowbreak{}\sigma E) +\allowbreak{} \tfrac12(E-\allowbreak{}\sigma E) =\allowbreak{} \tfrac12\cdot 2E =\allowbreak{} E$, so $E$ is recovered.
+Applying $\sigma$ to the retained part and using $\sigma^2 = \mathrm{id}$ swaps $E$ and
+$\sigma E$ inside the sum, which leaves $\tfrac12(E+\sigma E)$ unchanged; the same swap
+inside the difference changes its sign, so the emitted part is negated. Finally,
+$\tfrac12(E-\sigma E) = 0$ holds exactly when $E - \sigma E = 0$, because multiplying by the
+unit $2$ undoes the halving; that is, the emitted part vanishes iff $\sigma E = E$. Only the
+invertibility of $2$ is used, so the argument works over any commutative ring in which $2$ is
+a unit, and in particular over any field of characteristic $\neq 2$. $\square$
 
 \paragraph{The bar-skew reinterpretation of $E_{\text{unit}}$}
 
@@ -35762,7 +35774,7 @@ Together the two legs identify both factors of $\Delta_\lambda =\allowbreak{} (-
 
 \phantomsection\label{rem:springer-fibre-convention-scope}\begin{proposition}[{For $2 \leq n \leq 9$ the Habiro tail $D(n)$ is a cyclotomic product exactly for $n \leq 5$}]
   \label{prop:habiro-tail-cyclotomic-iff-n-le-5}
-  \blockannot[drafted]{prop:habiro-tail-cyclotomic-iff-n-le-5}{}{quantum-observable-universe/mass-theory/habiro-tail-cyclotomic-iff-n-le-5.md}
+  \blockannot[compiled]{prop:habiro-tail-cyclotomic-iff-n-le-5}{QOU.Mass.CyclotomicBoundaryCertified.habiro_tail_cyclotomic_iff_n_le_5}{quantum-observable-universe/mass-theory/habiro-tail-cyclotomic-iff-n-le-5.md}
 \textbf{Proposition (computer-assisted).} \emph{Let $S(n) =\allowbreak{} \sum_{\lambda \vdash n}\dim_q(\lambda)$ with
 balanced quantum integers, and $D(n) =\allowbreak{} S(n) -\allowbreak{} S(n-\allowbreak{}1) -\allowbreak{} [n-\allowbreak{}1]_q\,S(n-\allowbreak{}2)$. For $2 \le n \le 9$,
 $D(n)$ is of the form $c\,q^j\prod_i\Phi_{k_i}(q)$ with $c \in \mathbb Z$ if and only if $n \le 5$.}
@@ -47452,7 +47464,7 @@ automorphism $\sigma \mapsto -q\,\sigma^{-1}$).
 
 \phantomsection\label{rem:borromean-h4-categorical-derivation-context}\begin{proposition}[{Precision-ladder coefficients are Habiro integer evaluations}]
   \label{prop:habiro-precision-ladder-equivalence}
-  \blockannot[compiled]{prop:habiro-precision-ladder-equivalence}{QOU.BraidKnot.habiro_integral}{quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.md}
+  \blockannot[compiled]{prop:habiro-precision-ladder-equivalence}{QOU.BraidKnot.habiro_expansion_atomic}{quantum-observable-universe/mass-theory/habiro-precision-ladder-equivalence.md}
   \uses{thm:jones-markov-trace}
 \emph{For a braid word $T_w$ write $u = q^{1/2}$ and
 $\mathrm{tr}_M(T_w, q) =\allowbreak{} p_w(u)/d_w(u)$ in lowest terms, with
@@ -47666,7 +47678,7 @@ This section establishes the depth-3 cyclotomic identities of the mass tower: th
 
 \begin{proposition}[{Trilogarithm imaginary part at $\zeta_5$: Tate-rational closed form $4\pi^3/125$ via Kummer reflection (50-dps verified)}]
   \label{prop:bring-trilog-imaginary-tate-rational}
-  \blockannot[compiled]{prop:bring-trilog-imaginary-tate-rational}{QOU.BraidKnot.BringTrilogImaginaryTateRational.im_li3_zeta5_closed_form}{quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational.md}
+  \blockannot[compiled]{prop:bring-trilog-imaginary-tate-rational}{QOU.BraidKnot.BringTrilogImaginaryTateRational.im_li3_zeta5_hasSum}{quantum-observable-universe/mass-theory/bring-trilog-imaginary-tate-rational.md}
 \emph{The imaginary part of the Bring trilog at $\zeta_5$ evaluates as:}
 
 \[
@@ -47677,9 +47689,9 @@ This section establishes the depth-3 cyclotomic identities of the mass tower: th
   \frac{4 \pi^3}{125}.
 \]
 
-\emph{Because $i\,\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) =\allowbreak{} 4\pi^3 i/125 =\allowbreak{} -(2\pi i)^3/250$ lies in $(2\pi i)^3 \cdot \mathbb{Q}$, it is Tate-rational. It projects to zero under the Beilinson regulator quotient $\mathcal{P}_3 \to\allowbreak{} \mathcal{P}_3 / \mathrm{Tate}$.}
+\emph{Because $i\,\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) =\allowbreak{} 4\pi^3 i/125 =\allowbreak{} -(2\pi i)^3/250$ lies in $(2\pi i)^3 \cdot \mathbb{Q}$, it is Tate-rational.}
 
-This proposition halves the depth-3 unproved surface. The imaginary part resolves to a known rational multiple of $\pi^3$. The Borel-predicted 2-dimensional regulator image is generated entirely by the real parts $\mathrm{Cl}_3(2\pi/5)$ and $\mathrm{Cl}_3(4\pi/5)$. The real part $\mathrm{Cl}_3(2\pi/5)$ stands alone as the genuinely new depth-3 period.
+Being Tate-rational, it projects to zero under the Beilinson regulator quotient $\mathcal{P}_3 \to\allowbreak{} \mathcal{P}_3 / \mathrm{Tate}$, which kills the Tate line by construction. This proposition halves the depth-3 unproved surface. The imaginary part resolves to a known rational multiple of $\pi^3$. The Borel-predicted 2-dimensional regulator image is generated entirely by the real parts $\mathrm{Cl}_3(2\pi/5)$ and $\mathrm{Cl}_3(4\pi/5)$. The real part $\mathrm{Cl}_3(2\pi/5)$ stands alone as the genuinely new depth-3 period.
 \end{proposition}
 
 \begin{proof}[{Proof of Trilogarithm imaginary part at $\zeta_5$: Tate-rational closed form $4\pi^3/125$ via Kummer reflection (50-dps verified)}]
@@ -47731,6 +47743,8 @@ Compute:
 \emph{Combine.} $2 i\,S_3(2\pi/5) = 8 i \pi^3 / 125$, so
 $S_3(2\pi/5) = 4 \pi^3 / 125$.
 
+\textbf{Second route, by the sine series.} The same value follows from the series itself. For $0 \le \theta \le 2\pi$ the sine series $\sum_{m \ge 1} \sin(m\theta)/m^3$ is the Fourier series of the cubic $(\theta^3 -\allowbreak{} 3\pi\theta^2 +\allowbreak{} 2\pi^2\theta)/12$, a rescaled Bernoulli polynomial $B_3$. At $\theta = 2\pi/5$ the three terms are $\tfrac{8}{125}\pi^3$, $-\tfrac{12}{25}\pi^3$ and $\tfrac45\pi^3$, which sum to $\tfrac{48}{125}\pi^3$; dividing by $12$ gives $4\pi^3/125$. This is the $n = 5$ case of the \hyperref[prop:cyclotomic-trilog-imaginary-closed-form]{closed form at every root of unity}, and it is the route the formal proof takes.
+
 \emph{Tate-rationality.} Since $(2\pi i)^3 = -8 \pi^3 i$,
 
 \[
@@ -47740,7 +47754,7 @@ $S_3(2\pi/5) = 4 \pi^3 / 125$.
 
 \begin{proposition}[{Cl$_3$(2$\pi$/5) + Cl$_3$(4$\pi$/5) = $-$(12/25)$\zeta$(3) — depth-3 reduces to a 1-dim antisymmetric generator}]
   \label{prop:cl3-zeta5-orbit-sum-identity}
-  \blockannot[compiled]{prop:cl3-zeta5-orbit-sum-identity}{QOU.BraidKnot.Cl3Zeta5OrbitSum.orbit_sum_identity}{quantum-observable-universe/mass-theory/cl3-zeta5-orbit-sum-identity.md}
+  \blockannot[compiled]{prop:cl3-zeta5-orbit-sum-identity}{QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal.cl3_zeta5_half_orbit}{quantum-observable-universe/mass-theory/cl3-zeta5-orbit-sum-identity.md}
   \uses{prop:bring-trilog-imaginary-tate-rational}
 \emph{The real-part orbit sum evaluates explicitly:}
 
