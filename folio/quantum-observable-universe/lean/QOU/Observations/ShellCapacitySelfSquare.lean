@@ -15,11 +15,11 @@ Formalises the **capacity** leg of the electron-shell program: principal shell
 At `q = 1` the angular `q`-dimension `[2ℓ+1]_q` degenerates to the classical
 sub-shell multiplicity `2ℓ+1`, so the categorical self-square reduces to the
 elementary identity `∑_{ℓ<n} (2ℓ+1) = n²` (sum of the first `n` odd numbers),
-doubled by the spin factor `2`.  The full `q`-deformed self-square
-(`[n]_q = U_{n-1}((q+q⁻¹)/2)`, the bar-even Chebyshev evaluation) is verified
-symbolically in `computations/shell_capacity_chebyshev_bridge.py`; the present
-file proves, sorry-free, the `q = 1` integer specialisation on which the
-periodic-table shell capacities `[2, 8, 18, 32]` rest.
+doubled by the spin factor `2`.  The file also proves the full `q`-deformed
+self-square in denominator-free form over any commutative ring
+(`qIntCleared_self_square`, bundled in `shell_capacity_q_self_square`), of which
+the `q = 1` integer specialisation, on which the periodic-table shell capacities
+`[2, 8, 18, 32]` rest, is the value at `x = 1`.
 
 **No second `SU(2)`.** The `SO(4) = SU(2) × SU(2)` `(j,j)` "doubling" is here the
 self-fusion `V ⊗ V` of *one* angular object — the second factor a copy of the

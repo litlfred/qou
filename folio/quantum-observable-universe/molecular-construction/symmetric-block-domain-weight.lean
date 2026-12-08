@@ -32,7 +32,7 @@ theorem symmetric_block_domain_weight (q : R) (w : List ι) :
     (w.map (fun _ => q)).prod = q ^ w.length := by
   induction w with
   | nil => simp
-  | cons _ xs ih => simp [ih, pow_succ, mul_comm]
+  | cons _ xs ih => simp [pow_succ, mul_comm]
 
 /-- **Lone/bond ratio `= q²`.** The lone pair `e⁻ = σ₀σ₁σ₀` (length 3) has
 weight `q³`, the `σ`-bond (length 1) has weight `q`, so the lone-pair weight is
@@ -72,10 +72,12 @@ theorem symmetric_block_hecke_relations {R : Type*} [CommRing R] (q : Rˣ) :
 the scalar map `σᵢ ↦ q` respects the Hecke relations, a positive word of length `ℓ` acts
 by `q ^ ℓ`, and the lone-pair weight `q³` is `q²` times the bond weight `q`. -/
 theorem symmetric_block_domain_weight_hecke {R : Type*} [CommRing R] (q : Rˣ) :
-    ((q : R) * q = ((q : R) - ((q⁻¹ : Rˣ) : R)) * q + 1)
+    (((q : R) * q = ((q : R) - ((q⁻¹ : Rˣ) : R)) * q + 1)
+        ∧ ((q : R) * q * q = (q : R) * q * q)
+        ∧ ((q : R) * q = (q : R) * q))
       ∧ (∀ {ι : Type} (w : List ι), (w.map (fun _ => (q : R))).prod = (q : R) ^ w.length)
       ∧ (q : R) ^ 3 = (q : R) ^ 2 * q :=
-  ⟨(symmetric_block_hecke_relations q).1, fun w => symmetric_block_domain_weight _ w,
+  ⟨symmetric_block_hecke_relations q, fun w => symmetric_block_domain_weight _ w,
     lone_bond_ratio_q_squared _⟩
 
 end QOU.Molecular

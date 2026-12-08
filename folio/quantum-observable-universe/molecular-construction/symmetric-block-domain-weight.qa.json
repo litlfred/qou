@@ -1300,6 +1300,25 @@
         "severity": "minor",
         "evidence": "Re-review of the current .md. Lean proves the list-product law (w.map (fun _ => q)).prod = q^length over any CommMonoid and q^3 = q^2*q. Proof step 1 (sigma_i -> q respects the braid, far-commutation and quadratic Hecke relations, so the symmetric block is a representation) is not in Lean, so the Lean does not show the weight is a Hecke eigenvalue. The Lean docstring also quotes measured hydride angles (109.47/106.88/104.72 deg).",
         "notes": "Fix proposed (owner card): add a short Lean lemma that q satisfies the quadratic relation (q*q = (q - q^-1)*q + 1 for a unit q) and that the scalar map respects the braid relations, and drop the measured angles from the docstring."
+      },
+      {
+        "field_hash": {
+          "md": "97fb3371275e",
+          "ts": "11162eabbd09",
+          "lean": "ce1442777e1c",
+          "lean_statement": "e6f4d0e982da"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-13225",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:32:59.179Z",
+        "reviewed_sha": "4fa608d4d90519b66373202df916c1c77731a822",
+        "severity": "minor",
+        "evidence": "Lean QOU.Molecular.symmetric_block_domain_weight_hecke (molecular-construction/symmetric-block-domain-weight.lean:74-79) proves the quadratic Hecke relation for sigma->q (q a unit), (w.map (fun _ => q)).prod = q^length, and q^3 = q^2*q. The statement and proof claim the scalar map respects all Hecke relations (quadratic, braid, far commutation); the bundled lean.ref carries only the quadratic one; braid and far commutation are in symmetric_block_hecke_relations (lines 63-69, both rfl) but not in the bundle. Word weight is defined as the product of per-letter scalars, so multiplicativity of the representation is built in, not proved (acceptable given the statement takes sigma_i acting as q as the definition of the block). Narrative proof explains, not a Lean copy. q^2 = (q-q^-1)q+1 rechecked. lean-verify exit 0 sorry-free (one unused-simp-arg lint at :35); axioms propext, Quot.sound. No measured values in statement or proof (witness hydride-angle comparisons live in .ts computation only).",
+        "notes": "Bundle the full symmetric_block_hecke_relations q (all three relations) as the first conjunct of symmetric_block_domain_weight_hecke so the lean.ref covers every relation the proof checks; drop unused ih from simp at :35."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2528,6 +2547,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:43:15.302Z",
+  "updated_at": "2026-12-08T00:32:59.179Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
