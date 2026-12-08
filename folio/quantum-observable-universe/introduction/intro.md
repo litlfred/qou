@@ -105,15 +105,13 @@ the fact that a crossing in front is not a crossing behind, and the
 paper asks how much of the structure of particles that failure can
 carry.
 
-Heisenberg observed that science records not "nature in itself" but
-nature exposed to a chosen "method of questioning" \cite{heisenberg1958}.
-So the question is not what the universe *is* but what its processes
-*do*: how they compose and transform. Wigner called the effectiveness
-of mathematics in the natural sciences "unreasonable", an undeserved
-gift \cite{wigner1960}. This paper takes that unreasonableness not as
-a mystery to be explained but as a principle to be built in: it posits
-that the observable universe *is* the mathematical structure its own
-observations force.
+The question is therefore not what the universe *is* in isolation, but
+what its processes *do*: how they compose and transform. Wigner called
+the effectiveness of mathematics in the natural sciences "unreasonable",
+an undeserved gift \cite{wigner1960}. This paper takes that
+unreasonableness not as a mystery to be explained but as a principle to
+be built in: it posits that the observable universe *is* the
+mathematical structure its own observations force.
 
 The approach is relational, in the sense Leibniz set out in his
 correspondence with Clarke \cite{leibniz-clarke1717,earman1989}.
@@ -132,14 +130,40 @@ combine, rather than assumed in advance.
 
 Notice what has *not* happened yet: nothing has been counted. So far
 there is only a description of which processes exist and how they fit
-together. There are no numbers, no sizes, no distances, no
-probabilities. To get numbers we have to write the universe down, the
-way a lab notebook turns an experiment into a table. The paper calls
-that act **transcription**, and in the mathematics it is a *functor*,
-written $\tau$: a rule that turns every process into an ordinary
-linear map between lists of numbers, respecting how processes combine. It is the moment the story turns from
-intuition into a mathematical model, and every measurement and every
-quantity lives on the far side of it.
+together through the shared aether, with no numbers, no distances, and
+no probabilities. In particular, no ontological assumption can or should
+be made about the ultimate nature of reality or of the aether itself,
+whether continuous, discrete, or finite. In *Physics and Philosophy* \cite{heisenberg1958}, Heisenberg stated the
+boundary plainly:
+"What we observe is not nature itself, but nature exposed to our method of questioning."
+To get numbers, the categorical universe and its aether must be written
+down, the way a lab notebook turns an experiment into a table. This
+paper calls that observational interface **transcription**: a *functor*,
+written $\tau$, over a chosen method of counting, namely a
+commutative ring $R$ (a number system with addition, subtraction, and
+multiplication). The functor $\tau$ turns every process into an
+$R$-linear map between $R$-modules (lists of values in $R$) while
+respecting how processes combine. It is the moment the story turns from
+qualitative intuition into a mathematical model, and every measurement
+and every quantity lives on the far side of it.
+
+Because the counting ring $R$ belongs to the method of questioning
+rather than to nature itself, the model must hold simultaneously across
+every commutative ring $R$. That single framework covers real or complex
+numbers ($\mathbb{R}$, $\mathbb{C}$), exact polynomial and rational
+rings ($\mathbb{Z}[q, q^{-1}]$, $\mathbb{Q}(q)$), and finite rings such
+as fixed-width processor arithmetic ($\mathbb{Z}/2^k\mathbb{Z}$) or
+finite fields. Changing $R$ changes how observations are counted while
+leaving the categorical universe and its shared aether untouched.
+Increasing the precision of observation, by passing to finer counting
+rings and narrower rational brackets, is itself fundamental to how
+mathematics resolves structure. Monotonic refinement of precision is
+therefore built directly into $\tau$ rather than erased by assuming
+infinite precision from the start
+([aether transcription into counting rings](#thm:ontological-transcription-counting-ring)).
+None of time, distance, mass, or energy is assumed in advance as an
+infinitely resolved continuum: every observable enters through $\tau$
+over $R$ and sharpens coherently as precision increases.
 
 Once the universe is written down, the everyday observations come back
 as precise requirements. Strands can be turned back on themselves,
