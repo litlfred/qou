@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6kgu",
+  "dcterms:title": "Item 2: zero-mode moduli Vol substrate-derivation constraints (det′=2(1−g²) exact; Vol must be geometric, NOT e^π numerology)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:32:43Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6kgu--item-2-zero-mode-moduli-vol-substrate-derivation-c.md"
+  },
+  "dcterms:description": "## Disposition (2026-07-19, PR #4101) — REFRAMED by Item 1, standalone route walled by #4093\nItem 1 (cumulant→MeV cluster expansion, qou-4uk9) shows b₄=−ln det is a MANY-BODY\nCORRECTION in E_unit units, not the whole binding. So the moduli Vol/regulator is\ndownstream of E_unit and the pair-order sum — NOT a standalone determinant of B(⁴He).\n#4093 already walled the standalone-Vol back-out (no substrate-forced Vol; e^π is\nnumerology). Net: this item is not a separate open closure — it is subsumed under\n\"derive E_unit + the b₄ magnitude within the cluster framework\". Not re-attacking the\nstandalone Vol. Leave open as a pointer; real work is E_unit (provenance §2e) + b₄ (#4084).\n\n## E_unit attempt (2026-07-19, PR #4101) — DOCUMENTED WALL, no numerical attempt (anti-scan)\nAttempting E_unit resolves to the corpus's exhaustive §2f–§2i record: the exchange sector is\nscale-free (§2h.2, Lean-motivated), so E_unit is EXTERNAL; nearest internal scale 2m_e misses\n+2.6% (6× the law's residual); single-factor exhausted (§3d); counit A-exploding; additive\ndecomposition fails (§2i, collective). A numerical search is FORBIDDEN (entropy bound). Cluster\nexpansion (Item 1) SHARPENS: E_unit is the universal per-bond quantum across ALL cluster orders,\nwhich structurally explains why it cannot come from the dimensionless exchange algebra. Two open\nroutes remain (external τ-scale, or A-flattened counit). NOT closed; recorded in the Item-1\naudit doc §4. No fit, no axiom-laundering.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8287, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

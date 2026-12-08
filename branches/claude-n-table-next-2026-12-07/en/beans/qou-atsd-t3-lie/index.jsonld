@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-atsd-t3-lie",
+  "dcterms:title": "T3-lie (THE closeable route): rank(sl2)<=1 via Mathlib LieAlgebra.rank — compute natTrailingDegree(charpoly(ad h))=1 for the regular diagonal h in sl 2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T01:03:32Z",
+  "dcterms:modified": "2026-07-26T12:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-atsd/",
+    "dcterms:identifier": "qou-atsd",
+    "dcterms:title": "Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atsd-t3-lie--sl2-ad-charpoly-rank-one.md"
+  },
+  "dcterms:description": "CLOSED (#4285, AtomicityLieRank.lean, sorry-free, lean-direct exit 0):\n`sl2_rank_le_one {K} [Field K] (h2 : (2:K) ≠ 0) : LieAlgebra.rank K (sl (Fin 2) K) ≤ 1`.\nThe full brick chain landed: sl2 basis (h,e,f) + trace-zero spanning + linindep;\nad h eigenvector eqs [h,e]=2e,[h,f]=−2f,[h,h]=0; toMatrix(ad h)=diag(0,2,−2);\ncharpoly = X³−4X (via LinearMap.charpoly_toMatrix + Matrix.charpoly_diagonal);\ncoeff 1 = −4 ≠ 0 (needs 2≠0) ⇒ natTrailingDegree ≤ 1 ⇒ frame ⇒ rank ≤ 1.\nThis is the atomicity UPPER bound on the Lie side — the piece the elementary\ngroup-rank route could not reach.\n\nREMAINING (follow-up, not this bean): rank ≥ 1 (h regular) to get rank(sl2)=1;\nthe rank G = rank Lie(G) identification note tying back to atomicity rankG.\n\n--- original plan below ---\n\nSTRATEGIC WIN: algebraic-GROUP rank is not in Mathlib, but LIE-ALGEBRA rank IS\n(LieAlgebra.rank + rank_le_natTrailingDegree_charpoly_ad). rank G = rank Lie(G),\nso the atomicity upper bound rank G <= 1 reframes to rank(sl2) <= 1 — REACHABLE.\n\nDONE (#4285, AtomicityLieRank.lean, sorry-free): the frame\nrank_le_one_of_ad_charpoly_trailing — (ad x).charpoly.natTrailingDegree <= 1 => rank <= 1.\n\nREMAINING CORE (this bean): the concrete sl2 computation.\n- h = singleSubSingle(0,1) = diag(1,-1) in sl 2 R (basis h, e=single(0,1), f=single(1,0)).\n- brackets: [h,e]=2e, [h,f]=-2f, [h,h]=0 => ad h = diag(0,2,-2) in basis (h,e,f).\n- charpoly(ad h) = X(X-2)(X+2) = X^3 - 4X ; natTrailingDegree = 1.\n- apply frame => rank(sl 2 R) <= 1 (over a field / suitable R).\n- rank >= 1 (h regular): isRegular_iff_natTrailingDegree_charpoly_eq_rank + natTrailingDegree=1.\nThen rank(sl2)=1. Connect to atomicity rankG (rank G = rank Lie G — identification note).\nFeasible multi-step; the sl2 basis + bracket + charpoly is the work."
+}

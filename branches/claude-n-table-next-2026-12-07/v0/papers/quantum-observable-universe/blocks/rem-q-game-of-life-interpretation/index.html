@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:q-game-of-life-interpretation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-game-of-life-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-game-of-life-interpretation",
+  "kind": "remark",
+  "title": "Deterministic cellular-automaton models of Peña et al. and 't Hooft",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+  "cites": [
+    "references/pena2022",
+    "references/thooft2016"
+  ],
+  "text": "q-game-of-life-interpretation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-q-game-of-life-interpretation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:q-game-of-life-interpretation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-game-of-life-interpretation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-game-of-life-interpretation">en/quantum-observable-universe/#rem:q-game-of-life-interpretation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Deterministic cellular-automaton models of Peña et al. and 't Hooft.</strong> Peña et al. construct a reversible quantum Game of Life using Toffoli-based adder circuits. Their Toffoli gate is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> <code class="language-math math-inline">q \to 1</code> of the <code class="language-math math-inline">q</code>-Toffoli, and their construction is recovered in that limit; away from it the two are not comparable, since the <code class="language-math math-inline">q</code>-deformed generator is invertible but not unitary. Their unitary tick maps to <code class="language-math math-inline">3</code> Planck steps. One identifies the <code class="language-math math-inline">q</code>-deformed amplitude <code class="language-math math-inline">P_{7,6}(q)</code> as the physical AND amplitude. At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> it has a single zero on <code class="language-math math-inline">q > 0</code>, at <code class="language-math math-inline">q = 1</code>, and the diagonal <code class="language-math math-inline">P_{7,7}(q)</code> has none. The well-definedness condition — the diagonal positive and the q-AND non-vanishing — therefore holds on <code class="language-math math-inline">q \neq 1</code>, which contains the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>; the one excluded point is the classical limit itself, where the <code class="language-math math-inline">q</code>-deformation contributes nothing.</p>
+<p>The relation to 't Hooft's proposal — that quantum mechanics emerges from a deterministic Planck-scale cellular automaton — is more limited, and the limitation is structural rather than a matter of detail. The mechanism 't Hooft relies on is that a deterministic evolution <em>permutes</em> a distinguished basis of ontological states, so that the operator it induces on the span of that basis is automatically unitary and generates a Schrödinger flow. That step requires unitarity of the tick, and by the statement's item 4 the <code class="language-math math-inline">q</code>-Toffoli is unitary only at <code class="language-math math-inline">q = 1</code>.</p>
+<p>Consequently the identification holds at <code class="language-math math-inline">q = 1</code> and is not established away from it. At <code class="language-math math-inline">q = 1</code> the tick is a permutation of basis states, the ontological states may be read as <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-reeb-bundle">Reeb bundle</a> fibres <code class="language-math math-inline">\mathcal{S}_p</code> and the tick as the Planck step <code class="language-math math-inline">t_P(q)</code> — but <code class="language-math math-inline">q = 1</code> is also where the <code class="language-math math-inline">q</code>-Toffoli degenerates to the ordinary Toffoli gate, so what the classical limit realizes is the construction of Peña et al. rather than anything the <code class="language-math math-inline">q</code>-deformation contributes. At <code class="language-math math-inline">q \neq 1</code> the tick remains invertible, and the automaton remains deterministic and reversible in the sense a cellular automaton requires, but the induced operator is not unitary and 't Hooft's embedding does not apply as stated. Whether a deterministic automaton with an invertible non-unitary tick can support the emergence 't Hooft argues for is not addressed here.</p>
+<p>The reading of the Markov trace as a categorical coarse-graining replacing 't Hooft's information loss is likewise not established. It is a suggestion the degeneracy of the trace form makes worth examining — a degenerate form has a radical, and quotienting by a radical is a loss of information rather than an <em>ad hoc</em> postulate of one — but no such identification is derived in this paper.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/q-game-of-life-interpretation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/q-game-of-life-interpretation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:q-game-of-life-interpretation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Deterministic cellular-automaton models of Peña et al. and 't Hooft</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-game-of-life</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-q-game-of-life</dd>
+<dt>cites</dt><dd><ul><li>references/pena2022</li><li>references/thooft2016</li></ul></dd>
+<dt>text</dt><dd>q-game-of-life-interpretation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

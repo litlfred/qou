@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tl-bratteli-walk",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tl-bratteli-walk",
+  "kind": "proof",
+  "title": "Proof of the Bratteli walk proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tl-bratteli-walk"
+  ],
+  "cites": [
+    "references/mathlib2020"
+  ],
+  "leanRef": "qou:QOU.Core.QStepIdentities.tl_bratteli_walk",
+  "text": "tl-bratteli-walk-proof.md",
+  "provenance": "authored"
+}

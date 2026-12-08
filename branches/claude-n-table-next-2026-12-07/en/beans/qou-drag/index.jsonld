@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-drag",
+  "dcterms:title": "The value-fingerprint audit swept only the ordering axis; the colour ruling of 2026-08-15 was invisible to it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T20:16:14Z",
+  "dcterms:modified": "2026-11-24T11:20:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-drag--the-value-fingerprint-audit-swept-only-the-orderin.md"
+  },
+  "dcterms:description": "## The gap\n\n`intra_ordering_value_fingerprint_audit` matches committed numbers against\nfingerprints **computed live** — which is the right design, and why a re-pin\nmoves them rather than silently invalidating the scan. But `fingerprints()`\nswept `PINS x ATOMS x (grouped, borromean)` and always took `pn_convention`'s\ndefault, so it could see the 2026-09-05 ordering ruling and **not** the\n2026-08-15 colour ruling.\n\nFound while tracing the ⁴He pin under `qou-uujo`, which turned up a lineage of\nat least five states where the audit covered two.\n\n## What was added, and what it is NOT\n\n`pn_convention=\"strict_averaged\"` is a live flag on `atom_braid_word_3A`, so\nthe colour axis costs no transcription: 20 fingerprints -> **32**\n(5 atoms x 2 pins x 2 orderings x 2 conventions, with a lone nucleon's two\nconventions coinciding and folding to one entry, since it has no p-n\ninterface). Bucketing now treats a value as superseded on **either** axis —\nbefore, a value in the canonical ordering but the colour-BLIND convention read\nas clean — and every hit is labelled `grouped` / `colour-blind` / both.\n\n**Convention C is deliberately out of scope and cannot be added here.** It is a\nproperty of the TRACE, not the word: `Z_MARKOV` is a module constant at\n`mass_at_3A_proper:121` with no flag, so no live fingerprint exists for it.\nCovering it would mean transcribing literals, which is the one thing this\naudit's design forbids. A convention-C detector needs a different mechanism and\nmust not be bolted on here — noted so the next person does not try.\n\n## Measured, before and after\n\n    fingerprints   20  ->  32\n    witness files  29  ->  33\n    candidates     28  ->  30\n    ACTIONABLE     11  ->  11      <- unchanged\n    reflections    15  ->  17\n    deliberate      1  ->   3\n\n## The result is a NEGATIVE one, and it is worth having\n\nThe colour axis found exactly **two** carriers of colour-blind values:\n`colour-weighting-trace-magnitude` and `colour-weighting-across-mixed-nuclei`\n— the two probes whose SUBJECT is the colour comparison, holding both frames\nside by side because the gap is the measurement. The second is explicitly the\nsibling of the first (`qou-fv0s`), extending it from the deuteron to T / 3He /\n4He \"because the linear coefficient `tr(A B)` is word-specific and does not\ntransfer\". Both are now registered in `DELIBERATE` with that reason.\n\nSo: **no producer that owns its value carries a stray colour-blind trace.**\nACTIONABLE is unchanged at 11. The corpus is clean on this axis, which was not\nknowable before — the detector could not have told a clean corpus from an\nunwatched one.\n\nThe +4 files and +2 reflections are real detections the previous version could\nnot make; they are simply all accounted for.\n\nVerified on origin/main (8ec51e68547): colour-ruling axis (20 -> 32 live fingerprints) wired into computations/audits/intra_ordering_value_fingerprint_audit.py + .witness.json (allPassed: true, 62290293290)."
+}

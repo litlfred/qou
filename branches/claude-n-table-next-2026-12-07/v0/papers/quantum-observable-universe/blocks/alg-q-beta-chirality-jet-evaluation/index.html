@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alg:q-beta-chirality-jet-evaluation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/alg-q-beta-chirality-jet-evaluation",
+  "@type": [
+    "folio-assistant-core:Algorithm",
+    "doco:Section"
+  ],
+  "label": "alg:q-beta-chirality-jet-evaluation",
+  "kind": "algorithm",
+  "title": "Two-Term Lagrangian Chirality Trace and Tiered $\\mathfrak{Q}_\\beta$ Jet Evaluation ($\\mathcal{L}_1\\text{--}\\mathcal{L}_2$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
+    "papers/quantum-observable-universe/blocks/conj-jet-prefix-gb-filtration",
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline"
+  ],
+  "cites": [
+    "references/codata2022",
+    "references/ame2020"
+  ],
+  "tags": [
+    "mba",
+    "q-beta",
+    "chirality",
+    "jet-truncation",
+    "precision-ladder"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QBeta.decayLadder_zC_threeRow_ne_zero",
+  "text": "q-beta-chirality-jet-evaluation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/alg-q-beta-chirality-jet-evaluation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>alg:q-beta-chirality-jet-evaluation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/alg-q-beta-chirality-jet-evaluation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#alg:q-beta-chirality-jet-evaluation">en/quantum-observable-universe/#alg:q-beta-chirality-jet-evaluation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Algorithm</span> <strong>Two-Term Lagrangian Chirality Trace and Tiered <code class="language-math math-inline">\mathfrak{Q}_\beta</code> Jet Evaluation (<code class="language-math math-inline">\mathcal{L}_1\text{--}\mathcal{L}_2</code>).</strong> <strong>Prior-art reduction.</strong> Truncated <code class="language-math math-inline">(q - 1)^N</code> Laurent-jet arithmetic follows standard <code class="language-math math-inline">I</code>-adic power-series evaluation at <code class="language-math math-inline">q = 1 + \delta</code>, while empirical weak-decay <code class="language-math math-inline">Q</code>-value benchmarks follow CODATA-2022 <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> and AME2020 (<strong>W. J. Huang</strong>, <strong>Meng Wang</strong>, <strong>F. G. Kondev</strong>, <strong>Georges Audi</strong>, and <strong>Sarah Naimi</strong> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>) (<a href="../../../../../en/quantum-observable-universe/#rem:q-beta-categorical-precision-ladder"><code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder</a>, <a href="../../../../../en/quantum-observable-universe/#conj:jet-prefix-gb-filtration">Jet-prefix filtration</a>).</p>
+<ul>
+<li><strong>Input:</strong> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">Aether</a> modulus <code class="language-math math-inline">q_0 > 1</code> and leptonic unit <code class="language-math math-inline">m_e</code> from the physical calibration triple <code class="language-math math-inline">(m_e, \mathfrak{D}_\beta, m_\pi)</code> (<a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">Three-calibration discipline</a>), parent-to-daughter nuclear transition <code class="language-math math-inline">(Z,N) \to (Z\pm 1, N\mp 1)</code>, and target jet truncation order <code class="language-math math-inline">N \ge 2</code>.</li>
+<li><strong>Output:</strong> Parameter-free second-order weak-decay scale <code class="language-math math-inline">\mathfrak{Q}_\beta^{(2)}</code> in <code class="language-math math-inline">\mathrm{MeV}</code> (feeding <code class="language-math math-inline">m_{\mathfrak{n}} = m_{\mathfrak{p}} + \mathfrak{Q}_\beta^{(2)} + m_e</code>), together with the <code class="language-math math-inline">(q_0 - 1)^N</code> jet remainder bound and per-order coefficient epistemic tier <code class="language-math math-inline">(k, c_k, \mathrm{tier})</code>.</li>
+<li><strong>QOU delta (two-term chirality trace and tiered Kashiwara <code class="language-math math-inline">b^2</code> truncation):</strong> With <code class="language-math math-inline">\hbar_{q_0} = 1 - q_0^{-1}</code>, <code class="language-math math-inline">b(q_0) = \sqrt{(q_0^4 + q_0^2 + 1)/(q_0^2 + 1)^2}</code>, and expansion parameter <code class="language-math math-inline">u = b(q_0)\,\hbar_{q_0}^2</code>, the parameter-free second-order evaluation contracts the two-term chiral Lagrangian trace on <code class="language-math math-inline">TL_3(q_0)</code> (<code class="language-math math-inline">z = q_0^3/(q_0^2+1)</code>) with the partial resummation</li>
+</ul>
+<pre><code class="language-math math-display">  \mathfrak{Q}_\beta^{(2)}(q_0) \;=\; Q_A(q_0)\,\cos\!\left(\alpha - \frac{b(q_0)\,\hbar_{q_0}^2}{2}\right)\bigl(1 - u^2\bigr).</code></pre>
+<p>In the multiplicative expansion <code class="language-math math-inline">\prod_{k=2}^{N}(1 + c_k u^k)</code>, the quadratic coefficient <code class="language-math math-inline">c_2 = -1</code> (equivalently <code class="language-math math-inline">\tilde{c}_2 = -9/8</code> when the cosine factor is expanded inside the normalized series) is fixed structurally by <code class="language-math math-inline">(1 - u^2)</code> with zero fitted parameters. Higher jet coefficients <code class="language-math math-inline">c_k</code> (<code class="language-math math-inline">k \ge 3</code>) are recorded strictly with their epistemic tier (<em>structural</em> for <code class="language-math math-inline">k = 2</code>; <em>open</em> or <em>exploratory</em> for <code class="language-math math-inline">k \ge 3</code>, since three-row vanishing on <code class="language-math math-inline">TL_3(q_0)</code> precludes transferring legacy non-quotiented eigenphase ansatz coefficients without an independent derivation on <code class="language-math math-inline">TL_3(q_0)</code>), preventing unproved higher-order terms from entering scored predictions.</p>
+<ul>
+<li><strong>Complexity and precision:</strong> <code class="language-math math-inline">\mathcal{O}(N)</code> operations at 80 decimal digits, with truncation order <code class="language-math math-inline">N \ge \lceil \log_{10}(1/\varepsilon) / |\log_{10} u| \rceil</code> bounding the algebraic tail when higher derived rungs are tested.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-algorithm" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Algorithm</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>alg:q-beta-chirality-jet-evaluation</dd>
+<dt>kind</dt><dd>algorithm</dd>
+<dt>title</dt><dd>Two-Term Lagrangian Chirality Trace and Tiered $\mathfrak{Q}_\beta$ Jet Evaluation ($\mathcal{L}_1\text{--}\mathcal{L}_2$)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder</li><li>papers/quantum-observable-universe/blocks/conj-jet-prefix-gb-filtration</li><li>papers/quantum-observable-universe/blocks/def-three-calibration-discipline</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/ame2020</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mba</li><li>q-beta</li><li>chirality</li><li>jet-truncation</li><li>precision-ladder</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.QBeta.decayLadder_zC_threeRow_ne_zero</dd>
+<dt>text</dt><dd>q-beta-chirality-jet-evaluation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

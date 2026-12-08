@@ -1,0 +1,500 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1302.3288v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1302.3288v1  [cond-mat.mtrl-sci]  14 Feb 2013\nThe nitrogen-vacancy colour centre in diamond\nMarcus W. Doherty,a,b Neil B. Manson,b Paul Delaney,c\nFedor Jelezko,d J¨org Wrachtrupe and Lloyd C.L. Hollenberga∗\na School of Physics, University of Melbourne, VIC 3010, Australia\nb Laser Physics Centre, Research School of Physics and Engineering,\nAustralian National University, ACT 0200, Australia\nc School of Mathematics and Physics, Queens University Belfast,\nNorthern Ireland BT7 1NN, United Kingdom\nd Institut f¨ur Quantenoptik, Universit¨at Ulm, Ulm D-89073, Germany\ne 3rd Institute of Physics",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Introduction\nThe detection of single negatively charged nitrogen-vacancy (NV−) colour\ncentres in 1997 [1] marks a critical point in the evolution of diamond based\nquantum technologies. Although observations of ensembles of NV−centres\nwere routinely performed prior to 1997, the detection of single centres soon\nenabled demonstrations of photostable single photon generation [2, 3, 4],\nwhich highlighted the NV−centre for implementation in quantum optical\nnetworks, as well as demonstrations of optical preparation and readout of\nthe centre’s electronic spin [5, 6], which identiﬁed the NV−centre as a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction to the NV centre",
+      "pageStart": 4,
+      "pageEnd": 11,
+      "target": "../sections/sec-001-11-introduction-to-the-nv-centre.md",
+      "narrative": null,
+      "content": "Introduction to the NV centre\nThe NV centre is a point defect in diamond with C3v symmetry consisting\nof a substitutional nitrogen - lattice vacancy pair orientated along the [111]\ncrystalline direction [71] (refer to ﬁgure 1). The centre may be found as an ‘in\ngrown’ product of the chemical vapour deposition (CVD) diamond synthesis\nprocess [72] or as a product of radiation damage and annealing [73] or ion\nimplantation and annealing [74] in bulk and nanocrystalline diamond. The\ncentre is known to exist in negative (NV−) [44, 45] and neutral (NV0) [75]\ncharge states. The identifying features of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Overview of the NV in the quantum technologies context",
+      "pageStart": 11,
+      "pageEnd": 15,
+      "target": "../sections/sec-002-12-overview-of-the-nv-in-the-quantum-technologie.md",
+      "narrative": null,
+      "content": "Overview of the NV in the quantum technologies\ncontext\nThe applications of the NV−centre each utilise one or a combination of the\nfollowing ﬁve key properties of the centre:\n1. A bright photostable optical transition that is suitable for the detection\nof individual centres and single photon generation\n2. An optical ZPL ﬁne structure that is dependent on electric, magnetic\nand strain ﬁelds at low temperature, but is approximately electric and\nstrain ﬁeld independent at room temperature\n3. A magnetically resonant and controllable ground state electronic spin\nthat exhibits long coherence times an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Scope of this review",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-003-13-scope-of-this-review.md",
+      "narrative": null,
+      "content": "Scope of this review\nThis review is the ﬁrst time that the key empirical and ab initio results\nhave been extracted from the extensive NV literature and assembled into\none consistent picture of the current understanding of the centre. Given this\nobjective, the scope of this review has been restricted to the intrinsic proper-\nties of the NV centre and rather than the centre’s various applications. There\n15\nare a number of reviews in existence that deal speciﬁcally with the centre’s\napplications [67, 115, 118, 137, 138]. Motivated by the numerous applica-\ntions of the negatively charged system NV",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Defect structure and charge states",
+      "pageStart": 16,
+      "pageEnd": 21,
+      "target": "../sections/sec-004-2-defect-structure-and-charge-states.md",
+      "narrative": null,
+      "content": "Defect structure and charge states\nIn 1965, du Preez observed the formation of the NV−optical band in type\nIb diamond following radiation damage and annealing [73].\nRemarkably,\nhe speculated that the band was most likely generated by a substitutional\nnitrogen-vacancy pair, since type Ib diamond contains a signiﬁcant concentra-\ntion of single substitutional nitrogen (Ns) defects and the process of radiation\ndamage and annealing creates mobile lattice vacancies. Du Preez supported\nhis argument by an observation of the correlated decay of the intensity of\nthe optical band of the lattice vacancy (",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Electronic structure",
+      "pageStart": 21,
+      "pageEnd": 22,
+      "target": "../sections/sec-005-3-electronic-structure.md",
+      "narrative": null,
+      "content": "Electronic structure\nThe electronic structures of NV−and NV0 have been under constant debate\nsince their ﬁrst reports in the 1970s [71, 76] and several aspects are still un-\nder contention. The currently accepted electronic structures are depicted in\nﬁgure 13. As discussed in the previous section, the orbital symmetries of the\nelectronic states involved in the optical transitions of NV−and NV0 were\nestablished very early by photoluminescence polarisation and uniaxial stress\nstudies [71, 76, 139]. However, since the NV−EPR signal was initially only\ndetected under optical illumination [44, 45],",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The fine structure of the NV- 3A2 level",
+      "pageStart": 22,
+      "pageEnd": 27,
+      "target": "../sections/sec-006-31-the-fine-structure-of-the-nv--3a2-level.md",
+      "narrative": null,
+      "content": "The ∼2.88 GHz ﬁne structure splitting of the NV−3A2 ground state was\nmeasured in the ﬁrst EPR study [44, 45]. However, it was not possible to\nenergetically order the ms = 0, ±1 spin sub-levels until Raman-Heterodyne\nelectron nuclear double resonance (ENDOR) and double nuclear magnetic\nresonance (double NMR) measurements were performed [91, 94]. There was\ninitially some debate over whether the ﬁne structure splitting was due to elec-\ntronic spin-spin interaction or spin-orbit interaction or both. Simple symme-\ntry considerations [49] imply that spin-spin interaction induces a ﬁrst order\nenergy",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The low temperature fine structure of the NV- 3E level",
+      "pageStart": 27,
+      "pageEnd": 30,
+      "target": "../sections/sec-007-32-the-low-temperature-fine-structure-of-the-nv.md",
+      "narrative": null,
+      "content": "The low temperature ﬁne structure of the NV−3E\nlevel\nThe low temperature ﬁne structure of the NV−3E excited state (refer to\nﬁgure 17) was only recently observed directly [84, 85].\nThe direct obser-\nvations were made using photoexcitation spectroscopy of spectrally stable\nsingle centres that exhibited narrow optical linewidths. Direct observation of\nthe ﬁne structure proved elusive in earlier spectroscopic attempts due to the\nconfounding eﬀects of strain broadening in ensembles, spectral diﬀusion, spin\nmixing in the strain-split ﬁne structure and optical spin-polarisation. A num-\nber of pioneer",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The room temperature fine structure of the NV- 3E level",
+      "pageStart": 30,
+      "pageEnd": 33,
+      "target": "../sections/sec-008-33-the-room-temperature-fine-structure-of-the-nv.md",
+      "narrative": null,
+      "content": "The room temperature ﬁne structure of the NV−\n3E level\nThe ﬁrst observation of the room temperature 3E ﬁne structure was made\nby Epstein et al [160] in their ODMR study of single centres and ensembles.\n30\nUsing precise magnetic ﬁeld alignment, Epstein et al detected a LAC at an\naxial magnetic ﬁeld of ∼500 G, which they assigned to 3E. This assignment\nwas later conﬁrmed by direct ODMR detection of the room temperature\nﬁne structure using single centres [79, 80]. These direct observations were\nmade at similar times to the ﬁrst direct observations of the low temperature\nﬁne structure [84, 85]. Ho",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The fine structure of the NV0 4A2 level",
+      "pageStart": 33,
+      "pageEnd": 34,
+      "target": "../sections/sec-009-34-the-fine-structure-of-the-nv0-4a2-level.md",
+      "narrative": null,
+      "content": "The ﬁne structure of the NV0 4A2 level\nAt this stage, it will be instructive to compare the ﬁne and hyperﬁne param-\neters of NV0 with those of NV−, since they are expected to have common\n33\nTable 5: Experimental measurements and ab initio calculations of the NV0\n4A2 ﬁne and hyperﬁne structure parameters tabulated by reference and nitro-\ngen isotope. Note that the 15N nucleus does not have a quadrupole moment.\nReference\nIso.\nD∥\nNV 0 (MHz)\nA⊥\nNV 0 (MHz)\nA∥\nNV 0 (MHz)\nPNV 0\nFeltone [86]\n15N\n1685±5\n-23.8±0.3\n-35.7±0.3\nn/a\nGalia [7]\n15N\n-23.4\n-39.0\nn/a\neExperiment, aab initio\norigins. By noting the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The NV- 1E and 1A1 levels",
+      "pageStart": 34,
+      "pageEnd": 39,
+      "target": "../sections/sec-010-35-the-nv--1e-and-1a1-levels.md",
+      "narrative": null,
+      "content": "Returning to NV−, the existence and energy ordering of the intermediate\nsinglet states (1A1 and 1E) that are predicted by Loubser’s and van Wyk’s\nsimple molecular model [44, 45] has been a constant source of contention\nthroughout the study of NV−. The early contention was fueled by the in-\nterpretation of very diﬀerent storage phenomena in the centre’s optical dy-\nnamics as evidence of a metastable state. In their four wave mixing study,\nRedman et al [147] attributed a very long storage of ∼0.3 s to a metastable\nstate in the optical cycle that they speculated to be the 1A1 singlet (ignoring\nth",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Ab initio calculations of the NV- electronic structure",
+      "pageStart": 39,
+      "pageEnd": 42,
+      "target": "../sections/sec-011-36-ab-initio-calculations-of-the-nv--electronic.md",
+      "narrative": null,
+      "content": "ture\nThe vast majority of calculations have been performed using density func-\ntional theory (DFT) or a variant.\nThe key idea of DFT is to avoid the\ncomputational complexity of directly solving for the many-body electronic\nwavefunction and instead solve for the simpler ground state electronic charge\ndensity ρ(⃗r). This idea is supported by the fact that many quantities can\nbe expressed as functionals of ρ(⃗r). For instance, the ground state electronic\nenergy of a system can be described by the functional\nE[ρ] = Ts[ρ] +\nZ\nV (⃗r)ρ(⃗r)d⃗r +\n1\n8πǫ0\nZ ρ(⃗r)ρ(⃗r′)\n|⃗r −⃗r′| d⃗rd⃗r′ + Eexact\nxc\n[ρ]\n(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Vibronic structure",
+      "pageStart": 42,
+      "pageEnd": 42,
+      "target": "../sections/sec-012-4-vibronic-structure.md",
+      "narrative": null,
+      "content": "Vibronic structure\n4.1",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Huang-Rhys model of the NV- optical vibronic band",
+      "pageStart": 42,
+      "pageEnd": 45,
+      "target": "../sections/sec-013-41-the-huang-rhys-model-of-the-nv--optical-vibro.md",
+      "narrative": null,
+      "content": "bronic band\nThe vibronic structure of the NV centre is generated by the interactions of\nits electronic and vibrational degrees of freedom.\nThe observable aspects\nof vibronic structure are most evident in the coupled electronic and vibra-\ntional changes that occur in the process of an electronic transition, such as\nthe optical transition of the NV−centre. The simplest approximate descrip-\ntion of these changes for a particular electronic transition is provided by the\nHuang-Rhys model [143], within which, the quasi-continuum of vibrational\nmodes of the diamond lattice are replaced by a single eﬀ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The linear symmetric mode model of the NV- optical vibronic band",
+      "pageStart": 45,
+      "pageEnd": 52,
+      "target": "../sections/sec-014-42-the-linear-symmetric-mode-model-of-the-nv--op.md",
+      "narrative": null,
+      "content": "tical vibronic band\nTo go beyond the overly simple Huang-Rhys model and attempt to quanti-\ntatively describe the vibronic bands of NV−, one must consider the quasi-\ncontinuum of crystal vibrational modes [143]. Generalising the expressions\n(8) of the Huang-Rhys model to the many mode case, the harmonic nuclear\npotentials of the 3A2 ground and 3E excited electronic states of NV−are\n[140]\nE3A2(⃗Q)\n=\n1\n2\nX\ni\nω2\ni Q2\ni\nE3E(⃗Q)\n=\nE3E +\nX\ni\naiQi + 1\n2(ω2\ni + bii)Q2\ni + 1\n2\nX\ni̸=j\nbijQiQj\n(9)\nwhere Qi, ai, bii and ωi are the normal coordinates, 3E linear and quadratic\nelectron-vibration interaction p",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The asymmetry of the NV- optical absorption and emission bandshapes",
+      "pageStart": 52,
+      "pageEnd": 55,
+      "target": "../sections/sec-015-43-the-asymmetry-of-the-nv--optical-absorption-a.md",
+      "narrative": null,
+      "content": "emission bandshapes\nAlthough Davies’ symmetric mode model provided good descriptions of the\nNV−optical absorption bandshape and the temperature dependence of the\nZPL intensity and energy, it could not describe the asymmetry of the ab-\nsorption and luminescence bandshapes observed later by Davies and Hamer\n[71].\nThe slight asymmetry observed by Davies and Hamer consisted of\na small (< 10 meV) splitting of the one-phonon peak in absorption that\ndoes not occur in luminescence as well as broadening of the two- and three-\nphonon features in absorption compared to luminescence (refer to ﬁgure 11).\nG",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Jahn-Teller effect and the temperature dependence of the NV- optical ZPL",
+      "pageStart": 55,
+      "pageEnd": 60,
+      "target": "../sections/sec-016-44-the-jahn-teller-effect-and-the-temperature-de.md",
+      "narrative": null,
+      "content": "The Jahn-Teller eﬀect and the temperature depen-\ndence of the NV−optical ZPL\nAlthough Davies and Hamer rejected the ﬁrst possibility of a Jahn-Teller ex-\nplanation, their investigation of it deserves some discussion. They conducted\nensemble measurements of the polarisation of the luminescence band at low\ntemperature (17 K) using broadband optical illumination from a high pres-\nsure mercury vapour lamp. In addition, the measurements were conducted in\nthe presence of a large stress applied along the [001] direction, such that the\ntwo branches of the optical ZPL were split by ∼6 meV (refer to ﬁgu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The NV- infrared vibronic band",
+      "pageStart": 60,
+      "pageEnd": 63,
+      "target": "../sections/sec-017-45-the-nv--infrared-vibronic-band.md",
+      "narrative": null,
+      "content": "The infrared vibronic band of NV−diﬀers to the optical band in several\nways. Since the infrared band occurs between the intermediate singlet states\n(1A1 and 1E), it has so far only been observed in ﬂuorescence via the ex-\n60\n3A2\n0\n1E\n1A1\n3E\n0\n1E\n1A1\nJahn-Teller\nCoupling\nFigure 26: The Jahn-Teller model of the NV−optical transition proposed by\nGali et al [69]. The vibronic levels are denoted by the electronic state (left)\nand vibrational occupation (right) of the A1 and E modes that Gali et al cal-\nculated to have vibrational energies 77.0 meV and 63.3 meV associated with\n3A2 and energies 76.9",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The NV0 optical vibronic band",
+      "pageStart": 63,
+      "pageEnd": 64,
+      "target": "../sections/sec-018-46-the-nv0-optical-vibronic-band.md",
+      "narrative": null,
+      "content": "The NV0 optical vibronic band\nThe optical band of NV0 has aspects that are similar to both the optical and\ninfrared bands of NV−. Since the NV0 2E(a2\n1e)−2A1(a1e2) optical transition\ninvolves a similar change in MO conﬁguration to the NV−optical transition,\ninteractions with symmetric modes contribute signiﬁcantly to the NV0 optical\nband.\nThe low temperature total Huang-Rhys factor of the NV0 optical\nband is S ∼3.3 and the ZPL energy, intensity and width are dependent\non temperature [176]. Additionally, the Jahn-Teller eﬀect is observed to be\n63\npresent in 2E and it produces an analogous vibro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The temperature dependence of the fine structure of the NV- 3A2 level",
+      "pageStart": 64,
+      "pageEnd": 65,
+      "target": "../sections/sec-019-47-the-temperature-dependence-of-the-fine-struct.md",
+      "narrative": null,
+      "content": "The temperature dependence of the ﬁne structure\nof the NV−3A2 level\nApart from their presence in the optical and infrared bands of NV−and\nNV0, potential vibronic eﬀects have also been observed in the temperature\ndependence of the NV−ground state ﬁne structure.\nIn reference to the\nNV−ground state spin-Hamiltonian and potential for interactions with strain\nﬁelds, Acosta et al [29, 177] observed that the ﬁne structure splitting Dgs\nbetween the ms = 0 and ms = ±1 spin sub-levels varied with temperature\nand that the strain parameter δ⊥=\nq\nδ2\nx + δ2\ny that splits the ms = ±1 spin\nsub-levels in the p",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Optical and spin dynamics",
+      "pageStart": 65,
+      "pageEnd": 65,
+      "target": "../sections/sec-020-5-optical-and-spin-dynamics.md",
+      "narrative": null,
+      "content": "ing the properties of optical spin-polarisation and long lived spin coherence.\n5\nOptical and spin dynamics\nManson et al [47, 52] were the ﬁrst to distinguish the fast and slow compo-\nnents of the NV−optical dynamics through dual optical pulse measurements.\nThe fast dynamics were attributed to intrinsic radiative and non-radiative\ntransitions between the electronic states of NV−and the slow dynamics were\nattributed to extrinsic transitions involving photoconversion to NV0. The\ncurrent understanding of the intrinsic and extrinsic aspects of the optical\ndynamics of NV−are depicted in ﬁgure 28. Th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The extrinsic optical dynamics of NV-",
+      "pageStart": 65,
+      "pageEnd": 68,
+      "target": "../sections/sec-021-51-the-extrinsic-optical-dynamics-of-nv.md",
+      "narrative": null,
+      "content": "It is currently understood that the extrinsic dynamics involve both radiative\nand non-radiative transitions. The radiative transitions between the charge\nstates are believed to occur between their optically excited levels via interme-\ndiate valence/conduction band derived levels [107]. The radiative transitions\nbetween the charge states therefore correspond to photoconversion processes\nthat are quadratic in the optical excitation intensity.\nFurthermore, since\nthe radiative transitions do not explicitly involve electron donors/acceptors,\nbut simply the inherent conduction/valence bands of the c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The intrinsic optical dynamics of NV-",
+      "pageStart": 68,
+      "pageEnd": 75,
+      "target": "../sections/sec-022-52-the-intrinsic-optical-dynamics-of-nv.md",
+      "narrative": null,
+      "content": "Turning now to the intrinsic dynamics of NV−, the intrinsic dynamics are\nmost eﬃciently discussed using a six level model, such as the one depicted\nin ﬁgure 29. The six level model is an accurate representation of the NV−\nelectronic structure at room temperature, however more complicated models\nare required when magnetic ﬁelds are applied such that the spin sub-levels\ninteract or when operating at low temperatures with resonant excitation.\nMeasurements of the transition rates of the six level model are contained\nin table 10. Note that transitions between the spin sub-levels of each triplet\nsta",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The spin dynamics of NV-",
+      "pageStart": 75,
+      "pageEnd": 80,
+      "target": "../sections/sec-023-53-the-spin-dynamics-of-nv.md",
+      "narrative": null,
+      "content": "The spin dynamics of NV−include the transitions that occur between the\nspin sub-levels of a given triplet state that act to relax any population diﬀer-\nence between them, as well as the ﬂuctuating interactions that act to dephase\nthe spin states. These two distinct processes are characterised (as for any\nspin system) by the spin relaxation rate 1/T1 and the spin homogeneous\ndephasing rate 1/T2. A further complication arises when measurements are\nperformed on an ensemble of centres, where each centre has diﬀerent local\nconditions, or when an ensemble of measurements of a single centre are per-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1302.3288v1/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion",
+      "pageStart": 80,
+      "pageEnd": 101,
+      "target": "../sections/sec-024-6-conclusion.md",
+      "narrative": null,
+      "content": "Conclusion\nThis review has, for the ﬁrst time, assembled the body of facts that form\nour current understanding of the NV centre. Any future study of the centre\nshould seek to resolve the remaining issues concerning the centre, which can\nbe summarised as the following:\n1. The microscopic origins of the equilibrium charge state, the photocon-\nversion process and spectral diﬀusion\n2. The temperature variations of the ﬁne structures of the NV−ground\nand optically excited triplet states\n3. A detailed analysis of the Jahn-Teller eﬀect and its inﬂuence on the\nNV−optical and infrared vibronic bands\n4.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

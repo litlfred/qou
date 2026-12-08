@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "drjk",
+  "dcterms:title": "9b probe 1: Laurent-degree bookkeeping for q0^(10A-5) = 5(2A-1) factorization hypothesis (derive-or-refute)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T12:25:39Z",
+  "dcterms:modified": "2026-07-02T17:08:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/drjk--9b-probe-1-laurent-degree-bookkeeping-for-q010a-5.md"
+  },
+  "dcterms:description": ""
+}

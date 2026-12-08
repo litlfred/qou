@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:descended-level-zero-commutative-model",
+  "kind": "remark",
+  "title": "Descended level zero fails at the unknot in the commutative jet model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-descended-level-zero",
+    "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
+    "papers/quantum-observable-universe/blocks/lem-descent"
+  ],
+  "tags": [
+    "descent",
+    "jet-tower",
+    "refuted-in-model"
+  ],
+  "text": "descended-level-zero-commutative-model.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,3376 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2509.02365v3",
+  "title": "arxiv-2509.02365v3",
+  "variant": "pdf",
+  "pages": 75,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 3,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 2,
+      "title": "The classical SL₂(ℂ) Chern-Simons invariant",
+      "number": null,
+      "page": 3,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-the-classical-sl₂ℂ-chern-simons-invariant"
+    },
+    {
+      "level": 2,
+      "title": "The quantum invariant",
+      "number": null,
+      "page": 5,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-the-quantum-invariant"
+    },
+    {
+      "level": 2,
+      "title": "Volume conjectures",
+      "number": null,
+      "page": 6,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-volume-conjectures"
+    },
+    {
+      "level": 2,
+      "title": "Overview of the construction",
+      "number": null,
+      "page": 6,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-overview-of-the-construction"
+    },
+    {
+      "level": 2,
+      "title": "Results",
+      "number": null,
+      "page": 8,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-results"
+    },
+    {
+      "level": 2,
+      "title": "Related constructions",
+      "number": null,
+      "page": 9,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-related-constructions"
+    },
+    {
+      "level": 3,
+      "title": "Quantum hyperbolic invariants",
+      "number": null,
+      "page": 9,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-quantum-hyperbolic-invariants"
+    },
+    {
+      "level": 3,
+      "title": "Skein algebras of surfaces",
+      "number": null,
+      "page": 10,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-skein-algebras-of-surfaces"
+    },
+    {
+      "level": 3,
+      "title": "Kashaev-Reshetikhin invariants",
+      "number": null,
+      "page": 10,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-kashaev-reshetikhin-invariants"
+    },
+    {
+      "level": 1,
+      "title": "Tangles, octahedral decompositions, and coordinates for representations",
+      "number": null,
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-tangles-octahedral-decompositions-and-coordinate"
+    },
+    {
+      "level": 2,
+      "title": "Conventions on tangles and diagrams",
+      "number": null,
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-conventions-on-tangles-and-diagrams"
+    },
+    {
+      "level": 2,
+      "title": "Decorated representations",
+      "number": null,
+      "page": 12,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-decorated-representations"
+    },
+    {
+      "level": 2,
+      "title": "Shadow-colored diagrams and octahedral decompositions",
+      "number": null,
+      "page": 14,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-shadow-colored-diagrams-and-octahedral-decomposi"
+    },
+    {
+      "level": 2,
+      "title": "Equivalence of tangles via diagrams",
+      "number": null,
+      "page": 17,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-equivalence-of-tangles-via-diagrams"
+    },
+    {
+      "level": 2,
+      "title": "Longitude eigenvalues",
+      "number": null,
+      "page": 20,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-longitude-eigenvalues"
+    },
+    {
+      "level": 1,
+      "title": "Invariants from models of T",
+      "number": null,
+      "page": 22,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-invariants-from-models-of-t"
+    },
+    {
+      "level": 2,
+      "title": "The tangle category",
+      "number": null,
+      "page": 22,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-the-tangle-category"
+    },
+    {
+      "level": 2,
+      "title": "Pivotal categories",
+      "number": null,
+      "page": 24,
+      "pageLabel": "23",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-pivotal-categories"
+    },
+    {
+      "level": 2,
+      "title": "Invariants from models",
+      "number": null,
+      "page": 25,
+      "pageLabel": "24",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-invariants-from-models"
+    },
+    {
+      "level": 2,
+      "title": "Link invariants",
+      "number": null,
+      "page": 27,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-link-invariants"
+    },
+    {
+      "level": 2,
+      "title": "Shadow cocycles",
+      "number": null,
+      "page": 29,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-shadow-cocycles"
+    },
+    {
+      "level": 1,
+      "title": "The Chern-Simons invariant Iψ of a tangle",
+      "number": null,
+      "page": 31,
+      "pageLabel": "30",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-the-chern-simons-invariant-iψ-of-a-tangle"
+    },
+    {
+      "level": 2,
+      "title": "Points",
+      "number": null,
+      "page": 31,
+      "pageLabel": "30",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-points"
+    },
+    {
+      "level": 2,
+      "title": "Crossings",
+      "number": null,
+      "page": 32,
+      "pageLabel": "31",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-crossings"
+    },
+    {
+      "level": 2,
+      "title": "Recovering the standard Chern-Simons invariant",
+      "number": null,
+      "page": 34,
+      "pageLabel": "33",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-recovering-the-standard-chern-simons-invariant"
+    },
+    {
+      "level": 2,
+      "title": "Iψ is a tangle invariant",
+      "number": null,
+      "page": 35,
+      "pageLabel": "34",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-026-iψ-is-a-tangle-invariant"
+    },
+    {
+      "level": 1,
+      "title": "The quantum invariant 𝒵ψ",
+      "number": null,
+      "page": 36,
+      "pageLabel": "35",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-027-the-quantum-invariant-𝒵ψ"
+    },
+    {
+      "level": 2,
+      "title": "The quantum group and the Weyl algebra",
+      "number": null,
+      "page": 37,
+      "pageLabel": "36",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-028-the-quantum-group-and-the-weyl-algebra"
+    },
+    {
+      "level": 2,
+      "title": "Points",
+      "number": null,
+      "page": 38,
+      "pageLabel": "37",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-029-points"
+    },
+    {
+      "level": 2,
+      "title": "Crossings",
+      "number": null,
+      "page": 40,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-030-crossings"
+    },
+    {
+      "level": 2,
+      "title": "Recovering the classical Chern-Simons invariant Iψ",
+      "number": null,
+      "page": 43,
+      "pageLabel": "42",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-031-recovering-the-classical-chern-simons-invariant"
+    },
+    {
+      "level": 2,
+      "title": "Tangle and link invariants",
+      "number": null,
+      "page": 44,
+      "pageLabel": "43",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-032-tangle-and-link-invariants"
+    },
+    {
+      "level": 1,
+      "title": "State-sum description of the invariant and examples",
+      "number": null,
+      "page": 46,
+      "pageLabel": "45",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-033-state-sum-description-of-the-invariant-and-examp"
+    },
+    {
+      "level": 2,
+      "title": "State-sum description",
+      "number": null,
+      "page": 46,
+      "pageLabel": "45",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "Example: the figure-eight knot",
+      "number": null,
+      "page": 48,
+      "pageLabel": "47",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-034-example-the-figure-eight-knot"
+    },
+    {
+      "level": 2,
+      "title": "Example: Hopf links",
+      "number": null,
+      "page": 52,
+      "pageLabel": "51",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-035-example-hopf-links"
+    },
+    {
+      "level": 1,
+      "title": "The pinched limit",
+      "number": null,
+      "page": 55,
+      "pageLabel": "54",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-036-the-pinched-limit"
+    },
+    {
+      "level": 2,
+      "title": "The braiding at a pinched crossing",
+      "number": null,
+      "page": 55,
+      "pageLabel": "54",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-037-the-braiding-at-a-pinched-crossing"
+    },
+    {
+      "level": 2,
+      "title": "Recovering the Kashaev–Akutsu-Deguchi-Ohtsuki invariants",
+      "number": null,
+      "page": 58,
+      "pageLabel": "57",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-038-recovering-the-kashaevakutsu-deguchi-ohtsuki-inv"
+    },
+    {
+      "level": 1,
+      "title": "Mirror images and the Reidemeister torsion",
+      "number": null,
+      "page": 60,
+      "pageLabel": "59",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-039-mirror-images-and-the-reidemeister-torsion"
+    },
+    {
+      "level": 1,
+      "title": "𝒵ψ is a model",
+      "number": null,
+      "page": 62,
+      "pageLabel": "61",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-040-𝒵ψ-is-a-model"
+    },
+    {
+      "level": 2,
+      "title": "Absolute simplicity of modules",
+      "number": null,
+      "page": 63,
+      "pageLabel": "62",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-041-absolute-simplicity-of-modules"
+    },
+    {
+      "level": 2,
+      "title": "The R₂ moves",
+      "number": null,
+      "page": 64,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-042-the-r₂-moves"
+    },
+    {
+      "level": 2,
+      "title": "The sideways R₂ moves",
+      "number": null,
+      "page": 65,
+      "pageLabel": "64",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-043-the-sideways-r₂-moves"
+    },
+    {
+      "level": 2,
+      "title": "The R₃ move",
+      "number": null,
+      "page": 66,
+      "pageLabel": "65",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-044-the-r₃-move"
+    },
+    {
+      "level": 2,
+      "title": "The R₁ᶠʳ move",
+      "number": null,
+      "page": 68,
+      "pageLabel": "67",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-046-the-r₁ᶠʳ-move"
+    },
+    {
+      "level": 1,
+      "title": "Dilogarithms",
+      "number": null,
+      "page": 68,
+      "pageLabel": "67",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-045-dilogarithms"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 3,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 453,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chern-simons invariant",
+          "heading": false
+        },
+        {
+          "term": "octahedral decompositions",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic invariants",
+          "heading": false
+        },
+        {
+          "term": "quantum invariant",
+          "heading": false
+        },
+        {
+          "term": "state-sum description",
+          "heading": false
+        },
+        {
+          "term": "link invariants",
+          "heading": false
+        },
+        {
+          "term": "tangle",
+          "heading": false
+        },
+        {
+          "term": "recovering",
+          "heading": false
+        }
+      ],
+      "extract": "A quantization of the SL2(C) Chern-Simons invariant of tangle exteriors Calvin McPhail-Snyder Department of Mathematics, Duke University calvin@sl2.site Abstract We deﬁne a sequence of invariants Zψ N of tangles with ﬂat sl2 connections (i.e. hyperbolic structures) on their complements. These can be interpreted as a geometric twist of the Kashaev invariant or as a quantization of the SL2(C) Chern-Simons invariant.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 234,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chern-simons invariant",
+          "heading": false
+        },
+        {
+          "term": "doi",
+          "heading": false
+        },
+        {
+          "term": "dilogarithms",
+          "heading": false
+        },
+        {
+          "term": "manifolds",
+          "heading": false
+        },
+        {
+          "term": "move",
+          "heading": false
+        },
+        {
+          "term": "bundle",
+          "heading": false
+        }
+      ],
+      "extract": "2 [Yos85] T. Yoshida, “The η-invariant of hyper- bolic 3-manifolds”. doi 1 This discussion works just as well for links or for general 3-manifolds with torus boundary but the notation becomes more cumbersome. [KK93] P. Kirk and E. Klassen, “Chern-Simons invariants of 3-manifolds decomposed along tori and the circle bundle over the representa- tion space of T 2”. doi [MR25] C. McPhail-Snyder and N. Reshetikhin, The",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-the-classical-sl₂ℂ-chern-simons-invariant",
+      "number": null,
+      "title": "The classical SL₂(ℂ) Chern-Simons invariant",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 5,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 996,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chern-simons invariant",
+          "heading": true
+        },
+        {
+          "term": "arxiv doi",
+          "heading": false
+        },
+        {
+          "term": "line bundles",
+          "heading": false
+        },
+        {
+          "term": "decorated representation",
+          "heading": false
+        },
+        {
+          "term": "dehn ﬁlling",
+          "heading": false
+        },
+        {
+          "term": "knot exterior",
+          "heading": false
+        },
+        {
+          "term": "representation variety",
+          "heading": false
+        },
+        {
+          "term": "yos",
+          "heading": false
+        }
+      ],
+      "extract": "First consider a closed 3-manifold M and a representation ρ : π1(M) →SL2(C). Choose a ﬂat sl2(C) connection θ with holonomy ρ. Denote the integral of the Chern-Simons form of θ by S(M, θ) := −i 4 Z M tr[θ, dθ] + 2 3 tr[θ, θ ∧θ] It is independent of the gauge class of θ modulo 4iπ2 and thus deﬁnes an invariant S(M, ρ) ∈ C/4iπ2Z. When ρ is suﬃciently nontrivial (say, it acts irreducibly on C2) it induces a metric g of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-the-quantum-invariant",
+      "number": null,
+      "title": "The quantum invariant",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 665,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "arxiv doi",
+          "heading": false
+        },
+        {
+          "term": "geometric quantization",
+          "heading": false
+        },
+        {
+          "term": "chern-simons invariant",
+          "heading": false
+        },
+        {
+          "term": "chern-simons theory",
+          "heading": false
+        },
+        {
+          "term": "ﬂat connections",
+          "heading": false
+        },
+        {
+          "term": "quantum",
+          "heading": true
+        },
+        {
+          "term": "vector bundle",
+          "heading": false
+        },
+        {
+          "term": "log-meridians",
+          "heading": false
+        }
+      ],
+      "extract": "Our main result is the deﬁnition of a new family Zψ N of tangle invariants that we interpret as a quantization of Iψ. The quantization parameter is an integer N ≥2 which corresponds to ℏ= 2πi/N and q = e2πi/N. Here we describe properties of the associated knot invariants Zψ N to avoid technicalities involving vanishing quantum dimensions. Zψ N assigns an oriented framed knot K and a decorated representation ρ :",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-volume-conjectures",
+      "number": null,
+      "title": "Volume conjectures",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 316,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ρhyp",
+          "heading": false
+        },
+        {
+          "term": "volume conjecture",
+          "heading": false
+        },
+        {
+          "term": "exponential growth",
+          "heading": false
+        },
+        {
+          "term": "state integrals",
+          "heading": false
+        },
+        {
+          "term": "invariants like",
+          "heading": false
+        },
+        {
+          "term": "saddle point",
+          "heading": false
+        },
+        {
+          "term": "kashaev",
+          "heading": false
+        },
+        {
+          "term": "log",
+          "heading": false
+        }
+      ],
+      "extract": "One motivation for constructing geometric quantum invariants like Zψ N is the Volume Conjecture of Kashaev [Kas97], which proposes a relationship between algebraic invariants like the Jones polynomial and geometric invariants like Iψ. By constructing an invariant like Zψ N with features of both one could hope to explain or prove this conjecture. Conjecture 1. Let K be a hyperbolic knot with complete hyperbolic",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-overview-of-the-construction",
+      "number": null,
+      "title": "Overview of the construction",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 8,
+      "labelStart": "5",
+      "labelEnd": "7",
+      "words": 1051,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "octahedral coor",
+          "heading": false
+        },
+        {
+          "term": "octahedral coordinates",
+          "heading": false
+        },
+        {
+          "term": "arxiv doi",
+          "heading": false
+        },
+        {
+          "term": "coor dinates",
+          "heading": false
+        },
+        {
+          "term": "tangle diagrams",
+          "heading": false
+        },
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "crossed module",
+          "heading": false
+        },
+        {
+          "term": "ptolemy coordinates",
+          "heading": false
+        }
+      ],
+      "extract": "We deﬁne Zψ N using a geometric variant of the Reshetikhin-Turaev construction [RT90] due to Kashaev and Reshetikhin. The representation theory of Uω(sl2) is key to this construction but we focus here on the connections to Chern-Simons theory. To read this paper it suﬃces to understand some basic facts about categories of modules over Hopf algebras and the statements of some theorems in [MR25]. These are given in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-results",
+      "number": null,
+      "title": "Results",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 891,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tangle diagrams",
+          "heading": false
+        },
+        {
+          "term": "arxiv doi",
+          "heading": false
+        },
+        {
+          "term": "framed tangle",
+          "heading": false
+        },
+        {
+          "term": "reidemeister torsion",
+          "heading": false
+        },
+        {
+          "term": "link invariants",
+          "heading": false
+        },
+        {
+          "term": "log-decorated representation",
+          "heading": false
+        },
+        {
+          "term": "gauge data",
+          "heading": false
+        },
+        {
+          "term": "admissibility conditions",
+          "heading": false
+        }
+      ],
+      "extract": "We sketch the statements of our main results. Let N ≥2 be an integer. In Deﬁnition 3.1 we deﬁne a 2-category T encoding tangles with decorated SL2(C) representations of their complements, plus some additional gauge data. More precisely, T has objects (regions of diagrams labeled with) elements of U = C2 \\ {0}. These are additional gauge data that we use to keep track of local basepoints, as explained in Section 2.3.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-related-constructions",
+      "number": null,
+      "title": "Related constructions",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 22,
+      "summary": null,
+      "keywords": [],
+      "extract": "There are other invariants in quantum topology that are closely related or equivalent to ours. We discuss a few of them below.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-007-quantum-hyperbolic-invariants",
+      "number": null,
+      "title": "Quantum hyperbolic invariants",
+      "level": 3,
+      "pageStart": 9,
+      "pageEnd": 10,
+      "labelStart": "8",
+      "labelEnd": "9",
+      "words": 437,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quantum invariants",
+          "heading": true
+        },
+        {
+          "term": "quantum hyperbolic",
+          "heading": true
+        },
+        {
+          "term": "dif feomorphisms",
+          "heading": false
+        },
+        {
+          "term": "phase indeterminacy",
+          "heading": false
+        },
+        {
+          "term": "quantum dilogarithms",
+          "heading": false
+        },
+        {
+          "term": "kashaev invariant",
+          "heading": false
+        },
+        {
+          "term": "surface dif",
+          "heading": false
+        },
+        {
+          "term": "bwy",
+          "heading": false
+        }
+      ],
+      "extract": "L) →SL2(C) a representation. For each odd integer N Baseilhac and Benedetti [BB04] deﬁne a quantum hyperbolic invariant HN(M, L, ρ) ∈C deﬁned up to some phase indeterminacies. Their construction recovers the Kashaev invariant [BB11] and can be extended to a TQFT [BB07]. The HN are constructed by ﬁnding an ideal triangulation of (M, L) expressing ρ in terms of shape parameters for each tetrahedron. One must also make",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-skein-algebras-of-surfaces",
+      "number": null,
+      "title": "Skein algebras of surfaces",
+      "level": 3,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 237,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "skein",
+          "heading": true
+        },
+        {
+          "term": "bracket skein",
+          "heading": false
+        },
+        {
+          "term": "skein algebra",
+          "heading": false
+        },
+        {
+          "term": "kauﬀman bracket",
+          "heading": false
+        },
+        {
+          "term": "quantizations",
+          "heading": false
+        },
+        {
+          "term": "punctures",
+          "heading": false
+        }
+      ],
+      "extract": "to deﬁne another type of geometric quantum invariant. Suppose M = Mϕ is a 3-manifold obtained as the mapping torus of a diﬀeomorphism ϕ : Σ →Σ of a surface Σ. We can create a link L in M by adding punctures to Σ. At a root of unity a representation of the Kauﬀman bracket skein algebra of the punctured surface Σ determines a representation π1(Σ) →SL2(C) [BW19]. If ϕ ﬁxes the character of this representation it",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-kashaev-reshetikhin-invariants",
+      "number": null,
+      "title": "Kashaev-Reshetikhin invariants",
+      "level": 3,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "9",
+      "labelEnd": "10",
+      "words": 262,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "che",
+          "heading": false
+        },
+        {
+          "term": "rational function",
+          "heading": false
+        },
+        {
+          "term": "invariants",
+          "heading": true
+        },
+        {
+          "term": "dilogarithms",
+          "heading": false
+        },
+        {
+          "term": "tangles",
+          "heading": false
+        },
+        {
+          "term": "colored",
+          "heading": false
+        },
+        {
+          "term": "kashaev",
+          "heading": false
+        },
+        {
+          "term": "extending",
+          "heading": false
+        }
+      ],
+      "extract": "Morrison, and Snyder [Che+21]. Extending the original work of Kashaev and Reshetikhin [KR05] we show how to deﬁne quantum knot invariants KRℓdepending on a representation ρ(ℓ) of the extended knot group of K into SL2(C); the data extending ρ to ρ(ℓ) is closely related to a log- decoration of ρ. A major diﬀerence is that a point with W-character χ (Section 5.1) is assigned the adjoint module Uω/ ker χ, not the simple",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-tangles-octahedral-decompositions-and-coordinate",
+      "number": null,
+      "title": "Tangles, octahedral decompositions, and coordinates for representations",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 522,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "octahedral decompositions",
+          "heading": true
+        },
+        {
+          "term": "reidemeister moves",
+          "heading": false
+        },
+        {
+          "term": "tangle diagrams",
+          "heading": false
+        },
+        {
+          "term": "stabilization moves",
+          "heading": false
+        },
+        {
+          "term": "pivotal category",
+          "heading": false
+        },
+        {
+          "term": "representations",
+          "heading": true
+        },
+        {
+          "term": "colorings",
+          "heading": false
+        },
+        {
+          "term": "region",
+          "heading": false
+        }
+      ],
+      "extract": "10 4 I do not know of a example of this phe- nomenon, but I also do not know how to prove it cannot occur. 2 4 1 3 N W S E Figure 1: Standard region and segment labels near a crossing (of either sign). In this tangle region W is below segment 1 and region N. i j j′ Figure 2: Here region j′ is below region j across segment i. Section 3 We deﬁne a model of T, which is the data needed to deﬁne a functorial invariant of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-conventions-on-tangles-and-diagrams",
+      "number": null,
+      "title": "Conventions on tangles and diagrams",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 12,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 442,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tangles",
+          "heading": true
+        },
+        {
+          "term": "across segment",
+          "heading": false
+        },
+        {
+          "term": "edges intersecting",
+          "heading": false
+        },
+        {
+          "term": "link exterior",
+          "heading": false
+        },
+        {
+          "term": "wirtinger",
+          "heading": false
+        },
+        {
+          "term": "diagrams",
+          "heading": true
+        },
+        {
+          "term": "octahedral",
+          "heading": false
+        },
+        {
+          "term": "region",
+          "heading": false
+        }
+      ],
+      "extract": "A tangle is a (PL) embedding of arcs and circles into [0, 1] × R2 so that the endpoints of the arcs lie on {0} × R2 and {1} × R2, up to boundary-ﬁxing isotopy. Our convention is that tangles and their diagrams read left-to-right and that disjoint union of tangles is top-to-bottom. Unless otherwise stated all tangles are oriented and framed and tangle diagrams are given the blackboard 2. Tangles, octahedral",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-decorated-representations",
+      "number": null,
+      "title": "Decorated representations",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 14,
+      "labelStart": "11",
+      "labelEnd": "13",
+      "words": 723,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "decorated",
+          "heading": true
+        },
+        {
+          "term": "log-decorated matrices",
+          "heading": false
+        },
+        {
+          "term": "decorated matrix",
+          "heading": false
+        },
+        {
+          "term": "decorated representation",
+          "heading": false
+        },
+        {
+          "term": "octahedral decompositions",
+          "heading": false
+        },
+        {
+          "term": "decoration",
+          "heading": false
+        },
+        {
+          "term": "distinguished eigenvalue",
+          "heading": false
+        },
+        {
+          "term": "xiy",
+          "heading": false
+        }
+      ],
+      "extract": "Deﬁnition 2.2. A decorated representation ρ of a tangle T is a representation ρ : π(T) →SL2(C) with a choice of invariant line for each meridian of T. More formally, each component i of the oriented tangle has a conjugacy class of meridians [xi] ⊂π(T). For a representative xi ∈π(T) we choose a line Li ⊂C2 (thought of as a set of row vectors) with Liρ(xi) = Li. We frequently write Li = [vi] = Span(vi) to indicate vi",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-shadow-colored-diagrams-and-octahedral-decomposi",
+      "number": null,
+      "title": "Shadow-colored diagrams and octahedral decompositions",
+      "level": 2,
+      "pageStart": 14,
+      "pageEnd": 17,
+      "labelStart": "13",
+      "labelEnd": "16",
+      "words": 2002,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "octahedral decompositions",
+          "heading": true
+        },
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "admissible shadow",
+          "heading": false
+        },
+        {
+          "term": "octahedral coordinates",
+          "heading": false
+        },
+        {
+          "term": "shadow-colored",
+          "heading": true
+        },
+        {
+          "term": "m1b",
+          "heading": false
+        },
+        {
+          "term": "segment parameters",
+          "heading": false
+        },
+        {
+          "term": "region parameters",
+          "heading": false
+        }
+      ],
+      "extract": "[CGP14] F. Costantino, N. Geer, and B. Patureau-Mirand, “Quantum invariants of 3- manifolds via link surgery presentations and non-semi-simple categories”. arXiv doi [Bla+16] C. Blanchet, F. Costantino, N. Geer, and B. Patureau-Mirand, “Non-semi-simple TQFTs, Reidemeister torsion and Kashaev’s in- variants”. arXiv doi One way to study hyperbolic structures on tangles is to use ideal triangulation of the tangle",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-equivalence-of-tangles-via-diagrams",
+      "number": null,
+      "title": "Equivalence of tangles via diagrams",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 20,
+      "labelStart": "16",
+      "labelEnd": "19",
+      "words": 1148,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "shadow colorings",
+          "heading": false
+        },
+        {
+          "term": "colored reidemeister",
+          "heading": false
+        },
+        {
+          "term": "admissible colored",
+          "heading": false
+        },
+        {
+          "term": "reidemeister moves",
+          "heading": false
+        },
+        {
+          "term": "colored isotopic",
+          "heading": false
+        },
+        {
+          "term": "strand colored",
+          "heading": false
+        },
+        {
+          "term": "colored diagram",
+          "heading": false
+        },
+        {
+          "term": "pulling strand",
+          "heading": false
+        }
+      ],
+      "extract": "Let D be a colored diagram. The rules deﬁning shadow colorings are compatible with (framed, oriented) Reidemeister moves in the sense that applying a move to D uniquely deﬁnes the coloring of the new diagram D′. However, this coloring may not be admissible, and here we explain how to work around this. Deﬁnition 2.16. Let D and D′ be colored diagrams. We say they are related by a colored Reidemeister move if D′ is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-longitude-eigenvalues",
+      "number": null,
+      "title": "Longitude eigenvalues",
+      "level": 2,
+      "pageStart": 20,
+      "pageEnd": 22,
+      "labelStart": "19",
+      "labelEnd": "21",
+      "words": 659,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "blackboard-framed longitude",
+          "heading": false
+        },
+        {
+          "term": "longitude eigenvalue",
+          "heading": false
+        },
+        {
+          "term": "g2g1u",
+          "heading": false
+        },
+        {
+          "term": "vkρ",
+          "heading": false
+        },
+        {
+          "term": "wirtinger",
+          "heading": false
+        },
+        {
+          "term": "segment",
+          "heading": false
+        },
+        {
+          "term": "octahedral",
+          "heading": false
+        },
+        {
+          "term": "det",
+          "heading": false
+        }
+      ],
+      "extract": "A framed oriented link L has meridians mi and longitudes li for each component i. A decorated representation assigns eigenvalues mi to each ρ(mi), and because representatives of mi and li from the same peripheral subgroup commute it also determines longitude eigenvalues ℓi. For tangles it is less clear how to deﬁne longitudes without passing to the fundamental groupoid. However, for shadow-colored tangle diagrams we",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-invariants-from-models-of-t",
+      "number": null,
+      "title": "Invariants from models of T",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 22,
+      "labelStart": "21",
+      "labelEnd": "21",
+      "words": 301,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tangle invariants",
+          "heading": false
+        },
+        {
+          "term": "models",
+          "heading": true
+        },
+        {
+          "term": "pivotal category",
+          "heading": false
+        },
+        {
+          "term": "yang-baxter",
+          "heading": false
+        },
+        {
+          "term": "reshetikhin",
+          "heading": false
+        },
+        {
+          "term": "valued",
+          "heading": false
+        },
+        {
+          "term": "colored",
+          "heading": false
+        },
+        {
+          "term": "morphisms",
+          "heading": false
+        }
+      ],
+      "extract": "21 12 More precisely, our models correspond to what they call a regular representation of the underlying biquandle, while our pre-models correspond to their Yang-Baxter models. We have changed terminology to preserve the term “representation” for SL2(C)-representations. crossings, it is not hard to see that the contributions of the over-arcs to (2.21) cancel out and the contributions of the under-arcs telecsope, so",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-the-tangle-category",
+      "number": null,
+      "title": "The tangle category",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 24,
+      "labelStart": "21",
+      "labelEnd": "23",
+      "words": 697,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "g1u g2g1u",
+          "heading": false
+        },
+        {
+          "term": "tangle",
+          "heading": true
+        },
+        {
+          "term": "morphism g1u",
+          "heading": false
+        },
+        {
+          "term": "shadow colors",
+          "heading": false
+        },
+        {
+          "term": "tangle composition",
+          "heading": false
+        },
+        {
+          "term": "tangle diagrams",
+          "heading": false
+        },
+        {
+          "term": "colored diagrams",
+          "heading": false
+        },
+        {
+          "term": "region labels",
+          "heading": false
+        }
+      ],
+      "extract": "Usually in quantum topology we view (oriented, framed) tangles as a monoidal category: objects points morphisms tangles monoidal product disjoint union of points (and tangles) composition tangle composition (union along boundary points) This extends to tangles colored by a quandle Q in the obvious way: now the points and tangle (diagrams) are colored by elements of Q. To keep track of the octahedral shape parameters",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-pivotal-categories",
+      "number": null,
+      "title": "Pivotal categories",
+      "level": 2,
+      "pageStart": 24,
+      "pageEnd": 25,
+      "labelStart": "23",
+      "labelEnd": "24",
+      "words": 252,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "coev",
+          "heading": false
+        },
+        {
+          "term": "pivotal",
+          "heading": true
+        },
+        {
+          "term": "pivotal structure",
+          "heading": false
+        },
+        {
+          "term": "dual object",
+          "heading": false
+        },
+        {
+          "term": "cups",
+          "heading": false
+        }
+      ],
+      "extract": "We interpret the cups and caps of T as evaluation and coevaluation morphisms of our category C, which in turn are speciﬁed by a pivotal structure.14 This is a standard deﬁnition in quantum topology: see [Eti+15; GM26] for details. Let C be a (strict) monoidal category. We will always assume that C is linear over C with EndC(1) = C and 1 = C. Suppose that C has duals, so that each object V of C has a dual object V",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-invariants-from-models",
+      "number": null,
+      "title": "Invariants from models",
+      "level": 2,
+      "pageStart": 25,
+      "pageEnd": 27,
+      "labelStart": "24",
+      "labelEnd": "26",
+      "words": 1020,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "models",
+          "heading": true
+        },
+        {
+          "term": "pivotal structure",
+          "heading": false
+        },
+        {
+          "term": "pre-model",
+          "heading": false
+        },
+        {
+          "term": "reidemeister moves",
+          "heading": false
+        },
+        {
+          "term": "tensor categories",
+          "heading": false
+        },
+        {
+          "term": "morphism composition",
+          "heading": false
+        },
+        {
+          "term": "monoidal category",
+          "heading": false
+        },
+        {
+          "term": "braiding maps",
+          "heading": false
+        }
+      ],
+      "extract": "24 15 Such Hopf algebras are called involutive. Uω(sl2) is not involutive. where i 7→vi is a basis of V and i 7→vi is the dual basis. The standard identiﬁcation πV (x) = (f 7→f(v)) is a pivotal structure on Vect, so the downward maps are ev↓ V : v ⊗f 7→f(v) coev↑ V : 1 7→ X i vi ⊗vi For quantum invariants we want to work instead in the category H -mod of ﬁnite-dimensional modules over a Hopf algebra H over C. If V",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-link-invariants",
+      "number": null,
+      "title": "Link invariants",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 29,
+      "labelStart": "26",
+      "labelEnd": "28",
+      "words": 605,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "cut presentation",
+          "heading": false
+        },
+        {
+          "term": "idf",
+          "heading": false
+        },
+        {
+          "term": "link",
+          "heading": true
+        },
+        {
+          "term": "same shadow",
+          "heading": false
+        },
+        {
+          "term": "distinguished component",
+          "heading": false
+        },
+        {
+          "term": "simple object",
+          "heading": false
+        },
+        {
+          "term": "invariants",
+          "heading": true
+        }
+      ],
+      "extract": "For some models like the Chern-Simons invariant we can simply evaluate on a link diagram to get link invariants. However, the value of Zψ N on any link is 0 because of vanishing quantum dimensions. (See Section 5.5 for a concrete explanation.) To extract nontrivial invariants we use a standard trick. Deﬁnition 3.16. Let L be a link with a distinguished component K. A cut presentation of (L, K) is a tangle T with one",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-shadow-cocycles",
+      "number": null,
+      "title": "Shadow cocycles",
+      "level": 2,
+      "pageStart": 29,
+      "pageEnd": 31,
+      "labelStart": "28",
+      "labelEnd": "30",
+      "words": 734,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "shadow",
+          "heading": true
+        },
+        {
+          "term": "modiﬁed dimensions",
+          "heading": false
+        },
+        {
+          "term": "cocycles",
+          "heading": true
+        },
+        {
+          "term": "generic cocycle",
+          "heading": false
+        },
+        {
+          "term": "bead",
+          "heading": false
+        },
+        {
+          "term": "isotopic",
+          "heading": false
+        },
+        {
+          "term": "quandle",
+          "heading": false
+        },
+        {
+          "term": "vect",
+          "heading": false
+        }
+      ],
+      "extract": "Lemma 3.19 (Folk theorem). Any two cut presentations of (L, K) are isotopic as tangles. ⌟ I learned the idea behind this proof from Johnson-Freyd [Joh], which he learned from John H. Conway. Proof. Consider T as being inside a 3-ball B inside S3. After closing up T outside B we obtain a link isotopic to L. Invert S3 across the boundary of B. We now have a link ˜L with a bead (the image of the ball under the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-the-chern-simons-invariant-iψ-of-a-tangle",
+      "number": null,
+      "title": "The Chern-Simons invariant Iψ of a tangle",
+      "level": 1,
+      "pageStart": 31,
+      "pageEnd": 31,
+      "labelStart": "30",
+      "labelEnd": "30",
+      "words": 141,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chern-simons invariant",
+          "heading": true
+        },
+        {
+          "term": "tangle",
+          "heading": true
+        },
+        {
+          "term": "g4u",
+          "heading": false
+        },
+        {
+          "term": "v2g1u",
+          "heading": false
+        }
+      ],
+      "extract": "30 The squared longitude eigenvalue is not a generic cocycle because it depends on a choice of component, but if we take the product over all components we get a cocycle: Example 3.22. L(u, g1, g4) = aE aW b2b3 b1b4 = det(g4u, e2) det(g1u, e2) (v1u)(v2u) (v2g1u)(v1g4u) is a generic 2-cocyle by Lemma 2.24. 4. The Chern-Simons invariant Iψ of a tangle Inoue and Kabaya [IK14] showed how to use shadow colorings and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-points",
+      "number": null,
+      "title": "Points",
+      "level": 2,
+      "pageStart": 31,
+      "pageEnd": 32,
+      "labelStart": "30",
+      "labelEnd": "31",
+      "words": 307,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "line bundle",
+          "heading": false
+        },
+        {
+          "term": "region parameters",
+          "heading": false
+        },
+        {
+          "term": "oriented point",
+          "heading": false
+        },
+        {
+          "term": "det",
+          "heading": false
+        },
+        {
+          "term": "e2πiβ",
+          "heading": false
+        }
+      ],
+      "extract": "For a, b ∈C× let Γ(a, b) be the vector space of functions on the set of logarithms of b f : β ∈C e2πiβ = b →C that are quasi-periodic with period 1 and constant a: f(β + 1) = af(β). This vector space is obviously 1-dimensional, and the family of vector spaces (a, b) 7→Γ(a, b) is a line bundle over C× × C× in a natural way. We write |a, β⟩for the element of Γ(a, b) sending β to 1. Usually a will be clear and we",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-crossings",
+      "number": null,
+      "title": "Crossings",
+      "level": 2,
+      "pageStart": 32,
+      "pageEnd": 34,
+      "labelStart": "31",
+      "labelEnd": "33",
+      "words": 837,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "admissible colorings",
+          "heading": false
+        },
+        {
+          "term": "segment parameters",
+          "heading": false
+        },
+        {
+          "term": "line bundle",
+          "heading": false
+        },
+        {
+          "term": "b1m",
+          "heading": false
+        },
+        {
+          "term": "arxiv doi",
+          "heading": false
+        },
+        {
+          "term": "log-meridians",
+          "heading": false
+        },
+        {
+          "term": "chern-simons invariant",
+          "heading": false
+        },
+        {
+          "term": "e2πiζ",
+          "heading": false
+        }
+      ],
+      "extract": "The value of Iψ on a crossing is a particular normalization of the Chern-Simons invariant of an ideal octahedron, which we divide it into four ideal tetrahedra. The value on each can be computed using a special function called the dilogarithm. We discuss our variant λ(ζ) = Li2(e2πiζ) 2πi + ζ log(1 −e2πiζ) of the dilogarithm further in Appendix A. Here we observe that eλ is a meromorphic function so we do not need to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-recovering-the-standard-chern-simons-invariant",
+      "number": null,
+      "title": "Recovering the standard Chern-Simons invariant",
+      "level": 2,
+      "pageStart": 34,
+      "pageEnd": 35,
+      "labelStart": "33",
+      "labelEnd": "34",
+      "words": 1145,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chern-simons invariant",
+          "heading": true
+        },
+        {
+          "term": "region parameters",
+          "heading": false
+        },
+        {
+          "term": "correction term",
+          "heading": false
+        },
+        {
+          "term": "complex chern-simons",
+          "heading": false
+        },
+        {
+          "term": "ﬂattening",
+          "heading": false
+        },
+        {
+          "term": "gluing equations",
+          "heading": false
+        },
+        {
+          "term": "shape parameters",
+          "heading": false
+        },
+        {
+          "term": "thurston gluing",
+          "heading": false
+        }
+      ],
+      "extract": "Before we prove that Iψ is a tangle invariant we explain why it recovers the Chern-Simons invariant. Let τ be an ideal triangulation of a cusped 3-manifold M. Choosing shape parameters zj i indexed by the tetrahedra i of τ satisfying Thurston’s gluing equations determines a hyperbolic structure on M. Neumann [Neu04] explains how to compute the Chern-Simons invariant of M using the additional data of a ﬂattening,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-026-iψ-is-a-tangle-invariant",
+      "number": null,
+      "title": "Iψ is a tangle invariant",
+      "level": 2,
+      "pageStart": 35,
+      "pageEnd": 36,
+      "labelStart": "34",
+      "labelEnd": "35",
+      "words": 67,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tangle",
+          "heading": true
+        },
+        {
+          "term": "underling",
+          "heading": false
+        },
+        {
+          "term": "log-meridians",
+          "heading": false
+        }
+      ],
+      "extract": "Theorem 4.8. Let D be a tangle diagram and (ρ, u) an admissible shadow coloring of D. Then for any choice of log-meridians µ Iψ(D, ρ, u, µ) is an isotopy invariant of D, so we can write it as a function of the underling colored tangle (T, ρ, u, µ). It is gauge-invariant: if (ρ′, u′) is obtained from (ρ, u) by a gauge transformation, then",
+      "extractCut": false
+    },
+    {
+      "id": "sec-027-the-quantum-invariant-𝒵ψ",
+      "number": null,
+      "title": "The quantum invariant 𝒵ψ",
+      "level": 1,
+      "pageStart": 36,
+      "pageEnd": 37,
+      "labelStart": "35",
+      "labelEnd": "36",
+      "words": 788,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "non-pinched shadow",
+          "heading": false
+        },
+        {
+          "term": "quantum invariant",
+          "heading": true
+        },
+        {
+          "term": "quasi-periodic functions",
+          "heading": false
+        },
+        {
+          "term": "lifted dilogarithm",
+          "heading": false
+        },
+        {
+          "term": "braidings",
+          "heading": false
+        },
+        {
+          "term": "log-meridian",
+          "heading": false
+        },
+        {
+          "term": "weyl algebra",
+          "heading": false
+        }
+      ],
+      "extract": "N 35 Iψ(T, ρ′, u′, µ) = Iψ(T, ρ, u, µ) . It depends on choice of the log-meridians as (4.10) Iψ(T, ρ, u, µ′) = Iψ(T, ρ, u, µ) . Y i ℓ2∆µi i (T, ρ, u) where ∆µi = µ′ i −µi. ⌟ Proof. The claim about log-meridian dependence follows from Theorem 4.3 and the deﬁnition of ℓ2 i . By Corollary 3.14 the other claims follow from showing that Iψ is a model of T. It is obviously regular and simple, so we need to prove it sends",
+      "extractCut": true
+    },
+    {
+      "id": "sec-028-the-quantum-group-and-the-weyl-algebra",
+      "number": null,
+      "title": "The quantum group and the Weyl algebra",
+      "level": 2,
+      "pageStart": 37,
+      "pageEnd": 38,
+      "labelStart": "36",
+      "labelEnd": "37",
+      "words": 431,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pivotal structure",
+          "heading": false
+        },
+        {
+          "term": "uω-module",
+          "heading": false
+        },
+        {
+          "term": "algebra",
+          "heading": true
+        },
+        {
+          "term": "pivot",
+          "heading": false
+        },
+        {
+          "term": "casimir",
+          "heading": false
+        },
+        {
+          "term": "weyl",
+          "heading": true
+        },
+        {
+          "term": "recovers",
+          "heading": false
+        },
+        {
+          "term": "quantum",
+          "heading": true
+        }
+      ],
+      "extract": "Deﬁnition 5.1. Quantum sl2 is the algebra Uq = Uq(sl2) over C[q1/2, q−1/2] with generators K, K−1, E, F subject to the relations17 KE = qEK KF = qFK [E, F] = (q1/2 −q−1/2)(K −K−1). It is a Hopf algebra, with the coproduct ∆(K) = K ⊗K, ∆(E) = E ⊗K + 1 ⊗E, ∆(F) = F ⊗1 + K−1 ⊗F and antipode S(K) = K−1, S(E) = −EK−1, S(F) = −KF. The center of Uq is freely generated by the Casimir element Ω= EF + q−1/2K + q1/2K−1. Set q",
+      "extractCut": true
+    },
+    {
+      "id": "sec-029-points",
+      "number": null,
+      "title": "Points",
+      "level": 2,
+      "pageStart": 38,
+      "pageEnd": 40,
+      "labelStart": "37",
+      "labelEnd": "39",
+      "words": 1075,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bvn",
+          "heading": false
+        },
+        {
+          "term": "w-module",
+          "heading": false
+        },
+        {
+          "term": "uω-module",
+          "heading": false
+        },
+        {
+          "term": "central character",
+          "heading": false
+        },
+        {
+          "term": "e2πiβ",
+          "heading": false
+        },
+        {
+          "term": "quasi-periodic",
+          "heading": false
+        },
+        {
+          "term": "highest weight",
+          "heading": false
+        },
+        {
+          "term": "natural choice",
+          "heading": false
+        }
+      ],
+      "extract": "Next we deﬁne the value of Zψ N on a point, which will be a Uω-module. It is natural to describe these via the natural action of W on spaces of quasi-periodic functions as in Section 4. Deﬁnition 5.6. For a, b ∈C× and µ ∈C let ΓN(a, b, µ) be the vector space of functions f : β ∈C e2πiβ = b →C on the lattice of logarithms of b that are quasi-periodic with constant a and period N: f(β + N) = af(β). It is clear that (x",
+      "extractCut": true
+    },
+    {
+      "id": "sec-030-crossings",
+      "number": null,
+      "title": "Crossings",
+      "level": 2,
+      "pageStart": 40,
+      "pageEnd": 43,
+      "labelStart": "39",
+      "labelEnd": "42",
+      "words": 1874,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pinched crossing",
+          "heading": false
+        },
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "braiding kernels",
+          "heading": false
+        },
+        {
+          "term": "braiding depends",
+          "heading": false
+        },
+        {
+          "term": "uω-modules",
+          "heading": false
+        },
+        {
+          "term": "colored crossing",
+          "heading": false
+        },
+        {
+          "term": "modules assigned",
+          "heading": false
+        },
+        {
+          "term": "b3m",
+          "heading": false
+        }
+      ],
+      "extract": "It is frequently said that Uq is a quasi-triangular Hopf algebra but strictly speaking this is false. The problem is that the universal R-matrix R is not an element of Uq ⊗Uq, but instead of an appropriate ℏ-adic completion Uℏb⊗Uℏat q = eℏ. Despite this, when q is not a root of unity the action of R converges and gives Uq -mod the structure of a braided category. The key algebraic fact is that the generators E, F",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-recovering-the-classical-chern-simons-invariant",
+      "number": null,
+      "title": "Recovering the classical Chern-Simons invariant Iψ",
+      "level": 2,
+      "pageStart": 43,
+      "pageEnd": 44,
+      "labelStart": "42",
+      "labelEnd": "43",
+      "words": 231,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "det",
+          "heading": false
+        },
+        {
+          "term": "w-module",
+          "heading": false
+        },
+        {
+          "term": "inverses",
+          "heading": false
+        }
+      ],
+      "extract": "Since our quantization parameter is ω = e2πi/N setting N = 1 should correspond to the classical case.23 Here we support our interpretation of Zψ N as a quantization of Iψ by explaining in detail why Zψ 1 recovers the inverse of Iψ. 5. The quantum invariant Zψ N 43 By deﬁnition the underlying vector space of the W-module Γ1(a, b, µ) is Γ(a, b) as deﬁned in Section 4.1. However because of our slightly diﬀerent",
+      "extractCut": true
+    },
+    {
+      "id": "sec-032-tangle-and-link-invariants",
+      "number": null,
+      "title": "Tangle and link invariants",
+      "level": 2,
+      "pageStart": 44,
+      "pageEnd": 46,
+      "labelStart": "43",
+      "labelEnd": "45",
+      "words": 824,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tangle",
+          "heading": true
+        },
+        {
+          "term": "opposite log-decoration",
+          "heading": false
+        },
+        {
+          "term": "log-meridians",
+          "heading": false
+        },
+        {
+          "term": "ith component",
+          "heading": false
+        },
+        {
+          "term": "open component",
+          "heading": false
+        },
+        {
+          "term": "link",
+          "heading": true
+        },
+        {
+          "term": "decorated representation",
+          "heading": false
+        },
+        {
+          "term": "isotopy invariant",
+          "heading": false
+        }
+      ],
+      "extract": "Above we showed how to interpret the colored segments and crossings of T as maps of Uω- modules. In other words, we have deﬁned a pre-model Zψ N of T in CN, hence a 2-functor (as in Deﬁnition 3.10) Zψ N : T →BCN. Our claim is that Zψ N(D) depends only on the isotopy class of the colored diagram D = (D, ρ, u, µ). By Corollary 3.14 this follows from showing that Zψ N is a model of T valued in CN. We do this in Section",
+      "extractCut": true
+    },
+    {
+      "id": "sec-033-state-sum-description-of-the-invariant-and-examp",
+      "number": null,
+      "title": "State-sum description of the invariant and examples",
+      "level": 1,
+      "pageStart": 46,
+      "pageEnd": 48,
+      "labelStart": "45",
+      "labelEnd": "47",
+      "words": 1076,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "state-sum description",
+          "heading": true
+        },
+        {
+          "term": "internal segment",
+          "heading": false
+        },
+        {
+          "term": "segment parameters",
+          "heading": false
+        },
+        {
+          "term": "boundary segments",
+          "heading": false
+        },
+        {
+          "term": "cut presentation",
+          "heading": false
+        },
+        {
+          "term": "log-meridians",
+          "heading": false
+        },
+        {
+          "term": "vector bundle",
+          "heading": false
+        },
+        {
+          "term": "decorated representation",
+          "heading": false
+        }
+      ],
+      "extract": "45 25 In a more physical convention we would instead write this as eNSD, as in [McP26]. (b) Zψ N(L, K; ρ, µ) depends on the log-meridians as in (5.17). More abstractly, Zψ N(L, K) is a section of a rank N c holomorphic vector bundle over the space R(L) of decorated representations of L, where c is the number of components of L. ⌟ Proof. (a) In Section 9.1 we show that Zψ N is a simple model and then we can use",
+      "extractCut": true
+    },
+    {
+      "id": "sec-034-example-the-figure-eight-knot",
+      "number": null,
+      "title": "Example: the figure-eight knot",
+      "level": 2,
+      "pageStart": 48,
+      "pageEnd": 52,
+      "labelStart": "47",
+      "labelEnd": "51",
+      "words": 1533,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "boundary-parabolic representations",
+          "heading": false
+        },
+        {
+          "term": "x3x x1x",
+          "heading": false
+        },
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "admissible shadow",
+          "heading": false
+        },
+        {
+          "term": "state-sum description",
+          "heading": false
+        },
+        {
+          "term": "log-meridian",
+          "heading": false
+        },
+        {
+          "term": "unique decoration",
+          "heading": false
+        },
+        {
+          "term": "meridian eigenvalue",
+          "heading": false
+        }
+      ],
+      "extract": "For small values of N we numerically compute the value of Zψ N(41, ρ, µ) for the ﬁgure eight knot 41 and all boundary-parabolic representations ρ : π1(M41) →SL2(C). Our examples suggest that Zψ N depends nontrivially only on ρ as a PSL2(C) = Isom(H3) representation: the dependence on the choice of lift to SL2(C) is trivial and there is only one class of log-meridians that give a nonzero invariant. 26 These show",
+      "extractCut": true
+    },
+    {
+      "id": "sec-035-example-hopf-links",
+      "number": null,
+      "title": "Example: Hopf links",
+      "level": 2,
+      "pageStart": 52,
+      "pageEnd": 55,
+      "labelStart": "51",
+      "labelEnd": "54",
+      "words": 755,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "state-sum description",
+          "heading": false
+        },
+        {
+          "term": "highest-weight basis",
+          "heading": false
+        },
+        {
+          "term": "ωnγ",
+          "heading": false
+        },
+        {
+          "term": "decoration",
+          "heading": false
+        },
+        {
+          "term": "log-decoration",
+          "heading": false
+        },
+        {
+          "term": "hopf",
+          "heading": true
+        },
+        {
+          "term": "boundary-parabolic",
+          "heading": false
+        },
+        {
+          "term": "both crossings",
+          "heading": false
+        }
+      ],
+      "extract": "Next we compute Zψ N in closed form for Hopf links. Unlike for boundary-parabolic representations we see that Zψ N depends on the choice of decoration, and studying this dependence leads to Conjecture 2. Let LH be the (positively linked, zero-framed) Hopf link and K1 one of its components. The tangle diagram below is a presentation of (LH, K1). We can parametrize representations ρ of (the exterior of) LH by choosing",
+      "extractCut": true
+    },
+    {
+      "id": "sec-036-the-pinched-limit",
+      "number": null,
+      "title": "The pinched limit",
+      "level": 1,
+      "pageStart": 55,
+      "pageEnd": 55,
+      "labelStart": "54",
+      "labelEnd": "54",
+      "words": 280,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pinched",
+          "heading": true
+        },
+        {
+          "term": "ωnζ",
+          "heading": false
+        },
+        {
+          "term": "ω2µ1n",
+          "heading": false
+        },
+        {
+          "term": "limit",
+          "heading": true
+        },
+        {
+          "term": "enforcing",
+          "heading": false
+        }
+      ],
+      "extract": "54 Using the deﬁnition (A.10) of eφ and φ(ζ) φ(ζ + N −1) = 1 −ωNζ 1 −ωζ we can re-write the summand as a product of terms of the form φ(θ) eφ(−θ). Applying the inversion relation (A.11) shows that (6.10) is equal to (6.11) ω−6µ1 ˜µ2 N 2 N−1 X n2,n2,n4=0 QN(ζ + n4) QN(ζS + n3 −n2) QN(ζE + n4 −n3) QN(−ζW −n2) × 1 −ω−Nζ 1 −ω−ζ−n4 1 −ω−N(ζ−2µ1) 1 −ω−ζ+2µ1−n2 × ω2µ1n3+˜µ2(2n2−2n4+1−N)+(N−1)(ζ+ζS+n4+n3−n2) where QN(ζ) =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-037-the-braiding-at-a-pinched-crossing",
+      "number": null,
+      "title": "The braiding at a pinched crossing",
+      "level": 2,
+      "pageStart": 55,
+      "pageEnd": 58,
+      "labelStart": "54",
+      "labelEnd": "57",
+      "words": 954,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pinched crossing",
+          "heading": true
+        },
+        {
+          "term": "pinched limit",
+          "heading": false
+        },
+        {
+          "term": "e-nilpotent",
+          "heading": false
+        },
+        {
+          "term": "braiding",
+          "heading": true
+        },
+        {
+          "term": "n1n",
+          "heading": false
+        },
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "braiding matrix",
+          "heading": false
+        },
+        {
+          "term": "matrix coeﬃcients",
+          "heading": false
+        }
+      ],
+      "extract": "By deﬁnition, a shadow-coloring 7. The pinched limit 55 g1, [v1], m1 g2, [v2], m2 u of a crossing (of either sign) is pinched if [v1] = [v2] as subspaces of C2 (i.e. as points of CP1). At any pinched crossing the segment parameters are given by b m1b m2b b for some b ∈C×. As a consequence the arguments of the quantum dilogarithms in the braiding kernels (5.14,5.15) lie in Z where the poles and zeros of φ are. Given",
+      "extractCut": true
+    },
+    {
+      "id": "sec-038-recovering-the-kashaevakutsu-deguchi-ohtsuki-inv",
+      "number": null,
+      "title": "Recovering the Kashaev–Akutsu-Deguchi-Ohtsuki invariants",
+      "level": 2,
+      "pageStart": 58,
+      "pageEnd": 60,
+      "labelStart": "57",
+      "labelEnd": "59",
+      "words": 688,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cgp",
+          "heading": false
+        },
+        {
+          "term": "standard decoration",
+          "heading": false
+        },
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "reducible representation",
+          "heading": false
+        },
+        {
+          "term": "assigns every",
+          "heading": false
+        },
+        {
+          "term": "modiﬁed dimensions",
+          "heading": false
+        },
+        {
+          "term": "diagonalizable",
+          "heading": false
+        },
+        {
+          "term": "e-nilpotent",
+          "heading": false
+        }
+      ],
+      "extract": "Below we explain how to recover Kashaev’s quantum dilogarithm invariant [Kas95] and the ADO invariants [ADO92] from Zψ N(L, K; ρ, µ) in the limit where ρ is reducible (hence geometrically trivial). For simplicity we consider only links, although there are similar results for tangles. Deﬁnition 7.5. Let L be a (framed, oriented) link. A representation ρ : π1(ML) →SL2(C) makes C2 a π1(ML)-module. We say ρ is reducible",
+      "extractCut": true
+    },
+    {
+      "id": "sec-039-mirror-images-and-the-reidemeister-torsion",
+      "number": null,
+      "title": "Mirror images and the Reidemeister torsion",
+      "level": 1,
+      "pageStart": 60,
+      "pageEnd": 62,
+      "labelStart": "59",
+      "labelEnd": "61",
+      "words": 849,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "reidemeister torsion",
+          "heading": true
+        },
+        {
+          "term": "mirror images",
+          "heading": true
+        },
+        {
+          "term": "mcp22a",
+          "heading": false
+        },
+        {
+          "term": "mcp",
+          "heading": false
+        },
+        {
+          "term": "g2g",
+          "heading": false
+        },
+        {
+          "term": "link invariant",
+          "heading": false
+        },
+        {
+          "term": "weight modules",
+          "heading": false
+        },
+        {
+          "term": "meridian",
+          "heading": false
+        }
+      ],
+      "extract": "59 Now consider the case where ρ is reducible but not necessarily diagonalizable. We may gauge- transform ρ so that, for each meridian mj, ρ(mj) = e2πiµj 0 cj e−2πiµj Zψ N(L, Ki; ρ, µ) is a holomorphic function of the parameters µj and cj, which are coordinates on the reducible part of the log-decorated representation variety. Write ρ0 for the diagonal repre- sentation obtained by setting each ck to 0. Our claim",
+      "extractCut": true
+    },
+    {
+      "id": "sec-040-𝒵ψ-is-a-model",
+      "number": null,
+      "title": "𝒵ψ is a model",
+      "level": 1,
+      "pageStart": 62,
+      "pageEnd": 63,
+      "labelStart": "61",
+      "labelEnd": "62",
+      "words": 280,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "model",
+          "heading": true
+        },
+        {
+          "term": "mcp22a",
+          "heading": false
+        },
+        {
+          "term": "canonical vector",
+          "heading": false
+        },
+        {
+          "term": "vector space",
+          "heading": false
+        }
+      ],
+      "extract": "N is a model 61 Its image under Zψ N is a morphism Zψ N(D) : C →ΓN(χ1) ⊗ΓN(χ2) ⊗ΓN(χ2)∗⊗ΓN(χ1)∗ which as usual we identify with the vector Zψ N(D) (1). There is an obvious vector space isomor- phism Φ: ΓN(χ1) ⊗ΓN(χ2) ⊗ΓN(χ2)∗⊗ΓN(χ1)∗ →(ΓN(χ1) ⊠ΓN(χ1)∗) ⊗(ΓN(χ2) ⊠ΓN(χ2)∗) = DN(χ1) ⊗DN(χ2) and Φ(Zψ N(D)) = v(χ1) ⊗v(χ2) is the canonical vector. Now consider the diagram D′ g3 g4 g4 g3 g1 g2 g1 g2 u There is a similar",
+      "extractCut": true
+    },
+    {
+      "id": "sec-041-absolute-simplicity-of-modules",
+      "number": null,
+      "title": "Absolute simplicity of modules",
+      "level": 2,
+      "pageStart": 63,
+      "pageEnd": 64,
+      "labelStart": "62",
+      "labelEnd": "63",
+      "words": 658,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "nvn",
+          "heading": false
+        },
+        {
+          "term": "uω-module",
+          "heading": false
+        },
+        {
+          "term": "suter",
+          "heading": false
+        },
+        {
+          "term": "sut",
+          "heading": false
+        },
+        {
+          "term": "simple module",
+          "heading": false
+        },
+        {
+          "term": "scalar matrix",
+          "heading": false
+        },
+        {
+          "term": "simplicity",
+          "heading": true
+        },
+        {
+          "term": "diagonalizable",
+          "heading": false
+        }
+      ],
+      "extract": "9.1. Absolute simplicity of modules Theorem 9.1. Let (g, [v], u) be an admissible shadow coloring of a point and µ a log-meridian. Then the Uω-module V = Zψ N(g, [v], u) = ΓN(a, b, µ) is absolutely simple: every morphism f : V →V of Uω-modules is a scalar multiple of the identity. ⌟ Proof. A simple module over an algebraically closed ﬁeld (here C) is absolutely simple by Schur’s Lemma. We show that in most cases V",
+      "extractCut": true
+    },
+    {
+      "id": "sec-042-the-r₂-moves",
+      "number": null,
+      "title": "The R₂ moves",
+      "level": 2,
+      "pageStart": 64,
+      "pageEnd": 65,
+      "labelStart": "63",
+      "labelEnd": "64",
+      "words": 357,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "g2g1u",
+          "heading": false
+        },
+        {
+          "term": "segment parameters",
+          "heading": false
+        },
+        {
+          "term": "g1u",
+          "heading": false
+        },
+        {
+          "term": "µ1µ",
+          "heading": false
+        }
+      ],
+      "extract": "Recall the diagram Ra 2 of Figure 7. Our goal is to show that, for any admissible coloring (ρ, u) of Ra 2 and any log-decoration µ, Zψ N(Ra 2, ρ, u, µ) = id . This will also show Zψ N Rb 2 = id because the right inverse of a square matrix is also a left inverse. Any shadow coloring of Ra 2 is as below: (9.1) (g2, [v2]) (g−1 1 g2g1, [v2g1]) (g1, [v1]) (g1, [v1]) (g2, [v2]) (g1, [v1]) u g1u g1u g−1 1 g2g1u g2g1u We",
+      "extractCut": true
+    },
+    {
+      "id": "sec-043-the-sideways-r₂-moves",
+      "number": null,
+      "title": "The sideways R₂ moves",
+      "level": 2,
+      "pageStart": 65,
+      "pageEnd": 66,
+      "labelStart": "64",
+      "labelEnd": "65",
+      "words": 224,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sideways",
+          "heading": true
+        },
+        {
+          "term": "moves",
+          "heading": true
+        },
+        {
+          "term": "re-write",
+          "heading": false
+        }
+      ],
+      "extract": "The sideways moves Ra 2 and Rb 2 are similar to the R2 move. As before it suﬃces to check the Rb 2 move. Choose an admissible shadow coloring and log-meridians and assign logarithms of the segment parameters as (9.2) β2 β3 β2′ β3′ β1 β4 9. Zψ N is a model 65 Let Z = Zψ N(D, ρ, u, µ) as before. Using the expressions for the sideways R-matrices in Sec- tion 6.1 and applying some obvious cancellations we see that",
+      "extractCut": true
+    },
+    {
+      "id": "sec-044-the-r₃-move",
+      "number": null,
+      "title": "The R₃ move",
+      "level": 2,
+      "pageStart": 66,
+      "pageEnd": 68,
+      "labelStart": "65",
+      "labelEnd": "67",
+      "words": 800,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "shadow coloring",
+          "heading": false
+        },
+        {
+          "term": "admissible shadow",
+          "heading": false
+        },
+        {
+          "term": "nth roots",
+          "heading": false
+        },
+        {
+          "term": "ωµi",
+          "heading": false
+        },
+        {
+          "term": "generic cocycles",
+          "heading": false
+        },
+        {
+          "term": "d2n",
+          "heading": false
+        },
+        {
+          "term": "segment parameters",
+          "heading": false
+        },
+        {
+          "term": "identity map",
+          "heading": false
+        }
+      ],
+      "extract": "Our proof follows [MR25] but uses the language of shadow colorings and gives more detail. We need to show that Zψ N(R3, ρ, u, µ) is the identity map for every admissible shadow coloring (ρ, u) and log-decoration µ = (µ1, µ2, µ3) of the diagram R3 of Figure 7f. By Lemma 2.24(a) ℓ2 i (R3) = 1 for every component, so by Lemma 5.11 Zψ N depends only on the Nth roots ωµi of the meridian eigenvalues, not their logarithms",
+      "extractCut": true
+    },
+    {
+      "id": "sec-045-dilogarithms",
+      "number": null,
+      "title": "Dilogarithms",
+      "level": 1,
+      "pageStart": 68,
+      "pageEnd": 68,
+      "labelStart": "67",
+      "labelEnd": "67",
+      "words": 1,
+      "summary": null,
+      "keywords": [],
+      "extract": "67",
+      "extractCut": false
+    },
+    {
+      "id": "sec-046-the-r₁ᶠʳ-move",
+      "number": null,
+      "title": "The R₁ᶠʳ move",
+      "level": 2,
+      "pageStart": 68,
+      "pageEnd": 75,
+      "labelStart": "67",
+      "labelEnd": "74",
+      "words": 2927,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "arxiv doi",
+          "heading": false
+        },
+        {
+          "term": "calvin mcphail-snyder",
+          "heading": false
+        },
+        {
+          "term": "issn",
+          "heading": false
+        },
+        {
+          "term": "bertrand patureau-mirand",
+          "heading": false
+        },
+        {
+          "term": "nathan geer",
+          "heading": false
+        },
+        {
+          "term": "ωnζ",
+          "heading": false
+        },
+        {
+          "term": "helen wong",
+          "heading": false
+        },
+        {
+          "term": "rinat kashaev",
+          "heading": false
+        }
+      ],
+      "extract": "1 move To show that Zψ N Rfr 1 is the identity we compute the left and right hand positive twists and conﬁrm that they have the same value. Lemma 9.4. For any log-meridian µ, (9.4) Zψ N   (g, [v], µ) u   = ωµ(µ+1−N) idZψ N(g,[v],µ) ⌟ Proof. The crossing is always pinched and represents an endomorphism of an absolutely simple object, so the relevant variable assignment for the state-sum is β β β + µ + n β + µ +",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 2,
+        "items": [
+          "Contents",
+          "Zψ N is a model"
+        ]
+      },
+      "found_not_listed": {
+        "count": 0,
+        "items": []
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "shadow coloring",
+      "heading": false
+    },
+    {
+      "term": "admissible shadow",
+      "heading": false
+    },
+    {
+      "term": "tangle invariants",
+      "heading": true
+    },
+    {
+      "term": "octahedral coloring",
+      "heading": false
+    },
+    {
+      "term": "colored tangle",
+      "heading": false
+    },
+    {
+      "term": "tangle diagram",
+      "heading": false
+    },
+    {
+      "term": "log-decorated tangle",
+      "heading": false
+    },
+    {
+      "term": "shadow color",
+      "heading": false
+    },
+    {
+      "term": "link invariants",
+      "heading": true
+    },
+    {
+      "term": "e-nilpotent shadow",
+      "heading": false
+    },
+    {
+      "term": "choose tangle",
+      "heading": false
+    },
+    {
+      "term": "same shadow",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 3,
+      "label": "2",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 4,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "4",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 6,
+      "label": "5",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 7,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 8,
+      "label": "7",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 9,
+      "label": "8",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 10,
+      "label": "9",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 11,
+      "label": "10",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 12,
+      "label": "11",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 13,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 14,
+      "label": "13",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 15,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 16,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 17,
+      "label": "16",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 18,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 19,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 20,
+      "label": "19",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 21,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 22,
+      "label": "21",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 23,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 24,
+      "label": "23",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 25,
+      "label": "24",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 26,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 27,
+      "label": "26",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 28,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 29,
+      "label": "28",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 30,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 31,
+      "label": "30",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 32,
+      "label": "31",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 33,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 34,
+      "label": "33",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 35,
+      "label": "34",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 36,
+      "label": "35",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 37,
+      "label": "36",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 38,
+      "label": "37",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 39,
+      "label": "38",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 40,
+      "label": "39",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 41,
+      "label": "40",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 42,
+      "label": "41",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 43,
+      "label": "42",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 44,
+      "label": "43",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 45,
+      "label": "44",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 46,
+      "label": "45",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 47,
+      "label": "46",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 48,
+      "label": "47",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 49,
+      "label": "48",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 50,
+      "label": "49",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 51,
+      "label": "50",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 52,
+      "label": "51",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 53,
+      "label": "52",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 54,
+      "label": "53",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 55,
+      "label": "54",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 56,
+      "label": "55",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 57,
+      "label": "56",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 58,
+      "label": "57",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 59,
+      "label": "58",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 60,
+      "label": "59",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 61,
+      "label": "60",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 62,
+      "label": "61",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 63,
+      "label": "62",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 64,
+      "label": "63",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 65,
+      "label": "64",
+      "source": "printed",
+      "confidence": 1
+    },
+    {
+      "physical": 66,
+      "label": "65",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 67,
+      "label": "66",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 68,
+      "label": "67",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 69,
+      "label": "68",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 70,
+      "label": "69",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 71,
+      "label": "70",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 72,
+      "label": "71",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 73,
+      "label": "72",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 74,
+      "label": "73",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 75,
+      "label": "74",
+      "source": "printed",
+      "confidence": 0.85
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Standard region and segment labels near a crossing (of either sign). In this tangle region W is below segment 1 and region N",
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Here region j′ is below region j across segment i",
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Positive (left) and negative (right) crossings with our standard segment labeling",
+      "page": 12,
+      "pageLabel": "11",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "A side view of the ideal octahedron at a positive crossing. The dashed edges indicate identiﬁcations of P± with P ′",
+      "page": 14,
+      "pageLabel": "13",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "Rule for shadow colorings",
+      "page": 14,
+      "pageLabel": "13",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "title": "Segment and region parameters",
+      "page": 15,
+      "pageLabel": "14",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "title": "We call replacing an appropriate number of parallel unlinked strands with one of the diagrams above (or vice-versa) a colored Reidemeister move",
+      "page": 18,
+      "pageLabel": "17",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "title": "Graphical description of gauge transformations. The thick strands represent bundles of incoming and outgoing segments (possibly empty) with arbitrary colorings",
+      "page": 19,
+      "pageLabel": "18",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "9",
+      "title": "Stabilizations of a diagram D. The thick strands represent collections of incoming and outgoing segments",
+      "page": 19,
+      "pageLabel": "18",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "10",
+      "title": "Signs for the contributions of the segment parameters to the squared longtidue",
+      "page": 20,
+      "pageLabel": "19",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "11",
+      "title": "Braidings that are not oriented left-to-right are determined by rotation (via planar isotopy) and the pivotal structure",
+      "page": 26,
+      "pageLabel": "25",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "12",
+      "title": "A cut presentation of the ﬁgure eight knot with labeled arcs",
+      "page": 49,
+      "pageLabel": "48",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "Approximate values of the quantum invariant for (lifts of) the boundary-parabolic PSL2(C) representations ρ1, ρ2 of the 41 knot exterior at the log-meridian µ = (N −1)/2. Here ρ1 is the",
+      "page": 51,
+      "pageLabel": "50",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "13",
+      "title": "Two commuting matrices g1, g2 ∈SL2(C) give a representation of the Hopf link exterior. Fixing the decoration of the open component there are two choices of decoration of the closed component. (Here v, w are eigenvectors of g1 and g2.) We call the corresponding decorated representations ρ and ˜ρ",
+      "page": 52,
+      "pageLabel": "51",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 48,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 48,
+      "note": "3 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "1 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p68); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 48 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2509.02365v3"
+  }
+}

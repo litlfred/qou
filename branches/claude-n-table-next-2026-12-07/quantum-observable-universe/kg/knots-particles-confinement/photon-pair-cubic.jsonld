@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-pair-cubic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-pair-cubic",
+  "kind": "proposition",
+  "title": "The photon-pair cubic and the 27-word expansion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-photon-pair-transfer"
+  ],
+  "tags": [
+    "photon-pair",
+    "cubic-relation",
+    "transfer-matrix",
+    "three-particle",
+    "hecke"
+  ],
+  "leanRef": "qou:QOU.Confinement.photon_pair_cubic",
+  "text": "photon-pair-cubic.md",
+  "leanSource": "photon-pair-cubic.lean",
+  "provenance": "authored"
+}

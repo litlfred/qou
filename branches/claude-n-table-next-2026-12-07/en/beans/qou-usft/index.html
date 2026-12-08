@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light-nucleus regime: derive the Coulomb radius AND density shape from binding + q-CLT, not r0*A^(1/3) (qou-usft)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-usft",
+  "dcterms:title": "Light-nucleus regime: derive the Coulomb radius AND density shape from binding + q-CLT, not r0*A^(1/3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T10:35:13Z",
+  "dcterms:modified": "2026-11-29T10:23:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-usft--light-nucleus-regime-derive-the-coulomb-radius-and.md"
+  },
+  "dcterms:description": "Branch: claude/anchor-followups-2026-08-08. CLAIMED. From qou-4waf (Nolen-Schiffer).\n\n## RESULT 1 — the light-nucleus radius IS derivable, from binding not saturation\n\n`r0*A^(1/3)` assumes density SATURATION, which A<=4 nuclei do not have: they are\nfew-body quantum systems whose size is set by the separation energy, not by a\nconstant central density. Using the binding length\n\n    1/kappa = hbar c / sqrt(2 mu S_sep),   mu(d,N) = (2/3) m_N = 625.946 MeV\n\n    system      S_sep     1/kappa    R_meas=sqrt(5/3) r_rms   ratio\n    3He (d+p)   5.49349   2.379462   2.538224                 1.0667\n    3H  (d+n)   6.25725   2.229519   2.270988                 1.0186\n\n    3He radius error vs measured:\n      r0*A^(1/3), r0=1.2      1.7307 fm   -31.81 %\n      binding length 1/kappa  2.3795 fm    -6.26 %\n\nA 5x improvement, and from a quantity the FRAMEWORK PREDICTS (binding energies)\nrather than an imported constant. This is the light-nucleus fix.\n\n## RESULT 2 — but do NOT claim the improved CDE. Cancellation, again.\n\n    radius used              R (fm)    E_C(3He)    vs expt\n    r0*A^(1/3) [shipped]     1.7307    0.998413    +30.72 %\n    binding length           2.3795    0.726194     -4.92 %\n    measured charge radius   2.5382    0.680772    -10.87 %\n\nThe binding length is 6.3 % SMALL, which inflates E_C by ~6.7 %, which partially\ncovers the Nolen-Schiffer shortfall. Landing nearer experiment is a\nCANCELLATION. Third time this pattern has appeared this session (m_avg\ncomposition, writhe/Coulomb mirror, now this). The RADIUS result is real; the\nCDE improvement is not a separate win.\n\n## RESULT 3 — owner's q-CLT question, quantified: SHAPE alone is the whole anomaly\n\nsqrt(5/3) is not neutral -- it is the UNIFORM-BALL moment relation, a classical\nimport. Define shape-only f by E_C = f * Q^2 / r_rms (radius divided out):\n\n    shape           f          E_C(3He) at r_rms=1.9661   vs expt\n    uniform ball    0.464758   0.680772 MeV               -10.87 %\n    Gaussian        0.488602   0.715699 MeV                -6.29 %\n    exponential     0.454663   0.665986 MeV               -12.80 %\n\n    SPREAD FROM SHAPE ALONE = 7.30 % of the uniform value.\n\nThat is the SAME SIZE AS THE ENTIRE NOLEN-SCHIFFER ANOMALY (~7 %). Consequence,\nand it is the governing constraint on this whole line:\n\n    A radius alone is NOT enough. Any QOU claim about the NSA must derive the\n    DENSITY PROFILE, not just a scale, or the shape ambiguity swamps the signal\n    it is trying to explain. The real NS analyses dodge this by using the\n    MEASURED form factor (a whole radial function), not a parameterised shape.\n\nThe q-CLT is the right instrument precisely because it specifies a\nDISTRIBUTION, not a scale. `hecke_core_legacy.py:1295,1340` already carries a\nq-Gaussian approximation; `binding_single_pipeline_comparison.py` already has\nUNIFORM vs FACTORIZED B_qCLT variants. The q-Gaussian's f should be computed and\ncompared to the three above.\n\n## RESULT 4 — \"see if similar errors\": YES, same class, at least two sites\n\n  * `deltalambda/mirror_split_continuum_em_probe.py:32` already flags\n    \"3/5 -> uniform-sphere electrostatic self-energy -- **classical**\", and\n    :167 confirms it deliberately does NOT use the empirical r0. So that probe\n    fixed HALF the import (the radius) and kept the other half (the SHAPE).\n    That is exactly the residual error found here, already half-known.\n  * `coulomb_energy.py` imports BOTH: r0 = 1.2 fm AND the 3/5 uniform-sphere\n    coefficient. Also float64 literals (1.43996, 1.2) against the standing\n    no-float64 directive.\n\nSo the corpus has q-CLT / q-Gaussian machinery in the STRONG sector and\nclassical uniform-sphere geometry in the EM sector. The mismatch is the error\nclass, and it is systematic rather than a one-off.\n\n## NEXT\n\n- [ ] compute the q-Gaussian shape factor f and place it against 0.4547-0.4886\n- [ ] derive the A=3 separation energy from QOU rather than AME, closing\n      binding -> radius -> E_C entirely inside the framework\n- [ ] then, and only then, quote a CDE -- with the shape fixed, not assumed\n- [ ] de-float64 coulomb_energy.py\n\n## RESULT 5 — should q-geometry be in EM too? YES, and it is NOT negligible\n\nOwner asked whether the q-deformation is just negligible at q0 = 1.110. It is\nnot, and the reason is that the anomaly being chased is small:\n\n    h  = q - 1/q        = 0.2090603    (20.91 %)\n    h^2                 = 0.0437062    ( 4.371 %)\n    hbar_q = (q-1)/q    = 0.0990817    ( 9.908 %)\n    h^3                 = 0.0091372    ( 0.914 %)\n\n    Nolen-Schiffer anomaly           ~ 7 %\n    density-shape ambiguity (R3)     = 7.3 %\n\nAn O(h^2) q-geometry correction is 4.4 % and an O(h) one is 20.9 %. BOTH are\ncomparable to or larger than the 7 % being explained. So q-geometry corrections\ncannot be dropped as small -- they are the same order as the signal. q0 looks\nclose to 1, but h is 21 %, and that is the number that matters.\n\n## RESULT 6 — corpus consistency on geometry: the EM sector is the outlier\n\nSwept. 710 files under computations/ carry q-deformed or hyperbolic geometry\n(q_int, quantum dimensions, hyperbolic volumes). The ENTIRE nuclear EM-sector\ngeometry is two lines of classical Euclidean:\n\n    coulomb_energy.py:76   return R0_FM * A ** (1.0 / 3.0)\n    coulomb_energy.py:86   return 0.6 * Z*(Z-1) * ALPHA_HBAR_C_MEV_FM / nuclear_radius_fm(A)\n\nFour separate classical imports in those two lines:\n  1. r0 = 1.2 fm            empirical saturation constant (fails at A<=4, R1)\n  2. A^(1/3)                classical saturated-sphere scaling, Euclidean\n  3. 3/5                    uniform-BALL shape factor (the 7.3 % ambiguity, R3)\n  4. ALPHA_HBAR_C = 1.43996 CODATA alpha_EM -- NOT the framework's derived one\nplus float64 throughout, against the standing no-float64 directive.\n\nPoint 4 is the sharpest: `ALPHA_EM_INV_DERIVED` / `_alpha_em_inv_derived`\nEXISTS and is used in the meson EM sector\n(meson_em_sinh_closed_form.py:42,162,192), so the framework already derives\nalpha_EM from q and already uses it elsewhere. The nuclear EM sector simply does\nnot call it. That is not a derivation gap, it is an unwired one.\n\nSo the consistency answer is: the framework is q-deformed in the strong sector\nand in the meson EM sector, and CLASSICAL in the nuclear EM sector. The\nNolen-Schiffer work sits exactly on that seam, which is why it keeps producing\ncancellations rather than signal.\n\n## REVISED NEXT (ordered by cheapness x leverage)\n\n- [ ] 1. Wire the DERIVED alpha_EM into coulomb_energy.py. Pure wiring, the\n         object already exists and is already used in the meson sector. Also\n         de-float64 while touching it.\n- [ ] 2. Replace r0*A^(1/3) with the binding length for A<=4 (R1: -31.8 % ->\n         -6.3 %). Uses framework-predicted binding energies.\n- [ ] 3. Compute the q-Gaussian shape factor f and place it against\n         0.4547 / 0.4648 / 0.4886. CAUTION: Tsallis q and quantum-group q are\n         DIFFERENT parameters -- do not feed q0 = 1.10998 into a Tsallis\n         q-Gaussian, that is a category error.\n- [ ] 4. Only then quote a CDE, with shape derived rather than assumed, and\n         check it is not another cancellation before claiming anything.\n\n## STEP 1 DONE — derived alpha_EM wired (commit a188542f)\n\n  1/alpha_EM derived 137.035935094 vs CODATA 137.035999177 (468 ppb)\n  E_C(3He) 0.998413 -> 0.9984161199 (+3.625 ppm). mpmath end to end.\nProvenance fix, not numerical. Audit flag clear.\n\nAlso de-vacuumed the audit's own regression test, which had been asserting the\ndefect was PRESENT and so kept passing after the fix by matching the docstring\nprose describing the old behaviour. Scanner now skips triple-quoted regions.\nSecond time today an audit passed for the wrong reason -- a test pinned to \"the\nbug is still here\" silently inverts the moment the bug is fixed.\n\n## STEP 2 — RETRACTION. The binding-length radius is NOT parameter-free.\n\nR1 above reported the binding length hbar c/sqrt(2 mu S_sep) cutting the 3He\nradius error from -31.8 % to -6.3 %. **That used AME separation energies**, i.e.\nan experimental input -- exactly the defect just fixed in step 1. With QOU's OWN\npredicted binding it goes the other way:\n\n    QOU chain binding (D + writhe):  2H +27.34 %, 3He -30.37 %, 3H -27.61 %\n\n              S_AME     S_QOU     R(from S_AME)      R(from S_QOU)\n    3He      5.49349   2.54159   2.3795 (-6.26 %)   3.4982 (+37.82 %)\n    3H       6.25725   3.30691   2.2295 (-1.83 %)   3.0668 (+35.04 %)\n\nParameter-free, the binding-length radius is WORSE than r0*A^(1/3) and opposite\nin sign, because QOU's A=3 binding is ~30 % low. So NOT WIRED. Wiring it would\nhave imported AME through the back door and looked like a win.\n\nThe binding-length SCALING is still the right physics for A<=4 (size set by\nseparation energy, not saturation). It becomes usable only when QOU's light\nbinding is right, which makes it downstream of the NN sector, not a fix for it.\n\n## STEP 3 — the shape question, inverted into a target\n\nRather than guess a q-deformed density, ask what f the CDE actually needs.\nWith f defined by E_C = f*Z(Z-1)*alpha*hbar_c/r_rms and the measured\nr_rms(3He) = 1.9661:\n\n    required f (zero strong CSB)  0.5214134\n    Gaussian                      0.488602    0.937 x required\n    uniform ball                  0.464758    0.891 x\n    exponential                   0.454663    0.872 x\n\nTHE REQUIRED f IS ABOVE ALL THREE CLASSICAL SHAPES. It needs a density MORE\ncentrally concentrated than a Gaussian. So no classical shape closes the CDE by\nitself; either the density is more peaked than any classical option, or there is\nreal strong CSB. Even the Gaussian -- the most peaked classical choice -- leaves\n6.29 % unaccounted, which is the Nolen-Schiffer anomaly appearing from the shape\nside rather than the radius side.\n\nThat is the actionable target for the q-CLT: **f_qCLT must exceed 0.4886 to beat\nthe best classical shape, and reach 0.5214 to close the CDE alone.** If the\nq-deformed density comes out LESS peaked than a Gaussian, the shape route is\ndead and the residual is strong CSB, which is the SM's own answer.\n\nCAUTION carried forward: Tsallis q and quantum-group q are different parameters.\nDo not feed q0 = 1.10998 into a Tsallis q-Gaussian.\n\n## STATE\n\n- [x] 1. derived alpha_EM wired, de-float64\n- [x] 2. binding-length radius EVALUATED and REJECTED as not parameter-free\n- [x] 3. shape target derived: f must reach 0.5214 (Gaussian 0.4886 is the\n         classical ceiling)\n- [ ] 4. compute f for the framework's own q-deformed density and compare\n- [ ] 5. only then quote a CDE\n\n## STEP 4 — CANNOT BE COMPUTED. The framework has no spatial charge density.\n\nWent to compute f for the framework's q-deformed density and found there is no\nsuch object. Two checks:\n\n  * `deltalambda/mirror_split_continuum_em_probe.py:34` tiers its own density as\n    \"MODEL ASSUMPTION (uniform charge density)\" -- the corpus already knows this\n    is assumed, not derived.\n  * the q-CLT is over BONDS / TRACE FACTORS, not position:\n        B_qCLT(K)   = alpha * bonds(K) * ell-bar      (per-bond bulk sum)\n        B_qCLT_fac  = alpha * Sum_i ln|V_i|           (factorised trace)\n    Both live in TRACE space. Neither is a probability distribution over R^3.\n\nUsing the q-CLT as a spatial charge density would be a CATEGORY ERROR, the same\nclass as feeding q0 into a Tsallis q-Gaussian. Recorded so the next agent does\nnot do it: the q-CLT factorises a trace over bonds; it says nothing about where\ncharge sits.\n\nNor does the Bozejko-Speicher quantum-group q-Gaussian rescue it directly: it is\na ONE-dimensional measure on a compact interval, and it is defined for\nq in (-1,1) while q0 = 1.10998 > 1. Turning it into a 3-D radial charge density\nrequires an extra modelling assumption, which is precisely the thing being\navoided.\n\n## THIS REVISES RESULT 6 ABOVE\n\nR6 said the EM sector's classical geometry was an inconsistency, and grouped it\nwith the alpha_EM defect as \"unwired, not underived\". That was right for\nalpha_EM -- the derived object existed, was already used in the meson sector,\nand is now wired (step 1). It is WRONG for the geometry:\n\n    alpha_EM   -> was UNWIRED. Fixed.\n    r0, A^(1/3), the 3/5 shape -> UNDERIVED. There is no q-deformed\n                                  position-space object to wire in their place.\n\nSo the EM sector is not classical by oversight. It is classical because the\nframework has never constructed a position-space geometry at all -- everything\nit has is trace-space or hyperbolic-volume. That is a much larger gap than a\nwiring miss, and it is the real reason the Nolen-Schiffer line keeps producing\ncancellations: three of the four EM inputs have no derived counterpart to\ncompare against.\n\n## FINAL STATE OF THIS BEAN\n\n- [x] 1. derived alpha_EM wired + de-float64 (a188542f). Real, small (+3.6 ppm),\n         provenance not numerics.\n- [x] 2. binding-length radius EVALUATED and REJECTED -- the -6.3 % win used AME\n         S_sep; parameter-free it is +37.8 %, worse than r0*A^(1/3).\n- [x] 3. shape target derived: f must reach 0.5214 to close the CDE alone;\n         Gaussian 0.4886 is the classical ceiling, leaving 6.29 %.\n- [x] 4. f for the framework's density: NOT COMPUTABLE -- no such density exists.\n\n## WHAT WOULD ACTUALLY UNBLOCK THIS\n\nNot more EM work. Two prerequisites, both outside this bean:\n\n  1. A POSITION-SPACE density from the framework. Until one exists, the shape\n     factor is an assumption and the 7.3 % shape ambiguity swamps the 7 %\n     anomaly. This is the blocker for steps 3-5.\n  2. QOU's LIGHT-NUCLEUS BINDING (currently 3He -30 %, 3H -28 %). The\n     binding-length radius becomes usable the moment this is right, and it is\n     the right physics for A<=4. Downstream of the NN sector (qou-kj4v,\n     qou-7zob), not of the EM sector.\n\nRecommend this bean go to BLOCKED on those two rather than stay in-progress:\nevery remaining EM-side step is gated on an object the framework does not have.\n\n\n## CORRECTION (sweep returned, 2026-08-09) — narrow the step-4 framing\n\nStep 4 above says \"the framework has never constructed a position-space geometry\nat all\" and \"no such density exists\". The first clause is FALSE and the second\nis right for the wrong reason. Corrected in qou-mumr; summarised here so this\nbean is not read alone.\n\nWHAT EXISTS: a derived but DIMENSIONLESS Planck length (ell_P = hbar_q*t_P == 1\nover any field -- an ANGULAR Reeb displacement, carrying no scale), and several\nASSUMED metrics: Fubini-Study inherited on Bring's surface, the round metric on\nP(V) = S^2 with an actual distance function d_{P(V)} gating a force law, and a\nbase manifold M with a smooth metric and spatial wavenumbers. All declared\narchimedean specialisation, i.e. INPUTS.\n\nWHAT DOES NOT: any transport from algebraic/hyperbolic invariants to Euclidean\nlength, and any 3-space or rho(r). The corpus states the first about ITSELF --\npion_radius_and_cusp_volume_gap_probe.py:56, \"there is NO categorical\nvolume->length transport in the corpus. All corpus lengths arise as Compton\ninversions hbar c / mass.\" And the nearest density ansatz, rho(K) = tr_M(K), is\nMACHINE-CHECKED REFUTED in lean/QOU/MassTheory/RadialVolRhoMirrorTest.lean --\nit fails the 3H/3He mirror in DIRECTION (C_knot 1.35 vs rho 0.50, straddling 1).\n\nSo this bean's CONCLUSION stands unchanged: r0, A^(1/3), 3/5 and rho(r) have no\nderived counterpart, and the EM line is blocked. Only the justification was\noverstated. Two cautions carried in: the q-CLT is trace-space, not a spatial\ndistribution; and the corpus holds TWO incompatible Planck lengths differing by\nt_P ~ 10.1 (qou-adwi), so \"convert a framework length to fm\" is not yet\nwell-posed either.\n\n\n## A^(1/3) IS NOT REPAIRABLE FOR LIGHT NUCLEI — measured, 2026-08-09\n\nWith the length now CAL-3 (lambdabar_pi = 1.4138 fm, commit 9a1d7680), the\nentire remaining A=3 radius error is the A^(1/3) SATURATION assumption. Tested\nby solving for the exponent x that R = lambdabar_pi * A^x would need:\n\n    nucleus   r_rms    R_equiv   R/lambdabar_pi     x\n    2H        2.1421   2.765439  1.95601          0.9679\n    3H        1.7591   2.270988  1.60628          0.4314\n    3He       1.9661   2.538224  1.79530          0.5326\n    4He       1.6755   2.163061  1.52994          0.3067\n\nA^(1/3) needs x = 0.3333 everywhere. Measured x runs 0.31 -> 0.97, a factor of\nthree. NO power law fits, and the ordering says why: 4He (x = 0.307, nearly\nA^(1/3)) is tightly bound and compact, while 2H (x = 0.968) is a halo -- weakly\nbound and enormous. SIZE TRACKS BINDING, NOT NUCLEON COUNT.\n\nSo the saturation exponent is not a coefficient to be tuned; it is the wrong\nfunctional form in this regime. Which is the same conclusion the binding-length\nroute reached independently, from the other direction.\n\n## CONSEQUENCE — the EM sector is now fully gated on the NN sector\n\nEverything importable has been replaced or accounted for:\n\n    alpha_EM      DERIVED (a188542f)      was CODATA\n    hbar c        unit conversion         legitimately external\n    nuclear length CAL-3 lambdabar_pi     was empirical r0 = 1.2 (9a1d7680)\n    A^(1/3)       WRONG FORM for A<=4     needs binding, measured above\n    3/5 shape     needs a density         none exists (qou-mumr)\n\nThe two remaining items both require the same thing: QOU's light-nucleus binding\nenergies, currently 2H +27.3 %, 3He -30.4 %, 3H -27.6 %. There is no further EM\nwork that does not wait on them.\n\nNEXT IS THE NN SECTOR, not this bean. The live handles there:\n  * qou-kj4v -- the deuteron is now REACHABLE under D (required d = -0.11945 h,\n    inside the Hecke range); the gap is that the derived colour weight\n    t = 0.499656 is not the required t = 0.119453. ONE bond, no coordination\n    freedom, so this is pure bond-energy error with nothing topological to\n    blame. Cleanest target in the framework.\n  * qou-7zob -- the ell/space index, needed because Pauli locks spin to isospin\n    and a flavour-only interface cannot split 3S1 from 1S0 at all.\n  * qou-h7mh -- the coordination/bond-count question for A >= 3.\n\n\n## Progress Checklist (Round 56 — PR #8192)\n- [x] Non-vacuous Lean 4 formalization in `QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning` (`0` `sorry`, `0` vacuity audit findings)\n- [x] 50-dps `mpmath` probe `computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py` and stamped witness `computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json` (`allPassed: true`, `scriptHash: d2a06f0c494a`, `scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874`)\n- [x] Opened PR `litlfred/qou#8192` (`82fe2aa092fb7be41555f2084a2891bcea71c295`)\n- [ ] Awaiting merge and final closure verification\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n## 2026-11-27 — claimed for the accuracy-scorecard Coulomb/mirror vector (epic qou-myts)\n\nThread \"Fix the 3H–3He Coulomb and mirror rows\", branch `claude/coulomb-mirror-honest-labels-2026-11-27`.\nDone on the branch (no number moved):\n- `mirror_nuclei_coulomb_systematics.py` said `r₀ = 1.2 fm — NO free parameter` in its docstring, header,\n  witness description and assertion source. `coulomb_energy.R0_FM` has been `λ̄_π = ℏc/m_π` since 2026-08-09\n  (this bean), so the label was stale. Now it names λ̄_π, the selected coefficient 1 (GAP 1) and the assumed\n  `A^{1/3}` (GAP 2). `split_AME` and 8 trend fields were float64 in the witness; now mpf.\n- ACCURACY.md mirror row names the radius and the selection and quotes the A=3 ratio 0.901 beside the mean.\nStill open (this bean's goal): a radius that is derived, not selected. Ratio split/ΔE_C rises 0.90 (A=3) → 1.07\n(A=39), so `A^{1/3}` is the wrong shape for light nuclei. Paths put to the owner on a card.\n\n## 2026-11-27 — path 1 probe result (owner card, recommended option; PR #9642)\n\n`computations/probes/coulomb_radius_from_model_separation_probe.py`, pre-registered in its own commit before the run.\nLength from the model's own proton separation S = B_QOU(³H) − B_QOU(²H) = 3.443 MeV (AME 6.257), κ = √(2μS)/ℏc.\n- Primary (zero-range tail, R_u = √(5/3)/(√2 κ)): ΔE_C = 0.6295 MeV, **−17.6 %** vs the 0.7638 MeV split.\n- The tail-to-rms step is a flagged CHOICE: alternates give 0.575 (−24.8 %) and 0.891 (+16.7 %). Not selected.\n- Control with AME binding: primary 0.8486 (+11.1 %), within 0.15 % of the λ̄_π·A^{1/3} value 0.8474.\nReading (scope a): this removes the selected coefficient on ℏc/m_π, but adds a shape choice worth about ±20 %, and\ncouples the Coulomb row to the ³H binding miss (−35 %). Not a derivation yet; not on the scorecard. A derived\ntail-to-rms step (the model's own ³He wave-function shape) is what would close it. Bean stays in-progress.\n\n## 2026-11-27 CORRECTION — the \"exponential 0.454663\" rows are wrong, and so is \"required f above all classical shapes\"\n\nFlagged by a sibling thread (PR #9665) and checked here with mpmath, 30 dps.\nFor a normalised exponential charge density ρ ∝ e^{−r/b}: self-energy\n(1/2)∬ρρ/r₁₂ = 5Q²/(32b), and r_rms = √12·b, so\n\n    f_exp = 5√3/16 = 0.541266   (NOT 0.454663)\n\nThe uniform-ball (0.464758) and Gaussian (√3/(2√π) = 0.488603) values are unchanged.\nThe corrected rows, with the same r_rms = 1.9661 fm:\n\n    exponential   0.541266   E_C(3He) = 0.79284 MeV   +3.80 % vs expt   1.038 x required\n    shape spread (uniform → exponential) = 16.46 %, not 7.30 %\n\nWhat this withdraws:\n- RESULT 3's \"spread from shape alone = 7.30 %\" was an understatement. The real\n  spread is about 2.3× the Nolen-Schiffer anomaly, so the governing constraint\n  (\"derive the density PROFILE, not just a scale\") holds MORE strongly.\n- STEP 3's \"required f is above all three classical shapes\" is FALSE. The\n  required 0.5214134 lies between the Gaussian (0.937×) and the exponential\n  (1.038×). A classical, exponential-like shape can close the CDE, so this bean\n  cannot conclude \"more peaked than any classical shape or strong CSB\".\n\nSibling result, not wired (PR #9665; audit docs/audits/2026-11-27-coulomb-shape-factor-qbessel.md):\nthe Hahn–Exton q-Bessel state J_{1/2}(p^k; p²) with p = 1/q₀ on the full Jackson\nlattice gives f = 0.520011, which is −0.27 % from the required value. Caveats from\nthat thread: f is nearly flat in q (0.5224 at q = 1.05, 0.5168 at q = 1.2), so it\nfixes a shape class, not q₀; convention alternates span 0.5165–0.5283; no radius\nis claimed. Combining that f with a DERIVED radius is still the open part of this\nbean. The path-1 binding-tail radius carries a ±20 % shape choice of its own and\nis not derived.\n\n\n## 2026-11-27 — shape half wired (PR #9699), killswitch goes red\n\n- Lean `QOU/Nuclear/CoulombShellShapeFactor.lean` (sorry-free): f² = E²M₂/Q⁵ is invariant under dilation, charge rescale and the lattice shift p^k → p^(k+n).\n- `coulomb_energy.shape_factor`: default `derived` uses the q-Hankel f = 0.520011 for A ≤ 4 and the uniform ball for A ≥ 5. `uniform_ball` reproduces the old value; `qhankel` is for comparison.\n- A ≤ 4 follows from shell occupancy (0s holds 2 spin × 2 isospin = 4 nucleons). The ball at A ≥ 5 is an import, and E_C jumps by a factor of 1.119 between A = 4 and A = 5.\n- Caveat: r_rms = √(3/5)·λ̄_π·A^{1/3} uses the uniform-ball moment relation, so the derived f is paired with a ball-converted, selected radius.\n- **KNOWN RED after merge:** `coulomb-mirror-killswitch-probe` assertion `derived_coulomb_reproduces_every_mirror_split_within_nolen_schiffer_scale` fails on the next run (worst case 17 % → 24 %; ³H/³He ΔB_AME/ΔE_C 0.901 → 0.806). It must NOT be relaxed. It is a finding about the radius.\n- Pending after merge: regenerate the 17 coulomb_energy consumer witnesses (merge thread).\n\n## 2026-11-27 Cross-reference — the n−p EM length thread (qou-mbfv, PR #9717)\n\nThe shared derived-length candidate is r = D·ħc/M, with D² = q/(2ε) and ε = E₁/M, so the Coulomb scale is √(M·E₁). Lean: NucleonSplitTwoScale.coulomb_sq_of_casimir.\n- A=1: the Casimir gap gives r = 1.345 fm in the mass-formula unit or 11.28 fm in the trace unit. The electron weight w_e chooses between them, and that choice is not settled.\n- A=3: there is no case yet. It needs a derived three-nucleon 0s gap E₁(A=3), and none is on record.\nSo the ³He−³H radius stays CONDITIONAL. Next step for this bean: a derived E₁(A=3), which feeds that formula together with the q-Hankel f from #9699.\n\n## 2026-11-28 — derived p-shell shape (PR #9870)\nν = 3/2 q-Hankel, f 0.514→0.509 for Z 3..8 (index alternates ≤0.5%); A=5 jump gone. Comparison (c=1): misses one-signed +7..+28%; lever is c (owner card). Not wired (17 witnesses).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-04 — PR #11173 (issue #11172)\nCoulomb law S (radius from the shared q-Hankel lattice, one length): 0p orbital is smaller than 0s (0.954), radius shrinks, p-shell splits +41..+56 %. Scope (a) negative; brackets the truth with the volume law. n–p strong part vs literature: 2.12 cells (Cottingham) to 2.86 (lattice); ×2 stays a Reading; literature mechanism is one-body. Audit docs/audits/2026-12-04-coulomb-same-lattice-radius-and-np-unit-literature.md."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-usft/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-usft</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Light-nucleus regime: derive the Coulomb radius AND density shape from binding + q-CLT, not r0*A^(1/3)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-09T10:35:13Z">2026-08-09 10:35 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:23:53Z">2026-11-29 10:23 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-usft--light-nucleus-regime-derive-the-coulomb-radius-and.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-usft--light-nucleus-regime-derive-the-coulomb-radius-and.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-usft</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-09T10:35:13Z">2026-08-09 10:35 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:53Z">2026-11-29 10:23 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+<section class="fa-workplan-panel bb-hero" aria-label="Child work items">
+  <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
+  <div class="bb-progress-wrap"><div class="bb-progress-head"><span>0 of 1 closed · 0 in progress · 1 open</span><strong>0%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:2%"></span></div></div>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-fcct/">Tension: FCC packing length vs Coulomb cell q0^2 (one radius law)</a> <a href="../qou-fcct/"><code>qou-fcct</code></a></li></ul>
+</section>
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Branch: claude/anchor-followups-2026-08-08. CLAIMED. From <a href="../qou-4waf/">qou-4waf</a> (Nolen-Schiffer).</p>
+<h2>RESULT 1 — the light-nucleus radius IS derivable, from binding not saturation</h2>
+<p><code>r0*A^(1/3)</code> assumes density SATURATION, which A&#x3C;=4 nuclei do not have: they are
+few-body quantum systems whose size is set by the separation energy, not by a
+constant central density. Using the binding length</p>
+<pre><code>1/kappa = hbar c / sqrt(2 mu S_sep),   mu(d,N) = (2/3) m_N = 625.946 MeV
+
+system      S_sep     1/kappa    R_meas=sqrt(5/3) r_rms   ratio
+3He (d+p)   5.49349   2.379462   2.538224                 1.0667
+3H  (d+n)   6.25725   2.229519   2.270988                 1.0186
+
+3He radius error vs measured:
+  r0*A^(1/3), r0=1.2      1.7307 fm   -31.81 %
+  binding length 1/kappa  2.3795 fm    -6.26 %
+</code></pre>
+<p>A 5x improvement, and from a quantity the FRAMEWORK PREDICTS (binding energies)
+rather than an imported constant. This is the light-nucleus fix.</p>
+<h2>RESULT 2 — but do NOT claim the improved CDE. Cancellation, again.</h2>
+<pre><code>radius used              R (fm)    E_C(3He)    vs expt
+r0*A^(1/3) [shipped]     1.7307    0.998413    +30.72 %
+binding length           2.3795    0.726194     -4.92 %
+measured charge radius   2.5382    0.680772    -10.87 %
+</code></pre>
+<p>The binding length is 6.3 % SMALL, which inflates E_C by ~6.7 %, which partially
+covers the Nolen-Schiffer shortfall. Landing nearer experiment is a
+CANCELLATION. Third time this pattern has appeared this session (m_avg
+composition, writhe/Coulomb mirror, now this). The RADIUS result is real; the
+CDE improvement is not a separate win.</p>
+<h2>RESULT 3 — owner's q-CLT question, quantified: SHAPE alone is the whole anomaly</h2>
+<p>sqrt(5/3) is not neutral -- it is the UNIFORM-BALL moment relation, a classical
+import. Define shape-only f by E_C = f * Q^2 / r_rms (radius divided out):</p>
+<pre><code>shape           f          E_C(3He) at r_rms=1.9661   vs expt
+uniform ball    0.464758   0.680772 MeV               -10.87 %
+Gaussian        0.488602   0.715699 MeV                -6.29 %
+exponential     0.454663   0.665986 MeV               -12.80 %
+
+SPREAD FROM SHAPE ALONE = 7.30 % of the uniform value.
+</code></pre>
+<p>That is the SAME SIZE AS THE ENTIRE NOLEN-SCHIFFER ANOMALY (~7 %). Consequence,
+and it is the governing constraint on this whole line:</p>
+<pre><code>A radius alone is NOT enough. Any QOU claim about the NSA must derive the
+DENSITY PROFILE, not just a scale, or the shape ambiguity swamps the signal
+it is trying to explain. The real NS analyses dodge this by using the
+MEASURED form factor (a whole radial function), not a parameterised shape.
+</code></pre>
+<p>The q-CLT is the right instrument precisely because it specifies a
+DISTRIBUTION, not a scale. <code>hecke_core_legacy.py:1295,1340</code> already carries a
+q-Gaussian approximation; <code>binding_single_pipeline_comparison.py</code> already has
+UNIFORM vs FACTORIZED B_qCLT variants. The q-Gaussian's f should be computed and
+compared to the three above.</p>
+<h2>RESULT 4 — "see if similar errors": YES, same class, at least two sites</h2>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mirror_split_continuum_em_probe.py#L32"><code>deltalambda/mirror_split_continuum_em_probe.py:32</code></a> already flags
+"3/5 -> uniform-sphere electrostatic self-energy -- <strong>classical</strong>", and
+:167 confirms it deliberately does NOT use the empirical r0. So that probe
+fixed HALF the import (the radius) and kept the other half (the SHAPE).
+That is exactly the residual error found here, already half-known.</li>
+<li><code>coulomb_energy.py</code> imports BOTH: r0 = 1.2 fm AND the 3/5 uniform-sphere
+coefficient. Also float64 literals (1.43996, 1.2) against the standing
+no-float64 directive.</li>
+</ul>
+<p>So the corpus has q-CLT / q-Gaussian machinery in the STRONG sector and
+classical uniform-sphere geometry in the EM sector. The mismatch is the error
+class, and it is systematic rather than a one-off.</p>
+<h2>NEXT</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> compute the q-Gaussian shape factor f and place it against 0.4547-0.4886</li>
+<li class="task-list-item"><input type="checkbox" disabled> derive the A=3 separation energy from QOU rather than AME, closing
+binding -> radius -> E_C entirely inside the framework</li>
+<li class="task-list-item"><input type="checkbox" disabled> then, and only then, quote a CDE -- with the shape fixed, not assumed</li>
+<li class="task-list-item"><input type="checkbox" disabled> de-float64 coulomb_energy.py</li>
+</ul>
+<h2>RESULT 5 — should q-geometry be in EM too? YES, and it is NOT negligible</h2>
+<p>Owner asked whether the q-deformation is just negligible at q0 = 1.110. It is
+not, and the reason is that the anomaly being chased is small:</p>
+<pre><code>h  = q - 1/q        = 0.2090603    (20.91 %)
+h^2                 = 0.0437062    ( 4.371 %)
+hbar_q = (q-1)/q    = 0.0990817    ( 9.908 %)
+h^3                 = 0.0091372    ( 0.914 %)
+
+Nolen-Schiffer anomaly           ~ 7 %
+density-shape ambiguity (R3)     = 7.3 %
+</code></pre>
+<p>An O(h^2) q-geometry correction is 4.4 % and an O(h) one is 20.9 %. BOTH are
+comparable to or larger than the 7 % being explained. So q-geometry corrections
+cannot be dropped as small -- they are the same order as the signal. q0 looks
+close to 1, but h is 21 %, and that is the number that matters.</p>
+<h2>RESULT 6 — corpus consistency on geometry: the EM sector is the outlier</h2>
+<p>Swept. 710 files under computations/ carry q-deformed or hyperbolic geometry
+(q_int, quantum dimensions, hyperbolic volumes). The ENTIRE nuclear EM-sector
+geometry is two lines of classical Euclidean:</p>
+<pre><code>coulomb_energy.py:76   return R0_FM * A ** (1.0 / 3.0)
+coulomb_energy.py:86   return 0.6 * Z*(Z-1) * ALPHA_HBAR_C_MEV_FM / nuclear_radius_fm(A)
+</code></pre>
+<p>Four separate classical imports in those two lines:</p>
+<ol>
+<li>r0 = 1.2 fm            empirical saturation constant (fails at A&#x3C;=4, R1)</li>
+<li>A^(1/3)                classical saturated-sphere scaling, Euclidean</li>
+<li>3/5                    uniform-BALL shape factor (the 7.3 % ambiguity, R3)</li>
+<li>ALPHA_HBAR_C = 1.43996 CODATA alpha_EM -- NOT the framework's derived one
+plus float64 throughout, against the standing no-float64 directive.</li>
+</ol>
+<p>Point 4 is the sharpest: <code>ALPHA_EM_INV_DERIVED</code> / <code>_alpha_em_inv_derived</code>
+EXISTS and is used in the meson EM sector
+(meson_em_sinh_closed_form.py:42,162,192), so the framework already derives
+alpha_EM from q and already uses it elsewhere. The nuclear EM sector simply does
+not call it. That is not a derivation gap, it is an unwired one.</p>
+<p>So the consistency answer is: the framework is q-deformed in the strong sector
+and in the meson EM sector, and CLASSICAL in the nuclear EM sector. The
+Nolen-Schiffer work sits exactly on that seam, which is why it keeps producing
+cancellations rather than signal.</p>
+<h2>REVISED NEXT (ordered by cheapness x leverage)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 1. Wire the DERIVED alpha_EM into coulomb_energy.py. Pure wiring, the
+object already exists and is already used in the meson sector. Also
+de-float64 while touching it.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 2. Replace r0*A^(1/3) with the binding length for A&#x3C;=4 (R1: -31.8 % ->
+-6.3 %). Uses framework-predicted binding energies.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 3. Compute the q-Gaussian shape factor f and place it against
+0.4547 / 0.4648 / 0.4886. CAUTION: Tsallis q and quantum-group q are
+DIFFERENT parameters -- do not feed q0 = 1.10998 into a Tsallis
+q-Gaussian, that is a category error.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 4. Only then quote a CDE, with shape derived rather than assumed, and
+check it is not another cancellation before claiming anything.</li>
+</ul>
+<h2>STEP 1 DONE — derived alpha_EM wired (commit a188542f)</h2>
+<p>1/alpha_EM derived 137.035935094 vs CODATA 137.035999177 (468 ppb)
+E_C(3He) 0.998413 -> 0.9984161199 (+3.625 ppm). mpmath end to end.
+Provenance fix, not numerical. Audit flag clear.</p>
+<p>Also de-vacuumed the audit's own regression test, which had been asserting the
+defect was PRESENT and so kept passing after the fix by matching the docstring
+prose describing the old behaviour. Scanner now skips triple-quoted regions.
+Second time today an audit passed for the wrong reason -- a test pinned to "the
+bug is still here" silently inverts the moment the bug is fixed.</p>
+<h2>STEP 2 — RETRACTION. The binding-length radius is NOT parameter-free.</h2>
+<p>R1 above reported the binding length hbar c/sqrt(2 mu S_sep) cutting the 3He
+radius error from -31.8 % to -6.3 %. <strong>That used AME separation energies</strong>, i.e.
+an experimental input -- exactly the defect just fixed in step 1. With QOU's OWN
+predicted binding it goes the other way:</p>
+<pre><code>QOU chain binding (D + writhe):  2H +27.34 %, 3He -30.37 %, 3H -27.61 %
+
+          S_AME     S_QOU     R(from S_AME)      R(from S_QOU)
+3He      5.49349   2.54159   2.3795 (-6.26 %)   3.4982 (+37.82 %)
+3H       6.25725   3.30691   2.2295 (-1.83 %)   3.0668 (+35.04 %)
+</code></pre>
+<p>Parameter-free, the binding-length radius is WORSE than r0*A^(1/3) and opposite
+in sign, because QOU's A=3 binding is ~30 % low. So NOT WIRED. Wiring it would
+have imported AME through the back door and looked like a win.</p>
+<p>The binding-length SCALING is still the right physics for A&#x3C;=4 (size set by
+separation energy, not saturation). It becomes usable only when QOU's light
+binding is right, which makes it downstream of the NN sector, not a fix for it.</p>
+<h2>STEP 3 — the shape question, inverted into a target</h2>
+<p>Rather than guess a q-deformed density, ask what f the CDE actually needs.
+With f defined by E_C = f*Z(Z-1)<em>alpha</em>hbar_c/r_rms and the measured
+r_rms(3He) = 1.9661:</p>
+<pre><code>required f (zero strong CSB)  0.5214134
+Gaussian                      0.488602    0.937 x required
+uniform ball                  0.464758    0.891 x
+exponential                   0.454663    0.872 x
+</code></pre>
+<p>THE REQUIRED f IS ABOVE ALL THREE CLASSICAL SHAPES. It needs a density MORE
+centrally concentrated than a Gaussian. So no classical shape closes the CDE by
+itself; either the density is more peaked than any classical option, or there is
+real strong CSB. Even the Gaussian -- the most peaked classical choice -- leaves
+6.29 % unaccounted, which is the Nolen-Schiffer anomaly appearing from the shape
+side rather than the radius side.</p>
+<p>That is the actionable target for the q-CLT: <strong>f_qCLT must exceed 0.4886 to beat
+the best classical shape, and reach 0.5214 to close the CDE alone.</strong> If the
+q-deformed density comes out LESS peaked than a Gaussian, the shape route is
+dead and the residual is strong CSB, which is the SM's own answer.</p>
+<p>CAUTION carried forward: Tsallis q and quantum-group q are different parameters.
+Do not feed q0 = 1.10998 into a Tsallis q-Gaussian.</p>
+<h2>STATE</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> 1. derived alpha_EM wired, de-float64</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 2. binding-length radius EVALUATED and REJECTED as not parameter-free</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 3. shape target derived: f must reach 0.5214 (Gaussian 0.4886 is the
+classical ceiling)</li>
+<li class="task-list-item"><input type="checkbox" disabled> 4. compute f for the framework's own q-deformed density and compare</li>
+<li class="task-list-item"><input type="checkbox" disabled> 5. only then quote a CDE</li>
+</ul>
+<h2>STEP 4 — CANNOT BE COMPUTED. The framework has no spatial charge density.</h2>
+<p>Went to compute f for the framework's q-deformed density and found there is no
+such object. Two checks:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mirror_split_continuum_em_probe.py#L34"><code>deltalambda/mirror_split_continuum_em_probe.py:34</code></a> tiers its own density as
+"MODEL ASSUMPTION (uniform charge density)" -- the corpus already knows this
+is assumed, not derived.</li>
+<li>the q-CLT is over BONDS / TRACE FACTORS, not position:
+B_qCLT(K)   = alpha * bonds(K) * ell-bar      (per-bond bulk sum)
+B_qCLT_fac  = alpha * Sum_i ln|V_i|           (factorised trace)
+Both live in TRACE space. Neither is a probability distribution over R^3.</li>
+</ul>
+<p>Using the q-CLT as a spatial charge density would be a CATEGORY ERROR, the same
+class as feeding q0 into a Tsallis q-Gaussian. Recorded so the next agent does
+not do it: the q-CLT factorises a trace over bonds; it says nothing about where
+charge sits.</p>
+<p>Nor does the Bozejko-Speicher quantum-group q-Gaussian rescue it directly: it is
+a ONE-dimensional measure on a compact interval, and it is defined for
+q in (-1,1) while q0 = 1.10998 > 1. Turning it into a 3-D radial charge density
+requires an extra modelling assumption, which is precisely the thing being
+avoided.</p>
+<h2>THIS REVISES RESULT 6 ABOVE</h2>
+<p>R6 said the EM sector's classical geometry was an inconsistency, and grouped it
+with the alpha_EM defect as "unwired, not underived". That was right for
+alpha_EM -- the derived object existed, was already used in the meson sector,
+and is now wired (step 1). It is WRONG for the geometry:</p>
+<pre><code>alpha_EM   -> was UNWIRED. Fixed.
+r0, A^(1/3), the 3/5 shape -> UNDERIVED. There is no q-deformed
+                              position-space object to wire in their place.
+</code></pre>
+<p>So the EM sector is not classical by oversight. It is classical because the
+framework has never constructed a position-space geometry at all -- everything
+it has is trace-space or hyperbolic-volume. That is a much larger gap than a
+wiring miss, and it is the real reason the Nolen-Schiffer line keeps producing
+cancellations: three of the four EM inputs have no derived counterpart to
+compare against.</p>
+<h2>FINAL STATE OF THIS BEAN</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> 1. derived alpha_EM wired + de-float64 (a188542f). Real, small (+3.6 ppm),
+provenance not numerics.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 2. binding-length radius EVALUATED and REJECTED -- the -6.3 % win used AME
+S_sep; parameter-free it is +37.8 %, worse than r0*A^(1/3).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 3. shape target derived: f must reach 0.5214 to close the CDE alone;
+Gaussian 0.4886 is the classical ceiling, leaving 6.29 %.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 4. f for the framework's density: NOT COMPUTABLE -- no such density exists.</li>
+</ul>
+<h2>WHAT WOULD ACTUALLY UNBLOCK THIS</h2>
+<p>Not more EM work. Two prerequisites, both outside this bean:</p>
+<ol>
+<li>A POSITION-SPACE density from the framework. Until one exists, the shape
+factor is an assumption and the 7.3 % shape ambiguity swamps the 7 %
+anomaly. This is the blocker for steps 3-5.</li>
+<li>QOU's LIGHT-NUCLEUS BINDING (currently 3He -30 %, 3H -28 %). The
+binding-length radius becomes usable the moment this is right, and it is
+the right physics for A&#x3C;=4. Downstream of the NN sector (<a href="../qou-kj4v/">qou-kj4v</a>,
+<a href="../qou-7zob/">qou-7zob</a>), not of the EM sector.</li>
+</ol>
+<p>Recommend this bean go to BLOCKED on those two rather than stay in-progress:
+every remaining EM-side step is gated on an object the framework does not have.</p>
+<h2>CORRECTION (sweep returned, 2026-08-09) — narrow the step-4 framing</h2>
+<p>Step 4 above says "the framework has never constructed a position-space geometry
+at all" and "no such density exists". The first clause is FALSE and the second
+is right for the wrong reason. Corrected in <a href="../qou-mumr/">qou-mumr</a>; summarised here so this
+bean is not read alone.</p>
+<p>WHAT EXISTS: a derived but DIMENSIONLESS Planck length (ell_P = hbar_q*t_P == 1
+over any field -- an ANGULAR Reeb displacement, carrying no scale), and several
+ASSUMED metrics: Fubini-Study inherited on Bring's surface, the round metric on
+P(V) = S^2 with an actual distance function d_{P(V)} gating a force law, and a
+base manifold M with a smooth metric and spatial wavenumbers. All declared
+archimedean specialisation, i.e. INPUTS.</p>
+<p>WHAT DOES NOT: any transport from algebraic/hyperbolic invariants to Euclidean
+length, and any 3-space or rho(r). The corpus states the first about ITSELF --
+pion_radius_and_cusp_volume_gap_probe.py:56, "there is NO categorical
+volume->length transport in the corpus. All corpus lengths arise as Compton
+inversions hbar c / mass." And the nearest density ansatz, rho(K) = tr_M(K), is
+MACHINE-CHECKED REFUTED in lean/QOU/MassTheory/RadialVolRhoMirrorTest.lean --
+it fails the 3H/3He mirror in DIRECTION (C_knot 1.35 vs rho 0.50, straddling 1).</p>
+<p>So this bean's CONCLUSION stands unchanged: r0, A^(1/3), 3/5 and rho(r) have no
+derived counterpart, and the EM line is blocked. Only the justification was
+overstated. Two cautions carried in: the q-CLT is trace-space, not a spatial
+distribution; and the corpus holds TWO incompatible Planck lengths differing by
+t_P ~ 10.1 (<a href="../qou-adwi/">qou-adwi</a>), so "convert a framework length to fm" is not yet
+well-posed either.</p>
+<h2>A^(1/3) IS NOT REPAIRABLE FOR LIGHT NUCLEI — measured, 2026-08-09</h2>
+<p>With the length now CAL-3 (lambdabar_pi = 1.4138 fm, commit 9a1d7680), the
+entire remaining A=3 radius error is the A^(1/3) SATURATION assumption. Tested
+by solving for the exponent x that R = lambdabar_pi * A^x would need:</p>
+<pre><code>nucleus   r_rms    R_equiv   R/lambdabar_pi     x
+2H        2.1421   2.765439  1.95601          0.9679
+3H        1.7591   2.270988  1.60628          0.4314
+3He       1.9661   2.538224  1.79530          0.5326
+4He       1.6755   2.163061  1.52994          0.3067
+</code></pre>
+<p>A^(1/3) needs x = 0.3333 everywhere. Measured x runs 0.31 -> 0.97, a factor of
+three. NO power law fits, and the ordering says why: 4He (x = 0.307, nearly
+A^(1/3)) is tightly bound and compact, while 2H (x = 0.968) is a halo -- weakly
+bound and enormous. SIZE TRACKS BINDING, NOT NUCLEON COUNT.</p>
+<p>So the saturation exponent is not a coefficient to be tuned; it is the wrong
+functional form in this regime. Which is the same conclusion the binding-length
+route reached independently, from the other direction.</p>
+<h2>CONSEQUENCE — the EM sector is now fully gated on the NN sector</h2>
+<p>Everything importable has been replaced or accounted for:</p>
+<pre><code>alpha_EM      DERIVED (a188542f)      was CODATA
+hbar c        unit conversion         legitimately external
+nuclear length CAL-3 lambdabar_pi     was empirical r0 = 1.2 (9a1d7680)
+A^(1/3)       WRONG FORM for A&#x3C;=4     needs binding, measured above
+3/5 shape     needs a density         none exists (qou-mumr)
+</code></pre>
+<p>The two remaining items both require the same thing: QOU's light-nucleus binding
+energies, currently 2H +27.3 %, 3He -30.4 %, 3H -27.6 %. There is no further EM
+work that does not wait on them.</p>
+<p>NEXT IS THE NN SECTOR, not this bean. The live handles there:</p>
+<ul>
+<li><a href="../qou-kj4v/">qou-kj4v</a> -- the deuteron is now REACHABLE under D (required d = -0.11945 h,
+inside the Hecke range); the gap is that the derived colour weight
+t = 0.499656 is not the required t = 0.119453. ONE bond, no coordination
+freedom, so this is pure bond-energy error with nothing topological to
+blame. Cleanest target in the framework.</li>
+<li><a href="../qou-7zob/">qou-7zob</a> -- the ell/space index, needed because Pauli locks spin to isospin
+and a flavour-only interface cannot split 3S1 from 1S0 at all.</li>
+<li><a href="../qou-h7mh/">qou-h7mh</a> -- the coordination/bond-count question for A >= 3.</li>
+</ul>
+<h2>Progress Checklist (Round 56 — <a href="https://github.com/litlfred/qou/pull/8192">PR #8192</a>)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 formalization in <code>QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning</code> (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit findings)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe <code>computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py</code> and stamped witness <code>computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: d2a06f0c494a</code>, <code>scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <a href="https://github.com/litlfred/qou/issues/8192"><code>litlfred/qou#8192</code></a> (<a href="https://github.com/litlfred/qou/commit/82fe2aa092fb7be41555f2084a2891bcea71c295"><code>82fe2aa092fb7be41555f2084a2891bcea71c295</code></a>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge and final closure verification</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8192">#8192</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-27 — claimed for the accuracy-scorecard Coulomb/mirror vector (epic <a href="../qou-myts/">qou-myts</a>)</h2>
+<p>Thread "Fix the 3H–3He Coulomb and mirror rows", branch <code>claude/coulomb-mirror-honest-labels-2026-11-27</code>.
+Done on the branch (no number moved):</p>
+<ul>
+<li><code>mirror_nuclei_coulomb_systematics.py</code> said <code>r₀ = 1.2 fm — NO free parameter</code> in its docstring, header,
+witness description and assertion source. <code>coulomb_energy.R0_FM</code> has been <code>λ̄_π = ℏc/m_π</code> since 2026-08-09
+(this bean), so the label was stale. Now it names λ̄_π, the selected coefficient 1 (GAP 1) and the assumed
+<code>A^{1/3}</code> (GAP 2). <code>split_AME</code> and 8 trend fields were float64 in the witness; now mpf.</li>
+<li>ACCURACY.md mirror row names the radius and the selection and quotes the A=3 ratio 0.901 beside the mean.
+Still open (this bean's goal): a radius that is derived, not selected. Ratio split/ΔE_C rises 0.90 (A=3) → 1.07
+(A=39), so <code>A^{1/3}</code> is the wrong shape for light nuclei. Paths put to the owner on a card.</li>
+</ul>
+<h2>2026-11-27 — path 1 probe result (owner card, recommended option; <a href="https://github.com/litlfred/qou/pull/9642">PR #9642</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/coulomb_radius_from_model_separation_probe.py"><code>computations/probes/coulomb_radius_from_model_separation_probe.py</code></a>, pre-registered in its own commit before the run.
+Length from the model's own proton separation S = B_QOU(³H) − B_QOU(²H) = 3.443 MeV (AME 6.257), κ = √(2μS)/ℏc.</p>
+<ul>
+<li>Primary (zero-range tail, R_u = √(5/3)/(√2 κ)): ΔE_C = 0.6295 MeV, <strong>−17.6 %</strong> vs the 0.7638 MeV split.</li>
+<li>The tail-to-rms step is a flagged CHOICE: alternates give 0.575 (−24.8 %) and 0.891 (+16.7 %). Not selected.</li>
+<li>Control with AME binding: primary 0.8486 (+11.1 %), within 0.15 % of the λ̄_π·A^{1/3} value 0.8474.
+Reading (scope a): this removes the selected coefficient on ℏc/m_π, but adds a shape choice worth about ±20 %, and
+couples the Coulomb row to the ³H binding miss (−35 %). Not a derivation yet; not on the scorecard. A derived
+tail-to-rms step (the model's own ³He wave-function shape) is what would close it. Bean stays in-progress.</li>
+</ul>
+<h2>2026-11-27 CORRECTION — the "exponential 0.454663" rows are wrong, and so is "required f above all classical shapes"</h2>
+<p>Flagged by a sibling thread (<a href="https://github.com/litlfred/qou/pull/9665">PR #9665</a>) and checked here with mpmath, 30 dps.
+For a normalised exponential charge density ρ ∝ e^{−r/b}: self-energy
+(1/2)∬ρρ/r₁₂ = 5Q²/(32b), and r_rms = √12·b, so</p>
+<pre><code>f_exp = 5√3/16 = 0.541266   (NOT 0.454663)
+</code></pre>
+<p>The uniform-ball (0.464758) and Gaussian (√3/(2√π) = 0.488603) values are unchanged.
+The corrected rows, with the same r_rms = 1.9661 fm:</p>
+<pre><code>exponential   0.541266   E_C(3He) = 0.79284 MeV   +3.80 % vs expt   1.038 x required
+shape spread (uniform → exponential) = 16.46 %, not 7.30 %
+</code></pre>
+<p>What this withdraws:</p>
+<ul>
+<li>RESULT 3's "spread from shape alone = 7.30 %" was an understatement. The real
+spread is about 2.3× the Nolen-Schiffer anomaly, so the governing constraint
+("derive the density PROFILE, not just a scale") holds MORE strongly.</li>
+<li>STEP 3's "required f is above all three classical shapes" is FALSE. The
+required 0.5214134 lies between the Gaussian (0.937×) and the exponential
+(1.038×). A classical, exponential-like shape can close the CDE, so this bean
+cannot conclude "more peaked than any classical shape or strong CSB".</li>
+</ul>
+<p>Sibling result, not wired (<a href="https://github.com/litlfred/qou/pull/9665">PR #9665</a>; audit docs/audits/2026-11-27-coulomb-shape-factor-qbessel.md):
+the Hahn–Exton q-Bessel state J_{1/2}(p^k; p²) with p = 1/q₀ on the full Jackson
+lattice gives f = 0.520011, which is −0.27 % from the required value. Caveats from
+that thread: f is nearly flat in q (0.5224 at q = 1.05, 0.5168 at q = 1.2), so it
+fixes a shape class, not q₀; convention alternates span 0.5165–0.5283; no radius
+is claimed. Combining that f with a DERIVED radius is still the open part of this
+bean. The path-1 binding-tail radius carries a ±20 % shape choice of its own and
+is not derived.</p>
+<h2>2026-11-27 — shape half wired (<a href="https://github.com/litlfred/qou/pull/9699">PR #9699</a>), killswitch goes red</h2>
+<ul>
+<li>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombShellShapeFactor.lean"><code>QOU/Nuclear/CoulombShellShapeFactor.lean</code></a> (sorry-free): f² = E²M₂/Q⁵ is invariant under dilation, charge rescale and the lattice shift p^k → p^(k+n).</li>
+<li><code>coulomb_energy.shape_factor</code>: default <code>derived</code> uses the q-Hankel f = 0.520011 for A ≤ 4 and the uniform ball for A ≥ 5. <code>uniform_ball</code> reproduces the old value; <code>qhankel</code> is for comparison.</li>
+<li>A ≤ 4 follows from shell occupancy (0s holds 2 spin × 2 isospin = 4 nucleons). The ball at A ≥ 5 is an import, and E_C jumps by a factor of 1.119 between A = 4 and A = 5.</li>
+<li>Caveat: r_rms = √(3/5)·λ̄_π·A^{1/3} uses the uniform-ball moment relation, so the derived f is paired with a ball-converted, selected radius.</li>
+<li><strong>KNOWN RED after merge:</strong> <code>coulomb-mirror-killswitch-probe</code> assertion <code>derived_coulomb_reproduces_every_mirror_split_within_nolen_schiffer_scale</code> fails on the next run (worst case 17 % → 24 %; ³H/³He ΔB_AME/ΔE_C 0.901 → 0.806). It must NOT be relaxed. It is a finding about the radius.</li>
+<li>Pending after merge: regenerate the 17 coulomb_energy consumer witnesses (merge thread).</li>
+</ul>
+<h2>2026-11-27 Cross-reference — the n−p EM length thread (<a href="../qou-mbfv/">qou-mbfv</a>, <a href="https://github.com/litlfred/qou/pull/9717">PR #9717</a>)</h2>
+<p>The shared derived-length candidate is r = D·ħc/M, with D² = q/(2ε) and ε = E₁/M, so the Coulomb scale is √(M·E₁). Lean: NucleonSplitTwoScale.coulomb_sq_of_casimir.</p>
+<ul>
+<li>A=1: the Casimir gap gives r = 1.345 fm in the mass-formula unit or 11.28 fm in the trace unit. The electron weight w_e chooses between them, and that choice is not settled.</li>
+<li>A=3: there is no case yet. It needs a derived three-nucleon 0s gap E₁(A=3), and none is on record.
+So the ³He−³H radius stays CONDITIONAL. Next step for this bean: a derived E₁(A=3), which feeds that formula together with the q-Hankel f from <a href="https://github.com/litlfred/qou/issues/9699">#9699</a>.</li>
+</ul>
+<h2>2026-11-28 — derived p-shell shape (<a href="https://github.com/litlfred/qou/pull/9870">PR #9870</a>)</h2>
+<p>ν = 3/2 q-Hankel, f 0.514→0.509 for Z 3..8 (index alternates ≤0.5%); A=5 jump gone. Comparison (c=1): misses one-signed +7..+28%; lever is c (owner card). Not wired (17 witnesses).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-04 — <a href="https://github.com/litlfred/qou/pull/11173">PR #11173</a> (<a href="https://github.com/litlfred/qou/issues/11172">issue #11172</a>)</h2>
+<p>Coulomb law S (radius from the shared q-Hankel lattice, one length): 0p orbital is smaller than 0s (0.954), radius shrinks, p-shell splits +41..+56 %. Scope (a) negative; brackets the truth with the volume law. n–p strong part vs literature: 2.12 cells (Cottingham) to 2.86 (lattice); ×2 stays a Reading; literature mechanism is one-body. Audit docs/audits/2026-12-04-coulomb-same-lattice-radius-and-np-unit-literature.md.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

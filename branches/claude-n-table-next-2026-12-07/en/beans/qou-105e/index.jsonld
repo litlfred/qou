@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-105e",
+  "dcterms:title": "FW eq(73) 4_1 Stokes integer q-series self-check (E_1 = divisor-fn Lambert series)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T18:42:34Z",
+  "dcterms:modified": "2026-08-06T00:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-105e--fw-eq73-4-1-stokes-integer-q-series-self-check-e-1.md"
+  },
+  "dcterms:description": "## Outcome — the compute landed and passes; the bean was simply never closed\n\nDeliverable exists and is green:\n\n- producer `computations/probes/fourone_stokes_series_selfcheck.py`\n- witness `computations/probes/fourone-stokes-series-selfcheck.witness.json`\n\nThree assertions, all passing:\n\n| assertion | result |\n|---|---|\n| `E1_constant_term_is_minus_one_quarter` | `-1/4` ✓ |\n| `E1_integer_coeffs_match_printed_eq73` | `[1,2,2,3,2,4,2,4,3]` ✓ |\n| `E1_integer_coeffs_equal_divisor_function_sigma0` | matches `σ₀(n)` ✓ |\n\nSo the Fantini–Wheeler eq(73) `4₁` Stokes integer q-series is confirmed to be\nthe divisor-function Lambert series, with the `−1/4` constant term. That is\nthe self-check the bean asked for.\n\nClosed on inspection 2026-08-06: the bean sat `in-progress` with an empty\nbody since 2026-08-01 while its compute was already committed and green.\nNothing further was required of *this* bean.\n\n## Follow-on\n\nThe ∞-side continuation is `qou-mvb2` (leading blocks — now landed) and the\nStokes-multiplier extraction that follows it."
+}

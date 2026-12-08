@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lpep",
+  "dcterms:title": "Exposition & paper",
+  "schema:additionalType": "milestone",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-10-04T15:09:56Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-s028/",
+      "dcterms:identifier": "qou-s028",
+      "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lpep--exposition-and-paper.md"
+  },
+  "dcterms:description": "Exposition, citations and library intake, statement-correctness reports (owner-gated), structure."
+}

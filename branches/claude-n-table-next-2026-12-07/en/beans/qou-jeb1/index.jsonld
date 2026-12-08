@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jeb1",
+  "dcterms:title": "Session: retarget PR #5500 muon anchor A->C onto the real witness set",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-28T15:07:51Z",
+  "dcterms:modified": "2026-08-28T15:48:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jeb1--session-retarget-pr-5500-muon-anchor-a-c-onto-the.md"
+  },
+  "dcterms:description": "PR #5500 rebased + retargeted. 5 commits, 17 files, mergeable_state clean. Body corrected from '53 witnesses remain' to the three scoped measures. Coordination reply posted answering #5765's two questions. Stays DO-NOT-MERGE per the owner's sequencing (drain staleness first, then migrate)."
+}

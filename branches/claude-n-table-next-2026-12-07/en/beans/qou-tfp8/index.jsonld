@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tfp8",
+  "dcterms:title": "Session: Δ_λ μ₄ via ρ_F cluster integrals (#4320 redirect)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-26T12:29:54Z",
+  "dcterms:modified": "2026-07-26T12:29:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tfp8--session-%CE%B4-%CE%BB-%CE%BC-via-%CF%81-f-cluster-integrals-4320-r.md"
+  },
+  "dcterms:description": ""
+}

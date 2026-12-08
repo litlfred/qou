@@ -1,0 +1,2147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2 (SCIENCE): pyhecke.gram.z and the Gram singularity — the ruling answers the convention, not the singularity (qou-cds2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cds2",
+  "dcterms:title": "S2 (SCIENCE): pyhecke.gram.z and the Gram singularity — the ruling answers the convention, not the singularity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-15T00:00:00Z",
+  "dcterms:modified": "2026-11-24T09:21:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wxhi/",
+    "dcterms:identifier": "qou-wxhi",
+    "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cds2--s2-science-pyhecke-gram-z-and-the-gram-singularity.md"
+  },
+  "dcterms:description": "Parent: `qou-cdx1`. Predecessor: `qou-wgta` item 11. **Highest-risk item in the\nplan.** Blocks `qou-cdh2`.\n\n## The state the ruling inherits\n\n`trace-convention-registry.json → blocked_migrations[0]` was the registry's only\n`owner_decision_required: true`:\n\n> `tools/pyhecke/python/pyhecke/gram.py::z` **stays C**, because\n> `G_INV = np.linalg.inv(G)` runs at **module import**, and under D the\n> Markov–Gram form on the `H₃(q)` NF basis is **SINGULAR** — exactly one null\n> direction (the row-cap one).\n\nMeasured at the proton pin: bilinear eigenvalues\n`−0.752702, 0, +0.752702 ×3, +4.230339`; `det 3.998e-17`; `cond 4.9e16`.\n**numpy raises nothing** — it returns entries up to `7.6e15` with\n`‖G·G_INV − I‖ = 1.64`. Switching that one line silently corrupts every consumer\nof `G_INV`.\n\n**The 2026-08-15 ruling removes the convention question. It does not remove the\nsingularity.** That is the whole content of this bean.\n\n## Corank accounting\n\n`n=3` corank 1; `n=4` corank 10 (`3²+1²`); `n=5` corank 78 (`6²+5²+4²+1²`).\n\n## The named repair\n\nQuotient by the radical — `QOU/QBeta/GramSignature.lean`. Post-retraction the\nquotient is a genuine **positive-definite** inner product, so the repair is more\nattractive than it first looked. The supporting Lean already exists in\n`QOU/QBeta/MarkovGramDegenerate.lean`:\n\n1. `TemperleyLiebTower.conventionD_kills_antisymmetriser` — the pin forces `y_(1³) = 0`\n2. `block_mem_radical` — a zero-weight block lies in the trace radical\n3. `gram_det_eq_zero_of_radical_combination` — hence `det G = 0`\n4. `TemperleyLiebTower.traceRadical_two_sided` — the quotient is a ring\n5. `pairing_descends` — the pairing is constant on radical cosets\n6. `mem_radical_of_pairing_zero` — and is non-degenerate on the quotient\n\n## Signature caveat — quote only the post-retraction statement\n\nQuote `QOU.QBeta.GramSignature` **only after** its in-file retraction (commit\n`748ba9b1`). The original *\"(5,1) under C, (4,1)+null under D, LORENTZIAN\"* used\nthe **bilinear** pairing and is **WITHDRAWN**. The Hecke `*`-structure is\n`T_w* = T_{w⁻¹}`, giving C `(6,0,0)` positive definite and D `(5,0,1)` positive\nsemidefinite. The **singularity** under D is common to both pairings and is the\nonly thing the dependent blocks rely on.\n\n## Blast radius\n\n`G_INV` is **exported at import**, so every consumer of `pyhecke.gram` is\naffected — that is the 13 re-exporters + 13 consumers of `qou-cdh2`, plus\nwhatever imports `gram` directly.\n\n## Two findings from the TL_n survey (PR #5241, 2026-08-16)\n\n**1. `pyhecke/gram.py` is internally CONVENTION-SPLIT.** The float64 `z`\n(L175) is convention D; but `z_mp` / `tr_m_mp` (L622-652) and\n`gram_matrix_mp` (L746) are still convention **C** (`1/(sqrt q + 1/sqrt q)`),\nper their own docstrings. So the 50-dps path and the float64 path in the SAME\nMODULE do not build the same form — anything reading `gram_matrix_mp` is not\nreading the same object as `G`.\nNote this is exactly the \"returned, not assigned\" spelling that PR #5124\nshowed `scripts/convention-c-producer-audit.py` is structurally blind to, and\n`1/(sqrt q + 1/sqrt q)` equals `sqrt q/(q+1) = z_C` exactly. Relevant to the\nC-excision tranche (qou-cdx1) as well as to this bean.\n\n**2. The singularity has a principled fix, not just a guard.** The radical is\nexactly `ker(H_n -> TL_n)`, dimension `n! - Catalan(n)` (= 1 at n=3), proved\nsorry-free for all n by\n`QOU.QBeta.WenzlWeight.conventionD_weight_eq_zero_iff`\n(docs/audits/2026-08-16-tl-all-n-weight-vanishing.md). On the 5-dimensional\nTL_3 quotient the form is genuinely NON-SINGULAR — so the pinv at\n`gram.py:407` / the rank-one-shift Moore-Penrose at `gram.rs:339` are\nworking around a degeneracy that disappears if the form is built on TL_3 in\nthe first place. Costed in bean `qou-8iru` at ~2-3 days, moderate-high risk\n(touches Rust engine + Python wrapper + confinement-operator-selection);\nshould be its own PR.\n\nAlso surfaced: `qbeta_crossing_weight_hecke_probe.py:128` does an UNGUARDED\n`np.linalg.solve` against this same singular form — the one site with no\ndegeneracy handling at all. Split out as bean `qou-yof3`.\n\n## MEASURED 2026-08-18: the singularity is EXACT, not a conditioning artifact\n\nThis bean held two readings at once and did not separate them:\n\n  det 3.998e-17, cond 4.9e16          (looks ill-conditioned)\n  'np.linalg.inv is inverting rounding noise -- which is exactly the observed\n   cond 4.9e16'                        (says it is noise)\n\nBoth are consistent with the float64 data.  The distinction decides whether\nquotient-by-the-radical is the right repair or an over-reaction, so I measured\nit instead of inferring.\n\nProbe: computations/qbeta/gram_convention_d_singularity_structural_probe.py\n(3/3, witness gram-convention-d-singularity-structural.witness.json).  Rebuilt\nthe 6x6 Gram at 30/60/120 dps from pyhecke's own _nf_of_word_mp / NF_BASIS,\nswapping ONLY z:\n\n   conv   dps       |det|         cond      min|eig|\n      C    30     0.189205        34.16     0.101797\n      C    60     0.189205        34.16     0.101797\n      C   120     0.189205        34.16     0.101797\n      D    30            0    9.748e+31   4.33951e-32\n      D    60            0    3.331e+61   1.26988e-61\n      D   120            0   1.587e+121   2.6656e-121\n\n|det| under D is EXACTLY ZERO at all three precisions -- not small, zero.  And\nmin|eig| falls ~30 orders per 30-dps step, i.e. pinned to epsilon rather than\nconverging to a nonzero limit.  That is an exact null direction being resolved.\nC is rock-steady (|det| 0.1892, cond 34) at every precision, so the collapse is\nattributable to z alone.\n\nVERDICT: the bean's float64 reading is that exact zero seen through f64\nepsilon.  The form is genuinely rank-deficient, the radical is genuinely\nnontrivial, and quotient-by-the-radical is a STRUCTURAL fix, not a numerical\npatch.  The repair is correctly aimed.\n\n## Correction to my own probe, recorded\n\nMy first assertion tested '|det| collapses by >20 orders as dps rises' and\nFAILED -- because the outcome is stronger than the test: |det| is exactly 0, so\nthe comparison \"0 < 0/1e20\" is false.  Rewrote to test (a) det exactly zero at every dps and\n(b) min|eig| tracks working precision.  A test written for 'very small' does\nnot fire on 'exactly zero'.\n\n## Also found: gram.py has NO convention-D path at all\n\nBoth gram_matrix_mp (line ~747) and z_mp (line ~634) hardcode\nz = 1/(sqrt(q) + sqrt(1/q)).  That IS sqrt(q)/(q+1) -- a detector-blind C\nspelling.  Anyone measuring D through gram.py measures C without being told.\nThe probe therefore reimplements the construction rather than calling it.\n\n## Already done in gram.py (this bean understates its own progress)\n\nG_INV is GONE rather than rebound; G_PINV = np.linalg.pinv(G) exists; and\nsafe_inverse() (line 542) raises the singularity guard numpy does not give.\nThe silent-corruption hazard the bean leads with is already mitigated at\nsource.  What remains open is the convention switch itself plus routing\nconsumers through the quotient.\n\n\n## 2026-08-19 — the module was straddling C and D internally; migrated (commit ab11d493b, PR #5265)\n\nOwner directive: \"d path. no float64.\"\n\n**The straddle.** The f64 `z` went D on 2026-08-15; the mpmath mirror stayed\nC. 0.6126880371464652 vs 0.4993203341836944 — 22.70% apart inside one\nmodule, with BOTH docstrings asserting lockstep. Two consequent false\nclaims: `gram_matrix_mp` said it \"agrees with G to ~1e-15\" (real gap 0.172),\nand `z_mp` warned that splitting the mirror \"would be strictly worse than\nthe stale convention\" while describing the live state. The C spelling was\nthe detector-blind `1/(sqrt(q)+1/sqrt(q))` = `sqrt(q)/(q+1)` from PR #5124 —\na grep for the C form does not find it. Three sites migrated: z_mp,\ntr_m_mp, gram_matrix_mp.\n\n**Why not one line.** Under D the mp Gram is exactly singular and\n`mp.lu_solve` DOES NOT RAISE — swept 20..120 dps it returned at every\nprecision with max|x| ~ 10^dps and residual ~1e-3. Same silent-corruption\nshape as the numpy `np.linalg.inv` behaviour this bean was opened for. One\narrangement raised ZeroDivisionError; that is the exception, and \"it would\nraise so we'd notice\" is the wrong lesson.\n\n**Shipped** (float64-free, mirroring the f64 side): `radical_mp()`,\n`gram_quotient_solve_mp()` (min-norm on H_3/rad, RETURNS the unreachable\nradical component), `gram_inverse_mp()` (raises like `gram_inverse`).\nVerified: lockstep 4.1e-18; G-vs-mp agreement 0.172 -> 2.1e-16 so the\ndocstring is TRUE again; quotient solve max|x| 0.90 vs lu_solve 2.9e50,\nresidual 1.7e-51, min-norm. pyhecke suite unchanged (21F/148P/13S with AND\nwithout — baseline measured, the 21 are pre-existing native failures).\n\n**NEW FINDING, not repaired.** `qbeta_braid_nf_sdp_offset_probe` assumes \"G\nis invertible (rank 6)\". Under D both anchors carry a radical component of\n~47% of NF norm (0.47268915 each, identically), so `G x = nf` is\nUNSATISFIABLE and the question is ill-posed, not merely harder. I did NOT\nre-solve on the quotient and re-report an angle — that laundering is exactly\nwhat the anti-fit discipline forbids. The probe now refuses to run (exit 2)\nwith the measurement in the message. Re-derivation under D = separate work.\n\n**NOT DONE — cds2 stays open.** 19 witness-emitting producers consume the mp\npath (mass chain included: build_proton_mass_50dps_chain,\nmass_formula_6term_mpfr_50dps, atomic_tr_m_*, paper_six_term_isotope_sweep,\nrho_k_full_via_wenzl_lr, regenerate_y_lambda_mpfr). Every committed value\nmoves. Scoped bulk sweep with long-compute members per the qou-1c4y posture\n— needs its own pass, not an idle drain.\n\n\n## 2026-08-19 RETRACTION — the \"19 downstream producers\" figure was wrong (commit d3875aac8)\n\nThe entry above says 19 witness-emitting producers consume the mp path, \"mass\nchain included\", and defers regenerating them as a sign-off-gated bulk sweep.\n**That is a substring-grep artifact.** `tr_m_mp` is a substring of\n`tr_m_mpfr`, and my grep had no word boundaries, so it matched every file\nthat merely NAMES `atomic_tr_m_mpfr_50dps.py` in a docstring.\n\n    substring grep (used)      26 files, 19 witness-emitting\n    word-boundary grep (right) 13 files,  9 witness-emitting\n\n**The mass chain is NOT downstream of the mp path** — verified per file:\nevery mass-chain hit is a string literal naming that producer, not a call.\nSame error class as the detector-blind z_C spelling and the sibling's habiro\nfamily, but in the OTHER direction: over-matching inflates a scope estimate\nrather than hiding work, and drove a wrong \"needs sign-off\" decision.\n\n**Of the real 9:** 2 are this branch's probes, 1 is the SDP probe already\nguarded, and 4 ran clean and are regenerated — compound_shift_nf 19/19,\nmass_formula_6term_mpfr_50dps 10/10, qbeta_confinement_sdp_offset_homogeneity\n2/2, qbeta_lorentzian_gram_offset 3/3. The other 2 FAIL IDENTICALLY on the\npre-change baseline (atom_dual_q0_mpfr_demo: no path bridge;\nproton_residual_rootcause: float() on mpc) — pre-existing, not D-induced. I\nhad begun attributing the second to the convention change.\n\n**Lorentzian probe — a clean-looking regeneration worth distrusting.** It\nmoved (5,1) -> (4,1), i.e. a two-number signature for a 6x6 matrix whose\npos+neg is now 5. `signature()` now returns full inertia (pos, neg, zero):\n**(4,1,1) at EVERY q from 1.02 to 2.5**, so the degeneracy is structural in\nq. Header now carries the GramSignature retraction (748ba9b1): the Lorentzian\nsignature is the BILINEAR form's; the *-form tr(a·b*) is POSITIVE — (6,0,0)\nC, (5,0,1) D. The \"causal structure\" reading is withdrawn.\n\n**Still open:** the 2 pre-existing failures, and re-deriving\nqbeta_braid_nf_sdp_offset_probe's question under D.\n\n**Process note:** do not use `git stash` to baseline here — producers write\nwitness files and the pop collides (12 conflicts, including an unrelated\nsibling branch's stash). Use `git worktree` / `git show HEAD:<file>`.\n\n\n## 2026-08-19 — both consumer failures fixed; one hid a stale C-frame witness (commit 179f030c2)\n\nNeither failure was where it appeared to be.\n\n**atom_dual_q0_mpfr_demo** — could not be imported (`from pyhecke import gram`,\nno sys.path wiring; `_path_bridge` does not reach outside computations/, and\nmust be imported FIRST because gram.py resolves `q_parameter` from\ncomputations/substrate/ before falling back to the uninstalled `qou_substrate`).\nThat import failure had been masking two more: `wb.write()` does not exist\n(API is `wb.save()`), and `float(res[\"duality_gap\"])` raises when the solver\ndid not run. All three were swallowed by `hasattr` guards inside a bare\n`except Exception` printing \"(witness emission skipped)\" and exiting 0 — the\nsame \"cannot fail loudly\" shape as lu_solve on the singular D Gram. Now\nreturns 2 with an explicit message when the clarabel binary is absent, instead\nof emitting a witness of Nones. It still cannot produce numbers here (needs the\nRust binary) and now says so.\n\n**proton_residual_rootcause** — `float(phi0)` on an `mpc`. Obvious reading:\nthe |v|>=1 product fallback goes complex. MEASURED, THAT IS WRONG:\n`PhiQ_euler_mpfr` returns mpc in EVERY regime (v=0.5 -> 378.207990286 + 0.0j,\nwell inside convergence), imaginary part exactly 0 at v = 0.1 … 1.2 at 50 dps.\nBranch C could never run at all. Fixed with `_re()` which ASSERTS Im == 0 and\nraises otherwise — a genuine imaginary part would be a fact about the\nq-exponential, not a cast nuisance.\n\n**The finding that unblocked:** its witness was committed but its producer had\nbeen crashing, so it was never regenerated — and it is convention C:\n\n    z_markov  0.49932033403356124  ->  0.6126880505488901\n\nlast touched 2026-08-10. This is C surface invisible by construction: no grep\nfinds it, because the producer that would rewrite it cannot run. Worth\nchecking whether other committed witnesses have crashing producers — that is a\ndetector class the campaign does not currently have.\n\n**Gates:** all blocking GREEN; raw-float64 NEW (not baselined) = 0 — the 38\nfloat64 fields in that witness were already baselined, so re-running adds no\nviolation. Draining them is separate and NOT claimed.\n\n**State of the 9 real consumers:** 6 run clean, 2 are this branch's probes, 1\nis the SDP probe that correctly refuses. Remaining cds2 item: re-derive that\nprobe's question under D.\n\n\n## 2026-08-19 — the radical pairing IS the sign rep; the obstruction is UNIVERSAL (commit a4b310b07)\n\n    <v, nf(beta)> = (-1/q)^writhe(beta)     exact, 13 words, writhe -3..+3, 1.3e-51\n\n`-1/q` is the antisymmetric eigenvalue of (sigma-q)(sigma+1/q)=0 and the\nq-antisymmetriser is its projector, so the radical pairing is beta's value in\nthe one-dimensional SIGN REPRESENTATION. It is what the radical IS. The pairing\ndepends on the word only through writhe (`s1 s2` and `s1^2` pair identically).\n\n**Consequence.** G symmetric with kernel span(v) ⇒ range = v-perp ⇒ `G x = nf`\nsolvable iff `<v,nf> = 0`; a zpow of a nonzero base never vanishes. So\n**`G x = nf` is unsatisfiable for EVERY braid** — not a bad anchor choice, not\nfixable by another knot. That is what makes \"re-solve on the quotient and\nreport an angle\" a category error rather than a repair.\n\nLean `QOU/QBeta/RadicalPairingIsSignRep.lean`, sorry-free, generic Field,\naxioms clean: signRepValue_append (from writhe_append), signRepValue_inv (from\nwrithe_inv; needs NO q≠0 — the linter caught the hypothesis as unused and\nzpow_neg is unconditional), signRepValue_ne_zero, and\nradical_pairing_ne_zero_of_sign_rep (measured identity as an explicit\nhypothesis, not smuggled in).\n\n**Method note worth keeping.** My first prediction used the NORMALISED pairing\n`<v,nf>/<v,v>` and failed at every row — but the ratio was 0.22343503365538\nin all of them, exactly 1/<v,v>. \"Wrong by a constant factor at every point\"\nis a different signal from \"wrong\"; reading it as refutation would have\ndiscarded a correct result.\n\n**Where the missing piece belongs:** graded by WRITHE — precisely what the\nOcneanu trace does not carry (invariance needs a writhe prefactor OUTSIDE the\ntrace, Jones 1987 §5) and what D's pin kills outright\n(conventionD_kills_antisymmetriser). Same writhe thread as the cds1\nladder-phase result, reached from the other end.\n\n**NOT done:** re-posing the SDP on H_3(q)/rad. cds2's remaining work is that\nre-derivation, now with the obstruction characterised rather than merely\nobserved.\n\n\n## 2026-08-19 — the SDP offset angle is NOT an invariant under D (commit a0a8e5682)\n\nLast open cds2 science item, and the answer is a sharp negative.\n\nUnder D the solution set is `x_0 + t*v` for ALL real t (`G v = 0`), and the\nC-frame probe never imposed its net constraint as an input — it read the net\noff as an OUTPUT — so t is free. Sweeping it:\n\n    separation angle  in  [0.000899, 2.10987] rad   for t in [-1000, 1000]\n\nessentially all of (0, pi). **The committed C-frame 0.355119 rad lies INSIDE\nthat range**, reachable at t ~ ±2.2 — so \"does D reproduce C?\" carries no\ninformation whichever way it comes out. Hence this probe reports NO D-frame\noffset angle.\n\n**A trap I walked into.** I wrote a \"quotient-intrinsic\" reading (project off\nthe symmetric direction P(1)) and asserted in the output that it was\n\"t-independent by construction\". It is NOT — v ⊥ P(1), so projecting off P(1)\nleaves the t·v component untouched; the sweep gave 2.110 → 0.822 → 0.296 →\n0.090 and refuted my own printed claim. The DOUBLE projection is genuinely\nt-independent (2.10986587031 at every t out to 1e3) but only because\nprojecting off v IS the min-norm selection — the choice restated, not removed,\nand Euclidean at that, on top of a metric the C witness already listed under\n`untried_not_excluded`. **D needs two choices where C needed none.**\n\n**Effect on the C result:** `homogeneity_broken: true` at 0.355119 rad was\nwell-defined ONLY because G is invertible under C. Scope-(a) — the measurement\nstands in its frame; its PORTABILITY is withdrawn. Not a number that changes,\na number with no D counterpart absent an added choice.\n\n**Also measured:** nf vectors are convention-INDEPENDENT (fold with h = q−1/q,\nno z; committed C nf matches D recomputation to 8.5e-22). Every C/D difference\nin this probe localises to G — the geometry, not the braid data.\n\n**Deliberately NOT attempted:** choosing a canonical metric (the G-induced form\non the quotient, positive definite per GramSignature post-retraction) to make\nthe angle well-defined. Picking a metric so an angle comes out is the fit this\ncorpus forbids. Honest state: needs a structural reason to prefer one\nrepresentative.\n\n### cds2 status\nScience items are now DONE: convention straddle migrated, quotient API shipped,\nobstruction characterised and proved universal, SDP question re-posed and\nanswered (negatively). All 9 real consumers run or correctly refuse. Remaining\nis not science: draining the 38 baselined float64 fields in\nproton-residual-rootcause, and the detector-class question of committed\nwitnesses whose producers crash.\n\n\n## 2026-08-19 RECONCILIATION — a sibling migrated this three days before me (commit 2eaa4eafd)\n\nRebasing onto main 1998a5f0a surfaced `5046347e5` (2026-08-16):\n**\"S2(qou-cds2): pyhecke's mpmath path to convention D — and the singularity\nwas mis-located\"**. Same bean, same migration, three days earlier. Theirs is\non main; mine is dropped as redundant.\n\n**Independent agreement** (corroboration, not duplication): the straddle\nitself; that a stale JUSTIFICATION is harder to spot than a stale value\nbecause it reads as a reason; the restored lockstep at **4.1e-18** — same\nnumber to the digit; the Lorentzian (4,1) signature surviving; and that the\nSDP probe must not be repaired inside a library migration.\n\n**Divergence that is not a disagreement.** They say 18.5 %, I said 22.70 %:\n\n    gap = z_D - z_C = 0.113367703 ;  gap/z_C = 22.7044 % ;  gap/z_D = 18.5033 %\n\nOne gap, two denominators — the FOURTH instance of that trap on this branch\n(c_2/c̃_2, 3.47/3.35, 2.98/2.88, now this) and the first hit independently by\ntwo agents on the same quantity. Both labelled, neither corrected. Their\nlu_solve figures (2.127e-10 / 1.313e-10) and mine (max|x| ~ 10^dps, resid\n~1e-3) likewise differ only by right-hand side — their probe anchors vs my\nidentity-NF sweep — with the same conclusion.\n\n**What I re-added:** their migration lacks the quotient API, and three of my\nprobes need it. `radical_mp` / `gram_quotient_solve_mp` / `gram_inverse_mp`\n(81 lines) restored ADDITIVELY onto their gram.py. Justified because that API\ncarries the science they explicitly deferred — *\"a science decision about the\nprobe, not part of a library migration\"* — which is precisely what the\nsign-rep identity and the quotient re-posing answer.\n\n**Gates GREEN.** The raw-float64 RED I had been carrying and attributing to\nmain is fixed on main (55ac29d94). Nothing red on this branch now.\n\n── CORRECTION 2026-08-22 (branch n24484): the 'missing detector' EXISTS ──\nThe remaining-item note 'the detector-class question of committed witnesses whose\nproducers crash — a detector class the campaign does not currently have' is STALE.\nCorpus-grep found computations/witness_producer_executes_audit.py (committed\nwitness dated 2026-08-10, i.e. it PREDATES the 2026-08-19 note): 'Coverage-complete\ncheck that every *.witness.json names a producer that exists, parses, and (with\n--smoke) still runs and still emits the committed values.' Its tally already\nclassifies static PRODUCER_NOT_FOUND (11) + smoke CRASHED (6) / DIFFERS (5) /\nTIMEOUT (5) / ENV_MISSING (6) / REPRODUCES (18) — precisely the crashing/stale-value\nclass this item wanted. I started building a redundant static-only version\n(scripts/witness_producer_integrity.py), caught the duplication by corpus-grep, and\nDISCARDED it (mine over-counted 'absent' at 89 vs the authoritative audit's 11\nbecause it did not resolve producer basenames tree-wide, and it could not smoke-test).\nNET: this cds2 sub-item is not open work — the tool is built. The genuinely\nactionable subset is that audit's smoke CRASHED(6)/DIFFERS(5) rows, not a new\ndetector. Caveat learned: running that audit re-emits its own witness (side effect);\ninspect its committed witness or run read-only rather than executing it in a clean\ntree.\n\n\n## MEASURED 2026-08-23 — the TL-ideal identification is CONFIRMED EXACTLY (the repair is correctly aimed)\n\nThe bean asserts *\"the radical is exactly ker(H_n -> TL_n) ... on the\n5-dimensional TL_3 quotient the form is genuinely NON-SINGULAR\"* and cites Lean.\n[`probes/gram_radical_cellular_revalidation.py`](../computations/probes/gram_radical_cellular_revalidation.py)\ntests exactly that, independently (it does **not** import `pyhecke.gram`), and\nhad **never been run to a recorded result** — it prints JSON to stdout and\nwrites no witness, so nothing durable existed. Run 2026-08-23, exit 0, 192 s:\n\n| n | dim | ideal dim | rank_ℚ | corank | n! − Catalan(n) |\n|---|---:|---:|---:|---:|---:|\n| 3 | 6 | 1 | 5 | **1** | 1 ✓ |\n| 4 | 24 | 10 | 14 | **10** | 10 ✓ |\n| 5 | 120 | 78 | 42 | **78** | 78 ✓ |\n\n**Rank pinned from both sides at every n**: the exhibited TL ideal is annihilated\nby G *exactly over ℚ* (upper bound), and the GF(p) rank forces the lower bound;\nthey meet at Catalan(n). GF(p) is used only for the inequality it always\nsatisfies, never as an approximation. No float64 anywhere.\n\n- **H1 confirmed** — corank(n) = n! − Catalan(n) at n = 3, 4, 5.\n- **H2 confirmed** — corank constant at **all 12 rational q spanning [1/3, 5]**,\n  so the degeneracy is **generic in q**, not a Jantzen/Graham-Lehrer\n  special-parameter reducibility.\n- **H3 confirmed** — at n=3 the null vector **equals the q-antisymmetriser\n  `(-1/q)^len(w)` identically in q**.\n\n**Consequence for this bean.** Quotient-by-the-radical is the classical\nJones/TL construction, not a repair invented here, and the quotient has\ndimension Catalan(n) where the form has full rank by construction. The named\nrepair is **correctly aimed**, now on exact-arithmetic evidence rather than on\nthe Lean alone.\n\n**Gap worth closing:** the probe emits no witness. Its result is not durable and\nhad to be re-derived to be known. Worth a `WitnessBuilder` so the next reader\ndoes not repeat this.\n\n## Two currency corrections to this bean\n\n1. **Finding 1 is STALE.** It says *\"pyhecke/gram.py is internally\n   CONVENTION-SPLIT ... z_mp / tr_m_mp (L622-652) and gram_matrix_mp (L746) are\n   still convention C\"*. Measured: `gram.py` now has **zero** convention-C —\n   `z_mp`'s docstring reads `z = q³/(q² + 1)` — **convention D**, MIGRATED\n   2026-08-16 (bean qou-cds2)`. This bean's own work fixed it; the finding was\n   never updated.\n2. **A NEW unregistered C site exists in the shipped package.**\n   `tools/pyhecke/python/pyhecke/regime_scanner.py:94` —\n   `z = mp.mpf(1.0) / (mp.sqrt(q) + mp.sqrt(qi))` in `scan_h2_molecule`,\n   classified *\"C with NO registry row (unexplained)\"*. It has **no importers**.\n   Invisible until 2026-08-23, when `scripts/convention-c-producer-audit.py`\n   learned to see an `mpf(1)` numerator (bean `qou-324i`, PR #5494) — the\n   detector had accepted only a bare literal, so **complying with NO-FLOAT64\n   hid the site from the convention gate**. That fix took actionable C sites\n   **1 -> 31** corpus-wide, which also re-sizes the C-excision tranche\n   (`qou-cdx1`).\n\n\n## Currency correction, 2026-08-23: finding 1 (\"gram.py is internally\n## CONVENTION-SPLIT\") is CLOSED — measured, not assumed\n\nThat finding is from the PR #5241 survey (2026-08-16) and is recorded above as\nlive. It is not, and an agent reading this bean will chase a fixed defect (I\ndid). Measured on `main` today at the proton pin:\n\n    float64 z            0.6126880371464652\n    z_mp(50)             |z_mp - z_D|/z_D = 1.29679e-17\n                         |z_mp - z_C|/z_C = 0.227044        -> convention D\n    gram_matrix_mp(50)   worst relative entry difference vs float64 G\n                         = 1.90062e-16                      -> the SAME form\n\n`z_mp` was migrated on 2026-08-16 under this very bean, and its docstring\nrecords the fix and the reason (the C justification \"in lockstep with the\nmodule's float64 z\" outlived the 2026-08-15 move of that z to D). So the\n50-dps and float64 paths now build the same object; nothing reading\n`gram_matrix_mp` is reading a different form from `G`.\n\n**The singularity is untouched by this** — it is convention-D's own property,\nnot an artefact of the split, and remains this bean's subject. Only the\n\"internally split\" half is stale.\n\n### A methods note, because it nearly went the other way\n\nMy first detector reported `z_mp -> C`. It was wrong: I compared against\n`z_D` with an absolute `1e-20` tolerance, while `q0` enters as a float64,\nso agreement caps at ~1e-16 and a **correct** value cannot pass. A false\npositive here is worse than a false negative — the indicated remedy is to\nchange a correct value to the wrong one, inside a campaign whose purpose is\nexcising C. Use a two-way relative comparison (which candidate is closer),\nnever a threshold, when the result is numerical rather than exact-symbolic.\nWritten up as a new section in\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md`, which previously\ncatalogued only the false-negative direction.\n\n\n## Worked 2026-08-23 — two stale claims corrected, and one live defect found\n\nOwner directed this bean. Attacked the **consumer-side** hazard rather than the\nquotient build (that is `qou-8iru`, running in parallel).\n\n### 1. The Blast-radius section is STALE — `G_INV` is already gone\n\nThis bean says *\"G_INV is exported at import, so every consumer of\npyhecke.gram is affected -- that is the 13 re-exporters + 13 consumers of\nqou-cdh2\"*. Measured today: `pyhecke.gram.G_INV` is **ABSENT**, and\n`gram_inverse()` raises a clear `NotImplementedError` naming the\nsingularity. The deletion happened; the bean did not record it.\n\n**The singularity itself is unchanged**, exactly as recorded:\ndet 3.998e-17, cond 4.94e16, eigenvalues −0.752702, ~0, +0.752702×3, +4.230339.\n\n### 2. The DELETED function has an unguarded general-n successor — the live defect\n\n`computations/pyhecke_n_generic.py::gram_inverse_n` did a bare\n`np.linalg.inv(G)`. Its own docstring said it *\"replaces 6×6 hardcoded\npn.gram_inverse\"* — i.e. it is the generalisation of the very function this\nbean had deleted for being unsafe, and **the guard did not come with it**.\nWorse, the module header actively recommended migrating onto it\n(\"Replace: ... gram_inverse / With: ... gram_inverse_n\").\n\n    n=3   dim 3   rank 2   corank 1   cond 2.54e16   max|G^-1| 5.03e16\n    n=4   dim 5   rank 3   corank 2   cond 1.83e16   max|G^-1| 3.27e16\n\n### 3. 🛑 A WARNING WOULD NOT HAVE BEEN ENOUGH — the residual check is deceptive\n\n    n=3   ||G . G^-1 - I|| = 1.11e-16\n    n=4   ||G . G^-1 - I|| = 0          <- EXACTLY zero\n\nnumpy raises nothing, and the entries are large enough that the product rounds\nto the identity in float64. **A consumer validating `G @ G_inv ≈ I` is handed\na clean bill of health on a meaningless inverse.** There is no downstream check\nthat would notice, which is why the fix raises rather than warns.\n\n### 4. The rank is the Temperley-Lieb structure, reached independently\n\nrank = the number of partitions of n with **at most two rows** — n=3: 2 of 3\n({(3),(2,1)}); n=4: 3 of 5 ({(4),(3,1),(2,2)}). That is `qou-8iru`'s\n`y_λ = 0 for ≥3 rows` result, arriving here from the numerical rank of a\nGram rather than from the weights. Two independent routes to the same\nstructure.\n\n### Shipped\n\n- `gram_inverse_n` now raises, naming rank/corank/cond and pointing at the\n  TL_n quotient. **No external callers** — verified before changing it, so the\n  guard breaks nothing.\n- The module no longer advertises an inverse that cannot exist; the migration\n  recipe says so explicitly.\n- `computations/qbeta/gram_inverse_n_singular_guard_probe.py`, 8/8, asserting\n  all four facts above including the deceptive residual, so a future\n  un-guarding is caught.\n\n**Not done, deliberately:** the quotient build. That is `qou-8iru`.\n\n\n## The uniqueness result closes off \"maybe the weights are wrong\" (from qou-uer7 / PR #5575)\n\nAdding a finding rather than taking the bean — the repair decision stays yours.\n\nPR #5575 proves, sorry-free, at convention D and every `n`:\n\n- `ocneanuWeight q z_D` satisfies both Markov trace properties\n  (`markov_conventionD`, `sum_dim_weight_eq_one`);\n- **a Markov trace is determined by its parameter** (`markovTrace_unique`, generic `[CommRing K]`:\n  any two families satisfying cyclicity + normalisation + Markov + tower-consistency agree);\n- the instance exists, so `eq_wtrace_of_markov` says **every** Markov trace with parameter `z_D`\n  *is* the Ocneanu-weighted seminormal trace.\n\n**What that means here.** The singularity you measured is a property of *the* Markov trace at\n`z_D`, not of a particular choice of weights — because at `z_D` there is no other choice. So\n\"try a different weight family and the form stops being singular\" is **not** available as an\nescape route, and the corank ladder (1, 10, 78) is intrinsic to the convention rather than to\n`pyhecke.gram`'s basis or normalisation. That strengthens the case for the named repair —\nquotient by the radical — over any hope of re-choosing weights.\n\n**One conditional, stated because it is the only way this could fail to apply.** Uniqueness is\nagainst four axioms: linearity, cyclicity `tr(xy) = tr(yx)`, normalisation `tr(1) = 1`, and\ntower-consistency `tr_{n+1}(ι x) = tr_n x`, plus the Markov relation. If the form behind `G` is\nbuilt from something that drops one of those — a *non*-normalised functional, say — the inference\ndoes not reach it. Worth one check against `gram.py` before quoting this.\n\nHypotheses on my side: `q ≠ 0`, `q² ≠ 1`, `q² + 1 ≠ 0`, `q²` not a root of unity. The proton pin\nsatisfies all four.\n\n\n### The conditional on that inference is now DISCHARGED — measured, not assumed\n\nI flagged one way the uniqueness inference could fail to reach your form: if `G` were built from\nsomething that drops one of the four axioms (a non-normalised functional, say). Checked it rather\nthan leaving it as a to-do:\n\n    _TR_M_FRAC = [1, z, z, z², z², 344379115289871/498227041000000]\n    _Z_FRAC    = 1367631/2232100        # = q³/(q²+1) at q = 111/100 — convention D\n    tr_m_mp()[0] = 1.0                   # 50 dps, at the real q₀\n\n- **Normalisation holds exactly**: `tr(1) = 1` in the exact-rational path *and* at 50 dps.\n- **Markov holds at the visible levels**: `tr(σ₀) = tr(σ₁) = z`, and `tr(σ₀σ₁) = z²` exactly\n  (`1870414552161/4982270410000 = (1367631/2232100)²`), which is `tr(ι(σ₀)·σ₁) = z·tr₂(σ₀)`.\n\nSo the form behind `G` is a normalised Markov trace at `z_D`, and the inference applies: **the\nsingularity is a property of *the* Markov trace at that parameter, not of a weight choice.**\nRe-choosing weights is not an escape route, and the radical quotient is the way.\n\nAlso noticed while looking, and reported to the AGENTS.md-currency branch (#5599) rather than\nedited here: AGENTS.md lines 1545–1548 still name `pyhecke/gram.py:634` (`z_mp`) as *\"the only\nreturn-form C site left in the tree … registered and R10-waived\"*. It is at line 645 and its\ndocstring says **convention D, MIGRATED 2026-08-16 (bean `qou-cds2`)** — this bean. The AGENTS.md\nparagraph is stamped the same day, which is presumably how they crossed. The surrounding posture\n(\"treat the remaining C surface as UNMEASURED\") is unaffected, and I did not re-run the detector.\n\n## Rust increment landed — PR #5625 (2026-08-24)\n\nThe Rust counterpart to #5592, additive at n = 3.\n\n`gram.rs` gains `TL_BASIS_INDICES`, `gram_matrix_tl`, `gram_tl_inverse`,\n`det_gram_tl`, `det_gram_tl_closed_form`. `gram_quotient_inverse`,\n`gram_radical`, `gram_matrix_markov` and every consumer are UNTOUCHED —\nnothing repointed, per this module's own header on why `gram_inverse` was\ndeleted rather than rebound.\n\n**What n = 3 is, recorded so n >= 4 is not mis-scoped.** The TL quotient\nform is the principal 5x5 submatrix of the full form, dropping\n`e- = s0 s1 s0` — the longest element of S_3, whose permutation (3,2,1) is\nthe unique 321 pattern. Confirmed to 0.0 difference against `pyhecke.tl` in\nexact Q(q) before the Rust was written. At n >= 4 the quotient is NOT\nobtained by deleting one basis element, so this shortcut does not\ngeneralise.\n\n**A hazard checked rather than assumed.** Rust's `NF_BASIS` order and\nPython's `tl_basis_words(3)` = `((), s1, s0, s0s1, s1s0)` swap positions 1\nand 2. The matrices agree anyway because the form is invariant under exactly\nthat swap. Test `tl_gram_matches_python_at_q0` pins it entrywise; the doc\ncomment flags it as a coincidence not to carry forward.\n\n`cargo test --lib` 206 passed (gram: 21, was 16).\n\n### Still open on this bean\n\n1. **General-n Rust TL form.** `gram.rs` is hard-coded at n = 3 throughout\n   (`[[f64;6];6]`, six-word `NF_BASIS`). Matching Python's general-n\n   `pyhecke.tl` is a NEW Rust module, not an extension of this file — a\n   separate, larger increment.\n2. **Consumer migration.** `gram.py::G_PINV` (module-import time),\n   `gram.rs::gram_quotient_inverse`, `gram_inverse()`'s raise, and\n   `confinement-operator-selection.py::_pg_safe_inverse` all still use the\n   pseudoinverse. Deliberately out of scope in both #5592 and #5625:\n   `G_PINV` is computed at import, so changing what it means is the\n   documented failure mode. Needs its own PR with per-consumer adjudication.\n\n## The general-n Rust module: DO NOT BUILD IT — no consumer (measured 2026-08-24)\n\nThe remaining item I listed after PR #5625 was \"general-n Rust TL form\", to\ngive `gram.rs` parity with Python's `pyhecke.tl`. I raised the objection\ntwice that it \"buys nothing until something calls it\" and did not check.\nChecked now, and the objection holds:\n\n  * `gram_inverse_n` — the general-n inverse, guarded in #5591 — has ZERO\n    callers anywhere outside its own module and the probe written to test\n    the guard.\n  * `gram_matrix_n` at general n appears once outside its module, in a\n    DOCSTRING comment in `per_atom_audit_witnesses.py` (\"pn.gram_matrix_n(\n    n=3A, q_0) -> diagonal Gram\"). Not a call.\n  * Nothing in `tools/hecke-engine/src/*.rs` asks for an n >= 4 Gram,\n    Markov or quotient form.\n\nSo a Rust general-n port would be a second implementation of code nothing\nruns. It is not blocked and not hard -- it is unwanted, which is a different\nand better reason not to do it. Build it when a consumer exists, and let\nthat consumer define the interface.\n\nTwo things this also settles, worth recording so they are not re-derived:\n\n  * The #5591 guard broke nothing, because nothing calls the function it\n    guards. It is preventive, not load-bearing. That is the correct reading\n    of it and slightly less impressive than it sounded when landed.\n  * The n = 3 Rust form in #5625 IS used -- it is additive beside\n    `gram_quotient_inverse`, which the SDP/confinement path exercises.\n\n\n## 🛑 CURRENCY CORRECTION 2026-08-28 — four claims in this bean are STALE, and they propagated\n\nThis bean's body was used verbatim to brief a sub-agent on 2026-08-28. **Four of\nits facts were wrong**, and the agent had to spend its first pass correcting them\nbefore it could work. Recording them here so the next reader is not sent the same\nway. Each verified independently against `origin/main`, not taken on report.\n\n| this bean says | measured on `main` |\n|---|---|\n| `G_INV = np.linalg.inv(G)` runs at module import (8 mentions) | **`G_INV` DOES NOT EXIST** — deleted, not renamed. `tools/pyhecke/tests/test_gram_values.py:174` asserts `not hasattr(pyhecke_gram, \"G_INV\")`. The import-time export is **`G_PINV = np.linalg.pinv(G)` at line 432** (this bean says 429). |\n| `‖G·G_INV − I‖ = 1.64` | **1.64 belongs to the DELETED `np.linalg.inv`.** `G_PINV`'s residual is `‖G·G_PINV − I‖_F = √corank = 1` — the rank-5 projector defect, which is **correct pseudoinverse behaviour**. Quoting 1.64 against `G_PINV` makes a working object look broken. |\n| `qbeta_crossing_weight_hecke_probe.py:128` does an UNGUARDED `np.linalg.solve` (split as `qou-yof3`) | **Fixed 2026-08-23; `qou-yof3` is `completed`.** The live call is gone — the one remaining `np.linalg.solve` occurrence in that file is inside a **comment** recording the removal. Verified by reading the line, not by grep count. |\n| \"13 re-exporters + 13 consumers\", \"every consumer of `pyhecke.gram` is affected\" | **Far smaller.** Most importers take only the scalars `gram.h` / `gram.z`. Grepped `G_PINV|RADICAL` corpus-wide: outside `pyhecke`'s own files/tests and `_deprecated/`, it is **one genuine consumer** (`computations/gram-matrix-dual.py`), **two re-export hubs** (`substrate/hecke_core.py`, `hecke_core_legacy.py`), **one generated mirror** (`qou-mass/.../hecke_core.py` — never hand-edit), **one comment-only** mention (`confinement-operator-selection.py`, which uses its own `_pg_safe_inverse`), and **two** files where `RADICAL` appears only in an output string. |\n\n**Finding 1 of this bean was already corrected on 2026-08-23** (`gram.py` has zero\nconvention-C left; `z_mp` is convention D, migrated 2026-08-16). That correction\nis above. The four here are additional.\n\n### Why this matters beyond the four facts\n\nA bean is a primary source for the next agent, and this one was quoted as fact\ninto a briefing without re-verification — by me. AGENTS.md already records that\n*\"a sibling's bean is not a primary source either\"*, with a worked case. This is\na second instance, and the failure mode is identical: specific, recent, and\nauthoritative-looking content that had simply been overtaken.\n\n**The live science in this bean is unaffected.** The convention-D singularity is\nexact and structural (|det| exactly 0 at 30/60/120 dps; corank = n! − Catalan(n)\nconfirmed exactly at n=3,4,5 — PR #5531), and `quotient by the radical` remains\nthe correctly-aimed repair. Only the *infrastructure* facts had rotted.\n\nScope upgrade landed since: **PR #5894** gives `det G_TL(n)` in closed form at\nn = 3, 4, 5 with every irreducible factor root-free on `(0,∞)` by exact Sturm\ncounting — so the quotient form is non-singular for **every real q > 0** at those\nn, not merely non-singular over ℚ(q).\n\n## 2026-08-30 (PR #6110) — the positive half is DONE\n\n`computations/probes/gram_h3_quotient_nondegeneracy_probe.py`. What replaces `gramMatrix_det_ne_zero` under D:\n\n    det( G_D | H_3/rad ) = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4 / (q^2+1)^10\n\nin the complement basis e_0..e_4. Every factor is real-rootless, so the degree-20 numerator has **zero real roots** (sympy.real_roots, not sampling): the induced form is **nondegenerate for every real q**, strictly stronger than the q > 1 the substrate needs. So the D successor is the same strength as the C theorem, about the quotient instead of the whole algebra.\n\nDeterminant is NEGATIVE throughout (−0.16223009063 at proton), so the quotient form is nondegenerate and **INDEFINITE** — a D successor to the positive-definiteness reading must say `nondegenerate`, never `positive`.\n\nBasis note: the VALUE is basis-dependent (changes by the square of a change-of-basis determinant); the NONVANISHING is not, and that is what replaces the theorem.\n\nRemaining: Lean. Ready to formalise, but `GramMatrixH3Symbolic.lean` also carries the C entries, so it is the wider file migration (qou-zf9n), not a one-theorem edit.\n\n\n## 2026-08-30 — the detector-class follow-on: re-measured, drained, and the class RECURS\n\nThe last open cds2 item was *\"worth checking whether other committed witnesses\nhave crashing producers — that is a detector class the campaign does not\ncurrently have.\"* The detector **does** exist (`producer_importability_audit`,\nwritten for this bean 2026-08-19, \"Reported, not fixed\"). What was missing was\nthe drain — and a re-measurement, because the audit's own witness was stale.\n\n### Re-measured on 2378 producers\n\n|  | committed 2026-08-19 | now |\n|---|---|---|\n| UNIMPORTABLE | 113 | **36** |\n| in-repo-wiring | 72 | 14 |\n| other | 32 | 14 |\n| optional-dep | 9 | 8 |\n| | drained **93** | persistent **20**, NEW **16** |\n\n**The drain was a side effect.** The largest class, `pyhecke` = 35, went away\nbecause `_path_bridge` gained `tools/pyhecke/python` on **2026-08-24** — five\ndays after the audit — inside `cdb64587b8`, a commit about float64 in\n`averaged_block_swap_binding`. Only one of the 93 (`qou-ti1n`, 10) was drained\nby work aimed at this bean.\n\n**Cuts both ways.** The unrefreshable population is a third of what was\nrecorded; but 93 producers became refreshable and *nothing has re-run them*.\nThey left the class this detector watches for the one `scriptHash` drift covers\n— which only fires once someone runs them.\n\n### The bootstrap-order defect RECURRED (13 instances)\n\n`qou-0e1t` is correctly `completed` — its six are still fixed. A **disjoint\nsix** landed on **2026-08-30**, all in `computations/probes/`, all from the\ncoordination-weight / SU(4)-Casimir / body-order cluster. `path_bridge_\nbootstrap_audit.py` detects all six and is correct; **nothing runs it**, so six\nmore landed within days of the last drain. A guard nobody invokes is\ndocumentation — the same finding AGENTS.md records for `precision-gates.sh`\nbefore it got a commit hook.\n\nSeven more are the same defect under a different module name (`q_parameter` 3,\n`substrate.*` 2, `_precision` 1, `canonical_braid_crossings` 1), which that\nguard's pattern (`import _path_bridge`) structurally cannot see; three have the\nbootstrap present but *later* in the file. All 13 fixed and verified standalone\nunder `env -u PYTHONPATH`.\n\n### Two real payloads from re-running the frozen producers\n\n**1. A layer straddle inside one witness (`deuteron_trefoil_qinvariant_closed_form`).**\nCommitted: `q0Anchor: proton`, `q0Value` = the proton pin, and\n`inputs.z_markov = 0.612688050548890157…` — which is `z_D` at the **muon** pin\nto 16 digits (proton gives `0.612688037146465252…`). **21.87 ppb**, exactly the\n21.9 ppb this probe's own header predicts. The `qou-1c4y` migration\n(2026-08-29) switched q0 to resolve proton and left four strings describing the\nmuon literal it deleted — *and the same edit made the producer unrunnable*, so\nnothing ever exposed the contradiction it had just created. Verdict unaffected\n(it turns on a 0.6904 % miss).\n\n**2. A standing gate that was 100 % false-positive\n(`gswz_program_convention_immunity`).** Committed witness GREEN; fresh run RED\nat 4/7. **53 hits, 53 false, 0 real** — every one is prose *asserting* the\ncompliance being checked: a `q0AnchorReason` saying *\"no pyhecke/Gram/Markov\nimport exists in the cone\"*, twelve docstrings saying *\"no z_C/z_D\"*, and 39 of\n39 probes flagged for `from qou_substrate.witness import WitnessBuilder` plus\n`q0_anchor=False` — the latter a **declaration of anchor-freedom counted as\nevidence against it**. The more carefully a probe documents its immunity, the\nmore certainly this gate flagged it. Its control was a substring test against a\nliteral and never touched the file scan. Fixed by blanking comments and string\nliterals before scanning (positions preserved, so spacing-sensitive tokens still\nmatch), and the control now plants must-fire and must-stay-quiet text through\nthe real scan. 7/7; planting `import pyhecke` takes it to 5/7 exit 1.\n\nSame defect and same fix as this PR's `trm5_zcubed` corpus scan flagging its own\nfixtures. **Two instances in one PR: it is a class, not an accident.**\n\n\n\n## 2026-09-03 (session tender-keller) — the last Lean item, claimed additively\n\nOwner picked this lane (\"1\") to unblock the Q_beta L2 route; on re-reading the\nlive bean the science here is DONE (2026-08-19, 2026-08-30) and cds2 does NOT\nblock cds1 — cds1's terminus is upstream (alpha axiomatised, functional form must\nchange: qou-pdix / qou-n1dj). What remains on cds2 is the Lean for the positive\nhalf, which the 2026-08-30 entry says is \"ready to formalise\" but deferred to\nthe wider file migration qou-zf9n. qou-zf9n's backing branch\nclaude/rag-document-ingestion-options-orasrw no longer exists on origin and the\nbean has been idle since 2026-08-24 — so I am NOT taking over its rename item;\nI am landing the determinant ADDITIVELY in a new file\nQOU/Interactions/GramQuotientDetD.lean that imports GramMatrixH3Symbolic\nunchanged: gramQuotientD := leading 5x5 principal minor of gramMatrixD (the\ncomplement basis e_0..e_4, valid because gramRadicalD's last coordinate is 1),\ndet = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4/(q^2+1)^10 (the witness\ngram-h3-quotient-nondegeneracy-probe), hence det ≠ 0 and det < 0 for EVERY real\nq. That is the D successor to gramMatrix_det_ne_zero, stated about the quotient.\n\n\n\n## 2026-09-03 — LANDED (PR #6476, commit 338d40f57c): the Lean for the positive half\n\nQOU/Interactions/GramQuotientDetD.lean, additive. gramQuotientD :=\n(gramMatrixD q).submatrix Fin.castSucc Fin.castSucc (derived, not re-typed);\ngramQuotientD_det : det = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4/(q^2+1)^10;\ngramQuotientD_det_neg / _det_ne_zero with NO hypothesis on q. Nine\ndeclarations, lean-direct exit 0, axioms [propext, Classical.choice,\nQuot.sound]; sympy cross-check parsed the 36 gramEntryD entries out of the\nLean source and matched the witness to 3.7e-31. The 2026-08-30 'Remaining:\nLean' item is closed; the gramMatrix→D rename (qou-zf9n) is still not done and\nwas deliberately not touched. TRAP found on the way: the shared QOU olean tree\n(and the lake-cache branch it came from) is pre-convention-D for this file\n(Jul 2 olean, zero gramRadicalD) — presence of an olean is not currency;\ngrep -c -a <declName> <olean> is the 1-second test. Independent skeptic pass\npending at the time of this note.\n\n\n## 🛑 CURRENCY CORRECTION 2026-09-07 — the OPENING blocker is resolved, and this bean never recorded it\n\nThis bean's §\"The state the ruling inherits\" is what a reader meets first, and\nit is stale on both of its load-bearing claims. Measured on `main`\n`906f1f59bc`:\n\n**1. `gram.py::z` does NOT stay C. The migration COMPLETED 2026-08-15.**\n`tools/pyhecke/python/pyhecke/gram.py:68` now opens:\n\n    │ TRACE CONVENTION D. The C → D migration COMPLETED here 2026-08-15. │\n\nand its banner records that *\"the two facts the exception rested on were\nmeasured under `qou-w8zz` (PR #5025) and NEITHER SURVIVED.\"* There is no live\n`G_INV = np.linalg.inv(G)` at import; line 75 speaks of it in the past tense.\n\n**2. The registry no longer carries that entry, or any owner decision.**\n`docs/coordination/trace-convention-registry.json`: `blocked_migrations` has\n**one** entry and it is `computations/probes/markov_reduction_h3_to_h4_verify.py`,\nnot `gram.py::z`; **no** entry has `owner_decision_required: true`.\n\n**And the resolution is a better result than the blocker.** The singularity is\nnot a precision artefact to be worked around — it is **exact**. `z_D` and `h`\nare rational in `q`, so at rational `q` the whole Gram is rational and sympy\nsettles it: at `q = 11/10, 7/5, 13/7` → `det(G) = 0` EXACTLY, rank 5 of 6,\nnullspace dimension exactly 1; convention C at the same `q` → rank 6, `det ≠ 0`.\nThe old banner's `det 3.998e-17` / `cond 4.9e16` was measuring this module's\nfloat64 NF path, not the mathematics.\n\n**Why this bean did not notice:** the work landed under a **sibling** bean\n(`qou-w8zz`, PR #5025) and was recorded in `gram.py`'s banner. Grepping this\nbean for `COMPLETED`, `NEITHER SURVIVED`, `qou-w8zz` or `5025` returns nothing\nacross all 866 lines and twelve update sections — including four written\n*after* 2026-08-15.\n\n**Bean stays OPEN, and is NOT wholly resolved.** Only the opening framing is.\nIts live work continues — the Lean for the positive half landed 2026-09-03\n(PR #6476, `338d40f57c`), and the detector-class follow-on §2026-08-30 records\nthat the class RECURS. What is retired is *\"the ruling removes the convention\nquestion, it does not remove the singularity — that is the whole content of this\nbean\"*, and with it the `priority: high` / *\"highest-risk item in the plan\"*\nframing.\n\n**An inference, marked as such rather than measured:** this bean records the\nnull direction as **the row-cap one**, and the D7 ruling of 2026-09-07 confines\nconvention D — hence the row cap — to the **decay/`Q_β` channel**, with\nmass/binding on the full tower. If that identification holds, a mass/binding\nconsumer should not meet this singularity at all, because it should not be in D.\nI have not verified the null direction against `transposeEquiv`, and the\nrow/column collision (`qou-cds1`) is exactly the trap that makes such an\nidentification easy to get backwards. Recorded as a question for whoever owns\nthe next tranche, not as a finding.\n\n## 2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-09-13 — MEASURED: confinement-operator-selection's witness is still C/muon, and its own downgrade guard is why\n\nFound while screening the raw-float64 drain queue (194 dirty fields, rank 15).\n**Not drained — this bean and `qou-8iru` both name this producer, so it is out\nof scope for an idle pass.** Recording the measurement so the next pass does not\nre-derive it.\n\n**The producer is already correct on both counts; only the witness is behind.**\nLive: `q_parameter.Q = 1.1099785827513808` (proton), `pyhecke.gram.z =\n0.6126880371464652` (convention D). The producer runs clean in **0.28 s** and\nits own self-check passes (max |diff| 4.6e-5 against its hardcoded reference).\n\nCommitted witness vs a live in-memory run of the unmodified producer:\n\n| field | committed | live | rel |\n|---|---|---|---|\n| `q0` | 1.1099785955541805 (**CODATA-2018 muon**) | 1.1099785827513808 (**proton**) | 1.15e-8 |\n| `z` | 0.4993203340335982 (**convention C**) | 0.6126880371464652 (**D**) | **22.70 %** |\n| `HA` | 0.20906032198987945 | 0.20906029879563937 | 1.11e-7 |\n| `E_cross` | 0.10453016099493972 | 0.10453014939781968 | 1.11e-7 |\n| `gram_det` | **-0.1892052530713217** | **3.998399968397726e-17** | — |\n\nThat `gram_det` is this bean's own `det 3.998e-17`, reproduced independently —\nthe committed witness is carrying the pre-singularity C value. `max|G_live -\nG_comm| = 0.1722` (this bean's 0.172) and `max|Ginv_live - Ginv_comm| = 2.0965`.\nThe witness also predates the `gram_inverse_kind: \"moore-penrose-pseudoinverse\"`\nfield the producer now emits, so its `gram_inverse` (36 fields) is a true inverse\nof a matrix that is exactly singular — the `qou-cnbm` failure mode, one producer\nover and still live.\n\n## The unblocker is `qou-lpio`, and neither bean says so\n\n**The producer refuses to write, by design.** Re-running prints:\n\n    Witness NOT written -- refusing a downgrade.\n      the committed witness holds 12 key(s) this producer cannot emit:\n        active_set, commitSha, dual_obj, dual_obj_status, duality_gap,\n        duality_gap_status, engine, primal_obj, scriptFile, y0_star,\n        y0_star_status, y_star\n      (9 of those are None/STUB placeholders, 3 are real provenance.)\n\nThose 9 STUB placeholders are exactly why `confinement-operator-selection` sits\non `qou-lpio`'s **five all-empty** null-dual list. So the two beans are coupled:\n**`qou-lpio`'s \"drop the names\" option — which that bean already measured SAFE\n(its drop-safety scan found nothing reading a dual field from this witness; the\nthree apparent hits read their duals from `lp-confinement-nf-forcing`) — is the\nthing that would let this witness be refreshed to D at all.** Until then the\nguard is correct to fire and the witness cannot self-heal.\n\n`QOU_ALLOW_WITNESS_DOWNGRADE=1` overrides the guard, but that would silently\ndrop the 3 real provenance keys as well as the 9 stubs. Not done.\n\n**Consumer count for whoever scopes the refresh: ~20 content blocks**, including\n`appendix-mass-binding-algorithms/mba-step10-confinement-sdp`,\n`nuclear-interactions/confinement-lp`, `confinement-operator-selection-proof`,\n`predicted-spectra/meson-to-proton-via-borromean`, and the definition index.\nEvery one of them reads C/muon numbers today.\n\n\n\n2026-11-15: moved under epic `qou-wxhi` (c_k ladder under convention D). Previous parent kept in history.\n\n\n## Round 44 Update (2026-11-15 — Owner Ruling `Q-WXHI-2 = 1`, PR `litlfred/qou#8058`)\n\n- **Ruling executed (`Q-WXHI-2 = 1`)**: Regenerated `computations/confinement-operator-selection.witness.json` via `computations/confinement-operator-selection.py` at canonical Convention D ($z_D = q_0^3/(q_0^2+1) = 0.6126880371464652$, Moore-Penrose pseudoinverse on $H_3/\\text{rad}$ with `gram_det = -1.4583173593018384e-17`) and proton pin $q_0 = 1.1099785827513808$, stamped `q0Anchor: \"proton\"` + 50-digit `q0Value`, stripped the 9 null/STUB LP-dual keys (`qou-lpio`), and updated `confinement-operator-selection-table{1,2}-data.md` ($\\operatorname{tr}_M(X) = 0.544/0.699/0.526/0.541/0.887/0.621$) and `confinement-operator-selection.ts`.\n- **PR**: [`litlfred/qou#8058`](https://github.com/litlfred/qou/pull/8058) (`cc8046889bb857a933d60f20c74e29d4c8739d8a`). Status kept `in-progress` pending PR merge.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #8058 (54cc56151ab)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cds2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <a href="../qou-wxhi/"><code>qou-wxhi</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-cds2</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>S2 (SCIENCE): pyhecke.gram.z and the Gram singularity — the ruling answers the convention, not the singularity</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-15T00:00:00Z">2026-08-15 00:00 UTC</time></span>
+      <span>Updated <time datetime="2026-11-24T09:21:02Z">2026-11-24 09:21 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cds2--s2-science-pyhecke-gram-z-and-the-gram-singularity.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cds2--s2-science-pyhecke-gram-z-and-the-gram-singularity.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-cds2</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <a href="../qou-wxhi/"><code>qou-wxhi</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-15T00:00:00Z">2026-08-15 00:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:02Z">2026-11-24 09:21 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. Predecessor: <a href="../qou-wgta/"><code>qou-wgta</code></a> item 11. <strong>Highest-risk item in the
+plan.</strong> Blocks <a href="../qou-cdh2/"><code>qou-cdh2</code></a>.</p>
+<h2>The state the ruling inherits</h2>
+<p><code>trace-convention-registry.json → blocked_migrations[0]</code> was the registry's only
+<code>owner_decision_required: true</code>:</p>
+<blockquote>
+<p><code>tools/pyhecke/python/pyhecke/gram.py::z</code> <strong>stays C</strong>, because
+<code>G_INV = np.linalg.inv(G)</code> runs at <strong>module import</strong>, and under D the
+Markov–Gram form on the <code>H₃(q)</code> NF basis is <strong>SINGULAR</strong> — exactly one null
+direction (the row-cap one).</p>
+</blockquote>
+<p>Measured at the proton pin: bilinear eigenvalues
+<code>−0.752702, 0, +0.752702 ×3, +4.230339</code>; <code>det 3.998e-17</code>; <code>cond 4.9e16</code>.
+<strong>numpy raises nothing</strong> — it returns entries up to <code>7.6e15</code> with
+<code>‖G·G_INV − I‖ = 1.64</code>. Switching that one line silently corrupts every consumer
+of <code>G_INV</code>.</p>
+<p><strong>The 2026-08-15 ruling removes the convention question. It does not remove the
+singularity.</strong> That is the whole content of this bean.</p>
+<h2>Corank accounting</h2>
+<p><code>n=3</code> corank 1; <code>n=4</code> corank 10 (<code>3²+1²</code>); <code>n=5</code> corank 78 (<code>6²+5²+4²+1²</code>).</p>
+<h2>The named repair</h2>
+<p>Quotient by the radical — <code>QOU/QBeta/GramSignature.lean</code>. Post-retraction the
+quotient is a genuine <strong>positive-definite</strong> inner product, so the repair is more
+attractive than it first looked. The supporting Lean already exists in
+<code>QOU/QBeta/MarkovGramDegenerate.lean</code>:</p>
+<ol>
+<li><code>TemperleyLiebTower.conventionD_kills_antisymmetriser</code> — the pin forces <code>y_(1³) = 0</code></li>
+<li><code>block_mem_radical</code> — a zero-weight block lies in the trace radical</li>
+<li><code>gram_det_eq_zero_of_radical_combination</code> — hence <code>det G = 0</code></li>
+<li><code>TemperleyLiebTower.traceRadical_two_sided</code> — the quotient is a ring</li>
+<li><code>pairing_descends</code> — the pairing is constant on radical cosets</li>
+<li><code>mem_radical_of_pairing_zero</code> — and is non-degenerate on the quotient</li>
+</ol>
+<h2>Signature caveat — quote only the post-retraction statement</h2>
+<p>Quote <code>QOU.QBeta.GramSignature</code> <strong>only after</strong> its in-file retraction (commit
+<a href="https://github.com/litlfred/qou/commit/748ba9b1"><code>748ba9b1</code></a>). The original <em>"(5,1) under C, (4,1)+null under D, LORENTZIAN"</em> used
+the <strong>bilinear</strong> pairing and is <strong>WITHDRAWN</strong>. The Hecke <code>*</code>-structure is
+<code>T_w* = T_{w⁻¹}</code>, giving C <code>(6,0,0)</code> positive definite and D <code>(5,0,1)</code> positive
+semidefinite. The <strong>singularity</strong> under D is common to both pairings and is the
+only thing the dependent blocks rely on.</p>
+<h2>Blast radius</h2>
+<p><code>G_INV</code> is <strong>exported at import</strong>, so every consumer of <code>pyhecke.gram</code> is
+affected — that is the 13 re-exporters + 13 consumers of <a href="../qou-cdh2/"><code>qou-cdh2</code></a>, plus
+whatever imports <code>gram</code> directly.</p>
+<h2>Two findings from the TL_n survey (<a href="https://github.com/litlfred/qou/pull/5241">PR #5241</a>, 2026-08-16)</h2>
+<p><strong>1. <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> is internally CONVENTION-SPLIT.</strong> The float64 <code>z</code>
+(L175) is convention D; but <code>z_mp</code> / <code>tr_m_mp</code> (L622-652) and
+<code>gram_matrix_mp</code> (L746) are still convention <strong>C</strong> (<code>1/(sqrt q + 1/sqrt q)</code>),
+per their own docstrings. So the 50-dps path and the float64 path in the SAME
+MODULE do not build the same form — anything reading <code>gram_matrix_mp</code> is not
+reading the same object as <code>G</code>.
+Note this is exactly the "returned, not assigned" spelling that <a href="https://github.com/litlfred/qou/pull/5124">PR #5124</a>
+showed <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a> is structurally blind to, and
+<code>1/(sqrt q + 1/sqrt q)</code> equals <code>sqrt q/(q+1) = z_C</code> exactly. Relevant to the
+C-excision tranche (<a href="../qou-cdx1/">qou-cdx1</a>) as well as to this bean.</p>
+<p><strong>2. The singularity has a principled fix, not just a guard.</strong> The radical is
+exactly <code>ker(H_n -> TL_n)</code>, dimension <code>n! - Catalan(n)</code> (= 1 at n=3), proved
+sorry-free for all n by
+<code>QOU.QBeta.WenzlWeight.conventionD_weight_eq_zero_iff</code>
+(docs/audits/2026-08-16-tl-all-n-weight-vanishing.md). On the 5-dimensional
+TL_3 quotient the form is genuinely NON-SINGULAR — so the pinv at
+<code>gram.py:407</code> / the rank-one-shift Moore-Penrose at <code>gram.rs:339</code> are
+working around a degeneracy that disappears if the form is built on TL_3 in
+the first place. Costed in bean <a href="../qou-8iru/"><code>qou-8iru</code></a> at ~2-3 days, moderate-high risk
+(touches Rust engine + Python wrapper + confinement-operator-selection);
+should be its own PR.</p>
+<p>Also surfaced: <code>qbeta_crossing_weight_hecke_probe.py:128</code> does an UNGUARDED
+<code>np.linalg.solve</code> against this same singular form — the one site with no
+degeneracy handling at all. Split out as bean <a href="../qou-yof3/"><code>qou-yof3</code></a>.</p>
+<h2>MEASURED 2026-08-18: the singularity is EXACT, not a conditioning artifact</h2>
+<p>This bean held two readings at once and did not separate them:</p>
+<p>det 3.998e-17, cond 4.9e16          (looks ill-conditioned)
+'np.linalg.inv is inverting rounding noise -- which is exactly the observed
+cond 4.9e16'                        (says it is noise)</p>
+<p>Both are consistent with the float64 data.  The distinction decides whether
+quotient-by-the-radical is the right repair or an over-reaction, so I measured
+it instead of inferring.</p>
+<p>Probe: computations/qbeta/gram_convention_d_singularity_structural_probe.py
+(3/3, witness gram-convention-d-singularity-structural.witness.json).  Rebuilt
+the 6x6 Gram at 30/60/120 dps from pyhecke's own _nf_of_word_mp / NF_BASIS,
+swapping ONLY z:</p>
+<p>conv   dps       |det|         cond      min|eig|
+C    30     0.189205        34.16     0.101797
+C    60     0.189205        34.16     0.101797
+C   120     0.189205        34.16     0.101797
+D    30            0    9.748e+31   4.33951e-32
+D    60            0    3.331e+61   1.26988e-61
+D   120            0   1.587e+121   2.6656e-121</p>
+<p>|det| under D is EXACTLY ZERO at all three precisions -- not small, zero.  And
+min|eig| falls ~30 orders per 30-dps step, i.e. pinned to epsilon rather than
+converging to a nonzero limit.  That is an exact null direction being resolved.
+C is rock-steady (|det| 0.1892, cond 34) at every precision, so the collapse is
+attributable to z alone.</p>
+<p>VERDICT: the bean's float64 reading is that exact zero seen through f64
+epsilon.  The form is genuinely rank-deficient, the radical is genuinely
+nontrivial, and quotient-by-the-radical is a STRUCTURAL fix, not a numerical
+patch.  The repair is correctly aimed.</p>
+<h2>Correction to my own probe, recorded</h2>
+<p>My first assertion tested '|det| collapses by >20 orders as dps rises' and
+FAILED -- because the outcome is stronger than the test: |det| is exactly 0, so
+the comparison "0 &#x3C; 0/1e20" is false.  Rewrote to test (a) det exactly zero at every dps and
+(b) min|eig| tracks working precision.  A test written for 'very small' does
+not fire on 'exactly zero'.</p>
+<h2>Also found: gram.py has NO convention-D path at all</h2>
+<p>Both gram_matrix_mp (line ~747) and z_mp (line ~634) hardcode
+z = 1/(sqrt(q) + sqrt(1/q)).  That IS sqrt(q)/(q+1) -- a detector-blind C
+spelling.  Anyone measuring D through gram.py measures C without being told.
+The probe therefore reimplements the construction rather than calling it.</p>
+<h2>Already done in gram.py (this bean understates its own progress)</h2>
+<p>G_INV is GONE rather than rebound; G_PINV = np.linalg.pinv(G) exists; and
+safe_inverse() (line 542) raises the singularity guard numpy does not give.
+The silent-corruption hazard the bean leads with is already mitigated at
+source.  What remains open is the convention switch itself plus routing
+consumers through the quotient.</p>
+<h2>2026-08-19 — the module was straddling C and D internally; migrated (commit ab11d493b, <a href="https://github.com/litlfred/qou/pull/5265">PR #5265</a>)</h2>
+<p>Owner directive: "d path. no float64."</p>
+<p><strong>The straddle.</strong> The f64 <code>z</code> went D on 2026-08-15; the mpmath mirror stayed
+C. 0.6126880371464652 vs 0.4993203341836944 — 22.70% apart inside one
+module, with BOTH docstrings asserting lockstep. Two consequent false
+claims: <code>gram_matrix_mp</code> said it "agrees with G to ~1e-15" (real gap 0.172),
+and <code>z_mp</code> warned that splitting the mirror "would be strictly worse than
+the stale convention" while describing the live state. The C spelling was
+the detector-blind <code>1/(sqrt(q)+1/sqrt(q))</code> = <code>sqrt(q)/(q+1)</code> from <a href="https://github.com/litlfred/qou/pull/5124">PR #5124</a> —
+a grep for the C form does not find it. Three sites migrated: z_mp,
+tr_m_mp, gram_matrix_mp.</p>
+<p><strong>Why not one line.</strong> Under D the mp Gram is exactly singular and
+<code>mp.lu_solve</code> DOES NOT RAISE — swept 20..120 dps it returned at every
+precision with max|x| ~ 10^dps and residual ~1e-3. Same silent-corruption
+shape as the numpy <code>np.linalg.inv</code> behaviour this bean was opened for. One
+arrangement raised ZeroDivisionError; that is the exception, and "it would
+raise so we'd notice" is the wrong lesson.</p>
+<p><strong>Shipped</strong> (float64-free, mirroring the f64 side): <code>radical_mp()</code>,
+<code>gram_quotient_solve_mp()</code> (min-norm on H_3/rad, RETURNS the unreachable
+radical component), <code>gram_inverse_mp()</code> (raises like <code>gram_inverse</code>).
+Verified: lockstep 4.1e-18; G-vs-mp agreement 0.172 -> 2.1e-16 so the
+docstring is TRUE again; quotient solve max|x| 0.90 vs lu_solve 2.9e50,
+residual 1.7e-51, min-norm. pyhecke suite unchanged (21F/148P/13S with AND
+without — baseline measured, the 21 are pre-existing native failures).</p>
+<p><strong>NEW FINDING, not repaired.</strong> <code>qbeta_braid_nf_sdp_offset_probe</code> assumes "G
+is invertible (rank 6)". Under D both anchors carry a radical component of
+~47% of NF norm (0.47268915 each, identically), so <code>G x = nf</code> is
+UNSATISFIABLE and the question is ill-posed, not merely harder. I did NOT
+re-solve on the quotient and re-report an angle — that laundering is exactly
+what the anti-fit discipline forbids. The probe now refuses to run (exit 2)
+with the measurement in the message. Re-derivation under D = separate work.</p>
+<p><strong>NOT DONE — cds2 stays open.</strong> 19 witness-emitting producers consume the mp
+path (mass chain included: build_proton_mass_50dps_chain,
+mass_formula_6term_mpfr_50dps, atomic_tr_m_*, paper_six_term_isotope_sweep,
+rho_k_full_via_wenzl_lr, regenerate_y_lambda_mpfr). Every committed value
+moves. Scoped bulk sweep with long-compute members per the <a href="../qou-1c4y/">qou-1c4y</a> posture
+— needs its own pass, not an idle drain.</p>
+<h2>2026-08-19 RETRACTION — the "19 downstream producers" figure was wrong (commit d3875aac8)</h2>
+<p>The entry above says 19 witness-emitting producers consume the mp path, "mass
+chain included", and defers regenerating them as a sign-off-gated bulk sweep.
+<strong>That is a substring-grep artifact.</strong> <code>tr_m_mp</code> is a substring of
+<code>tr_m_mpfr</code>, and my grep had no word boundaries, so it matched every file
+that merely NAMES <code>atomic_tr_m_mpfr_50dps.py</code> in a docstring.</p>
+<pre><code>substring grep (used)      26 files, 19 witness-emitting
+word-boundary grep (right) 13 files,  9 witness-emitting
+</code></pre>
+<p><strong>The mass chain is NOT downstream of the mp path</strong> — verified per file:
+every mass-chain hit is a string literal naming that producer, not a call.
+Same error class as the detector-blind z_C spelling and the sibling's habiro
+family, but in the OTHER direction: over-matching inflates a scope estimate
+rather than hiding work, and drove a wrong "needs sign-off" decision.</p>
+<p><strong>Of the real 9:</strong> 2 are this branch's probes, 1 is the SDP probe already
+guarded, and 4 ran clean and are regenerated — compound_shift_nf 19/19,
+mass_formula_6term_mpfr_50dps 10/10, qbeta_confinement_sdp_offset_homogeneity
+2/2, qbeta_lorentzian_gram_offset 3/3. The other 2 FAIL IDENTICALLY on the
+pre-change baseline (atom_dual_q0_mpfr_demo: no path bridge;
+proton_residual_rootcause: float() on mpc) — pre-existing, not D-induced. I
+had begun attributing the second to the convention change.</p>
+<p><strong>Lorentzian probe — a clean-looking regeneration worth distrusting.</strong> It
+moved (5,1) -> (4,1), i.e. a two-number signature for a 6x6 matrix whose
+pos+neg is now 5. <code>signature()</code> now returns full inertia (pos, neg, zero):
+<strong>(4,1,1) at EVERY q from 1.02 to 2.5</strong>, so the degeneracy is structural in
+q. Header now carries the GramSignature retraction (748ba9b1): the Lorentzian
+signature is the BILINEAR form's; the <em>-form tr(a·b</em>) is POSITIVE — (6,0,0)
+C, (5,0,1) D. The "causal structure" reading is withdrawn.</p>
+<p><strong>Still open:</strong> the 2 pre-existing failures, and re-deriving
+qbeta_braid_nf_sdp_offset_probe's question under D.</p>
+<p><strong>Process note:</strong> do not use <code>git stash</code> to baseline here — producers write
+witness files and the pop collides (12 conflicts, including an unrelated
+sibling branch's stash). Use <code>git worktree</code> / <code>git show HEAD:&#x3C;file></code>.</p>
+<h2>2026-08-19 — both consumer failures fixed; one hid a stale C-frame witness (commit 179f030c2)</h2>
+<p>Neither failure was where it appeared to be.</p>
+<p><strong>atom_dual_q0_mpfr_demo</strong> — could not be imported (<code>from pyhecke import gram</code>,
+no sys.path wiring; <code>_path_bridge</code> does not reach outside computations/, and
+must be imported FIRST because gram.py resolves <code>q_parameter</code> from
+computations/substrate/ before falling back to the uninstalled <code>qou_substrate</code>).
+That import failure had been masking two more: <code>wb.write()</code> does not exist
+(API is <code>wb.save()</code>), and <code>float(res["duality_gap"])</code> raises when the solver
+did not run. All three were swallowed by <code>hasattr</code> guards inside a bare
+<code>except Exception</code> printing "(witness emission skipped)" and exiting 0 — the
+same "cannot fail loudly" shape as lu_solve on the singular D Gram. Now
+returns 2 with an explicit message when the clarabel binary is absent, instead
+of emitting a witness of Nones. It still cannot produce numbers here (needs the
+Rust binary) and now says so.</p>
+<p><strong>proton_residual_rootcause</strong> — <code>float(phi0)</code> on an <code>mpc</code>. Obvious reading:
+the |v|>=1 product fallback goes complex. MEASURED, THAT IS WRONG:
+<code>PhiQ_euler_mpfr</code> returns mpc in EVERY regime (v=0.5 -> 378.207990286 + 0.0j,
+well inside convergence), imaginary part exactly 0 at v = 0.1 … 1.2 at 50 dps.
+Branch C could never run at all. Fixed with <code>_re()</code> which ASSERTS Im == 0 and
+raises otherwise — a genuine imaginary part would be a fact about the
+q-exponential, not a cast nuisance.</p>
+<p><strong>The finding that unblocked:</strong> its witness was committed but its producer had
+been crashing, so it was never regenerated — and it is convention C:</p>
+<pre><code>z_markov  0.49932033403356124  ->  0.6126880505488901
+</code></pre>
+<p>last touched 2026-08-10. This is C surface invisible by construction: no grep
+finds it, because the producer that would rewrite it cannot run. Worth
+checking whether other committed witnesses have crashing producers — that is a
+detector class the campaign does not currently have.</p>
+<p><strong>Gates:</strong> all blocking GREEN; raw-float64 NEW (not baselined) = 0 — the 38
+float64 fields in that witness were already baselined, so re-running adds no
+violation. Draining them is separate and NOT claimed.</p>
+<p><strong>State of the 9 real consumers:</strong> 6 run clean, 2 are this branch's probes, 1
+is the SDP probe that correctly refuses. Remaining cds2 item: re-derive that
+probe's question under D.</p>
+<h2>2026-08-19 — the radical pairing IS the sign rep; the obstruction is UNIVERSAL (commit a4b310b07)</h2>
+<pre><code>&#x3C;v, nf(beta)> = (-1/q)^writhe(beta)     exact, 13 words, writhe -3..+3, 1.3e-51
+</code></pre>
+<p><code>-1/q</code> is the antisymmetric eigenvalue of (sigma-q)(sigma+1/q)=0 and the
+q-antisymmetriser is its projector, so the radical pairing is beta's value in
+the one-dimensional SIGN REPRESENTATION. It is what the radical IS. The pairing
+depends on the word only through writhe (<code>s1 s2</code> and <code>s1^2</code> pair identically).</p>
+<p><strong>Consequence.</strong> G symmetric with kernel span(v) ⇒ range = v-perp ⇒ <code>G x = nf</code>
+solvable iff <code>&#x3C;v,nf> = 0</code>; a zpow of a nonzero base never vanishes. So
+<strong><code>G x = nf</code> is unsatisfiable for EVERY braid</strong> — not a bad anchor choice, not
+fixable by another knot. That is what makes "re-solve on the quotient and
+report an angle" a category error rather than a repair.</p>
+<p>Lean <code>QOU/QBeta/RadicalPairingIsSignRep.lean</code>, sorry-free, generic Field,
+axioms clean: signRepValue_append (from writhe_append), signRepValue_inv (from
+writhe_inv; needs NO q≠0 — the linter caught the hypothesis as unused and
+zpow_neg is unconditional), signRepValue_ne_zero, and
+radical_pairing_ne_zero_of_sign_rep (measured identity as an explicit
+hypothesis, not smuggled in).</p>
+<p><strong>Method note worth keeping.</strong> My first prediction used the NORMALISED pairing
+<code>&#x3C;v,nf>/&#x3C;v,v></code> and failed at every row — but the ratio was 0.22343503365538
+in all of them, exactly 1/&#x3C;v,v>. "Wrong by a constant factor at every point"
+is a different signal from "wrong"; reading it as refutation would have
+discarded a correct result.</p>
+<p><strong>Where the missing piece belongs:</strong> graded by WRITHE — precisely what the
+Ocneanu trace does not carry (invariance needs a writhe prefactor OUTSIDE the
+trace, Jones 1987 §5) and what D's pin kills outright
+(conventionD_kills_antisymmetriser). Same writhe thread as the cds1
+ladder-phase result, reached from the other end.</p>
+<p><strong>NOT done:</strong> re-posing the SDP on H_3(q)/rad. cds2's remaining work is that
+re-derivation, now with the obstruction characterised rather than merely
+observed.</p>
+<h2>2026-08-19 — the SDP offset angle is NOT an invariant under D (commit a0a8e5682)</h2>
+<p>Last open cds2 science item, and the answer is a sharp negative.</p>
+<p>Under D the solution set is <code>x_0 + t*v</code> for ALL real t (<code>G v = 0</code>), and the
+C-frame probe never imposed its net constraint as an input — it read the net
+off as an OUTPUT — so t is free. Sweeping it:</p>
+<pre><code>separation angle  in  [0.000899, 2.10987] rad   for t in [-1000, 1000]
+</code></pre>
+<p>essentially all of (0, pi). <strong>The committed C-frame 0.355119 rad lies INSIDE
+that range</strong>, reachable at t ~ ±2.2 — so "does D reproduce C?" carries no
+information whichever way it comes out. Hence this probe reports NO D-frame
+offset angle.</p>
+<p><strong>A trap I walked into.</strong> I wrote a "quotient-intrinsic" reading (project off
+the symmetric direction P(1)) and asserted in the output that it was
+"t-independent by construction". It is NOT — v ⊥ P(1), so projecting off P(1)
+leaves the t·v component untouched; the sweep gave 2.110 → 0.822 → 0.296 →
+0.090 and refuted my own printed claim. The DOUBLE projection is genuinely
+t-independent (2.10986587031 at every t out to 1e3) but only because
+projecting off v IS the min-norm selection — the choice restated, not removed,
+and Euclidean at that, on top of a metric the C witness already listed under
+<code>untried_not_excluded</code>. <strong>D needs two choices where C needed none.</strong></p>
+<p><strong>Effect on the C result:</strong> <code>homogeneity_broken: true</code> at 0.355119 rad was
+well-defined ONLY because G is invertible under C. Scope-(a) — the measurement
+stands in its frame; its PORTABILITY is withdrawn. Not a number that changes,
+a number with no D counterpart absent an added choice.</p>
+<p><strong>Also measured:</strong> nf vectors are convention-INDEPENDENT (fold with h = q−1/q,
+no z; committed C nf matches D recomputation to 8.5e-22). Every C/D difference
+in this probe localises to G — the geometry, not the braid data.</p>
+<p><strong>Deliberately NOT attempted:</strong> choosing a canonical metric (the G-induced form
+on the quotient, positive definite per GramSignature post-retraction) to make
+the angle well-defined. Picking a metric so an angle comes out is the fit this
+corpus forbids. Honest state: needs a structural reason to prefer one
+representative.</p>
+<h3>cds2 status</h3>
+<p>Science items are now DONE: convention straddle migrated, quotient API shipped,
+obstruction characterised and proved universal, SDP question re-posed and
+answered (negatively). All 9 real consumers run or correctly refuse. Remaining
+is not science: draining the 38 baselined float64 fields in
+proton-residual-rootcause, and the detector-class question of committed
+witnesses whose producers crash.</p>
+<h2>2026-08-19 RECONCILIATION — a sibling migrated this three days before me (commit 2eaa4eafd)</h2>
+<p>Rebasing onto main 1998a5f0a surfaced <a href="https://github.com/litlfred/qou/commit/5046347e5"><code>5046347e5</code></a> (2026-08-16):
+<strong>"S2(<a href="./">qou-cds2</a>): pyhecke's mpmath path to convention D — and the singularity
+was mis-located"</strong>. Same bean, same migration, three days earlier. Theirs is
+on main; mine is dropped as redundant.</p>
+<p><strong>Independent agreement</strong> (corroboration, not duplication): the straddle
+itself; that a stale JUSTIFICATION is harder to spot than a stale value
+because it reads as a reason; the restored lockstep at <strong>4.1e-18</strong> — same
+number to the digit; the Lorentzian (4,1) signature surviving; and that the
+SDP probe must not be repaired inside a library migration.</p>
+<p><strong>Divergence that is not a disagreement.</strong> They say 18.5 %, I said 22.70 %:</p>
+<pre><code>gap = z_D - z_C = 0.113367703 ;  gap/z_C = 22.7044 % ;  gap/z_D = 18.5033 %
+</code></pre>
+<p>One gap, two denominators — the FOURTH instance of that trap on this branch
+(c_2/c̃_2, 3.47/3.35, 2.98/2.88, now this) and the first hit independently by
+two agents on the same quantity. Both labelled, neither corrected. Their
+lu_solve figures (2.127e-10 / 1.313e-10) and mine (max|x| ~ 10^dps, resid
+~1e-3) likewise differ only by right-hand side — their probe anchors vs my
+identity-NF sweep — with the same conclusion.</p>
+<p><strong>What I re-added:</strong> their migration lacks the quotient API, and three of my
+probes need it. <code>radical_mp</code> / <code>gram_quotient_solve_mp</code> / <code>gram_inverse_mp</code>
+(81 lines) restored ADDITIVELY onto their gram.py. Justified because that API
+carries the science they explicitly deferred — <em>"a science decision about the
+probe, not part of a library migration"</em> — which is precisely what the
+sign-rep identity and the quotient re-posing answer.</p>
+<p><strong>Gates GREEN.</strong> The raw-float64 RED I had been carrying and attributing to
+main is fixed on main (55ac29d94). Nothing red on this branch now.</p>
+<p>── CORRECTION 2026-08-22 (branch n24484): the 'missing detector' EXISTS ──
+The remaining-item note 'the detector-class question of committed witnesses whose
+producers crash — a detector class the campaign does not currently have' is STALE.
+Corpus-grep found computations/witness_producer_executes_audit.py (committed
+witness dated 2026-08-10, i.e. it PREDATES the 2026-08-19 note): 'Coverage-complete
+check that every *.witness.json names a producer that exists, parses, and (with
+--smoke) still runs and still emits the committed values.' Its tally already
+classifies static PRODUCER_NOT_FOUND (11) + smoke CRASHED (6) / DIFFERS (5) /
+TIMEOUT (5) / ENV_MISSING (6) / REPRODUCES (18) — precisely the crashing/stale-value
+class this item wanted. I started building a redundant static-only version
+(scripts/witness_producer_integrity.py), caught the duplication by corpus-grep, and
+DISCARDED it (mine over-counted 'absent' at 89 vs the authoritative audit's 11
+because it did not resolve producer basenames tree-wide, and it could not smoke-test).
+NET: this cds2 sub-item is not open work — the tool is built. The genuinely
+actionable subset is that audit's smoke CRASHED(6)/DIFFERS(5) rows, not a new
+detector. Caveat learned: running that audit re-emits its own witness (side effect);
+inspect its committed witness or run read-only rather than executing it in a clean
+tree.</p>
+<h2>MEASURED 2026-08-23 — the TL-ideal identification is CONFIRMED EXACTLY (the repair is correctly aimed)</h2>
+<p>The bean asserts <em>"the radical is exactly ker(H_n -> TL_n) ... on the
+5-dimensional TL_3 quotient the form is genuinely NON-SINGULAR"</em> and cites Lean.
+<a href="../computations/probes/gram_radical_cellular_revalidation.py"><code>probes/gram_radical_cellular_revalidation.py</code></a>
+tests exactly that, independently (it does <strong>not</strong> import <code>pyhecke.gram</code>), and
+had <strong>never been run to a recorded result</strong> — it prints JSON to stdout and
+writes no witness, so nothing durable existed. Run 2026-08-23, exit 0, 192 s:</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th align="right">dim</th>
+<th align="right">ideal dim</th>
+<th align="right">rank_ℚ</th>
+<th align="right">corank</th>
+<th align="right">n! − Catalan(n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">5</td>
+<td align="right"><strong>1</strong></td>
+<td align="right">1 ✓</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">24</td>
+<td align="right">10</td>
+<td align="right">14</td>
+<td align="right"><strong>10</strong></td>
+<td align="right">10 ✓</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">120</td>
+<td align="right">78</td>
+<td align="right">42</td>
+<td align="right"><strong>78</strong></td>
+<td align="right">78 ✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rank pinned from both sides at every n</strong>: the exhibited TL ideal is annihilated
+by G <em>exactly over ℚ</em> (upper bound), and the GF(p) rank forces the lower bound;
+they meet at Catalan(n). GF(p) is used only for the inequality it always
+satisfies, never as an approximation. No float64 anywhere.</p>
+<ul>
+<li><strong>H1 confirmed</strong> — corank(n) = n! − Catalan(n) at n = 3, 4, 5.</li>
+<li><strong>H2 confirmed</strong> — corank constant at <strong>all 12 rational q spanning [1/3, 5]</strong>,
+so the degeneracy is <strong>generic in q</strong>, not a Jantzen/Graham-Lehrer
+special-parameter reducibility.</li>
+<li><strong>H3 confirmed</strong> — at n=3 the null vector <strong>equals the q-antisymmetriser
+<code>(-1/q)^len(w)</code> identically in q</strong>.</li>
+</ul>
+<p><strong>Consequence for this bean.</strong> Quotient-by-the-radical is the classical
+Jones/TL construction, not a repair invented here, and the quotient has
+dimension Catalan(n) where the form has full rank by construction. The named
+repair is <strong>correctly aimed</strong>, now on exact-arithmetic evidence rather than on
+the Lean alone.</p>
+<p><strong>Gap worth closing:</strong> the probe emits no witness. Its result is not durable and
+had to be re-derived to be known. Worth a <code>WitnessBuilder</code> so the next reader
+does not repeat this.</p>
+<h2>Two currency corrections to this bean</h2>
+<ol>
+<li><strong>Finding 1 is STALE.</strong> It says <em>"pyhecke/gram.py is internally
+CONVENTION-SPLIT ... z_mp / tr_m_mp (L622-652) and gram_matrix_mp (L746) are
+still convention C"</em>. Measured: <code>gram.py</code> now has <strong>zero</strong> convention-C —
+<code>z_mp</code>'s docstring reads <code>z = q³/(q² + 1)</code> — <strong>convention D</strong>, MIGRATED
+2026-08-16 (bean <a href="./">qou-cds2</a>)`. This bean's own work fixed it; the finding was
+never updated.</li>
+<li><strong>A NEW unregistered C site exists in the shipped package.</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/regime_scanner.py#L94"><code>tools/pyhecke/python/pyhecke/regime_scanner.py:94</code></a> —
+<code>z = mp.mpf(1.0) / (mp.sqrt(q) + mp.sqrt(qi))</code> in <code>scan_h2_molecule</code>,
+classified <em>"C with NO registry row (unexplained)"</em>. It has <strong>no importers</strong>.
+Invisible until 2026-08-23, when <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a>
+learned to see an <code>mpf(1)</code> numerator (bean <a href="../qou-324i/"><code>qou-324i</code></a>, <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>) — the
+detector had accepted only a bare literal, so <strong>complying with NO-FLOAT64
+hid the site from the convention gate</strong>. That fix took actionable C sites
+<strong>1 -> 31</strong> corpus-wide, which also re-sizes the C-excision tranche
+(<a href="../qou-cdx1/"><code>qou-cdx1</code></a>).</li>
+</ol>
+<h2>Currency correction, 2026-08-23: finding 1 ("gram.py is internally</h2>
+<h2>CONVENTION-SPLIT") is CLOSED — measured, not assumed</h2>
+<p>That finding is from the <a href="https://github.com/litlfred/qou/pull/5241">PR #5241</a> survey (2026-08-16) and is recorded above as
+live. It is not, and an agent reading this bean will chase a fixed defect (I
+did). Measured on <code>main</code> today at the proton pin:</p>
+<pre><code>float64 z            0.6126880371464652
+z_mp(50)             |z_mp - z_D|/z_D = 1.29679e-17
+                     |z_mp - z_C|/z_C = 0.227044        -> convention D
+gram_matrix_mp(50)   worst relative entry difference vs float64 G
+                     = 1.90062e-16                      -> the SAME form
+</code></pre>
+<p><code>z_mp</code> was migrated on 2026-08-16 under this very bean, and its docstring
+records the fix and the reason (the C justification "in lockstep with the
+module's float64 z" outlived the 2026-08-15 move of that z to D). So the
+50-dps and float64 paths now build the same object; nothing reading
+<code>gram_matrix_mp</code> is reading a different form from <code>G</code>.</p>
+<p><strong>The singularity is untouched by this</strong> — it is convention-D's own property,
+not an artefact of the split, and remains this bean's subject. Only the
+"internally split" half is stale.</p>
+<h3>A methods note, because it nearly went the other way</h3>
+<p>My first detector reported <code>z_mp -> C</code>. It was wrong: I compared against
+<code>z_D</code> with an absolute <code>1e-20</code> tolerance, while <code>q0</code> enters as a float64,
+so agreement caps at ~1e-16 and a <strong>correct</strong> value cannot pass. A false
+positive here is worse than a false negative — the indicated remedy is to
+change a correct value to the wrong one, inside a campaign whose purpose is
+excising C. Use a two-way relative comparison (which candidate is closer),
+never a threshold, when the result is numerical rather than exact-symbolic.
+Written up as a new section in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>, which previously
+catalogued only the false-negative direction.</p>
+<h2>Worked 2026-08-23 — two stale claims corrected, and one live defect found</h2>
+<p>Owner directed this bean. Attacked the <strong>consumer-side</strong> hazard rather than the
+quotient build (that is <a href="../qou-8iru/"><code>qou-8iru</code></a>, running in parallel).</p>
+<h3>1. The Blast-radius section is STALE — <code>G_INV</code> is already gone</h3>
+<p>This bean says <em>"G_INV is exported at import, so every consumer of
+pyhecke.gram is affected -- that is the 13 re-exporters + 13 consumers of
+<a href="../qou-cdh2/">qou-cdh2</a>"</em>. Measured today: <code>pyhecke.gram.G_INV</code> is <strong>ABSENT</strong>, and
+<code>gram_inverse()</code> raises a clear <code>NotImplementedError</code> naming the
+singularity. The deletion happened; the bean did not record it.</p>
+<p><strong>The singularity itself is unchanged</strong>, exactly as recorded:
+det 3.998e-17, cond 4.94e16, eigenvalues −0.752702, ~0, +0.752702×3, +4.230339.</p>
+<h3>2. The DELETED function has an unguarded general-n successor — the live defect</h3>
+<p><code>computations/pyhecke_n_generic.py::gram_inverse_n</code> did a bare
+<code>np.linalg.inv(G)</code>. Its own docstring said it <em>"replaces 6×6 hardcoded
+pn.gram_inverse"</em> — i.e. it is the generalisation of the very function this
+bean had deleted for being unsafe, and <strong>the guard did not come with it</strong>.
+Worse, the module header actively recommended migrating onto it
+("Replace: ... gram_inverse / With: ... gram_inverse_n").</p>
+<pre><code>n=3   dim 3   rank 2   corank 1   cond 2.54e16   max|G^-1| 5.03e16
+n=4   dim 5   rank 3   corank 2   cond 1.83e16   max|G^-1| 3.27e16
+</code></pre>
+<h3>3. 🛑 A WARNING WOULD NOT HAVE BEEN ENOUGH — the residual check is deceptive</h3>
+<pre><code>n=3   ||G . G^-1 - I|| = 1.11e-16
+n=4   ||G . G^-1 - I|| = 0          &#x3C;- EXACTLY zero
+</code></pre>
+<p>numpy raises nothing, and the entries are large enough that the product rounds
+to the identity in float64. <strong>A consumer validating <code>G @ G_inv ≈ I</code> is handed
+a clean bill of health on a meaningless inverse.</strong> There is no downstream check
+that would notice, which is why the fix raises rather than warns.</p>
+<h3>4. The rank is the Temperley-Lieb structure, reached independently</h3>
+<p>rank = the number of partitions of n with <strong>at most two rows</strong> — n=3: 2 of 3
+({(3),(2,1)}); n=4: 3 of 5 ({(4),(3,1),(2,2)}). That is <a href="../qou-8iru/"><code>qou-8iru</code></a>'s
+<code>y_λ = 0 for ≥3 rows</code> result, arriving here from the numerical rank of a
+Gram rather than from the weights. Two independent routes to the same
+structure.</p>
+<h3>Shipped</h3>
+<ul>
+<li><code>gram_inverse_n</code> now raises, naming rank/corank/cond and pointing at the
+TL_n quotient. <strong>No external callers</strong> — verified before changing it, so the
+guard breaks nothing.</li>
+<li>The module no longer advertises an inverse that cannot exist; the migration
+recipe says so explicitly.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/gram_inverse_n_singular_guard_probe.py"><code>computations/qbeta/gram_inverse_n_singular_guard_probe.py</code></a>, 8/8, asserting
+all four facts above including the deceptive residual, so a future
+un-guarding is caught.</li>
+</ul>
+<p><strong>Not done, deliberately:</strong> the quotient build. That is <a href="../qou-8iru/"><code>qou-8iru</code></a>.</p>
+<h2>The uniqueness result closes off "maybe the weights are wrong" (from <a href="../qou-uer7/">qou-uer7</a> / <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
+<p>Adding a finding rather than taking the bean — the repair decision stays yours.</p>
+<p><a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a> proves, sorry-free, at convention D and every <code>n</code>:</p>
+<ul>
+<li><code>ocneanuWeight q z_D</code> satisfies both Markov trace properties
+(<code>markov_conventionD</code>, <code>sum_dim_weight_eq_one</code>);</li>
+<li><strong>a Markov trace is determined by its parameter</strong> (<code>markovTrace_unique</code>, generic <code>[CommRing K]</code>:
+any two families satisfying cyclicity + normalisation + Markov + tower-consistency agree);</li>
+<li>the instance exists, so <code>eq_wtrace_of_markov</code> says <strong>every</strong> Markov trace with parameter <code>z_D</code>
+<em>is</em> the Ocneanu-weighted seminormal trace.</li>
+</ul>
+<p><strong>What that means here.</strong> The singularity you measured is a property of <em>the</em> Markov trace at
+<code>z_D</code>, not of a particular choice of weights — because at <code>z_D</code> there is no other choice. So
+"try a different weight family and the form stops being singular" is <strong>not</strong> available as an
+escape route, and the corank ladder (1, 10, 78) is intrinsic to the convention rather than to
+<code>pyhecke.gram</code>'s basis or normalisation. That strengthens the case for the named repair —
+quotient by the radical — over any hope of re-choosing weights.</p>
+<p><strong>One conditional, stated because it is the only way this could fail to apply.</strong> Uniqueness is
+against four axioms: linearity, cyclicity <code>tr(xy) = tr(yx)</code>, normalisation <code>tr(1) = 1</code>, and
+tower-consistency <code>tr_{n+1}(ι x) = tr_n x</code>, plus the Markov relation. If the form behind <code>G</code> is
+built from something that drops one of those — a <em>non</em>-normalised functional, say — the inference
+does not reach it. Worth one check against <code>gram.py</code> before quoting this.</p>
+<p>Hypotheses on my side: <code>q ≠ 0</code>, <code>q² ≠ 1</code>, <code>q² + 1 ≠ 0</code>, <code>q²</code> not a root of unity. The proton pin
+satisfies all four.</p>
+<h3>The conditional on that inference is now DISCHARGED — measured, not assumed</h3>
+<p>I flagged one way the uniqueness inference could fail to reach your form: if <code>G</code> were built from
+something that drops one of the four axioms (a non-normalised functional, say). Checked it rather
+than leaving it as a to-do:</p>
+<pre><code>_TR_M_FRAC = [1, z, z, z², z², 344379115289871/498227041000000]
+_Z_FRAC    = 1367631/2232100        # = q³/(q²+1) at q = 111/100 — convention D
+tr_m_mp()[0] = 1.0                   # 50 dps, at the real q₀
+</code></pre>
+<ul>
+<li><strong>Normalisation holds exactly</strong>: <code>tr(1) = 1</code> in the exact-rational path <em>and</em> at 50 dps.</li>
+<li><strong>Markov holds at the visible levels</strong>: <code>tr(σ₀) = tr(σ₁) = z</code>, and <code>tr(σ₀σ₁) = z²</code> exactly
+(<code>1870414552161/4982270410000 = (1367631/2232100)²</code>), which is <code>tr(ι(σ₀)·σ₁) = z·tr₂(σ₀)</code>.</li>
+</ul>
+<p>So the form behind <code>G</code> is a normalised Markov trace at <code>z_D</code>, and the inference applies: <strong>the
+singularity is a property of <em>the</em> Markov trace at that parameter, not of a weight choice.</strong>
+Re-choosing weights is not an escape route, and the radical quotient is the way.</p>
+<p>Also noticed while looking, and reported to the AGENTS.md-currency branch (<a href="https://github.com/litlfred/qou/issues/5599">#5599</a>) rather than
+edited here: AGENTS.md lines 1545–1548 still name <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L634"><code>pyhecke/gram.py:634</code></a> (<code>z_mp</code>) as <em>"the only
+return-form C site left in the tree … registered and R10-waived"</em>. It is at line 645 and its
+docstring says <strong>convention D, MIGRATED 2026-08-16 (bean <a href="./"><code>qou-cds2</code></a>)</strong> — this bean. The AGENTS.md
+paragraph is stamped the same day, which is presumably how they crossed. The surrounding posture
+("treat the remaining C surface as UNMEASURED") is unaffected, and I did not re-run the detector.</p>
+<h2>Rust increment landed — <a href="https://github.com/litlfred/qou/pull/5625">PR #5625</a> (2026-08-24)</h2>
+<p>The Rust counterpart to <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>, additive at n = 3.</p>
+<p><code>gram.rs</code> gains <code>TL_BASIS_INDICES</code>, <code>gram_matrix_tl</code>, <code>gram_tl_inverse</code>,
+<code>det_gram_tl</code>, <code>det_gram_tl_closed_form</code>. <code>gram_quotient_inverse</code>,
+<code>gram_radical</code>, <code>gram_matrix_markov</code> and every consumer are UNTOUCHED —
+nothing repointed, per this module's own header on why <code>gram_inverse</code> was
+deleted rather than rebound.</p>
+<p><strong>What n = 3 is, recorded so n >= 4 is not mis-scoped.</strong> The TL quotient
+form is the principal 5x5 submatrix of the full form, dropping
+<code>e- = s0 s1 s0</code> — the longest element of S_3, whose permutation (3,2,1) is
+the unique 321 pattern. Confirmed to 0.0 difference against <code>pyhecke.tl</code> in
+exact Q(q) before the Rust was written. At n >= 4 the quotient is NOT
+obtained by deleting one basis element, so this shortcut does not
+generalise.</p>
+<p><strong>A hazard checked rather than assumed.</strong> Rust's <code>NF_BASIS</code> order and
+Python's <code>tl_basis_words(3)</code> = <code>((), s1, s0, s0s1, s1s0)</code> swap positions 1
+and 2. The matrices agree anyway because the form is invariant under exactly
+that swap. Test <code>tl_gram_matches_python_at_q0</code> pins it entrywise; the doc
+comment flags it as a coincidence not to carry forward.</p>
+<p><code>cargo test --lib</code> 206 passed (gram: 21, was 16).</p>
+<h3>Still open on this bean</h3>
+<ol>
+<li><strong>General-n Rust TL form.</strong> <code>gram.rs</code> is hard-coded at n = 3 throughout
+(<code>[[f64;6];6]</code>, six-word <code>NF_BASIS</code>). Matching Python's general-n
+<code>pyhecke.tl</code> is a NEW Rust module, not an extension of this file — a
+separate, larger increment.</li>
+<li><strong>Consumer migration.</strong> <code>gram.py::G_PINV</code> (module-import time),
+<code>gram.rs::gram_quotient_inverse</code>, <code>gram_inverse()</code>'s raise, and
+<code>confinement-operator-selection.py::_pg_safe_inverse</code> all still use the
+pseudoinverse. Deliberately out of scope in both <a href="https://github.com/litlfred/qou/issues/5592">#5592</a> and <a href="https://github.com/litlfred/qou/issues/5625">#5625</a>:
+<code>G_PINV</code> is computed at import, so changing what it means is the
+documented failure mode. Needs its own PR with per-consumer adjudication.</li>
+</ol>
+<h2>The general-n Rust module: DO NOT BUILD IT — no consumer (measured 2026-08-24)</h2>
+<p>The remaining item I listed after <a href="https://github.com/litlfred/qou/pull/5625">PR #5625</a> was "general-n Rust TL form", to
+give <code>gram.rs</code> parity with Python's <code>pyhecke.tl</code>. I raised the objection
+twice that it "buys nothing until something calls it" and did not check.
+Checked now, and the objection holds:</p>
+<ul>
+<li><code>gram_inverse_n</code> — the general-n inverse, guarded in <a href="https://github.com/litlfred/qou/issues/5591">#5591</a> — has ZERO
+callers anywhere outside its own module and the probe written to test
+the guard.</li>
+<li><code>gram_matrix_n</code> at general n appears once outside its module, in a
+DOCSTRING comment in <code>per_atom_audit_witnesses.py</code> ("pn.gram_matrix_n(
+n=3A, q_0) -> diagonal Gram"). Not a call.</li>
+<li>Nothing in <code>tools/hecke-engine/src/*.rs</code> asks for an n >= 4 Gram,
+Markov or quotient form.</li>
+</ul>
+<p>So a Rust general-n port would be a second implementation of code nothing
+runs. It is not blocked and not hard -- it is unwanted, which is a different
+and better reason not to do it. Build it when a consumer exists, and let
+that consumer define the interface.</p>
+<p>Two things this also settles, worth recording so they are not re-derived:</p>
+<ul>
+<li>The <a href="https://github.com/litlfred/qou/issues/5591">#5591</a> guard broke nothing, because nothing calls the function it
+guards. It is preventive, not load-bearing. That is the correct reading
+of it and slightly less impressive than it sounded when landed.</li>
+<li>The n = 3 Rust form in <a href="https://github.com/litlfred/qou/issues/5625">#5625</a> IS used -- it is additive beside
+<code>gram_quotient_inverse</code>, which the SDP/confinement path exercises.</li>
+</ul>
+<h2>🛑 CURRENCY CORRECTION 2026-08-28 — four claims in this bean are STALE, and they propagated</h2>
+<p>This bean's body was used verbatim to brief a sub-agent on 2026-08-28. <strong>Four of
+its facts were wrong</strong>, and the agent had to spend its first pass correcting them
+before it could work. Recording them here so the next reader is not sent the same
+way. Each verified independently against <code>origin/main</code>, not taken on report.</p>
+<table>
+<thead>
+<tr>
+<th>this bean says</th>
+<th>measured on <code>main</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G_INV = np.linalg.inv(G)</code> runs at module import (8 mentions)</td>
+<td><strong><code>G_INV</code> DOES NOT EXIST</strong> — deleted, not renamed. <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_gram_values.py#L174"><code>tools/pyhecke/tests/test_gram_values.py:174</code></a> asserts <code>not hasattr(pyhecke_gram, "G_INV")</code>. The import-time export is <strong><code>G_PINV = np.linalg.pinv(G)</code> at line 432</strong> (this bean says 429).</td>
+</tr>
+<tr>
+<td><code>‖G·G_INV − I‖ = 1.64</code></td>
+<td><strong>1.64 belongs to the DELETED <code>np.linalg.inv</code>.</strong> <code>G_PINV</code>'s residual is <code>‖G·G_PINV − I‖_F = √corank = 1</code> — the rank-5 projector defect, which is <strong>correct pseudoinverse behaviour</strong>. Quoting 1.64 against <code>G_PINV</code> makes a working object look broken.</td>
+</tr>
+<tr>
+<td><code>qbeta_crossing_weight_hecke_probe.py:128</code> does an UNGUARDED <code>np.linalg.solve</code> (split as <a href="../qou-yof3/"><code>qou-yof3</code></a>)</td>
+<td><strong>Fixed 2026-08-23; <a href="../qou-yof3/"><code>qou-yof3</code></a> is <code>completed</code>.</strong> The live call is gone — the one remaining <code>np.linalg.solve</code> occurrence in that file is inside a <strong>comment</strong> recording the removal. Verified by reading the line, not by grep count.</td>
+</tr>
+<tr>
+<td>"13 re-exporters + 13 consumers", "every consumer of <code>pyhecke.gram</code> is affected"</td>
+<td><strong>Far smaller.</strong> Most importers take only the scalars <code>gram.h</code> / <code>gram.z</code>. Grepped `G_PINV</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding 1 of this bean was already corrected on 2026-08-23</strong> (<code>gram.py</code> has zero
+convention-C left; <code>z_mp</code> is convention D, migrated 2026-08-16). That correction
+is above. The four here are additional.</p>
+<h3>Why this matters beyond the four facts</h3>
+<p>A bean is a primary source for the next agent, and this one was quoted as fact
+into a briefing without re-verification — by me. AGENTS.md already records that
+<em>"a sibling's bean is not a primary source either"</em>, with a worked case. This is
+a second instance, and the failure mode is identical: specific, recent, and
+authoritative-looking content that had simply been overtaken.</p>
+<p><strong>The live science in this bean is unaffected.</strong> The convention-D singularity is
+exact and structural (|det| exactly 0 at 30/60/120 dps; corank = n! − Catalan(n)
+confirmed exactly at n=3,4,5 — <a href="https://github.com/litlfred/qou/pull/5531">PR #5531</a>), and <code>quotient by the radical</code> remains
+the correctly-aimed repair. Only the <em>infrastructure</em> facts had rotted.</p>
+<p>Scope upgrade landed since: <strong><a href="https://github.com/litlfred/qou/pull/5894">PR #5894</a></strong> gives <code>det G_TL(n)</code> in closed form at
+n = 3, 4, 5 with every irreducible factor root-free on <code>(0,∞)</code> by exact Sturm
+counting — so the quotient form is non-singular for <strong>every real q > 0</strong> at those
+n, not merely non-singular over ℚ(q).</p>
+<h2>2026-08-30 (<a href="https://github.com/litlfred/qou/pull/6110">PR #6110</a>) — the positive half is DONE</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram_h3_quotient_nondegeneracy_probe.py"><code>computations/probes/gram_h3_quotient_nondegeneracy_probe.py</code></a>. What replaces <code>gramMatrix_det_ne_zero</code> under D:</p>
+<pre><code>det( G_D | H_3/rad ) = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4 / (q^2+1)^10
+</code></pre>
+<p>in the complement basis e_0..e_4. Every factor is real-rootless, so the degree-20 numerator has <strong>zero real roots</strong> (sympy.real_roots, not sampling): the induced form is <strong>nondegenerate for every real q</strong>, strictly stronger than the q > 1 the substrate needs. So the D successor is the same strength as the C theorem, about the quotient instead of the whole algebra.</p>
+<p>Determinant is NEGATIVE throughout (−0.16223009063 at proton), so the quotient form is nondegenerate and <strong>INDEFINITE</strong> — a D successor to the positive-definiteness reading must say <code>nondegenerate</code>, never <code>positive</code>.</p>
+<p>Basis note: the VALUE is basis-dependent (changes by the square of a change-of-basis determinant); the NONVANISHING is not, and that is what replaces the theorem.</p>
+<p>Remaining: Lean. Ready to formalise, but <code>GramMatrixH3Symbolic.lean</code> also carries the C entries, so it is the wider file migration (<a href="../qou-zf9n/">qou-zf9n</a>), not a one-theorem edit.</p>
+<h2>2026-08-30 — the detector-class follow-on: re-measured, drained, and the class RECURS</h2>
+<p>The last open cds2 item was <em>"worth checking whether other committed witnesses
+have crashing producers — that is a detector class the campaign does not
+currently have."</em> The detector <strong>does</strong> exist (<code>producer_importability_audit</code>,
+written for this bean 2026-08-19, "Reported, not fixed"). What was missing was
+the drain — and a re-measurement, because the audit's own witness was stale.</p>
+<h3>Re-measured on 2378 producers</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>committed 2026-08-19</th>
+<th>now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIMPORTABLE</td>
+<td>113</td>
+<td><strong>36</strong></td>
+</tr>
+<tr>
+<td>in-repo-wiring</td>
+<td>72</td>
+<td>14</td>
+</tr>
+<tr>
+<td>other</td>
+<td>32</td>
+<td>14</td>
+</tr>
+<tr>
+<td>optional-dep</td>
+<td>9</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td>drained <strong>93</strong></td>
+<td>persistent <strong>20</strong>, NEW <strong>16</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The drain was a side effect.</strong> The largest class, <code>pyhecke</code> = 35, went away
+because <code>_path_bridge</code> gained <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke/python"><code>tools/pyhecke/python</code></a> on <strong>2026-08-24</strong> — five
+days after the audit — inside <a href="https://github.com/litlfred/qou/commit/cdb64587b8"><code>cdb64587b8</code></a>, a commit about float64 in
+<code>averaged_block_swap_binding</code>. Only one of the 93 (<a href="../qou-ti1n/"><code>qou-ti1n</code></a>, 10) was drained
+by work aimed at this bean.</p>
+<p><strong>Cuts both ways.</strong> The unrefreshable population is a third of what was
+recorded; but 93 producers became refreshable and <em>nothing has re-run them</em>.
+They left the class this detector watches for the one <code>scriptHash</code> drift covers
+— which only fires once someone runs them.</p>
+<h3>The bootstrap-order defect RECURRED (13 instances)</h3>
+<p><a href="../qou-0e1t/"><code>qou-0e1t</code></a> is correctly <code>completed</code> — its six are still fixed. A <strong>disjoint
+six</strong> landed on <strong>2026-08-30</strong>, all in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a>, all from the
+coordination-weight / SU(4)-Casimir / body-order cluster. <code>path_bridge_ bootstrap_audit.py</code> detects all six and is correct; <strong>nothing runs it</strong>, so six
+more landed within days of the last drain. A guard nobody invokes is
+documentation — the same finding AGENTS.md records for <code>precision-gates.sh</code>
+before it got a commit hook.</p>
+<p>Seven more are the same defect under a different module name (<code>q_parameter</code> 3,
+<code>substrate.*</code> 2, <code>_precision</code> 1, <code>canonical_braid_crossings</code> 1), which that
+guard's pattern (<code>import _path_bridge</code>) structurally cannot see; three have the
+bootstrap present but <em>later</em> in the file. All 13 fixed and verified standalone
+under <code>env -u PYTHONPATH</code>.</p>
+<h3>Two real payloads from re-running the frozen producers</h3>
+<p><strong>1. A layer straddle inside one witness (<code>deuteron_trefoil_qinvariant_closed_form</code>).</strong>
+Committed: <code>q0Anchor: proton</code>, <code>q0Value</code> = the proton pin, and
+<code>inputs.z_markov = 0.612688050548890157…</code> — which is <code>z_D</code> at the <strong>muon</strong> pin
+to 16 digits (proton gives <code>0.612688037146465252…</code>). <strong>21.87 ppb</strong>, exactly the
+21.9 ppb this probe's own header predicts. The <a href="../qou-1c4y/"><code>qou-1c4y</code></a> migration
+(2026-08-29) switched q0 to resolve proton and left four strings describing the
+muon literal it deleted — <em>and the same edit made the producer unrunnable</em>, so
+nothing ever exposed the contradiction it had just created. Verdict unaffected
+(it turns on a 0.6904 % miss).</p>
+<p><strong>2. A standing gate that was 100 % false-positive
+(<code>gswz_program_convention_immunity</code>).</strong> Committed witness GREEN; fresh run RED
+at 4/7. <strong>53 hits, 53 false, 0 real</strong> — every one is prose <em>asserting</em> the
+compliance being checked: a <code>q0AnchorReason</code> saying <em>"no pyhecke/Gram/Markov
+import exists in the cone"</em>, twelve docstrings saying <em>"no z_C/z_D"</em>, and 39 of
+39 probes flagged for <code>from qou_substrate.witness import WitnessBuilder</code> plus
+<code>q0_anchor=False</code> — the latter a <strong>declaration of anchor-freedom counted as
+evidence against it</strong>. The more carefully a probe documents its immunity, the
+more certainly this gate flagged it. Its control was a substring test against a
+literal and never touched the file scan. Fixed by blanking comments and string
+literals before scanning (positions preserved, so spacing-sensitive tokens still
+match), and the control now plants must-fire and must-stay-quiet text through
+the real scan. 7/7; planting <code>import pyhecke</code> takes it to 5/7 exit 1.</p>
+<p>Same defect and same fix as this PR's <code>trm5_zcubed</code> corpus scan flagging its own
+fixtures. <strong>Two instances in one PR: it is a class, not an accident.</strong></p>
+<h2>2026-09-03 (session tender-keller) — the last Lean item, claimed additively</h2>
+<p>Owner picked this lane ("1") to unblock the Q_beta L2 route; on re-reading the
+live bean the science here is DONE (2026-08-19, 2026-08-30) and cds2 does NOT
+block cds1 — cds1's terminus is upstream (alpha axiomatised, functional form must
+change: <a href="../qou-pdix/">qou-pdix</a> / <a href="../qou-n1dj/">qou-n1dj</a>). What remains on cds2 is the Lean for the positive
+half, which the 2026-08-30 entry says is "ready to formalise" but deferred to
+the wider file migration <a href="../qou-zf9n/">qou-zf9n</a>. <a href="../qou-zf9n/">qou-zf9n</a>'s backing branch
+claude/rag-document-ingestion-options-orasrw no longer exists on origin and the
+bean has been idle since 2026-08-24 — so I am NOT taking over its rename item;
+I am landing the determinant ADDITIVELY in a new file
+QOU/Interactions/GramQuotientDetD.lean that imports GramMatrixH3Symbolic
+unchanged: gramQuotientD := leading 5x5 principal minor of gramMatrixD (the
+complement basis e_0..e_4, valid because gramRadicalD's last coordinate is 1),
+det = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4/(q^2+1)^10 (the witness
+gram-h3-quotient-nondegeneracy-probe), hence det ≠ 0 and det &#x3C; 0 for EVERY real
+q. That is the D successor to gramMatrix_det_ne_zero, stated about the quotient.</p>
+<h2>2026-09-03 — LANDED (<a href="https://github.com/litlfred/qou/pull/6476">PR #6476</a>, commit 338d40f57c): the Lean for the positive half</h2>
+<p>QOU/Interactions/GramQuotientDetD.lean, additive. gramQuotientD :=
+(gramMatrixD q).submatrix Fin.castSucc Fin.castSucc (derived, not re-typed);
+gramQuotientD_det : det = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4/(q^2+1)^10;
+gramQuotientD_det_neg / _det_ne_zero with NO hypothesis on q. Nine
+declarations, lean-direct exit 0, axioms [propext, Classical.choice,
+Quot.sound]; sympy cross-check parsed the 36 gramEntryD entries out of the
+Lean source and matched the witness to 3.7e-31. The 2026-08-30 'Remaining:
+Lean' item is closed; the gramMatrix→D rename (<a href="../qou-zf9n/">qou-zf9n</a>) is still not done and
+was deliberately not touched. TRAP found on the way: the shared QOU olean tree
+(and the lake-cache branch it came from) is pre-convention-D for this file
+(Jul 2 olean, zero gramRadicalD) — presence of an olean is not currency;
+grep -c -a   is the 1-second test. Independent skeptic pass
+pending at the time of this note.</p>
+<h2>🛑 CURRENCY CORRECTION 2026-09-07 — the OPENING blocker is resolved, and this bean never recorded it</h2>
+<p>This bean's §"The state the ruling inherits" is what a reader meets first, and
+it is stale on both of its load-bearing claims. Measured on <code>main</code>
+<a href="https://github.com/litlfred/qou/commit/906f1f59bc"><code>906f1f59bc</code></a>:</p>
+<p><strong>1. <code>gram.py::z</code> does NOT stay C. The migration COMPLETED 2026-08-15.</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L68"><code>tools/pyhecke/python/pyhecke/gram.py:68</code></a> now opens:</p>
+<pre><code>│ TRACE CONVENTION D. The C → D migration COMPLETED here 2026-08-15. │
+</code></pre>
+<p>and its banner records that <em>"the two facts the exception rested on were
+measured under <a href="../qou-w8zz/"><code>qou-w8zz</code></a> (<a href="https://github.com/litlfred/qou/pull/5025">PR #5025</a>) and NEITHER SURVIVED."</em> There is no live
+<code>G_INV = np.linalg.inv(G)</code> at import; line 75 speaks of it in the past tense.</p>
+<p><strong>2. The registry no longer carries that entry, or any owner decision.</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a>: <code>blocked_migrations</code> has
+<strong>one</strong> entry and it is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_reduction_h3_to_h4_verify.py"><code>computations/probes/markov_reduction_h3_to_h4_verify.py</code></a>,
+not <code>gram.py::z</code>; <strong>no</strong> entry has <code>owner_decision_required: true</code>.</p>
+<p><strong>And the resolution is a better result than the blocker.</strong> The singularity is
+not a precision artefact to be worked around — it is <strong>exact</strong>. <code>z_D</code> and <code>h</code>
+are rational in <code>q</code>, so at rational <code>q</code> the whole Gram is rational and sympy
+settles it: at <code>q = 11/10, 7/5, 13/7</code> → <code>det(G) = 0</code> EXACTLY, rank 5 of 6,
+nullspace dimension exactly 1; convention C at the same <code>q</code> → rank 6, <code>det ≠ 0</code>.
+The old banner's <code>det 3.998e-17</code> / <code>cond 4.9e16</code> was measuring this module's
+float64 NF path, not the mathematics.</p>
+<p><strong>Why this bean did not notice:</strong> the work landed under a <strong>sibling</strong> bean
+(<a href="../qou-w8zz/"><code>qou-w8zz</code></a>, <a href="https://github.com/litlfred/qou/pull/5025">PR #5025</a>) and was recorded in <code>gram.py</code>'s banner. Grepping this
+bean for <code>COMPLETED</code>, <code>NEITHER SURVIVED</code>, <a href="../qou-w8zz/"><code>qou-w8zz</code></a> or <code>5025</code> returns nothing
+across all 866 lines and twelve update sections — including four written
+<em>after</em> 2026-08-15.</p>
+<p><strong>Bean stays OPEN, and is NOT wholly resolved.</strong> Only the opening framing is.
+Its live work continues — the Lean for the positive half landed 2026-09-03
+(<a href="https://github.com/litlfred/qou/pull/6476">PR #6476</a>, <a href="https://github.com/litlfred/qou/commit/338d40f57c"><code>338d40f57c</code></a>), and the detector-class follow-on §2026-08-30 records
+that the class RECURS. What is retired is <em>"the ruling removes the convention
+question, it does not remove the singularity — that is the whole content of this
+bean"</em>, and with it the <code>priority: high</code> / <em>"highest-risk item in the plan"</em>
+framing.</p>
+<p><strong>An inference, marked as such rather than measured:</strong> this bean records the
+null direction as <strong>the row-cap one</strong>, and the D7 ruling of 2026-09-07 confines
+convention D — hence the row cap — to the <strong>decay/<code>Q_β</code> channel</strong>, with
+mass/binding on the full tower. If that identification holds, a mass/binding
+consumer should not meet this singularity at all, because it should not be in D.
+I have not verified the null direction against <code>transposeEquiv</code>, and the
+row/column collision (<a href="../qou-cds1/"><code>qou-cds1</code></a>) is exactly the trap that makes such an
+identification easy to get backwards. Recorded as a question for whoever owns
+the next tranche, not as a finding.</p>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="./">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-09-13 — MEASURED: confinement-operator-selection's witness is still C/muon, and its own downgrade guard is why</h2>
+<p>Found while screening the raw-float64 drain queue (194 dirty fields, rank 15).
+<strong>Not drained — this bean and <a href="../qou-8iru/"><code>qou-8iru</code></a> both name this producer, so it is out
+of scope for an idle pass.</strong> Recording the measurement so the next pass does not
+re-derive it.</p>
+<p><strong>The producer is already correct on both counts; only the witness is behind.</strong>
+Live: <code>q_parameter.Q = 1.1099785827513808</code> (proton), <code>pyhecke.gram.z = 0.6126880371464652</code> (convention D). The producer runs clean in <strong>0.28 s</strong> and
+its own self-check passes (max |diff| 4.6e-5 against its hardcoded reference).</p>
+<p>Committed witness vs a live in-memory run of the unmodified producer:</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>committed</th>
+<th>live</th>
+<th>rel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>q0</code></td>
+<td>1.1099785955541805 (<strong>CODATA-2018 muon</strong>)</td>
+<td>1.1099785827513808 (<strong>proton</strong>)</td>
+<td>1.15e-8</td>
+</tr>
+<tr>
+<td><code>z</code></td>
+<td>0.4993203340335982 (<strong>convention C</strong>)</td>
+<td>0.6126880371464652 (<strong>D</strong>)</td>
+<td><strong>22.70 %</strong></td>
+</tr>
+<tr>
+<td><code>HA</code></td>
+<td>0.20906032198987945</td>
+<td>0.20906029879563937</td>
+<td>1.11e-7</td>
+</tr>
+<tr>
+<td><code>E_cross</code></td>
+<td>0.10453016099493972</td>
+<td>0.10453014939781968</td>
+<td>1.11e-7</td>
+</tr>
+<tr>
+<td><code>gram_det</code></td>
+<td><strong>-0.1892052530713217</strong></td>
+<td><strong>3.998399968397726e-17</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>That <code>gram_det</code> is this bean's own <code>det 3.998e-17</code>, reproduced independently —
+the committed witness is carrying the pre-singularity C value. <code>max|G_live - G_comm| = 0.1722</code> (this bean's 0.172) and <code>max|Ginv_live - Ginv_comm| = 2.0965</code>.
+The witness also predates the <code>gram_inverse_kind: "moore-penrose-pseudoinverse"</code>
+field the producer now emits, so its <code>gram_inverse</code> (36 fields) is a true inverse
+of a matrix that is exactly singular — the <a href="../qou-cnbm/"><code>qou-cnbm</code></a> failure mode, one producer
+over and still live.</p>
+<h2>The unblocker is <a href="../qou-lpio/"><code>qou-lpio</code></a>, and neither bean says so</h2>
+<p><strong>The producer refuses to write, by design.</strong> Re-running prints:</p>
+<pre><code>Witness NOT written -- refusing a downgrade.
+  the committed witness holds 12 key(s) this producer cannot emit:
+    active_set, commitSha, dual_obj, dual_obj_status, duality_gap,
+    duality_gap_status, engine, primal_obj, scriptFile, y0_star,
+    y0_star_status, y_star
+  (9 of those are None/STUB placeholders, 3 are real provenance.)
+</code></pre>
+<p>Those 9 STUB placeholders are exactly why <code>confinement-operator-selection</code> sits
+on <a href="../qou-lpio/"><code>qou-lpio</code></a>'s <strong>five all-empty</strong> null-dual list. So the two beans are coupled:
+<strong><a href="../qou-lpio/"><code>qou-lpio</code></a>'s "drop the names" option — which that bean already measured SAFE
+(its drop-safety scan found nothing reading a dual field from this witness; the
+three apparent hits read their duals from <code>lp-confinement-nf-forcing</code>) — is the
+thing that would let this witness be refreshed to D at all.</strong> Until then the
+guard is correct to fire and the witness cannot self-heal.</p>
+<p><code>QOU_ALLOW_WITNESS_DOWNGRADE=1</code> overrides the guard, but that would silently
+drop the 3 real provenance keys as well as the 9 stubs. Not done.</p>
+<p><strong>Consumer count for whoever scopes the refresh: ~20 content blocks</strong>, including
+<code>appendix-mass-binding-algorithms/mba-step10-confinement-sdp</code>,
+<code>nuclear-interactions/confinement-lp</code>, <code>confinement-operator-selection-proof</code>,
+<code>predicted-spectra/meson-to-proton-via-borromean</code>, and the definition index.
+Every one of them reads C/muon numbers today.</p>
+<p>2026-11-15: moved under epic <a href="../qou-wxhi/"><code>qou-wxhi</code></a> (c_k ladder under convention D). Previous parent kept in history.</p>
+<h2>Round 44 Update (2026-11-15 — Owner Ruling <code>Q-WXHI-2 = 1</code>, PR <a href="https://github.com/litlfred/qou/issues/8058"><code>litlfred/qou#8058</code></a>)</h2>
+<ul>
+<li><strong>Ruling executed (<code>Q-WXHI-2 = 1</code>)</strong>: Regenerated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/confinement-operator-selection.witness.json"><code>computations/confinement-operator-selection.witness.json</code></a> via <a href="https://github.com/litlfred/qou/blob/HEAD/computations/confinement-operator-selection.py"><code>computations/confinement-operator-selection.py</code></a> at canonical Convention D ($z_D = q_0^3/(q_0^2+1) = 0.6126880371464652$, Moore-Penrose pseudoinverse on $H_3/\text{rad}$ with <code>gram_det = -1.4583173593018384e-17</code>) and proton pin $q_0 = 1.1099785827513808$, stamped <code>q0Anchor: "proton"</code> + 50-digit <code>q0Value</code>, stripped the 9 null/STUB LP-dual keys (<a href="../qou-lpio/"><code>qou-lpio</code></a>), and updated <code>confinement-operator-selection-table{1,2}-data.md</code> ($\operatorname{tr}_M(X) = 0.544/0.699/0.526/0.541/0.887/0.621$) and <code>confinement-operator-selection.ts</code>.</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8058"><code>litlfred/qou#8058</code></a> (<a href="https://github.com/litlfred/qou/commit/cc8046889bb857a933d60f20c74e29d4c8739d8a"><code>cc8046889bb857a933d60f20c74e29d4c8739d8a</code></a>). Status kept <code>in-progress</code> pending PR merge.</li>
+</ul>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8058">PR #8058</a> (54cc56151ab).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: define canonical meson flux-tube threading braid (J/ψ underived) (qou-qpj9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qpj9",
+  "dcterms:title": "GAP: define canonical meson flux-tube threading braid (J/ψ underived)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T00:00:00Z",
+  "dcterms:modified": "2026-11-29T10:24:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-b1k4/",
+      "dcterms:identifier": "qou-b1k4",
+      "dcterms:title": "GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order"
+    },
+    {
+      "@id": "../qou-qneo/",
+      "dcterms:identifier": "qou-qneo",
+      "dcterms:title": "GAP: m_s, m_c — (n,T₃) separates s/c; the mass needs the content→hyperbolic-braid map at H₃(q) (4-C)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qpj9--gap-canonical-meson-flux-tube-threading-operation-jpsi.md"
+  },
+  "dcterms:description": "## The wall\n\nJ/ψ = c̄c targeted as a hyperbolic bound-state braid volume\n(`computations/jpsi_boundstate_mass_probe.py`,\n`docs/audits/2026-08-02-jpsi-boundstate-mass.md`, branch\n`claude/jpsi-boundstate-mass-2026-08-02`).\n\n**In-range but underived.** With the scale fixed only on the proton\n(Borromean → 938 MeV, 128.044 MeV/Vol), J/ψ needs Vol ≈ 24.19 and η_c\nneeds Vol ≈ 23.30 — both reachable by simple hyperbolic braids (positive:\ndistinguishes J/ψ from the neutrino's scope-(b) volume exclusion). But **no\nderived c̄c braid**:\n\n1. The proton's own family `(σ₁σ₂⁻¹)^k` misses J/ψ at every integer winding\n   (k=6→2770, k=7→3336; J/ψ=3097 falls between).\n2. The volume spectrum is dense near target (~4% of 196 simple braids land in\n   the 230-MeV band).\n3. J/ψ and η_c — the same c̄c system split by only 3.7% hyperfine — are best-fit\n   by DIFFERENT-topology braids (4-str `(σ₁σ₂⁻¹σ₃)⁴`→3085 vs 5-str\n   `(σ₁σ₂⁻¹σ₃σ₄⁻¹)³`→2964). Per-state fitting signature.\n\n## The precise open item\n\n**\"Thread c̄c through the gluon T(2,9) color tube\" is topologically\nunder-defined.** Satellite/companion, cable, connected-sum (non-hyperbolic),\nand strand-insertion each give a different volume; the framework specifies no\ncanonical operation. A prediction requires a **single canonical parameter-free\ntopological operation** that fixes strand count + insertion sites + winding from\nthe c̄c + gluon quantum numbers *without reference to 3097 MeV*, then check once\nagainst J/ψ AND η_c jointly (same base braid, hyperfine as perturbation).\n\n## Suggested next honest step\n\nDerive the meson flux-tube operation from the proton's 3-tube Borromean vertex\nby the Y-junction → single-tube reduction (baryon → meson). If that reduction\nfixes a unique braid a priori, it is a genuine derivation; check it once.\nAnything that picks the braid to land on 3097 is a fit and worthless.\n\n\n## 2026-08-24 — this bean's \"suggested next honest step\" is ALREADY DONE, and one of its obstructions is phantom\n\n**Read this before working the bean.** The step recorded above — *\"Derive the meson\nflux-tube operation from the proton's 3-tube Borromean vertex by the Y-junction →\nsingle-tube reduction\"* — was **attempted and closed** on 2026-08-02\n(`docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md`, PR #4614,\nsorry-free `MesonFluxTubeReduction.lean`). It is a **scope-(b) structural\nexclusion**: the literal reduction takes strands 3 → 2, `B₂ ≅ ℤ` is abelian, so\nevery 2-strand closure is `T(2,k)` with `Vol = 0`. Do not redo it.\n\n### Correction to that audit (PR #5659, this branch)\n\nIt records **two** independent obstructions. **One is not real.**\n\nIt claims the corpus assigns charm two incompatible windings — `T(2,5)` and\n`T(2,7)` — and flags the conflict for canonical-watcher. Both tables say\n**T(2,5)**. The reported `(2,7)`/`7₁` is the value on the **preceding line**:\nline 8 is the **tau lepton** `| 𝔎_τ | septafoil | 7₁ | τ⁻ | τ⁺ |`. The audit read\nline 9's label with line 8's knot.\n\nVerified: `git log -L 9,9` shows the line was **created** as `(2,5)`\n(`e54ffbca0a`); `git log -S` finds no commit that ever wrote a charm `7₁` row;\ncorpus-wide, charm maps to 7 nowhere.\n\n**The correction makes the surviving obstruction HARDER.** With charm fixed at\nn = 5 there is no n = 7 alternative, so `D {5,3}` is an **exact** multiset\ncollision with `K {3,5}`.\n\n### The \"missing\" T₃ grading is in the corpus, as σ\n\nTable 2 read whole:\n\n    gen 1   u = T(2,3)      d = T(2,3)^σ\n    gen 2   c = T(2,5)      s = T(2,5)^σ\n    gen 3   (top deprec.)   b = T(2,7)^σ\n\n**σ present iff down-type — 5/5 quark rows.** `T_{m,n}^σ = T_{m,-n}`. So charm\nand strange are a knot and its mirror, not the same object. The degeneracy is\n`windingContent` **discarding σ** in its projection to `Multiset ℕ` — a lossy\nprojection, not an absent structure.\n\n**Caveat, do not over-read:** σ is overloaded (it also marks\nparticle/antiparticle — electron vs positron). Whether table 2's σ *is* T₃ or is\nnotation reuse aligning 5/5 is the open question. A pattern is not a derivation.\n\n### What is actually still open here\n\nThe braid is still not canonically fixed and `m_D` / `m_J/ψ` are still un-checked\n(deliberately — checking now would be the per-state fit). The refined target is\nnarrower than this bean states: **lift `windingContent` to carry σ**, rather than\nimport a `T₃` from the weak `T(3,5)` sector. That work is owned by `qou-mesont3` /\n`qou-20sx` / `qou-2udt`; intent posted there.\n\n## 2026-08-25 — the tool this bean needs is IN THE LIBRARY, and the heavy end is bounded\n\nProbe: computations/meson/meson_braid_syllable_bound_probe.py\nWitness: meson-braid-syllable-bound.witness.json (3 assertions, pass)\nAudit addendum: docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md\n\nThat audit's Literature section says the library carries 'NOTHING on the\nclassification or volumes of closed 3-braids, which is exactly the tool\nObstruction A needs', and flags its own entries as 'search-result summaries,\nNOT READ PAPERS ... constants must be checked before use'.\n\nThe library DOES carry it: library/arxiv-1406.7337v4/ = Giambrone,\n'Semi-Adequate Closed Braids and Volume' — THE SAME ARXIV ID that section\nlinks as an unfetchable external result. Read from the ingested copy:\n\n  Thm 1.2  v8*(s-1) <= vol(S^3\\K) < 4*v8*s   [A-adequate closed 3-braid]\n  Thm 3.1  s = t_-(D) = #{negative syllables}, read off the ORIGINAL word\n  Lem 2.1(1)  every negative exponent r_i <= -3\n  Cor 1.1  volume also bounded by the colored Jones stable penultimate coeff\n\n  v8 = 4*Catalan = 3.66386237671 (ideal OCTAHEDRON). 2*v8 = 7.32772475342 =\n  the corpus's own Vol(Borromean) = 8G. NB the first draft wrote 8*Catalan\n  and the tie-to-corpus assertion caught it — the Lambda-vs-Cl_2 trap class.\n\nCONSEQUENCE 1 — 'positivity is the culprit' becomes STRUCTURAL.\nSublemma 2.1's proof: 'Condition (2a),(2b),(2c) of Lemma 2.1 imply that BETA\nCANNOT BE POSITIVE. Because positive syllables of beta are cyclically\nneighbored by negative syllables' — and that neighbouring IS Stoimenow's\nclassification of A-adequate closed 3-braid diagrams (Prop 2.1). A fully\npositive 3-braid is structurally excluded from the family, s = 0. The corpus\nbraid M = (s0 s1)^2 s1 s0 is entirely positive => s = 0. s is the dial.\nSCOPED: a positive braid is OUTSIDE the family, so Thm 1.2 EXCLUDES it rather\nthan predicting its measured Vol=0. Agreement, not identity.\n\nCONSEQUENCE 2 — the heavy end IS bounded (that audit said it was not).\nInverting Thm 1.2, with >=3 negative crossings per syllable from Lem 2.1(1):\n\n  meson   Vol*rho   s window   >= neg crossings\n  pi+-      2.681   [1, 1]      3      <- SINGLE VALUE\n  K+-       9.484   [1, 3]      3\n  eta      10.525   [1, 3]      3\n  D0       35.827   [3, 10]     9\n  eta_c    57.326   [4, 16]    12\n  J/psi    59.497   [5, 17]    15\n\nThe pion window is a single value: any A-adequate closed-3-braid pion\ncandidate has EXACTLY ONE negative syllable, >= 3 negative crossings —\nagainst a current corpus braid with zero and 6 positive crossings.\n\nSCOPE: (a) NECESSARY conditions on a candidate space. No braid derived,\nproposed or mass-checked. Obstruction A untouched and OPEN. A candidate\noutside Giambrone's family is uncovered by these numbers, not excluded.\n\nNEXT, and the better lead: Cor 1.1 bounds volume by the colored Jones stable\npenultimate coefficient — and this framework computes colored Jones AS MARKOV\nTRACES (J_L(q) = tr_M(rho(beta_L))). A bridge from machinery the corpus\nalready has to a volume bound, with no braid word in between. Not attempted.\n\n## SELF-CORRECTION, same day — the family excludes the corpus's own carriers\n\nMy addendum scoped its windows as 'CONDITIONAL on the target braid lying in\nGiambrone's family' — correct, and written before the numbers — but did not\nsay HOW RESTRICTIVE that family is. It is very.\n\nLemma 2.1(1) requires EVERY negative exponent r_i <= -3. The corpus builds\nbraids from single crossings:\n\n  figure-eight (s1 s2^-1)^2   MUON,   Vol 2.0299   neg exps -1,-1      OUT\n  Borromean    (s1 s2^-1)^3   PROTON, Vol 7.3277   neg exps -1,-1,-1   OUT\n  meson M = (s0 s1)^2 s1 s0                        none (positive)     OUT\n  trefoil s1^3                                     none (positive)     OUT\n\nSo the family contains NEITHER of the framework's two load-bearing hyperbolic\ncarriers. The syllable windows stay valid for their family, but that family\nholds none of the corpus's anchor manifolds, so 'the heavy end IS bounded'\noversells it. Correct reading: 'IF a candidate lies in this family, THEN...'\n\nCAVEAT ON THE CAVEAT (softens it): Lemma 2.1 constrains a DIAGRAM, not a link\ntype. A different word for the same link might satisfy it. Not settled here,\nand not settleable by inspecting the canonical words. So: 'the corpus's\nCANONICAL WORDS are outside', not 'these links are outside'.\n\nWHAT IT IS GENUINELY EVIDENCE FOR, and this is worth more than the windows:\na structural mismatch between the framework's braid vocabulary (single\ncrossings, +-1 exponents) and the hypotheses of the closed-3-braid volume\nliterature (>= 3 same-sign crossings per syllable). That tells you which\ntheorems can apply before more of that literature gets imported.\n\nRETAINED: Consequence 1 (positivity => outside the A-adequate family) is\nunaffected — it is a statement about positive words and M is positive. The\nv8 = 4*Catalan fix and its tie to the corpus Borromean volume stand.\n\n2026-08-25T21:0xZ — LINK LEVEL, the question the retraction named.\n\nSearched the conjugacy class (Markov-I orbit; the closure and hence Vol(K)\ndepend only on it) for a representative meeting Ito Thm 2's [beta]_D >= 3.\n\nCONTROL: 4_1 figure-eight is genuinely hyperbolic (Vol 2.0299, the muon\ncarrier) and IS a knot, so Thm 2 applies by hypothesis if the floor condition\nis reachable at all. Result: floor 0 as written, 0 across all 118097\nfreely-reduced conjugators of length <= 10 in B_3. Positive control\n(Delta^6 s1 s2^-1) reaches 3; raising control (Ito's own pair, searched from\nthe low side) goes 0 -> 1. So the null is about the class, not the search.\n\nREADING: the earlier negative was aimed at the wrong target. Ito's threshold\nsits at 18 crossings and small hyperbolic knots live below it -- a statement\nabout the THEOREM'S DOMAIN, which is measurable, unlike the retracted claim\nabout the framework's capacity.\n\nALSO corrects a lead that landed on main as b437d3bb7e: 'small floor is the\nregime where closures tend to be torus or composite'. Ito Prop 4 and Remark 4\n(Menasco-Nakamura) give composite => small floor; that lead uses the converse,\nand 4_1 refutes it. Their primary conclusion is untouched (monotonicity), and\nProp 4 read forwards supports it. Pointer added to their doc.\n\nSCOPE (a): a search. Class supremum not computed; no Malyutin bound invoked\n(not in library/, so path 5 cannot support citing it); B_3 rests on Ito's one\nstated example that stabilisation lowers the floor; Borromean row is a LINK,\nexcluded by Thm 2's hypothesis.\n\nObstruction A unchanged. PR #5782 (rebased; the library ingest is gone from it\n-- main landed a better ingest of the same 7 docs).\n\n2026-08-25T22:12Z — PR #5782 MERGED to main (1f68a7c7e8).\n\nLanded across seven addenda on\ndocs/audits/2026-08-25-ito-dehornoy-hyperbolicity-criterion.md:\n\n  A3  link-level search: 4_1, genuinely hyperbolic, floor 0 across 118097\n      conjugates in B_3.\n  A4  Obstruction A splits. (1) the atom object is NOT A LINK -- H_n(q)\n      outside im(rho), 2A+1 averaged letters, measured at 2H/3He/4He; no\n      topological quantity applies, about KIND. (2) the knot-dictionary\n      carriers ARE links and sit below Ito's reach, about SCALE.\n  A5  the conjugacy bound was IN THE CORPUS all along (Ito Prop 2(2), from\n      [MN]/[Ma]): search -> PROOF, scope (a) -> (b). My path-5 grep hit only\n      INDEX.md, which is one line per document and cannot see a result cited\n      INSIDE a held paper.\n  A6  'Same Markov class' in per_atom_hyperbolic_volume_witness.py cannot\n      hold -- a non-braid has no Markov class. Corrected; no number moved.\n  A7  p/n's 'principled-derivation' IS sound (registry T_w sigma-braid word\n      via hp_volume_of_link_closure) -- my suspicion failed. But the atlas\n      provenance block's 'no entry is maintained by hand' is UNENFORCED:\n      both credited producers are deprecated. -> bean qou-4b6g.\n\nProbes: _dehornoy.py, meson_braid_dehornoy_floor_probe (3),\nmeson_braid_conjugacy_floor_search_probe (4),\nmeson_braid_floor_conjugacy_bound_probe (4),\natom_word_braid_letter_census_probe (3). All assertions pass.\n\nSTILL OPEN and unchanged by any of it: Obstruction A itself. T(2,n) torus\nclosures have Vol = 0. Nothing above touches that.\n\n## Progress (2026-11-16, PR #8196)\n- [x] Formalized `minNegativeCrossings`, `syllableVolumeWindowMultipliers`, `negative_crossing_lower_bound`, and `pion_and_charmonium_syllable_bounds` in `folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean` + 50-dps mpmath witness (`qou_qpj9_negative_syllable_volume_window`) in PR #8196 (`38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-25: \"audit(qou-qpj9): the closed-3-braid volume tool is in the library, and it bounds the heavy end\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-23 — Worker 20 (qou-8fw2) claimed on branch claude/sm8w-eightfold-wire-clasp-lambda-sigma-20261123 (under parent package qou-8fw2).\n\n\n\n---\n**Worker 20 () Delivery — 2026-11-23 (, Issue #9222, PR #9223):**\n- Commits: `3c6d1b9dc71` (pre-registration), `39a4158b03b` (`HyperbolicMesonClaspAndDiquarkSplit.lean`, `QOU.lean` 22-module wiring, Ch. 10 content sync, 80-dps probe), `e28c1294e44` (witness stamp `allPassed: True`, `stale: False`, `q0Anchor: proton`).\n- Lean 4 (`QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean`): 0 errors, 0 warnings, 0 placeholders, standard axioms `[propext, Classical.choice, Quot.sound]` only.\n- 80-dps Probe & Witness (`computations/probes/sm8w_eightfold_clasp_diquark_gmo/`): passed `probe-float64-guard --diff`, `witness_raw_float64_audit --strict`, `mpf_context_dps_audit --strict`, and `lean-orphan-audit --diff`.\n- Delivered the canonical parameter-free 3-strand gluon-clasp braid `beta_clasp(n_1, n_2) = sigma_1^{n_1} sigma_2^{-n_2} sigma_1 sigma_2^{-1} in B_3` (`tr_{SL_2(Z)} = 2 n_1 n_2 + n_1 + n_2 + 3 in {27,41,55,63,85,115} > 2`) separating `Dbar^0` from `K^0`. Kept `in-progress` for downstream `J/psi` absolute mass/volume closure.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qpj9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-qpj9</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: define canonical meson flux-tube threading braid (J/ψ underived)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-02T00:00:00Z">2026-08-02 00:00 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:23Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qpj9--gap-canonical-meson-flux-tube-threading-operation-jpsi.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qpj9--gap-canonical-meson-flux-tube-threading-operation-jpsi.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-qpj9</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-02T00:00:00Z">2026-08-02 00:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:23Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-b1k4/">GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order</a> <a href="../qou-b1k4/"><code>qou-b1k4</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qneo/">GAP: m_s, m_c — (n,T₃) separates s/c; the mass needs the content→hyperbolic-braid map at H₃(q) (4-C)</a> <a href="../qou-qneo/"><code>qou-qneo</code></a></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The wall</h2>
+<p>J/ψ = c̄c targeted as a hyperbolic bound-state braid volume
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/jpsi_boundstate_mass_probe.py"><code>computations/jpsi_boundstate_mass_probe.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-jpsi-boundstate-mass.md"><code>docs/audits/2026-08-02-jpsi-boundstate-mass.md</code></a>, branch
+<code>claude/jpsi-boundstate-mass-2026-08-02</code>).</p>
+<p><strong>In-range but underived.</strong> With the scale fixed only on the proton
+(Borromean → 938 MeV, 128.044 MeV/Vol), J/ψ needs Vol ≈ 24.19 and η_c
+needs Vol ≈ 23.30 — both reachable by simple hyperbolic braids (positive:
+distinguishes J/ψ from the neutrino's scope-(b) volume exclusion). But <strong>no
+derived c̄c braid</strong>:</p>
+<ol>
+<li>The proton's own family <code>(σ₁σ₂⁻¹)^k</code> misses J/ψ at every integer winding
+(k=6→2770, k=7→3336; J/ψ=3097 falls between).</li>
+<li>The volume spectrum is dense near target (~4% of 196 simple braids land in
+the 230-MeV band).</li>
+<li>J/ψ and η_c — the same c̄c system split by only 3.7% hyperfine — are best-fit
+by DIFFERENT-topology braids (4-str <code>(σ₁σ₂⁻¹σ₃)⁴</code>→3085 vs 5-str
+<code>(σ₁σ₂⁻¹σ₃σ₄⁻¹)³</code>→2964). Per-state fitting signature.</li>
+</ol>
+<h2>The precise open item</h2>
+<p><strong>"Thread c̄c through the gluon T(2,9) color tube" is topologically
+under-defined.</strong> Satellite/companion, cable, connected-sum (non-hyperbolic),
+and strand-insertion each give a different volume; the framework specifies no
+canonical operation. A prediction requires a <strong>single canonical parameter-free
+topological operation</strong> that fixes strand count + insertion sites + winding from
+the c̄c + gluon quantum numbers <em>without reference to 3097 MeV</em>, then check once
+against J/ψ AND η_c jointly (same base braid, hyperfine as perturbation).</p>
+<h2>Suggested next honest step</h2>
+<p>Derive the meson flux-tube operation from the proton's 3-tube Borromean vertex
+by the Y-junction → single-tube reduction (baryon → meson). If that reduction
+fixes a unique braid a priori, it is a genuine derivation; check it once.
+Anything that picks the braid to land on 3097 is a fit and worthless.</p>
+<h2>2026-08-24 — this bean's "suggested next honest step" is ALREADY DONE, and one of its obstructions is phantom</h2>
+<p><strong>Read this before working the bean.</strong> The step recorded above — <em>"Derive the meson
+flux-tube operation from the proton's 3-tube Borromean vertex by the Y-junction →
+single-tube reduction"</em> — was <strong>attempted and closed</strong> on 2026-08-02
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md"><code>docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md</code></a>, <a href="https://github.com/litlfred/qou/pull/4614">PR #4614</a>,
+sorry-free <code>MesonFluxTubeReduction.lean</code>). It is a <strong>scope-(b) structural
+exclusion</strong>: the literal reduction takes strands 3 → 2, <code>B₂ ≅ ℤ</code> is abelian, so
+every 2-strand closure is <code>T(2,k)</code> with <code>Vol = 0</code>. Do not redo it.</p>
+<h3>Correction to that audit (<a href="https://github.com/litlfred/qou/pull/5659">PR #5659</a>, this branch)</h3>
+<p>It records <strong>two</strong> independent obstructions. <strong>One is not real.</strong></p>
+<p>It claims the corpus assigns charm two incompatible windings — <code>T(2,5)</code> and
+<code>T(2,7)</code> — and flags the conflict for canonical-watcher. Both tables say
+<strong>T(2,5)</strong>. The reported <code>(2,7)</code>/<code>7₁</code> is the value on the <strong>preceding line</strong>:
+line 8 is the <strong>tau lepton</strong> <code>| 𝔎_τ | septafoil | 7₁ | τ⁻ | τ⁺ |</code>. The audit read
+line 9's label with line 8's knot.</p>
+<p>Verified: <code>git log -L 9,9</code> shows the line was <strong>created</strong> as <code>(2,5)</code>
+(<a href="https://github.com/litlfred/qou/commit/e54ffbca0a"><code>e54ffbca0a</code></a>); <code>git log -S</code> finds no commit that ever wrote a charm <code>7₁</code> row;
+corpus-wide, charm maps to 7 nowhere.</p>
+<p><strong>The correction makes the surviving obstruction HARDER.</strong> With charm fixed at
+n = 5 there is no n = 7 alternative, so <code>D {5,3}</code> is an <strong>exact</strong> multiset
+collision with <code>K {3,5}</code>.</p>
+<h3>The "missing" T₃ grading is in the corpus, as σ</h3>
+<p>Table 2 read whole:</p>
+<pre><code>gen 1   u = T(2,3)      d = T(2,3)^σ
+gen 2   c = T(2,5)      s = T(2,5)^σ
+gen 3   (top deprec.)   b = T(2,7)^σ
+</code></pre>
+<p><strong>σ present iff down-type — 5/5 quark rows.</strong> <code>T_{m,n}^σ = T_{m,-n}</code>. So charm
+and strange are a knot and its mirror, not the same object. The degeneracy is
+<code>windingContent</code> <strong>discarding σ</strong> in its projection to <code>Multiset ℕ</code> — a lossy
+projection, not an absent structure.</p>
+<p><strong>Caveat, do not over-read:</strong> σ is overloaded (it also marks
+particle/antiparticle — electron vs positron). Whether table 2's σ <em>is</em> T₃ or is
+notation reuse aligning 5/5 is the open question. A pattern is not a derivation.</p>
+<h3>What is actually still open here</h3>
+<p>The braid is still not canonically fixed and <code>m_D</code> / <code>m_J/ψ</code> are still un-checked
+(deliberately — checking now would be the per-state fit). The refined target is
+narrower than this bean states: <strong>lift <code>windingContent</code> to carry σ</strong>, rather than
+import a <code>T₃</code> from the weak <code>T(3,5)</code> sector. That work is owned by <a href="../qou-mesont3/"><code>qou-mesont3</code></a> /
+<a href="../qou-20sx/"><code>qou-20sx</code></a> / <a href="../qou-2udt/"><code>qou-2udt</code></a>; intent posted there.</p>
+<h2>2026-08-25 — the tool this bean needs is IN THE LIBRARY, and the heavy end is bounded</h2>
+<p>Probe: computations/meson/meson_braid_syllable_bound_probe.py
+Witness: meson-braid-syllable-bound.witness.json (3 assertions, pass)
+Audit addendum: docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md</p>
+<p>That audit's Literature section says the library carries 'NOTHING on the
+classification or volumes of closed 3-braids, which is exactly the tool
+Obstruction A needs', and flags its own entries as 'search-result summaries,
+NOT READ PAPERS ... constants must be checked before use'.</p>
+<p>The library DOES carry it: library/arxiv-1406.7337v4/ = Giambrone,
+'Semi-Adequate Closed Braids and Volume' — THE SAME ARXIV ID that section
+links as an unfetchable external result. Read from the ingested copy:</p>
+<p>Thm 1.2  v8*(s-1) &#x3C;= vol(S^3\K) &#x3C; 4<em>v8</em>s   [A-adequate closed 3-braid]
+Thm 3.1  s = t_-(D) = #{negative syllables}, read off the ORIGINAL word
+Lem 2.1(1)  every negative exponent r_i &#x3C;= -3
+Cor 1.1  volume also bounded by the colored Jones stable penultimate coeff</p>
+<p>v8 = 4<em>Catalan = 3.66386237671 (ideal OCTAHEDRON). 2</em>v8 = 7.32772475342 =
+the corpus's own Vol(Borromean) = 8G. NB the first draft wrote 8*Catalan
+and the tie-to-corpus assertion caught it — the Lambda-vs-Cl_2 trap class.</p>
+<p>CONSEQUENCE 1 — 'positivity is the culprit' becomes STRUCTURAL.
+Sublemma 2.1's proof: 'Condition (2a),(2b),(2c) of Lemma 2.1 imply that BETA
+CANNOT BE POSITIVE. Because positive syllables of beta are cyclically
+neighbored by negative syllables' — and that neighbouring IS Stoimenow's
+classification of A-adequate closed 3-braid diagrams (Prop 2.1). A fully
+positive 3-braid is structurally excluded from the family, s = 0. The corpus
+braid M = (s0 s1)^2 s1 s0 is entirely positive => s = 0. s is the dial.
+SCOPED: a positive braid is OUTSIDE the family, so Thm 1.2 EXCLUDES it rather
+than predicting its measured Vol=0. Agreement, not identity.</p>
+<p>CONSEQUENCE 2 — the heavy end IS bounded (that audit said it was not).
+Inverting Thm 1.2, with >=3 negative crossings per syllable from Lem 2.1(1):</p>
+<p>meson   Vol*rho   s window   >= neg crossings
+pi+-      2.681   [1, 1]      3      &#x3C;- SINGLE VALUE
+K+-       9.484   [1, 3]      3
+eta      10.525   [1, 3]      3
+D0       35.827   [3, 10]     9
+eta_c    57.326   [4, 16]    12
+J/psi    59.497   [5, 17]    15</p>
+<p>The pion window is a single value: any A-adequate closed-3-braid pion
+candidate has EXACTLY ONE negative syllable, >= 3 negative crossings —
+against a current corpus braid with zero and 6 positive crossings.</p>
+<p>SCOPE: (a) NECESSARY conditions on a candidate space. No braid derived,
+proposed or mass-checked. Obstruction A untouched and OPEN. A candidate
+outside Giambrone's family is uncovered by these numbers, not excluded.</p>
+<p>NEXT, and the better lead: Cor 1.1 bounds volume by the colored Jones stable
+penultimate coefficient — and this framework computes colored Jones AS MARKOV
+TRACES (J_L(q) = tr_M(rho(beta_L))). A bridge from machinery the corpus
+already has to a volume bound, with no braid word in between. Not attempted.</p>
+<h2>SELF-CORRECTION, same day — the family excludes the corpus's own carriers</h2>
+<p>My addendum scoped its windows as 'CONDITIONAL on the target braid lying in
+Giambrone's family' — correct, and written before the numbers — but did not
+say HOW RESTRICTIVE that family is. It is very.</p>
+<p>Lemma 2.1(1) requires EVERY negative exponent r_i &#x3C;= -3. The corpus builds
+braids from single crossings:</p>
+<p>figure-eight (s1 s2^-1)^2   MUON,   Vol 2.0299   neg exps -1,-1      OUT
+Borromean    (s1 s2^-1)^3   PROTON, Vol 7.3277   neg exps -1,-1,-1   OUT
+meson M = (s0 s1)^2 s1 s0                        none (positive)     OUT
+trefoil s1^3                                     none (positive)     OUT</p>
+<p>So the family contains NEITHER of the framework's two load-bearing hyperbolic
+carriers. The syllable windows stay valid for their family, but that family
+holds none of the corpus's anchor manifolds, so 'the heavy end IS bounded'
+oversells it. Correct reading: 'IF a candidate lies in this family, THEN...'</p>
+<p>CAVEAT ON THE CAVEAT (softens it): Lemma 2.1 constrains a DIAGRAM, not a link
+type. A different word for the same link might satisfy it. Not settled here,
+and not settleable by inspecting the canonical words. So: 'the corpus's
+CANONICAL WORDS are outside', not 'these links are outside'.</p>
+<p>WHAT IT IS GENUINELY EVIDENCE FOR, and this is worth more than the windows:
+a structural mismatch between the framework's braid vocabulary (single
+crossings, +-1 exponents) and the hypotheses of the closed-3-braid volume
+literature (>= 3 same-sign crossings per syllable). That tells you which
+theorems can apply before more of that literature gets imported.</p>
+<p>RETAINED: Consequence 1 (positivity => outside the A-adequate family) is
+unaffected — it is a statement about positive words and M is positive. The
+v8 = 4*Catalan fix and its tie to the corpus Borromean volume stand.</p>
+<p>2026-08-25T21:0xZ — LINK LEVEL, the question the retraction named.</p>
+<p>Searched the conjugacy class (Markov-I orbit; the closure and hence Vol(K)
+depend only on it) for a representative meeting Ito Thm 2's [beta]_D >= 3.</p>
+<p>CONTROL: 4_1 figure-eight is genuinely hyperbolic (Vol 2.0299, the muon
+carrier) and IS a knot, so Thm 2 applies by hypothesis if the floor condition
+is reachable at all. Result: floor 0 as written, 0 across all 118097
+freely-reduced conjugators of length &#x3C;= 10 in B_3. Positive control
+(Delta^6 s1 s2^-1) reaches 3; raising control (Ito's own pair, searched from
+the low side) goes 0 -> 1. So the null is about the class, not the search.</p>
+<p>READING: the earlier negative was aimed at the wrong target. Ito's threshold
+sits at 18 crossings and small hyperbolic knots live below it -- a statement
+about the THEOREM'S DOMAIN, which is measurable, unlike the retracted claim
+about the framework's capacity.</p>
+<p>ALSO corrects a lead that landed on main as b437d3bb7e: 'small floor is the
+regime where closures tend to be torus or composite'. Ito Prop 4 and Remark 4
+(Menasco-Nakamura) give composite => small floor; that lead uses the converse,
+and 4_1 refutes it. Their primary conclusion is untouched (monotonicity), and
+Prop 4 read forwards supports it. Pointer added to their doc.</p>
+<p>SCOPE (a): a search. Class supremum not computed; no Malyutin bound invoked
+(not in library/, so path 5 cannot support citing it); B_3 rests on Ito's one
+stated example that stabilisation lowers the floor; Borromean row is a LINK,
+excluded by Thm 2's hypothesis.</p>
+<p>Obstruction A unchanged. <a href="https://github.com/litlfred/qou/pull/5782">PR #5782</a> (rebased; the library ingest is gone from it
+-- main landed a better ingest of the same 7 docs).</p>
+<p>2026-08-25T22:12Z — <a href="https://github.com/litlfred/qou/pull/5782">PR #5782</a> MERGED to main (1f68a7c7e8).</p>
+<p>Landed across seven addenda on
+docs/audits/2026-08-25-ito-dehornoy-hyperbolicity-criterion.md:</p>
+<p>A3  link-level search: 4_1, genuinely hyperbolic, floor 0 across 118097
+conjugates in B_3.
+A4  Obstruction A splits. (1) the atom object is NOT A LINK -- H_n(q)
+outside im(rho), 2A+1 averaged letters, measured at 2H/3He/4He; no
+topological quantity applies, about KIND. (2) the knot-dictionary
+carriers ARE links and sit below Ito's reach, about SCALE.
+A5  the conjugacy bound was IN THE CORPUS all along (Ito Prop 2(2), from
+[MN]/[Ma]): search -> PROOF, scope (a) -> (b). My path-5 grep hit only
+INDEX.md, which is one line per document and cannot see a result cited
+INSIDE a held paper.
+A6  'Same Markov class' in per_atom_hyperbolic_volume_witness.py cannot
+hold -- a non-braid has no Markov class. Corrected; no number moved.
+A7  p/n's 'principled-derivation' IS sound (registry T_w sigma-braid word
+via hp_volume_of_link_closure) -- my suspicion failed. But the atlas
+provenance block's 'no entry is maintained by hand' is UNENFORCED:
+both credited producers are deprecated. -> bean <a href="../qou-4b6g/">qou-4b6g</a>.</p>
+<p>Probes: _dehornoy.py, meson_braid_dehornoy_floor_probe (3),
+meson_braid_conjugacy_floor_search_probe (4),
+meson_braid_floor_conjugacy_bound_probe (4),
+atom_word_braid_letter_census_probe (3). All assertions pass.</p>
+<p>STILL OPEN and unchanged by any of it: Obstruction A itself. T(2,n) torus
+closures have Vol = 0. Nothing above touches that.</p>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a>)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>minNegativeCrossings</code>, <code>syllableVolumeWindowMultipliers</code>, <code>negative_crossing_lower_bound</code>, and <code>pion_and_charmonium_syllable_bounds</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_qpj9_negative_syllable_volume_window</code>) in <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a> (<a href="https://github.com/litlfred/qou/commit/38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf"><code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code></a>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8196">#8196</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-25: "audit(<a href="./">qou-qpj9</a>): the closed-3-braid volume tool is in the library, and it bounds the heavy end"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-23 — Worker 20 (<a href="../qou-8fw2/">qou-8fw2</a>) claimed on branch claude/sm8w-eightfold-wire-clasp-lambda-sigma-20261123 (under parent package <a href="../qou-8fw2/">qou-8fw2</a>).</h2>
+<hr>
+<p><strong>Worker 20 () Delivery — 2026-11-23 (, <a href="https://github.com/litlfred/qou/issues/9222">Issue #9222</a>, <a href="https://github.com/litlfred/qou/pull/9223">PR #9223</a>):</strong></p>
+<ul>
+<li>Commits: <a href="https://github.com/litlfred/qou/commit/3c6d1b9dc71"><code>3c6d1b9dc71</code></a> (pre-registration), <a href="https://github.com/litlfred/qou/commit/39a4158b03b"><code>39a4158b03b</code></a> (<code>HyperbolicMesonClaspAndDiquarkSplit.lean</code>, <code>QOU.lean</code> 22-module wiring, Ch. 10 content sync, 80-dps probe), <a href="https://github.com/litlfred/qou/commit/e28c1294e44"><code>e28c1294e44</code></a> (witness stamp <code>allPassed: True</code>, <code>stale: False</code>, <code>q0Anchor: proton</code>).</li>
+<li>Lean 4 (<code>QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean</code>): 0 errors, 0 warnings, 0 placeholders, standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only.</li>
+<li>80-dps Probe &#x26; Witness (<a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/sm8w_eightfold_clasp_diquark_gmo"><code>computations/probes/sm8w_eightfold_clasp_diquark_gmo/</code></a>): passed <code>probe-float64-guard --diff</code>, <code>witness_raw_float64_audit --strict</code>, <code>mpf_context_dps_audit --strict</code>, and <code>lean-orphan-audit --diff</code>.</li>
+<li>Delivered the canonical parameter-free 3-strand gluon-clasp braid <code>beta_clasp(n_1, n_2) = sigma_1^{n_1} sigma_2^{-n_2} sigma_1 sigma_2^{-1} in B_3</code> (<code>tr_{SL_2(Z)} = 2 n_1 n_2 + n_1 + n_2 + 3 in {27,41,55,63,85,115} > 2</code>) separating <code>Dbar^0</code> from <code>K^0</code>. Kept <code>in-progress</code> for downstream <code>J/psi</code> absolute mass/volume closure.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

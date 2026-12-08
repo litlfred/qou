@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/joannopoulos2008/manifest.jsonld",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "joannopoulos2008",
+  "contains": [
+    "library/joannopoulos2008/sections/sec-front-matter",
+    "library/joannopoulos2008/sections/sec-000"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "joannopoulos2008 — 2 sections: Front matter; bibliography.pdf\n\n**joannopoulos2008**\n\n305 pp, 2 sections.\n\n**Outline.** Front matter; bibliography.pdf\n\n**Extracted claims (proposals, not verified).**\n- Proposition: (1998b) and a band gap was measured around a wave- length of 12 µm.\n- Proposition: Lonˇcar.) Further Reading The concept of index-guided modes below the light cone of a slab with two- dimensional periodicity was known as early as Ulrich and Tacke (1973), who\n- Proposition: At the experimental radius R ≈80a, the he11 suppression factor is al- most 10−5, and indeed losses less than 1 dB/m were observed experimentally, representing a suppression of the\n- Proposition: Precisely such a phenomenon was observed experimentally when Mangan et al.\n- Proposition: The bottom panel of ﬁgure 6 shows the predicted transmission spectrum for such a model (Mekis et al., 1996) along with an experimental measurement at microwave frequencies (Lin et\n- Proposition: Experimentally, bistability was observed in a photonic-crystal slab cavity using a narrower bandwidth (Q = 30, 000) with a power threshold of only 40 µW (Notomi et al., 2005).",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "joannopoulos2008",
+    "source_file": "joannopoulos2008.pdf",
+    "source_sha256": "476021bf84579dbc9134af06a78af07f2f5010eec5034c3c1b520ffab3b75f90",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

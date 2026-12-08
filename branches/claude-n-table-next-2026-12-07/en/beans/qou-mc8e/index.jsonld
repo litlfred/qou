@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mc8e",
+  "dcterms:title": "DONE (B2f-core): RegTraceGram.lean — regTraceBilin BilinForm packaging + keystone; Mathlib nondegenerate_iff_det_ne_zero now applies ⟹ semisimple⟸det(Gram)≠0. Remaining: det=[n]_q! needs T_w basis (qou-lrz1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:16:30Z",
+  "dcterms:modified": "2026-08-03T15:15:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mc8e--done-b2f-core-regtracegramlean-regtracebilin-bilin.md"
+  },
+  "dcterms:description": ""
+}

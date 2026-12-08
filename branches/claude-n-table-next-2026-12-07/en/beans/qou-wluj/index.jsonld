@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wluj",
+  "dcterms:title": "T5 brick: assembly — parameter-free target ArchimedeanTauRealization 4 (5/2) (milestone qou-a46k)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T01:41:25Z",
+  "dcterms:modified": "2026-07-19T01:41:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wluj--t5-brick-assembly-parameter-free-target-archimedea.md"
+  },
+  "dcterms:description": ""
+}

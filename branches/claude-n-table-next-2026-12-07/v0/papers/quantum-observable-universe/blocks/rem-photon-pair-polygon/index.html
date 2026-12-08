@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:photon-pair-polygon</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-pair-polygon",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-pair-polygon",
+  "kind": "remark",
+  "title": "The photon-pair vertex as a q-deformed triangle, and the three-particle polytope",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-pair-cubic",
+    "papers/quantum-observable-universe/blocks/def-q-normal",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-reeb-rotation",
+    "papers/quantum-observable-universe/blocks/rem-figure-eight-reeb-rotation-reeb-reading",
+    "papers/quantum-observable-universe/blocks/def-confined-particle"
+  ],
+  "cites": [
+    "references/furey2016"
+  ],
+  "tags": [
+    "photon-pair",
+    "polytope",
+    "reeb-rotation",
+    "furey",
+    "three-particle",
+    "linear-programming"
+  ],
+  "text": "photon-pair-polygon.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-photon-pair-polygon/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:photon-pair-polygon</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-photon-pair-polygon</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:photon-pair-polygon">en/quantum-observable-universe/#rem:photon-pair-polygon</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The photon-pair vertex as a q-deformed triangle, and the three-particle polytope.</strong> <strong>A rotation by nearly a third of a turn.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:photon-pair-cubic">the photon-pair cubic</a>, <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> acts on <code class="language-math math-inline">V_{(2,1)}</code> with eigenvalues <code class="language-math math-inline">e^{\pm i\theta}</code>, where <code class="language-math math-inline">2\cos\theta = -(1+h^2)</code>. These have unit modulus for <code class="language-math math-inline">h^2 &#x3C; 1</code>, that is for <code class="language-math math-inline">\varphi^{-1} &#x3C; q &#x3C; \varphi</code>, the window of <a href="../../../../../en/quantum-observable-universe/#prop:figure-eight-reeb-rotation">the figure-eight rotation</a>, whose operator is <code class="language-math math-inline">V^2</code>. We call <code class="language-math math-inline">\rho(q) = \theta/2\pi</code> the <em>Reeb rotation number</em> of the vertex, following <a href="../../../../../en/quantum-observable-universe/#rem:figure-eight-reeb-rotation-reeb-reading">the q-Reeb reading</a>, and <code class="language-math math-inline">\delta(q) = \theta - 2\pi/3</code> its <em>detuning</em>. Then <code class="language-math math-inline">\rho(1) = 1/3</code> and <code class="language-math math-inline">\rho(\varphi) = 1/2</code>. The points <code class="language-math math-inline">(A_k, B_k, C_k)</code> lie on an ellipse in the plane <code class="language-math math-inline">A + B + C = 1</code>, at angles <code class="language-math math-inline">k\theta</code>. At <code class="language-math math-inline">q = 1</code> they are the three vertices of a triangle, and for <code class="language-math math-inline">q > 1</code> the triangle turns by <code class="language-math math-inline">\delta</code> on each lap.</p>
+<p><strong>Confinement of one particle.</strong> Since <code class="language-math math-inline">\chi_{(3)}(V^k) = 1</code> and <code class="language-math math-inline">\chi_{(2,1)}(V^k) = 2\cos k\theta</code>, the word <code class="language-math math-inline">V^k</code> satisfies the reading-3 test on <code class="language-math math-inline">H_3</code> exactly when <code class="language-math math-inline">\cos k\theta \geq 0</code>. As <code class="language-math math-inline">q</code> varies, this condition changes only at the roots of <code class="language-math math-inline">T_k\!\left(-\tfrac{1+h^2}{2}\right)</code>, a finite list for each <code class="language-math math-inline">k</code>. The parameter <code class="language-math math-inline">q</code> therefore decides which constraints of the confinement ILP can be met, and it does so only through <code class="language-math math-inline">\rho(q)</code>. The powers <code class="language-math math-inline">k = 3j</code> stay confined while <code class="language-math math-inline">3j\,|\delta| \leq \pi/2</code>.</p>
+<p><strong>Parallel with Furey's ideal.</strong> In the minimal left ideal of <code class="language-math math-inline">\mathbb{C}\otimes\mathbb{O}</code> <span class="cite" data-keys="furey2016">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/furey2016/">Furey 2016</a>]</span>, the colour singlets sit at occupation <code class="language-math math-inline">0</code> and <code class="language-math math-inline">3</code>, and the two triplets are exchanged by <code class="language-math math-inline">i \mapsto -i</code>. Here the eigenvalue <code class="language-math math-inline">1</code> (the one-dimensional blocks) plays the singlets, and the conjugate pair <code class="language-math math-inline">e^{\pm i\theta}</code> plays <code class="language-math math-inline">\mathbf{3}</code> and <code class="language-math math-inline">\bar{\mathbf{3}}</code>. Confinement at <code class="language-math math-inline">k \equiv 0 \bmod 3</code> is the analogue of triality zero. The parallel is structural only; no map between the two algebras is claimed.</p>
+<p><strong>Three particles: a product of polygons.</strong> With a fixed bond word <code class="language-math math-inline">B</code>, item 3 of <a href="../../../../../en/quantum-observable-universe/#prop:photon-pair-cubic">the cubic</a> places the state <code class="language-math math-inline">(k_0, k_1, k_2; B)</code> at the point <code class="language-math math-inline">a(k_0) \otimes a(k_1) \otimes a(k_2)</code>, with <code class="language-math math-inline">a(k) = (A_k, B_k, C_k)</code>. These points span a <code class="language-math math-inline">26</code>-dimensional affine polytope, the tensor product of three polygons. The linear relaxation of the confinement ILP is a linear programme over this polytope, and the matrix (reading-2) relaxation is a semidefinite programme whose data span at most <code class="language-math math-inline">27</code> dimensions per bond word. For the open three-particle chain with bond powers <code class="language-math math-inline">m_0, m_1 \in \{1,2,3\}</code> that is <code class="language-math math-inline">243</code> dimensions, against <code class="language-math math-inline">2494</code> for the full block-symmetric space. For <code class="language-math math-inline">N</code> particles the polytope is the product of <code class="language-math math-inline">N</code> polygons; a tetrahedral bonding of four particles changes only <code class="language-math math-inline">B</code>.</p>
+<p><strong>The q-normal.</strong> <a href="../../../../../en/quantum-observable-universe/#def:q-normal">The q-normal</a> <code class="language-math math-inline">N(V)</code> is perpendicular to <code class="language-math math-inline">v</code> in every symmetric form that <code class="language-math math-inline">V</code> preserves, for every <code class="language-math math-inline">q</code>. In the standard form of Hoefsmit's orthogonal basis it is not: the angle between <code class="language-math math-inline">e_1</code> and <code class="language-math math-inline">N(V)e_1</code> has cosine</p>
+<pre><code class="language-math math-display">  \frac{(q^2-1)(q^2-q+1)\sqrt{q^2+q+1}}{\sqrt{(q^2-q+1)(q^6+2q^4-2q^2+1)}\,\sqrt{q^2+1}},</code></pre>
+<p>which vanishes only at <code class="language-math math-inline">q = 1</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/photon-pair-polygon.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/photon-pair-polygon.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:photon-pair-polygon</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The photon-pair vertex as a q-deformed triangle, and the three-particle polytope</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-photon-pair-cubic</li><li>papers/quantum-observable-universe/blocks/def-q-normal</li><li>papers/quantum-observable-universe/blocks/prop-figure-eight-reeb-rotation</li><li>papers/quantum-observable-universe/blocks/rem-figure-eight-reeb-rotation-reeb-reading</li><li>papers/quantum-observable-universe/blocks/def-confined-particle</li></ul></dd>
+<dt>cites</dt><dd>references/furey2016</dd>
+<dt>tags</dt><dd><ul><li>photon-pair</li><li>polytope</li><li>reeb-rotation</li><li>furey</li><li>three-particle</li><li>linear-programming</li></ul></dd>
+<dt>text</dt><dd>photon-pair-polygon.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

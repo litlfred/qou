@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alg:tetrahedral-simplicial-nuclear-binding</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding",
+  "@type": [
+    "folio-assistant-core:Algorithm",
+    "doco:Section"
+  ],
+  "label": "alg:tetrahedral-simplicial-nuclear-binding",
+  "kind": "algorithm",
+  "title": "Three-Dimensional $\\Lambda_{\\mathrm{FCC}}$ $q$-Tetrahedral Simplicial Binding and Composite Rest-Mass Evaluation ($\\mathcal{L}_2$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation",
+    "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge",
+    "papers/quantum-observable-universe/blocks/def-recursive-atom-knot-atlas",
+    "papers/quantum-observable-universe/blocks/alg-confinement-tower-chamber-gs",
+    "papers/quantum-observable-universe/blocks/alg-aether-period-mass-resolvent"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/kenyon2002",
+    "references/turaev-viro1992",
+    "references/codata2022",
+    "references/ame2020"
+  ],
+  "tags": [
+    "mba",
+    "nuclear-binding",
+    "simplicial-complex",
+    "fcc-lattice",
+    "turaev-viro",
+    "wigner-su4"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation",
+  "text": "tetrahedral-simplicial-nuclear-binding.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>alg:tetrahedral-simplicial-nuclear-binding</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#alg:tetrahedral-simplicial-nuclear-binding">en/quantum-observable-universe/#alg:tetrahedral-simplicial-nuclear-binding</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Algorithm</span> <strong>Three-Dimensional <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> <code class="language-math math-inline">q</code>-Tetrahedral Simplicial Binding and Composite Rest-Mass Evaluation (<code class="language-math math-inline">\mathcal{L}_2</code>).</strong> <strong>Prior-art reduction.</strong> Spin--isospin quartet pairing on <code class="language-math math-inline">(\mathbb{Z}/2\mathbb{Z})^2</code> cosets follows <strong>Eugene Paul Wigner</strong> <span class="cite" data-keys="wigner1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wigner1937/">Wigner 1937</a>]</span>; critical dimer and Laplacian determinant weights on isoradial and simplicial complexes follow <strong>Richard Kenyon</strong> <span class="cite" data-keys="kenyon2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kenyon2002/">Kenyon 2002</a>]</span>; quantum <code class="language-math math-inline">6j</code>-symbol state-sum gluing across shared two-simplices and two-vertex hinges follows <strong>Vladimir G. Turaev</strong> and <strong>Oleg Ya. Viro</strong> <span class="cite" data-keys="turaev-viro1992">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/turaev-viro1992/">Turaev and Viro 1992</a>]</span>; and metrological reference masses follow CODATA-2022 (<strong>Peter J. Mohr</strong>, <strong>David B. Newell</strong>, <strong>Barry N. Taylor</strong>, and <strong>Eite Tiesinga</strong> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>) and AME2020 (<strong>W. J. Huang</strong>, <strong>Meng Wang</strong>, <strong>F. G. Kondev</strong>, <strong>Georges Audi</strong>, and <strong>Sarah Naimi</strong> <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>) (<a href="../../../../../en/quantum-observable-universe/#prop:tetrahedral-simplicial-network-saturation">Simplicial saturation</a>, <a href="../../../../../en/quantum-observable-universe/#prop:spectral-loop-current-scale-bridge">Spectral loop-current scale bridge</a>, <a href="../../../../../en/quantum-observable-universe/#def:recursive-atom-knot-atlas">Recursive atom-knot atlas</a>).</p>
+<ul>
+<li><strong>Input:</strong> Proton and neutron counts <code class="language-math math-inline">(Z, N)</code> with <code class="language-math math-inline">A = Z + N \ge 2</code>, together with the electron mass <code class="language-math math-inline">m_e</code>, the proton-anchored deformation parameter <code class="language-math math-inline">q_0^{(p)} > 1</code> (<code class="language-math math-inline">\hbar_{q_0} = 1 - (q_0^{(p)})^{-1}</code>, <code class="language-math math-inline">h = q_0^{(p)} - (q_0^{(p)})^{-1}</code>), and the canonical nucleon rest masses <code class="language-math math-inline">(m_{\mathfrak{p}}, m_{\mathfrak{n}})</code> produced by <a href="../../../../../en/quantum-observable-universe/#alg:aether-period-mass-resolvent">the <code class="language-math math-inline">\mathcal{L}_1</code> period resolvent</a> under the <a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">three-calibration discipline</a>.</li>
+<li><strong>Output:</strong> Simplicial cell counts <code class="language-math math-inline">(E, F, T, H, \beta_1)</code> on the <code class="language-math math-inline">A</code>-site face-centered cubic complex <code class="language-math math-inline">\mathcal{K}_A \subset \Lambda_{\mathrm{FCC}}</code>, conditional binding energy <code class="language-math math-inline">B_{3\mathrm{D}}(Z, N)</code> in <code class="language-math math-inline">\mathrm{MeV}</code> (with no fitted parameter, conditional on the three-strand vertex port cap and linear spectral measure below, and on two named choices: the lattice and its radial order, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n48">N48</a>, and nearest-neighbour edges only, the contact locality of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n49">N49</a>), equatorial belt closure shift <code class="language-math math-inline">\Delta B_{\mathrm{belt}}(Z, N)</code>, and composite nuclear rest mass <code class="language-math math-inline">M(Z, N) = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} - B_{3\mathrm{D}}(Z, N)</code>.</li>
+<li><strong>QOU delta (<code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> <code class="language-math math-inline">q</code>-tetrahedral Stokes--Turaev--Viro assembly and equatorial belt lock):</strong> Order the even-sum lattice <code class="language-math math-inline">\Lambda_{\mathrm{FCC}} = \{(x_1, x_2, x_3) \in \mathbb{Z}^3 : x_1 + x_2 + x_3 \equiv 0 \pmod 2\}</code> radially around <code class="language-math math-inline">(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})</code> with core-coordination tie-breaking, assign the first <code class="language-math math-inline">A</code> vertices to <code class="language-math math-inline">(\mathbb{Z}/2\mathbb{Z})^2</code> spin--isospin cosets, and extract nearest-neighbor edges <code class="language-math math-inline">E</code> (<code class="language-math math-inline">\|\Delta x\|_2^2 = 2</code>), triangular <code class="language-math math-inline">2</code>-facets <code class="language-math math-inline">F</code>, unit-cube <code class="language-math math-inline">q</code>-tetrahedra <code class="language-math math-inline">T</code>, and two-tetrahedron hinges <code class="language-math math-inline">H</code>. Each vertex <code class="language-math math-inline">v</code> carries the conditional three-strand port-sharing capacity <code class="language-math math-inline">\operatorname{cap}(v) = \min(1, 3/\deg(v))</code>, inducing geometric-mean cell capacities <code class="language-math math-inline">c_e, c_f, c_t, c_h</code> on edges, mixed-species triangles, <code class="language-math math-inline">(2\mathfrak{p}, 2\mathfrak{n})</code> quartet tetrahedra, and adjacent quartet hinges. Combining the six-strand quantum-<code class="language-math math-inline">6j</code> slot-<code class="language-math math-inline">1</code> Markov pair invariant <code class="language-math math-inline">B_1^{\mathrm{Markov}}(K_2; q_0^{(p)})</code> with the conditional linear spectral-current multiplier <code class="language-math math-inline">q_0^{(p)} \mathcal{M}_1((q_0^{(p)})^{-1}) = (1 + q_0^{(p)})/\hbar_{q_0}^3</code> fixes the pair bond, Kenyon cell factor, and Turaev--Viro hinge weight:</li>
+</ul>
+<pre><code class="language-math math-display">  b_{\mathrm{pair}} \;=\; m_e\,q_0^{(p)}\,\mathcal{M}_1\!\bigl((q_0^{(p)})^{-1}\bigr)\,B_1^{\mathrm{Markov}}(K_2; q_0^{(p)}),
+  \qquad
+  \rho \;=\; \sqrt{\frac{[2]_{q_0^{(p)}}[3]_{q_0^{(p)}}}{[4]_{q_0^{(p)}}}},
+  \qquad
+  \eta_{\mathrm{TV}} \;=\; \frac{[2]_{q_0^{(p)}}^2}{[3]_{q_0^{(p)}}^2[4]_{q_0^{(p)}}},</code></pre>
+<p>with like-nucleon edge ratio <code class="language-math math-inline">w_{\mathrm{like}}/w_{pn}</code> fixed by the six-strand weight-state projection. Summing <code class="language-math math-inline">B_{\mathrm{strong}}(Z, N) = \sum_{e \in E} c_e b_e + b_{\mathrm{pair}}\rho \sum_{f \in F_{\mathrm{mix}}} c_f + b_{\mathrm{pair}}\rho^2 \sum_{t \in T_{2,2}} c_t + b_{\mathrm{pair}}\rho^2\eta_{\mathrm{TV}} \sum_{h \in H_{2,2}} c_h</code> and subtracting three-dimensional inverse-distance proton-pair electrostatic repulsion <code class="language-math math-inline">E_{\mathrm{Coul}}(Z, N) = \varepsilon_{\mathrm{C}}(q_0^{(p)}) \sum_{i &#x3C; j \in \mathcal{P}} \sqrt{2}/\|x_i - x_j\|_2</code> (with <code class="language-math math-inline">0s</code> Hahn--Exton <code class="language-math math-inline">q</code>-Hankel Jackson-lattice shape factor <code class="language-math math-inline">f_s(q_0^{(p)})</code> and Casimir scale <code class="language-math math-inline">D_{\mathrm{cas}} = (q_0^{(p)})^4 + (q_0^{(p)})^{-4} - (q_0^{(p)})^2 - (q_0^{(p)})^{-2}</code>) yields <code class="language-math math-inline">B_{3\mathrm{D}}(Z, N)</code>, while above the Borromean threshold <code class="language-math math-inline">N_{\mathrm{osc}}(N_{\mathrm{osc}} + 1) > |S_3| = 6</code> closed equatorial hoops of <code class="language-math math-inline">m_K = 2(K + 1)</code> tetrahedra generate cumulative shell closures <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> (<a href="../../../../../en/quantum-observable-universe/#alg:confinement-tower-chamber-gs">Five-layer confinement promotion</a>).</p>
+<ul>
+<li><strong>Complexity and precision:</strong> <code class="language-math math-inline">\mathcal{O}(A^2)</code> exact lattice-distance precomputation per mass number <code class="language-math math-inline">A</code> and <code class="language-math math-inline">\mathcal{O}(|E(\mathcal{K}_A)| + |F(\mathcal{K}_A)|)</code> simplicial accumulation per isobar <code class="language-math math-inline">(Z, A - Z)</code> (<code class="language-math math-inline">\deg(v) \le 12</code>, so <code class="language-math math-inline">|E|, |F|, |T|, |H| = \mathcal{O}(A)</code>), evaluated in arbitrary-precision arithmetic at <code class="language-math math-inline">85</code> working decimal digits with zero IEEE-754 binary64 intermediates.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-algorithm" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Algorithm</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>alg:tetrahedral-simplicial-nuclear-binding</dd>
+<dt>kind</dt><dd>algorithm</dd>
+<dt>title</dt><dd>Three-Dimensional $\Lambda_{\mathrm{FCC}}$ $q$-Tetrahedral Simplicial Binding and Composite Rest-Mass Evaluation ($\mathcal{L}_2$)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-three-calibration-discipline</li><li>papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation</li><li>papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge</li><li>papers/quantum-observable-universe/blocks/def-recursive-atom-knot-atlas</li><li>papers/quantum-observable-universe/blocks/alg-confinement-tower-chamber-gs</li><li>papers/quantum-observable-universe/blocks/alg-aether-period-mass-resolvent</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/wigner1937</li><li>references/kenyon2002</li><li>references/turaev-viro1992</li><li>references/codata2022</li><li>references/ame2020</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mba</li><li>nuclear-binding</li><li>simplicial-complex</li><li>fcc-lattice</li><li>turaev-viro</li><li>wigner-su4</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation</dd>
+<dt>text</dt><dd>tetrahedral-simplicial-nuclear-binding.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raw-float64 drain: two float() casts on full-precision inputs — q0_proton in bn_minus_bp_brane_tower_parity_probe (~44 digits lost) and CAL-1 m_e + AME_B in atom_vhyp_bar_trace_test (~2e-17, in the arithmetic not just the witness) (qou-epxx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-epxx",
+  "dcterms:title": "raw-float64 drain: two float() casts on full-precision inputs — q0_proton in bn_minus_bp_brane_tower_parity_probe (~44 digits lost) and CAL-1 m_e + AME_B in atom_vhyp_bar_trace_test (~2e-17, in the arithmetic not just the witness)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T14:28:50Z",
+  "dcterms:modified": "2026-11-27T14:18:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-epxx--raw-float64-drain-two-float-casts-on-full-precisio.md"
+  },
+  "dcterms:description": "Picked up 2026-09-26 as exemption-covered drain work while PR #7457 waits on\nmerge permission. Capped at the idle policy's budget rather than opened as a\ncampaign: the drain queue is **975 witnesses / 25,396 fields** live (see §0).\n\n## 0. Quote the AUDIT, not the baseline file — they disagree by design\n\n`raw-float64-baseline.json` lists **1003 files / 30,985 fields**; the live\naudit reports **975 / 25,396**. Both are right about different questions: the\naudit splits out three declared carve-outs the baseline file does not —\n`deprecated-f64` (**91,732** fields in 6 witnesses), `f64-integrator` (65 in 3),\nand `runtime-duration` (125 in 62, a reclassification not a drain). I quoted the\nbaseline number first and corrected it; do not repeat that.\n\n## 1. The ratchet counts NON-INTEGRAL floats only — confirmed independently\n\nEight 1-field baseline entries were scanned. Each carries 1-4 raw floats but\nexactly **one non-integral** float, matching its baseline count of 1 every time.\nSo `1.0` / `0.0` / `10.0` are invisible to the ratchet by design.\n\nThat corroborates, from the other direction, the `braid_encoding_audit` finding\nrecorded on `qou-ejfy`: its 6 warned `word_cd` floats are `1.0`/`0.0`, which is\nwhy the producer's guard warns while the ratchet reports the file clean. **Two\ncorrect tools, different rules — not a contradiction.**\n\nIt also means a whole class in the queue is NOT drainable-by-precision: of the\neight, five were authored 4-sig-fig literals (`expected = 17.4`, `120.6`,\n`0.7587`, `tolerance = 10.0`). An `mpf` cast on those buys nothing; they are a\nserialization-style question, not a precision one. Do not spend drain budget\non them.\n\n## 2. FIX A — `computations/probes/bn_minus_bp_brane_tower_parity_probe.py`\n\nLine 252 passed `float(qp)` into `_emit_witness`, which wrote it verbatim to\n`substrate.q0_proton`. `qp = mpf(str(q_at()))` under `set_compute_dps()`, so it\ncarries the full 60-digit proton pin and the cast kept 16:\n\n    stored   1.1099785827513808\n    true     1.10997858275138080759166909561076887987449912187357873607281\n\n**~44 digits, and this one is exemption 1 proper.** Fixed by carrying the mpf\nand serializing once with `_precision.fmt` at the emit site.\n\n### The trap that nearly went the wrong way, recorded because it is general\n\nThe obvious repair — wrap the existing float in `fmt()` — is **worse than the\ndefect**:\n\n    fmt(float(qp))  = 1.10997858275138083783417641825508326292037963867187500000000\n    fmt(qp)         = 1.10997858275138080759166909561076887987449912187357873607281\n                                   ^ diverge at the 17th significant digit\n\nIt pads a binary64 value to 60 digits, manufacturing **44 wrong ones**, i.e. it\ndrains the raw-float64 ratchet straight into the float64-PADDING ratchet\n(`qou-3jwy`). Carry the mpf to the emit site; never `fmt()` a float.\n\nI also reached the opposite wrong conclusion first, and the cause is worth\nknowing: measuring `q_at()` in a bare harness **without `set_compute_dps()`**\nreturns ~15 digits, which reads as \"the cast loses nothing, and fmt would pad\".\nBoth halves of that are artifacts of the harness. **Measure a producer's\nconstants under the producer's own precision setup.**\n\n## 3. FIX B — `computations/atom_vhyp_bar_trace_test.py`\n\nLines 51 and 54 cast three `codata_constants` mpf values to float:\n\n    M_E  = float(_M_E)                                   # CAL-1\n    AME_B = {... float(AME_B_DEUTERON_MEV_VALIDATION) ...}\n\nBoth feed the arithmetic at lines ~87-88 (`B / (M_E * BP)`), so these are\ncomputations in binary64, not displays — AGENTS.md permits `float(x)` only\ninside an f-string. Fixed by dropping all three casts; `B_AME_MeV` now\nserializes via `mp.nstr(B, 18)` like its sibling fields.\n\n### I claimed this loses nothing, and that was WRONG — the test was wrong\n\nI first compared `str(v)` against `repr(float(v))`. Both render `2.2245662`, so\nthe DECIMAL RENDERINGS agree and it reads as an exact round-trip. Comparing the\n**values** — `mpf(str(v)) == mpf(float(v))` — is False for all three:\n\n    M_E_MEV (CAL-1)   rel err 1.74e-17\n    AME_B_DEUTERON    rel err 2.78e-17\n    AME_B_TRITIUM     rel err 2.53e-17\n\n**Scope it honestly:** ~2e-17 is *below* the L1 1 ppQ (1e-15) target, so this is\nnot claimed to threaten L1. It is a float64 path in a computation, which the\nrule forbids outright, and `M_E` is CAL-1 — the constant that fixes the MeV\nunit. That is reason enough not to round it on the way in; it is not a dramatic\nnumber and should not be reported as one.\n\n## 4. 🛑 NEITHER WITNESS IS REGENERATED, and for FIX B the reason is a finding\n\nRe-running `atom_vhyp_bar_trace_test` moved `tr_M_q0` **1.33178248330425462 →\n1.45469928113235984 — 9.2 %**. My change cannot do that: `tr_M(Z, N, q)` reads\nneither `M_E` nor `AME_B`.\n\n**Verified by reverting my source change and re-running `main` unmodified: it\nproduces 1.45469928113235984, byte-identical to the fixed version.** So the 9.2 %\nis entirely pre-existing **import-cone drift** and the committed witness is\nstale — the producer's own source is not what moved.\n\nThe committed witness is dated **2026-06-22**, the same date as\n`derive-binding-bond-type`'s, whose 4x drift I recorded this morning on\n`qou-7xa5` — also cone drift, also invisible to a `git diff <producer>`. **Two\nwitnesses, same date, same class**, which suggests a cone-wide event in that\nwindow rather than two coincidences. Not chased here; worth a scoped look.\n\nIts internal cross-check was already failing before any of this: the hardcoded\ncatalogue `TRM_Q0_WITNESS[\"deuteron\"] = 1.3317821792991125...` disagrees with\neven the *committed* `1.33178248330425462` at the 7th digit.\n\nSo: **source fixes only, no witness commits.** Regenerating a derived artifact\nthat belongs to someone else's arc is not covered by either ASK-THE-OWNER\nexemption, and committing this one would publish a 9.2 % move I did not cause\nand cannot explain. The consequence is that the ratchet count does **not** drop\ntoday — the float64 path is removed for whoever regenerates next, for a reason\nof their own.\n\n## 5. What is NOT claimed\n\n- The drain queue is not measurably smaller. Two producers can no longer emit\n  float64; no witness was re-emitted.\n- The 9.2 % drift is *observed*, not diagnosed. I did not identify the cone\n  module responsible, and this bean does not assert one.\n- `qou-xwjs` (the qns probes) is a different file set and is untouched.\n\n\n---\n\n## 6. Gate-family triage (measuring only — no sweep started)\n\n`scripts/precision-gates.sh` on `main`, full family, ~3 min: **10 RED**. None is\nmine. Sized so the sweep-vs-tranche question is answerable rather than guessed:\n\n| gate | scope | shape |\n|---|---|---|\n| module-const precision | **LOSSY 1** (+41 padding-risk, 21 files) | one line |\n| mixed mpf/f64 -> serializer | 7 candidates, baseline 3, **4 over** | small |\n| q0-value drift | 207 stale under a 329 baseline, **NEW 5** | small |\n| never-raises-dps | 9 producers / 31 constructions | small |\n| import-time dps | **8 proven lossy** (+26 not provably so), 21 files | small tranche |\n| q0-anchor flip | ~24 `*_NO_REASON` of 1495 OK | annotation |\n| float64-padding | 75 occurrences, 29 values, 8 live files | medium |\n| q0-anchor refill | **drained 204** / NEW 188 | mixed — the 204 only need the baseline re-banked |\n| reference-literal | 113 TRUNCATED + **90 DIVERGENT** (\"agrees then DISAGREES — WRONG, not short\") across 100+ files | sweep |\n| witness-value copy | 222 NARROW in 148 files | sweep |\n\nSo roughly **5 small / 2 medium-mixed / 2 genuine sweeps**. The two sweeps are\nwhat ASK-THE-OWNER gates; the small ones are individually exemption-1 shaped.\nNothing here is claimed to be a defect until its own file is read — this is a\nsizing pass.\n\n## 7. 🛑 `rev_e_infinity_g1_bottom_edge_cap_probe` — fix IDENTIFIED, NOT VERIFIED\n\nThe module-const LOSSY row is `deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py:168`:\n\n    RECORDED_DIFF = mp.mpf(\"0.0198162676389039602300948111946348416306\")\n\na 40-digit literal, and the file **never imports or calls `set_compute_dps` at\nall** — so it builds its constants, and runs its whole comparison, at mpmath's\ndefault `mp.dps = 15`. Measured:\n\n    literal          0.0198162676389039602300948111946348416306\n    built at dps=15  0.0198162676389039595081786870878204354085...\n                                      ^ diverges at the 18th significant digit\n    rel err 3.64e-17\n\nReal, and **below the L1 1 ppQ (1e-15) target** — not a claim that L1 was\nthreatened.\n\n**Blast radius is zero external consumers**: the only two references to this\nprobe in the repo are the file itself and its own witness. That makes it the\ncleanest exemption-1 target in the family (\"raising `mp.dps` where it was\nsilently truncating\" is the directive's own wording).\n\n**But the fix is NOT in the branch, because I could not verify it.** Adding\n`set_compute_dps()` at module scope moves the probe from 15 dps to 70 — a real\nbehavioural change to every number it computes, not a serialization tweak. The\nrun to see that movement **did not complete**: killed silently after ~19 min\nwith the log frozen at 7 lines (last line `G1a/G1b/G1c vary the bottom row\ncap`), no witness written (mtime unchanged at 2026-09-19). Per the long-compute\ndiscipline a silent stop is treated as a crash, not a success, so the edit was\nreverted rather than committed unverified.\n\n**Next agent:** the diagnosis and the measurement above stand; what is missing\nis one completed run. Launch with `-u` and a teed log, budget well over 20 min,\nand expect the witness's numbers to move — that movement is the intended effect\nand is explainable (15 -> 70 dps), unlike the three cone-drift cases in §4.\nNote the witness is hand-rolled (no `WitnessBuilder`, so no `scriptHash` /\n`engine` / `durationMs`), so staleness detection does not cover it.\n\n## 8. Branch relocated by the `.beans/` -> `beans/defs/` move\n\n`main` `58a1f3231c` (bean `qou-utbr`) moved the bean store, which turned this\nbranch's bean ADD into a `CONFLICT (file location)` against the renamed\ndirectory — structural, not textual. Rebased onto `6957def215` and resolved by\naccepting git's own rename detection into `beans/defs/`; `beans/beans.json`\ndeclares DIRECTORIES rather than individual beans, so no index row was needed.\nVerified afterwards: no file left under the old `.beans/` path, both source\nfixes intact, `merge-tree` exit 0.\n\n\n---\n\n## 9. `mixed mpf/f64 -> serializer` is RED on FOUR FALSE POSITIVES — verdicted 7/7\n\nTook the smallest gate tranche from §6 and verdicted every candidate. The gate\nreports **7 candidates / baseline 3 / 4 OVER**, and the audit itself says these\nare \"CANDIDATES for an agent verdict, not proved defects\". Result: **3 real, 4\nfalse**, and the 3 real ones ARE the baseline.\n\n### The 4 false positives\n\n| site | why it is not a defect |\n|---|---|\n| `binding_rotation_phase_lead.py:196` and `:197` | `rs = [rho[i] …]` are **mpf**, so `max(rs)/min(rs)` stays mpf and `fmt(spread)` is correct. The audit cannot see that max/min over mpf is mpf. |\n| `borromean-axial-coupling.py:384` | `_gap_rec = getattr(lp, \"gap_recomputed_str\", None)` — the `_str` suffix is real (`he3_pairknot_composite_lp_probe.py:258` groups it with `residual_primal_str` / `residual_dual_str`, the string serializations of LP duals), so `mpf(_gap_rec)` is `mpf(str)`, exact. An untyped `getattr()` is being read as float64. |\n| `probes/nucleon_h3_marshalling_divergence_probe.py:242` | the named taint source is `mp.fsum(...)`, which returns **mpf**, over terms that are `mp.mpf(str(...))`. |\n\n**The `binding_rotation_phase_lead` pair is the one to notice: the audit is\nre-flagging an ALREADY-DRAINED site.** Lines 181-185 of that file carry a\ncomment recording its own prior fix — *\"NO `float()` HERE. `rho[i]` is an mpf;\n`float(rho[i])` truncated every spread below to binary64…\"*. A detector that\nre-flags the fix it prompted is worse than one that misses: it spends the next\nagent's budget re-deriving a settled verdict.\n\n### The 3 real ones are the baseline, and they are BLOCKED — do not \"fix\" them\n\n`qbeta/qbeta_habiro_taylor_investigation.py:235-237`. Real, and worse than a\nplain cast:\n\n    tr_p_num = float(sp.N(tr_p_sym.subs(q, sp.Float(str(q0_num), 50)), 30))\n    \"tr_M_proton_at_q0\": mp.nstr(tr_p_num, 18)\n    delta_tr_num = tr_n_num - tr_p_num\n\nsympy computes at 30 digits, `float()` keeps ~16, the witness then asks for\n**18** — and the extra digits are WRONG, not merely absent. Demonstrated on a\nstand-in: `nstr(float, 18)` gives `1.33178217929911247` against the true\n`1.33178217929911251`. Plus `delta_tr_num` is a float64 subtraction of two\nnearby values.\n\n**They are already known and deliberately parked.** The baseline's own\n`_comment`: *\"Drained 28 -> 3 under bean `qou-65qv`. The residual 3 are all in\n`qbeta_habiro_taylor_investigation.py` and are BLOCKED, not unexamined: the\nfloat() fix there is correct and written, but re-running that producer\nregenerates its witness from convention C to convention D, which belongs to bean\n`qou-cds1`.\"* So my independent verdicts match the recorded ones exactly — which\nis the useful part of having done them blind.\n\n### Consequence\n\n**The gate's RED is entirely false positives.** The 3 genuine defects sit AT the\nbaseline (so they do not trip `--strict`); the 4 that trip it are all\nmisreadings. A blocking gate red on 4-for-4 false positives trains agents to\ndiscount it, which is how a real regression gets waved through.\n\n### One attempted fix, and it FAILED — recorded so it is not re-tried\n\n`y_lambda_wenzl_bridge_numeric` had no return annotation, and the audit's\nregistry is built from `-> mpf` / `-> float` annotations, so `y[λ]` read as\nunknown-typed. Annotating it `-> mp.mpf` (runtime-verified, committed, correct\non its own merits) **did not clear the `nucleon_h3_marshalling` flag**: measured\nbefore and after, registry 792 -> 793, candidates stayed 7, taint still\nattributed to `mp.fsum(` on L232.\n\nSo the cause is NOT the missing annotation. What is established is narrower and\nsharper: **the flag contradicts the audit's own spec**, whose line 49 classifies\n`mp.*(...)` as MPF. The mechanism is NOT established — a list-comprehension\nargument and a multi-line call shape are both consistent with what was observed,\nand neither was tested. The docstring on the annotated function now warns the\nnext agent off this route.\n\n**Not fixed here, and the reason is the ASK-THE-OWNER gate**: narrowing the\ndetector changes what a blocking gate reports corpus-wide, which is the\n\"changes numbers everyone quotes\" class rather than either exemption. Framed\nfor a decision instead.\n\n\n---\n\n## 10. 🛑 THE g1 RUN COMPLETED AND MY PREDICTION WAS WRONG\n\nThe run finished: **exit 0, 7/7 checks pass**, ~381 s, witness written. The\nprobe's own mathematical verdict is unchanged — *\"G1 is STILL OPEN\"*.\n\n**§7 and commit `8f2ba091b2` both predicted the witness would move**, on the\nreasoning that \"raising dps moves the probe from 15 to 70, which changes every\nnumber it computes\". **That is false.** Measured field-by-field against `HEAD`\nwith the ephemeral keys masked:\n\n    NON-ephemeral fields that moved: 0\n\nThe entire diff is **five lines**: `computedAt` plus four wall-clock `seconds`\n(452→381, 9→8, 28→24, 82→68). Not one numeric result changed.\n\n**Why, and it is the interesting part.** This probe computes on **exact integers\nat scale 1e-40** — its comparison is over integer row-profiles like\n`[1,1,2,2,2,2,1,1]`, so mpmath's working precision never entered the results at\nall. `RECORDED_DIFF` feeds only an internal boolean (`recorded_s_equal`), and a\nboolean does not flip at 1e-17. Corroborating this from the committed artifact\nrather than from my reasoning: `diff_at_break` already carried the full 40 digits\n**before** the fix, as an unchanged context line in the diff.\n\nSo the truncation at construction was real (3.64e-17, measured in §7) and its\neffect on published output is **nil, verified**. That is the best outcome a\nprecision fix can have — it means nothing downstream was silently leaning on the\ntruncation — but it is NOT what I said would happen, and the claim is withdrawn.\n\n**Contaminated by that wrong prediction, now corrected:** §7 of this bean, and\ncommit `8f2ba091b2`'s message. The commit stands (the source fix is right); its\nforecast does not.\n\n**The gate row is CLOSED.** `module_const_precision_audit.py` now reports\n`LOSSY: 0` (was 1), across 20 files (was 21). `PADDING_RISK` is unchanged at 41.\n\n**The witness is NOT committed.** The diff is provenance and timing only, which\nis exactly the churn `qou-v0t8` says not to commit — the same disposition as\n`braid_encoding_audit` in §\"merge-time verification\". Reverted; tree clean.\n\n## 11. STANDING DOWN from the `never-raises-dps` tranche — it is someone's arc\n\nScoped it as the natural sibling of §10 (same exemption-1 shape) and **did not\ntake it.** The gate is red on **4 NEW producers**, with `REGRESSED 0` and\n**42 files / +175 constructions already drained** — i.e. it is being actively and\nsuccessfully worked.\n\n- **`qou-fl9i` is `in-progress`**: *\"Raise 838 sub-canonical `mp.dps` sites to\n  `set_compute_dps()`\"*. That is this drain.\n- `qou-yh08` (`todo`): *\"952 sites set precision below OUTPUT_DPS=60\"*.\n- **3 of the 4 NEW files are already claimed** — `saddle_offset_zero_location_probe`\n  and `rho_binding_constancy_probe` by `qou-hgm6` (*\"three q0-stale probes compute\n  in float64 end-to-end — the literal cannot be drained without fixing that\n  first\"*), the latter also by `qou-840k`. Only\n  `flavor_split_pair_product_half_ceiling_probe` is unclaimed.\n\nAGENTS.md is explicit that mechanical work has ONE owner and must not be\noverlapped; the research-overlap relaxation covers open-outcome questions, which\nthis is not. Left alone.\n\n**Checked that §2/§3/§10 did not already overlap it**, since those are the same\nclass: none of `bn_minus_bp_brane_tower_parity`, `atom_vhyp_bar_trace_test`,\n`y_lambda_wenzl_bridge` or `rev_e_infinity_g1` is named in `qou-fl9i` or\n`qou-yh08`. The g1 site came from the **module-const** gate's LOSSY row, a\ndifferent gate from the never-raises-dps one.\n\n\n---\n\n## 12. MERGED — PR #7457, merge sha `be07fbd97f`, 8/8 replayed\n\nOwner gave explicit merge permission; `/prepare-merge-auto` run in full. Rebased\nonto `origin/main` @ `19387e8707` (9 commits on) and re-verified there:\n`module_const_precision` **LOSSY 0**, raw-float64 ratchet NEW 0 / REGRESSED 0\nexit 0, `atom_vhyp` exit 0, all four source fixes intact, tree clean.\n`verify-merge-replay.py`: **8 branch commits, 8 replayed, 0 MISSING.**\n\nThe two long producers were not re-run, and that was measured rather than\nwaved at: **main's 9 commits touched zero `computations/*.py`**, so neither\nimport cone moved and the pre-rebase runs (422 s and 381 s / 7-of-7) carry.\n\n## 13. 🛑 RETRACTED: the \"2026-06-22 cone-wide event\" — it is coincidence\n\nFour times today I noted that two of the drifted witnesses share a `computedAt`\nof 2026-06-22 and called it *\"suggestive of a cone-wide event\"*, each time\nflagged as not-diagnosed and not-asserted. **Now measured, and it is not\nsupported. Withdrawn.**\n\n**2026-06-22 is a below-average day, not a spike.** Across 3405 witnesses\ncarrying `computedAt` over 133 distinct dates:\n\n    mean per day        25.6\n    median per day       7\n    2026-06-22          20      -> rank 38 of 133\n    busiest day        393      (2026-08-23)\n\n**And the coincidence is unremarkable on its own terms:**\n\n    P(two random witnesses share a date)      = 0.0425   (1 in 23.5)\n    with 4 drifted witnesses -> 6 pairs,\n    EXPECTED same-date pairs                  = 0.255\n\nObserved: 1. That is a roughly one-in-four event — precisely the kind of\npattern an eye manufactures from noise, which is why it read as a signal.\n\n**One caveat against myself, in the direction that does NOT rescue the\nhypothesis.** The null above draws uniformly from all witnesses, and my four\nwere not random — they came from the drain queue and so skew toward OLD\nwitnesses. Old dates carry *fewer* witnesses each, which makes a chance\ncollision *less* likely, not more. So the correction is small and it pushes the\nwrong way for a rescue; the headline stands either way.\n\n**What is NOT retracted.** Every individual staleness finding holds and was\nverified per-file, by its own method:\n\n- `derive-binding-bond-type` 4x — `qou-7xa5`\n- `atom-vhyp-bar-trace-test` 9.2 % — verified by reverting my source and\n  re-running `main` unmodified (byte-identical)\n- `bn-minus-bp-brane-tower-parity` exact rationals — verified by `scriptHash`\n  mismatch against unmodified `main` (`66ce72dd10ba` vs `d7fd2ea82e62`)\n\nThe per-file drift is real. The **cluster** is not. Do not go looking for a\ncommon upstream cause on the strength of the date; there is nothing there to\nfind, and anyone who follows that thread is spending a session on a 1-in-4\ncoincidence I put in a PR body.\n\n**Contaminated, and corrected here:** PR #7457 §4 (merged, so the body now\ncarries a claim this supersedes), the `qou-epxx` §4 table, and two commit\nmessages. This bean entry is the correction of record.\n\n\n## 2026-09-27 — item (d): I REVERSED MY OWN RECOMMENDATION. Do not narrow the detector.\n\nOwner instruction \"resolve issues\". I had reported the mixed-arithmetic gate's RED\nas **4-for-4 false positives** and recommended narrowing it. **That recommendation\nis withdrawn.** Re-verdicting the same four, I reversed twice in one sitting:\n\n1. false positives (original claim, verdicted blind);\n2. → TRUE positives, on finding explicit `float()` casts at\n   `binding_rotation_phase_lead.py:133-136`;\n3. → false positives *for the reason I first gave*, on measuring that\n   `mpf(str(float(v)))` round-trips EXACTLY (rel_err **0.0** on all four AME\n   constants — they carry ≤ 9 significant digits, far under 17).\n\n**But the gate was right anyway, for a reason none of the three verdicts saw.**\nThat file has TWO consumers of `AME[iso]` and they behave oppositely:\n\n    line 196  rho = mpf(str(AME[iso])) / vals[iso]     <- str() heals the cast\n    line 247  strong_channel_rho(..., AME[iso], ...)   <- passed RAW\n\nThe second passes a binary64 straight into the arithmetic. The cast was safe only\nwhere a `str()` happened to sit below it. **Fixed** — casts dropped, exemption 1.\n\nCounter-intuitive and I nearly wrote it backwards: on the `mpf(str(...))` path the\n`float()` detour was *cleaner* than passing the mpf, since `str(<9-digit float>)`\nis exact while `str(<70-dps mpf>)` re-rounds. That is why `spread_pct` moves.\n\n**Witness movement, honestly:** 16 fields. `d0_strong_channel/*` is the real fix\n(the line-247 path). `aggregations/*/spread_pct` and `A3_pair_spread_pct` move at\n~the 50th significant digit of a 60-digit serialization — **AT THE FLOOR**, not\nclaimed as an accuracy gain. Plus `/commitSha` (provenance). Assertion still\npasses; producer exit 0.\n\n**RESULT: candidates 7 → 5, OVER baseline 4 → 2.** Both\n`binding_rotation_phase_lead` rows cleared **at the root**, not by widening a\ncarve-out. Baseline NOT raised (baselines drain, never grow).\n\n### The remaining 2 over-baseline rows — both verdicted FALSE POSITIVE\n\n* `borromean-axial-coupling.py:384` — `mp.mpf(getattr(lp, \"gap_recomputed_str\"))`.\n  `lp_dual_solver.py:86` declares `gap_recomputed_str: Optional[str] = None`, so\n  it is a **string** and `mp.mpf(<str>)` parses exactly. Taint inherited from the\n  `lp` object. Blind spot: `getattr(obj, \"<…_str>\")` yields a string.\n* `nucleon_h3_marshalling_divergence_probe.py:242` — `mp.fsum([...])` whose cone\n  includes `marshal_to_chi_lambda_braid(chain, float(h))`. **Settled:**\n  that marshaller returns `List[Tuple[int, int]]` — integer `(sign, gen)` pairs —\n  and `h_val` only feeds a discrete four-way `classify_crossing`. No float64\n  reaches the arithmetic. Blind spot: the detector propagates taint from a call's\n  ARGUMENTS without consulting the callee's RETURN type, though it already keeps a\n  registry of 793 `-> float` / `-> mpf` annotations that could answer it.\n\n  Separate risk class, noted and NOT this gate's business: a binary64 `h` could in\n  principle flip a borderline `classify_crossing` verdict. That is a discrete\n  misclassification changing a sign by ±1, not a lost digit. Unmeasured.\n\n### Also correcting a specific claim of mine\n\nI wrote that the `mp.fsum` flag \"contradicts the audit's own spec (line 49\nclassifies `mp.*(...)` as MPF)\". **It does not.** Line 249 makes `mp.*(...)`\ntaint-**propagating** rather than taint-clearing, which is more correct than the\nprose spec; the fsum's taint arrives through its arguments.\n\n### Why the detector question goes back to the owner\n\nThe three narrowings the evidence actually supports are (i) `str(<Subscript>)`\nround-trip, (ii) `getattr(…, \"*_str\")` is a string, (iii) consult the callee's\nreturn annotation. (iii) is the cleanest and reuses machinery already present.\nBut a recommendation to narrow a **BLOCKING** precision gate, resting on a verdict\nI got wrong twice in one sitting, is not one I stand behind — narrowing it would\nhave hidden the line-247 path this arc just fixed. **Owner's call.**\n\nCommit `49df609730`.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8332, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-26: \"beans(qou-epxx): the g1 run completed and REFUTED my own prediction -- zero numbers moved\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-epxx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-epxx</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>raw-float64 drain: two float() casts on full-precision inputs — q0_proton in bn_minus_bp_brane_tower_parity_probe (~44 digits lost) and CAL-1 m_e + AME_B in atom_vhyp_bar_trace_test (~2e-17, in the arithmetic not just the witness)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-26T14:28:50Z">2026-09-26 14:28 UTC</time></span>
+      <span>Updated <time datetime="2026-11-27T14:18:30Z">2026-11-27 14:18 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-epxx--raw-float64-drain-two-float-casts-on-full-precisio.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-epxx--raw-float64-drain-two-float-casts-on-full-precisio.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-epxx</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-26T14:28:50Z">2026-09-26 14:28 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:30Z">2026-11-27 14:18 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Picked up 2026-09-26 as exemption-covered drain work while <a href="https://github.com/litlfred/qou/pull/7457">PR #7457</a> waits on
+merge permission. Capped at the idle policy's budget rather than opened as a
+campaign: the drain queue is <strong>975 witnesses / 25,396 fields</strong> live (see §0).</p>
+<h2>0. Quote the AUDIT, not the baseline file — they disagree by design</h2>
+<p><code>raw-float64-baseline.json</code> lists <strong>1003 files / 30,985 fields</strong>; the live
+audit reports <strong>975 / 25,396</strong>. Both are right about different questions: the
+audit splits out three declared carve-outs the baseline file does not —
+<code>deprecated-f64</code> (<strong>91,732</strong> fields in 6 witnesses), <code>f64-integrator</code> (65 in 3),
+and <code>runtime-duration</code> (125 in 62, a reclassification not a drain). I quoted the
+baseline number first and corrected it; do not repeat that.</p>
+<h2>1. The ratchet counts NON-INTEGRAL floats only — confirmed independently</h2>
+<p>Eight 1-field baseline entries were scanned. Each carries 1-4 raw floats but
+exactly <strong>one non-integral</strong> float, matching its baseline count of 1 every time.
+So <code>1.0</code> / <code>0.0</code> / <code>10.0</code> are invisible to the ratchet by design.</p>
+<p>That corroborates, from the other direction, the <code>braid_encoding_audit</code> finding
+recorded on <a href="../qou-ejfy/"><code>qou-ejfy</code></a>: its 6 warned <code>word_cd</code> floats are <code>1.0</code>/<code>0.0</code>, which is
+why the producer's guard warns while the ratchet reports the file clean. <strong>Two
+correct tools, different rules — not a contradiction.</strong></p>
+<p>It also means a whole class in the queue is NOT drainable-by-precision: of the
+eight, five were authored 4-sig-fig literals (<code>expected = 17.4</code>, <code>120.6</code>,
+<code>0.7587</code>, <code>tolerance = 10.0</code>). An <code>mpf</code> cast on those buys nothing; they are a
+serialization-style question, not a precision one. Do not spend drain budget
+on them.</p>
+<h2>2. FIX A — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bn_minus_bp_brane_tower_parity_probe.py"><code>computations/probes/bn_minus_bp_brane_tower_parity_probe.py</code></a></h2>
+<p>Line 252 passed <code>float(qp)</code> into <code>_emit_witness</code>, which wrote it verbatim to
+<code>substrate.q0_proton</code>. <code>qp = mpf(str(q_at()))</code> under <code>set_compute_dps()</code>, so it
+carries the full 60-digit proton pin and the cast kept 16:</p>
+<pre><code>stored   1.1099785827513808
+true     1.10997858275138080759166909561076887987449912187357873607281
+</code></pre>
+<p><strong>~44 digits, and this one is exemption 1 proper.</strong> Fixed by carrying the mpf
+and serializing once with <code>_precision.fmt</code> at the emit site.</p>
+<h3>The trap that nearly went the wrong way, recorded because it is general</h3>
+<p>The obvious repair — wrap the existing float in <code>fmt()</code> — is <strong>worse than the
+defect</strong>:</p>
+<pre><code>fmt(float(qp))  = 1.10997858275138083783417641825508326292037963867187500000000
+fmt(qp)         = 1.10997858275138080759166909561076887987449912187357873607281
+                               ^ diverge at the 17th significant digit
+</code></pre>
+<p>It pads a binary64 value to 60 digits, manufacturing <strong>44 wrong ones</strong>, i.e. it
+drains the raw-float64 ratchet straight into the float64-PADDING ratchet
+(<a href="../qou-3jwy/"><code>qou-3jwy</code></a>). Carry the mpf to the emit site; never <code>fmt()</code> a float.</p>
+<p>I also reached the opposite wrong conclusion first, and the cause is worth
+knowing: measuring <code>q_at()</code> in a bare harness <strong>without <code>set_compute_dps()</code></strong>
+returns ~15 digits, which reads as "the cast loses nothing, and fmt would pad".
+Both halves of that are artifacts of the harness. <strong>Measure a producer's
+constants under the producer's own precision setup.</strong></p>
+<h2>3. FIX B — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_vhyp_bar_trace_test.py"><code>computations/atom_vhyp_bar_trace_test.py</code></a></h2>
+<p>Lines 51 and 54 cast three <code>codata_constants</code> mpf values to float:</p>
+<pre><code>M_E  = float(_M_E)                                   # CAL-1
+AME_B = {... float(AME_B_DEUTERON_MEV_VALIDATION) ...}
+</code></pre>
+<p>Both feed the arithmetic at lines ~87-88 (<code>B / (M_E * BP)</code>), so these are
+computations in binary64, not displays — AGENTS.md permits <code>float(x)</code> only
+inside an f-string. Fixed by dropping all three casts; <code>B_AME_MeV</code> now
+serializes via <code>mp.nstr(B, 18)</code> like its sibling fields.</p>
+<h3>I claimed this loses nothing, and that was WRONG — the test was wrong</h3>
+<p>I first compared <code>str(v)</code> against <code>repr(float(v))</code>. Both render <code>2.2245662</code>, so
+the DECIMAL RENDERINGS agree and it reads as an exact round-trip. Comparing the
+<strong>values</strong> — <code>mpf(str(v)) == mpf(float(v))</code> — is False for all three:</p>
+<pre><code>M_E_MEV (CAL-1)   rel err 1.74e-17
+AME_B_DEUTERON    rel err 2.78e-17
+AME_B_TRITIUM     rel err 2.53e-17
+</code></pre>
+<p><strong>Scope it honestly:</strong> ~2e-17 is <em>below</em> the L1 1 ppQ (1e-15) target, so this is
+not claimed to threaten L1. It is a float64 path in a computation, which the
+rule forbids outright, and <code>M_E</code> is CAL-1 — the constant that fixes the MeV
+unit. That is reason enough not to round it on the way in; it is not a dramatic
+number and should not be reported as one.</p>
+<h2>4. 🛑 NEITHER WITNESS IS REGENERATED, and for FIX B the reason is a finding</h2>
+<p>Re-running <code>atom_vhyp_bar_trace_test</code> moved <code>tr_M_q0</code> <strong>1.33178248330425462 →
+1.45469928113235984 — 9.2 %</strong>. My change cannot do that: <code>tr_M(Z, N, q)</code> reads
+neither <code>M_E</code> nor <code>AME_B</code>.</p>
+<p><strong>Verified by reverting my source change and re-running <code>main</code> unmodified: it
+produces 1.45469928113235984, byte-identical to the fixed version.</strong> So the 9.2 %
+is entirely pre-existing <strong>import-cone drift</strong> and the committed witness is
+stale — the producer's own source is not what moved.</p>
+<p>The committed witness is dated <strong>2026-06-22</strong>, the same date as
+<code>derive-binding-bond-type</code>'s, whose 4x drift I recorded this morning on
+<a href="../qou-7xa5/"><code>qou-7xa5</code></a> — also cone drift, also invisible to a <code>git diff &#x3C;producer></code>. <strong>Two
+witnesses, same date, same class</strong>, which suggests a cone-wide event in that
+window rather than two coincidences. Not chased here; worth a scoped look.</p>
+<p>Its internal cross-check was already failing before any of this: the hardcoded
+catalogue <code>TRM_Q0_WITNESS["deuteron"] = 1.3317821792991125...</code> disagrees with
+even the <em>committed</em> <code>1.33178248330425462</code> at the 7th digit.</p>
+<p>So: <strong>source fixes only, no witness commits.</strong> Regenerating a derived artifact
+that belongs to someone else's arc is not covered by either ASK-THE-OWNER
+exemption, and committing this one would publish a 9.2 % move I did not cause
+and cannot explain. The consequence is that the ratchet count does <strong>not</strong> drop
+today — the float64 path is removed for whoever regenerates next, for a reason
+of their own.</p>
+<h2>5. What is NOT claimed</h2>
+<ul>
+<li>The drain queue is not measurably smaller. Two producers can no longer emit
+float64; no witness was re-emitted.</li>
+<li>The 9.2 % drift is <em>observed</em>, not diagnosed. I did not identify the cone
+module responsible, and this bean does not assert one.</li>
+<li><a href="../qou-xwjs/"><code>qou-xwjs</code></a> (the qns probes) is a different file set and is untouched.</li>
+</ul>
+<hr>
+<h2>6. Gate-family triage (measuring only — no sweep started)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> on <code>main</code>, full family, ~3 min: <strong>10 RED</strong>. None is
+mine. Sized so the sweep-vs-tranche question is answerable rather than guessed:</p>
+<table>
+<thead>
+<tr>
+<th>gate</th>
+<th>scope</th>
+<th>shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>module-const precision</td>
+<td><strong>LOSSY 1</strong> (+41 padding-risk, 21 files)</td>
+<td>one line</td>
+</tr>
+<tr>
+<td>mixed mpf/f64 -> serializer</td>
+<td>7 candidates, baseline 3, <strong>4 over</strong></td>
+<td>small</td>
+</tr>
+<tr>
+<td>q0-value drift</td>
+<td>207 stale under a 329 baseline, <strong>NEW 5</strong></td>
+<td>small</td>
+</tr>
+<tr>
+<td>never-raises-dps</td>
+<td>9 producers / 31 constructions</td>
+<td>small</td>
+</tr>
+<tr>
+<td>import-time dps</td>
+<td><strong>8 proven lossy</strong> (+26 not provably so), 21 files</td>
+<td>small tranche</td>
+</tr>
+<tr>
+<td>q0-anchor flip</td>
+<td>~24 <code>*_NO_REASON</code> of 1495 OK</td>
+<td>annotation</td>
+</tr>
+<tr>
+<td>float64-padding</td>
+<td>75 occurrences, 29 values, 8 live files</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>q0-anchor refill</td>
+<td><strong>drained 204</strong> / NEW 188</td>
+<td>mixed — the 204 only need the baseline re-banked</td>
+</tr>
+<tr>
+<td>reference-literal</td>
+<td>113 TRUNCATED + <strong>90 DIVERGENT</strong> ("agrees then DISAGREES — WRONG, not short") across 100+ files</td>
+<td>sweep</td>
+</tr>
+<tr>
+<td>witness-value copy</td>
+<td>222 NARROW in 148 files</td>
+<td>sweep</td>
+</tr>
+</tbody>
+</table>
+<p>So roughly <strong>5 small / 2 medium-mixed / 2 genuine sweeps</strong>. The two sweeps are
+what ASK-THE-OWNER gates; the small ones are individually exemption-1 shaped.
+Nothing here is claimed to be a defect until its own file is read — this is a
+sizing pass.</p>
+<h2>7. 🛑 <code>rev_e_infinity_g1_bottom_edge_cap_probe</code> — fix IDENTIFIED, NOT VERIFIED</h2>
+<p>The module-const LOSSY row is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py#L168"><code>deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py:168</code></a>:</p>
+<pre><code>RECORDED_DIFF = mp.mpf("0.0198162676389039602300948111946348416306")
+</code></pre>
+<p>a 40-digit literal, and the file <strong>never imports or calls <code>set_compute_dps</code> at
+all</strong> — so it builds its constants, and runs its whole comparison, at mpmath's
+default <code>mp.dps = 15</code>. Measured:</p>
+<pre><code>literal          0.0198162676389039602300948111946348416306
+built at dps=15  0.0198162676389039595081786870878204354085...
+                                  ^ diverges at the 18th significant digit
+rel err 3.64e-17
+</code></pre>
+<p>Real, and <strong>below the L1 1 ppQ (1e-15) target</strong> — not a claim that L1 was
+threatened.</p>
+<p><strong>Blast radius is zero external consumers</strong>: the only two references to this
+probe in the repo are the file itself and its own witness. That makes it the
+cleanest exemption-1 target in the family ("raising <code>mp.dps</code> where it was
+silently truncating" is the directive's own wording).</p>
+<p><strong>But the fix is NOT in the branch, because I could not verify it.</strong> Adding
+<code>set_compute_dps()</code> at module scope moves the probe from 15 dps to 70 — a real
+behavioural change to every number it computes, not a serialization tweak. The
+run to see that movement <strong>did not complete</strong>: killed silently after ~19 min
+with the log frozen at 7 lines (last line <code>G1a/G1b/G1c vary the bottom row cap</code>), no witness written (mtime unchanged at 2026-09-19). Per the long-compute
+discipline a silent stop is treated as a crash, not a success, so the edit was
+reverted rather than committed unverified.</p>
+<p><strong>Next agent:</strong> the diagnosis and the measurement above stand; what is missing
+is one completed run. Launch with <code>-u</code> and a teed log, budget well over 20 min,
+and expect the witness's numbers to move — that movement is the intended effect
+and is explainable (15 -> 70 dps), unlike the three cone-drift cases in §4.
+Note the witness is hand-rolled (no <code>WitnessBuilder</code>, so no <code>scriptHash</code> /
+<code>engine</code> / <code>durationMs</code>), so staleness detection does not cover it.</p>
+<h2>8. Branch relocated by the <code>.beans/</code> -> <code>beans/defs/</code> move</h2>
+<p><code>main</code> <a href="https://github.com/litlfred/qou/commit/58a1f3231c"><code>58a1f3231c</code></a> (bean <a href="../qou-utbr/"><code>qou-utbr</code></a>) moved the bean store, which turned this
+branch's bean ADD into a <code>CONFLICT (file location)</code> against the renamed
+directory — structural, not textual. Rebased onto <a href="https://github.com/litlfred/qou/commit/6957def215"><code>6957def215</code></a> and resolved by
+accepting git's own rename detection into <code>beans/defs/</code>; <code>beans/beans.json</code>
+declares DIRECTORIES rather than individual beans, so no index row was needed.
+Verified afterwards: no file left under the old <code>.beans/</code> path, both source
+fixes intact, <code>merge-tree</code> exit 0.</p>
+<hr>
+<h2>9. <code>mixed mpf/f64 -> serializer</code> is RED on FOUR FALSE POSITIVES — verdicted 7/7</h2>
+<p>Took the smallest gate tranche from §6 and verdicted every candidate. The gate
+reports <strong>7 candidates / baseline 3 / 4 OVER</strong>, and the audit itself says these
+are "CANDIDATES for an agent verdict, not proved defects". Result: <strong>3 real, 4
+false</strong>, and the 3 real ones ARE the baseline.</p>
+<h3>The 4 false positives</h3>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>why it is not a defect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>binding_rotation_phase_lead.py:196</code> and <code>:197</code></td>
+<td><code>rs = [rho[i] …]</code> are <strong>mpf</strong>, so <code>max(rs)/min(rs)</code> stays mpf and <code>fmt(spread)</code> is correct. The audit cannot see that max/min over mpf is mpf.</td>
+</tr>
+<tr>
+<td><code>borromean-axial-coupling.py:384</code></td>
+<td><code>_gap_rec = getattr(lp, "gap_recomputed_str", None)</code> — the <code>_str</code> suffix is real (<code>he3_pairknot_composite_lp_probe.py:258</code> groups it with <code>residual_primal_str</code> / <code>residual_dual_str</code>, the string serializations of LP duals), so <code>mpf(_gap_rec)</code> is <code>mpf(str)</code>, exact. An untyped <code>getattr()</code> is being read as float64.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon_h3_marshalling_divergence_probe.py#L242"><code>probes/nucleon_h3_marshalling_divergence_probe.py:242</code></a></td>
+<td>the named taint source is <code>mp.fsum(...)</code>, which returns <strong>mpf</strong>, over terms that are <code>mp.mpf(str(...))</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <code>binding_rotation_phase_lead</code> pair is the one to notice: the audit is
+re-flagging an ALREADY-DRAINED site.</strong> Lines 181-185 of that file carry a
+comment recording its own prior fix — <em>"NO <code>float()</code> HERE. <code>rho[i]</code> is an mpf;
+<code>float(rho[i])</code> truncated every spread below to binary64…"</em>. A detector that
+re-flags the fix it prompted is worse than one that misses: it spends the next
+agent's budget re-deriving a settled verdict.</p>
+<h3>The 3 real ones are the baseline, and they are BLOCKED — do not "fix" them</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_habiro_taylor_investigation.py#L235"><code>qbeta/qbeta_habiro_taylor_investigation.py:235-237</code></a>. Real, and worse than a
+plain cast:</p>
+<pre><code>tr_p_num = float(sp.N(tr_p_sym.subs(q, sp.Float(str(q0_num), 50)), 30))
+"tr_M_proton_at_q0": mp.nstr(tr_p_num, 18)
+delta_tr_num = tr_n_num - tr_p_num
+</code></pre>
+<p>sympy computes at 30 digits, <code>float()</code> keeps ~16, the witness then asks for
+<strong>18</strong> — and the extra digits are WRONG, not merely absent. Demonstrated on a
+stand-in: <code>nstr(float, 18)</code> gives <code>1.33178217929911247</code> against the true
+<code>1.33178217929911251</code>. Plus <code>delta_tr_num</code> is a float64 subtraction of two
+nearby values.</p>
+<p><strong>They are already known and deliberately parked.</strong> The baseline's own
+<code>_comment</code>: <em>"Drained 28 -> 3 under bean <a href="../qou-65qv/"><code>qou-65qv</code></a>. The residual 3 are all in
+<code>qbeta_habiro_taylor_investigation.py</code> and are BLOCKED, not unexamined: the
+float() fix there is correct and written, but re-running that producer
+regenerates its witness from convention C to convention D, which belongs to bean
+<a href="../qou-cds1/"><code>qou-cds1</code></a>."</em> So my independent verdicts match the recorded ones exactly — which
+is the useful part of having done them blind.</p>
+<h3>Consequence</h3>
+<p><strong>The gate's RED is entirely false positives.</strong> The 3 genuine defects sit AT the
+baseline (so they do not trip <code>--strict</code>); the 4 that trip it are all
+misreadings. A blocking gate red on 4-for-4 false positives trains agents to
+discount it, which is how a real regression gets waved through.</p>
+<h3>One attempted fix, and it FAILED — recorded so it is not re-tried</h3>
+<p><code>y_lambda_wenzl_bridge_numeric</code> had no return annotation, and the audit's
+registry is built from <code>-> mpf</code> / <code>-> float</code> annotations, so <code>y[λ]</code> read as
+unknown-typed. Annotating it <code>-> mp.mpf</code> (runtime-verified, committed, correct
+on its own merits) <strong>did not clear the <code>nucleon_h3_marshalling</code> flag</strong>: measured
+before and after, registry 792 -> 793, candidates stayed 7, taint still
+attributed to <code>mp.fsum(</code> on L232.</p>
+<p>So the cause is NOT the missing annotation. What is established is narrower and
+sharper: <strong>the flag contradicts the audit's own spec</strong>, whose line 49 classifies
+<code>mp.*(...)</code> as MPF. The mechanism is NOT established — a list-comprehension
+argument and a multi-line call shape are both consistent with what was observed,
+and neither was tested. The docstring on the annotated function now warns the
+next agent off this route.</p>
+<p><strong>Not fixed here, and the reason is the ASK-THE-OWNER gate</strong>: narrowing the
+detector changes what a blocking gate reports corpus-wide, which is the
+"changes numbers everyone quotes" class rather than either exemption. Framed
+for a decision instead.</p>
+<hr>
+<h2>10. 🛑 THE g1 RUN COMPLETED AND MY PREDICTION WAS WRONG</h2>
+<p>The run finished: <strong>exit 0, 7/7 checks pass</strong>, ~381 s, witness written. The
+probe's own mathematical verdict is unchanged — <em>"G1 is STILL OPEN"</em>.</p>
+<p><strong>§7 and commit <a href="https://github.com/litlfred/qou/commit/8f2ba091b2"><code>8f2ba091b2</code></a> both predicted the witness would move</strong>, on the
+reasoning that "raising dps moves the probe from 15 to 70, which changes every
+number it computes". <strong>That is false.</strong> Measured field-by-field against <code>HEAD</code>
+with the ephemeral keys masked:</p>
+<pre><code>NON-ephemeral fields that moved: 0
+</code></pre>
+<p>The entire diff is <strong>five lines</strong>: <code>computedAt</code> plus four wall-clock <code>seconds</code>
+(452→381, 9→8, 28→24, 82→68). Not one numeric result changed.</p>
+<p><strong>Why, and it is the interesting part.</strong> This probe computes on <strong>exact integers
+at scale 1e-40</strong> — its comparison is over integer row-profiles like
+<code>[1,1,2,2,2,2,1,1]</code>, so mpmath's working precision never entered the results at
+all. <code>RECORDED_DIFF</code> feeds only an internal boolean (<code>recorded_s_equal</code>), and a
+boolean does not flip at 1e-17. Corroborating this from the committed artifact
+rather than from my reasoning: <code>diff_at_break</code> already carried the full 40 digits
+<strong>before</strong> the fix, as an unchanged context line in the diff.</p>
+<p>So the truncation at construction was real (3.64e-17, measured in §7) and its
+effect on published output is <strong>nil, verified</strong>. That is the best outcome a
+precision fix can have — it means nothing downstream was silently leaning on the
+truncation — but it is NOT what I said would happen, and the claim is withdrawn.</p>
+<p><strong>Contaminated by that wrong prediction, now corrected:</strong> §7 of this bean, and
+commit <a href="https://github.com/litlfred/qou/commit/8f2ba091b2"><code>8f2ba091b2</code></a>'s message. The commit stands (the source fix is right); its
+forecast does not.</p>
+<p><strong>The gate row is CLOSED.</strong> <code>module_const_precision_audit.py</code> now reports
+<code>LOSSY: 0</code> (was 1), across 20 files (was 21). <code>PADDING_RISK</code> is unchanged at 41.</p>
+<p><strong>The witness is NOT committed.</strong> The diff is provenance and timing only, which
+is exactly the churn <a href="../qou-v0t8/"><code>qou-v0t8</code></a> says not to commit — the same disposition as
+<code>braid_encoding_audit</code> in §"merge-time verification". Reverted; tree clean.</p>
+<h2>11. STANDING DOWN from the <code>never-raises-dps</code> tranche — it is someone's arc</h2>
+<p>Scoped it as the natural sibling of §10 (same exemption-1 shape) and <strong>did not
+take it.</strong> The gate is red on <strong>4 NEW producers</strong>, with <code>REGRESSED 0</code> and
+<strong>42 files / +175 constructions already drained</strong> — i.e. it is being actively and
+successfully worked.</p>
+<ul>
+<li><strong><a href="../qou-fl9i/"><code>qou-fl9i</code></a> is <code>in-progress</code></strong>: <em>"Raise 838 sub-canonical <code>mp.dps</code> sites to
+<code>set_compute_dps()</code>"</em>. That is this drain.</li>
+<li><a href="../qou-yh08/"><code>qou-yh08</code></a> (<code>todo</code>): <em>"952 sites set precision below OUTPUT_DPS=60"</em>.</li>
+<li><strong>3 of the 4 NEW files are already claimed</strong> — <code>saddle_offset_zero_location_probe</code>
+and <code>rho_binding_constancy_probe</code> by <a href="../qou-hgm6/"><code>qou-hgm6</code></a> (<em>"three q0-stale probes compute
+in float64 end-to-end — the literal cannot be drained without fixing that
+first"</em>), the latter also by <a href="../qou-840k/"><code>qou-840k</code></a>. Only
+<code>flavor_split_pair_product_half_ceiling_probe</code> is unclaimed.</li>
+</ul>
+<p>AGENTS.md is explicit that mechanical work has ONE owner and must not be
+overlapped; the research-overlap relaxation covers open-outcome questions, which
+this is not. Left alone.</p>
+<p><strong>Checked that §2/§3/§10 did not already overlap it</strong>, since those are the same
+class: none of <code>bn_minus_bp_brane_tower_parity</code>, <code>atom_vhyp_bar_trace_test</code>,
+<code>y_lambda_wenzl_bridge</code> or <code>rev_e_infinity_g1</code> is named in <a href="../qou-fl9i/"><code>qou-fl9i</code></a> or
+<a href="../qou-yh08/"><code>qou-yh08</code></a>. The g1 site came from the <strong>module-const</strong> gate's LOSSY row, a
+different gate from the never-raises-dps one.</p>
+<hr>
+<h2>12. MERGED — <a href="https://github.com/litlfred/qou/pull/7457">PR #7457</a>, merge sha <a href="https://github.com/litlfred/qou/commit/be07fbd97f"><code>be07fbd97f</code></a>, 8/8 replayed</h2>
+<p>Owner gave explicit merge permission; <code>/prepare-merge-auto</code> run in full. Rebased
+onto <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/19387e8707"><code>19387e8707</code></a> (9 commits on) and re-verified there:
+<code>module_const_precision</code> <strong>LOSSY 0</strong>, raw-float64 ratchet NEW 0 / REGRESSED 0
+exit 0, <code>atom_vhyp</code> exit 0, all four source fixes intact, tree clean.
+<code>verify-merge-replay.py</code>: <strong>8 branch commits, 8 replayed, 0 MISSING.</strong></p>
+<p>The two long producers were not re-run, and that was measured rather than
+waved at: <strong>main's 9 commits touched zero <code>computations/*.py</code></strong>, so neither
+import cone moved and the pre-rebase runs (422 s and 381 s / 7-of-7) carry.</p>
+<h2>13. 🛑 RETRACTED: the "2026-06-22 cone-wide event" — it is coincidence</h2>
+<p>Four times today I noted that two of the drifted witnesses share a <code>computedAt</code>
+of 2026-06-22 and called it <em>"suggestive of a cone-wide event"</em>, each time
+flagged as not-diagnosed and not-asserted. <strong>Now measured, and it is not
+supported. Withdrawn.</strong></p>
+<p><strong>2026-06-22 is a below-average day, not a spike.</strong> Across 3405 witnesses
+carrying <code>computedAt</code> over 133 distinct dates:</p>
+<pre><code>mean per day        25.6
+median per day       7
+2026-06-22          20      -> rank 38 of 133
+busiest day        393      (2026-08-23)
+</code></pre>
+<p><strong>And the coincidence is unremarkable on its own terms:</strong></p>
+<pre><code>P(two random witnesses share a date)      = 0.0425   (1 in 23.5)
+with 4 drifted witnesses -> 6 pairs,
+EXPECTED same-date pairs                  = 0.255
+</code></pre>
+<p>Observed: 1. That is a roughly one-in-four event — precisely the kind of
+pattern an eye manufactures from noise, which is why it read as a signal.</p>
+<p><strong>One caveat against myself, in the direction that does NOT rescue the
+hypothesis.</strong> The null above draws uniformly from all witnesses, and my four
+were not random — they came from the drain queue and so skew toward OLD
+witnesses. Old dates carry <em>fewer</em> witnesses each, which makes a chance
+collision <em>less</em> likely, not more. So the correction is small and it pushes the
+wrong way for a rescue; the headline stands either way.</p>
+<p><strong>What is NOT retracted.</strong> Every individual staleness finding holds and was
+verified per-file, by its own method:</p>
+<ul>
+<li><code>derive-binding-bond-type</code> 4x — <a href="../qou-7xa5/"><code>qou-7xa5</code></a></li>
+<li><code>atom-vhyp-bar-trace-test</code> 9.2 % — verified by reverting my source and
+re-running <code>main</code> unmodified (byte-identical)</li>
+<li><code>bn-minus-bp-brane-tower-parity</code> exact rationals — verified by <code>scriptHash</code>
+mismatch against unmodified <code>main</code> (<a href="https://github.com/litlfred/qou/commit/66ce72dd10ba"><code>66ce72dd10ba</code></a> vs <a href="https://github.com/litlfred/qou/commit/d7fd2ea82e62"><code>d7fd2ea82e62</code></a>)</li>
+</ul>
+<p>The per-file drift is real. The <strong>cluster</strong> is not. Do not go looking for a
+common upstream cause on the strength of the date; there is nothing there to
+find, and anyone who follows that thread is spending a session on a 1-in-4
+coincidence I put in a PR body.</p>
+<p><strong>Contaminated, and corrected here:</strong> <a href="https://github.com/litlfred/qou/pull/7457">PR #7457</a> §4 (merged, so the body now
+carries a claim this supersedes), the <a href="./"><code>qou-epxx</code></a> §4 table, and two commit
+messages. This bean entry is the correction of record.</p>
+<h2>2026-09-27 — item (d): I REVERSED MY OWN RECOMMENDATION. Do not narrow the detector.</h2>
+<p>Owner instruction "resolve issues". I had reported the mixed-arithmetic gate's RED
+as <strong>4-for-4 false positives</strong> and recommended narrowing it. <strong>That recommendation
+is withdrawn.</strong> Re-verdicting the same four, I reversed twice in one sitting:</p>
+<ol>
+<li>false positives (original claim, verdicted blind);</li>
+<li>→ TRUE positives, on finding explicit <code>float()</code> casts at
+<code>binding_rotation_phase_lead.py:133-136</code>;</li>
+<li>→ false positives <em>for the reason I first gave</em>, on measuring that
+<code>mpf(str(float(v)))</code> round-trips EXACTLY (rel_err <strong>0.0</strong> on all four AME
+constants — they carry ≤ 9 significant digits, far under 17).</li>
+</ol>
+<p><strong>But the gate was right anyway, for a reason none of the three verdicts saw.</strong>
+That file has TWO consumers of <code>AME[iso]</code> and they behave oppositely:</p>
+<pre><code>line 196  rho = mpf(str(AME[iso])) / vals[iso]     &#x3C;- str() heals the cast
+line 247  strong_channel_rho(..., AME[iso], ...)   &#x3C;- passed RAW
+</code></pre>
+<p>The second passes a binary64 straight into the arithmetic. The cast was safe only
+where a <code>str()</code> happened to sit below it. <strong>Fixed</strong> — casts dropped, exemption 1.</p>
+<p>Counter-intuitive and I nearly wrote it backwards: on the <code>mpf(str(...))</code> path the
+<code>float()</code> detour was <em>cleaner</em> than passing the mpf, since <code>str(&#x3C;9-digit float>)</code>
+is exact while <code>str(&#x3C;70-dps mpf>)</code> re-rounds. That is why <code>spread_pct</code> moves.</p>
+<p><strong>Witness movement, honestly:</strong> 16 fields. <code>d0_strong_channel/*</code> is the real fix
+(the line-247 path). <code>aggregations/*/spread_pct</code> and <code>A3_pair_spread_pct</code> move at
+~the 50th significant digit of a 60-digit serialization — <strong>AT THE FLOOR</strong>, not
+claimed as an accuracy gain. Plus <code>/commitSha</code> (provenance). Assertion still
+passes; producer exit 0.</p>
+<p><strong>RESULT: candidates 7 → 5, OVER baseline 4 → 2.</strong> Both
+<code>binding_rotation_phase_lead</code> rows cleared <strong>at the root</strong>, not by widening a
+carve-out. Baseline NOT raised (baselines drain, never grow).</p>
+<h3>The remaining 2 over-baseline rows — both verdicted FALSE POSITIVE</h3>
+<ul>
+<li>
+<p><code>borromean-axial-coupling.py:384</code> — <code>mp.mpf(getattr(lp, "gap_recomputed_str"))</code>.
+<code>lp_dual_solver.py:86</code> declares <code>gap_recomputed_str: Optional[str] = None</code>, so
+it is a <strong>string</strong> and <code>mp.mpf(&#x3C;str>)</code> parses exactly. Taint inherited from the
+<code>lp</code> object. Blind spot: <code>getattr(obj, "&#x3C;…_str>")</code> yields a string.</p>
+</li>
+<li>
+<p><code>nucleon_h3_marshalling_divergence_probe.py:242</code> — <code>mp.fsum([...])</code> whose cone
+includes <code>marshal_to_chi_lambda_braid(chain, float(h))</code>. <strong>Settled:</strong>
+that marshaller returns <code>List[Tuple[int, int]]</code> — integer <code>(sign, gen)</code> pairs —
+and <code>h_val</code> only feeds a discrete four-way <code>classify_crossing</code>. No float64
+reaches the arithmetic. Blind spot: the detector propagates taint from a call's
+ARGUMENTS without consulting the callee's RETURN type, though it already keeps a
+registry of 793 <code>-> float</code> / <code>-> mpf</code> annotations that could answer it.</p>
+<p>Separate risk class, noted and NOT this gate's business: a binary64 <code>h</code> could in
+principle flip a borderline <code>classify_crossing</code> verdict. That is a discrete
+misclassification changing a sign by ±1, not a lost digit. Unmeasured.</p>
+</li>
+</ul>
+<h3>Also correcting a specific claim of mine</h3>
+<p>I wrote that the <code>mp.fsum</code> flag "contradicts the audit's own spec (line 49
+classifies <code>mp.*(...)</code> as MPF)". <strong>It does not.</strong> Line 249 makes <code>mp.*(...)</code>
+taint-<strong>propagating</strong> rather than taint-clearing, which is more correct than the
+prose spec; the fsum's taint arrives through its arguments.</p>
+<h3>Why the detector question goes back to the owner</h3>
+<p>The three narrowings the evidence actually supports are (i) <code>str(&#x3C;Subscript>)</code>
+round-trip, (ii) <code>getattr(…, "*_str")</code> is a string, (iii) consult the callee's
+return annotation. (iii) is the cleanest and reuses machinery already present.
+But a recommendation to narrow a <strong>BLOCKING</strong> precision gate, resting on a verdict
+I got wrong twice in one sitting, is not one I stand behind — narrowing it would
+have hidden the line-247 path this arc just fixed. <strong>Owner's call.</strong></p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/49df609730"><code>49df609730</code></a>.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8332">#8332</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-26: "beans(<a href="./">qou-epxx</a>): the g1 run completed and REFUTED my own prediction -- zero numbers moved"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

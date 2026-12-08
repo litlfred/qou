@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1jny",
+  "dcterms:title": "convention-C detector counts a deliberate C-vs-D switch as actionable (he4_body_order probe)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:35:51Z",
+  "dcterms:modified": "2026-08-29T17:56:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1jny--convention-c-detector-counts-a-deliberate-c-vs-d-s.md"
+  },
+  "dcterms:description": "## What this is\n\n`scripts/convention-c-producer-audit.py` classifies the Markov-parameter\nbinding at `computations/probes/he4_body_order_shortfall_location_probe.py:102`\nas ACTIONABLE, in the \"probes / exploratory\" bucket. Measured on main\n2026-08-29 it is not a defect: the enclosing function takes a `convention`\nparameter and branches,\n\n    if convention == \"D\": return markov_z(q)          # q**3 / (q**2 + 1)\n    if convention == \"C\": return mp.sqrt(q) / (q + 1)\n\ni.e. it is a deliberate C-vs-D comparison helper, the same class the audit\nalready recognises in its 63-site \"deliberately C-named — labelled\ncomparisons, not defects\" bucket. The docstring says the difference is\n\"never wired\".\n\n## Why it matters (small, but it is the count everyone quotes)\n\nACTIONABLE is the number the convention-C drain arc reports as remaining\nwork. It reads 9 on main today. One of those 9 is this false positive, and\n7 of the rest are registry-blocked on `qou-cds1`. So the count overstates\nthe drainable surface by more than it looks: the genuinely drainable\nfigure is ~0-1, not 9.\n\n## Fix\n\nRegister the site in the audit's deliberate-comparison registry (the same\nmechanism `qou-ze9n` used for `markov_reduction_h3_to_h4_verify`, landed in\nPR #5754), so it moves out of ACTIONABLE and into the labelled-comparison\nbucket. Do NOT edit the probe — the C branch is load-bearing for the\ncomparison it exists to make.\n\n## Caution\n\nVerify by RUNNING the audit, not by reading it. This detector has a\ndocumented history of blind spots in both directions\n(`docs/audits/2026-08-15-detector-blindness-taxonomy.md`, thirteen\nspellings), and the file already carries one entry annotated\n\"[detector false positive -- MEASURED, not argued]\" for a different site\nin the same probe family.\n\nRESOLVED 2026-08-29 — and the cause was one level deeper than this bean assumed.\n\nThe site is not merely 'unregistered'; it FAILS the dispatcher exemption that\nshould have covered it automatically. `_returns_convention_d` matched only the\ninline `q**3/(q**2+1)`, and z_of's D arm is `markov_z(q)` — a call. The same\nD-arm-as-call defeats the value audit's co-binding hint, so `--propose-ledger`\ndoes not stub the site either: no drain pass would ever have adjudicated it.\n\nFixed by resolving the callee to its definition and testing the SHAPE there\n(never the name — mu4_rhoF_cluster_derivation_probe.markov_z was privately\nconvention C while sharing the name). Unresolvable callee stays actionable.\nLedger entry added; taxonomy row 17.\n\nACTIONABLE 9 -> 8, selftest 144/144. Also repaired a selftest assertion that\nwent stale the same day (registry pinned at exactly 7 rows)."
+}

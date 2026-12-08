@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qrkm",
+  "dcterms:title": "Session: q-difference prolongation D_q scaffold (W1 route-3 literature framework)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-08-01T01:47:27Z",
+  "dcterms:modified": "2026-08-01T01:47:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qrkm--session-q-difference-prolongation-d-q-scaffold-w1.md"
+  },
+  "dcterms:description": ""
+}
