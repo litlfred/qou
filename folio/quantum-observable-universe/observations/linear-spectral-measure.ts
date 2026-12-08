@@ -10,4 +10,11 @@ export default conjecture({
   title: "Linear spectral measure of the production pair weight",
   lean: { ref: "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure" },
   tags: ["nuclear-binding"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-e2gh: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

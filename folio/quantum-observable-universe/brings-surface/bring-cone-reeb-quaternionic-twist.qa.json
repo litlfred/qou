@@ -3188,6 +3188,25 @@
         },
         "reviewed_tree": "0ede7f09ac50d7933a6c9c7fc84286ebf9c26afa",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "6d9616cd553a",
+          "ts": "46b4cd940ffc",
+          "lean": "504af772fe75",
+          "lean_statement": "7c6cb87a9008"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:34.202Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: lean.ref reeb_twist_ij (BringCone.lean:48) proves only [M_i,M_j]=2M_k; the link being UT(Sigma_4) with Euler number -6 and facts (i)-(iii) (.md:5,:20) are neither formalised nor cited; BringCone.lean:7-9 still says 3-Sasakian.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -4248,5 +4267,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T16:29:49.000Z"
+  "updated_at": "2026-12-07T23:35:34.202Z"
 }

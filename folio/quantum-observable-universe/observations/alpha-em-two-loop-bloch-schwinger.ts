@@ -10,4 +10,11 @@ export default conjecture({
   title: "Two-loop Bloch–Schwinger fixed point for the fine-structure constant",
   lean: { ref: "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned" },
   tags: ["fine-structure-constant", "two-loop", "bloch-group"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-3l2l: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });
