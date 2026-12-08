@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a73cd4a12cca",
+          "ts": "c1accf77392c",
+          "lean": "719f0437445b",
+          "lean_statement": "4c2346703797"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:03.708Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: hecke_sub_mul_self (PhotonJet.lean:53) proves the generator identity only; I = I^2 for the ideal is not in Lean (.ts admits it) and the sign-augmentation case is not stated.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:03.708Z"
+}

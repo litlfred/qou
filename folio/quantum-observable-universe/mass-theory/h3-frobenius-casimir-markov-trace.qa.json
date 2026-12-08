@@ -53,6 +53,24 @@
         "reviewed_at": "2026-11-21T08:18:24.450Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-18 review: a label replaced by its title, 'formalised' reworded to 'proved here', a downstream-use pointer removed; the two cited inputs are still named as cited, not proved. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Statement now names the two cited inputs (c_lambda d_lambda scalar action; associativity of the 6-dim model)."
+      },
+      {
+        "field_hash": {
+          "md": "af16ea54fc11",
+          "ts": "d286eb9da319",
+          "lean": "c3a2569f24df",
+          "lean_statement": "12d4d217aada"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:45.309Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Items: Casimir coordinates and centrality (casimir_coords, casimir_central; the block scalar c_λ d_λ is stated as cited, with only its trace identity established, and the Lean proves that trace identity, tr_casimir_blocks, tau0_schur); Markov weights and their values at z₀ (markov_weights, yTriv_D, yRefl_D, ySign_D = 0); tr^z(C) and its value and offset at z₀ (tr_casimir, tr_casimir_D, tr_casimir_D_sub); inverse q-dimension sums (inv_qdim_eq_schur_sum, inv_qdim_sum_three, inv_qdim_sum_three_D); item 5 (cdimq_tautology, tr_casimir_D_ne). Hypotheses match (K a field, q ≠ 0, q² + 1 ≠ 0, q⁴ + q² + 1 ≠ 0). The two cited inputs are named in the statement.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
       }
     ],
     "voice-status-leak": [
@@ -1655,7 +1673,7 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z",
+  "updated_at": "2026-12-07T23:38:45.309Z",
   "label": "prop:h3-frobenius-casimir-markov-trace",
   "kind": "proposition",
   "paths": {
