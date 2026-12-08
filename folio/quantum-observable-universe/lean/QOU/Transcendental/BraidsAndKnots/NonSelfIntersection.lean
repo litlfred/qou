@@ -1,4 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Order.Filter.AtTopBot.Basic
@@ -46,35 +45,6 @@ theorem non_self_intersection_of_kernel {q B₀ : ℝ} (hq : 0 < q) (m : ℝ →
   have h1 : Tendsto (fun d : ℝ => (q + q⁻¹) / (d ^ 2 - h ^ 2)) (𝓝[>] h) atTop := by
     simpa [div_eq_mul_inv] using hsq.inv_tendsto_nhdsGT_zero.const_mul_atTop hk
   refine tendsto_atTop_mono' _ ?_ (tendsto_atTop_add_const_right _ B₀ h1)
-  filter_upwards [self_mem_nhdsWithin] with d hd using hm d hd
-
-
-/-- **Non-self-intersection from the logarithmic disc estimate.** The proof of
-    `cor:non-self-intersection` shows that, near the closest pair, the kernel
-    `[2]_q/(r² − ħ_q²)` integrates to at least a positive multiple `c` of
-    `log (1/(d − h))`, with `h = |ħ_q|`, and (B) bounds the rest below by `B₀`.
-    Given that lower bound for every `d > h`, the categorical mass diverges as
-    `d ↓ h`. -/
--- Ref: [leitner2026] climax-volume-mass/non-self-intersection-proof.md
-theorem non_self_intersection_of_log_bound {h c B₀ : ℝ} (hc : 0 < c) (m : ℝ → ℝ)
-    (hm : ∀ d, h < d → c * Real.log (1 / (d - h)) + B₀ ≤ m d) :
-    Tendsto m (𝓝[>] h) atTop := by
-  have hsub : Tendsto (fun d : ℝ => d - h) (𝓝[>] h) (𝓝[>] 0) := by
-    rw [tendsto_nhdsWithin_iff]
-    constructor
-    · have : Tendsto (fun d : ℝ => d - h) (𝓝 h) (𝓝 (h - h)) :=
-        (continuous_id.sub continuous_const).tendsto h
-      rw [sub_self] at this
-      exact this.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with d hd
-      simp only [Set.mem_Ioi] at hd ⊢
-      linarith
-  have hinv : Tendsto (fun d : ℝ => 1 / (d - h)) (𝓝[>] h) atTop := by
-    simpa [one_div] using hsub.inv_tendsto_nhdsGT_zero
-  have hlog : Tendsto (fun d : ℝ => c * Real.log (1 / (d - h)) + B₀) (𝓝[>] h) atTop :=
-    tendsto_atTop_add_const_right _ B₀
-      ((Real.tendsto_log_atTop.comp hinv).const_mul_atTop hc)
-  refine tendsto_atTop_mono' _ ?_ hlog
   filter_upwards [self_mem_nhdsWithin] with d hd using hm d hd
 
 end QOU.Transcendental.BraidsAndKnots.NonSelfIntersection
