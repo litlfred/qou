@@ -1,13 +1,13 @@
 ---
 # qou-kn0n
 title: 'RC drain: colour-tube-monodromy-braided (structural conjecture-untracked)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:47:49Z
-updated_at: 2026-12-08T00:23:01Z
+updated_at: 2026-12-08T01:12:29Z
 parent: qou-kmab
 ---
 
@@ -18,3 +18,6 @@ The block leaves the result-completeness findings (baseline entry drained), via 
 
 
 2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.
+
+
+2026-12-08: merged (#13204 / #13214).

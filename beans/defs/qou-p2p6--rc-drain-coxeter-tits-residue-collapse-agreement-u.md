@@ -1,13 +1,13 @@
 ---
 # qou-p2p6
 title: 'RC drain: coxeter-tits-residue-collapse (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:47:42Z
-updated_at: 2026-12-08T00:01:21Z
+updated_at: 2026-12-08T01:12:26Z
 parent: qou-kmab
 ---
 
@@ -18,3 +18,6 @@ The block leaves the result-completeness findings (baseline entry drained), via 
 
 
 Review 2026-12-08: agree (pass) recorded by agent:braids-knots-drain-reviewer-2026-12-07; drained from the baseline in the QA PR. Closes on merge.
+
+
+2026-12-08: merged (#13204 / #13214).

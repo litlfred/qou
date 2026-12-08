@@ -1,14 +1,14 @@
 ---
 # qou-9adr
 title: 'RC drain: jones-markov-trace (agreement stale)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - rc-disagree
 created_at: 2026-12-07T23:47:44Z
-updated_at: 2026-12-08T00:23:00Z
+updated_at: 2026-12-08T01:12:28Z
 parent: qou-kmab
 ---
 
@@ -22,3 +22,6 @@ Review 2026-12-08: FAIL (disagree), recorded in jones-markov-trace.qa.json. Lean
 
 
 2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.
+
+
+2026-12-08: merged (#13204 / #13214).

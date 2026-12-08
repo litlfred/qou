@@ -1,14 +1,14 @@
 ---
 # qou-rwfw
 title: 'RC drain: colour-singlet-exterior-flavour-symmetric (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - rc-disagree
     - result-completeness
 created_at: 2026-12-07T23:47:41Z
-updated_at: 2026-12-08T00:22:57Z
+updated_at: 2026-12-08T01:12:27Z
 parent: qou-kmab
 ---
 
@@ -22,3 +22,6 @@ Review 2026-12-08: FAIL (disagree), recorded in colour-singlet-exterior-flavour-
 
 
 2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.
+
+
+2026-12-08: merged (#13204 / #13214).

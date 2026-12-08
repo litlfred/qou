@@ -1,14 +1,14 @@
 ---
 # qou-k7tj
 title: 'RC drain: r-matrix-braiding-structure (agreement stale)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - rc-vacuous
 created_at: 2026-12-07T23:47:47Z
-updated_at: 2026-12-08T00:23:01Z
+updated_at: 2026-12-08T01:12:29Z
 parent: qou-kmab
 ---
 
@@ -22,3 +22,6 @@ Review 2026-12-08: FAIL (vacuous), recorded in r-matrix-braiding-structure.qa.js
 
 
 2026-12-08: fixed on branch claude/braids-knots-cheap-fixes-2026-12-08 (owner card 'Yes, cheap fixes first'); closes on merge.
+
+
+2026-12-08: merged (#13204 / #13214).
