@@ -1,5 +1,6 @@
 ---
 # qou-2n36
+$schema: bean/1.0.0
 title: 'RC drain: reeb-u1-chart-swap (agreement stale)'
 status: in-progress
 type: task
