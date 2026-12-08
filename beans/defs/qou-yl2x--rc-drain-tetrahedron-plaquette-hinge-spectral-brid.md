@@ -1,13 +1,13 @@
 ---
 # qou-yl2x
 title: 'RC drain: tetrahedron-plaquette-hinge-spectral-bridge (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:40Z
-updated_at: 2026-12-07T23:54:38Z
+updated_at: 2026-12-08T01:23:41Z
 parent: qou-hdub
 ---
 

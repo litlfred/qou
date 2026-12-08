@@ -1,13 +1,13 @@
 ---
 # qou-v4x6
 title: 'RC drain: huygens-q-geodesic-caustic-and-belt-folding (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:37Z
-updated_at: 2026-12-07T23:54:36Z
+updated_at: 2026-12-08T01:23:38Z
 parent: qou-hdub
 ---
 

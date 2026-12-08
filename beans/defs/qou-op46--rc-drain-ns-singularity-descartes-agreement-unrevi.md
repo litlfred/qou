@@ -1,13 +1,13 @@
 ---
 # qou-op46
 title: 'RC drain: ns-singularity-descartes (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:34Z
-updated_at: 2026-12-07T23:54:33Z
+updated_at: 2026-12-08T01:23:35Z
 parent: qou-hdub
 ---
 

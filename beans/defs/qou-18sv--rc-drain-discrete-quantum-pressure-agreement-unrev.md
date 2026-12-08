@@ -1,13 +1,13 @@
 ---
 # qou-18sv
 title: 'RC drain: discrete-quantum-pressure (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:34Z
-updated_at: 2026-12-07T23:54:32Z
+updated_at: 2026-12-08T01:23:35Z
 parent: qou-hdub
 ---
 

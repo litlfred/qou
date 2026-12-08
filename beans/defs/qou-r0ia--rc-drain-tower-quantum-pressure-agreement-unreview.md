@@ -1,13 +1,13 @@
 ---
 # qou-r0ia
 title: 'RC drain: tower-quantum-pressure (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:36Z
-updated_at: 2026-12-07T23:54:34Z
+updated_at: 2026-12-08T01:23:37Z
 parent: qou-hdub
 ---
 

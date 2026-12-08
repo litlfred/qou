@@ -1,13 +1,13 @@
 ---
 # qou-024p
 title: 'RC drain: kennelly-stellar-exact (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:38Z
-updated_at: 2026-12-07T23:54:36Z
+updated_at: 2026-12-08T01:23:39Z
 parent: qou-hdub
 ---
 

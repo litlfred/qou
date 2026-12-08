@@ -1,13 +1,13 @@
 ---
 # qou-ymox
 title: 'RC drain: discrete-vortex-spectrum (structural no-narrative-proof)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:34Z
-updated_at: 2026-12-07T23:43:48Z
+updated_at: 2026-12-08T01:23:35Z
 parent: qou-hdub
 ---
 

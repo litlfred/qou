@@ -1,13 +1,13 @@
 ---
 # qou-vv6l
 title: 'RC drain: p1-spectral-sobolev (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:35Z
-updated_at: 2026-12-07T23:54:33Z
+updated_at: 2026-12-08T01:23:36Z
 parent: qou-hdub
 ---
 

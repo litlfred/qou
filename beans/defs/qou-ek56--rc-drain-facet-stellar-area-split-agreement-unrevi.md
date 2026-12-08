@@ -1,13 +1,13 @@
 ---
 # qou-ek56
 title: 'RC drain: facet-stellar-area-split (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:37Z
-updated_at: 2026-12-07T23:54:35Z
+updated_at: 2026-12-08T01:23:38Z
 parent: qou-hdub
 ---
 

@@ -1,13 +1,13 @@
 ---
 # qou-d6gl
 title: 'RC drain: quantum-peter-weyl (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:35Z
-updated_at: 2026-12-07T23:54:34Z
+updated_at: 2026-12-08T01:23:37Z
 parent: qou-hdub
 ---
 

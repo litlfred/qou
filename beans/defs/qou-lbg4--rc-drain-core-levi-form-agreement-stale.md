@@ -1,13 +1,13 @@
 ---
 # qou-lbg4
 title: 'RC drain: core-levi-form (agreement stale)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:33Z
-updated_at: 2026-12-07T23:54:32Z
+updated_at: 2026-12-08T01:23:35Z
 parent: qou-hdub
 ---
 

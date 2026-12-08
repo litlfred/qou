@@ -1,13 +1,13 @@
 ---
 # qou-g2cm
 title: 'RC drain: kron-tower-resistance (agreement unreviewed)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:43:39Z
-updated_at: 2026-12-07T23:54:37Z
+updated_at: 2026-12-08T01:23:39Z
 parent: qou-hdub
 ---
 
