@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w4e2
-title: "Wave-4 Phase 1A \u2014 Full 3\u00d73 Skew-Cayley Electroweak Unitarity, Correlated (V_ud^\u2605, g_A^\u2605, \u0394_R^V) (Ft, \u03c4_n) Evaluation, & Two-Coupling Projective GQW Weinberg Running (RT-02, RT-03)"
-status: todo
+# qou-w4e2
+title: Wave-4 Phase 1A — Full 3×3 Skew-Cayley Electroweak Unitarity, Correlated (V_ud^★, g_A^★, Δ_R^V) (Ft, τ_n) Evaluation, & Two-Coupling Projective GQW Weinberg Running (RT-02, RT-03)
+status: completed
 type: task
 priority: high
-parent: qou-10v9
 created_at: 2026-12-09T04:57:20Z
-updated_at: 2026-12-09T04:57:20Z
+updated_at: 2026-12-09T07:33:49Z
+parent: qou-10v9
 ---
 
 Owner-approved Wave-4 Phase 1A specification (v2.0 Post-Red-Team Scrub; enforces `RT-02`, `RT-03`, and `REQ-GLOBAL-01..06`).
@@ -159,3 +158,5 @@ Execute strictly after Slot 01 drains `#13276`–`#13280` and the 7 saved Wave-2
   • R. L. Hall & H. R. Post, *Many-particle systems: IV. Short-range interactions*, *Proc. Phys. Soc.* **90** (1967), 381–396.  
   • T. E. O. Ericson & W. Weise, *Pions and Nuclei*, Clarendon Press, Oxford (1988), §3.4–3.6.  
   • R. Machleidt, K. Holinde & Ch. Elster, *The Bonn meson-exchange model for the nucleon-nucleon interaction*, *Phys. Rep.* **149** (1987), 1–89 (Appendix A, dipole-regularized coordinate-space Y\_0, Y\_2).
+
+- 2026-12-09T07:33Z (merge-steward): Completed Wave-4 Phase 1A (`QOU.StandardModel.ElectroweakTriangleAndWeinbergRG` Stage-`T2` `0 sorry` + 85-dps witness: `|V_ud*|` `+0.065%`, `|V_us*|` `+0.272%` [`+0.72σ`], `|V_cb*|` `+1.09%` [`+0.58σ`], superallowed `Ft* = 3072.445 s` [`+57 ppm`, `+0.24σ`, `166.7x` cut], `sin²θ_W(M_Z)` `+0.50%` MS-bar / `+0.12%` on-shell; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13284 (`3aa08e3f03eb5db8998be323d361a45488db8d74` -> `2e56dc73a0e53bdc9e0b84c3554737e7a5d73c8e`).
