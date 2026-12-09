@@ -4161,6 +4161,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-09: JWST Little Red Dots spectroscopy (EIGER/FRESCO and UNCOVER surveys) for differential-q throat redshift (qou-lr2s).
   { id: "matthee2024" },
   { id: "greene2024" },
+  // 2026-12-09: Lichtenbaum-Schlessinger cotangent complex & Schlessinger square-zero Artin deformation smoothness.
+  { id: "lichtenbaum-schlessinger1967" },
+  { id: "schlessinger1968" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

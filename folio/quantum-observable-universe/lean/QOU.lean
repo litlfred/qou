@@ -679,6 +679,7 @@ import BraidKnotOctonion.WedderburnUnconditional
 -- WedderburnTrace results be instantiated at (2,1) rather than left conditional
 -- on a classical value the corpus had not written down (bean qou-v7ms).
 import QOU.BraidsAndKnots.SeminormalDimSmall
+import QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes
 import QOU.Core.Glossary
 import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ

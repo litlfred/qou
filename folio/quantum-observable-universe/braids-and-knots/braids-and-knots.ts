@@ -280,6 +280,8 @@ export default chapter({
         "braid-prime-tests-are-frobenius-tests",
         "bar-involution-cosymmetry-folding",
         "bar-involution-cosymmetry-folding-proof",
+        "shaped-tetrahedra-qsc-and-nonabelian-stokes",
+        "shaped-tetrahedra-qsc-and-nonabelian-stokes-proof",
       ],
     }),
 
@@ -380,6 +382,7 @@ export default chapter({
         "figure-eight-muon-anchor-reading",
         "pion-half-figure-eight-formalization-note",
         "pion-half-figure-eight-decay-reading",
+        "shaped-tetrahedra-qsc-and-nonabelian-stokes-complements",
       ],
     }),
   ],
