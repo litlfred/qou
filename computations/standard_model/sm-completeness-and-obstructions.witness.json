@@ -1,0 +1,473 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T22:18:57.050509+00:00",
+  "commitSha": "0246b2acfcef29dac86eeb45e130881153efa137",
+  "assertions": [
+    {
+      "name": "even_exterior_k5_weyl_count_16",
+      "computed": "16",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.even_exterior_k5_weyl_count_16"
+    },
+    {
+      "name": "all_four_cleared_anomalies_vanish",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.anomaly_cancellation_cleared_identities"
+    },
+    {
+      "name": "o_qou_flat_1h_d_le_4_bijects_with_o_sm_27",
+      "computed": "27:0",
+      "expected": "27:0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison"
+    },
+    {
+      "name": "minimal_o_sm_25_incomplete_at_d_le_4_by_2_nuR_operators",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison"
+    },
+    {
+      "name": "zero_d_le_4_delta_b_or_l_singlets_without_nuR",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.exhaustive_matter_higgs_singlets_d4_and_d5"
+    },
+    {
+      "name": "unique_d_eq_5_weinberg_singlet_without_nuR",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.exhaustive_matter_higgs_singlets_d4_and_d5"
+    },
+    {
+      "name": "full_active_o_qou_35_minus_o_sm_27_has_8_explicit_operators",
+      "computed": "35:8",
+      "expected": "35:8",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison"
+    },
+    {
+      "name": "stage_t2_symbolic_commring_identities_rows_28_to_35_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification of Rows 28-35 [CommRing R] laws and q-fission factorization"
+    },
+    {
+      "name": "row29_typeb_muon_equipartition_sub_2ppb_and_jet_converged",
+      "computed": "1.3423302444173471044e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "StandardModelCompletenessAndObstructions.row29_type_b_reflection_portal_and_euler_double_pole"
+    },
+    {
+      "name": "rows_33_to_35_regge_hausdorff_and_reeb_kms_bounds_85dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.row33_cell_entropy_pos_and_hausdorff_gt_one & row35_reeb_kms_dissipation_bounds"
+    },
+    {
+      "name": "q0_fourth_generation_fission_factorization_85dps",
+      "computed": "1.232398962547248647269947228585958406744131752972219242389365932259629184391372086881",
+      "expected": "1.232398962547248647269947228585958406744131752972219242389365932259629184391372086881",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "StandardModelCompletenessAndObstructions.qou_forbids_fourth_odd_torus_generation"
+    },
+    {
+      "name": "q0_skein_loop_excess_positivity_and_identity_85dps",
+      "computed": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "expected": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "StandardModelCompletenessAndObstructions.qou_minus_physics_sm27_local_q_skein_dispersion"
+    },
+    {
+      "name": "patisalam_k7_geometric_mean_mz_mr_k14_85dps",
+      "computed": "0.000000001312823438415558794352564197620870782925179865811118880264247546188782009478926188092",
+      "expected": "0.000000001312823438415558794352564197620870782925179865811118880264247546188782009478926188092",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "(M_Z / M_{4C}^{(k=7)})^2 = M_Z / M_R^{(k=14)} = (q_0^2 - 1)^{14} at q_0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "sm-completeness-and-obstructions",
+  "scriptFile": "sm_completeness_and_obstructions_probe.py",
+  "scriptHash": "0048eda3399c",
+  "scriptCommitSha": "d13e545816502e1cb3b5d0c50b45730e23aaac16",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/sm_completeness_and_obstructions_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/sm_completeness_and_obstructions_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit witness (w8a4): full 35-operator active QOU catalog (Rows 1-27 matching O_SM^(27) + Rows 28-35 explicit beyond-SM QOU operators) plus Row 36 open ker rho_{G_SM} IR sector, Stage-T2 [CommRing R] symbolic verification, and 85-dps quantitative observable impacts across derived thresholds (selected = none).",
+  "contentBlock": "thm:qou-operator-exhaustion-vs-physics-sm",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "calibrations_used": [
+      "CAL-1: m_e (CODATA electron rest mass)",
+      "CAL-2: q_0 = q_at(95) from proton-electron mass ratio m_p / m_e",
+      "CAL-3: m_{pi^+-} = 139.57039 MeV (charged-pion mass)"
+    ],
+    "operator_exhaustion_and_set_comparison": {
+      "even_exterior_k5_dimensions": {
+        "binom_5_0": 1,
+        "binom_5_2": 10,
+        "binom_5_4": 5,
+        "even_exterior_total": 16,
+        "weyl_multiplet_total": 16,
+        "grade_0_weyl_sum": 1,
+        "grade_2_weyl_sum": 10,
+        "grade_4_weyl_sum": 5
+      },
+      "cleared_anomaly_identities": {
+        "gravitational_sum_6Y": 0,
+        "su3_sq_u1_sum_6Y": 0,
+        "su2_sq_u1_sum_6Y": 0,
+        "cubic_u1_sum_216Y3": 0
+      },
+      "set_comparison_qou_vs_physics_sm": {
+        "count_O_QOU_active_enumerated": 35,
+        "count_O_QOU_flat_1H_d_le_4": 27,
+        "count_O_SM_27_massive_nu": 27,
+        "count_O_SM_25_minimal": 25,
+        "count_gauge_current_vertices": 10,
+        "symmetric_difference_O_QOU_flat_vs_O_SM_27": [],
+        "symmetric_difference_count_flat_vs_sm27": 0,
+        "O_QOU_flat_minus_O_SM_25": [
+          "kinNuR",
+          "yukawaAndMajoranaSeesawNuR"
+        ],
+        "O_QOU_flat_minus_O_SM_25_count": 2,
+        "O_QOU_active_minus_O_SM_27_rows_28_to_35": [
+          "typeBSecondHiggsKineticAndMass",
+          "typeBReflectionPortalAndEquipartition",
+          "dim5WeinbergLeptonicSingletJet",
+          "dim6PatiSalamChiralThresholdFourFermion",
+          "brunnianThreeBodyMilnorAndMiyazawaContact",
+          "simplicialReggeDeficitAndBraidEntropyGravity",
+          "localQDifferentialHeckeSkeinAndRibbonDispersion",
+          "reebKmsNonZeroQDifferentialDissipation"
+        ],
+        "O_QOU_active_minus_O_SM_27_count": 8,
+        "row_36_open_ir_sector": "kerGsmNeutralKnotCount + nonMarkovCentreCount"
+      },
+      "exhaustive_singlet_scan_up_to_d5": {
+        "bilinears_scanned_no_nuR": 16,
+        "total_monomial_tuples_scanned_no_nuR": 576,
+        "singlets_d_le_4_no_nuR": [
+          {
+            "bilinear": "none",
+            "n_H": 1,
+            "n_H_tilde": 1
+          },
+          {
+            "bilinear": "none",
+            "n_H": 2,
+            "n_H_tilde": 2
+          },
+          {
+            "bilinear": "qL_uRc",
+            "n_H": 1,
+            "n_H_tilde": 0
+          },
+          {
+            "bilinear": "qL_dRc",
+            "n_H": 0,
+            "n_H_tilde": 1
+          },
+          {
+            "bilinear": "lL_eRc",
+            "n_H": 0,
+            "n_H_tilde": 1
+          }
+        ],
+        "delta_B_or_L_violating_d_le_4_no_nuR_count": 0,
+        "delta_B_or_L_violating_d_eq_5_no_nuR": [
+          {
+            "bilinear": "lL_lL",
+            "n_H": 2,
+            "n_H_tilde": 0
+          }
+        ],
+        "nuR_singlets_d_le_4": [
+          {
+            "bilinear": "lL_nuRc",
+            "n_H": 1,
+            "n_H_tilde": 0
+          },
+          {
+            "bilinear": "nuRc_nuRc",
+            "n_H": 0,
+            "n_H_tilde": 0
+          }
+        ]
+      }
+    },
+    "symbolic_stage_t2_verification": {
+      "row28_type_b_triangle_shift_defect": 0,
+      "cleared30_slopes_NH1": [
+        123,
+        -95,
+        -210
+      ],
+      "cleared30_slopes_NH2": [
+        126,
+        -90,
+        -210
+      ],
+      "slopes_defect": 0,
+      "row29_equipartition_and_euler_pole_defect": 0,
+      "row30_weinberg_seesaw_splitting_defect": 0,
+      "row31_patisalam_sweedler_mean_defect": 0,
+      "row32_brunnian_and_miyazawa_defect": 0,
+      "row33_hausdorff_excess_defect": 0,
+      "row34_skein_and_ribbon_defect": 0,
+      "row35_reeb_kms_entropy_defect": 0,
+      "q9_sub_3q3_factorization_defect": 0,
+      "total_symbolic_defects": 0
+    },
+    "calibration_and_derived_threshold_scales_at_q0": {
+      "selected": "none",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_skein_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "u0_sweedler_step_q0_sq_minus_1_85dps": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "m_e_MeV_85dps": "0.5109989506900000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_GeV_85dps": "0.9382720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_pi_charged_MeV": "139.57039",
+      "inv_alpha_EM_0_form_b_85dps": "137.0359992713411341151215889253484585354435573925035363872066164021590245281406996405",
+      "inv_alpha_EM_MZ_q0_85dps": "128.5051748903903220705315458295528301660919335186079508328671534805301934205588380337",
+      "v_EW_q0_GeV_85dps": "246.2196435617122635841685566247716251747384371388162340698085217280305528841457478503",
+      "M_W_q0_GeV_85dps": "80.23967233988481572601314608409684799048133640208079604129406564312610896911532346069",
+      "M_Z_q0_GeV_85dps": "91.05654175318418378326600972469717319175354492725181444263348641944844504478248944788",
+      "abs_tr_M4_P1_q0_85dps": "0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459",
+      "M_H2_TypeB_single_pole_GeV_85dps": "494414.0254617156116580233148077532838300206778159562362206140352741021878902817483413",
+      "M_R_TypeB_Markov_sq_GeV_85dps": "2684543294.383458110192181226386395715799129639160245692978677716564123006694702425980",
+      "M_4C_Sweedler_k6_GeV_85dps": "583168.6338910137645937812368326612042378030084605747202950220944683295252498449355785",
+      "M_4C_Sweedler_k7_GeV_85dps": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
+      "M_4C_Sweedler_k8_GeV_85dps": "10829834.63948339990696991061600484181973868343457262061519113723584441969264718233028",
+      "M_R_Sweedler_k12_GeV_85dps": "3734884380.697652507555207675767842813549104802743770995778909151063750895532794787219",
+      "M_R_Sweedler_k14_GeV_85dps": "69359320597.65778506659352323634429676598967883692005571340919924342564468377544899297",
+      "M_R_Sweedler_k15_GeV_85dps": "298895009952.4173882255132447970728383963893398928034726022364392129031796260580249341",
+      "Lambda_EWB_cubic_GeV_85dps": "2143912666026783.247289064754101248126374211098287212093303692870513685078274725376856"
+    },
+    "preregistered_qou_minus_sm27_dimensionless_suppressions": {
+      "selected": "none",
+      "MZ_over_MR_k14_85dps": "0.000000001312823438415558794352564197620870782925179865811118880264247546188782009478926188092",
+      "MZ_over_M4C_k6_sq_85dps": "0.00000002438001621248993103727237534666819572985552282240019308766661687254325763938833597799",
+      "MZ_over_M4C_k7_sq_85dps": "0.000000001312823438415558794352564197620870782925179865811118880264247546188782009478926188092",
+      "MZ_over_M4C_k8_sq_85dps": "0.00000000007069336482107404190120570888994133643398492920663252880477040388127674269023429634352",
+      "mp_over_M4C_k7_sq_85dps": "0.0000000000001393932078947744010025028986437396207971718229212277916395668483375187938442399562529",
+      "mp_over_Lambda_EWB_pow4_85dps": "3.668485699210244707808375205139699710767099489969340931517865229989512237598987462683e-62",
+      "MZ_over_Lambda_EWB_sq_85dps": "0.000000000000000000000000001803881996832354523486565470111647606673340947756057604352549771752627610990533382750",
+      "MZ_over_MH2_TypeB_single_pole_sq_85dps": "0.00000003391882036087503568781587699703975543588145019255509698985765741252888757766910746997",
+      "MZ_over_MR_TypeB_Markov_sq_sq_85dps": "0.000000000000001150486374673310886207997232691846837762882828677723115942599058408618929363260010390",
+      "skein_loop_excess_dq_minus_2_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "fourth_gen_fission_gap_q9_minus_3q3_85dps": "1.232398962547248647269947228585958406744131752972219242389365932259629184391372086881"
+    },
+    "beyond_sm_qou_operators_rows_28_to_36_85dps": {
+      "selected": "none",
+      "row_28_typeB_second_higgs_doublet": {
+        "operator_id": 28,
+        "class_name": "typeBSecondHiggsKineticAndMass",
+        "lagrangian_form": "(D_mu H_2)^dagger (D^mu H_2) - M_{H_2}^2 H_2^dagger H_2",
+        "lean_theorem": "qou_minus_physics_sm27_type_b_second_doublet",
+        "M_H2_Sweedler_k2_from_MZ_GeV_85dps": "1690.981360658183613036479303517529509511375482707805458075956332884599681559866038951",
+        "M_H2_TypeB_single_pole_GeV_85dps": "494414.0254617156116580233148077532838300206778159562362206140352741021878902817483413",
+        "cleared30_slope_shift": [
+          3,
+          5,
+          0
+        ],
+        "cleared30_slopes_NH2": [
+          126,
+          -90,
+          -210
+        ],
+        "top_yukawa_2x_slope_2HDM_to_1HDM": [
+          1,
+          -3
+        ],
+        "delta_sin2_thetaW_1loop_NH2_vs_NH1_k2_to_k14_85dps": "0.0009046026431888839223241668190215688270676143478968357070334317381583808092935213960633"
+      },
+      "row_29_typeB_reflection_portal_equipartition": {
+        "operator_id": 29,
+        "class_name": "typeBReflectionPortalAndEquipartition",
+        "lagrangian_form": "Cross-doublet quartic & Type-B (2,1) Borromean Z/3Z valence equipartition portal",
+        "lean_theorem": "row29_type_b_reflection_portal_and_euler_double_pole",
+        "tr_M4_P1_signed_q0_85dps": "-0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459",
+        "delta_k_q0_85dps": "0.0004498505574973766487476190683230749344320440680725859625723199625739151012912548073549",
+        "m_mu_bare_12_MeV_85dps": "105.6583978113418139261706788652251516295752535419977054482899417518861032579397928303",
+        "m_mu_bare_12_rel_ppb": "211.1649143604916647508481",
+        "m_mu_TypeB_MeV_85dps": "105.6583753916993480465222160291809861191188688823490782609073553321301505858491045300",
+        "m_mu_TypeB_rel_ppb": "-1.025007733092373580652099",
+        "jet_contraction_residual": "1.3423302444173471044e-92"
+      },
+      "row_30_dim5_weinberg_leptonic_singlet": {
+        "operator_id": 30,
+        "class_name": "dim5WeinbergLeptonicSingletJet",
+        "lagrangian_form": "(kappa_W / 2 M_R) (L_L H)^2",
+        "lean_theorem": "row30_dim5_weinberg_seesaw_splitting",
+        "M_R_Sweedler_k14_GeV_85dps": "69359320597.65778506659352323634429676598967883692005571340919924342564468377544899297",
+        "m_D3_sqrt_q0_mtau_GeV_85dps": "1.872134976845782048914276799216253568117379291049420960667290835982080325239500336898",
+        "kappa_W_over_2MR_GeV_inv_85dps": "0.0000000000000008335354740366357750155940061377952911640831370431522131966085257921633405688229763956",
+        "m_nu3_tree_eV_85dps": "0.05053234866386096795283006419041463792892584388048792135504001536866938374937014930537",
+        "weinberg_1loop_rg_factor_85dps": "0.7162558605610389732771050695796077010549992056145661065928689025088167022097663788474",
+        "m_nu3_1loop_eV_85dps": "0.03619409087840420553313998672812252167223158422854043734790602439362332816982540251378"
+      },
+      "row_31_dim6_patisalam_chiral_four_fermion": {
+        "operator_id": 31,
+        "class_name": "dim6PatiSalamChiralThresholdFourFermion",
+        "lagrangian_form": "(g_{4C}^2 / M_{4C}^2) (Qbar_L gamma^mu L_L)(Lbar_L gamma_mu Q_L)",
+        "lean_theorem": "row31_dim6_patisalam_sweedler_mean_and_triality",
+        "M_4C_Sweedler_k6_GeV_85dps": "583168.6338910137645937812368326612042378030084605747202950220944683295252498449355785",
+        "M_4C_Sweedler_k7_GeV_85dps": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
+        "M_4C_Sweedler_k8_GeV_85dps": "10829834.63948339990696991061600484181973868343457262061519113723584441969264718233028",
+        "Lambda_EWB_cubic_GeV_85dps": "2143912666026783.247289064754101248126374211098287212093303692870513685078274725376856",
+        "MZ_over_M4C_k7_sq_85dps": "0.000000001312823438415558794352564197620870782925179865811118880264247546188782009478926188092",
+        "mp_over_M4C_k7_sq_85dps": "0.0000000000001393932078947744010025028986437396207971718229212277916395668483375187938442399562529",
+        "delta_3B_triality": 0,
+        "proton_open_decay_width_Gamma_p": "0"
+      },
+      "row_32_brunnian_three_body_and_miyazawa_contact": {
+        "operator_id": 32,
+        "class_name": "brunnianThreeBodyMilnorAndMiyazawaContact",
+        "lagrangian_form": "Irreducible 3-body Brunnian K_4 cumulant & 2-pion G-parity Miyazawa isovector MEC",
+        "lean_theorem": "row32_brunnian_cumulant_and_miyazawa_isovector",
+        "two_pion_G_parity": 1,
+        "delta_gA_one_body_protected": "0",
+        "g_A_1body_q0_85dps": "1.268914792763757811156455461341652964811229192124332769282197099716273578933368445721",
+        "mu_p_over_mu_n_1body_85dps": "-1.492921870707822379983206169285005619561392498307271578234182177123544870709468349513",
+        "delta_G_MEC_reeb_pion_85dps": "0.01109382087875816094820766407534005459756170113470822047595988319185025737389851081631",
+        "delta_G_MEC_reeb_cell_85dps": "0.003565059681850017260327262719133463249809587036000751042581021143963547163396689684190",
+        "delta_G_MEC_skein_pion_85dps": "0.01170386222752991122479280479226060788390878090365751628213044791616953215853526581247",
+        "delta_G_MEC_h3_jm_pion_85dps": "0.004365393143862731214896845368359046769147633901524944423442368193606532811291766966367",
+        "mu_p_over_mu_n_reeb_pion_85dps": "-1.488911534531821613957669890146778469063286604291773306215279539360770995414490046167",
+        "mu_p_over_mu_n_reeb_cell_85dps": "-1.491625972258918078424648562452070310966640815036192784119198421914684152139163313764",
+        "mu_p_over_mu_n_skein_pion_85dps": "-1.488692900962323926436238303480617383036078455190900609820072179287289873682336799416",
+        "mu_p_over_mu_n_h3_jm_pion_85dps": "-1.491335987196633825832786607008747284127199409354865139305510696980618491813655713055"
+      },
+      "row_33_simplicial_regge_and_braid_entropy_gravity": {
+        "operator_id": 33,
+        "class_name": "simplicialReggeDeficitAndBraidEntropyGravity",
+        "lagrangian_form": "S_Regge[q(x)] simplicial deficit & cell braid-entropy gravitational action",
+        "lean_theorem": "row33_cell_entropy_pos_and_hausdorff_gt_one",
+        "G_Planck_cell_units": 1,
+        "S_cell_q0_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+        "d_H_hausdorff_q0_85dps": "1.088291825909367410155785022452473671148826164585673716618877225889419854263672837745"
+      },
+      "row_34_local_q_differential_hecke_and_ribbon_dispersion": {
+        "operator_id": 34,
+        "class_name": "localQDifferentialHeckeSkeinAndRibbonDispersion",
+        "lagrangian_form": "Local-q(x) differential Hecke skein & Jones-Wenzl ribbon-twist dispersion",
+        "lean_theorem": "row34_euler_deriv_skein_and_ribbon_elasticity",
+        "kappa_Hecke_dq_over_hq_85dps": "9.618740996217626161688931365553114091605648333346071256070618607467491481741261674199",
+        "skein_loop_excess_dq_minus_2_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+        "ribbon_twist_elasticities_l1_l2": [
+          3,
+          5
+        ],
+        "dv_offset_at_5e_minus_4_dq_over_q0_km_s_85dps": "1441.813003060725424968915082736232301538447240268711033250279086956608213202637478665"
+      },
+      "row_35_reeb_kms_nonzero_q_differential_dissipation": {
+        "operator_id": 35,
+        "class_name": "reebKmsNonZeroQDifferentialDissipation",
+        "lagrangian_form": "Reeb-flow KMS d_q^2 != 0 action-defect dissipation Delta_KMS",
+        "lean_theorem": "row35_reeb_kms_dissipation_bounds",
+        "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "c_q0_info_speed_85dps": "9.092679456150245391103970355657382563715146368667902264799905300849357266974862637551",
+        "eta_q0_operational_entropy_85dps": "0.8920738011820824422230768631883978230730752662635303910402677756258599026849699292764",
+        "chi_q0_susceptibility_85dps": "0.8197009110462381242665511937013904195717002449397871156318436211110806623933503428555"
+      },
+      "row_36_open_ker_gsm_dark_braid_and_centre_ir_sector": {
+        "operator_id": 36,
+        "class_name": "PhysicsSmCompletenessAgainstQouQuestion",
+        "lagrangian_form": "G_SM-neutral topological knot operators in ker rho_{G_SM} & non-Markov centre modes",
+        "lean_carrier": "QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
+        "dim_SU3": 1,
+        "dim_SU2": 1,
+        "cleared_6Y": 0,
+        "Q_EM": 0,
+        "couples_only_to_rows": [
+          33,
+          34
+        ],
+        "flat_ir_operator_count_formula": "27 + kerGsmNeutralKnotCount + nonMarkovCentreCount",
+        "full_active_plus_ir_operator_count_formula": "35 + kerGsmNeutralKnotCount + nonMarkovCentreCount"
+      }
+    },
+    "formal_open_question_ir_completeness_branches": {
+      "lean_carrier": "QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
+      "conjecture_label": "conj:physics-sm-completeness-against-qou",
+      "branch_I_infrared_complete": {
+        "lean_carrier": "QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmInfraredCompleteAgainstQou",
+        "conjecture_label": "conj:physics-sm-infrared-completeness-branch",
+        "condition": "qouIrFlatTotalCount = 27 (kerGsmNeutralKnotCount = 0 and nonMarkovCentreCount = 0)",
+        "physical_prediction": "O_QOU^{IR,flat} \\ O_SM^{(27)} = empty set below M_{H_2}(q_0) at grad q = 0 (zero sub-M_{H_2} BSM, axion, or dark-sector fields)"
+      },
+      "branch_II_infrared_incomplete": {
+        "lean_carrier": "QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmInfraredIncompleteAgainstQou",
+        "conjecture_label": "conj:physics-sm-infrared-incompleteness-branch",
+        "condition": "27 < qouIrFlatTotalCount (kerGsmNeutralKnotCount > 0 or nonMarkovCentreCount > 0)",
+        "physical_prediction": "O_QOU^{IR,flat} \\ O_SM^{(27)} != empty set via surviving G_SM-neutral topological knot operators in ker rho_{G_SM} (Q = Y = 0)"
+      }
+    },
+    "comparison_boundary_inputs": {
+      "pdg2024_mz_gev": "91.1876",
+      "pdg2024_mw_gev": "80.3692",
+      "pdg2024_sin2_msbar_mz": "0.23122",
+      "pdg2024_alpha_s_mz": "0.1180",
+      "pdg2024_ga_nucleon": "1.2754",
+      "superk_proton_lifetime_lower_bound_yr": "2.4e34"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
