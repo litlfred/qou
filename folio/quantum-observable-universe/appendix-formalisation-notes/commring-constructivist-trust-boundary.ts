@@ -56,6 +56,7 @@ export default remark({
     "appendix",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Pre-transcription boundary enforcement script: `scripts/pre-transcription-audit.py`." },
     {
       kind: "note",
       date: "2026-11-28",

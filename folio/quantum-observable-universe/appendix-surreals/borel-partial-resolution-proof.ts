@@ -6,4 +6,7 @@ export default proof({
   title: "Proof of the explicit Borel dimensions for the Bring-natural number fields",
   uses: ["prop:borel-partial-resolution"],
   cites: ["borel1974"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): The Lean declaration proves the signatures, the irreducibility and degree of the quintic field, and the resulting ranks $\\mathtt{borelRankPredicted}$ at $n = 2, 3$ along these lines, for the cyclotomic fields through Mathlib's count of their places; Borel's theorem itself is the quoted formula. $\\square$" },
+  ],
 });
