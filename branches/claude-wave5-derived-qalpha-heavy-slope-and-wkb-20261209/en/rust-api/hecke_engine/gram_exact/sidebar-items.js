@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["atom_nf_to_f64","build_atom_nf","det","det_gram_tl_closed_form","gram_matrix","gram_matrix_tl","gram_quotient_inverse","gram_radical","gram_with_weights","hecke_h","invert","markov_z","rat","round_mat","to_f64","trace_weights"]};

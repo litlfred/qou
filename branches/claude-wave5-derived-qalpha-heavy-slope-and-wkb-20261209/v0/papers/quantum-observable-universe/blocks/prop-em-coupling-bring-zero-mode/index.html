@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:em-coupling-bring-zero-mode</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:em-coupling-bring-zero-mode",
+  "kind": "proposition",
+  "title": "Additive Bring zero-mode form $1/\\alpha_{EM} = q\\cdot[9]_q\\cdot[10]_q + 2g/(4\\pi(g-1))$ (conditional)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel1995",
+    "references/suslin1991",
+    "references/bloch2000",
+    "references/riera-rodriguez-1992",
+    "references/beardon1983",
+    "references/ratcliffe",
+    "references/codata2022"
+  ],
+  "tags": [
+    "alpha-em",
+    "fine-structure",
+    "brings-surface",
+    "genus-4",
+    "zero-mode",
+    "gauss-bonnet",
+    "conditional-class",
+    "derivation-lead"
+  ],
+  "leanRef": "qou:QOU.Archimedean.bring_zero_mode_additive_form",
+  "text": "em-coupling-bring-zero-mode.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:em-coupling-bring-zero-mode</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:em-coupling-bring-zero-mode">en/quantum-observable-universe/#prop:em-coupling-bring-zero-mode</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Additive Bring zero-mode form <code class="language-math math-inline">1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))</code> (conditional).</strong> <strong>Conditional on the additive self-consistency postulate and the <code class="language-math math-inline">[10]_q</code> tree coefficient.</strong>
+<em>Let <code class="language-math math-inline">g = 4</code> denote the genus of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>. This is the unique Riemann surface supporting the genus-<code class="language-math math-inline">4</code> torus knots <code class="language-math math-inline">T_{2,9}</code> and <code class="language-math math-inline">T_{3,5}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:force-carrier-bring-uniqueness">force-carrier uniqueness</a>). Assume that the zero-mode density of Bring's surface enters <code class="language-math math-inline">1/\alpha_{EM}</code> additively alongside the tree term, and that the tree coefficient of <code class="language-math math-inline">T_{3,5}</code> is <code class="language-math math-inline">[10]_q</code>. Then</em></p>
+<pre><code class="language-math math-display">  \frac{1}{\alpha_{EM}}
+  \;=\;
+  \underbrace{q\cdot[9]_q\cdot[10]_q}_{\text{tree level}}
+  \;+\;
+  \underbrace{\frac{2g}{4\pi(g-1)}}_{\text{Bring zero-mode}}
+  \;+\;
+  \mathcal{O}(\alpha)
+  \;=\;
+  q\cdot[9]_q\cdot[10]_q + \frac{2}{3\pi} + \mathcal{O}(\alpha).</code></pre>
+<p><em>The constant <code class="language-math math-inline">2/(3\pi) = 8/(12\pi)</code> admits two independent geometric identifications on Bring's surface</em>:</p>
+<ol>
+<li><strong>Hodge / Gauss-Bonnet ratio:</strong>
+<pre><code class="language-math math-display">\frac{2g}{4\pi(g-1)} \;=\; \frac{\dim H^1(M_{\text{Bring}};\,\mathbb{R})}{\mathrm{Area}(M_{\text{Bring}})}.</code></pre>
+<em>The area evaluates under constant negative curvature <code class="language-math math-inline">-1</code> by the hyperbolic Gauss–Bonnet theorem (hyperbolic triangle area equal to angle defect <code class="language-math math-inline">\pi - \alpha - \beta - \gamma</code> summed over the <code class="language-math math-inline">240</code> triangles of the <code class="language-math math-inline">(2,4,5)</code> tiling <span class="cite" data-keys="riera-rodriguez-1992">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/riera-rodriguez-1992/">Riera and Rodríguez 1992</a>]</span>, <span class="cite" data-keys="beardon1983">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/beardon1983/">Beardon 1983</a>, Theorems 7.13.1 and 10.4.3]</span>, <span class="cite" data-keys="ratcliffe">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ratcliffe/">Ratcliffe 2019</a>, Theorem 3.5.5]</span>) as <code class="language-math math-inline">\mathrm{Area} = -2\pi\chi = 4\pi(g-1) = 12\pi</code>.</em></li>
+<li><strong>Sphere-volume ratio:</strong>
+<pre><code class="language-math math-display">\frac{2}{3\pi} \;=\; \frac{\mathrm{Vol}(S^2)}{3\cdot\mathrm{Vol}(S^3)} \;=\; \frac{4\pi}{3\cdot 2\pi^2}.</code></pre>
+</li>
+</ol>
+<h2>Numerical match</h2>
+<p>Evaluation at <code class="language-math math-inline">q_0 = 1.109978595642739\ldots</code> (muon pin, 16 dps) using 60 dps precision yields:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">q\cdot[9]_q\cdot[10]_q</code></td>
+<td align="right"><code class="language-math math-inline">136.823219729\ldots</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">2/(3\pi) = 2g/(4\pi(g-1))</code></td>
+<td align="right"><code class="language-math math-inline">0.212206591\ldots</code></td>
+</tr>
+<tr>
+<td>Sum</td>
+<td align="right"><code class="language-math math-inline">137.035426320\ldots</code></td>
+</tr>
+<tr>
+<td>CODATA-2022 <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> <code class="language-math math-inline">1/\alpha</code></td>
+<td align="right"><code class="language-math math-inline">137.035999177(21)</code></td>
+</tr>
+<tr>
+<td><strong>Residual</strong> (relative)</td>
+<td align="right"><code class="language-math math-inline">-4.2 \times 10^{-6}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The second additive term <code class="language-math math-inline">\alpha/(4\pi) \approx 5.81 \times 10^{-4}</code> brings the relative residual to <code class="language-math math-inline">+5.7 \times 10^{-8}</code>. This approaches the CODATA standard deviation <code class="language-math math-inline">\sigma_\alpha \approx 1.5 \times 10^{-10}</code>.</p>
+<h2>Conjectural physical interpretation</h2>
+<p>The numerical match supports a structural decomposition:</p>
+<pre><code class="language-math math-display">  \frac{1}{\alpha_{EM}}
+  \;=\;
+  q\cdot[9]_q\cdot[10]_q
+  \;+\;
+  \frac{2g}{4\pi(g-1)}
+  \;+\;
+  \mathcal{O}(\alpha).</code></pre>
+<p>The <code class="language-math math-inline">g = 4</code> structure of Bring's surface appears in both main terms. The tree-level coefficient <code class="language-math math-inline">[9]_q[10]_q</code> derives from the unique pair of genus-<code class="language-math math-inline">4</code> torus knots <code class="language-math math-inline">\{T_{2,9}, T_{3,5}\}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:force-carrier-bring-uniqueness">force-carrier uniqueness</a>). The infrared shift <code class="language-math math-inline">2g/(4\pi(g-1))</code> emerges from the Hodge data of the same Bring's surface. This double appearance of <code class="language-math math-inline">g = 4</code> is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.</p>
+<blockquote>
+<p><strong>Conditional theorem.</strong> The constant <code class="language-math math-inline">2/(3\pi) = b_1/\mathrm{Area}</code> is proved at <code class="language-math math-inline">g = 4</code> without further hypotheses. What is assumed is the following. (i) The additive postulate itself: that the zero-mode density is added to <code class="language-math math-inline">1/\alpha_{EM}</code>. (ii) The <code class="language-math math-inline">[10]_q</code> tree coefficient of <code class="language-math math-inline">T_{3,5}</code>, which holds only for one choice of character weights. (iii) The normalisation <code class="language-math math-inline">[2]_q/(8\pi)</code> of the one-loop term. (iv) The coefficient <code class="language-math math-inline">c</code> of the next-order term <code class="language-math math-inline">\alpha\,[2]_q/(8\pi)\,(1 - c\,h^2\alpha)</code>, <code class="language-math math-inline">h = q - q^{-1}</code>. The archimedean dilogarithm limit holds on <code class="language-math math-inline">[0,1)</code>, which covers every argument used here. Bloch-Suslin pentagon uniqueness holds only for the zero functor on the reals and carries no content. A Bloch-group class realising <code class="language-math math-inline">2/(3\pi)</code> is not needed. At <code class="language-math math-inline">q = 1</code> the additive form keeps <code class="language-math math-inline">2/(3\pi) + \alpha/(4\pi)</code>, while the <a href="../../../../../en/quantum-observable-universe/#rem:em-coupling-chern-simons">Chern-Simons correction form</a> reduces to the tree term. Neither is a truncation of the other.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Type</th>
+<th>Residual at <code class="language-math math-inline">q_0</code></th>
+<th>Structural status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bare <code class="language-math math-inline">q[9]_q[10]_q</code></td>
+<td>multiplicative tree</td>
+<td><code class="language-math math-inline">-1.55\times 10^{-3}</code></td>
+<td>Derived</td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:em-coupling-chern-simons">Conjectured Chern-Simons correction form</a></td>
+<td>multiplicative + Gram-det <code class="language-math math-inline">\kappa</code></td>
+<td><code class="language-math math-inline">-4\times 10^{-7}</code></td>
+<td><code class="language-math math-inline">\kappa</code> unproved</td>
+</tr>
+<tr>
+<td><strong>This conjecture (additive Bring zero-mode)</strong></td>
+<td><code class="language-math math-inline">q[9]_q[10]_q + 2g/(4\pi(g-1))</code></td>
+<td><code class="language-math math-inline">-4.2\times 10^{-6}</code></td>
+<td><strong>Geometrically clean; one Bring-genus-4 quantity in each term</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The additive form provides the cleanest structure. It avoids fitted coefficients. Every factor maps to a known geometric or topological invariant of Bring's surface.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:em-coupling-bring-zero-mode</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$ (conditional)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-exterior-square-borromean</li><li>papers/quantum-observable-universe/blocks/prop-em-coupling-projection</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/kassel1995</li><li>references/suslin1991</li><li>references/bloch2000</li><li>references/riera-rodriguez-1992</li><li>references/beardon1983</li><li>references/ratcliffe</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>alpha-em</li><li>fine-structure</li><li>brings-surface</li><li>genus-4</li><li>zero-mode</li><li>gauss-bonnet</li><li>conditional-class</li><li>derivation-lead</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.bring_zero_mode_additive_form</dd>
+<dt>text</dt><dd>em-coupling-bring-zero-mode.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dap4",
+  "dcterms:title": "Q-D-module symbol calculus infra — the keystone geometric prolongation-symbol identification (conj:qdifference-kernel-prolongation-symbol) needs it; builds on the QuantumTorus q-Weyl algebra (NT-T2)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T13:48:00Z",
+  "dcterms:modified": "2026-11-29T10:25:54Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dap4--epic-q-d-module-symbol-calculus-infra-the-keystone.md"
+  },
+  "dcterms:description": "Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: q-D-module symbol calculus infra — the keystone geometric prolongation-symbol identification (conj:qdifference-kernel-prolongation-symbol) needs it; builds on the QuantumTorus q-Weyl algebra (NT-T2)\n\n- **Round 89 (`https://github.com/litlfred/qou/pull/8408`, head `10a16c52a2f1ad211bfb233927428389e8e4dd3e`)**: Formalized theorem + 80-dps witness (`status: in-progress`).\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nNo change; see `qou-p6m1`: the symbol calculus is present (`Machinery/QuantumTorusSymbol`). The latest note above points at batch PR #8408, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: ALREADY-DONE.** Largely ALREADY-DONE per qou-p6m1: the q-D-module symbol calculus is present (Machinery/QuantumTorusSymbol). What remains is the keystone identification, tracked in qou-d8as.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

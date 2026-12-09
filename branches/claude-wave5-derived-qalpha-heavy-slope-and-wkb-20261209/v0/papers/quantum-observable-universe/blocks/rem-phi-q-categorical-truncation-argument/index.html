@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:phi-q-categorical-truncation-argument</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-phi-q-categorical-truncation-argument",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:phi-q-categorical-truncation-argument",
+  "kind": "remark",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation",
+    "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation",
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation",
+  "tags": [
+    "brane-tower",
+    "spectral-sequence",
+    "centre-stratification"
+  ],
+  "text": "phi-q-categorical-truncation-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-phi-q-categorical-truncation-argument/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:phi-q-categorical-truncation-argument</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-phi-q-categorical-truncation-argument</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:phi-q-categorical-truncation-argument">en/quantum-observable-universe/#rem:phi-q-categorical-truncation-argument</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Argument for <a href="../../../../../en/quantum-observable-universe/#conj:phi-q-categorical-truncation"><code class="language-math math-inline">\Phi_q</code> categorical truncation depth</a>.</strong></p>
+<p>The idea is that a trace on a split semisimple Hecke algebra only sees the blocks on which its argument has a non-zero character, so cutting the centre into depth strata and discarding the strata that <code class="language-math math-inline">T_w</code> does not reach changes nothing. This settles the centre-projection half of the conjecture. The second equality, which matches each depth stratum with one factor of the quantum dilogarithm, is a separate claim: it rests on a stated condition, and as a level-by-level identity it is incompatible with the stabilisation that the first half proves. Throughout, GB-depth is Lusztig's <code class="language-math math-inline">a</code>-function, <code class="language-math math-inline">a(\lambda) = \sum_i \binom{\lambda_i}{2}</code>, as fixed in the statement's scope, and <code class="language-math math-inline">A = H_n(K, q)</code> is split semisimple.</p>
+<p><em>Step 1 (the trace splits over blocks).</em> Every trace on <code class="language-math math-inline">A</code>, in particular the Markov trace of <a href="../../../../../en/quantum-observable-universe/#prop:categorical-mass-markov">categorical mass = Markov trace</a>, has the form <code class="language-math math-inline">\tau = \sum_\mu y_\mu \chi_\mu</code>, and <code class="language-math math-inline">\chi_\mu(e_\lambda x) = \delta_{\lambda\mu}\chi_\lambda(x)</code>. Hence <code class="language-math math-inline">\tau(e_\lambda x) = y_\lambda \chi_\lambda(x)</code>: the contribution of a block is its weight times the character of <code class="language-math math-inline">x</code> on that block. Grouping blocks by depth, with <code class="language-math math-inline">E_k = \sum_{a(\lambda) = k} e_\lambda</code>, the depth-<code class="language-math math-inline">k</code> term is <code class="language-math math-inline">\mathfrak{m}^{(k)}(T_w) = \tau(E_k T_w) = \sum_{a(\lambda) = k} y_\lambda \chi_\lambda(T_w)</code>.</p>
+<p><em>Step 2 (nothing above <code class="language-math math-inline">k_\star</code>).</em> By definition <code class="language-math math-inline">k_\star(T_w)</code> is the largest depth of a partition with <code class="language-math math-inline">\chi_\lambda(T_w) \neq 0</code>. Every block of depth <code class="language-math math-inline">k > k_\star(T_w)</code> therefore has <code class="language-math math-inline">\chi_\lambda(T_w) = 0</code>, so by Step 1 its term vanishes. This is item 1 of <a href="../../../../../en/quantum-observable-universe/#prop:cell-depth-truncation">cell-depth truncation of a trace</a>, and it gives item 2: for any weights <code class="language-math math-inline">\alpha_k</code>, the weighted sum <code class="language-math math-inline">\sum_{k \le K'} \alpha_k \mathfrak{m}^{(k)}(T_w)</code> is the same for every cut-off <code class="language-math math-inline">K' \ge k_\star(T_w)</code>, because the extra terms are zero. This is the truncation-invariance part of the conjecture.</p>
+<p><em>Step 3 (the strata recover the trace).</em> The depth idempotents add up to the identity, <code class="language-math math-inline">\sum_k E_k = \sum_\lambda e_\lambda = 1</code>, so with all weights <code class="language-math math-inline">\alpha_k = 1</code> the strata add up to <code class="language-math math-inline">\tau(T_w)</code> (item 3). With other weights the sum is a reweighting of the strata, and no telescoping identifies it with a single product; the identities below are stated for unit weights.</p>
+<p><em>Step 4 (what the truncation removes on braids).</em> On <code class="language-math math-inline">T_w</code> the index character <code class="language-math math-inline">T_s \mapsto q</code> takes the unit value <code class="language-math math-inline">q^{\ell(w)}</code>, so the trivial partition <code class="language-math math-inline">(n)</code> lies in the support, and it has the largest depth <code class="language-math math-inline">a((n)) = \binom{n}{2}</code>. Hence <code class="language-math math-inline">k_\star(T_w) = \binom{n}{2}</code> (item 4). The truncation depth is finite, as the conjecture asserts, but it is the whole depth range, so Steps 2 and 3 cut nothing away from a braid.</p>
+<p><em>Step 5 (the <code class="language-math math-inline">\Phi_q</code> side, under a stated condition).</em> This step is conditional on <a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">partition-depth stratification of <code class="language-math math-inline">\Phi_q</code></a>. Granting it, <code class="language-math math-inline">\mathrm{tr}_M(\Phi_q(z_i)\,T_w) = \sum_k \langle \phi_q^{(k)}(z_i), T_w\rangle</code> with the depth-<code class="language-math math-inline">k</code> coefficient lying in the stratum <code class="language-math math-inline">E_k Z(A)</code>, and Step 2 applied to these pairings gives the Frobenius-paired truncation <code class="language-math math-inline">\mathrm{tr}_M(\Phi_q(z_i)\,T_w) = \mathrm{tr}_M(\Phi_q^{[\le k_\star(T_w)]}(z_i)\,T_w)</code>, the consequence stated with that conjecture. The stronger reading, in which the level-<code class="language-math math-inline">K</code> partial sum equals <code class="language-math math-inline">\sum_i \Phi_q^{[\le K]}(z_i)</code> for every <code class="language-math math-inline">K</code>, cannot be combined with Step 2. Each further factor changes the truncated product, <code class="language-math math-inline">\Phi_q^{[\le K+1]}(z) \neq \Phi_q^{[\le K]}(z)</code> for <code class="language-math math-inline">z \neq 0</code> (item 5), whereas Step 2 makes the partial sums constant from <code class="language-math math-inline">k_\star</code> on. Since the partial sums are constant from <code class="language-math math-inline">k_\star(T_w)</code> on and the truncated products are not, the second equality can hold for at most one level <code class="language-math math-inline">K \ge k_\star(T_w)</code>; at a single level it serves as the definition of a residual between the stratified trace and the truncated product, and carries no further content.</p>
+<p>The argument thus proves the centre-projection half (Steps 1–4, with the proof in <a href="../../../../../en/quantum-observable-universe/#prop:cell-depth-truncation">cell-depth truncation of a trace</a>); the <code class="language-math math-inline">\Phi_q</code> half holds only as the paired truncation of Step 5 and only under the stated condition. A separate question, not addressed here, is whether the real-valued evaluation of the truncated product agrees with the analytic one, which needs a uniform bound on the depth projections of <code class="language-math math-inline">\Phi_q(z_i)</code> as <code class="language-math math-inline">|z_i| \to q</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/phi-q-categorical-truncation-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/phi-q-categorical-truncation-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:phi-q-categorical-truncation-argument</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation</li><li>papers/quantum-observable-universe/blocks/prop-cell-depth-truncation</li><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-phi-q-categorical-truncation</dd>
+<dt>tags</dt><dd><ul><li>brane-tower</li><li>spectral-sequence</li><li>centre-stratification</li></ul></dd>
+<dt>text</dt><dd>phi-q-categorical-truncation-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

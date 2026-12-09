@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n5l5",
+  "dcterms:title": "Result completeness: prop:brane-boundary (stale)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-07T23:30:17Z",
+  "dcterms:modified": "2026-12-07T23:30:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-snrz/",
+    "dcterms:identifier": "qou-snrz",
+    "dcterms:title": "Result-completeness drain: lifting-and-descent and climax-volume-mass"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n5l5--result-completeness-propbrane-boundary-stale.md"
+  },
+  "dcterms:description": "Finding `stale` for `folio/quantum-observable-universe/lifting-and-descent/brane-boundary-structure.ts` in the result-completeness baseline. Claimed by claude/project-thread-l94mr9 on 2026-12-07. Done when scripts/result-completeness-ratchet.py --paths folio/quantum-observable-universe/lifting-and-descent/brane-boundary-structure.ts reports no finding."
+}

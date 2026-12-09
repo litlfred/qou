@@ -1,0 +1,1182 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1004.1435v1",
+  "title": "arxiv-1004.1435v1",
+  "variant": "pdf",
+  "pages": 30,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Watson integrals; z=1.",
+      "number": "1.1",
+      "page": 4,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11-watson-integrals-z1"
+    },
+    {
+      "level": 2,
+      "title": "The general case for arbitrary z.",
+      "number": "1.2",
+      "page": 5,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-12-the-general-case-for-arbitrary-z"
+    },
+    {
+      "level": 2,
+      "title": "Properties of LGFs for d < 4.",
+      "number": "1.3",
+      "page": 7,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-13-properties-of-lgfs-for-d-4"
+    },
+    {
+      "level": 2,
+      "title": "Connections with number theory.",
+      "number": "1.4",
+      "page": 8,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-14-connections-with-number-theory"
+    },
+    {
+      "level": 1,
+      "title": "Lattice Green Functions for d > 3 and Calabi-Yau differential equations",
+      "number": "2",
+      "page": 10,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-2-lattice-green-functions-for-d-3-and-calabi-yau"
+    },
+    {
+      "level": 2,
+      "title": "Hyper body-centred cubic lattice",
+      "number": "2.1",
+      "page": 12,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-21-hyper-body-centred-cubic-lattice"
+    },
+    {
+      "level": 2,
+      "title": "Hyper cubic lattice",
+      "number": "2.2",
+      "page": 13,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-22-hyper-cubic-lattice"
+    },
+    {
+      "level": 2,
+      "title": "Hyper diamond lattice",
+      "number": "2.3",
+      "page": 15,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-23-hyper-diamond-lattice"
+    },
+    {
+      "level": 2,
+      "title": "Connection between the hyper diamond and hyper cubic lattices",
+      "number": "2.4",
+      "page": 17,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-24-connection-between-the-hyper-diamond-and-hype"
+    },
+    {
+      "level": 2,
+      "title": "Hyper face-centred cubic lattice",
+      "number": "2.5",
+      "page": 18,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-25-hyper-face-centred-cubic-lattice"
+    },
+    {
+      "level": 2,
+      "title": "Lattice Green function type integrals",
+      "number": "2.6",
+      "page": 20,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-26-lattice-green-function-type-integrals"
+    },
+    {
+      "level": 1,
+      "title": "Constant term (CT) identities",
+      "number": "3",
+      "page": 20,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-3-constant-term-ct-identities"
+    },
+    {
+      "level": 2,
+      "title": "CT formulations and Mahler measure",
+      "number": "3.1",
+      "page": 22,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-31-ct-formulations-and-mahler-measure"
+    },
+    {
+      "level": 1,
+      "title": "Conclusion",
+      "number": "4",
+      "page": 23,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-4-conclusion"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 136,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lattice green",
+          "heading": false
+        },
+        {
+          "term": "diamond",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "green functions",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1004.1435v1 [math-ph] 8 Apr 2010 Lattice Green functions in all dimensions-version 9/4 Anthony J Guttmann October 22, 2018 Abstract We give a systematic treatment of lattice Green functions (LGF) on the d-dimensional diamond, simple cubic, body-centred cubic and face-centred cubic lattices for arbi- trary dimensionality d ≥ 2 for the ﬁrst three lattices, and for 2 ≤ d ≤ 5 for the hyper-fcc lattice. We show",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 4,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1023,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "honeycomb lattice",
+          "heading": false
+        },
+        {
+          "term": "triangular lattice",
+          "heading": false
+        },
+        {
+          "term": "square lattice",
+          "heading": false
+        },
+        {
+          "term": "random walker",
+          "heading": false
+        },
+        {
+          "term": "lattice green",
+          "heading": false
+        },
+        {
+          "term": "walker starting",
+          "heading": false
+        },
+        {
+          "term": "cos",
+          "heading": false
+        },
+        {
+          "term": "co-ordination number",
+          "heading": false
+        }
+      ],
+      "extract": "Lattice Green functions arise in numerous problems in condensed ma tter physics, such as lattice vibration problems, luminescence, diﬀusion in solids and the d ynamics of spin waves [8]. They are also central to the theory of random walks o n a lattice [30], and to the calculation of the eﬀective resistance of resistor netwo rks [17]. In the framework of random walks, for a translationally invariant wa lk on a d-",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-11-watson-integrals-z1",
+      "number": "1.1",
+      "title": "Watson integrals; z=1.",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 300,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "watson integrals",
+          "heading": true
+        },
+        {
+          "term": "cos",
+          "heading": false
+        },
+        {
+          "term": "zucker",
+          "heading": false
+        },
+        {
+          "term": "bcc",
+          "heading": false
+        },
+        {
+          "term": "gument",
+          "heading": false
+        }
+      ],
+      "extract": "Setting z = 1, P (⃗0; 1) gives the famous Watson integrals for the d = 3 case. These were ﬁrst encountered by van Peype 2, a student of Kramers, who solved the b.c.c. case, but Watson solved the more diﬃcult s.c and f.c.c cases, and this family of int egrals now bears his name. The structure functions are: λ(⃗k)diam = 1 4 (1 + (cos k1 cos k2 + cos k2 cos k3 + cos k1 cos k3)). λ(⃗k)sc = 1 3 (cos k1 + cos k2 + cos",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-12-the-general-case-for-arbitrary-z",
+      "number": "1.2",
+      "title": "The general case for arbitrary z.",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 715,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "face-centred cubic",
+          "heading": false
+        },
+        {
+          "term": "body-centred cubic",
+          "heading": false
+        },
+        {
+          "term": "c1c c2c",
+          "heading": false
+        },
+        {
+          "term": "cubic lattice",
+          "heading": false
+        },
+        {
+          "term": "diamond lattice",
+          "heading": false
+        },
+        {
+          "term": "dimensional lgfs",
+          "heading": false
+        },
+        {
+          "term": "simple cubic",
+          "heading": false
+        },
+        {
+          "term": "joyce",
+          "heading": false
+        }
+      ],
+      "extract": "More generally, the LGFs for the three-dimensional lattices are als o known. For the simple cubic lattice one has: P (⃗0; z) = 1 (π)3 ∫ π 0 ∫ π 0 ∫ π 0 dk1 dk2 dk3 1 − z 3 (cos k1 + cos k2 + cos k3) Joyce [33] showed that this could be expressed as P (⃗0; z) = 1 − 9ξ4 (1 − ξ)3(1 + 3ξ) [ 2 π K(k1) ] 2 ; where k2 1 = 16ξ3 (1 − ξ)3(1 + 3ξ) ; with ξ = (1 + √ 1 − z2)−1/ 2(1 − √ 1 − z2/9)1/ 2. For the body-centred cubic",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-13-properties-of-lgfs-for-d-4",
+      "number": "1.3",
+      "title": "Properties of LGFs for d < 4.",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 866,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lgfs",
+          "heading": true
+        },
+        {
+          "term": "heun function",
+          "heading": false
+        },
+        {
+          "term": "three-dimensional lattices",
+          "heading": false
+        },
+        {
+          "term": "order ode",
+          "heading": false
+        },
+        {
+          "term": "diamond lattice",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "odes",
+          "heading": false
+        },
+        {
+          "term": "binomial coeﬃcients",
+          "heading": false
+        }
+      ],
+      "extract": "In summary, we see that the two-dimensional LGFs for the standa rd lattices can be ex- pressed in terms of the complete elliptic integral of the ﬁrst kind. Fo r three-dimensional lattices, the LGF can be expressed as the product of an algebraic e xpression and two elliptic integrals of the ﬁrst kind, with moduli that are algebraic funct ions of the ex- pansion parameter z. In [22] Glasser has shown that this is a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-14-connections-with-number-theory",
+      "number": "1.4",
+      "title": "Connections with number theory.",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 10,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 564,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ramanujan type",
+          "heading": false
+        },
+        {
+          "term": "appell",
+          "heading": false
+        },
+        {
+          "term": "ode",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "zudilin",
+          "heading": false
+        },
+        {
+          "term": "bcc",
+          "heading": false
+        },
+        {
+          "term": "formulae",
+          "heading": false
+        },
+        {
+          "term": "rogers",
+          "heading": false
+        }
+      ],
+      "extract": "In a recent paper, Rogers [41] obtained new Ramanujan-type fo rmulae for 1 /π by considering the logarithmic Mahler measure of certain 3-variable Lau rent polynomials3. Mahler measures are deﬁned and discussed in Section 3.1 below. Theo rem 3.1 of Rogers 3In fact the second identity in Rogers’s theorem, giving eqn ( 25), appeared previously in [16]. 8 [41] gives a number of new formulae for 1 /π in terms of sums",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-2-lattice-green-functions-for-d-3-and-calabi-yau",
+      "number": "2",
+      "title": "Lattice Green Functions for d > 3 and Calabi-Yau differential equations",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 12,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 894,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "c-y odes",
+          "heading": false
+        },
+        {
+          "term": "order odes",
+          "heading": false
+        },
+        {
+          "term": "bnzn log",
+          "heading": false
+        },
+        {
+          "term": "calabi-yau",
+          "heading": true
+        },
+        {
+          "term": "order ode",
+          "heading": false
+        },
+        {
+          "term": "log cnzn",
+          "heading": false
+        },
+        {
+          "term": "instanton numbers",
+          "heading": false
+        },
+        {
+          "term": "calabi-yau manifold",
+          "heading": false
+        }
+      ],
+      "extract": "diﬀerential equations Calculating the LGF for d ≥ 4 is a simple exercise in the case of the hyper-bcc lattice, and rather more diﬃcult in the case of the hyper-f.c.c lattice. In the case of the four- dimensional lattices, a unifying feature is that the LGFs all satisfy a 4th order ODE of Calabi-Yau (C-Y) type. The deﬁnition of C-Y ODEs and their prope rties is given in Appendix B. Calabi-Yau equations are ODEs that",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-21-hyper-body-centred-cubic-lattice",
+      "number": "2.1",
+      "title": "Hyper body-centred cubic lattice",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 13,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 411,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hyper",
+          "heading": true
+        },
+        {
+          "term": "lgf satisﬁes",
+          "heading": false
+        },
+        {
+          "term": "order odes",
+          "heading": false
+        },
+        {
+          "term": "dimensional hyper",
+          "heading": false
+        },
+        {
+          "term": "yy-pullback",
+          "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
+        }
+      ],
+      "extract": "For the 4-dimensional hyper-bcc lattice, the LGF is P (⃗0; z) = 1 (π)4 ∫ π 0 · · · ∫ π 0 dk1 dk2 dk3 dk4 1 − z(cos k1 cos k2 cos k3 cos k4) . Expanding 1 /(1 − λz) as a power series in z, which is absolutely convergent for |z|< λ, we have P (⃗0; z) = 1 π4 ∞∑ n=0 zn ( ∫ π 0 cosn kdk ) 4 = ∞∑ n=0 ( 1 2 )n( 1 2 )n( 1 2 )n( 1 2 )n (1)n(1)n(1)nn! z2n = 4F3( 1 2 , 1 2 , 1 2 , 1 2 ; 1, 1, 1; z2) = ∞∑ n=0 ( 2n n ) 4( z 16 )",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-22-hyper-cubic-lattice",
+      "number": "2.2",
+      "title": "Hyper cubic lattice",
+      "level": 2,
+      "pageStart": 13,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 873,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hypercubic lgf",
+          "heading": false
+        },
+        {
+          "term": "lgf satisﬁes",
+          "heading": false
+        },
+        {
+          "term": "almkvist",
+          "heading": false
+        },
+        {
+          "term": "glasser",
+          "heading": false
+        },
+        {
+          "term": "guttmann",
+          "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
+        },
+        {
+          "term": "order ode",
+          "heading": false
+        },
+        {
+          "term": "dth power",
+          "heading": false
+        }
+      ],
+      "extract": "For the 4-dimensional hyper-sc lattice, the LGF is P (⃗0; z) = 1 π4 ∫ π 0 · · · ∫ π 0 dk1 dk2 dk3 dk4 1 − z 4 (c1 + c2 + c3 + c4) , (34) where ci = cos ki. Following the treatment in [24], we use the identity 1 λ = ∫ ∞ 0 exp(− λt)dt, to write the LGF as P (⃗0; z) = 1 (π)4 ∫ ∞ 0 ∫ π 0 · · · ∫ π 0 e−t 4∏ j=1 e(ztcj / 4)dtd⃗k = ∫ ∞ 0 e−tI 4 0 ( zt 4 ) = ∞∑ n=0 anz2n, since I0(z) = 1 π ∫ π 0 ez cos θ dθ. Clearly the use",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-23-hyper-diamond-lattice",
+      "number": "2.3",
+      "title": "Hyper diamond lattice",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 17,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 564,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "diamond lattice",
+          "heading": true
+        },
+        {
+          "term": "multinomial coeﬃcients",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "cos",
+          "heading": false
+        },
+        {
+          "term": "ode",
+          "heading": false
+        },
+        {
+          "term": "hyper",
+          "heading": true
+        },
+        {
+          "term": "d-dimensional",
+          "heading": false
+        },
+        {
+          "term": "confusion",
+          "heading": false
+        }
+      ],
+      "extract": "There is some confusion in the literature as to the 4d generalisation o f the diamond structure6. There are two types of site, and the relevant unit vectors are: (± 1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) 6I too was confused, and my confusion was resolved by David Bro adhurst. A correct discussion can be found at www.hermetic.ch/compsci/lattgeom.htm 15 and (± 1, 0, 0, 0), (0, − 1, 0, 0), (0, 0, − 1,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-24-connection-between-the-hyper-diamond-and-hype",
+      "number": "2.4",
+      "title": "Connection between the hyper diamond and hyper cubic lattices",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 18,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 414,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hyper cubic",
+          "heading": true
+        },
+        {
+          "term": "d-dimensional multinomial",
+          "heading": false
+        },
+        {
+          "term": "cubic lgf",
+          "heading": false
+        },
+        {
+          "term": "multinomial coeﬃcients",
+          "heading": false
+        },
+        {
+          "term": "lattices",
+          "heading": true
+        },
+        {
+          "term": "diamond",
+          "heading": true
+        },
+        {
+          "term": "montaldi",
+          "heading": false
+        },
+        {
+          "term": "glasser",
+          "heading": false
+        }
+      ],
+      "extract": "lattices We have seen that the d-dimensional hyper-diamond lattice LGF has coeﬃcients (40) given by the sum of the squares of the ( d + 1)-dimensional multinomial coeﬃcients. The d-dimensional hyper cubic lattice has LGF coeﬃcients (35) given by ( 2n n ) times the sum of the squares of the d-dimensional multinomial coeﬃcients. Thus there appears to be a simple relationship between the LGFs of the two lattices. As it",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-25-hyper-face-centred-cubic-lattice",
+      "number": "2.5",
+      "title": "Hyper face-centred cubic lattice",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 20,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 852,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fcc lgf",
+          "heading": false
+        },
+        {
+          "term": "c2c c3c",
+          "heading": false
+        },
+        {
+          "term": "hyper fcc",
+          "heading": false
+        },
+        {
+          "term": "ode",
+          "heading": false
+        },
+        {
+          "term": "binomial coeﬃcients",
+          "heading": false
+        },
+        {
+          "term": "broadhurst",
+          "heading": false
+        },
+        {
+          "term": "diamond lattices",
+          "heading": false
+        },
+        {
+          "term": "c1c",
+          "heading": false
+        }
+      ],
+      "extract": "The four-dimensional hyper-fcc lattice Green function is given by P (⃗0; z) = 1 (π)4 ∫ π 0 · · · ∫ π 0 dk1 dk2 dk3 dk4 1 − z 6 λ , where λ = (c1c2 + c1c3 + c1c4 + c2c3 + c2c4 + c3c4) and ci = cos ki. In [27] I found the CY ODE satisﬁed by P (⃗0; 24z) by doing two of the four inte- grations exactly, and then expanding the integrand in a power serie s and integrating term-by-term within Maple. In this way I identiﬁed",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-26-lattice-green-function-type-integrals",
+      "number": "2.6",
+      "title": "Lattice Green function type integrals",
+      "level": 2,
+      "pageStart": 20,
+      "pageEnd": 20,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 261,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lattice",
+          "heading": true
+        },
+        {
+          "term": "c1c2c",
+          "heading": false
+        },
+        {
+          "term": "mum",
+          "heading": false
+        },
+        {
+          "term": "c1c2c3c",
+          "heading": false
+        },
+        {
+          "term": "ctive",
+          "heading": false
+        }
+      ],
+      "extract": "There are several other structure functions that are “obvious ” generalisations of the 3d lattice structure functions, and these have been investigated similarly. The ﬁrst is: P (⃗0; z) = 1 (π)4 ∫ π 0 · · · ∫ π 0 dk1 dk2 dk3 dk4 1 − zλ = ∞∑ n=0 anz2n, where λ = ( c1c2c3c4 + s1s2s3s4) and ci = cos ki, s i = sin ki, Then I ﬁnd that P (⃗0; z) is exactly the same as the LGF of the 4-d hypercubic lattice eqn(34) , with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-3-constant-term-ct-identities",
+      "number": "3",
+      "title": "Constant term (CT) identities",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 22,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 569,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "n-step returns",
+          "heading": false
+        },
+        {
+          "term": "constant term",
+          "heading": true
+        },
+        {
+          "term": "diamond",
+          "heading": false
+        },
+        {
+          "term": "lattices",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "hyper",
+          "heading": false
+        },
+        {
+          "term": "origin",
+          "heading": false
+        }
+      ],
+      "extract": "An alternative way to view the series expansions for the number of d istinct returns to the origin of a random walker after n steps, which is given by the (appropriately scaled) LGF, is to ask for a constant term formulation. The CT is man ifestly a more obviously combinatorial approach than the integral representat ion of the LGF. The CT enumerates the number of distinct n-step returns to the origin by directly",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-31-ct-formulations-and-mahler-measure",
+      "number": "3.1",
+      "title": "CT formulations and Mahler measure",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 23,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 729,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mahler measure",
+          "heading": true
+        },
+        {
+          "term": "boyd",
+          "heading": false
+        },
+        {
+          "term": "laurent polynomial",
+          "heading": false
+        },
+        {
+          "term": "lmm",
+          "heading": false
+        },
+        {
+          "term": "rogers",
+          "heading": false
+        },
+        {
+          "term": "lgfs",
+          "heading": false
+        },
+        {
+          "term": "stienstra",
+          "heading": false
+        },
+        {
+          "term": "deninger",
+          "heading": false
+        }
+      ],
+      "extract": "There is a signiﬁcant, but not yet fully understood connection betw een the CT formu- lation of LGFs and the Mahler measure of a polynomial. Papers develop ing aspects of this connection have been brought to my attention by Almkvist, w ho mentioned Stienstra’s work [42, 43], Glasser who mentioned Boyd’s paper [12] an d Zucker who drew my attention to the recent paper by Rogers [41]. If one writes a polynomial as",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-4-conclusion",
+      "number": "4",
+      "title": "Conclusion",
+      "level": 1,
+      "pageStart": 23,
+      "pageEnd": 30,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 3024,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "gert almkvist",
+          "heading": false
+        },
+        {
+          "term": "lattice joyce",
+          "heading": false
+        },
+        {
+          "term": "van straten",
+          "heading": false
+        },
+        {
+          "term": "larry glasser",
+          "heading": false
+        },
+        {
+          "term": "diamond lattice",
+          "heading": false
+        },
+        {
+          "term": "d-dimensional diamond",
+          "heading": false
+        },
+        {
+          "term": "order ode",
+          "heading": false
+        },
+        {
+          "term": "honeycomb lattice",
+          "heading": false
+        }
+      ],
+      "extract": "We have summarised known results for LGFs in lower dimension, and pr esent less- well-known results for higher dimensional results. These are then c ombined to give a cohesive view for some lattices as a function of dimensionality (for th e d-dimensional diamond, simple-cubic and body-centred cubic lattices). For the fa ce-centred cubic lattice, the situation is less satisfactory, though results for 2 ≤ d ≤ 5 are",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "lattice lgf",
+      "heading": false
+    },
+    {
+      "term": "lgf odes",
+      "heading": false
+    },
+    {
+      "term": "lgf coeﬃcients",
+      "heading": false
+    },
+    {
+      "term": "cubic lgf",
+      "heading": false
+    },
+    {
+      "term": "diamond lattice",
+      "heading": true
+    },
+    {
+      "term": "hypercubic lgf",
+      "heading": false
+    },
+    {
+      "term": "lgf satisﬁes",
+      "heading": false
+    },
+    {
+      "term": "fcc lgf",
+      "heading": false
+    },
+    {
+      "term": "c-y ode",
+      "heading": false
+    },
+    {
+      "term": "d-dimensional diamond",
+      "heading": false
+    },
+    {
+      "term": "lattice joyce",
+      "heading": false
+    },
+    {
+      "term": "dimensional lgfs",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 25,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 26,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 27,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 28,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 29,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 30,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 15,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 16,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p23); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 16 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1004.1435v1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nucleon-borromean-topology",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-borromean-topology",
+  "kind": "proof",
+  "title": "Proof of nucleon Borromean topology",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-nucleon-borromean-topology"
+  ],
+  "text": "nucleon-borromean-topology-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-elliptic-curve",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-elliptic-curve",
+  "kind": "remark",
+  "title": "Elliptic curve",
+  "tags": [
+    "glossary",
+    "number-theory"
+  ],
+  "defines": [
+    "elliptic-curve"
+  ],
+  "text": "glossary-elliptic-curve.md",
+  "provenance": "authored"
+}

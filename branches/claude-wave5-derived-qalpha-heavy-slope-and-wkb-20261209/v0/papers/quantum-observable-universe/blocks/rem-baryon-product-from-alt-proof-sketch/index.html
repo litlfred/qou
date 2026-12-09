@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:baryon-product-from-alt-proof-sketch</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-baryon-product-from-alt-proof-sketch",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:baryon-product-from-alt-proof-sketch",
+  "kind": "remark",
+  "title": "Proof sketch: baryon product from alt",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-baryon-product-from-alt"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-baryon-product-from-alt",
+  "text": "baryon-product-from-alt-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-baryon-product-from-alt-proof-sketch/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:baryon-product-from-alt-proof-sketch</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-baryon-product-from-alt-proof-sketch</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:baryon-product-from-alt-proof-sketch">en/quantum-observable-universe/#rem:baryon-product-from-alt-proof-sketch</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Proof sketch: baryon product from alt.</strong> <em>Proof sketch.</em>
+By Schur–Weyl duality at level <code class="language-math math-inline">n = 3</code> in three dimensions (<a href="../../../../../en/quantum-observable-universe/#prop:schur-weyl-mass-decomposition">Schur–Weyl mass decomposition</a>), the <code class="language-math math-inline">\mathrm{S}_3</code>-module</p>
+<pre><code class="language-math math-display">  V \;:=\; \bigotimes_{k=1}^{3}\, T_{c_k}\mathbf{C}
+  \;\cong\; R\,\langle dc_1/dz,\ dc_2/dz,\ dc_3/dz\rangle</code></pre>
+<p>decomposes into isotypic components labelled by partitions of <code class="language-math math-inline">3</code>:</p>
+<pre><code class="language-math math-display">  V \;\cong\; V_{(3)} \;\oplus\; V_{(1,1,1)} \;\oplus\; V_{(2,1)}
+  \;=\; \mathrm{Sym}^3 \;\oplus\; \mathrm{Alt}^3 \;\oplus\; \mathrm{Std}^{\oplus 2}.</code></pre>
+<p>The dimensions are <code class="language-math math-inline">\dim_R V_{(3)} = 1</code>, <code class="language-math math-inline">\dim_R V_{(1,1,1)} = 1</code>, <code class="language-math math-inline">\dim_R V_{(2,1)} = 2</code>, summing to <code class="language-math math-inline">4</code>. However, since <code class="language-math math-inline">V</code> is the rank-<code class="language-math math-inline">3</code> permutation representation of <code class="language-math math-inline">\mathrm{S}_3</code>, <code class="language-math math-inline">V \cong V_{(3)} \oplus V_{(2,1)}</code>. The rank-<code class="language-math math-inline">1</code> alternating piece sits inside the exterior cube <code class="language-math math-inline">\Lambda^3 V</code>. The relevant isotype is therefore the top exterior power.</p>
+<p>By the Frobenius character formula (<a href="../../../../../en/quantum-observable-universe/#thm:frobenius-codim-universal">Frobenius universal</a>) applied to <code class="language-math math-inline">\mathrm{S}_3</code>, the projector onto the sign isotype of any <code class="language-math math-inline">\mathrm{S}_3</code>-module <code class="language-math math-inline">W</code> is</p>
+<pre><code class="language-math math-display">  \pi_{\mathrm{Alt}}
+  \;=\;
+  \frac{1}{|\mathrm{S}_3|} \sum_{\sigma \in \mathrm{S}_3}
+    \mathrm{sgn}(\sigma)\, \sigma
+  \;=\;
+  \frac{1}{6}\bigl(
+    \mathrm{id} - (12) - (13) - (23) + (123) + (132)
+  \bigr).</code></pre>
+<p>Applied to <code class="language-math math-inline">dc_1/dz \otimes dc_2/dz \otimes dc_3/dz \in V^{\otimes 3}</code>, this projector yields the antisymmetrisation</p>
+<pre><code class="language-math math-display">  \pi_{\mathrm{Alt}}\bigl(dc_1/dz \otimes dc_2/dz \otimes dc_3/dz\bigr)
+  \;=\;
+  \frac{1}{6} \sum_{\sigma \in \mathrm{S}_3}
+    \mathrm{sgn}(\sigma)\,
+    \bigotimes_{k=1}^{3} dc_{\sigma(k)}/dz.</code></pre>
+<p>Write <code class="language-math math-inline">v_k := dc_k/dz</code>. Under the canonical isomorphism <code class="language-math math-inline">\Lambda^3 V \cong R</code>, the antisymmetrised tensor maps to <code class="language-math math-inline">v_1 \wedge v_2 \wedge v_3</code>. On the diagonal frame <code class="language-math math-inline">\bigl(v_k\, e_k\bigr)_{k=1}^{3}</code> this is <code class="language-math math-inline">\bigl(\prod_k v_k\bigr)\, e_1 \wedge e_2 \wedge e_3</code>. The sign change under sheet exchange is carried by <code class="language-math math-inline">e_1 \wedge e_2 \wedge e_3</code>, not by the coefficient: after the identification <code class="language-math math-inline">e_1 \wedge e_2 \wedge e_3 \mapsto 1</code>, which is not <code class="language-math math-inline">\mathrm{S}_3</code>-equivariant, the scalar <code class="language-math math-inline">\prod_k v_k</code> is symmetric. So the product is not a sign-isotypic scalar.</p>
+<p>The sign-isotypic scalars are the antisymmetric polynomials in <code class="language-math math-inline">v_1, v_2, v_3</code>. Applying <code class="language-math math-inline">\pi_{\mathrm{Alt}}</code> to the monomial <code class="language-math math-inline">v_1^0 v_2^1 v_3^2</code> gives <code class="language-math math-inline">\tfrac{1}{6}\sum_{\sigma} \mathrm{sgn}(\sigma)\, v_{\sigma(2)}\, v_{\sigma(3)}^2</code>, which is <code class="language-math math-inline">\tfrac{1}{6}</code> times the <code class="language-math math-inline">3 \times 3</code> Vandermonde determinant. Its cofactor expansion factors as</p>
+<pre><code class="language-math math-display">  (v_2 v_3^2 - v_3 v_2^2) - v_1 (v_3^2 - v_2^2) + v_1^2 (v_3 - v_2)
+  \;=\;
+  (v_2 - v_1)(v_3 - v_1)(v_3 - v_2)
+  \;=\; \lambda_{\mathrm{baryon}},</code></pre>
+<p>an identity in any commutative ring. Every antisymmetric polynomial is divisible by each <code class="language-math math-inline">v_j - v_i</code>, hence by <code class="language-math math-inline">\lambda_{\mathrm{baryon}}</code>, with symmetric quotient; so <code class="language-math math-inline">\lambda_{\mathrm{baryon}}</code> spans the lowest-degree part of the sign isotype.</p>
+<p><strong><code class="language-math math-inline">R</code>-rationality.</strong> By implicit differentiation <code class="language-math math-inline">v_k = -(\partial F/\partial z)/(\partial F/\partial c)</code> at <code class="language-math math-inline">(z, c_k)</code>, a rational function of <code class="language-math math-inline">c_k</code> over <code class="language-math math-inline">R(z)</code>. The ratio <code class="language-math math-inline">\lambda_{\mathrm{baryon}} / V_3(c_1, c_2, c_3)</code> is symmetric in the roots, hence lies in <code class="language-math math-inline">R(z)</code>, and the squared Vandermonde of the roots is the discriminant of the cubic (<a href="../../../../../en/quantum-observable-universe/#rem:color-tube-cubic">color-tube cubic</a>):</p>
+<pre><code class="language-math math-display">  V_3(c_1, c_2, c_3)^2
+  \;=\;
+  \prod_{1 \leq i &#x3C; j \leq 3} (c_i - c_j)^2
+  \;=\;
+  \Delta(z)
+  \;\in\; R[z].</code></pre>
+<p>So <code class="language-math math-inline">\lambda_{\mathrm{baryon}}^2 \in R(z)</code>, and <code class="language-math math-inline">\lambda_{\mathrm{baryon}}</code> itself lies in <code class="language-math math-inline">R(z)\bigl(\sqrt{\Delta(z)}\bigr)</code>. <code class="language-math math-inline">\square</code></p>
+<p>The sum <code class="language-math math-inline">\sum_k dc_k/dz</code> spans the degree-one part of the trivial isotype <code class="language-math math-inline">V_{(3)}</code>, the integrand for a symmetric trion. The baryon sits in the antisymmetric colour singlet <code class="language-math math-inline">\mathrm{Alt}^3</code>, selecting the velocity Vandermonde. This algebraic selection requires no input from the Picard–Lefschetz machinery. Both the Vandermonde and <code class="language-math math-inline">\pi_{\mathrm{Alt}}</code> are defined over <code class="language-math math-inline">R</code>; the baryon integrand evaluation remains <code class="language-math math-inline">R</code>-rational until the archimedean fibre functor <code class="language-math math-inline">\tau</code> is applied.</p>
+<p>This algebraic choice of the sign block, combined with the scalar weight <code class="language-math math-inline">w_\lambda</code> from the Markov trace (<a href="../../../../../en/quantum-observable-universe/#prop:categorical-mass-markov">categorical mass as Markov trace</a>), fully determines the baryon integrand <code class="language-math math-inline">\lambda_{\mathrm{baryon}}</code>.</p>
+<p><strong>Scope of the selection — derived versus input.</strong> Two claims must be kept apart. That <code class="language-math math-inline">\mathrm{Alt}^3</code> is a <em>genuinely non-trivial</em> one-dimensional representation is <strong>derived</strong>: the monodromy of the color-tube cubic <code class="language-math math-inline">F</code> around its discriminant is the full <code class="language-math math-inline">\mathrm{S}_3</code>, computed exactly over <code class="language-math math-inline">R = \mathbb{Q}[z]</code> (irreducibility over <code class="language-math math-inline">\mathbb{C}(z)</code> gives transitivity; the depressed quadratic is coprime to <code class="language-math math-inline">\Delta</code>, so every one of the six simple branch points carries a transposition, and a transitive subgroup of <code class="language-math math-inline">\mathrm{S}_3</code> with a transposition is <code class="language-math math-inline">\mathrm{S}_3</code>) and confirmed at <code class="language-math math-inline">50</code> digits by transporting the three sheets around all six branch points — every loop returns a transposition and the six generate <code class="language-math math-inline">\mathrm{S}_3</code>. Had the group been only <code class="language-math math-inline">A_3</code>, the sign line would coincide with the trivial one and selecting <code class="language-math math-inline">\mathrm{Alt}^3</code> would carry no information; the surjectivity onto <code class="language-math math-inline">\{\pm 1\}</code> rules that out. What remains an <strong>input</strong> — not derived from the categorical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> — is that the physical baryon <em>occupies</em> <code class="language-math math-inline">\mathrm{Alt}^3</code> rather than the trivial or standard isotype: this is the color-singlet (confinement) condition. Stating the occupation as a derivation would conflate an invariant of the fibre (the non-trivial sign line, which the geometry supplies) with the channel of the state (which it does not), and is the standing open item.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/baryon-product-from-alt-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/baryon-product-from-alt-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:baryon-product-from-alt-proof-sketch</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Proof sketch: baryon product from alt</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-baryon-product-from-alt</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-baryon-product-from-alt</dd>
+<dt>text</dt><dd>baryon-product-from-alt-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

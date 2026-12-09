@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2n36",
+  "dcterms:title": "RC drain: reeb-u1-chart-swap (agreement stale)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:42:58Z",
+  "dcterms:modified": "2026-12-08T09:27:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qx5g/",
+    "dcterms:identifier": "qou-qx5g",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks n–z"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2n36--rc-drain-reeb-u1-chart-swap-agreement-stale.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, second half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n2026-12-08: owner card chose 'Write real Lean proofs'. Branch claude/rc-drain-qou-nz-lean3."
+}

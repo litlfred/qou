@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:habiro-tail-archimedean-action</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-habiro-tail-archimedean-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:habiro-tail-archimedean-action",
+  "kind": "proof",
+  "title": "Proof of the archimedean Habiro-tail action of _1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-habiro-tail-archimedean-action"
+  ],
+  "text": "habiro-tail-archimedean-action-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-habiro-tail-archimedean-action/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:habiro-tail-archimedean-action</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-habiro-tail-archimedean-action</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-tail-archimedean-action">en/quantum-observable-universe/#prf:habiro-tail-archimedean-action</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> **Proof of the archimedean Habiro-tail action of _1<code class="language-math math-inline">.** **Proof.** Item 1 is a symmetry of each factor. Item 2 is an identity for each factor and the evaluation of one integral, which reduces to one classical dilogarithm value. That value is derived from three standard functional equations, and the integral is brought to it by a series expansion; these are the inputs on which the statement is conditional. Before the evaluation, the proof explains why this integral is the optimal-truncation action of </code>S$.</p>
+<p><em>Item 1.</em> Exchanging <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> swaps the two factors of <code class="language-math math-inline">(1 - q^j)(1 - q^{-j})</code>, so every summand of <code class="language-math math-inline">S</code>, and hence <code class="language-math math-inline">S</code>, is unchanged.</p>
+<p><em>Item 2: where the minimal term sits.</em> With <code class="language-math math-inline">q = e^t</code>, <code class="language-math math-inline">(1 - e^{jt})(1 - e^{-jt}) = 2 - 2\cosh(jt) = -4\sinh^2(jt/2)</code>, so the <code class="language-math math-inline">n</code>-th summand is <code class="language-math math-inline">(-1)^n \prod_{j=1}^n 4\sinh^2(jt/2)</code>: the series alternates. Passing from the <code class="language-math math-inline">(n-1)</code>-st to the <code class="language-math math-inline">n</code>-th summand multiplies the absolute value by <code class="language-math math-inline">4\sinh^2(nt/2)</code>, which is below <code class="language-math math-inline">1</code> while <code class="language-math math-inline">2\sinh(nt/2) &#x3C; 1</code> and above <code class="language-math math-inline">1</code> afterwards. The terms therefore decrease until <code class="language-math math-inline">nt/2</code> reaches <code class="language-math math-inline">\mathrm{arcsinh}(1/2) = \ln\varphi</code> (indeed <code class="language-math math-inline">\sinh(\ln\varphi) = (\varphi - \varphi^{-1})/2 = 1/2</code>) and increase from then on; optimal truncation stops at that index.</p>
+<p><em>Item 2: the size of the minimal term.</em> The logarithm of the minimal term is <code class="language-math math-inline">\sum_{j \le n} 2\ln\bigl(2\sinh(jt/2)\bigr)</code> with <code class="language-math math-inline">nt/2 \approx \ln\varphi</code>, a Riemann sum with step <code class="language-math math-inline">t/2</code> in the variable <code class="language-math math-inline">s = jt/2</code>. To leading order as <code class="language-math math-inline">t \to 0</code> it equals <code class="language-math math-inline">\frac{4}{t}\int_0^{\ln\varphi} \ln(2\sinh s)\,ds</code>. The integrand is negative on <code class="language-math math-inline">(0, \ln\varphi)</code>, so the minimal term is of size <code class="language-math math-inline">e^{-A_0/t}</code> with <code class="language-math math-inline">A_0 = -4\int_0^{\ln\varphi} \ln(2\sinh s)\,ds</code>, which is the action of the statement.</p>
+<p><em>Item 2: the integral.</em> Write <code class="language-math math-inline">\ln(2\sinh s) = s + \ln(1 - e^{-2s})</code> and expand the logarithm: <code class="language-math math-inline">\int_0^a \ln(1 - e^{-2s})\,ds = -\sum_{k \ge 1} \frac{1 - e^{-2ka}}{2k^2} = -\tfrac12\bigl(\zeta(2) - \mathrm{Li}_2(e^{-2a})\bigr)</code>. At <code class="language-math math-inline">a = \ln\varphi</code> this gives</p>
+<pre><code class="language-math math-display">  \int_0^{\ln\varphi} \ln(2\sinh s)\,ds = \frac{\ln^2\varphi}{2} - \frac{\pi^2}{12} + \frac12 \mathrm{Li}_2(\varphi^{-2}).</code></pre>
+<p>The value <code class="language-math math-inline">\mathrm{Li}_2(\varphi^{-2}) = \pi^2/15 - \ln^2\varphi</code> <span class="cite" data-keys="zagier-dilogarithm">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/zagier-dilogarithm/">Zagier 2007</a>, §1]</span> makes the <code class="language-math math-inline">\ln^2\varphi</code> terms cancel and leaves <code class="language-math math-inline">-\pi^2/12 + \pi^2/30 = -\pi^2/20</code>, so <code class="language-math math-inline">A_0 = \pi^2/5</code>.</p>
+<p><em>The golden-ratio value.</em> Put <code class="language-math math-inline">\psi = \varphi^{-1}</code>, so that <code class="language-math math-inline">1 - \psi = \psi^2</code>, <code class="language-math math-inline">1 + \psi = \varphi</code> and <code class="language-math math-inline">\psi/(1+\psi) = \psi^2</code>. Let <code class="language-math math-inline">a = \mathrm{Li}_2(\psi)</code>, <code class="language-math math-inline">b = \mathrm{Li}_2(\psi^2)</code>, <code class="language-math math-inline">c = \mathrm{Li}_2(-\psi)</code>. Euler's reflection at <code class="language-math math-inline">\psi</code> gives <code class="language-math math-inline">a + b = \pi^2/6 - 2\ln^2\varphi</code>; duplication gives <code class="language-math math-inline">a + c = b/2</code>; Landen's identity at <code class="language-math math-inline">\psi</code> gives <code class="language-math math-inline">c = -b - \tfrac12\ln^2\varphi</code> <span class="cite" data-keys="hakimoglu-brown2025">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hakimoglu-brown2025/">Hakimoglu-Brown 2025</a>, §1.1]</span>. Eliminating <code class="language-math math-inline">c</code> gives <code class="language-math math-inline">a = \tfrac32 b + \tfrac12\ln^2\varphi</code>, and substituting into the first equation gives <code class="language-math math-inline">\tfrac52 b = \pi^2/6 - \tfrac52\ln^2\varphi</code>, that is, <code class="language-math math-inline">b = \pi^2/15 - \ln^2\varphi</code>. This is why only the golden ratio appears: the three functional equations close up at <code class="language-math math-inline">\psi</code> because <code class="language-math math-inline">\psi</code> satisfies <code class="language-math math-inline">\psi + \psi^2 = 1</code>.</p>
+<p>In Lean the factor identity <code class="language-math math-inline">(1-e^{jt})(1-e^{-jt}) = -4\sinh^2(jt/2)</code> is proved with no hypotheses, by writing both sides in <code class="language-math math-inline">e^{\pm jt/2}</code> and using <code class="language-math math-inline">e^{jt/2}e^{-jt/2} = 1</code>. The three functional equations are fields of one class, each stated only where it holds for the real dilogarithm (reflection for <code class="language-math math-inline">0 &#x3C; x &#x3C; 1</code>, duplication for <code class="language-math math-inline">-1 &#x3C; x &#x3C; 1</code>, Landen for <code class="language-math math-inline">x > -1</code>; <code class="language-math math-inline">\psi \in (0, 1)</code> lies in all three ranges). The action <code class="language-math math-inline">A_0</code> is defined as <code class="language-math math-inline">-4</code> times Mathlib's interval integral of <code class="language-math math-inline">s \mapsto \ln(2\sinh s)</code> over <code class="language-math math-inline">[0, \ln\varphi]</code>, and its closed form <code class="language-math math-inline">\tfrac12\ln^2\varphi + \tfrac12\bigl(\mathrm{Li}_2(\varphi^{-2}) - \pi^2/6\bigr)</code>, the series step above, is a field of a second class (neither identity is yet in Mathlib). From these hypotheses the golden-ratio value and <code class="language-math math-inline">A_0 = \pi^2/5</code> are derived by the elimination above. The location of the minimal term and the Riemann-sum estimate explain why <code class="language-math math-inline">A_0</code> is the optimal-truncation action; they are given here and are not part of the formal statement. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:habiro-tail-archimedean-action</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the archimedean Habiro-tail action of _1$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-habiro-tail-archimedean-action</dd>
+<dt>text</dt><dd>habiro-tail-archimedean-action-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

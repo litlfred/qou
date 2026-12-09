@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3nk0",
+  "dcterms:title": "MED: notify α_EM 1/π thread (claude/alpha-em-zeta-anomaly-b1) — Part A closure unblocks the open dilog convergence it reduces to",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T20:47:13Z",
+  "dcterms:modified": "2026-07-24T21:09:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3nk0--med-notify-%CE%B1-em-1%CF%80-thread-claudealpha-em-zeta-an.md"
+  },
+  "dcterms:description": ""
+}

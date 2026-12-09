@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:algebraic-gns-embedding</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-algebraic-gns-embedding",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:algebraic-gns-embedding",
+  "kind": "proof",
+  "title": "Proof of the Markov-trace GNS embedding",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
+  "leanRef": "qou:QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction",
+  "text": "algebraic-gns-embedding-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-algebraic-gns-embedding/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:algebraic-gns-embedding</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-algebraic-gns-embedding</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:algebraic-gns-embedding">en/quantum-observable-universe/#prf:algebraic-gns-embedding</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Markov-trace GNS embedding.</strong> The idea is that of any GNS construction: a positive trace turns the algebra into a pre-Hilbert space, the null vectors form an ideal, and left multiplication acts on the quotient. The work is in checking that the Markov trace exists on the whole tower and is positive, which is where <code class="language-math math-inline">z = q^3/(q^2+1)</code> and <code class="language-math math-inline">q > 0</code> enter. Four standard components are assembled.</p>
+<p><strong>Tower of inclusions.</strong> The Hecke algebra <code class="language-math math-inline">H_n(R, q)</code> has presentation by braid generators <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-1}</code> modulo the braid relations and the quadratic relation <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code>. The inclusion <code class="language-math math-inline">H_n(q) \hookrightarrow H_{n+1}(q)</code> adjoins <code class="language-math math-inline">\sigma_n</code>. This inclusion is unital, <code class="language-math math-inline">R</code>-linear, and commutes with the <code class="language-math math-inline">*</code>-structure <code class="language-math math-inline">\sigma_i^* = \sigma_i</code>. (This is the <code class="language-math math-inline">*</code>-structure for which positivity below holds; it is distinct from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code>, <code class="language-math math-inline">q \mapsto q^{-1}</code>, which does not fix <code class="language-math math-inline">z = q^3/(q^2+1)</code>.) The sequence <code class="language-math math-inline">\{H_n(q)\}_{n \geq 1}</code> forms a filtered inductive system of unital <code class="language-math math-inline">*</code>-algebras over <code class="language-math math-inline">R</code>, with colimit <code class="language-math math-inline">H_\infty(q) = \bigcup_n H_n(q)</code> [<code>jones1985</code>].</p>
+<p><strong>Markov property.</strong> The Markov trace <code class="language-math math-inline">\mathrm{tr}_{M,n} \colon H_n(q) \to R</code> satisfies the recursion <code class="language-math math-inline">\mathrm{tr}_{M,n+1}(x \cdot \sigma_n) = z \cdot \mathrm{tr}_{M,n}(x)</code> for any <code class="language-math math-inline">x \in H_n(q)</code>, where <code class="language-math math-inline">z = q^3/(q^2+1)</code>, and restricts to <code class="language-math math-inline">\mathrm{tr}_{M,n}</code> on <code class="language-math math-inline">H_n(q)</code> (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>). By Ocneanu's theorem these two conditions and <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> determine the family uniquely for each <code class="language-math math-inline">z</code> [<code>jones1987</code>]. This compatibility with the inclusions defines a unique linear trace <code class="language-math math-inline">\mathrm{tr}_M \colon H_\infty(q) \to R\otimes\mathbb{R}</code> extending all <code class="language-math math-inline">\mathrm{tr}_{M,n}</code> by the universal property of the colimit. Uniqueness is uniqueness among normalised traces that satisfy the Markov condition, as in the statement; without that condition it fails, since the one-dimensional representation <code class="language-math math-inline">\sigma_i \mapsto q</code> is also a normalised positive trace.</p>
+<p><strong>Positivity.</strong> Let <code class="language-math math-inline">q > 0</code> be real. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the Markov trace vanishes on every Wedderburn block with three or more rows, so it factors through the Temperley–Lieb quotient <code class="language-math math-inline">\mathrm{TL}_n(\delta)</code> with loop value <code class="language-math math-inline">\delta = [2]_q = q + q^{-1}</code>. Jones proved that the Markov trace on <code class="language-math math-inline">\mathrm{TL}_n(\delta)</code> is a positive functional, <code class="language-math math-inline">\mathrm{tr}_{M,n}(x^* x) \geq 0</code>, whenever <code class="language-math math-inline">\delta \geq 2</code> [<code>jones1985</code>]. Here <code class="language-math math-inline">q + q^{-1} \geq 2</code> for every real <code class="language-math math-inline">q > 0</code>, with equality only at <code class="language-math math-inline">q = 1</code>. So <code class="language-math math-inline">\mathrm{tr}_M</code> is a positive trace on <code class="language-math math-inline">H_\infty(q)</code> for every real <code class="language-math math-inline">q > 0</code>, and in particular at <code class="language-math math-inline">q_0</code>.</p>
+<p>In Wedderburn terms, <code class="language-math math-inline">\mathrm{tr}_{M,n} = \sum_\lambda y_\lambda \chi^\lambda</code>, and on each block the trace is <code class="language-math math-inline">y_\lambda</code> times the matrix trace in Wenzl's orthogonal (seminormal) representation, where each <code class="language-math math-inline">\sigma_i</code> acts by a real symmetric matrix [<code>wenzl1988</code>]. Positivity is then <code class="language-math math-inline">y_\lambda \geq 0</code> for every <code class="language-math math-inline">\lambda</code>. The closed-form Ocneanu weight at <code class="language-math math-inline">z = q^3/(q^2+1)</code> is strictly positive on every shape with at most two rows, for <code class="language-math math-inline">q > 0</code>, <code class="language-math math-inline">q \neq 1</code>, and zero on the rest. That this closed form is the Markov weight at every <code class="language-math math-inline">n</code> is the classical Ocneanu–Wenzl formula [<code>wenzl1988</code>].</p>
+<p><strong>GNS construction.</strong> Define the left ideal <code class="language-math math-inline">\mathcal{N} := \{x \in H_\infty(q) : \mathrm{tr}_M(x^* x) = 0\}</code>. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> this ideal is <strong>not</strong> trivial: <code class="language-math math-inline">\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda</code> with <code class="language-math math-inline">y_\lambda = 0</code> precisely when <code class="language-math math-inline">\ell(\lambda) \geq 3</code>, so <code class="language-math math-inline">\mathcal{N}</code> is the sum of those Wedderburn blocks — the Temperley–Lieb radical — and the GNS quotient is <code class="language-math math-inline">H_\infty(q)/\mathrm{rad} \cong \mathrm{TL}_\infty(q)</code>, not <code class="language-math math-inline">H_\infty(q)</code> itself. Positivity and the Cauchy–Schwarz inequality <code class="language-math math-inline">|\mathrm{tr}_M(x^* y)|^2 \leq \mathrm{tr}_M(x^* x)\,\mathrm{tr}_M(y^* y)</code> guarantee <code class="language-math math-inline">\mathcal{N}</code> is a well-defined ideal. The quotient <code class="language-math math-inline">V := H_\infty(q) / \mathcal{N}</code> forms an <code class="language-math math-inline">H_\infty(q)</code>-module under left multiplication. The bilinear form <code class="language-math math-inline">\langle [x], [y] \rangle := \mathrm{tr}_M(x^* y)</code> is sesquilinear and positive definite on <code class="language-math math-inline">V</code>. Its completion <code class="language-math math-inline">\mathcal{H}</code> is a separable Hilbert space. Separability follows because <code class="language-math math-inline">H_\infty(q)</code> has the countable basis of reduced words <code class="language-math math-inline">T_w</code>, <code class="language-math math-inline">w \in S_\infty</code>.</p>
+<p>The left-multiplication action <code class="language-math math-inline">\pi_{\mathrm{GNS}}(a)[x] := [a x]</code> extends to a bounded operator on <code class="language-math math-inline">\mathcal{H}</code>. For <code class="language-math math-inline">a \in H_n(q)</code> and <code class="language-math math-inline">x \in H_m(q)</code> with <code class="language-math math-inline">m \geq n</code>, both lie in <code class="language-math math-inline">H_m(q)/\mathcal{N}_m</code>, a finite-dimensional algebra on which the positive definite trace form makes left multiplication a <code class="language-math math-inline">*</code>-representation, hence a <code class="language-math math-inline">C^*</code>-algebra; so <code class="language-math math-inline">\langle [ax], [ax] \rangle \leq \|a\|^2 \langle [x], [x] \rangle</code> with <code class="language-math math-inline">\|a\|</code> the <code class="language-math math-inline">C^*</code>-norm of <code class="language-math math-inline">a</code> there. The inclusions <code class="language-math math-inline">H_n(q)/\mathcal{N}_n \hookrightarrow H_m(q)/\mathcal{N}_m</code> are injective <code class="language-math math-inline">*</code>-homomorphisms between <code class="language-math math-inline">C^*</code>-algebras and so isometric, so <code class="language-math math-inline">\|a\|</code> does not depend on <code class="language-math math-inline">m</code>, and <code class="language-math math-inline">\|\pi_{\mathrm{GNS}}(a)\| \leq \|a\|</code>. The representation is faithful: <code class="language-math math-inline">\pi_{\mathrm{GNS}}(a) = 0</code> implies <code class="language-math math-inline">\pi_{\mathrm{GNS}}(a)[1] = [a] = 0</code>, requiring <code class="language-math math-inline">a \in \mathcal{N}</code>, which means <code class="language-math math-inline">\mathrm{tr}_M(a^* a) = 0</code>, and thus <code class="language-math math-inline">a = 0</code> in the trace-quotient. The <code class="language-math math-inline">*</code>-property <code class="language-math math-inline">\pi_{\mathrm{GNS}}(a^*) = \pi_{\mathrm{GNS}}(a)^*</code> holds on the dense subspace <code class="language-math math-inline">V \subset \mathcal{H}</code> and extends to <code class="language-math math-inline">\mathcal{H}</code> by continuity. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:algebraic-gns-embedding</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Markov-trace GNS embedding</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding</dd>
+<dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/jones1987</li><li>references/wenzl1988</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction</dd>
+<dt>text</dt><dd>algebraic-gns-embedding-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

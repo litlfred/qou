@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yxt7",
+  "dcterms:title": "Concrete A3 instantiation: kill faithfulness residues at the S4 rung",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T18:15:20Z",
+  "dcterms:modified": "2026-07-25T20:01:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yxt7--concrete-a3-instantiation-kill-faithfulness-residu.md"
+  },
+  "dcterms:description": ""
+}

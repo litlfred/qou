@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zryq",
+  "dcterms:title": "The NF inter-nucleon block encodes a bond COUNT, not a coordination graph — so k is not derivable from it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-31T03:54:56Z",
+  "dcterms:modified": "2026-08-31T03:55:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zryq--the-nf-inter-nucleon-block-encodes-a-bond-count-no.md"
+  },
+  "dcterms:description": "## Measured (branch `claude/nf-bonds-are-counts-not-graph-2026-08-31`)\n\nFollows #6345, which closed by asking for \"a `k` derived from the substrate —\nfrom the braid word's own geometry — and then COMPARED to the plateau.\" This\nanswers it: **the NF word has no geometry in its inter-nucleon block to derive\none from.**\n\n**The observation.** Every inter-nucleon factor in `build_atom_nf_sym` is applied\nat **gen 0**, for every pair `(prev, k)`. Nothing in the factor records *which*\ntwo nucleons the bond joins — only the pair's TYPE, via `d ∈ {0, −h, −h/2}`.\n\n**Why that is decisive.** All those factors are polynomials in the same generator\n`σ₀`, so they commute, so `∏_bonds (σ₀ + d_bond)` depends on the bond set only\nthrough the multiset `(n_pp, n_pn, n_nn)`.\n\n**Measured, not argued** (exact Laurent arithmetic, nothing evaluated at any q):\n\n    order-invariance      40/40 shuffles bit-identical, on each of\n                          4He, 6Li, 9Be, 12C, 14N (6..91 bonds)\n    structure-invariance  a degree-4 graph (5 pp, 4 pn, 3 nn) and a DIFFERENT\n                          pairing with the same counts -> bit-identical\n                          the complete graph (3,9,3) -> differs, by COUNT only\n\n**Consequence for `qou-brng`.** \"Complete graph vs bounded degree\" is expressible\nin this producer only as a difference in bond COUNT. A degree-`k` graph and the\ncomplete graph are distinguishable solely by having different type counts, never\nby their structure. So a coordination *number* cannot be derived from this word,\nand that is a property of the encoding rather than a gap in anyone's search.\n\n**Where the geometry does live.** `atom_braid_word_3A` places its pp/nn/pn\ncrossing at **gen 3k+2** — a genuine bridge between strand blocks `k` and `k+1`.\nAdjacent-only, hence `A−1` bonds **by construction** rather than by choice. That\nis the word to ask geometric questions of, and it explains the split #6304\nmeasured: the NF word's `C(A,2)` is a repeated scalar factor, the 3A word's\n`A−1` is a strand bridge.\n\n**Scope (a).** Nothing here says the framework cannot have a coordination graph,\nand nothing here touches `atom_braid_word_3A`.\n\nProbe: `computations/substrate/nf_inter_nucleon_is_a_count_not_a_graph_probe.py`.\nThe probe returns exit 1 if the commutation claim fails, so its conclusion cannot\nprint over a failed measurement."
+}

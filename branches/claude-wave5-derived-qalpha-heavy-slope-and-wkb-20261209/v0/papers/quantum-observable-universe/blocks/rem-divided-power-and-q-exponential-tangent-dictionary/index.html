@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:divided-power-and-q-exponential-tangent-dictionary</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-divided-power-and-q-exponential-tangent-dictionary",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:divided-power-and-q-exponential-tangent-dictionary",
+  "kind": "remark",
+  "title": "Unified tangent-to-operator dictionary: divided-power and $q$-divided-power exponentials across six regimes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-jet",
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/def-quantum-su2",
+    "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
+    "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
+  "cites": [
+    "references/magnus1954",
+    "references/blanes-casas-oteo-ros2009",
+    "references/chen1957",
+    "references/chen1977",
+    "references/kohno1987",
+    "references/drinfeld1990",
+    "references/drinfeld1991",
+    "references/barnatan1995",
+    "references/barnatan1997-nat",
+    "references/barnatan1998-associators",
+    "references/le-murakami1996",
+    "references/kirillov-reshetikhin1990",
+    "references/levendorskii-soibelman1990",
+    "references/levendorskii-soibelman1991",
+    "references/faddeev_kashaev1994",
+    "references/hasse-schmidt1937",
+    "references/vojta2007",
+    "references/narvaez-macarro2009",
+    "references/malcev1949",
+    "references/quillen1968",
+    "references/quillen1969",
+    "references/hain1997-malcev",
+    "references/papadima-suciu2004",
+    "references/jucys1974",
+    "references/murphy1981",
+    "references/okounkov-vershik1996",
+    "references/vershik-okounkov2005",
+    "references/isaev-ogievetsky2005",
+    "references/isaev-ogievetsky2008",
+    "references/isaev-ogievetsky2009",
+    "references/ram1997"
+  ],
+  "tags": [
+    "r-matrix",
+    "yang-baxter",
+    "quantum-group",
+    "braiding",
+    "hecke-algebra",
+    "divided-powers",
+    "jucys-murphy"
+  ],
+  "text": "divided-power-and-q-exponential-tangent-dictionary.md",
+  "leanSource": "divided-power-and-q-exponential-tangent-dictionary.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-divided-power-and-q-exponential-tangent-dictionary/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:divided-power-and-q-exponential-tangent-dictionary</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-divided-power-and-q-exponential-tangent-dictionary</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:divided-power-and-q-exponential-tangent-dictionary">en/quantum-observable-universe/#rem:divided-power-and-q-exponential-tangent-dictionary</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Unified tangent-to-operator dictionary: divided-power and <code class="language-math math-inline">q</code>-divided-power exponentials across six regimes.</strong> Across differential equations, low-dimensional topology, quantum groups, commutative algebra, group rings, and Iwahori--Hecke representation theory, transport and braiding operators share a single algebraic architecture. Every finite transport, monodromy, or <a href="../../../../../en/quantum-observable-universe/#prop:r-matrix-braiding-structure">braid operator</a> arises by exponentiating an infinitesimal Lie or tangent element through ordinary divided powers, <code class="language-math math-inline">q</code>-divided powers in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>, or characteristic-free <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-jet">categorical jet</a> operators. Evaluating the classical specialization <code class="language-math math-inline">q \to 1</code> on the <code class="language-math math-inline">2 \times 2</code> reflection matrices of the three-strand <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_3</code> anchors each regime before passing to general base rings. Six classical theories exhibit this correspondence.</p>
+<ol>
+<li>
+<p><strong>Magnus expansion and Chen iterated path integrals.</strong> For a linear differential system <code class="language-math math-inline">\mathrm{d}Y/\mathrm{d}t = A(t)\,Y(t)</code> with <code class="language-math math-inline">Y(0) = I</code>, the time-ordered transfer operator takes the true exponential form <code class="language-math math-inline">Y(t) = \exp(\Omega(t))</code>, where <code class="language-math math-inline">\Omega(t) = \sum_{k \ge 1} \Omega_k(t)</code> lies in the completed free Lie algebra generated by the tangent operator <code class="language-math math-inline">A(t)</code> via nested commutators <span class="cite" data-keys="magnus1954 blanes-casas-oteo-ros2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/magnus1954/">Magnus 1954</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/blanes-casas-oteo-ros2009/">Blanes et al. 2009</a>]</span>. Geometrically, the parallel-transport series of a formal power series connection <code class="language-math math-inline">\omega = \sum_i \omega_i X_i</code> along a path <code class="language-math math-inline">\gamma</code> expands in Kuo-Tsai Chen's shuffle-closed algebra of iterated path integrals, taking group-like values in the completed tensor algebra whose logarithm is a Lie series via the generalized Baker--Campbell--Hausdorff theorem <span class="cite" data-keys="chen1957 chen1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chen1957/">Chen 1957</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chen1977/">Chen 1977</a>]</span>.</p>
+</li>
+<li>
+<p><strong>Drinfeld--Kohno monodromy and the Kontsevich integral.</strong> For the flat Knizhnik--Zamolodchikov logarithmic <code class="language-math math-inline">1</code>-form <code class="language-math math-inline">\nabla_{\mathrm{KZ}} = \mathrm{d} - \frac{\hbar}{2\pi\mathrm{i}} \sum_{i &#x3C; j} t_{ij}\,\mathrm{d}\log(z_i - z_j)</code> on configuration space, Toshitake Kohno and Vladimir Drinfeld prove that the monodromy representation of the braid group is equivalent to the quantum-group <code class="language-math math-inline">R</code>-matrix representation: adjacent strand exchange acts by the local exponential <code class="language-math math-inline">s_{12}\,\exp(\hbar\,t_{12}/2)</code> of the symmetric invariant chord tensor <code class="language-math math-inline">t_{12}</code>, while distant crossings are conjugated by the iterated-integral Drinfeld associator <code class="language-math math-inline">\Phi_{\mathrm{KZ}}</code> <span class="cite" data-keys="kohno1987 drinfeld1990 drinfeld1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kohno1987/">Kohno 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/drinfeld1990/">Drinfeld 1990</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/drinfeld1991/">Drinfeld 1991</a>]</span>. Extending this monodromy to parenthesized tangles produces the universal Vassiliev--Kontsevich invariant of framed oriented links and the algebraic theory of rational associators <span class="cite" data-keys="barnatan1995 le-murakami1996 barnatan1997-nat barnatan1998-associators">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/barnatan1995/">Bar-Natan 1995</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/le-murakami1996/">Le and Murakami 1996</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/barnatan1997-nat/">Bar-Natan 1997</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/barnatan1998-associators/">Bar-Natan 1998</a>]</span>.</p>
+</li>
+<li>
+<p><strong>Universal <code class="language-math math-inline">R</code>-matrix as a <code class="language-math math-inline">q</code>-exponential and the quantum dilogarithm.</strong> For <a href="../../../../../en/quantum-observable-universe/#def:quantum-su2">the quantized enveloping algebra</a> <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code> and higher-rank Drinfeld--Jimbo algebras, Anatol Kirillov and Nicolai Reshetikhin and independently Serge Levendorskii and Yan Soibelman establish the multiplicative quantum-Weyl-group factorization of <a href="../../../../../en/quantum-observable-universe/#rem:r-matrix-braiding">the universal <code class="language-math math-inline">R</code>-matrix</a> into root-vector <code class="language-math math-inline">q</code>-exponentials <span class="cite" data-keys="kirillov-reshetikhin1990 levendorskii-soibelman1990 levendorskii-soibelman1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kirillov-reshetikhin1990/">Kirillov and Reshetikhin 1990</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/levendorskii-soibelman1990/">Levendorskii and Soibelman 1990</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/levendorskii-soibelman1991/">Levendorskii and Soibelman 1991</a>]</span>. In rank one,</p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  \mathcal{R} = q^{H \otimes H / 2}\,\exp_q\!\bigl((q - q^{-1})\,E \otimes F\bigr), \qquad \exp_q(X) = \sum_{n \ge 0} \frac{X^n}{[n]_q!\,q^{n(n-1)/2}},</code></pre>
+<p>exponentiating the nilpotent tangent tensor <code class="language-math math-inline">E \otimes F</code> via <code class="language-math math-inline">q</code>-divided powers <code class="language-math math-inline">E^{(n)} = E^n / [n]_q!</code> compatible with the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>. On Weyl-pair operators <code class="language-math math-inline">U V = q^2 V U</code>, the same <code class="language-math math-inline">q</code>-exponential is governed by the five-term pentagon identity of the Faddeev--Kashaev quantum dilogarithm <span class="cite" data-keys="faddeev_kashaev1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/faddeev_kashaev1994/">Faddeev and Kashaev 1994</a>]</span>.</p>
+<ol start="4">
+<li><strong>Hasse--Schmidt derivations as divided-power exponentials over arbitrary commutative rings.</strong> Over a commutative ring <code class="language-math math-inline">R</code> of positive or mixed characteristic, the factorial denominators <code class="language-math math-inline">1/n!</code> in <code class="language-math math-inline">\exp(t D) = \sum_{n \ge 0} \frac{t^n}{n!} D^n</code> need not exist. Helmut Hasse and Friedrich Karl Schmidt replace the formal exponential of a derivation <code class="language-math math-inline">D</code> on an <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">A</code> by an iterative sequence of <code class="language-math math-inline">R</code>-linear maps <code class="language-math math-inline">\mathcal{D} = (D^{(n)})_{n \ge 0}</code> with <code class="language-math math-inline">D^{(0)} = \mathrm{id}_A</code> satisfying the higher Leibniz rule and Vandermonde-binomial iteration <span class="cite" data-keys="hasse-schmidt1937 vojta2007 narvaez-macarro2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hasse-schmidt1937/">Hasse and Schmidt 1937</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/vojta2007/">Vojta 2007</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/narvaez-macarro2009/">Narváez Macarro 2009</a>]</span>:</li>
+</ol>
+<pre><code class="language-math math-display">  D^{(n)}(a b) = \sum_{i + j = n} D^{(i)}(a)\,D^{(j)}(b), \qquad D^{(i)} \circ D^{(j)} = \binom{i + j}{i}\,D^{(i + j)}.</code></pre>
+<p>Iterating the tangent derivation <code class="language-math math-inline">D^{(1)}</code> yields <code class="language-math math-inline">(D^{(1)})^n = n!\,D^{(n)}</code> unconditionally over <code class="language-math math-inline">R</code>, assembling into the universal jet homomorphism <code class="language-math math-inline">a \mapsto \sum_{n \ge 0} D^{(n)}(a)\,t^n \in A[[t]]</code> without division by <code class="language-math math-inline">n!</code>.</p>
+<ol start="5">
+<li><strong>Mal'cev completion and Quillen's graded group-ring Lie algebra.</strong> Let <code class="language-math math-inline">I = \ker(\varepsilon : R[G] \to R)</code> denote the augmentation ideal generated by the tangent increments <code class="language-math math-inline">\delta_g = g - 1</code>. In Anatoly Mal'cev's nilpotent completion and Daniel Quillen's associated graded Hopf algebra <code class="language-math math-inline">\bigoplus_{m \ge 0} I^m / I^{m + 1}</code>, formal <code class="language-math math-inline">\exp</code> and <code class="language-math math-inline">\log</code> identify group-like elements in the <code class="language-math math-inline">I</code>-adic completion with primitive Lie elements <span class="cite" data-keys="malcev1949 quillen1968 quillen1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/malcev1949/">Mal'cev 1949</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/quillen1968/">Quillen 1968</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/quillen1969/">Quillen 1969</a>]</span>. For any invertible elements <code class="language-math math-inline">g, h</code> in an associative ring, the exact identity</li>
+</ol>
+<pre><code class="language-math math-display">  (g h g^{-1} h^{-1} - 1)\,h g = (g - 1)(h - 1) - (h - 1)(g - 1)</code></pre>
+<p>places <code class="language-math math-inline">([g, h] - 1) - [\delta_g, \delta_h]</code> inside <code class="language-math math-inline">I^3</code>, so group commutators linearize to Lie brackets while the degree-one quotient <code class="language-math math-inline">I / I^2 \cong G^{\mathrm{ab}} \otimes_{\mathbb{Z}} R</code> on <code class="language-math math-inline">B_3</code> recovers the abelianized writhe readout <code class="language-math math-inline">(g h - 1) \equiv \delta_g + \delta_h \pmod{I^2}</code>. On pure braid and Torelli groups, Richard Hain and Stefan Papadima and Alexander Suciu prove that Chen's iterated-integral <code class="language-math math-inline">1</code>-minimal model induces a filtered isomorphism between the Mal'cev Lie algebra and the holonomy Lie algebra <span class="cite" data-keys="hain1997-malcev papadima-suciu2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hain1997-malcev/">Hain 1997</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/papadima-suciu2004/">Papadima and Suciu 2004</a>]</span>.</p>
+<ol start="6">
+<li><strong>Additive chord residues and multiplicative Jucys--Murphy operators.</strong> In the symmetric group algebra <code class="language-math math-inline">R[S_n]</code>, Algimantas Jucys and G.~E. Murphy introduce the pairwise-commuting transposition sums <code class="language-math math-inline">L_k = \sum_{1 \le i &#x3C; k} (i, k)</code>, which coincide with the infinitesimal Knizhnik--Zamolodchikov residues on <code class="language-math math-inline">n</code> strands and generate the Gelfand--Zetlin subalgebra diagonalizing Young's seminormal basis <span class="cite" data-keys="jucys1974 murphy1981 okounkov-vershik1996 vershik-okounkov2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jucys1974/">Jucys 1974</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/murphy1981/">Murphy 1981</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/okounkov-vershik1996/">Okounkov and Vershik 1996</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/vershik-okounkov2005/">Vershik and Okounkov 2005</a>]</span>. In the Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code> generated by <code class="language-math math-inline">T_1, \dots, T_{n - 1}</code> with <code class="language-math math-inline">(T_r - q)(T_r + q^{-1}) = 0</code>, these additive tangent sums exponentiate into the commuting multiplicative Jucys--Murphy braid elements <code class="language-math math-inline">J_1 = 1</code> and <code class="language-math math-inline">J_k = T_{k - 1} \cdots T_1^2 \cdots T_{k - 1}</code> <span class="cite" data-keys="ram1997 isaev-ogievetsky2005 isaev-ogievetsky2008 isaev-ogievetsky2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ram1997/">Ram 1997</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/isaev-ogievetsky2005/">Isaev and Ogievetsky 2005</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/isaev-ogievetsky2008/">Isaev and Ogievetsky 2008</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/isaev-ogievetsky2009/">Isaev and Ogievetsky 2009</a>]</span>. In <code class="language-math math-inline">H_3(q)</code>, the quadratic and braid relations force the exact finite-difference tangent expansions and commutativity</li>
+</ol>
+<pre><code class="language-math math-display">  J_2 - 1 = (q - q^{-1})\,T_1, \qquad J_3 - 1 = (q - q^{-1})\,(T_2 + T_1 T_2 T_1), \qquad J_2 J_3 = J_3 J_2,</code></pre>
+<p>so <code class="language-math math-inline">(J_k - 1)/(q - q^{-1})</code> recovers <code class="language-math math-inline">L_2 = (1, 2)</code> and <code class="language-math math-inline">L_3 = (2, 3) + (1, 3)</code> under the specialization <code class="language-math math-inline">q \to 1</code>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Regime</th>
+<th align="left">Finite transport or braid operator</th>
+<th align="left">Infinitesimal tangent or Lie generator</th>
+<th align="left">Exponential or divided-power mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Magnus / Chen</td>
+<td align="left">Fundamental solution <code class="language-math math-inline">Y(t) = \exp(\Omega(t))</code></td>
+<td align="left">Iterated-commutator series <code class="language-math math-inline">\Omega(t)</code></td>
+<td align="left">Lie series and shuffle path integrals</td>
+</tr>
+<tr>
+<td align="left">Drinfeld--Kohno</td>
+<td align="left">Braid monodromy <code class="language-math math-inline">s_{12}\,\exp(\hbar t_{12}/2)</code></td>
+<td align="left">Chord Casimir <code class="language-math math-inline">t_{12}</code> and KZ <code class="language-math math-inline">1</code>-form</td>
+<td align="left">Iterated KZ integral and associator <code class="language-math math-inline">\Phi_{\mathrm{KZ}}</code></td>
+</tr>
+<tr>
+<td align="left">Quantum group</td>
+<td align="left">Universal <code class="language-math math-inline">R</code>-matrix <code class="language-math math-inline">\mathcal{R}</code></td>
+<td align="left">Nilpotent root tensor <code class="language-math math-inline">E \otimes F</code></td>
+<td align="left"><code class="language-math math-inline">q</code>-exponential <code class="language-math math-inline">\exp_q</code> via <code class="language-math math-inline">E^n/[n]_q!</code></td>
+</tr>
+<tr>
+<td align="left">Hasse--Schmidt</td>
+<td align="left">Jet map <code class="language-math math-inline">a \mapsto \sum_{n \ge 0} D^{(n)}(a)\,t^n</code></td>
+<td align="left">Derivation <code class="language-math math-inline">D^{(1)}</code> over any ring <code class="language-math math-inline">R</code></td>
+<td align="left">Binomial law <code class="language-math math-inline">D^{(i)} \circ D^{(j)} = \binom{i+j}{i} D^{(i+j)}</code></td>
+</tr>
+<tr>
+<td align="left">Mal'cev / Quillen</td>
+<td align="left">Group-like <code class="language-math math-inline">g = 1 + \delta_g \in \widehat{R[G]}</code></td>
+<td align="left">Augmentation class <code class="language-math math-inline">\delta_g \bmod I^2</code></td>
+<td align="left">Formal <code class="language-math math-inline">\log</code>/<code class="language-math math-inline">\exp</code> and <code class="language-math math-inline">[g,h] - 1 \equiv [\delta_g, \delta_h]</code></td>
+</tr>
+<tr>
+<td align="left">Jucys--Murphy</td>
+<td align="left">Commuting braids <code class="language-math math-inline">J_k \in H_n(q)</code></td>
+<td align="left">Transposition sum <code class="language-math math-inline">L_k = \sum_{i &#x3C; k} (i, k)</code></td>
+<td align="left">Hecke difference <code class="language-math math-inline">(J_k - 1)/(q - q^{-1}) \to L_k</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:divided-power-and-q-exponential-tangent-dictionary</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Unified tangent-to-operator dictionary: divided-power and $q$-divided-power exponentials across six regimes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-categorical-jet</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li><li>papers/quantum-observable-universe/blocks/def-braid-group</li><li>papers/quantum-observable-universe/blocks/def-quantum-su2</li><li>papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure</dd>
+<dt>cites</dt><dd><ul><li>references/magnus1954</li><li>references/blanes-casas-oteo-ros2009</li><li>references/chen1957</li><li>references/chen1977</li><li>references/kohno1987</li><li>references/drinfeld1990</li><li>references/drinfeld1991</li><li>references/barnatan1995</li><li>references/barnatan1997-nat</li><li>references/barnatan1998-associators</li><li>references/le-murakami1996</li><li>references/kirillov-reshetikhin1990</li><li>references/levendorskii-soibelman1990</li><li>references/levendorskii-soibelman1991</li><li>references/faddeev_kashaev1994</li><li>references/hasse-schmidt1937</li><li>references/vojta2007</li><li>references/narvaez-macarro2009</li><li>references/malcev1949</li><li>references/quillen1968</li><li>references/quillen1969</li><li>references/hain1997-malcev</li><li>references/papadima-suciu2004</li><li>references/jucys1974</li><li>references/murphy1981</li><li>references/okounkov-vershik1996</li><li>references/vershik-okounkov2005</li><li>references/isaev-ogievetsky2005</li><li>references/isaev-ogievetsky2008</li><li>references/isaev-ogievetsky2009</li><li>references/ram1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>r-matrix</li><li>yang-baxter</li><li>quantum-group</li><li>braiding</li><li>hecke-algebra</li><li>divided-powers</li><li>jucys-murphy</li></ul></dd>
+<dt>text</dt><dd>divided-power-and-q-exponential-tangent-dictionary.md</dd>
+<dt>leanSource</dt><dd>divided-power-and-q-exponential-tangent-dictionary.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

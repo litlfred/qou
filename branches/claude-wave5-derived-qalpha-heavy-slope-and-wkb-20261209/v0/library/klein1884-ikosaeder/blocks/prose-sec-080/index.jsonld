@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/klein1884-ikosaeder/blocks/prose-sec-080",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Kapitel II.: Einführung geometrischer Hülfsmittel.",
+  "pageStart": 171,
+  "pageEnd": 171,
+  "text": "../sections/sec-080-kapitel-ii-einführung-geometrischer-hülfsmittel.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "provenance": "ingested"
+}

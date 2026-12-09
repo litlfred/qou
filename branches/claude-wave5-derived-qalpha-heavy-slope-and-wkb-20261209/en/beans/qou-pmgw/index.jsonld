@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pmgw",
+  "dcterms:title": "Fix check-references-bib regeneration and summarize-library rewriting existing entries",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T11:14:16Z",
+  "dcterms:modified": "2026-11-24T13:43:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s4ws/",
+    "dcterms:identifier": "qou-s4ws",
+    "dcterms:title": "Session: consolidate the week's stalled sessions into four streams (2026-10-12)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pmgw--fix-check-references-bib-regeneration-and-summariz.md"
+  },
+  "dcterms:description": "Found 2026-11-15 by the stream-13 library session (PR #7869). (1) scripts/check-references-bib.ts can no longer regenerate references.bib at platform pin 82b389982 (the platform exporter no longer runs when imported), so new entries were added to references.bib by hand. (2) scripts/summarize-library.py --apply rewrites about 7,600 files in existing entries, some for the worse; the session reverted those each time and kept only new entries' summaries.\n\nClosed post-merge: landed on origin/main in PR #9342 (74429fd5f00)."
+}

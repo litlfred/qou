@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two muon q0 values in circulation, differing at 3.15e-12 (qou-khac)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-khac",
+  "dcterms:title": "Two muon q0 values in circulation, differing at 3.15e-12",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T21:19:10Z",
+  "dcterms:modified": "2026-10-04T15:25:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khac--two-muon-q0-values-in-circulation-differing-at-315.md"
+  },
+  "dcterms:description": "## What\n\nFound while resolving `inter_nucleon_linked_channel`'s q0 (`qou-2ixd`, owner\nruled proton). Scanning every hand-typed `1.10997858…`/`1.10997859…` literal in\n`computations/` turned up **18 that match neither canonical pin exactly**. Most\nare harmless truncations (1e-16 to 1e-21 — simply fewer digits). Three are not:\n\n| file | literal | \\|d\\| from muon-canonical |\n|---|---|---|\n| `gap_a3_overshoot_robustness_check.py` | `1.1099785955541805` | 3.15e-12 |\n| `per_basis_row_invariants_probe.py` | `1.1099785955541805752815940796` | 3.15e-12 |\n| `probes/flavor_split_alpha_dilog_expansion_probe.py` | `1.1099785955541810` | 3.15e-12 |\n\nThey are not truncations. They are a **second muon value**:\n\n    muon-canonical (corpus, Q_MUON)  1.10997859555733471989976322048...\n    muon variant   (these 3 files)   1.10997859555418057528159407961...\n                                     |d| = 3.15e-12   rel = 2.84e-12\n\n3.15e-12 is far above a rounding difference and far below anything a reader\nwould notice. The variant is the value recorded elsewhere in this session's\nnotes as `Vol(4_1)/(m_mu/m_e)`, so both plausibly have derivations — which is\nexactly why this needs a ruling rather than a guess.\n\n## Why it matters\n\nThe `inter_nucleon_linked_channel` case is the precedent. Its pin was wrong by\n1.16e-8 and everything still *looked* right: assertions passed, values were\nplausible. What exposed it was that `W_(1,1)` disagreed with the registry's own\n`y_(2,1)` at digit 9 — and after the correction they agreed to 22. A near-miss\npin does not fail; it quietly shifts every derived number.\n\nAt 3.15e-12 these three would shift results in the 12th figure, which is above\nthe 1e-40 tolerances the trace gates now use and below the precision most\nassertions check.\n\n## Next\n\n1. **Owner ruling: which muon value is canonical?** If `Q_MUON` is, the three\n   files should import it; if the variant has a derivation, it needs a registry\n   entry naming it, like the proton/muon split already has.\n2. Once ruled, take it **by import** rather than retyping — the lesson from\n   `qou-2ixd`: a literal cannot drift from a source it does not have.\n3. The other 15 near-misses are truncations of a correct pin. Worth converting\n   to imports on the same principle, but they are not wrong today.\n\n---\n\n## CORRECTION: not two competing canonicals — a stale pin kept as a control\n\nOwner ruling 2026-08-15: **proton is canonical.** That was never in question and\nmy framing of this bean was wrong. There is no contest between two muon\n\"canonicals\" needing adjudication. What is actually in the corpus:\n\n| | value | role |\n|---|---|---|\n| canonical | `1.1099785827513808075916690956107688798744991218736` | **the** pin (registry, AGENTS.md 2026-08-07) |\n| muon-current | `1.10997859555733471989976322048322502665620840878…` | `Q_MUON`, the documented muon anchor |\n| muon-stale | `1.10997859555418057528159407960950937799328227995870` | a **superseded** muon value, deliberately retained |\n\nThe third is not a rival canonical. Two of the three files carrying it say so\nin the source:\n\n* `per_basis_row_invariants_probe.py:67` names the variable\n  **`Q0_STALE_MUON_PIN`**, and its docstring describes \"a q₀-STABILITY test\n  across canonical (m_p-pin) and stale (muon-pin)\" — the stale value is the\n  *control*, and the point of the probe is that results do not depend on it.\n* `probes/flavor_split_alpha_dilog_expansion_probe.py:51` has `_muon_q0()` and\n  states \"anchor-stable (proton-q₀ vs muon-q₀ drift 5.8e-8)\".\n\nThat is the same pattern as convention C being kept quotable for labelled\ncomparison: a superseded value retained on purpose, and named as superseded.\nNothing to rule on.\n\n## The one real defect\n\n`computations/gap_a3_overshoot_robustness_check.py:35`\n\n    Q0 = mp.mpf(\"1.1099785955541805\")\n\nis the **stale muon pin, unlabelled, as the file's only q₀** — no `_muon_q0()`,\nno `STALE` in the name, no mention of muon anywhere in the module. Its docstring\nmeanwhile calls its inputs \"the canonical inputs\" and \"the pinned q₀\". It also\ntruncates: `…5541805` against the full `…55418057528159…`.\n\nSo the two files that use the stale pin *as a control* are fine, and the one\nthat uses it *as the pin* does not know it is doing so.\n\nIts `Q0` is live — it feeds `q_int(m)` and an `(q^{1/2}+q^{-1/2})^{4N}` factor —\nso this is not cosmetic. (That half-argument factor is a legitimate `[2]_{√q}`\nq-integer, correctly not flagged by the producer audit; it is not a `z`.)\n\n**Not changed here.** The module also carries `TRM` values cached \"from the\n#2635 canonical run\", and switching `Q0` without establishing which pin those\nwere computed at would trade one inconsistency for another. That needs whoever\nowns #2635, not a guess from me.\n\n## Next\n\n1. `gap_a3_overshoot_robustness_check.py` → proton pin by import, once the\n   cached `TRM` provenance is established.\n2. The other two need nothing.\n3. Worth considering: the stale pin should live in one named constant that the\n   control probes import, rather than being retyped (twice at full precision,\n   once truncated, once as `1.1099785955541810` — four spellings of one\n   superseded value).\n\n\n---\n\n## ⚠ CORRECTION 2026-08-16 — this bean has it BACKWARDS. The \"variant\" is the live value.\n\nThe bean calls `1.10997859555418…` *\"a second muon value\"* / *\"the variant\"* and\n`Q_MUON = 1.10997859555733…` *\"muon-canonical\"*. **It is the other way round.**\n\n`qou_substrate.constants.q_muon_at()` does not store a pin — it **derives** one:\n\n```\nq = 1/(1 − √(Vol(4_1)/(m_μ/m_e)))\n```\n\nEvaluated at today's constants (`Vol(4_1) = 2.029883212819307250042405`,\n`m_μ/m_e = 206.7682830`) that returns\n\n```\n  closed form      1.109978595554180575281594…\n  q_muon_at()      1.109978595554180575281594…   identical\n```\n\n— which is **the \"variant\"**. Meanwhile the hand-typed `Q_MUON` implies\n`Vol(4_1) = 2.029883212924203479151486`, **1.05e-10** from the current value. So\n`Q_MUON` is the frozen one, stranded against a superseded Vol(4₁), and the three\nfiles this bean flagged were faithfully carrying the *live* derivation.\n\n**Root cause, and it is the reason this could happen at all: the muon pin has no\ncanonical home.** The proton pin has exactly one — `q_parameter.Q_50_DIGIT_STR`.\nThe muon pin has a derivation in the substrate and **three independent\nhand-typed copies** with two different truncations:\n\n```\ncomputations/deltalambda/mu3_anchor_consistency_probe.py:78   Q_MUON = \"1.10997859555733471989976322048322502665620840878015405145269\"\ncomputations/probes/baldfn_theta_limit_probe.py:677           Q_MUON = \"1.10997859555733471\"\ncomputations/probes/qbeta_5two_higher_cable_qstar_probe.py:58 Q_MUON = mp.mpf(\"1.10997859555733471\")\n```\n\nA literal cannot drift from a source it does not have — and these have none.\nThat is this bean's actual finding, and it is the opposite of \"someone typed a\nwrong number\".\n\n### Done here\n\n- **`gap_a3_overshoot_robustness_check.py`** — labelled. Its `Q0` is a 17-digit\n  truncation of the *current* derived muon anchor, so it is **not** stale; what\n  it is not is canonical (the 2026-08-15 ruling makes the proton pin canonical,\n  1.28e-8 away). **And its cached `TRM` is CONVENTION C** — `TRM[\"D\"] =\n  0.38835725751524` is the C deuteron |tr_M|, against 0.5751 under D. `Q0` and\n  `TRM` are a matched #2635 pair; changing either alone breaks the pairing,\n  which is why both are labelled rather than \"fixed\". Its A3-overshoot trend is\n  therefore a C-frame, muon-anchored result — stated in the file so it cannot be\n  quoted as a convention-D fact by accident.\n- **`probes/flavor_split_alpha_dilog_expansion_probe.py`** — the `except` branch\n  returned a hand-typed copy of the derived value. Now **raises**. A duplicated\n  constant in a fallback is the worst kind: silent, fires only when the import\n  is unavailable, and strands itself the moment Vol(4₁) or m_μ/m_e is refined —\n  which is exactly what happened to `Q_MUON`.\n- **`per_basis_row_invariants_probe.py`** — **no defect.** It names its literal\n  `Q0_STALE_MUON_PIN` and imports `Q_50_DIGIT_STR` separately. A correctly\n  labelled control, and the bean should not have counted it as one of \"three\".\n\n### Still open\n\nGive the muon pin a canonical home and convert the three `Q_MUON` copies to\nimports. That is a substrate change (`q_parameter`), it moves values by 3.15e-12\nin whatever consumes them, and it wants its own scope — not folded into a\nlabelling pass.\n\n\n## Population measured 2026-08-25 (independent re-derivation)\n\nThis bean names **3** files carrying the B literal. Corpus-wide census of the\nvalue `1.10997859555418…`, classified by what the FIELD MEANS rather than by\nthe value merely being present:\n\n    56  witnesses carry B\n    ├─ 33  COMPUTED-AT, unlabelled   (/parameters/q_0, /q0, /parameters/q …)\n    ├─ 12  UNCLASSIFIED              (mostly deliberate: /data/q_muon,\n    │                                 /data/pins/stale_muon_pin_q0)\n    ├─  9  ABOUT — reports B as data (audits whose SUBJECT is B; not defects)\n    └─  2  COMPUTED-AT, labelled proton\n\nThe raw 56 is **not** a defect count; three quarters of it is either an audit\nreporting B or a probe deliberately naming the stale pin. The actionable\nresidue is the 33 + 2.\n\n## One live PRODUCER was still on CODATA-2018 — fixed\n\n`meson_mass_from_hecke.py:97` hardcoded `MASS_RATIO_MU_E = mpf(\"206.7682830\")`\nbehind a comment asserting `(= experimental_constants.MU_OVER_E)`. PR #4860 /\n#5149 ended that equality. The literal fed `q0` itself, so it propagated into\nevery number the script emits. Now reads `q_parameter.MASS_RATIO_MU_E_STR`,\nwhich moves it B → C. Conclusions unchanged (err_ppm move in the 8th-10th\ndigit; candidate ranking identical).\n\n**This does NOT settle A-vs-C.** It removes a private stale copy of a registry\nconstant, which is right independently of the ruling this bean is waiting on.\n\n## Why the corpus gates could not see it\n\nThe witness was scored **Q0_OK** while being wrong. `q0_anchor_consistency`\ncompares the `q0Value` STAMP against the anchor table; the stamp said proton\nand matched proton exactly. Nothing compares the stamp against the q0 the\nPAYLOAD was computed at — which was muon-route. `witness.py` states the\ninvariant that the stamp \"always matches the value the producer actually\ncomputed\" BECAUSE it resolves from the same source the runtime uses; that\nholds only for a producer that CALLS `q_at()`. This one derives q0 instead,\nso the manifest described a value never used.\n\nNow declared `q0Anchor: \"ambiguous\"` + `q0AnchorReason` naming C, per the\ndocumented vocabulary (\"the pin is undetermined … a queue for a manual\nruling\"). Choosing `muon` would assert the frozen anchor A and be false by\n7.7e-11.\n\nScan for the general class: a witness whose `q0Value` stamp disagrees with a\npayload q0 field. 715 witnesses have both; 38 disagree — but most are\ndeliberate (q-sweeps, `/data/muon_anchor/q0` cross-anchor blocks) or a path\nartifact (`/result/z/q` is the Markov z, not q0). Genuine residue:\n`meson-mass-from-hecke` (fixed here), `he3-tower-charge-asymmetry`,\n`he3-brane-tower-structural-gap` — none of which are in `qou-bdkx`'s list of\n4, because that list came from the gate and the gate is blind to this shape.\n\n\n---\n\n## Addendum 2026-08-28 — the superseded value has TWO renderings; any exact-string detector must stop at 18 sig digits\n\nMeasured while reading the 19 genuine superseded-muon candidates from the\n`qou-1c4y` triage (PR #5892). **This does NOT add a fourth pin** — the item\nthis bean tracks (muon-canonical vs the 3.15e-12 variant) is unchanged.\n\nTwo *string renderings* of the superseded value circulate:\n\n| rendering | files | example site |\n|---|---:|---|\n| `1.10997859555418057528…` (this bean's table) | **107** | content `.qa.json`, beans, AGENTS.md |\n| `1.10997859555418056776…` | **5** | `d-from-scratch`, `q0-value-drift-audit`, 3 under `_deprecated/` |\n\nThey diverge at the **19th significant digit** (`…05` then `7528` vs `6776`),\n|d| ~ 7e-19. That is three orders below the 3.15e-12 this bean is about and\nbelow the 1 ppQ (1e-15) L1 target, so it moves no observable and is not a\nruling question. It is a *detector* question.\n\n**Consequence, and it already cost two scans today.** An exact-match detector\nbuilt on the recorded 19-char string `1.10997859555418057` reports **0** hits\non nine of the nineteen candidates, all of which genuinely carry the value.\n`computations/audits/q0_muon_population_partition.py` is safe by construction\n(`MUON_OLD = \"1.109978595554180\"`, 16 digits, with a comment showing the\nprefix length was deliberate) and its count of 19 stands — the re-scan was\nthe wrong instrument, not the triage.\n\n**Rule for anyone matching this value:** use a prefix of **≤ 18 significant\ndigits**. 14 is the shortest that still separates superseded from current\n(`1.109978595554` vs `1.109978595557`); 11–13 are AMBIGUOUS between them.\nDo not paste the full literal out of this bean or AGENTS.md into a `in`\ntest — both record the *rounded* rendering, and the corpus stores the\n*truncated* one.\n\nSecond, unrelated blind spot found in the same pass: witness stems drop a\nproducer's `_probe` suffix, so `alpha_em_smatrix_perloop_probe` resolves to\n`computations/alpha_em/alpha-em-smatrix-perloop.witness.json`. A\nstem-equals-producer-name lookup returns NO FILE for it, for\n`qbeta_h4_route_a_gate_probe`, and for `derived_masses`.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-tekx` (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 3 main commits\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-khac/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-khac</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-scrapped">scrapped</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Two muon q0 values in circulation, differing at 3.15e-12</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-15T21:19:10Z">2026-08-15 21:19 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:25:14Z">2026-10-04 15:25 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-khac--two-muon-q0-values-in-circulation-differing-at-315.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-khac--two-muon-q0-values-in-circulation-differing-at-315.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-khac</code></td></tr>
+      <tr><th scope="row">Status</th><td>scrapped</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-15T21:19:10Z">2026-08-15 21:19 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:25:14Z">2026-10-04 15:25 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What</h2>
+<p>Found while resolving <code>inter_nucleon_linked_channel</code>'s q0 (<a href="../qou-2ixd/"><code>qou-2ixd</code></a>, owner
+ruled proton). Scanning every hand-typed <code>1.10997858…</code>/<code>1.10997859…</code> literal in
+<code>computations/</code> turned up <strong>18 that match neither canonical pin exactly</strong>. Most
+are harmless truncations (1e-16 to 1e-21 — simply fewer digits). Three are not:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>literal</th>
+<th>|d| from muon-canonical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gap_a3_overshoot_robustness_check.py</code></td>
+<td><code>1.1099785955541805</code></td>
+<td>3.15e-12</td>
+</tr>
+<tr>
+<td><code>per_basis_row_invariants_probe.py</code></td>
+<td><code>1.1099785955541805752815940796</code></td>
+<td>3.15e-12</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_alpha_dilog_expansion_probe.py"><code>probes/flavor_split_alpha_dilog_expansion_probe.py</code></a></td>
+<td><code>1.1099785955541810</code></td>
+<td>3.15e-12</td>
+</tr>
+</tbody>
+</table>
+<p>They are not truncations. They are a <strong>second muon value</strong>:</p>
+<pre><code>muon-canonical (corpus, Q_MUON)  1.10997859555733471989976322048...
+muon variant   (these 3 files)   1.10997859555418057528159407961...
+                                 |d| = 3.15e-12   rel = 2.84e-12
+</code></pre>
+<p>3.15e-12 is far above a rounding difference and far below anything a reader
+would notice. The variant is the value recorded elsewhere in this session's
+notes as <code>Vol(4_1)/(m_mu/m_e)</code>, so both plausibly have derivations — which is
+exactly why this needs a ruling rather than a guess.</p>
+<h2>Why it matters</h2>
+<p>The <code>inter_nucleon_linked_channel</code> case is the precedent. Its pin was wrong by
+1.16e-8 and everything still <em>looked</em> right: assertions passed, values were
+plausible. What exposed it was that <code>W_(1,1)</code> disagreed with the registry's own
+<code>y_(2,1)</code> at digit 9 — and after the correction they agreed to 22. A near-miss
+pin does not fail; it quietly shifts every derived number.</p>
+<p>At 3.15e-12 these three would shift results in the 12th figure, which is above
+the 1e-40 tolerances the trace gates now use and below the precision most
+assertions check.</p>
+<h2>Next</h2>
+<ol>
+<li><strong>Owner ruling: which muon value is canonical?</strong> If <code>Q_MUON</code> is, the three
+files should import it; if the variant has a derivation, it needs a registry
+entry naming it, like the proton/muon split already has.</li>
+<li>Once ruled, take it <strong>by import</strong> rather than retyping — the lesson from
+<a href="../qou-2ixd/"><code>qou-2ixd</code></a>: a literal cannot drift from a source it does not have.</li>
+<li>The other 15 near-misses are truncations of a correct pin. Worth converting
+to imports on the same principle, but they are not wrong today.</li>
+</ol>
+<hr>
+<h2>CORRECTION: not two competing canonicals — a stale pin kept as a control</h2>
+<p>Owner ruling 2026-08-15: <strong>proton is canonical.</strong> That was never in question and
+my framing of this bean was wrong. There is no contest between two muon
+"canonicals" needing adjudication. What is actually in the corpus:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>value</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>canonical</td>
+<td><code>1.1099785827513808075916690956107688798744991218736</code></td>
+<td><strong>the</strong> pin (registry, AGENTS.md 2026-08-07)</td>
+</tr>
+<tr>
+<td>muon-current</td>
+<td><code>1.10997859555733471989976322048322502665620840878…</code></td>
+<td><code>Q_MUON</code>, the documented muon anchor</td>
+</tr>
+<tr>
+<td>muon-stale</td>
+<td><code>1.10997859555418057528159407960950937799328227995870</code></td>
+<td>a <strong>superseded</strong> muon value, deliberately retained</td>
+</tr>
+</tbody>
+</table>
+<p>The third is not a rival canonical. Two of the three files carrying it say so
+in the source:</p>
+<ul>
+<li><code>per_basis_row_invariants_probe.py:67</code> names the variable
+<strong><code>Q0_STALE_MUON_PIN</code></strong>, and its docstring describes "a q₀-STABILITY test
+across canonical (m_p-pin) and stale (muon-pin)" — the stale value is the
+<em>control</em>, and the point of the probe is that results do not depend on it.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_alpha_dilog_expansion_probe.py#L51"><code>probes/flavor_split_alpha_dilog_expansion_probe.py:51</code></a> has <code>_muon_q0()</code> and
+states "anchor-stable (proton-q₀ vs muon-q₀ drift 5.8e-8)".</li>
+</ul>
+<p>That is the same pattern as convention C being kept quotable for labelled
+comparison: a superseded value retained on purpose, and named as superseded.
+Nothing to rule on.</p>
+<h2>The one real defect</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/gap_a3_overshoot_robustness_check.py#L35"><code>computations/gap_a3_overshoot_robustness_check.py:35</code></a></p>
+<pre><code>Q0 = mp.mpf("1.1099785955541805")
+</code></pre>
+<p>is the <strong>stale muon pin, unlabelled, as the file's only q₀</strong> — no <code>_muon_q0()</code>,
+no <code>STALE</code> in the name, no mention of muon anywhere in the module. Its docstring
+meanwhile calls its inputs "the canonical inputs" and "the pinned q₀". It also
+truncates: <code>…5541805</code> against the full <code>…55418057528159…</code>.</p>
+<p>So the two files that use the stale pin <em>as a control</em> are fine, and the one
+that uses it <em>as the pin</em> does not know it is doing so.</p>
+<p>Its <code>Q0</code> is live — it feeds <code>q_int(m)</code> and an <code>(q^{1/2}+q^{-1/2})^{4N}</code> factor —
+so this is not cosmetic. (That half-argument factor is a legitimate <code>[2]_{√q}</code>
+q-integer, correctly not flagged by the producer audit; it is not a <code>z</code>.)</p>
+<p><strong>Not changed here.</strong> The module also carries <code>TRM</code> values cached "from the
+<a href="https://github.com/litlfred/qou/issues/2635">#2635</a> canonical run", and switching <code>Q0</code> without establishing which pin those
+were computed at would trade one inconsistency for another. That needs whoever
+owns <a href="https://github.com/litlfred/qou/issues/2635">#2635</a>, not a guess from me.</p>
+<h2>Next</h2>
+<ol>
+<li><code>gap_a3_overshoot_robustness_check.py</code> → proton pin by import, once the
+cached <code>TRM</code> provenance is established.</li>
+<li>The other two need nothing.</li>
+<li>Worth considering: the stale pin should live in one named constant that the
+control probes import, rather than being retyped (twice at full precision,
+once truncated, once as <code>1.1099785955541810</code> — four spellings of one
+superseded value).</li>
+</ol>
+<hr>
+<h2>⚠ CORRECTION 2026-08-16 — this bean has it BACKWARDS. The "variant" is the live value.</h2>
+<p>The bean calls <code>1.10997859555418…</code> <em>"a second muon value"</em> / <em>"the variant"</em> and
+<code>Q_MUON = 1.10997859555733…</code> <em>"muon-canonical"</em>. <strong>It is the other way round.</strong></p>
+<p><code>qou_substrate.constants.q_muon_at()</code> does not store a pin — it <strong>derives</strong> one:</p>
+<pre><code>q = 1/(1 − √(Vol(4_1)/(m_μ/m_e)))
+</code></pre>
+<p>Evaluated at today's constants (<code>Vol(4_1) = 2.029883212819307250042405</code>,
+<code>m_μ/m_e = 206.7682830</code>) that returns</p>
+<pre><code>  closed form      1.109978595554180575281594…
+  q_muon_at()      1.109978595554180575281594…   identical
+</code></pre>
+<p>— which is <strong>the "variant"</strong>. Meanwhile the hand-typed <code>Q_MUON</code> implies
+<code>Vol(4_1) = 2.029883212924203479151486</code>, <strong>1.05e-10</strong> from the current value. So
+<code>Q_MUON</code> is the frozen one, stranded against a superseded Vol(4₁), and the three
+files this bean flagged were faithfully carrying the <em>live</em> derivation.</p>
+<p><strong>Root cause, and it is the reason this could happen at all: the muon pin has no
+canonical home.</strong> The proton pin has exactly one — <code>q_parameter.Q_50_DIGIT_STR</code>.
+The muon pin has a derivation in the substrate and <strong>three independent
+hand-typed copies</strong> with two different truncations:</p>
+<pre><code>computations/deltalambda/mu3_anchor_consistency_probe.py:78   Q_MUON = "1.10997859555733471989976322048322502665620840878015405145269"
+computations/probes/baldfn_theta_limit_probe.py:677           Q_MUON = "1.10997859555733471"
+computations/probes/qbeta_5two_higher_cable_qstar_probe.py:58 Q_MUON = mp.mpf("1.10997859555733471")
+</code></pre>
+<p>A literal cannot drift from a source it does not have — and these have none.
+That is this bean's actual finding, and it is the opposite of "someone typed a
+wrong number".</p>
+<h3>Done here</h3>
+<ul>
+<li><strong><code>gap_a3_overshoot_robustness_check.py</code></strong> — labelled. Its <code>Q0</code> is a 17-digit
+truncation of the <em>current</em> derived muon anchor, so it is <strong>not</strong> stale; what
+it is not is canonical (the 2026-08-15 ruling makes the proton pin canonical,
+1.28e-8 away). <strong>And its cached <code>TRM</code> is CONVENTION C</strong> — <code>TRM["D"] = 0.38835725751524</code> is the C deuteron |tr_M|, against 0.5751 under D. <code>Q0</code> and
+<code>TRM</code> are a matched <a href="https://github.com/litlfred/qou/issues/2635">#2635</a> pair; changing either alone breaks the pairing,
+which is why both are labelled rather than "fixed". Its A3-overshoot trend is
+therefore a C-frame, muon-anchored result — stated in the file so it cannot be
+quoted as a convention-D fact by accident.</li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_alpha_dilog_expansion_probe.py"><code>probes/flavor_split_alpha_dilog_expansion_probe.py</code></a></strong> — the <code>except</code> branch
+returned a hand-typed copy of the derived value. Now <strong>raises</strong>. A duplicated
+constant in a fallback is the worst kind: silent, fires only when the import
+is unavailable, and strands itself the moment Vol(4₁) or m_μ/m_e is refined —
+which is exactly what happened to <code>Q_MUON</code>.</li>
+<li><strong><code>per_basis_row_invariants_probe.py</code></strong> — <strong>no defect.</strong> It names its literal
+<code>Q0_STALE_MUON_PIN</code> and imports <code>Q_50_DIGIT_STR</code> separately. A correctly
+labelled control, and the bean should not have counted it as one of "three".</li>
+</ul>
+<h3>Still open</h3>
+<p>Give the muon pin a canonical home and convert the three <code>Q_MUON</code> copies to
+imports. That is a substrate change (<code>q_parameter</code>), it moves values by 3.15e-12
+in whatever consumes them, and it wants its own scope — not folded into a
+labelling pass.</p>
+<h2>Population measured 2026-08-25 (independent re-derivation)</h2>
+<p>This bean names <strong>3</strong> files carrying the B literal. Corpus-wide census of the
+value <code>1.10997859555418…</code>, classified by what the FIELD MEANS rather than by
+the value merely being present:</p>
+<pre><code>56  witnesses carry B
+├─ 33  COMPUTED-AT, unlabelled   (/parameters/q_0, /q0, /parameters/q …)
+├─ 12  UNCLASSIFIED              (mostly deliberate: /data/q_muon,
+│                                 /data/pins/stale_muon_pin_q0)
+├─  9  ABOUT — reports B as data (audits whose SUBJECT is B; not defects)
+└─  2  COMPUTED-AT, labelled proton
+</code></pre>
+<p>The raw 56 is <strong>not</strong> a defect count; three quarters of it is either an audit
+reporting B or a probe deliberately naming the stale pin. The actionable
+residue is the 33 + 2.</p>
+<h2>One live PRODUCER was still on CODATA-2018 — fixed</h2>
+<p><code>meson_mass_from_hecke.py:97</code> hardcoded <code>MASS_RATIO_MU_E = mpf("206.7682830")</code>
+behind a comment asserting <code>(= experimental_constants.MU_OVER_E)</code>. <a href="https://github.com/litlfred/qou/pull/4860">PR #4860</a> /
+<a href="https://github.com/litlfred/qou/issues/5149">#5149</a> ended that equality. The literal fed <code>q0</code> itself, so it propagated into
+every number the script emits. Now reads <code>q_parameter.MASS_RATIO_MU_E_STR</code>,
+which moves it B → C. Conclusions unchanged (err_ppm move in the 8th-10th
+digit; candidate ranking identical).</p>
+<p><strong>This does NOT settle A-vs-C.</strong> It removes a private stale copy of a registry
+constant, which is right independently of the ruling this bean is waiting on.</p>
+<h2>Why the corpus gates could not see it</h2>
+<p>The witness was scored <strong>Q0_OK</strong> while being wrong. <code>q0_anchor_consistency</code>
+compares the <code>q0Value</code> STAMP against the anchor table; the stamp said proton
+and matched proton exactly. Nothing compares the stamp against the q0 the
+PAYLOAD was computed at — which was muon-route. <code>witness.py</code> states the
+invariant that the stamp "always matches the value the producer actually
+computed" BECAUSE it resolves from the same source the runtime uses; that
+holds only for a producer that CALLS <code>q_at()</code>. This one derives q0 instead,
+so the manifest described a value never used.</p>
+<p>Now declared <code>q0Anchor: "ambiguous"</code> + <code>q0AnchorReason</code> naming C, per the
+documented vocabulary ("the pin is undetermined … a queue for a manual
+ruling"). Choosing <code>muon</code> would assert the frozen anchor A and be false by
+7.7e-11.</p>
+<p>Scan for the general class: a witness whose <code>q0Value</code> stamp disagrees with a
+payload q0 field. 715 witnesses have both; 38 disagree — but most are
+deliberate (q-sweeps, <code>/data/muon_anchor/q0</code> cross-anchor blocks) or a path
+artifact (<code>/result/z/q</code> is the Markov z, not q0). Genuine residue:
+<code>meson-mass-from-hecke</code> (fixed here), <code>he3-tower-charge-asymmetry</code>,
+<code>he3-brane-tower-structural-gap</code> — none of which are in <a href="../qou-bdkx/"><code>qou-bdkx</code></a>'s list of
+4, because that list came from the gate and the gate is blind to this shape.</p>
+<hr>
+<h2>Addendum 2026-08-28 — the superseded value has TWO renderings; any exact-string detector must stop at 18 sig digits</h2>
+<p>Measured while reading the 19 genuine superseded-muon candidates from the
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a> triage (<a href="https://github.com/litlfred/qou/pull/5892">PR #5892</a>). <strong>This does NOT add a fourth pin</strong> — the item
+this bean tracks (muon-canonical vs the 3.15e-12 variant) is unchanged.</p>
+<p>Two <em>string renderings</em> of the superseded value circulate:</p>
+<table>
+<thead>
+<tr>
+<th>rendering</th>
+<th align="right">files</th>
+<th>example site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.10997859555418057528…</code> (this bean's table)</td>
+<td align="right"><strong>107</strong></td>
+<td>content <code>.qa.json</code>, beans, AGENTS.md</td>
+</tr>
+<tr>
+<td><code>1.10997859555418056776…</code></td>
+<td align="right"><strong>5</strong></td>
+<td><code>d-from-scratch</code>, <code>q0-value-drift-audit</code>, 3 under <code>_deprecated/</code></td>
+</tr>
+</tbody>
+</table>
+<p>They diverge at the <strong>19th significant digit</strong> (<code>…05</code> then <code>7528</code> vs <code>6776</code>),
+|d| ~ 7e-19. That is three orders below the 3.15e-12 this bean is about and
+below the 1 ppQ (1e-15) L1 target, so it moves no observable and is not a
+ruling question. It is a <em>detector</em> question.</p>
+<p><strong>Consequence, and it already cost two scans today.</strong> An exact-match detector
+built on the recorded 19-char string <code>1.10997859555418057</code> reports <strong>0</strong> hits
+on nine of the nineteen candidates, all of which genuinely carry the value.
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_muon_population_partition.py"><code>computations/audits/q0_muon_population_partition.py</code></a> is safe by construction
+(<code>MUON_OLD = "1.109978595554180"</code>, 16 digits, with a comment showing the
+prefix length was deliberate) and its count of 19 stands — the re-scan was
+the wrong instrument, not the triage.</p>
+<p><strong>Rule for anyone matching this value:</strong> use a prefix of <strong>≤ 18 significant
+digits</strong>. 14 is the shortest that still separates superseded from current
+(<code>1.109978595554</code> vs <code>1.109978595557</code>); 11–13 are AMBIGUOUS between them.
+Do not paste the full literal out of this bean or AGENTS.md into a <code>in</code>
+test — both record the <em>rounded</em> rendering, and the corpus stores the
+<em>truncated</em> one.</p>
+<p>Second, unrelated blind spot found in the same pass: witness stems drop a
+producer's <code>_probe</code> suffix, so <code>alpha_em_smatrix_perloop_probe</code> resolves to
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha_em/alpha-em-smatrix-perloop.witness.json"><code>computations/alpha_em/alpha-em-smatrix-perloop.witness.json</code></a>. A
+stem-equals-producer-name lookup returns NO FILE for it, for
+<code>qbeta_h4_route_a_gate_probe</code>, and for <code>derived_masses</code>.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <a href="../qou-tekx/"><code>qou-tekx</code></a> (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 3 main commits
+Content is untouched; only this work item is closed.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

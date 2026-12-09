@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nhso",
+  "dcterms:title": "PRUNE: no polynomial/computable obstruction class is equivalent to any of the three filtration predicates",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T14:50:05Z",
+  "dcterms:modified": "2026-08-15T15:16:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nhso--prune-no-polynomialcomputable-obstruction-class-is.md"
+  },
+  "dcterms:description": ""
+}

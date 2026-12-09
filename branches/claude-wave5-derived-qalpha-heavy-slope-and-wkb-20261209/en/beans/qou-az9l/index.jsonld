@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-az9l",
+  "dcterms:title": "Working assumption: braid-built n-p vanishes at q=1 (isospin breaking is O(h)); prove and formalise in general",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-22T09:23:07Z",
+  "dcterms:modified": "2026-12-03T14:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-az9l--working-assumption-braid-built-n-p-vanishes-at-q1.md"
+  },
+  "dcterms:description": "Owner 2026-11-22 (thread, PR #8804): siblings work under this working assumption and track this bean for proving and formalising it.\n\nSTATEMENT. Every n - p term built from the braid algebra (words in sigma_i^{+-1}, the gamma-gamma vertex V = sigma_0 sigma_1^-1, hol = V^3, the jet derivative D = (hol-1)/q + (1-q^-1)T3, all powers, any number of strands) vanishes at q = 1. So m_p = m_n in the classical limit and the size of m_n - m_p comes from O(h) terms, h = q - q^-1.\n\nSCOPE (read before using). Electromagnetic terms built with alpha_EM (alpha = q^-1/([9][10]), alpha*QPair*hol) are NOT braid-built and do NOT vanish at q = 1 (PR #8804 s40: exactly -m_e/720). The assumption covers the braid part only.\n\nPROVED (sorry-free, lean-direct, standard axioms):\n- QOU/MassTheory/FlipSymmetryAtOne.lean: mirror-block traces of (hol - 1)^k agree for hol any product of strand permutations, all n, k.\n- QOU/MassTheory/FlipSymmetryAtOneBridge.lean: at q = 1, h = 0 the Hecke generator (both letters) is the strand swap and D = hol - 1; blockTr_jetD_pow_word_at_one for every braid word.\n- Numerics: H3 jet tower k=0..8 (s37), H6 two nucleons (s38), operator charge Q = log V/2pi i (s38).\n\nOPEN (what remains to prove/formalise):\n1. Generator and inverse letter are inverse for general q (h = q - qinv, q*qinv = 1) in Lean; that gen matches the corpus Rc.\n2. The statement for the K-weighted / Markov-trace (convention D) sector maps, not only plain block traces.\n3. Statement for operator-valued charges (log V) - functional calculus of a flip-equivariant matrix stays flip-equivariant.\n4. Caution: on the section-35 muon map (pole hbar_q^-2) O(h) terms become 1/h divergent; the assumption does not say those maps are finite.\n5. p <-> n orientation is an underived label (X V X = P V^-1 P); the assumption is symmetric under it.\n\nRefs: PR #8804 LITERATURE-COMPARISON.md s37-s41.\n\n\nPrior art: QOU/MassTheory/QOneFlipSymmetry.lean (s34) proves the n = 3 weight-space version (flip_A_i_one, trace_word_flip) and the charge condition q_u^2 = q_d^2 (self/pair_charge_equal_iff). FlipSymmetryAtOne(Bridge) generalise it to all n on C2^n.\n\n\n2026-11-22, from the n-p cell thread (PR #8955, via coordinator): the assumption holds in E0 units. The cell term 2 ln q and both vertex splits vanish at q = 1. Caveat: E0 = m_e/(q(q-1)) has a pole at q = 1, so the MeV cell term 2 E0 ln q tends to 2 m_e, not 0. This is the same class as item 4 (unit maps with poles turn O(h) terms into nonzero or divergent limits); the defect is in the unit map, not in the braid functional. Gap bean qou-sgav.\n\n\n2026-11-22 (issue #9002, branch claude/np-gap-q-one-unit-map-2026-11-22): PROVED for the closure mass of def:mass-identity. At q = 1 the mass is 2^(components of the closure) (Lean CategoricalMassAtOne.card_fixedColouring / mass_at_one, given the q = 1 bridge), so m_p = m_n = 8 for beta_Bor and its mirror. The Borromean rings are amphichiral, so the closure mass gives no n-p split at any q. Item 4 (E0 pole): the pole is the c_q^2 of comparing an energy with a mass. Through def:mass-energy the cell is 2 m_e hbar_q ln q, which vanishes at q = 1 (Lean cell_mass_eq, hbar_log_bounds) and is -99.18 % against CODATA at q0. Audit docs/audits/2026-11-22-np-gap-at-q-one-unit-map.md.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-10v9`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nStatus in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it."
+}

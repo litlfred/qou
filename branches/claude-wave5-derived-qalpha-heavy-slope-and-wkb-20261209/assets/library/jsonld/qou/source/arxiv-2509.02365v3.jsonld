@@ -1,0 +1,83 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2509.02365v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-2509.02365v3",
+  "contains": [
+    "library/arxiv-2509.02365v3/sections/sec-front-matter",
+    "library/arxiv-2509.02365v3/sections/sec-000",
+    "library/arxiv-2509.02365v3/sections/sec-001",
+    "library/arxiv-2509.02365v3/sections/sec-002",
+    "library/arxiv-2509.02365v3/sections/sec-003",
+    "library/arxiv-2509.02365v3/sections/sec-004",
+    "library/arxiv-2509.02365v3/sections/sec-005",
+    "library/arxiv-2509.02365v3/sections/sec-006",
+    "library/arxiv-2509.02365v3/sections/sec-007",
+    "library/arxiv-2509.02365v3/sections/sec-008",
+    "library/arxiv-2509.02365v3/sections/sec-009",
+    "library/arxiv-2509.02365v3/sections/sec-010",
+    "library/arxiv-2509.02365v3/sections/sec-011",
+    "library/arxiv-2509.02365v3/sections/sec-012",
+    "library/arxiv-2509.02365v3/sections/sec-013",
+    "library/arxiv-2509.02365v3/sections/sec-014",
+    "library/arxiv-2509.02365v3/sections/sec-015",
+    "library/arxiv-2509.02365v3/sections/sec-016",
+    "library/arxiv-2509.02365v3/sections/sec-017",
+    "library/arxiv-2509.02365v3/sections/sec-018",
+    "library/arxiv-2509.02365v3/sections/sec-019",
+    "library/arxiv-2509.02365v3/sections/sec-020",
+    "library/arxiv-2509.02365v3/sections/sec-021",
+    "library/arxiv-2509.02365v3/sections/sec-022",
+    "library/arxiv-2509.02365v3/sections/sec-023",
+    "library/arxiv-2509.02365v3/sections/sec-024",
+    "library/arxiv-2509.02365v3/sections/sec-025",
+    "library/arxiv-2509.02365v3/sections/sec-026",
+    "library/arxiv-2509.02365v3/sections/sec-027",
+    "library/arxiv-2509.02365v3/sections/sec-028",
+    "library/arxiv-2509.02365v3/sections/sec-029",
+    "library/arxiv-2509.02365v3/sections/sec-030",
+    "library/arxiv-2509.02365v3/sections/sec-031",
+    "library/arxiv-2509.02365v3/sections/sec-032",
+    "library/arxiv-2509.02365v3/sections/sec-033",
+    "library/arxiv-2509.02365v3/sections/sec-034",
+    "library/arxiv-2509.02365v3/sections/sec-035",
+    "library/arxiv-2509.02365v3/sections/sec-036",
+    "library/arxiv-2509.02365v3/sections/sec-037",
+    "library/arxiv-2509.02365v3/sections/sec-038",
+    "library/arxiv-2509.02365v3/sections/sec-039",
+    "library/arxiv-2509.02365v3/sections/sec-040",
+    "library/arxiv-2509.02365v3/sections/sec-041",
+    "library/arxiv-2509.02365v3/sections/sec-042",
+    "library/arxiv-2509.02365v3/sections/sec-043",
+    "library/arxiv-2509.02365v3/sections/sec-044",
+    "library/arxiv-2509.02365v3/sections/sec-045",
+    "library/arxiv-2509.02365v3/sections/sec-046"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "A quantization of the SL 2 ( C ) Chern-Simons invariant of tangle exteriors — We deﬁne a sequence of invariants Zψ N of tangles with ﬂat sl2 connections (i.e.\n\n**A quantization of the SL 2 ( C ) Chern-Simons invariant of tangle exteriors**\n\n*Calvin McPhail-Snyder*\n\n75 pp, 48 sections.\n\n**Abstract.** We deﬁne a sequence of invariants Zψ N of tangles with ﬂat sl2 connections (i.e. hyperbolic structures) on their complements. These can be interpreted as a geometric twist of the Kashaev invariant or as a quantization of the SL2(C) Chern-Simons invariant. To support the second interpretation we give a new description Iψ of the Chern-Simons invariant of a tangle exterior. Zψ N directly recovers Iψ when N = 1. We build Zψ N using modules over unrestricted quantum sl2 at a root of unity and the holonomy R-matrices previously constructed by the author and Reshetikhin (arXiv:2509.02354). Unlike most previous constructions of geometric quantum invariants Zψ N is deﬁned without any phase ambiguity. It is natural to conjecture that Zψ N is related to the quantization of Chern-Simons theory with complex, noncompact gauge group SL2(C) and we discuss how to interpret our results in this context.\n\n**Outline.** Front matter; Introduction; The classical SL₂(ℂ) Chern-Simons invariant; The quantum invariant; Volume conjectures; Overview of the construction; Results; Related constructions; Quantum hyperbolic invariants; Skein algebras of surfaces; Kashaev-Reshetikhin invariants; Tangles, octahedral decompositions, and coordi; Conventions on tangles and diagrams; Decorated representations; Shadow-colored diagrams and octahedral decompo; Equivalence of tangles via diagrams; Longitude eigenvalues; Invariants from models of T\n\n**Extracted claims (proposals, not verified).**\n- Theorem 2.13: Let (ρ, u) be an admissible shadow coloring of D. Suppose that\n- Theorem 2.21: Any colored isotopic SL2(C)-colored log-decorated tangle diagrams D and D′ are\n- Theorem 3.18: Let F be a simple model of T in C. Then the scalar F(L, K; ρ, µ) deﬁned above is\n- Theorem 4.3: Iψ(X, χ, µ) is a well-deﬁned linear map for any coloring (χ, µ). It depends on the\n- Theorem 4.8: Let D be a tangle diagram and (ρ, u) an admissible shadow coloring of D. Then for\n- Theorem 5.10: Equation (5.16) gives a braiding: for any positive colored crossing X,",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-2509.02365v3",
+    "source_file": "2509.02365v3.pdf",
+    "source_sha256": "a6ec49b1d8cc3b2e558db5543ec2d4f28b8bb94c26a92620d6e092f8c35f0903",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

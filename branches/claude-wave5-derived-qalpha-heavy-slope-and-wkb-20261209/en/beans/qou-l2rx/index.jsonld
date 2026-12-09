@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l2rx",
+  "dcterms:title": "Triage PR #8374: Blitvić negative result, Feynman fixes, general Pieri rule in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-20T08:00:00Z",
+  "dcterms:modified": "2026-11-29T10:07:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c20n/",
+    "dcterms:identifier": "qou-c20n",
+    "dcterms:title": "Session: coordinator 2026-11-20 — consolidate stalled work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l2rx--triage-pr-8374-blitvi-negative-result-feynman-fixe.md"
+  },
+  "dcterms:description": "Open PR #8374 (`claude/blitvic-feynman-pieri-2026-11-18`, opened 2026-11-18) had no bean: none named in its title or branch, none citing it.\nFound by the W6 session review (`docs/coordination/2026-11-20-session-review.md`).\n\n- Origin session(s): session_0151ZZJyJhwAuRPPD7LmvV61\n- Owner: W3\n- Task: give the PR a verdict (merge candidate / needs rework / port core / close as superseded) and record it here.\n- Nothing has been decided about its content.\n\nCreated by W6, https://claude.ai/code/session_01VQDpPgX3UVCddvq75ab4EV\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): PR #8374 is closed and merged (2026-11-23T13:00:17Z, REST pulls/8374), so the verdict this bean asks for (merge/rework/port/close) is moot.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

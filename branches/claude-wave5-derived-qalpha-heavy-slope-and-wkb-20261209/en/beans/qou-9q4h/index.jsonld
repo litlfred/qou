@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9q4h",
+  "dcterms:title": "Three importers are broken on main: unsupported format string passed to mpf.__format__",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T10:08:46Z",
+  "dcterms:modified": "2026-11-23T20:54:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9q4h--three-importers-are-broken-on-main-unsupported-for.md"
+  },
+  "dcterms:description": "Found while verifying the `qou-9ies` Vol(4_1) exactification by running all 8\nimporters of `experimental_constants.VOL_FIGURE_EIGHT`. Three failed — and my\nfirst reading was that my change had broken them. It had not.\n\n## Pre-existing, not mine — baselined both ways\n\nSame three files, same line, same exception, with the ORIGINAL float64 constant\nand with the exact one:\n\n    computations/mass-from-q-symbolic.py:356\n    computations/rho_f_volume_binding_gap.py:180   (inside a genexpr)\n    computations/codata_reconciliation.py:295\n\n    TypeError: unsupported format string passed to mpf.__format__\n\nThe other three importers (tau-lepton-nf, knot-particle-generation,\nprobe_topological_mass_formula) exit 0 in both states.\n\n## The defect\n\nAn f-string applies a float format spec to an `mpf`:\n\n    f\"≈ {borromean_mass_MeV:.3f} MeV ± {borromean_mass_MeV_err:.3f}\"\n\n`mpmath.mpf` does not implement `__format__` for `.3f`. The scripts run to\ncompletion and then die at the PRINT, so the computation is fine and only the\ndisplay is broken.\n\n## Why it matters more than a display nit\n\nThese are producers. `mass-from-q-symbolic.py` carries the muon-ratio\ncross-check and the Borromean nucleon mass scale; `codata_reconciliation.py` is\na reconciliation report. A producer that dies before writing its output is a\nproducer nobody can run, which is the same class as `qou-mnrd` / `qou-82ur`\n(dirty witnesses reaching main because the gate that would catch them cannot\nrun) — the failure is silent to anyone who does not execute the file.\n\n## The fix, and why it is NOT taken here\n\nOne line each. AGENTS.md is explicit on the form: `float(x)` is permitted ONLY\ninside an f-string for display, and `mp.nstr` is preferred. So:\n\n    f\"{mp.nstr(borromean_mass_MeV, 6)} MeV\"        preferred\n    f\"{float(borromean_mass_MeV):.3f} MeV\"          permitted\n\nNot taken in the Vol(4_1) PR because (a) it is a display defect unrelated to the\naudit gates that PR is about, and (b) verifying the fix means RUNNING producers\nthat write witnesses, which then have to be reverted — the contended-file hazard\nof qou-v0t8. Worth doing as its own small change where the witness churn can be\nmanaged deliberately.\n\n## Default if nobody acts\n\nThe three stay unrunnable. Nothing regresses; they simply cannot be executed to\nrefresh their own witnesses, so those witnesses can only go staler.\n\n## Progress Update (Round 49 — PR #8170)\n\n- Fixed the remaining `TypeError: unsupported format string passed to mpf.__format__` crash on line 334 of `computations/codata_reconciliation.py` (`float(max_dev):.3f`) and lifted `ppb()`, `codata_uncertainty_ppb()`, and all witness rows/assertions to `mpmath.mpf` serialized via `_precision.fmt` (`0` raw float64 fields in `computations/codata-reconciliation.witness.json`).\n- Verified `computations/mass-from-q-symbolic.py`, `computations/rho_f_volume_binding_gap.py`, and `computations/codata_reconciliation.py` all run cleanly and exit `0`.\n- PR: https://github.com/litlfred/qou/pull/8170 (`8b83507c7e14547848b5b991bdd3396fc7f3a703`)\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via commit `ca6b5d6dd94` (port #8170): `mpf.__format__` crash fixed in `codata_reconciliation.py` (`0` raw float64 fields) and all 3 importers verified exit 0 on `origin/main`."
+}

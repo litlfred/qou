@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-hadron-half-life-verification-table6-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:hadron-half-life-verification-table6-data",
+  "kind": "table",
+  "title": "Propagated experimental input uncertainties $\\delta x / x$ in the half-life prediction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "hadron-half-life-verification-table6-data.md",
+  "provenance": "authored"
+}

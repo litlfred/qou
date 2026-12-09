@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:descent-eigenspaces</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-descent-eigenspaces",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:descent-eigenspaces",
+  "kind": "proof",
+  "title": "Proof of Eigenspaces of the descent projection",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces"
+  ],
+  "text": "descent-eigenspaces-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-descent-eigenspaces/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:descent-eigenspaces</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-descent-eigenspaces</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:descent-eigenspaces">en/quantum-observable-universe/#prf:descent-eigenspaces</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Eigenspaces of the descent projection.</strong> <strong>Proof.</strong> Everything in the statement comes from one fact: the <a href="../../../../../en/quantum-observable-universe/#def:descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}</code> is an idempotent whose left factor <code class="language-math math-inline">\ell_n</code> has a left inverse. An idempotent splits its domain into its image and its kernel, which gives the direct sum. The left inverse identifies the two pieces: the image consists of the endomorphisms that come up from level <code class="language-math math-inline">n</code>, and the kernel consists of those that descent kills. Items <span class="fa-cite" id="cite-78">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> and (2) are these two identifications read through the <a href="../../../../../en/quantum-observable-universe/#rem:algebraic-filter">algebraic filter</a>.</p>
+<p><em>The direct sum.</em> The <a href="../../../../../en/quantum-observable-universe/#lem:descent">descent lemma</a> gives <code class="language-math math-inline">\mathfrak{d}_{n+1} \circ \ell_n = \mathrm{id}</code>, so <code class="language-math math-inline">\hat{\tau}_n^2 = \ell_n \circ (\mathfrak{d}_{n+1} \circ \ell_n) \circ \mathfrak{d}_{n+1} = \hat{\tau}_n</code>. Write any <code class="language-math math-inline">\alpha \in \mathrm{End}_{\mathbf{C}}(A_{n+1})</code> as</p>
+<pre><code class="language-math math-display">  \alpha = \hat{\tau}_n(\alpha) + \bigl(\alpha - \hat{\tau}_n(\alpha)\bigr).</code></pre>
+<p>The first term lies in <code class="language-math math-inline">\mathrm{im}\,\hat{\tau}_n</code>, and idempotence gives <code class="language-math math-inline">\hat{\tau}_n(\alpha - \hat{\tau}_n(\alpha)) = \hat{\tau}_n(\alpha) - \hat{\tau}_n(\alpha) = 0</code>, so the second lies in <code class="language-math math-inline">\ker\hat{\tau}_n</code>. The two pieces meet only in <code class="language-math math-inline">0</code>: if <code class="language-math math-inline">\alpha = \hat{\tau}_n(\beta)</code> and <code class="language-math math-inline">\hat{\tau}_n(\alpha) = 0</code>, then <code class="language-math math-inline">\alpha = \hat{\tau}_n(\beta) = \hat{\tau}_n^2(\beta) = \hat{\tau}_n(\alpha) = 0</code>. So <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1}) = \mathcal{A}^{\mathrm{desc}}_{n+1} \oplus \mathcal{A}^{\mathrm{trans}}_{n+1}</code>. If <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n+1})</code> carries a <code class="language-math math-inline">*</code>-involution with <code class="language-math math-inline">\hat{\tau}_n(\alpha^*) = \hat{\tau}_n(\alpha)^*</code>, both summands are closed under <code class="language-math math-inline">*</code>.</p>
+<p><em>Item <span class="fa-cite" id="cite-79">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>: what comes up from level <code class="language-math math-inline">n</code> is descended.</em> Let <code class="language-math math-inline">\alpha = \ell_n(\beta)</code> with <code class="language-math math-inline">\beta \in \mathrm{End}_{\mathbf{C}}(A_n)</code>, as for the longitudinal modes lifted from level <code class="language-math math-inline">n</code>. Then <code class="language-math math-inline">\hat{\tau}_n(\alpha) = \ell_n(\mathfrak{d}_{n+1}(\ell_n(\beta))) = \ell_n(\beta) = \alpha</code>, so <code class="language-math math-inline">\alpha</code> is fixed by <code class="language-math math-inline">\hat{\tau}_n</code> and lies in <code class="language-math math-inline">\mathcal{A}^{\mathrm{desc}}_{n+1}</code>. Conversely every element of the image has this form, so the descended summand is exactly what is lifted from level <code class="language-math math-inline">n</code>. A lifted mode descends and lifts back to itself, which is why it survives every round trip through the tower.</p>
+<p><em>Item <span class="fa-cite" id="cite-80">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>: transient means killed by descent.</em> Because <code class="language-math math-inline">\ell_n</code> has the left inverse <code class="language-math math-inline">\mathfrak{d}_{n+1}</code>, it is injective, so <code class="language-math math-inline">\hat{\tau}_n(\alpha) = \ell_n(\mathfrak{d}_{n+1}(\alpha))</code> vanishes exactly when <code class="language-math math-inline">\mathfrak{d}_{n+1}(\alpha) = 0</code>. Thus <code class="language-math math-inline">\mathcal{A}^{\mathrm{trans}}_{n+1} = \ker \mathfrak{d}_{n+1}</code>: the transient modes are those that leave no trace at level <code class="language-math math-inline">n</code>. A general ladder mode <code class="language-math math-inline">\alpha</code> at level <code class="language-math math-inline">n{+}1</code> has both parts, its descended part <code class="language-math math-inline">\ell_n(\mathfrak{d}_{n+1}(\alpha))</code> and its transient part <code class="language-math math-inline">\alpha - \ell_n(\mathfrak{d}_{n+1}(\alpha))</code>, which is the sense in which ladder modes split between the two summands.</p>
+<p>The Lean file checks these steps for any idempotent of the form <code class="language-math math-inline">\ell \circ \mathfrak{d}</code> with <code class="language-math math-inline">\mathfrak{d} \circ \ell = \mathrm{id}</code> on modules over a commutative ring: <code>QOU.Torsion.descent_eigenspaces_isCompl</code> is the direct sum, <code>ascent_image_is_descended</code> is item <span class="fa-cite" id="cite-81">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>, and <code>transient_iff_descent_zero</code> is item <span class="fa-cite" id="cite-82">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>. The identification of longitudinal and ladder modes with these summands is the reading given by the algebraic filter and is not part of the formal check. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:descent-eigenspaces</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Eigenspaces of the descent projection</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-descent-eigenspaces</dd>
+<dt>text</dt><dd>descent-eigenspaces-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,1068 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1103.3475v3",
+  "title": "arxiv-1103.3475v3",
+  "variant": "pdf",
+  "pages": 15,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Electrical networks",
+      "number": "2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-2-electrical-networks"
+    },
+    {
+      "level": 2,
+      "title": "Response matrix",
+      "number": "2.1",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-21-response-matrix"
+    },
+    {
+      "level": 2,
+      "title": "Planar electrical networks",
+      "number": "2.2",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-22-planar-electrical-networks"
+    },
+    {
+      "level": 2,
+      "title": "Electrically-equivalent transformations of networks",
+      "number": "2.3",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-23-electrically-equivalent-transformations-of-ne"
+    },
+    {
+      "level": 1,
+      "title": "The electrical Lie algebra el2n",
+      "number": "3",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-3-the-electrical-lie-algebra-el2n"
+    },
+    {
+      "level": 1,
+      "title": "The electrical Lie group EL2n",
+      "number": "4",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-4-the-electrical-lie-group-el2n"
+    },
+    {
+      "level": 2,
+      "title": "Nonnegative part of EL2n",
+      "number": "4.1",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-41-nonnegative-part-of-el2n"
+    },
+    {
+      "level": 2,
+      "title": "Action on electrical networks",
+      "number": "4.2",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-42-action-on-electrical-networks"
+    },
+    {
+      "level": 2,
+      "title": "Stabilizer",
+      "number": "4.3",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-43-stabilizer"
+    },
+    {
+      "level": 1,
+      "title": "Electrical Lie algebras of finite type",
+      "number": "5",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-5-electrical-lie-algebras-of-finite-type"
+    },
+    {
+      "level": 2,
+      "title": "Dimension",
+      "number": "5.1",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-51-dimension"
+    },
+    {
+      "level": 2,
+      "title": "Examples",
+      "number": "5.2",
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-52-examples"
+    },
+    {
+      "level": 2,
+      "title": "Y- transformation of type B",
+      "number": "5.3",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 175,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "elect rical",
+          "heading": false
+        },
+        {
+          "term": "electrical lie",
+          "heading": false
+        },
+        {
+          "term": "lie algebras",
+          "heading": false
+        },
+        {
+          "term": "el2n",
+          "heading": false
+        },
+        {
+          "term": "lie groups",
+          "heading": false
+        },
+        {
+          "term": "networks",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1103.3475v3 [math.RT] 21 Jan 2016 ELECTRICAL NETWORKS AND LIE THEORY THOMAS LAM AND PA VLO PYLYA VSKYY Abstract. We introduce a new class of “electrical” Lie groups. These Lie groups , or more precisely their nonnegative parts, act on the space of planar elect rical networks via com- binatorial operations previously studied by Curtis-Ingerman-Mor row. The corresponding electrical Lie algebras are obtained by",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 302,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "electrical serre",
+          "heading": false
+        },
+        {
+          "term": "electrical networks",
+          "heading": false
+        },
+        {
+          "term": "serre relation",
+          "heading": false
+        },
+        {
+          "term": "el2n",
+          "heading": false
+        },
+        {
+          "term": "one-parameter subgroups",
+          "heading": false
+        },
+        {
+          "term": "adjoining boundary",
+          "heading": false
+        },
+        {
+          "term": "grant dms",
+          "heading": false
+        },
+        {
+          "term": "lusztig relation",
+          "heading": false
+        }
+      ],
+      "extract": "In this paper we consider the simplest of electrical networks, name ly those that consist of only resistors. The electrical properties of such a network N are completely described by the response matrix L(N), which computes the current that ﬂows through the network when certain voltages are ﬁxed at the boundary vertices of N. The study of the response matrices of planar electrical networks has led to a robust",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-electrical-networks",
+      "number": "2",
+      "title": "Electrical networks",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 449,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "electrical networks",
+          "heading": true
+        },
+        {
+          "term": "planar networks",
+          "heading": false
+        },
+        {
+          "term": "electrical serre",
+          "heading": false
+        },
+        {
+          "term": "el2n",
+          "heading": false
+        },
+        {
+          "term": "dvgv",
+          "heading": false
+        },
+        {
+          "term": "dynkin diagram",
+          "heading": false
+        },
+        {
+          "term": "u2n",
+          "heading": false
+        },
+        {
+          "term": "cim",
+          "heading": false
+        }
+      ],
+      "extract": "subset of all response matrices of planar networks in this way. This nonnegative part is a rather precise analogue of the totally nonnegative subsemigroup ( U2n+1)≥0 of the unipotent subgroup of SL2n+1, studied in Lie-theoretic terms by Lusztig [Lus]. We show (Propositio n 4.2) that ( EL2n)≥0 has a cell decomposition labeled by permutations w ∈ S2n+1, precisely paralleling one of Lusztig’s results for ( U2n)≥0 and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-21-response-matrix",
+      "number": "2.1",
+      "title": "Response matrix",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "3",
+      "words": 260,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "response matrix",
+          "heading": true
+        },
+        {
+          "term": "kirchhoﬀ matrix",
+          "heading": false
+        },
+        {
+          "term": "interior vertices",
+          "heading": false
+        },
+        {
+          "term": "boundary vertices",
+          "heading": false
+        },
+        {
+          "term": "columns labeled",
+          "heading": false
+        }
+      ],
+      "extract": "rected graph N, where the vertex set is divided into the boundary vertices and the interior vertices. The weight w(e) of an edge is to be thought of as the conductance of the corresp ond- ing resistor, and is generally taken to be a positive real number. A 0- weighted edge would same as having no edge, and an edge with inﬁnite weight would be the sa me as identifying the endpoint vertices. 2 We deﬁne the Kirchhoﬀ",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-22-planar-electrical-networks",
+      "number": "2.2",
+      "title": "Planar electrical networks",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 4,
+      "labelStart": "3",
+      "labelEnd": "4",
+      "words": 311,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "deﬁne v2k",
+          "heading": false
+        },
+        {
+          "term": "xij",
+          "heading": false
+        },
+        {
+          "term": "electrical network",
+          "heading": false
+        },
+        {
+          "term": "adjoining boundary",
+          "heading": false
+        },
+        {
+          "term": "cim",
+          "heading": false
+        },
+        {
+          "term": "network obtained",
+          "heading": false
+        }
+      ],
+      "extract": "ded into a disk, so that the boundary vertices, numbered 1 , 2,...,n + 1, lie on the boundary of the disk. Given an odd integer 2 k − 1, for k = 1, 2,...,n + 1, and a nonnegative real 1 2 4 ... 3 1/t N 1 2 3 4 ... 1 2 3 4 ... tv4(t)(N ) v5(t)(N ) n + 1 n + 1 n + 1 Figure 1. The operations vi(t) acting on a network N. number t, we deﬁne v2k−1(t)(N) to be the electrical network obtained from N by adding a new edge",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-23-electrically-equivalent-transformations-of-ne",
+      "number": "2.3",
+      "title": "Electrically-equivalent transformations of networks",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 165,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "series-parallel transformations",
+          "heading": false
+        },
+        {
+          "term": "response matrix",
+          "heading": false
+        },
+        {
+          "term": "netw",
+          "heading": false
+        }
+      ],
+      "extract": "tions are shown in Figure 2. The following proposition is well-known and c an be found for example in [dVGV]. a b a b ab/(a + b)a + b Figure 2. Series-parallel transformations. Proposition 2.1. Series-parallel transformations, removing loops, and rem oving interior degree 1 vertices, do not change the response matrix of a netw ork. b A C B a c Figure 3. The Y − ∆, or star-triangle, transformation. The following",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-3-the-electrical-lie-algebra-el2n",
+      "number": "3",
+      "title": "The electrical Lie algebra el2n",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "5",
+      "labelEnd": "6",
+      "words": 578,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "el2n",
+          "heading": true
+        },
+        {
+          "term": "el2n sp2n",
+          "heading": false
+        },
+        {
+          "term": "algebra sp2n",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": true
+        },
+        {
+          "term": "e2i",
+          "heading": false
+        },
+        {
+          "term": "symplectic representation",
+          "heading": false
+        },
+        {
+          "term": "root subspace",
+          "heading": false
+        },
+        {
+          "term": "gln",
+          "heading": false
+        }
+      ],
+      "extract": "Let el2n be the Lie algebra generated over R byei, i = 1,..., 2n subject to relations • [ei,e j] = 0 for |i −j|> 1; • [ei, [ei,e j]] = −2ei, |i −j| = 1. Theorem 3.1. The Lie algebra el2n is isomorphic to the real symplectic Lie algebra sp2n. Proof. We identify the symplectic algebra sp2n with the space of 2 n × 2n matrices which in block form ( A B C D ) satisfyA = −DT ,B =BT andC =C T (see [FH, Lecture 16]). Note",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-4-the-electrical-lie-group-el2n",
+      "number": "4",
+      "title": "The electrical Lie group EL2n",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 368,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "el2n",
+          "heading": true
+        },
+        {
+          "term": "abc",
+          "heading": false
+        },
+        {
+          "term": "lie",
+          "heading": true
+        },
+        {
+          "term": "electrical",
+          "heading": true
+        },
+        {
+          "term": "one-parameter",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "relation theorem",
+          "heading": false
+        }
+      ],
+      "extract": "LetEL2n be a split real Lie group with Lie algebra el2n. For concreteness, we shall choose EL2n to be the real symplectic group, but we will use the notation EL2n to remind the reader that the generators we consider are associated to the pr esentation of el2n, rather than the usual presentation of sp2n. Let ui(a) = exp(aei) denote the the one-parameter subgroups corresponding to the generators of el2n. Theorem 4.1.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-41-nonnegative-part-of-el2n",
+      "number": "4.1",
+      "title": "Nonnegative part of EL2n",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 840,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "el2n",
+          "heading": true
+        },
+        {
+          "term": "reduced word",
+          "heading": false
+        },
+        {
+          "term": "nonnegative",
+          "heading": true
+        },
+        {
+          "term": "sp2n",
+          "heading": false
+        },
+        {
+          "term": "some reduced",
+          "heading": false
+        },
+        {
+          "term": "top cell",
+          "heading": false
+        },
+        {
+          "term": "s2n",
+          "heading": false
+        },
+        {
+          "term": "entry",
+          "heading": false
+        }
+      ],
+      "extract": "alently the electrically nonnegative part of Sp2n, to be the subsemigroup generated by the ui(a) with nonnegative parameters a. For a reduced word i =i1...i ℓ ofw ∈S2n+1 denote by E(w) ⊂ (EL2n)≥0 the image of the map ψi : (a1,...,a ℓ) ∈ Rℓ >0 ↦→ui1(a1)...u iℓ(aℓ). It follows from the relations in Theorem 4.1 that the set E(w) depends only on w, and not on the chosen reduced word. The following proposition is similar",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-42-action-on-electrical-networks",
+      "number": "4.2",
+      "title": "Action on electrical networks",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 10,
+      "labelStart": "8",
+      "labelEnd": "10",
+      "words": 1228,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eﬃcient s2n",
+          "heading": false
+        },
+        {
+          "term": "eﬃcient permutation",
+          "heading": false
+        },
+        {
+          "term": "eor eme",
+          "heading": false
+        },
+        {
+          "term": "inversions",
+          "heading": false
+        },
+        {
+          "term": "dvgv",
+          "heading": false
+        },
+        {
+          "term": "catalan number",
+          "heading": false
+        },
+        {
+          "term": "electrical",
+          "heading": true
+        },
+        {
+          "term": "circular",
+          "heading": false
+        }
+      ],
+      "extract": "denote the set of response matrices of planar electrical networks with n+1 boundary vertices. In [CIM], it is shown that P(n+1) is exactly the set of symmetric, circular totally-nonnegative ( n+1) ×(n+1) matrices with row sums equal to 0. A matrix M is circular totally-nonnegative if the signed minors (−1)kA(p1,p2,...,pk),(q1,q2,...,qk) are all nonnegative, whenever ( p1,p 2,...,p k,q k,q k−1,...,q 1) is in circular",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-43-stabilizer",
+      "number": "4.3",
+      "title": "Stabilizer",
+      "level": 2,
+      "pageStart": 10,
+      "pageEnd": 12,
+      "labelStart": "10",
+      "labelEnd": "12",
+      "words": 541,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "algebra el2n",
+          "heading": false
+        },
+        {
+          "term": "stabilizer",
+          "heading": true
+        },
+        {
+          "term": "stabilizer subalgebra",
+          "heading": false
+        },
+        {
+          "term": "e2i",
+          "heading": false
+        },
+        {
+          "term": "inﬁnitesimal action",
+          "heading": false
+        },
+        {
+          "term": "xij",
+          "heading": false
+        },
+        {
+          "term": "u2i",
+          "heading": false
+        },
+        {
+          "term": "subsemigroup",
+          "heading": false
+        }
+      ],
+      "extract": "Lemma 4.8. The stabilizer subsemigroup of (EL2n)≥0 acting on the zero matrix L0 is the subsemigroup generated by u2i+1(a) for all a ∈ R≥0 and all i. 10 Proof. It is clear that u2i+1(a) lies in the stabilizer. But the action of any u2i(a) will change the connectivity of the network, and it is impossible to return to triv ial connectivity by adding more edges, or by relations. □ The semigroup stabilizer is too small",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-5-electrical-lie-algebras-of-finite-type",
+      "number": "5",
+      "title": "Electrical Lie algebras of finite type",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-011-51-dimension",
+      "number": "5.1",
+      "title": "Dimension",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 13,
+      "labelStart": "12",
+      "labelEnd": "13",
+      "words": 559,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "electrical serre",
+          "heading": false
+        },
+        {
+          "term": "serre relation",
+          "heading": false
+        },
+        {
+          "term": "eil",
+          "heading": false
+        },
+        {
+          "term": "aij",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite type",
+          "heading": false
+        },
+        {
+          "term": "root system",
+          "heading": false
+        },
+        {
+          "term": "dynkin",
+          "heading": false
+        }
+      ],
+      "extract": "ciated Cartan matrix. To each node i ofD associate a generator ei, and deﬁne eD to be the Lie algebra generated over R by the ei modulo for each i ⁄=j the relations ad(ei)1−aij (ej) = 0 for aij ⁄= −1 and ad(ei)2(ej) = −2ei for aij = −1. These “electrical Serre relations” can be deduced from the type A electrical Serre relations of Section 3 by folding. Namely, the relation for an edge of multiplicity two ( aij = −2)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-52-examples",
+      "number": "5.2",
+      "title": "Examples",
+      "level": 2,
+      "pageStart": 13,
+      "pageEnd": 14,
+      "labelStart": "13",
+      "labelEnd": "14",
+      "words": 696,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "t1t2t",
+          "heading": false
+        },
+        {
+          "term": "t2t",
+          "heading": false
+        },
+        {
+          "term": "t1t",
+          "heading": false
+        },
+        {
+          "term": "ﬁrst representation",
+          "heading": false
+        },
+        {
+          "term": "one-parameter",
+          "heading": false
+        },
+        {
+          "term": "inside",
+          "heading": false
+        },
+        {
+          "term": "transformation",
+          "heading": false
+        }
+      ],
+      "extract": "it has already been veriﬁed in Theorem 3.1. 5.2.1. ElectricalB2. Consider the case when D has two nodes connected by a double edge. In that case we denote by eD = eb2 the Lie algebra generated by two generators e and f subject to the relations [e, [e, [e,f ]]] = 0, [f, [f,e ]] = −2f. Lemma 5.4. The Lie algebras eb2 and gl2 are isomorphic. Proof. Consider the map e ↦→ ( 1 1 0 1 ) , f ↦→ ( 0 0 1 0 ) . One easily",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 15,
+      "labelStart": "14",
+      "labelEnd": "15",
+      "words": 211,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "total positivity",
+          "heading": false
+        },
+        {
+          "term": "e-mail address",
+          "heading": false
+        },
+        {
+          "term": "helv",
+          "heading": false
+        },
+        {
+          "term": "boston",
+          "heading": false
+        },
+        {
+          "term": "networks",
+          "heading": false
+        },
+        {
+          "term": "cambridge",
+          "heading": false
+        },
+        {
+          "term": "comment",
+          "heading": false
+        }
+      ],
+      "extract": "[BZ] A. Berenstein and A. Zelevinsky: Total positivity in Schubert varieties, Comment. Math. Helv. , 72 (1997), no. 1, 128–166. [CIM] E.B. Curtis, D. Ingerman, and J.A. Morrow: Circular planar graphs and resistor networks, Linear Algebra Appl. , 283 (1998), no. 1-3, 115–150. [dVGV] Y.C. de Verdi `ere, I. Gitler, and D. Vertigan: R´ eseaux ´ electriques planaires. II,Comment. Math. Helv. , 71(1) (1996), 144–167 [FH]",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "el2n sp2n",
+      "heading": false
+    },
+    {
+      "term": "algebra el2n",
+      "heading": true
+    },
+    {
+      "term": "group el2n",
+      "heading": true
+    },
+    {
+      "term": "map el2n",
+      "heading": false
+    },
+    {
+      "term": "electrical lie",
+      "heading": true
+    },
+    {
+      "term": "electrical networks",
+      "heading": true
+    },
+    {
+      "term": "electrical serre",
+      "heading": false
+    },
+    {
+      "term": "planar electrical",
+      "heading": true
+    },
+    {
+      "term": "type electrical",
+      "heading": true
+    },
+    {
+      "term": "corresponding electrical",
+      "heading": false
+    },
+    {
+      "term": "electrical properties",
+      "heading": false
+    },
+    {
+      "term": "response matrix",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "The operations vi(t) acting on a network N. number t, we deﬁne v2k−1(t)(N) to be the electrical network obtained from N by adding a new edge from a new vertex v to k, with weight 1/t, followed by treating k as an interior vertex, and the new vertex v as a boundary vertex (now named k)",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Series-parallel transformations",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "The Y − ∆, or star-triangle, transformation",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 15,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 15,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p14); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 15 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1103.3475v3"
+  }
+}

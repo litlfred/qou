@@ -1,0 +1,1815 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-0307087v1",
+  "title": "arxiv-math-0307087v1",
+  "variant": "pdf",
+  "pages": 23,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "1.1.",
+      "number": null,
+      "page": 1,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11"
+    },
+    {
+      "level": 2,
+      "title": "1.2.",
+      "number": null,
+      "page": 1,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-12"
+    },
+    {
+      "level": 2,
+      "title": "1.3.",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-13"
+    },
+    {
+      "level": 2,
+      "title": "1.4.",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-14"
+    },
+    {
+      "level": 2,
+      "title": "1.5.",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-15"
+    },
+    {
+      "level": 2,
+      "title": "1.6.",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-16"
+    },
+    {
+      "level": 2,
+      "title": "1.7.",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-17"
+    },
+    {
+      "level": 2,
+      "title": "1.8.",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-18"
+    },
+    {
+      "level": 2,
+      "title": "1.9.",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-19"
+    },
+    {
+      "level": 2,
+      "title": "1.10.",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-110"
+    },
+    {
+      "level": 2,
+      "title": "1.11.",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-111"
+    },
+    {
+      "level": 1,
+      "title": "Malcev Lie algebras and exponential groups",
+      "number": "2",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-2-malcev-lie-algebras-and-exponential-groups"
+    },
+    {
+      "level": 1,
+      "title": "Malcev completion and derived series",
+      "number": "3",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-3-malcev-completion-and-derived-series"
+    },
+    {
+      "level": 1,
+      "title": "Holonomy Lie algebras and formality",
+      "number": "4",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-4-holonomy-lie-algebras-and-formality"
+    },
+    {
+      "level": 1,
+      "title": "Integral holonomy Lie algebras",
+      "number": "5",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-5-integral-holonomy-lie-algebras"
+    },
+    {
+      "level": 1,
+      "title": "The infinitesimal Alexander invariant of a quadratic Lie algebra",
+      "number": "6",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-6-the-infinitesimal-alexander-invariant-of-a-qua"
+    },
+    {
+      "level": 1,
+      "title": "Chen Lie algebras of one-relator groups",
+      "number": "7",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-7-chen-lie-algebras-of-one-relator-groups"
+    },
+    {
+      "level": 1,
+      "title": "Alexander invariant",
+      "number": "8",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-8-alexander-invariant"
+    },
+    {
+      "level": 2,
+      "title": "Alexander modules",
+      "number": "8.1",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-81-alexander-modules"
+    },
+    {
+      "level": 2,
+      "title": "Associated graded modules",
+      "number": "8.2",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-82-associated-graded-modules"
+    },
+    {
+      "level": 2,
+      "title": "Presentations for Alexander modules",
+      "number": "8.4",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-84-presentations-for-alexander-modules"
+    },
+    {
+      "level": 1,
+      "title": "Linearized Alexander invariant",
+      "number": "9",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-9-linearized-alexander-invariant"
+    },
+    {
+      "level": 2,
+      "title": "Magnus embedding",
+      "number": "9.1",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-91-magnus-embedding"
+    },
+    {
+      "level": 2,
+      "title": "Linearized Alexander module",
+      "number": "9.2",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-92-linearized-alexander-module"
+    },
+    {
+      "level": 2,
+      "title": "Linearized Alexander invariant",
+      "number": "9.4",
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-94-linearized-alexander-invariant"
+    },
+    {
+      "level": 1,
+      "title": "Links in S3 and the Murasugi conjecture",
+      "number": "10",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-026-10-links-in-s3-and-the-murasugi-conjecture"
+    },
+    {
+      "level": 2,
+      "title": "The holonomy Lie algebra of a link",
+      "number": "10.1",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-027-101-the-holonomy-lie-algebra-of-a-link"
+    },
+    {
+      "level": 2,
+      "title": "Chen groups of 2-component links",
+      "number": "10.2",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-028-102-chen-groups-of-2-component-links"
+    },
+    {
+      "level": 2,
+      "title": "The rational Murasugi conjecture",
+      "number": "10.3",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-029-103-the-rational-murasugi-conjecture"
+    },
+    {
+      "level": 2,
+      "title": "The integral Murasugi conjecture",
+      "number": "10.5",
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-030-105-the-integral-murasugi-conjecture"
+    },
+    {
+      "level": 1,
+      "title": "Chen groups of complex hyperplane arrangements",
+      "number": "11",
+      "page": 21,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-031-11-chen-groups-of-complex-hyperplane-arrangement"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 22,
+      "pageLabel": "22",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-032-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 194,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chen lie",
+          "heading": false
+        },
+        {
+          "term": "chen groups",
+          "heading": false
+        },
+        {
+          "term": "rational chen",
+          "heading": false
+        },
+        {
+          "term": "holonomy lie",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "fundamental groups",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:math/0307087v1 [math.GR] 8 Jul 2003 CHEN LIE ALGEBRAS STEFAN PAPADIMA AND ALEXANDER I. SUCIU Abstract. The Chen groups of a ﬁnitely-presented group G are the lower central series quotients of its maximal metabelian quotient, G/G′′. The direct sum of the Chen groups is a graded Lie algebra, with bracket induced by the group commutator. If G is the fundamental group of a formal space, we give an analog of a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-001-11",
+      "number": null,
+      "title": "1.1.",
+      "level": 2,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 147,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "γkg",
+          "heading": false
+        },
+        {
+          "term": "graded lie",
+          "heading": false
+        },
+        {
+          "term": "ranks",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        }
+      ],
+      "extract": "A classical construction of W. Magnus associates to a group G a graded Lie algebra over Z, gr(G) = M k≥1 ΓkG/Γk+1G, where {ΓkG}k≥1 is the lower central series of the group, deﬁned inductively by Γ1G = G and Γk+1G = (ΓkG, G), and the Lie bracket [x, y] is induced from the group commutator (x, y) = xyx−1y−1. Many properties of a group are reﬂected in properties of its associated graded Lie algebra. For instance, if G",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-12",
+      "number": null,
+      "title": "1.2.",
+      "level": 2,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": "2",
+      "words": 157,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chen groups",
+          "heading": false
+        },
+        {
+          "term": "graded lie",
+          "heading": false
+        },
+        {
+          "term": "ranks",
+          "heading": false
+        },
+        {
+          "term": "associated graded",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        }
+      ],
+      "extract": "In his thesis [6], K.T. Chen introduced a more manageable approximation to the LCS ranks. Let G/G′′ be the maximal metabelian quotient of G. The Chen groups are 2000 Mathematics Subject Classiﬁcation. Primary 20F14, 20F40; Secondary 17B70, 52C35, 55P62, 57M25. Key words and phrases. Lower central series, derived series, associated graded Lie algebra, Chen groups, Alexander invariant, Malcev completion, holonomy Lie",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-13",
+      "number": null,
+      "title": "1.3.",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 110,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "holonomy lie",
+          "heading": false
+        },
+        {
+          "term": "rational holonomy",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        }
+      ],
+      "extract": "In a subsequent paper [8], Chen introduced the rational holonomy Lie algebra of a space X. Assuming X is a connected CW-complex, with ﬁnite 2-skeleton, this Lie algebra is H(X; Q) := L∗(H1(X; Q))/ ideal \u0000im(∂Q X) \u0001 , where L∗(H1(X; Q)) is the free (graded) Lie algebra over Q, generated in degree 1 by H1(X; Q), and ∂Q X is the dual of the cup-product map, ∪Q X : H1(X; Q) ∧H1(X; Q) → H2(X; Q). It is readily seen that",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-14",
+      "number": null,
+      "title": "1.4.",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 170,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "formal space",
+          "heading": false
+        },
+        {
+          "term": "complements",
+          "heading": false
+        },
+        {
+          "term": "sullivan",
+          "heading": false
+        },
+        {
+          "term": "divisors",
+          "heading": false
+        },
+        {
+          "term": "wedges",
+          "heading": false
+        }
+      ],
+      "extract": "Now suppose X is a formal space, in the sense of Sullivan [39]. Loosely speaking, this means that the rational homotopy type of X is a formal consequence of the rational cohomology algebra of X. Let G = π1(X). Sullivan showed that there is an isomorphism of graded Lie algebras over Q, (1.1) gr(G) ⊗Q ∼= H(X; Q). There are many examples of formal spaces, for instance, spheres, compact K¨ahler manifolds (cf. [12]), and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-15",
+      "number": null,
+      "title": "1.5.",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 63,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lonomy",
+          "heading": false
+        },
+        {
+          "term": "torsion-free",
+          "heading": false
+        },
+        {
+          "term": "z-lie",
+          "heading": false
+        }
+      ],
+      "extract": "Assuming H1(G; Z) is torsion-free, one may deﬁne an integral form of Chen’s ho- lonomy Lie algebra. This graded Z-Lie algebra, denoted by H(G), comes equipped with a natural epimorphism of graded Lie algebras, ΨG : H(G) ։ gr(G). If G is 1-formal and H(G) is torsion-free, the map ΨG gives an isomorphism (1.2) H(G) ∼= gr(G), see [26], and also Section 5.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-006-16",
+      "number": null,
+      "title": "1.6.",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "3",
+      "words": 192,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chen lie",
+          "heading": false
+        },
+        {
+          "term": "malcev completion",
+          "heading": false
+        },
+        {
+          "term": "i-th derived",
+          "heading": false
+        },
+        {
+          "term": "graded lie",
+          "heading": false
+        }
+      ],
+      "extract": "The purpose of this note is to produce analogs of isomorphisms (1.1) and (1.2) for the Chen Lie algebra gr(G/G′′). Without much more eﬀort, we will do this for all the higher-order Chen Lie algebras, gr \u0000G/G(i)\u0001 , CHEN LIE ALGEBRAS 3 i ≥2, where {G(i)}i≥0 is the derived series of G, deﬁned inductively by G(0) = G and G(i+1) = (G(i), G(i)). In Sections 2–4, we treat the rational case. Our ﬁrst main result is Theorem",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-17",
+      "number": null,
+      "title": "1.7.",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 94,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "graded lie",
+          "heading": false
+        },
+        {
+          "term": "torsion-free",
+          "heading": false
+        },
+        {
+          "term": "lie algebras",
+          "heading": false
+        }
+      ],
+      "extract": "In Section 5, we treat the integral case. We ﬁrst show that the map ΨG : H(G) ։ gr(G) induces a natural epimorphism of graded Lie algebras, Ψ(i) G : H(G)/H(G)(i) ։ gr(G/G(i)), for each i ≥1. Under some torsion-freeness and formality hypotheses, we deduce in Proposition 5.5 the following analog of isomorphism (1.2). Theorem B. Let G be a ﬁnitely presented group, with torsion-free abelianization. Sup- pose G is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-18",
+      "number": null,
+      "title": "1.8.",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 112,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "alexander invariant",
+          "heading": false
+        },
+        {
+          "term": "h1g",
+          "heading": false
+        },
+        {
+          "term": "commutator-relators",
+          "heading": false
+        }
+      ],
+      "extract": "Our approach works particularly well for commutator-relators groups, that is, for ﬁnitely presented groups G deﬁned by relators belonging to Γ2. In this case, the integral holonomy Lie algebra H(G) may be described directly in terms of the deﬁning relations of G, see Proposition 7.2. The adjoint representation of H(G) endows the inﬁnitesimal Alexander invariant, B(H(G)) = H(G)′/H(G)′′, with a natural graded module",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-19",
+      "number": null,
+      "title": "1.9.",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 4,
+      "labelStart": "3",
+      "labelEnd": "4",
+      "words": 145,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "surface-like",
+          "heading": false
+        },
+        {
+          "term": "chen lie",
+          "heading": false
+        },
+        {
+          "term": "commutator-relator",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        }
+      ],
+      "extract": "In Theorem 7.3, we determine the Chen Lie algebras of “surface-like” groups. If G = ⟨x1, . . . , xn | r⟩is 1-formal, with relator r ∈Γ2Fn such that r = r mod Γ3Fn satisﬁes certain non-degeneracy conditions, then: gr(G/G′′) = Ln/ \u0000ideal(r) + L′′ n \u0001 . Moreover, gr(G/G′′) is torsion-free, with Hilbert series 1 + nt −(1 −nt + t2)/(1 −t)n. This result is a Chen Lie algebra analog of work by Labute [21], where the Lie",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-110",
+      "number": null,
+      "title": "1.10.",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 196,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chen groups",
+          "heading": false
+        },
+        {
+          "term": "murasugi",
+          "heading": false
+        },
+        {
+          "term": "ranks",
+          "heading": false
+        },
+        {
+          "term": "lcs",
+          "heading": false
+        },
+        {
+          "term": "traldi",
+          "heading": false
+        }
+      ],
+      "extract": "Let K = (K1, . . . , Kn) be a link in S3, with complement X, and fundamental group G = π1(X). The Chen groups grk(G/G′′), ﬁrst considered by Chen in [6], [7], were intensively studied in the 70’s and 80’s, see for example [22], [24], [27], [28], [31], [40]. The most complete computation of Chen groups of links was done by Murasugi [31], in the case of 2-component links. No general formula is known for the Chen",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-111",
+      "number": null,
+      "title": "1.11.",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 239,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lcs ranks",
+          "heading": false
+        },
+        {
+          "term": "chen ranks",
+          "heading": false
+        },
+        {
+          "term": "lcs formula",
+          "heading": false
+        },
+        {
+          "term": "arrangement groups",
+          "heading": false
+        },
+        {
+          "term": "romanian",
+          "heading": false
+        },
+        {
+          "term": "pure braid",
+          "heading": false
+        },
+        {
+          "term": "kohno",
+          "heading": false
+        }
+      ],
+      "extract": "Let A = {H1, . . . , Hn} be an arrangement of hyperplanes in Cℓ, with complement X, and group G = π1(X). The study of lower central series quotients of arrangement groups was initiated by Kohno [19], who computed the LCS ranks of the pure braid groups. Falk and Randell [13] extended Kohno’s computation to the broader class of ﬁber-type arrangement groups, expressing the LCS ranks in terms of the exponents of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-2-malcev-lie-algebras-and-exponential-groups",
+      "number": "2",
+      "title": "Malcev Lie algebras and exponential groups",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 6,
+      "labelStart": "4",
+      "labelEnd": "6",
+      "words": 622,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "malcev lie",
+          "heading": true
+        },
+        {
+          "term": "malcev completion",
+          "heading": false
+        },
+        {
+          "term": "lie algebras",
+          "heading": true
+        },
+        {
+          "term": "frl",
+          "heading": false
+        },
+        {
+          "term": "γrg exp",
+          "heading": false
+        },
+        {
+          "term": "nilpotent lie",
+          "heading": false
+        },
+        {
+          "term": "graded lie",
+          "heading": false
+        },
+        {
+          "term": "ﬁltration",
+          "heading": false
+        }
+      ],
+      "extract": "Our approach to the various graded Lie algebras associated to a group G, such as gr(G) and gr \u0000G/G(i)\u0001 , is based on the Malcev completion functor of Quillen [36, Appendix A]. We review in this section Malcev Lie algebras and their associated exponential groups, leading to the general deﬁnition of the Malcev completion of a group. Deﬁnition 2.1. A Malcev Lie algebra is a rational Lie algebra L, together with a com-",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-3-malcev-completion-and-derived-series",
+      "number": "3",
+      "title": "Malcev completion and derived series",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 8,
+      "labelStart": "6",
+      "labelEnd": "8",
+      "words": 764,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "malcev completion",
+          "heading": true
+        },
+        {
+          "term": "frl",
+          "heading": false
+        },
+        {
+          "term": "γrg",
+          "heading": false
+        },
+        {
+          "term": "derived series",
+          "heading": true
+        },
+        {
+          "term": "completion homomorphism",
+          "heading": false
+        },
+        {
+          "term": "nilpotent group",
+          "heading": false
+        },
+        {
+          "term": "through homomorphism",
+          "heading": false
+        },
+        {
+          "term": "exp",
+          "heading": false
+        }
+      ],
+      "extract": "We now investigate the relationship between Malcev completion and derived series. We will need a few lemmas. Lemma 3.1. Let ρ: G →exp(L) be a group homomorphism. Then ρ \u0000G(i)\u0001 ⊂exp \u0000L(i)\u0001 , for all i ≥1, where L(i) is the closure of L(i) with respect to the ﬁltration topology on L. Proof. Suppose ρ(g) = x and ρ(h) = y. By the Campbell-Hausdorﬀformula, we have: ρ(ghg−1h−1) = xyx−1y−1 = [x, y] + · · · ∈exp(L′). Thus,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-4-holonomy-lie-algebras-and-formality",
+      "number": "4",
+      "title": "Holonomy Lie algebras and formality",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": "8",
+      "labelEnd": "9",
+      "words": 625,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "holonomy lie",
+          "heading": true
+        },
+        {
+          "term": "lie algebras",
+          "heading": true
+        },
+        {
+          "term": "formality",
+          "heading": true
+        },
+        {
+          "term": "free z-lie",
+          "heading": false
+        },
+        {
+          "term": "rational holonomy",
+          "heading": false
+        },
+        {
+          "term": "bracket length",
+          "heading": false
+        },
+        {
+          "term": "derived quotients",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite skeleton",
+          "heading": false
+        }
+      ],
+      "extract": "In this section, we establish our main result. Under a formality assumption, we iden- tify the derived quotients of the rational holonomy Lie algebra of a group G with the associated graded rational Lie algebra of the derived quotients of the group. We will only consider spaces X having the homotopy type of a connected CW-complex with ﬁnite 2-skeleton. Accordingly, if G is the fundamental group of X, then G is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-5-integral-holonomy-lie-algebras",
+      "number": "5",
+      "title": "Integral holonomy Lie algebras",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 11,
+      "labelStart": "9",
+      "labelEnd": "11",
+      "words": 624,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lie algebras",
+          "heading": true
+        },
+        {
+          "term": "graded z-lie",
+          "heading": false
+        },
+        {
+          "term": "torsion-free abelianization",
+          "heading": false
+        },
+        {
+          "term": "z-holonomy lie",
+          "heading": false
+        },
+        {
+          "term": "ﬁnitely-presented group",
+          "heading": false
+        },
+        {
+          "term": "graded abelian",
+          "heading": false
+        },
+        {
+          "term": "natural epimorphism",
+          "heading": false
+        },
+        {
+          "term": "h1g",
+          "heading": false
+        }
+      ],
+      "extract": "Our next objective is to ﬁnd an integral version of Theorem 4.2. We start by recalling the deﬁnition and basic properties of Z-holonomy Lie algebras. As before, let X be a space having the homotopy type of a connected CW-complex with ﬁnite 2-skeleton. Deﬁnition 5.1 ([26]). Assume H1X = H1(X; Z) is torsion-free. The integral holonomy Lie algebra of X is H(X) := L∗(H1X)/ ideal (im \u0000∂X) \u0001 . Here ∂X := ∂X ◦κ, where ∂X :",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-6-the-infinitesimal-alexander-invariant-of-a-qua",
+      "number": "6",
+      "title": "The infinitesimal Alexander invariant of a quadratic Lie algebra",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 12,
+      "labelStart": "11",
+      "labelEnd": "12",
+      "words": 686,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lie algebra",
+          "heading": true
+        },
+        {
+          "term": "alexander invariant",
+          "heading": true
+        },
+        {
+          "term": "inﬁnitesimal alexander",
+          "heading": false
+        },
+        {
+          "term": "graded lie",
+          "heading": false
+        },
+        {
+          "term": "free lie",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite presentation",
+          "heading": false
+        },
+        {
+          "term": "bracket length",
+          "heading": false
+        },
+        {
+          "term": "s-module",
+          "heading": false
+        }
+      ],
+      "extract": "Let LY be the the free Lie algebra (over Z) on a set Y . Denote by S = Z[Y ] the symmetric algebra on Y , with variables in degree 1. By the Poincar´e-Birkhoﬀ-Witt Theorem, S is isomorphic to the universal enveloping algebra U(LY /L′ Y ). Deﬁnition 6.1. Let E be a graded Lie algebra. Suppose E = LY /I, where I is a homogeneous ideal, generated in degree ≥2. The inﬁnitesimal Alexander invariant of E is the graded",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-7-chen-lie-algebras-of-one-relator-groups",
+      "number": "7",
+      "title": "Chen Lie algebras of one-relator groups",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 14,
+      "labelStart": "12",
+      "labelEnd": "14",
+      "words": 902,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chen lie",
+          "heading": true
+        },
+        {
+          "term": "one-relator groups",
+          "heading": true
+        },
+        {
+          "term": "lie algebras",
+          "heading": true
+        },
+        {
+          "term": "graded z-lie",
+          "heading": false
+        },
+        {
+          "term": "h1g",
+          "heading": false
+        },
+        {
+          "term": "commutator-relators group",
+          "heading": false
+        },
+        {
+          "term": "relator",
+          "heading": false
+        },
+        {
+          "term": "cij",
+          "heading": false
+        }
+      ],
+      "extract": "In this section, we isolate a class of groups G for which the holonomy Lie algebra H(G) may be described directly in terms of the deﬁning relations. If G has a single relator (of a certain type), we determine the Chen Lie algebra gr(G/G′′). Deﬁnition 7.1. A group G is called a commutator-relators group if it admits a ﬁnite presentation of the form G = ⟨x1, . . . , xn | r1, . . . , rm⟩, where each relator rj belongs",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-8-alexander-invariant",
+      "number": "8",
+      "title": "Alexander invariant",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 47,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "alexander invariant",
+          "heading": true
+        },
+        {
+          "term": "reviewing",
+          "heading": false
+        },
+        {
+          "term": "chen",
+          "heading": false
+        }
+      ],
+      "extract": "We now turn to the relationship between the holonomy Lie algebra and the Alexander invariant. We start by reviewing some basic material on the Alexander module and the Alexander invariant of a group, as well as their associated graded modules, and their connection to the Chen groups.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-019-81-alexander-modules",
+      "number": "8.1",
+      "title": "Alexander modules",
+      "level": 2,
+      "pageStart": 14,
+      "pageEnd": 15,
+      "labelStart": "14",
+      "labelEnd": "15",
+      "words": 162,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "alexander",
+          "heading": true
+        },
+        {
+          "term": "exact sequence",
+          "heading": false
+        },
+        {
+          "term": "modules",
+          "heading": true
+        }
+      ],
+      "extract": "ring, ǫ: ZG →Z the augmentation map, given by ǫ(P ngg) = P ng, and IG := ker ǫ the augmentation ideal. Finally, let G/G′ be the abelianization of G, and α: G ։ G/G′ the canonical projection. Associated to G there are two important modules over Z(G/G′): (1) The Alexander module: AG = Z(G/G′) ⊗ZG IG, the module induced from IG by the extension of α to group-rings. (2) The Alexander invariant: BG = G′/G′′, with G/G′",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-82-associated-graded-modules",
+      "number": "8.2",
+      "title": "Associated graded modules",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 153,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "graded",
+          "heading": true
+        },
+        {
+          "term": "grk",
+          "heading": false
+        },
+        {
+          "term": "hilb",
+          "heading": false
+        }
+      ],
+      "extract": "with the I-adic ﬁltration, {IkBG}k≥0. Let gr(BG) = L k≥0 IkBG/Ik+1BG be the asso- ciated graded module over the ring gr(Z(G/G′)) = L k≥0 Ik/Ik+1. Then, as shown by W.S. Massey [27], (8.2) grk(G/G′′) = grk−2(BG) for all k ≥2, where recall that the associated graded on the left side is taken with respect to the lower central series ﬁltration. In particular, (8.3) X k≥0 θk+2(G) · tk = Hilb(gr(BG) ⊗Q, t). Example 8.3.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-84-presentations-for-alexander-modules",
+      "number": "8.4",
+      "title": "Presentations for Alexander modules",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "labelStart": "15",
+      "labelEnd": "16",
+      "words": 201,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "alexander",
+          "heading": true
+        },
+        {
+          "term": "ﬁnite presentation",
+          "heading": false
+        },
+        {
+          "term": "fox",
+          "heading": false
+        }
+      ],
+      "extract": "n = b1(G), and ﬁx a basis {t1, . . . , tn}. This identiﬁes the group ring Z(G/G′) with the ring of Laurent polynomials Λ = Z[t±1 1 , . . . , t±1 n ]. Under this identiﬁcation, the augmentation ideal I corresponds to the ideal I = (t1 −1, . . . , tn −1). Let G = ⟨x1, . . . , xn | r1, . . . , rm⟩be a commutator-relators group. Note that G/G′ = Zn. Pick as basis elements ti = αϕ(xi), where ϕ: Fn ։ G is the canonical",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-9-linearized-alexander-invariant",
+      "number": "9",
+      "title": "Linearized Alexander invariant",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": "16",
+      "labelEnd": "16",
+      "words": 29,
+      "summary": null,
+      "keywords": [],
+      "extract": "In this section, we show that the linearized Alexander invariant of a commutator- relators group coincides with the inﬁnitesimal Alexander invariant of the holonomy Lie algebra of the group.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-023-91-magnus-embedding",
+      "number": "9.1",
+      "title": "Magnus embedding",
+      "level": 2,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": "16",
+      "labelEnd": "16",
+      "words": 178,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "magnus",
+          "heading": true
+        },
+        {
+          "term": "alexander invariant",
+          "heading": false
+        },
+        {
+          "term": "associated graded",
+          "heading": false
+        }
+      ],
+      "extract": "1 , . . . , t±1 n ] can be viewed as a subring of the formal power series ring P = Z[[s1, . . . , sn]] via the Magnus embedding µ: Λ֒ →P, deﬁned by µ(ti) = 1+si. Note that µ sends the ideal I = (t1 −1, . . . , tn −1) to the ideal m = (s1, . . . , sn). Passing to associated graded rings (with respect to the ﬁltrations by powers of I and m), the homomorphism gr(µ) identiﬁes gr(Λ) with the polynomial ring S = gr(P) =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-92-linearized-alexander-module",
+      "number": "9.2",
+      "title": "Linearized Alexander module",
+      "level": 2,
+      "pageStart": 16,
+      "pageEnd": 17,
+      "labelStart": "16",
+      "labelEnd": "17",
+      "words": 165,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "linearized alexander",
+          "heading": true
+        },
+        {
+          "term": "ǫij",
+          "heading": false
+        },
+        {
+          "term": "alexander matrix",
+          "heading": false
+        }
+      ],
+      "extract": "q-th truncation of µ. Since all the relators of G are commutators, the entries of the Alexander matrix DG from (8.6) are in the ideal I, and so µ(0)(DG) is the zero matrix. Hence, all the entries of the linearized Alexander matrix, D(1) G := µ(1)(DG), belong to m/m2 = gr1(P), and thus can be viewed as linear forms in the variables of S. Deﬁnition 9.3. The linearized Alexander module of a commutator-relators group G",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-94-linearized-alexander-invariant",
+      "number": "9.4",
+      "title": "Linearized Alexander invariant",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "18",
+      "words": 500,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "linearized alexander",
+          "heading": true
+        },
+        {
+          "term": "alexander invariant",
+          "heading": true
+        },
+        {
+          "term": "inﬁnitesimal alexander",
+          "heading": false
+        },
+        {
+          "term": "commutator-relators group",
+          "heading": false
+        },
+        {
+          "term": "ǫij",
+          "heading": false
+        },
+        {
+          "term": "hilb",
+          "heading": false
+        },
+        {
+          "term": "koszul",
+          "heading": false
+        },
+        {
+          "term": "coker",
+          "heading": false
+        }
+      ],
+      "extract": "9.4. Linearized Alexander invariant. As above, let G be an n-generator, commutator- relators group. Identify the symmetric algebra on H1(G) = Zn with the polynomial ring S = Z[s1, . . . , sn], and let \u0000S ⊗Vk H1(G), dk \u0001 be the Koszul complex of S. The map d1 : Sn →S is simply the matrix of variables; its image is the ideal m = (s1, . . . , sn). Notice that d1 ◦D(1) G = 0. Hence, the map d1 factors through the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-026-10-links-in-s3-and-the-murasugi-conjecture",
+      "number": "10",
+      "title": "Links in S3 and the Murasugi conjecture",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "18",
+      "labelEnd": "18",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-027-101-the-holonomy-lie-algebra-of-a-link",
+      "number": "10.1",
+      "title": "The holonomy Lie algebra of a link",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "18",
+      "labelEnd": "18",
+      "words": 154,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lij",
+          "heading": false
+        },
+        {
+          "term": "linking numbers",
+          "heading": false
+        },
+        {
+          "term": "nomy",
+          "heading": false
+        }
+      ],
+      "extract": "ented link in the 3-sphere, with complement X = S3 \\ Sn i=1 Ki, and fundamental group G = π1(X). By Alexander duality, H1(X) = Zn, generated by classes e1, . . . , en dual to the meridians of K. As is well-known, the cup-product map ∪X : H1(X) ∧H1(X) → H2(X) is determined by the linking numbers, lij := lk(Ki, Kj). Consequently, the holo- nomy Lie algebra is determined by the linking numbers of K. More precisely:",
+      "extractCut": true
+    },
+    {
+      "id": "sec-028-102-chen-groups-of-2-component-links",
+      "number": "10.2",
+      "title": "Chen groups of 2-component links",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "18",
+      "labelEnd": "18",
+      "words": 134,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "whitehead link",
+          "heading": false
+        },
+        {
+          "term": "component link",
+          "heading": false
+        },
+        {
+          "term": "grk",
+          "heading": false
+        }
+      ],
+      "extract": "groups of a 2-component link group G. Set ℓ:= | lk(K1, K2)|. If ℓ= 0, then G may well be non-1-formal. Indeed, in this case H(G) = L2 (cf. (10.1)), and thus, by Corollary 4.3, the degree 4 graded piece of H(G)/H′′(G) has rank 3. On the other hand, if G is the group of any 2-component link, then θ4(G) = φ4(G). Take G to be the group of the Whitehead link. Then, gr(G) = L(y1, y2)/ideal([y1, [y2, [y1, y2]]]), see [15].",
+      "extractCut": true
+    },
+    {
+      "id": "sec-029-103-the-rational-murasugi-conjecture",
+      "number": "10.3",
+      "title": "The rational Murasugi conjecture",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 19,
+      "labelStart": "18",
+      "labelEnd": "19",
+      "words": 433,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "murasugi conjecture",
+          "heading": true
+        },
+        {
+          "term": "dim grk",
+          "heading": false
+        },
+        {
+          "term": "linking graph",
+          "heading": false
+        },
+        {
+          "term": "lie algebras",
+          "heading": false
+        },
+        {
+          "term": "rational",
+          "heading": true
+        },
+        {
+          "term": "chen",
+          "heading": false
+        },
+        {
+          "term": "surjection",
+          "heading": false
+        }
+      ],
+      "extract": "sugi made the following conjecture: If G is the group of an n-component link with all linking numbers equal to ±1, then, for all k > 1, (10.2) grk(G) = grk(Fn−1) and grk(G/G′′) = grk(Fn−1/F′′ n−1). CHEN LIE ALGEBRAS 19 Murasugi’s conjecture was proved, in a more general form, by Massey and Traldi [28]. These authors gave a sequence of necessary and suﬃcient conditions under which (10.2) holds, including the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-030-105-the-integral-murasugi-conjecture",
+      "number": "10.5",
+      "title": "The integral Murasugi conjecture",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 21,
+      "labelStart": "19",
+      "labelEnd": "21",
+      "words": 613,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "semi-direct product",
+          "heading": false
+        },
+        {
+          "term": "chen lie",
+          "heading": false
+        },
+        {
+          "term": "connected modulo",
+          "heading": false
+        },
+        {
+          "term": "linking graph",
+          "heading": false
+        },
+        {
+          "term": "graded lie",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "traldi",
+          "heading": false
+        },
+        {
+          "term": "labute",
+          "heading": false
+        }
+      ],
+      "extract": "theorem, we need to recall the following deﬁnition of Anick [1] (see also Labute [22]). Deﬁnition 10.6. The linking graph G is connected modulo p, where p is a prime number, if there is a spanning subtree of G whose edges have linking numbers lij̸ = 0 modulo p. The graph G is strongly connected if it is connected modulo p, for all primes p. We also need the following deﬁnition from [2, §3(2”)], slightly paraphrased",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-11-chen-groups-of-complex-hyperplane-arrangement",
+      "number": "11",
+      "title": "Chen groups of complex hyperplane arrangements",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 22,
+      "labelStart": "21",
+      "labelEnd": "22",
+      "words": 548,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "complex hyperplane",
+          "heading": true
+        },
+        {
+          "term": "hyperplane arrangement",
+          "heading": false
+        },
+        {
+          "term": "chen",
+          "heading": true
+        },
+        {
+          "term": "chen ranks",
+          "heading": false
+        },
+        {
+          "term": "linearized alexander",
+          "heading": false
+        },
+        {
+          "term": "h1g",
+          "heading": false
+        },
+        {
+          "term": "holonomy lie",
+          "heading": false
+        },
+        {
+          "term": "torsion-freeness",
+          "heading": false
+        }
+      ],
+      "extract": "Let A = {H1, . . . , Hn} be an arrangement of n hyperplanes in Cl, with complement X(A) = Cl \\ Sn i=1 Hi. If A is central and dA is a decone of A, it is well-known that π1(X(A)) = π1(X(dA)) × Z. Therefore, there is no loss of generality in assuming, from now on, that A is central. Set X = X(A). The fundamental group, G = π1(X), admits a ﬁnite presentation, with n generators (corresponding to the meridians), and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-032-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 23,
+      "labelStart": "22",
+      "labelEnd": "23",
+      "words": 787,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hyperplane arrangements",
+          "heading": false
+        },
+        {
+          "term": "les groupes",
+          "heading": false
+        },
+        {
+          "term": "chen groups",
+          "heading": false
+        },
+        {
+          "term": "papadima",
+          "heading": false
+        },
+        {
+          "term": "suciu",
+          "heading": false
+        },
+        {
+          "term": "hautes etudes",
+          "heading": false
+        },
+        {
+          "term": "link groups",
+          "heading": false
+        },
+        {
+          "term": "etudes sci",
+          "heading": false
+        }
+      ],
+      "extract": "[1] D. Anick, Inert sets and the Lie algebra associated to a group, J. of Algebra 111 (1987), 154–165. [2] B. Berceanu, S. Papadima, Cohomologically generic 2-complexes and 3-dimensional Poincar´e com- plexes, Math. Ann. 298 (1994), 457–480. [3] , Moduli spaces for generic low-dimensional complexes, J. Pure Appl. Alg. 95 (1994), 1–25. [4] N. Bourbaki, Groupes et alg`ebres de Lie, Chapitres 2–3, Hermann, Paris, 1972.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "chen lie",
+      "heading": true
+    },
+    {
+      "term": "graded lie",
+      "heading": false
+    },
+    {
+      "term": "chen ranks",
+      "heading": false
+    },
+    {
+      "term": "chen groups",
+      "heading": true
+    },
+    {
+      "term": "lie algebra",
+      "heading": true
+    },
+    {
+      "term": "malcev lie",
+      "heading": true
+    },
+    {
+      "term": "rational chen",
+      "heading": false
+    },
+    {
+      "term": "holonomy lie",
+      "heading": true
+    },
+    {
+      "term": "graded z-lie",
+      "heading": false
+    },
+    {
+      "term": "free lie",
+      "heading": false
+    },
+    {
+      "term": "lie bracket",
+      "heading": false
+    },
+    {
+      "term": "nilpotent lie",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 33,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 34,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p22); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 34 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-0307087v1"
+  }
+}

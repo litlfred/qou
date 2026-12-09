@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8f2p",
+  "dcterms:title": "B3.4: tail |∫₀^{qⁿ} h| ≤ qⁿ/(1−x) and qⁿ ≤ e^{−n(1−q)} → 0 under n(1−q)→∞",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T17:36:06Z",
+  "dcterms:modified": "2026-11-15T13:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8f2p--b34-tail-q%E2%81%BF-h-q%E2%81%BF1x-and-q%E2%81%BF-en1q-0-under-n1q.md"
+  },
+  "dcterms:description": "## 2026-11-15 — closed (branch `claude/volume-dilog-bricks-2026-11-15`)\n\nAlready on main: `tail_bound` and `pow_le_exp_neg_mul` in `DilogPartAConvergence.lean`. Bean-form `tail_abs_le` and `tendsto_pow_zero_of_mul_one_sub` added in `DilogPartBRiemannTail.lean` (sorry-free)."
+}

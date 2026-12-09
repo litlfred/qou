@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-67ji",
+  "dcterms:title": "Session: NZ-parity prune + u4 frontier probe (c3 bar-odd S)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T23:13:57Z",
+  "dcterms:modified": "2026-07-12T11:00:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-67ji--session-nz-parity-prune-u4-frontier-probe-c3-bar-o.md"
+  },
+  "dcterms:description": ""
+}

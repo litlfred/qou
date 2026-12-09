@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:categorical-chain-convergence-mechanisms</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-chain-convergence-mechanisms",
+  "kind": "remark",
+  "title": "Convergence of $\\mathfrak{Q}_\\beta^{\\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
+    "papers/quantum-observable-universe/blocks/conj-archimedean-remainder-exponential-decay",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
+  "cites": [
+    "references/habiro2002",
+    "references/jones1985",
+    "references/codata2022"
+  ],
+  "tags": [
+    "habiro-ring",
+    "pre-archimedean",
+    "convergence",
+    "linking-number",
+    "locality",
+    "asymptotic-freedom",
+    "1ppb-roadmap"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.categorical_chain_convergence_mechanisms",
+  "text": "categorical-chain-convergence-mechanisms.md",
+  "leanSource": "categorical-chain-convergence-mechanisms.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:categorical-chain-convergence-mechanisms</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:categorical-chain-convergence-mechanisms">en/quantum-observable-universe/#rem:categorical-chain-convergence-mechanisms</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Convergence of <code class="language-math math-inline">\mathfrak{Q}_\beta^{\text{cat}}</code>'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation).</strong> <strong>Conditional on <a href="../../../../../en/quantum-observable-universe/#conj:archimedean-remainder-exponential-decay">exponential decay of the archimedean brane-tower truncation remainder</a>.</strong> <strong>Categorical-chain convergence: per-knot finite truncation + inter-knot linking-number locality.</strong></p>
+<p>The categorical-derivation precision ladder <code class="language-math math-inline">\mathfrak{Q}_\beta^{\text{cat}}</code> is formally an <strong>infinite product</strong> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-habiro-ring">Habiro ring</a> (cyclotomic-Pochhammer completion of <code class="language-math math-inline">\mathbb{Z}[q]</code>). For any <strong>single isolated knot</strong>, this product reduces to a <strong>finite truncation</strong> at sub-CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> precision through two convergence mechanisms.</p>
+<h2>Mechanism 1: Per-knot c(K) brane-tower bound</h2>
+<p>Under the hypothesis named in the opening banner, the truncation residual at depth <code class="language-math math-inline">N</code> satisfies:</p>
+<pre><code class="language-math math-display">  \lvert R_N \rvert \;\le\; \frac{\hbar_q^{2(N+1)}}{1 - \hbar_q^2},</code></pre>
+<p>where <code class="language-math math-inline">\hbar_q = (q-1)/q</code>. At the aether <code class="language-math math-inline">q_0 \approx 1.110</code>, <code class="language-math math-inline">\hbar_q^2 \approx 9.8 \times 10^{-3}</code>, meaning each new rung tightens the prediction by approximately <code class="language-math math-inline">100\times</code> (see <a href="../../../../../en/quantum-observable-universe/#tbl:categorical-chain-convergence-mechanisms-table-data">Table</a>).</p>
+<p>The truncation depth this bound yields for free-neutron <code class="language-math math-inline">\beta</code>-decay at <code class="language-math math-inline">1\,\mathrm{ppb}</code> is evaluated immediately after the convergence table.</p>
+<h2>Mechanism 2: Inter-knot locality</h2>
+<p>For the <strong>full base-space sum</strong> over all atomic knots, split knot pairs contribute no cross terms. If <code class="language-math math-inline">K_1 \sqcup K_2</code> is a split pair, presented by braid words <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code> on disjoint blocks of strands separated by an unused generator, the split form of the <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-recursive-reducer">recursive reducer</a> gives the factorisation of the trace of <code class="language-math math-inline">\alpha \otimes \beta</code></p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(K_1 \sqcup K_2) \;=\; \mathrm{tr}_M(K_1) \cdot \mathrm{tr}_M(K_2) \quad (\text{split pair}).</code></pre>
+<p>Linking number zero is not enough: the Whitehead link has <code class="language-math math-inline">\mathrm{lk} = 0</code> and is not split, and its trace does not factorise. For split pairs the categorical-chain contributions are additive in <code class="language-math math-inline">\log \mathfrak{Q}_\beta^{\text{cat}}</code>:</p>
+<pre><code class="language-math math-display">  \log \mathfrak{Q}_\beta^{\text{cat,full}}(K_1 \sqcup K_2)
+   \;=\;
+   \log \mathfrak{Q}_\beta^{\text{cat}}(K_1)
+   \;+\;
+   \log \mathfrak{Q}_\beta^{\text{cat}}(K_2)
+   .</code></pre>
+<p>Cross-coupling correction terms enter only for pairs that are not split.</p>
+<h2>Combined picture</h2>
+<p>For a dense aether with numerous atomic-knot configurations, the full prediction factorises:</p>
+<pre><code class="language-math math-display">\boxed{
+  \mathfrak{Q}_\beta^{\text{cat,full}}
+   \;=\;
+   \prod_{\text{linked clusters } C}
+     \biggl[\prod_{K \in C} \mathfrak{Q}_\beta^{\text{cat}}(K)\biggr]
+   \;\cdot\;
+   \prod_{\substack{(K_i, K_j) \\ \text{not split}}}
+     (\text{cross-coupling factor}_{ij}).
+}</code></pre>
+<p>Here a linked cluster is a component of the relation "not split". The inner product (per linked cluster) is finite via Mechanism 1, while the outer product is finite when most pairs are split.</p>
+<h2>Mechanism in the QOU framework</h2>
+<p>This constitutes the categorical analog of asymptotic freedom:</p>
+<ul>
+<li>At high aether density (small <code class="language-math math-inline">\hbar_q</code>), the per-knot tower truncates sharply.</li>
+<li>At wide spatial dilution (most <code class="language-math math-inline">K_i, K_j</code> pairs split), the inter-knot coupling vanishes.</li>
+</ul>
+<p>Both limits converge a formally-infinite Habiro-ring element to a finite-precision real-valued prediction.</p>
+<h2>Pre-archimedean home</h2>
+<p>In the Habiro ring <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}_{\text{Hab}}</code>:</p>
+<ul>
+<li>Each <code class="language-math math-inline">F_k = 1 + c_k \cdot b^k \cdot \hbar_q^{2k}</code> constructs a Pochhammer-graded element at depth <code class="language-math math-inline">k</code>.</li>
+<li>The infinite product <code class="language-math math-inline">\prod_k F_k</code> exists formally within the inverse limit <code class="language-math math-inline">\varprojlim \mathbb{Z}[q]/((q;q)_n)</code>.</li>
+<li>Per-knot evaluation projects to a Habiro residue at the aether <code class="language-math math-inline">q_0</code>, rendered finite by inter-knot locality.</li>
+<li>The archimedean realisation provides the numerical <code class="language-math math-inline">\mathfrak{Q}_\beta^{\text{cat}}</code>.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:categorical-chain-convergence-mechanisms</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Convergence of $\mathfrak{Q}_\beta^{\text{cat}}$'s infinite product: per-knot c(K) brane-tower bound + inter-knot locality for split pairs (Habiro-ring interpretation)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder</li><li>papers/quantum-observable-universe/blocks/conj-archimedean-remainder-exponential-decay</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder</dd>
+<dt>cites</dt><dd><ul><li>references/habiro2002</li><li>references/jones1985</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>habiro-ring</li><li>pre-archimedean</li><li>convergence</li><li>linking-number</li><li>locality</li><li>asymptotic-freedom</li><li>1ppb-roadmap</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.categorical_chain_convergence_mechanisms</dd>
+<dt>text</dt><dd>categorical-chain-convergence-mechanisms.md</dd>
+<dt>leanSource</dt><dd>categorical-chain-convergence-mechanisms.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

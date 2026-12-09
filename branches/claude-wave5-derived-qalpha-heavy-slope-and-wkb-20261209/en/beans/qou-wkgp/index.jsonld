@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wkgp",
+  "dcterms:title": "GAP: conj:gram-determinant-plancherel-ratio has no well-typed statement — Plancherel product vs det G_cl/det G_q",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-20T16:00:00Z",
+  "dcterms:modified": "2026-11-20T16:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wkgp--gap-gram-kappa-plancherel-identification-not-well-typed.md"
+  },
+  "dcterms:description": "Found 2026-11-20 (PR #8562, branch claude/alpha-em-witten-kappa-2026-11-20).\n\nThe sorry in mass-theory/gram-determinant-plancherel-ratio.lean\n(gram_kappa_numerical_value) stated a FALSE proposition: its torus-pair\npredicate was a universally quantified parameter, so fun _ _ => True is a legal\ninstance and the statement is the universal closure over CharacterDecomposition\ndata. Replaced by the sorry-free gram_kappa_numerical_value_refuted (empty data:\ngramKappa = 1, |1 - 1.722| = 0.722). lean -DautoImplicit=false -s 65536 exit 0;\naxioms propext, Classical.choice, Quot.sound.\n\nThe 1.722 is det G_cl / det G_q (kappa_gram(q0) = 1.7216142017088 at the\none-term proton pin, 70 dps), which never uses gramKappa.\n\nOPEN (not queued as a sorry, deliberately): a WELL-TYPED statement of the\nidentification. Obstacles already recorded in\ndocs/audits/2026-11-15-sidecar-review-mass-theory/route-other.md row 16:\nT(2,9) lives in H_2 and T(3,5) in H_3 (no common n); exponents chi_s*chi_w are\nnot integers; T(3,5) is not central so beta = sum chi_l e_l fails. A statement\nmust first fix a common algebra and an exponent convention. Until then a sorry\nhere would be a trap.\n\nDoes NOT affect any scored row: m_K/m_pi's alpha uses det G_cl/det G_q directly."
+}

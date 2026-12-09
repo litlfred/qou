@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bc35",
+  "dcterms:title": "T5 assembly: F into ArchimedeanTauRealization -> discharge; state residual identification (F = framework tau) honestly",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:58:09Z",
+  "dcterms:modified": "2026-07-19T03:23:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a46k/",
+    "dcterms:identifier": "qou-a46k",
+    "dcterms:title": "F-construction: archimedean tau-functor via cyclic-cover monodromy (McMullen route)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bc35--t5-assembly-f-into-archimedeantaurealization-disch.md"
+  },
+  "dcterms:description": ""
+}

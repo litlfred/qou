@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kx92",
+  "dcterms:title": "mass-theory conditional-class theorems conclude :True (2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T18:41:39Z",
+  "dcterms:modified": "2026-11-29T10:24:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kx92--mass-theory-conditional-class-theorems-conclude-tr.md"
+  },
+  "dcterms:description": "reidemeister-mass-invariance.lean:169 [_inst:BorromeanQuark]:True:=trivial and hoefsmit-scattering-pipeline.lean:145 [_inst:HyperbolicVolumeIndependence]:True:=trivial — §3b-cond item 5 degenerate: a class-conditional theorem must DERIVE a real conclusion, not conclude True. Needs the real downstream claim.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-18 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Verification & Audit Note (2026-11-16 — Owner Ruling `Q-WP3H-1 = 1`)\n\n- Verified on `main` that both `True := trivial` placeholders in `mass-theory/` were already replaced by substantive sorry-free Lean theorems (`0` `sorry`, `0` `: True`):\n  1. `folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean`: de-vacuified in commits `62d3235885` and `a2842b21ac` (`2026-07-12`, plus `6190601130` on `2026-09-04`), proving `calibrated_mass_pos_of_borromeanQuark` (`0 < 4 * Real.pi * h ^ 2 * G * m_e`).\n  2. `folio/quantum-observable-universe/mass-theory/hoefsmit-scattering-pipeline.lean`: de-vacuified in commits `0912f1aa53` (`2026-07-12`) and `709b8cc166` / `3bbc8619fb` (`2026-07-18`), proving `conditional_on_HyperbolicVolumeIndependence` (deriving $\\mathbb{Q}$-linear independence `a = 0 ∧ b = 0` from `a * vol_fig8 + b * vol_borr = 0` under `[HyperbolicVolumeIndependence]`) and `pipeline_functoriality`.\n- Kept at `status: in-progress` per owner rule (no unilateral bean closure; ready for owner review).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
