@@ -339,6 +339,8 @@ export default chapter({
         "augustine-confessions-epigraph",
         "aether-as-observer-colimit",
         "aether-as-observer-colimit-proof",
+        "aether-coend-growth-and-tl-trace",
+        "aether-coend-growth-and-tl-trace-proof",
       ],
     }),
 
