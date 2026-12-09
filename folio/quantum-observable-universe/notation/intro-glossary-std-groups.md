@@ -1,0 +1,1 @@
+Associative composition laws with identity and inverses capture discrete and continuous symmetries from finite permutation groups to Lie groups and group actions on manifolds or module spaces. Quotients by normal subgroups, centralizers, and semidirect products organize stabilizer chains and Galois or covering transformations throughout the text.

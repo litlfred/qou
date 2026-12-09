@@ -1,0 +1,3 @@
+Three-strand braid words project onto the six-dimensional Iwahori--Hecke algebra $H_3(q)$, where the quadratic skein relation collapses arbitrary crossing sequences into a finite Laurent normal form. Recording that normal-form basis alongside the iterated Borromean generator $(\sigma_0\sigma_1^{-1})^k$ isolates the algebraic invariants that persist before any real parameter value is chosen.
+
+Bilinear multiplication tables on basis pairs track how elementary crossings and the three-crossing lepton operator $\sigma_0\sigma_1\sigma_0$ redistribute weight across the identity, single-crossing, Hopf-link, and torus channels.

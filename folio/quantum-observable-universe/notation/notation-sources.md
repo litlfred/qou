@@ -21,7 +21,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Notation for the categorical action | [sec:categorical-action-notation](#sec:categorical-action-notation) | [Quantum Observable Universes](#chap:qou) |
 | Categorical-action notation for $\mathrm{SU}(2)$ | [ex:categorical-action-notation-su2](#ex:categorical-action-notation-su2) | [Quantum Observable Universes](#chap:qou) |
 | Tanaka–Webster inner product notation | [sec:webster-inner-product](#sec:webster-inner-product) | [Models of QOUs](#chap:models-qou) |
-| Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ | [rem:conway-normal-form](#rem:conway-normal-form) | [Surreal and Non-Archimedean Aether Lift and Continuum Boundary](#app:surreals) |
+| Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ | [rem:conway-normal-form](#rem:conway-normal-form) | [Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations](#app:surreals) |
 
 ### Volume II: Braids, Hecke Algebras and the Mass Endomorphism
 

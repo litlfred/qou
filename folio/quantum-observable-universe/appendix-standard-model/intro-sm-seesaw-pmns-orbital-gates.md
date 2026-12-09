@@ -1,0 +1,3 @@
+Identifying the chirality sign with the hypercharge orientation separates topological linking numbers from intrinsic strand weights and fixes the gauge ledger of charged-lepton braid words. In the neutral sector, the $\Lambda^0 K^5$ exterior singlet combines with the radical-free $A_4$ tribimaximal projector on Bring's curve and the skew-Cayley charged-lepton rotation to transfer reactor, solar, and CP phases into the PMNS matrix.
+
+At the same five-strand level, even-subset strand slots distinguish first-generation quark states while $A_5$ representation dimensions govern orbital degeneracy fractures.
