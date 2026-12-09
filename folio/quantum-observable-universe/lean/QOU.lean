@@ -3412,3 +3412,4 @@ import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.StandardModel.ComplexSkewCayleyJarlskog
+import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
