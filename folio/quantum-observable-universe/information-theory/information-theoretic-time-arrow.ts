@@ -15,4 +15,5 @@ export default remark({
     "def:information-theoretic-time",
     "prop:ordering-jet-compatibility",
   ],
+  cites: ["grandis2026", "nikolic2017"],
 });

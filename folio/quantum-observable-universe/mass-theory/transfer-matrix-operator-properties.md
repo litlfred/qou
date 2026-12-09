@@ -164,4 +164,4 @@ $$
 $$
 
 The generators factorize — each affected generator contributes
-independently to the Skein polynomial ratio.
+independently to the Skein polynomial ratio. In the compositional network calculus of Baez and Fong \cite{baez-fong2018}, open passive linear two-ports form a dagger compact category of cospans whose black-box functor lands in Lagrangian Dirichlet--Neumann relations over a field, composing sequential stages by relational Schur elimination of internal boundary variables; here each stage acts over $\mathbb{Z}[q, q^{-1}]$ on the two-dimensional Gröbner--Shirshov normal-form module without division, preserving the noncommutative Hecke generator order across sequential compositions.
