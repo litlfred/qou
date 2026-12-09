@@ -227,7 +227,6 @@ theorem sum_hookEvenPow_addCell {m : ℕ} (hm : 1 ≤ m) (ν : YoungDiagram) (s 
     (∑ x ∈ (addCell ν s hs).cells, (hookLength (addCell ν s hs) x : ℤ) ^ (2 * m)) =
       (∑ x ∈ ν.cells, (hookLength ν x : ℤ) ^ (2 * m)) + 1 + (cellContent s) ^ (2 * m) +
         ∑ x ∈ ν.cells, evenPowSecondDiff m (cellContent x - cellContent s) := by
-  classical
   set r := s.1
   set c := s.2
   have hs_not : s ∉ ν.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
@@ -467,7 +466,6 @@ theorem two_mul_sum_hookEvenPow_eq_content_kernel {m : ℕ} (hm : 1 ≤ m) (ν :
             evenPowSecondDiff m (cellContent x - cellContent y))
     (fun μ h0 => by simp [h0])
     (fun μ s hs ih => ?_) ν
-  classical
   have hs_not : s ∉ μ.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
   have hstep_hook := sum_hookEvenPow_addCell hm μ s hs
   have hcells : (addCell μ s hs).cells = insert s μ.cells := rfl

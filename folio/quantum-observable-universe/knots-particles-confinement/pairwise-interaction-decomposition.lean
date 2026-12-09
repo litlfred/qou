@@ -156,7 +156,6 @@ def allPairs (n : ℕ) : Finset (Fin n × Fin n) :=
 
 /-- There are exactly `C(n,2)` strand pairs. -/
 theorem card_allPairs (n : ℕ) : (allPairs n).card = n.choose 2 := by
-  classical
   have h1 : (allPairs n).card = ∑ b : Fin n, (b : ℕ) := by
     rw [allPairs, Finset.card_filter, Fintype.sum_prod_type, Finset.sum_comm]
     refine Finset.sum_congr rfl fun b _ => ?_
