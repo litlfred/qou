@@ -728,12 +728,13 @@ def main() -> int:
 
     def octupole_binding_zn(zi: int, ni: int) -> tuple[mp.mpf, mp.mpf]:
         """Return `(B_oct >= 0, V_oct >= 0)` from the smooth 2x2 parity-projected lower root
-        `E_gs = (Delta E_3 - sqrt(Delta E_3^2 + 4 V_oct^2)) / 2 <= 0`, `B_oct = -E_gs`."""
+        `E_gs = (Delta E_3 - sqrt(Delta E_3^2 + 4 V_oct^2)) / 2 <= 0`, `B_oct = -E_gs`,
+        with surface-to-volume multipole scaling `A^{-1/3}`."""
         gp = g_oct_tbl[zi] if zi < len(g_oct_tbl) else zero
         gn = g_oct_tbl[ni] if ni < len(g_oct_tbl) else zero
         if gp == zero or gn == zero:
             return zero, zero
-        v_oct = v3_scale_mev * gp * gn
+        v_oct = (v3_scale_mev / mp.cbrt(mp.mpf(zi + ni))) * gp * gn
         b_oct = half * (mp.sqrt((delta_e3_mev ** 2) + four * (v_oct ** 2)) - delta_e3_mev)
         return b_oct, v_oct
 
@@ -1045,46 +1046,46 @@ def main() -> int:
         ("238U", 92, 146, mp.mpf("1.409993568e17")),
     ]
 
-    # Pre-registered 8-arm specification:
-    # (arm_name, core_mode, coul_alpha, vir_sign_mode, use_oct_y30, use_hex_y40, qbeta_gm_mode, use_jm4_splice)
+    # Pre-registered 8-arm specification (`v1.1` coordinate-normalized, `selected = "none"`):
+    # (arm_name, core_mode, coul_alpha, vir_sign_mode, sh_mode_b, use_oct_y30, use_hex_y40, qbeta_gm_mode, use_jm4_splice)
     arm_specs = [
-        ("arm_0_w7a5_shared_a_baseline", "tfcg", "dn", "trap_minus_y20", False, False, "unattenuated", False),
-        ("arm_1_shared_a4_peel_virial_y20_skew4", "tfcg", "dn", "virial_plus_half", False, False, "unattenuated", False),
-        ("arm_2_shared_a4_fcc_droplet_skew4_peel", "fcc_star", "dn", "virial_plus_half", False, False, "unattenuated", False),
-        ("arm_3_shared_a4_plus_octupole_y30_parity_doublet", "fcc_star", "dn", "virial_plus_half", True, False, "unattenuated", False),
-        ("arm_4_shared_a4_octupole_y30_hexadecapole_y40", "fcc_star", "dn", "virial_plus_half", True, True, "unattenuated", False),
-        ("arm_5_shared_a4_y1_coulomb_octupole_hexadecapole", "fcc_star", "y1", "virial_plus_half", True, True, "unattenuated", False),
-        ("arm_6_gm_spin_projected_jj_nilsson_qbeta", "fcc_star", "dn", "virial_plus_half", True, True, "orb_omega_full", False),
-        ("arm_7_gm_centroid_triplet_nordheim_jm4_spliced", "fcc_star", "dn", "virial_plus_half", True, True, "centroid_nordheim", True),
+        ("arm_0_w7a5_shared_a_baseline", "tfcg", "dn", "trap_minus_y20", "skew4_1h", False, False, "unattenuated", False),
+        ("arm_1_shared_a4_peel_virial_y20_tfcg", "tfcg", "dn", "virial_plus_y20_half", "skew4_1h", False, False, "unattenuated", False),
+        ("arm_2_shared_a4_fcc_droplet_sym_peel", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", False, False, "unattenuated", False),
+        ("arm_3_shared_a4_plus_octupole_y30_parity_doublet", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, False, "unattenuated", False),
+        ("arm_4_shared_a4_octupole_y30_hexadecapole_y40", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, True, "unattenuated", False),
+        ("arm_5_shared_a4_y1_coulomb_octupole_hexadecapole", "fcc_star", "y1", "virial_plus_y20_half", "sym_1h", True, True, "unattenuated", False),
+        ("arm_6_gm_subcentroid_spin_attenuation_control", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, True, "subcentroid_omega", False),
+        ("arm_7_gm_centroid_plus_triplet_spin_projected", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, True, "centroid_plus_triplet", False),
     ]
 
-    def shell_2harm_value(zi: int, ni: int, th_tot_sq: mp.mpf, sh_mode: str) -> mp.mpf:
+    def shell_2harm_value(zi: int, ni: int, th2_sq_v: mp.mpf, sh_mode: str) -> mp.mpf:
         if zi >= 215 or ni >= 215:
             return zero
         if sh_mode == "sym_1h":
-            return (sh_tbl_sym[zi] + sh_tbl_sym[ni]) * mp.exp(-th_tot_sq)
+            return (sh_tbl_sym[zi] + sh_tbl_sym[ni]) * mp.exp(-th2_sq_v)
         if sh_mode == "skew4_2h":
             par_v = sh_tbl_sym[zi] + sh_tbl_sym[ni]
             sk_v = (sh_tbl_skew4[zi] - sh_tbl_sym[zi]) + (sh_tbl_skew4[ni] - sh_tbl_sym[ni])
-            return par_v * mp.exp(-th_tot_sq) + sk_v * mp.exp(-four * th_tot_sq)
-        return (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th_tot_sq)
+            return par_v * mp.exp(-th2_sq_v) + sk_v * mp.exp(-four * th2_sq_v)
+        return (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq_v)
 
     def gm_odd_odd_shift(
-        z_odd: int, n_odd: int, am: mp.mpf, th_tot_sq: mp.mpf, gm_mode: str
+        z_odd: int, n_odd: int, am: mp.mpf, th2_sq_v: mp.mpf, gm_mode: str
     ) -> mp.mpf:
         base_6 = (six * w_tet) / am
         if gm_mode == "unattenuated":
             return base_6
         _lp, al_p, _omp, s_orb_p, s_avg_p = valence_subshell_spin_info(z_odd)
         _ln, al_n, _omn, s_orb_n, s_avg_n = valence_subshell_spin_info(n_odd)
-        if gm_mode == "orb_omega_full":
-            sig_p = (s_orb_p + th_tot_sq) / (one + th_tot_sq)
-            sig_n = (s_orb_n + th_tot_sq) / (one + th_tot_sq)
+        if gm_mode == "subcentroid_omega":
+            sig_p = (s_orb_p + th2_sq_v) / (one + th2_sq_v)
+            sig_n = (s_orb_n + th2_sq_v) / (one + th2_sq_v)
             return sig_p * sig_n * base_6
-        sig_p = (s_avg_p + th_tot_sq) / (one + th_tot_sq)
-        sig_n = (s_avg_n + th_tot_sq) / (one + th_tot_sq)
-        eta_nord = one if (al_p != al_n) else ((one + two * th_tot_sq) / (two * (one + th_tot_sq)))
-        return ((three * w_tet) / am) * (one + eta_nord * sig_p * sig_n)
+        sig_p = (s_avg_p + th2_sq_v) / (one + th2_sq_v)
+        sig_n = (s_avg_n + th2_sq_v) / (one + th2_sq_v)
+        eta_nord = one if (al_p != al_n) else ((one + two * th2_sq_v) / (two * (one + th2_sq_v)))
+        return base_6 * (one + eta_nord * sig_p * sig_n)
 
     def eval_isobaric_qbeta_step(
         za: int,
@@ -1114,18 +1115,8 @@ def main() -> int:
             db2 = b2_f - b2_i
             th2_mid = (b2_mid / (c_theta2_ms * ua)) ** 2
 
-            if use_hex_y40:
-                b4_mid = (b4_i + b4_f) / two
-                db4 = b4_f - b4_i
-                th4_mid = (b4_mid / (c_theta4_ms * ua)) ** 2
-                th_tot_mid = th2_mid + th4_mid
-            else:
-                b4_mid = zero
-                db4 = zero
-                th_tot_mid = th2_mid
-
-            sh_mid_i = shell_2harm_value(za, na, th_tot_mid, "sym_1h")
-            sh_mid_f = shell_2harm_value(za + 1, na - 1, th_tot_mid, "sym_1h")
+            sh_mid_i = shell_2harm_value(za, na, th2_mid, "sym_1h")
+            sh_mid_f = shell_2harm_value(za + 1, na - 1, th2_mid, "sym_1h")
             c2_bw_i = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_i)
             c2_bw_f = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_f)
             d_sh_hf = (
@@ -1134,6 +1125,8 @@ def main() -> int:
                 + (y20_norm / four) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
             )
             if use_hex_y40:
+                b4_mid = (b4_i + b4_f) / two
+                db4 = b4_f - b4_i
                 c4_bw_i = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_i)
                 c4_bw_f = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_f)
                 d_sh_hf += (
@@ -1144,11 +1137,11 @@ def main() -> int:
             th_ln = min(one, th2_mid)
             pu_mid = ((seven - th_ln) / two) * w_tet / mp.sqrt(am)
             if (za % 2 == 1) and (na % 2 == 1):
-                dnp_par = gm_odd_odd_shift(za, na, am, th_tot_mid, gm_mode)
+                dnp_par = gm_odd_odd_shift(za, na, am, th2_mid, gm_mode)
             else:
                 dnp_par = zero
             if ((za + 1) % 2 == 1) and ((na - 1) % 2 == 1):
-                dnp_dau = gm_odd_odd_shift(za + 1, na - 1, am, th_tot_mid, gm_mode)
+                dnp_dau = gm_odd_odd_shift(za + 1, na - 1, am, th2_mid, gm_mode)
             else:
                 dnp_dau = zero
 
@@ -1167,6 +1160,7 @@ def main() -> int:
         core_mode,
         coul_alpha,
         vir_sign_mode,
+        sh_mode_b,
         use_oct_y30,
         use_hex_y40,
         qbeta_gm_mode,
@@ -1203,27 +1197,25 @@ def main() -> int:
                 s_az, s_sym_fcc = fcc_strong_cache[(zi, ni)]
                 e_sym_val = (s_az - s_sym_fcc) - (a_kin_fcc / (one + kappa_ss * ua)) * (cas_vir / am)
 
-            b2_eff, th2_sq, b4_eff, th4_sq = beta2_beta4_eff(zi, ni, b2_map_use, b4_map_use)
-            th_tot_sq = (th2_sq + th4_sq) if use_hex_y40 else th2_sq
+            b2_eff, th2_sq, b4_eff, _th4_sq = beta2_beta4_eff(zi, ni, b2_map_use, b4_map_use)
 
             pu = (three * w_tet) / mp.sqrt(am)
             if (zi % 2 == 1) and (ni % 2 == 1):
-                dnp_v = gm_odd_odd_shift(zi, ni, am, th_tot_sq, qbeta_gm_mode)
+                dnp_v = gm_odd_odd_shift(zi, ni, am, th2_sq, qbeta_gm_mode)
             else:
                 dnp_v = zero
             dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
 
-            sh_mode_b = "skew4_1h" if is_base else "skew4_2h"
-            sh_d = shell_2harm_value(zi, ni, th_tot_sq, sh_mode_b)
+            sh_d = shell_2harm_value(zi, ni, th2_sq, sh_mode_b)
 
             c2_bw = max(zero, (two / five) * a_surf_use * (am ** (two / three)) - (one / five) * ec_val)
             if vir_sign_mode == "trap_minus_y20":
                 db_def = -y20_norm * c2_bw * (b2_eff ** 2)
             else:
-                db_def = half * c2_bw * (b2_eff ** 2)
+                db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
                 if use_hex_y40:
                     c4_bw = max(zero, a_surf_use * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
-                    db_def += half * c4_bw * (b4_eff ** 2)
+                    db_def += (y40_norm / two) * c4_bw * (b4_eff ** 2)
 
             b_oct_v = octupole_binding_zn(zi, ni)[0] if use_oct_y30 else zero
             res_part = -a_surf_use * (am ** (two / three)) + e_sym_val + sh_d + db_def + b_oct_v + dpair - ec_val
@@ -1527,8 +1519,8 @@ def main() -> int:
             q_3d_arm6_gs = q_n_cott - delta_ec_3he_watson + delta_b_elec_tfs_mev(1)
             q_3d_arm7_gs = q_3d_arm6_gs
         else:
-            q_3d_arm6_gs = eval_isobaric_qbeta_step(zp, np_, "orb_omega_full", True, True)
-            q_3d_arm7_gs = eval_isobaric_qbeta_step(zp, np_, "centroid_nordheim", True, True)
+            q_3d_arm6_gs = eval_isobaric_qbeta_step(zp, np_, "subcentroid_omega", True, False)
+            q_3d_arm7_gs = eval_isobaric_qbeta_step(zp, np_, "centroid_plus_triplet", True, False)
 
         if q_3d_arm7_gs > zero:
             exo_3d_6 += 1
@@ -1659,8 +1651,8 @@ def main() -> int:
     a0 = arms_out["arm_0_w7a5_shared_a_baseline"]
     a3 = arms_out["arm_3_shared_a4_plus_octupole_y30_parity_doublet"]
     a4 = arms_out["arm_4_shared_a4_octupole_y30_hexadecapole_y40"]
-    a6 = arms_out["arm_6_gm_spin_projected_jj_nilsson_qbeta"]
-    a7 = arms_out["arm_7_gm_centroid_triplet_nordheim_jm4_spliced"]
+    a6 = arms_out["arm_6_gm_subcentroid_spin_attenuation_control"]
+    a7 = arms_out["arm_7_gm_centroid_plus_triplet_spin_projected"]
 
     wb.add_assertion(
         "stage_t2_shared_a4_peel_octupole_p4_and_lande_gm_identities_exact",
@@ -1696,21 +1688,21 @@ def main() -> int:
         else 0,
         1,
         0,
-        source="Shared-(A-4) discrete peel + virial stabilization + 2x2 parity-projected Y30 octupole + polar-FCC Y40 hexadecapole",
+        source="Shared-(A-4) discrete peel + Y20/Y40 spherical-harmonic virial stabilization + 2x2 parity-projected Y30 octupole",
     )
     wb.add_assertion(
-        "gm_spin_projection_narrows_ee_oo_asymmetry_and_upgrades_table_34a_3d_benchmarks",
+        "gm_centroid_plus_triplet_narrows_ee_oo_asymmetry_and_upgrades_table_34a_3d_benchmarks",
         1
         if (
-            min(abs(a6["_raw_qb_ee_gap_pct"]), abs(a7["_raw_qb_ee_gap_pct"]))
-            < abs(a0["_raw_qb_ee_gap_pct"])
+            abs(a7["_raw_qb_ee_gap_pct"]) < abs(a0["_raw_qb_ee_gap_pct"])
+            and a7["_raw_qb_med"] < a0["_raw_qb_med"]
             and exo_3d_6 == 6
             and _median(rels_3d_arm7_gs) < _median(rels_1d_gs)
         )
         else 0,
         1,
         0,
-        source="Lande Clebsch-Gordan & Nordheim spin-projected Gallagher-Moszkowski odd-odd pairing + 3D Table-3.4a Behrens-Buhring evaluation",
+        source="Lande Clebsch-Gordan & Nordheim centroid+triplet spin-projected Gallagher-Moszkowski odd-odd pairing + 3D Table-3.4a Behrens-Buhring evaluation",
     )
 
     out_path = wb.save()
