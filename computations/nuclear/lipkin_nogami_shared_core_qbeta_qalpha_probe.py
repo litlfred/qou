@@ -386,93 +386,113 @@ def main() -> int:
 
     # Precompute dimensionless spherical centroids & trace-zero Nilsson quadrupole splittings for all 98 Kramers doublets:
     unit_doublets_98: list[tuple[mp.mpf, mp.mpf, int, int]] = []
+    subshell_bounds_30: list[tuple[int, int, int]] = []
     cum_occ = 0
+    rad_y20_pref = mp.sqrt(five / (four * mp.pi))
     for s_sub in CHAMBER_ORDERED_SUBSHELLS_30:
-        _n_osc, l_orb, aligned = s_sub
+        n_osc, l_orb, aligned = s_sub
         deg = 2 if l_orb == 0 else (2 * l_orb + 2 if aligned else 2 * l_orb)
         om_k = deg // 2
         e0_unit = half * twice_nilsson_centroid(one, c_kenyon_unit, d_nilsson_unit, s_sub)
         sh_floor = magic_floor(cum_occ)
+        subshell_bounds_30.append((cum_occ, cum_occ + deg, om_k))
         for r_idx in range(om_k):
             if om_k <= 1:
                 q_split_unit = zero
             else:
                 num_q = mp.mpf(3 * ((2 * r_idx + 1) ** 2) - 4 * (om_k ** 2))
                 den_q = mp.mpf(4 * (om_k ** 2) - 1)
-                q_split_unit = (one / three) * (num_q / den_q)
+                q_split_unit = (mp.mpf(n_osc) + three / two) * rad_y20_pref * (num_q / den_q)
             unit_doublets_98.append((e0_unit, q_split_unit, om_k, sh_floor))
         cum_occ += deg
 
-    def subshell_fermi_omega(m_even: int) -> int:
-        if m_even <= 2:
-            return 1
-        idx_d = min(max(0, (m_even // 2) - 1), len(unit_doublets_98) - 1)
-        return unit_doublets_98[idx_d][2]
+    def subshell_fermi_info(m_val: int) -> tuple[int, int, int]:
+        for lo_c, hi_c, om_c in subshell_bounds_30:
+            if lo_c < m_val <= hi_c:
+                return lo_c, hi_c, om_c
+        return 0, 2, 1
 
-    def solve_lipkin_nogami_even(
-        m_even: int, a_val: int, beta2_val: mp.mpf
-    ) -> dict[str, mp.mpf]:
-        """Deterministic fixed-iteration algebraic Lipkin-Nogami solver (`0` rootfinder tokens)
-        on the symmetric `2 * M_w` (`M_w = 10`) Kramers window around `j_F = m_even // 2`."""
-        am = mp.mpf(a_val)
-        delta_bar = (three * w_tet) / mp.sqrt(am)
-        if m_even <= 2 or m_even >= 192:
-            return {
-                "delta_ln": delta_bar,
-                "lam2": zero,
-                "var_total": zero,
-                "var_intra": zero,
-                "g_pair": zero,
-                "e_corr_ln": zero,
-            }
+    # Precompute Strutinsky-smoothed spherical Lipkin-Nogami table on the `(1, C_K(q_0), 11/500)`
+    # Mayer-Jensen spectrum (`10` deterministic Picard updates + `24` dyadic + `4` tangent steps,
+    # `0` non-exact rootfinder tokens):
+    a_ref_ln = mp.mpf(150)
+    hw_ref_ln = hw_bm_pref * (a_ref_ln ** (-one / three))
+    delta_bar_ref = (three * w_tet) / mp.sqrt(a_ref_ln)
+    lvls_sph_98 = sorted(
+        [(e0_u * hw_ref_ln, sh_fl, idx_orig) for idx_orig, (e0_u, _qs_u, _om_s, sh_fl) in enumerate(unit_doublets_98)],
+        key=lambda t_v: (t_v[0], t_v[2]),
+    )
+    eps_sph_all = [t_v[0] for t_v in lvls_sph_98]
+    sqrt_pi_hw = mp.sqrt(mp.pi) * hw_ref_ln
+    tol_den_ln = mp.mpf(10) ** (-65)
+    delta_floor_ref = delta_bar_ref * (mp.mpf(10) ** (-6))
 
-        hw_a = hw_bm_pref * (am ** (-one / three))
-        all_lvls = [
-            ((e0_u + beta2_val * qs_u) * hw_a, sh_fl, idx_orig)
-            for idx_orig, (e0_u, qs_u, _om_s, sh_fl) in enumerate(unit_doublets_98)
-        ]
-        all_lvls.sort(key=lambda t_v: (t_v[0], t_v[2]))
-
+    ln_unit_even_tbl: dict[int, dict[str, mp.mpf]] = {}
+    for m_even in range(4, 192, 2):
         jf = m_even // 2
         mw = 10
         lo_idx = max(0, jf - mw)
-        hi_idx = min(len(all_lvls), jf + mw)
-        win_lvls = all_lvls[lo_idx:hi_idx]
+        hi_idx = min(len(lvls_sph_98), jf + mw)
+        win_lvls = lvls_sph_98[lo_idx:hi_idx]
         n_occ_win = jf - lo_idx
-        n_target = mp.mpf(2 * n_occ_win)
         k_win = len(win_lvls)
-        if n_occ_win <= 0 or n_occ_win >= k_win:
-            return {
-                "delta_ln": delta_bar,
-                "lam2": zero,
-                "var_total": zero,
-                "var_intra": zero,
-                "g_pair": zero,
-                "e_corr_ln": zero,
-            }
-
+        n_target = mp.mpf(2 * n_occ_win)
         eps_w = [t_v[0] for t_v in win_lvls]
-        d_mean = (eps_w[-1] - eps_w[0]) / mp.mpf(max(1, k_win - 1))
+        ef_mid = half * (eps_w[n_occ_win - 1] + eps_w[n_occ_win])
+
+        # Strutinsky Gaussian-smoothed Kramers level density g_tilde(ef_mid) at width gamma = hw_0^BM:
+        g_tilde = mp.fsum(mp.exp(-(((e_v - ef_mid) / hw_ref_ln) ** 2)) for e_v in eps_sph_all) / sqrt_pi_hw
+        d_tilde = one / g_tilde
         inv_g = mp.fsum(
-            one / mp.sqrt((((mp.mpf(m_i) - half) * d_mean) ** 2) + (delta_bar ** 2))
+            one / mp.sqrt((((mp.mpf(m_i) - half) * d_tilde) ** 2) + (delta_bar_ref ** 2))
             for m_i in range(1, mw + 1)
         )
-        g_pair = one / inv_g
+        g_pair_ref = one / inv_g
 
-        delta_cur = delta_bar
-        lam2_cur = g_pair / mp.mpf(8)
-        v2_vec = [one if idx_w < n_occ_win else zero for idx_w in range(k_win)]
-        lam1_cur = half * (eps_w[n_occ_win - 1] + eps_w[n_occ_win])
+        # Uniform Strutinsky ladder LN reference gap at spacing d_tilde:
+        eps_unif = [(mp.mpf(i_w - n_occ_win) + half) * d_tilde for i_w in range(k_win)]
+        dc_u = delta_bar_ref
+        l2_u = g_pair_ref / eight
+        v2_u = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
+        for _ in range(8):
+            te_u = [eps_unif[i_w] + four * l2_u * v2_u[i_w] for i_w in range(k_win)]
+            l1_u = half * (te_u[n_occ_win - 1] + te_u[n_occ_win])
+            s1_u = s2_u = s3_u = s4_u = uvs_u = zero
+            d2_u = dc_u ** 2
+            for i_w, x_u in enumerate(te_u):
+                de_u = x_u - l1_u
+                ek_u = mp.sqrt((de_u ** 2) + d2_u)
+                vk2_u = half * (one - de_u / ek_u)
+                uk2_u = half * (one + de_u / ek_u)
+                uvk_u = dc_u / (two * ek_u)
+                v2_u[i_w] = vk2_u
+                u2v2_u = uk2_u * vk2_u
+                uvs_u += uvk_u
+                s2_u += u2v2_u
+                s4_u += u2v2_u * u2v2_u
+                s1_u += uk2_u * uvk_u
+                s3_u += vk2_u * uvk_u
+            den_u = (s2_u ** 2) - s4_u
+            if den_u > tol_den_ln:
+                l2_un = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_u * s3_u - s4_u) / den_u))
+            else:
+                l2_un = zero
+            l2_u = half * (l2_u + l2_un)
+            dc_u = half * (dc_u + g_pair_ref * uvs_u)
+        deff_unif = dc_u + two * l2_u
 
-        tol_den = mp.mpf(10) ** (-65)
-        delta_floor = delta_bar * (mp.mpf(10) ** (-6))
-
+        # Actual discrete Mayer-Jensen Kramers spectrum LN solution:
+        delta_cur = delta_bar_ref
+        lam2_cur = g_pair_ref / eight
+        v2_vec = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
+        lam1_cur = ef_mid
+        s2_m = zero
         for step_outer in range(10):
             teps = [eps_w[i_w] + four * lam2_cur * v2_vec[i_w] for i_w in range(k_win)]
-            lo_mu = teps[0] - mp.mpf(40) * delta_bar - ten
-            hi_mu = teps[-1] + mp.mpf(40) * delta_bar + ten
             if step_outer == 0:
-                for _ in range(26):
+                lo_mu = teps[0] - mp.mpf(30) * delta_bar_ref
+                hi_mu = teps[-1] + mp.mpf(30) * delta_bar_ref
+                for _ in range(24):
                     mid_mu = half * (lo_mu + hi_mu)
                     n_sum = mp.fsum(
                         one - (te - mid_mu) / mp.sqrt(((te - mid_mu) ** 2) + (delta_cur ** 2))
@@ -483,30 +503,20 @@ def main() -> int:
                     else:
                         hi_mu = mid_mu
                 lam1_cur = half * (lo_mu + hi_mu)
-
             for _ in range(4):
                 n_sum = zero
                 dn_dmu = zero
                 d2 = delta_cur ** 2
                 for te in teps:
-                     d_e = te - lam1_cur
-                     ek = mp.sqrt((d_e ** 2) + d2)
-                     n_sum += one - d_e / ek
-                     dn_dmu += d2 / (ek ** 3)
-                if dn_dmu > tol_den:
-                    step_mu = (n_target - n_sum) / dn_dmu
-                    max_step = four * delta_bar + two
-                    if step_mu > max_step:
-                        step_mu = max_step
-                    elif step_mu < -max_step:
-                        step_mu = -max_step
+                    d_e = te - lam1_cur
+                    ek = mp.sqrt((d_e ** 2) + d2)
+                    n_sum += one - d_e / ek
+                    dn_dmu += d2 / (ek ** 3)
+                if dn_dmu > tol_den_ln:
+                    step_mu = max(-four * delta_bar_ref, min(four * delta_bar_ref, (n_target - n_sum) / dn_dmu))
                     lam1_cur += step_mu
 
-            s1_m = zero
-            s2_m = zero
-            s3_m = zero
-            s4_m = zero
-            uv_sum = zero
+            s1_m = s2_m = s3_m = s4_m = uv_sum = zero
             d2 = delta_cur ** 2
             for i_w, te in enumerate(teps):
                 d_e = te - lam1_cur
@@ -523,63 +533,55 @@ def main() -> int:
                 s3_m += v2_k * uv_k
 
             den_ln = (s2_m ** 2) - s4_m
-            if den_ln > tol_den:
-                lam2_new = (g_pair / four) * (s1_m * s3_m - s4_m) / den_ln
-                if lam2_new < zero:
-                    lam2_new = zero
-                elif lam2_new > (g_pair / four):
-                    lam2_new = g_pair / four
+            if den_ln > tol_den_ln:
+                lam2_new = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_m * s3_m - s4_m) / den_ln))
             else:
                 lam2_new = zero
-
-            delta_new = g_pair * uv_sum
-            if delta_new < delta_floor:
-                delta_new = delta_floor
+            delta_new = max(delta_floor_ref, g_pair_ref * uv_sum)
             delta_cur = half * (delta_cur + delta_new)
             lam2_cur = half * (lam2_cur + lam2_new)
 
-        # Compute Hartree-Fock reference energy & LN pairing correlation gain > 0:
         e_hf_win = mp.fsum(two * eps_w[i_w] for i_w in range(n_occ_win))
         e_bcs_win = mp.fsum(two * eps_w[i_w] * v2_vec[i_w] for i_w in range(k_win)) - (
-            (delta_cur ** 2) / g_pair
+            (delta_cur ** 2) / g_pair_ref
         )
         var_tot = four * s2_m
         e_ln_win = e_bcs_win - lam2_cur * var_tot
         e_corr_gain = max(zero, e_hf_win - e_ln_win)
 
-        # Intra-shell LN pair variance inside the open shell `(M_floor, M_next]`:
         m_fl = magic_floor(m_even)
         if m_even in CLOSURES:
             var_intra = zero
+            nu_hat = zero
         else:
             m_nx = next(c_m for c_m in CLOSURES if c_m > m_fl)
-            s2_intra = zero
-            for i_w, (_ep_v, _sh_f, idx_orig) in enumerate(win_lvls):
-                occ_num = 2 * (idx_orig + 1)
-                if m_fl < occ_num <= m_nx:
-                    v2_k = v2_vec[i_w]
-                    s2_intra += v2_k * (one - v2_k)
+            om_sh = mp.mpf((m_nx - m_fl) // 2)
+            s2_intra = mp.fsum(
+                v2_vec[i_w] * (one - v2_vec[i_w])
+                for i_w, (_ep_v, _sh_f, idx_orig) in enumerate(win_lvls)
+                if m_fl < 2 * (idx_orig + 1) <= m_nx
+            )
             var_intra = four * s2_intra
+            nu_hat = min(one, var_intra / om_sh)
 
-        # Canonical Lipkin-Nogami effective pairing gap `Delta_tau + 2 * lam2_tau`:
-        delta_eff_ln = delta_cur + two * lam2_cur
-        return {
-            "delta_ln": delta_eff_ln,
-            "lam2": lam2_cur,
+        deff_ln = delta_cur + two * lam2_cur
+        q_ln_ratio = min(mp.mpf(23) / mp.mpf(20), deff_ln / deff_unif)
+        ln_unit_even_tbl[m_even] = {
+            "q_ln": q_ln_ratio,
+            "nu_hat": nu_hat,
+            "lam2_ratio": lam2_cur / delta_bar_ref,
+            "g_ratio": g_pair_ref / delta_bar_ref,
+            "e_corr_ratio": e_corr_gain / delta_bar_ref,
             "var_total": var_tot,
             "var_intra": var_intra,
-            "g_pair": g_pair,
-            "e_corr_ln": e_corr_gain,
         }
 
-    # Precompute spherical LN table `(m_even, A_ref)` for rapid core-openness & pairing lookup,
-    # plus exact per-(m_tau, A_val) cache:
-    ln_sph_cache: dict[tuple[int, int], dict[str, mp.mpf]] = {}
-
     def get_ln_sph(m_val: int, a_val: int) -> dict[str, mp.mpf]:
+        db = (three * w_tet) / mp.sqrt(mp.mpf(max(2, a_val)))
         if m_val <= 2:
-            db = (three * w_tet) / mp.sqrt(mp.mpf(max(2, a_val)))
             return {
+                "q_ln": one,
+                "nu_hat": zero,
                 "delta_ln": db,
                 "lam2": zero,
                 "var_total": zero,
@@ -587,18 +589,22 @@ def main() -> int:
                 "g_pair": zero,
                 "e_corr_ln": zero,
             }
-        if m_val % 2 == 0:
-            key = (m_val, a_val)
-            res = ln_sph_cache.get(key)
-            if res is None:
-                res = solve_lipkin_nogami_even(m_val, a_val, zero)
-                ln_sph_cache[key] = res
-            return res
-        r_lo = get_ln_sph(m_val - 1, a_val)
-        r_hi = get_ln_sph(m_val + 1, a_val)
+        m_clamped = min(m_val, 190)
+        if m_clamped % 2 == 0:
+            u_d = ln_unit_even_tbl[m_clamped]
+        else:
+            u_lo = ln_unit_even_tbl[m_clamped - 1]
+            u_hi = ln_unit_even_tbl[min(190, m_clamped + 1)]
+            u_d = {k_f: half * (u_lo[k_f] + u_hi[k_f]) for k_f in u_lo}
         return {
-            k_f: half * (r_lo[k_f] + r_hi[k_f])
-            for k_f in ("delta_ln", "lam2", "var_total", "var_intra", "g_pair", "e_corr_ln")
+            "q_ln": u_d["q_ln"],
+            "nu_hat": u_d["nu_hat"],
+            "delta_ln": db * u_d["q_ln"],
+            "lam2": db * u_d["lam2_ratio"],
+            "var_total": u_d["var_total"],
+            "var_intra": u_d["var_intra"],
+            "g_pair": db * u_d["g_ratio"],
+            "e_corr_ln": db * u_d["e_corr_ratio"],
         }
 
     # ── 4. Precompute Light Simplicial Regimes (`A = 2..16`) & Bulk TFCG (`A = 2..270`) ──
@@ -886,17 +892,26 @@ def main() -> int:
         return c_a, four * fp * (one - fp) * four * fn * (one - fn) * mp.mpf(dv_max)
 
     def dv_cont_lipkin_nogami_additive(zi: int, ni: int) -> tuple[int, mp.mpf]:
-        """Additive Lipkin-Nogami intra-shell pair-number variance openness
-        `Var_intra^LN(Z) + Var_intra^LN(N)` (`= 0` at doubly-magic closures, non-zero on
-        neutron-open semi-magic `Pt/Hg/Pb/Po` isotopes `180 <= A < 210`)."""
+        """Lipkin-Nogami normalized pair-variance core-polarization openness
+        `eta_def^LN = u_p u_n + 1/4 [(1 - u_p) nu_hat_n^3 + (1 - u_n) nu_hat_p^3]` (`= 0` at
+        doubly-magic closures, preserving spherical `208Pb` and `210,212Po` while polarizing
+        mid-shell neutron-open `Pt/Hg/Pb/Po` isotopes in `180 <= A < 210`)."""
         zf, nf = magic_floor(zi), magic_floor(ni)
         c_a = zf + nf
-        if zi == zf and ni == nf:
+        if (zi == zf and ni == nf) or zi >= 258 or ni >= 258:
             return c_a, zero
+        z_next = next(c_m for c_m in CLOSURES if c_m > zf)
+        n_next = next(c_m for c_m in CLOSURES if c_m > nf)
+        dv_max = mp.mpf(((z_next - zf) + (n_next - nf)) // 2)
+        fp = zero if zi == zf else mp.mpf(zi - zf) / mp.mpf(z_next - zf)
+        fn = zero if ni == nf else mp.mpf(ni - nf) / mp.mpf(n_next - nf)
+        up = four * fp * (one - fp)
+        un = four * fn * (one - fn)
         ai = zi + ni
-        vp_intra = zero if zi == zf else get_ln_sph(zi, ai)["var_intra"]
-        vn_intra = zero if ni == nf else get_ln_sph(ni, ai)["var_intra"]
-        return c_a, vp_intra + vn_intra
+        nup = zero if zi == zf else get_ln_sph(zi, ai)["nu_hat"]
+        nun = zero if ni == nf else get_ln_sph(ni, ai)["nu_hat"]
+        eta_ln = up * un + quarter * ((one - up) * (nun ** 3) + (one - un) * (nup ** 3))
+        return c_a, eta_ln * dv_max
 
     c_theta2_ms = mp.sqrt(four * mp.pi / five)
     c_theta4_ms = mp.sqrt(four * mp.pi / nine)
@@ -923,24 +938,39 @@ def main() -> int:
         sigma_pn = (s_signed_p * s_signed_n + th2_sq_v) / (one + th2_sq_v)
         return base_6 * (one + (one / three) * sigma_pn)
 
-    def pauli_exterior_pair_core_blocking_mev(zi: int, ni: int, th2_sq_v: mp.mpf) -> mp.mpf:
-        """Zero-fit Pauli particle-core exchange blocking `G_tau * Omega_{F,tau} * exp(-theta_2^2) / (1 + n_other)`
-        for an exterior seniority-zero valence pair `m_tau - M_{c,tau} == 2` seated directly above a
-        heavy magic core `M_{c,tau} in {50, 82, 126}` (`0` at doubly-magic `208Pb`)."""
+    def pauli_4n_core_and_seniority_blocking_mev(zi: int, ni: int, th2_sq_v: mp.mpf) -> mp.mpf:
+        """Zero-fit Pauli four-nucleon particle-core & seniority-zero open-shell pair blocking:
+        (1) Half-Fock exterior pair-core exchange blocking `1/2 * G_tau * Omega_{F,tau} * exp(-theta_2^2) / (1 + n_other)`
+            for a single exterior seniority-zero valence pair `m_tau - M_{c,tau} == 2` above heavy magic closures
+            `M_{c,tau} in {50, 82, 126}` (`= 0` at doubly-magic `208Pb`);
+        (2) Particle-hole symmetric Racah multi-pair blocking `1/2 * G_tau * n_eff * (n_eff - 1) * (Omega_{F,tau} / Omega_sh) * exp(-4 * theta_2^2)`
+            with `n_eff = min(n_val, Omega_sh - n_val)` (`= 0` at `n_eff <= 1`, preserving `204Hg`, `206Pb`, `208Pb`,
+            `210Po`, and `212Po`, lifting open-shell `150 <= A < 210` emitters, and dissolving under Nilsson
+            quadrupole subshell splitting in deformed actinides)."""
         ai = zi + ni
         zf, nf = magic_floor(zi), magic_floor(ni)
         blk = zero
-        damp = mp.exp(-th2_sq_v)
+        damp1 = mp.exp(-th2_sq_v)
+        damp4 = mp.exp(-four * th2_sq_v)
+        gp_v = get_ln_sph(zi, ai)["g_pair"]
+        gn_v = get_ln_sph(ni, ai)["g_pair"]
         if zf in (50, 82, 126) and (zi - zf) == 2:
-            gp_v = get_ln_sph(zi, ai)["g_pair"]
-            om_p = mp.mpf(subshell_fermi_omega(zi))
+            _lo_p, _hi_p, om_p = subshell_fermi_info(zi)
             n_oth = mp.mpf(nearest_magic_distance(ni))
-            blk += (gp_v * om_p * damp) / (one + n_oth)
+            blk += (half * gp_v * mp.mpf(om_p) * damp1) / (one + n_oth)
         if nf in (50, 82, 126) and (ni - nf) == 2:
-            gn_v = get_ln_sph(ni, ai)["g_pair"]
-            om_n = mp.mpf(subshell_fermi_omega(ni))
+            _lo_n, _hi_n, om_n = subshell_fermi_info(ni)
             n_oth = mp.mpf(nearest_magic_distance(zi))
-            blk += (gn_v * om_n * damp) / (one + n_oth)
+            blk += (half * gn_v * mp.mpf(om_n) * damp1) / (one + n_oth)
+        for mv, gv, mf in ((zi, gp_v, zf), (ni, gn_v, nf)):
+            if mf >= 28 and mv > mf and mv not in CLOSURES:
+                mnx = next(c_m for c_m in CLOSURES if c_m > mf)
+                om_sh = mp.mpf((mnx - mf) // 2)
+                nv = mp.mpf(mv - mf) / two
+                neff = min(nv, om_sh - nv)
+                if neff > one:
+                    _lo_s, _hi_s, om_s = subshell_fermi_info(mv)
+                    blk += half * gv * neff * (neff - one) * (mp.mpf(om_s) / om_sh) * damp4
         return blk
 
     # Precompute light simplicial tables for `Y1` and `DN`:
@@ -996,13 +1026,8 @@ def main() -> int:
             b2_eff, th2_sq, b4_eff = beta2_beta4_eff(zi, ni, use_ln)
 
             dnp_v = gm_signed_nordheim_shift(zi, ni, am, th2_sq) if ((zi % 2 == 1) and (ni % 2 == 1)) else zero
-            if use_ln:
-                dp_ln = get_ln_sph(zi, ai)["delta_ln"]
-                dn_ln = get_ln_sph(ni, ai)["delta_ln"]
-                dpair = species_four_parity_pairing(dp_ln, dn_ln, dnp_v, zi % 2 == 0, ni % 2 == 0)
-            else:
-                pu = (three * w_tet) / mp.sqrt(am)
-                dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
+            pu = (three * w_tet) / mp.sqrt(am)
+            dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
 
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
@@ -1011,7 +1036,7 @@ def main() -> int:
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
             db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
             b_oct_v = octupole_binding_zn(zi, ni)
-            pauli_blk = pauli_exterior_pair_core_blocking_mev(zi, ni, th2_sq) if use_pauli_blk else zero
+            pauli_blk = pauli_4n_core_and_seniority_blocking_mev(zi, ni, th2_sq) if use_pauli_blk else zero
 
             bmap[(zi, ni)] = (
                 am * a_vol_tfcg
@@ -1029,9 +1054,12 @@ def main() -> int:
             q_bare = bmap[(zp - 2, np_ - 2)] + bmap[(2, 2)] - bmap[(zp, np_)]
             return q_bare + delta_be_qalpha_tfsd_mev(zp)
 
+        def eval_q_beta_two_mass_sub(za: int, na: int) -> mp.mpf:
+            return q_n_cott + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
+
         def eval_q_beta_neutral(za: int, na: int) -> mp.mpf:
             if classify_nuclear_phase(za, na) != "bulkFccHoneycomb":
-                return q_n_cott + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
+                return eval_q_beta_two_mass_sub(za, na)
             aa = za + na
             am = mp.mpf(aa)
             ua = am ** (-one / three)
@@ -1043,13 +1071,12 @@ def main() -> int:
             ec_f = ec_single_yukawa(za + 1, aa, r0_pi_fm)
             d_coul = -(ec_f - ec_i)
 
-            b2_i, th2_i, b4_i = beta2_beta4_eff(za, na, use_ln)
-            b2_f, th2_f, b4_f = beta2_beta4_eff(za + 1, na - 1, use_ln)
+            b2_i, _th2_i, b4_i = beta2_beta4_eff(za, na, use_ln)
+            b2_f, _th2_f, b4_f = beta2_beta4_eff(za + 1, na - 1, use_ln)
             b2_mid = half * (b2_i + b2_f)
             db2 = b2_f - b2_i
             b2_0 = c_theta2_ms * ua
             th2_mid = (b2_mid / b2_0) ** 2
-            d_th2 = th2_f - th2_i
 
             c2_bw_i = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_i)
             c2_bw_f = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_f)
@@ -1061,41 +1088,24 @@ def main() -> int:
             sh_raw_i = (sh_tbl_sym[za] + sh_tbl_sym[na]) if (za < 215 and na < 215) else zero
             sh_raw_f = (sh_tbl_sym[za + 1] + sh_tbl_sym[na - 1]) if (za + 1 < 215 and na - 1 < 215) else zero
             exp_mid = mp.exp(-th2_mid)
+            exp_sub4 = mp.exp(-four * th2_mid)
 
-            if use_hf_relax:
-                # Exact Stage-T2 4x-cleared virial midpoint + quadratic shape-relaxation + octupole + HF shell slope:
-                d_vir2_cl4 = (
-                    (c2_bw_f - c2_bw_i) * ((b2_i + b2_f) ** 2)
-                    + two * (c2_bw_i + c2_bw_f) * (b2_i + b2_f) * db2
-                    + (c2_bw_f - c2_bw_i) * (db2 ** 2)
-                )
-                comp_i = ((y20_norm * c2_bw_i) / (y40_norm * c4_bw_i)) if c4_bw_i > zero else zero
-                comp_f = ((y20_norm * c2_bw_f) / (y40_norm * c4_bw_f)) if c4_bw_f > zero else zero
-                b4_eq_i = b4_i * comp_i
-                b4_eq_f = b4_f * comp_f
-                db4_eq = b4_eq_f - b4_eq_i
-                d_vir4_cl4 = (
-                    (c4_bw_f - c4_bw_i) * ((b4_eq_i + b4_eq_f) ** 2)
-                    + two * (c4_bw_i + c4_bw_f) * (b4_eq_i + b4_eq_f) * db4_eq
-                    + (c4_bw_f - c4_bw_i) * (db4_eq ** 2)
-                )
-                sh_mean_raw = half * (sh_raw_i + sh_raw_f)
-                d_sh_damped = (sh_raw_f - sh_raw_i) * exp_mid - sh_mean_raw * exp_mid * d_th2
-                d_oct = octupole_binding_zn(za + 1, na - 1) - octupole_binding_zn(za, na)
-                d_sh_hf = (
-                    d_sh_damped
-                    + (y20_norm / eight) * d_vir2_cl4
-                    + (y40_norm / eight) * d_vir4_cl4
-                    + d_oct
-                )
-            else:
-                d_sh_hf = (
-                    (sh_raw_f - sh_raw_i) * exp_mid
-                    - y20_norm * (c2_bw_f - c2_bw_i) * (b2_mid ** 2)
-                    + (y20_norm / four) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
-                    - y40_norm * (c4_bw_f - c4_bw_i) * (b4_mid ** 2)
-                    + (y40_norm / four) * (c4_bw_f - c4_bw_i) * (db4 ** 2)
-                )
+            # Direct shared-A-core Hellmann-Feynman difference at midpoint shape `(b2_mid, b4_mid)`
+            # (`dB/dbeta|_{eq} = 0` cancels linear level-crossing jitter) + second-order quadratic
+            # shape relaxation + Nilsson-damped 2x2 octupole parity-doublet step in Upgrade 2:
+            d_oct_hf = (
+                (octupole_binding_zn(za + 1, na - 1) - octupole_binding_zn(za, na)) * exp_sub4
+                if use_hf_relax
+                else zero
+            )
+            d_sh_hf = (
+                (sh_raw_f - sh_raw_i) * exp_mid
+                - y20_norm * (c2_bw_f - c2_bw_i) * (b2_mid ** 2)
+                + (y20_norm / four) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
+                - y40_norm * (c4_bw_f - c4_bw_i) * (b4_mid ** 2)
+                + (y40_norm / four) * (c4_bw_f - c4_bw_i) * (db4 ** 2)
+                + d_oct_hf
+            )
 
             dnp_par = gm_signed_nordheim_shift(za, na, am, th2_mid) if ((za % 2 == 1) and (na % 2 == 1)) else zero
             dnp_dau = (
@@ -1103,16 +1113,18 @@ def main() -> int:
                 if (((za + 1) % 2 == 1) and ((na - 1) % 2 == 1))
                 else zero
             )
+            th_ln = min(one, th2_mid)
+            pu_mid = ((seven - th_ln) / two) * w_tet / mp.sqrt(am)
             if use_ln:
-                dp_par = get_ln_sph(za, aa)["delta_ln"]
-                dn_par = get_ln_sph(na, aa)["delta_ln"]
-                dp_dau = get_ln_sph(za + 1, aa)["delta_ln"]
-                dn_dau = get_ln_sph(na - 1, aa)["delta_ln"]
-                p_par = species_four_parity_pairing(dp_par, dn_par, dnp_par, za % 2 == 0, na % 2 == 0)
-                p_dau = species_four_parity_pairing(dp_dau, dn_dau, dnp_dau, (za + 1) % 2 == 0, (na - 1) % 2 == 0)
+                qp_par = one - (one - get_ln_sph(za, aa)["q_ln"]) * exp_sub4
+                qn_par = one - (one - get_ln_sph(na, aa)["q_ln"]) * exp_sub4
+                qp_dau = one - (one - get_ln_sph(za + 1, aa)["q_ln"]) * exp_sub4
+                qn_dau = one - (one - get_ln_sph(na - 1, aa)["q_ln"]) * exp_sub4
+                pu_par = pu_mid * half * (qp_par + qn_par)
+                pu_dau = pu_mid * half * (qp_dau + qn_dau)
+                p_par = pair_four_parity(pu_par, -pu_par + dnp_par, za % 2 == 0, na % 2 == 0)
+                p_dau = pair_four_parity(pu_dau, -pu_dau + dnp_dau, (za + 1) % 2 == 0, (na - 1) % 2 == 0)
             else:
-                th_ln = min(one, th2_mid)
-                pu_mid = ((seven - th_ln) / two) * w_tet / mp.sqrt(am)
                 p_par = pair_four_parity(pu_mid, -pu_mid + dnp_par, za % 2 == 0, na % 2 == 0)
                 p_dau = pair_four_parity(pu_mid, -pu_mid + dnp_dau, (za + 1) % 2 == 0, (na - 1) % 2 == 0)
 
@@ -1137,6 +1149,8 @@ def main() -> int:
 
         qb_1013_pct: list[mp.mpf] = []
         qb_1013_kev: list[mp.mpf] = []
+        qb_1013_two_mass_pct: list[mp.mpf] = []
+        qb_1013_two_mass_kev: list[mp.mpf] = []
         qb_1013_exo = 0
         qb_1009_pct: list[mp.mpf] = []
         qb_1009_kev: list[mp.mpf] = []
@@ -1147,10 +1161,13 @@ def main() -> int:
 
         for za, na, aa, _lbl, qe, in_1009 in beta_1013:
             qp = eval_q_beta_neutral(za, na)
+            qp_2m = eval_q_beta_two_mass_sub(za, na)
             rp = abs(qp - qe) / qe * hundred
             ek = abs(qp - qe) * thousand
             qb_1013_pct.append(rp)
             qb_1013_kev.append(ek)
+            qb_1013_two_mass_pct.append(abs(qp_2m - qe) / qe * hundred)
+            qb_1013_two_mass_kev.append(abs(qp_2m - qe) * thousand)
             if qp > zero:
                 qb_1013_exo += 1
             if in_1009:
@@ -1219,6 +1236,8 @@ def main() -> int:
             "Q_alpha_208Pb_neutral_MeV": fmt(q_208pb),
             "wkb_6_emitter_median_abs_dex": fmt(_median(abs_dex_bcs)),
             "wkb_6_emitter_mean_abs_dex": fmt(_mean(abs_dex_bcs)),
+            "qbeta_1013_two_mass_subtraction_median_pct": fmt(_median(qb_1013_two_mass_pct)),
+            "qbeta_1013_two_mass_subtraction_median_abs_keV": fmt(_median(qb_1013_two_mass_kev)),
             "qbeta_1013_unified_median_pct": fmt(_median(qb_1013_pct)),
             "qbeta_1013_unified_median_abs_keV": fmt(_median(qb_1013_kev)),
             "qbeta_1013_unified_mean_abs_keV": fmt(_mean(qb_1013_kev)),
@@ -1237,6 +1256,11 @@ def main() -> int:
             "_raw_qb1013": _median(qb_1013_pct),
             "_raw_qb1009": _median(qb_1009_pct),
             "_raw_qb1013_kev": _median(qb_1013_kev),
+            "_raw_qb_2m_pct": _median(qb_1013_two_mass_pct),
+            "_raw_qb_2m_kev": _median(qb_1013_two_mass_kev),
+            "_raw_qb_odd": _median(qb_odd_pct),
+            "_raw_qb_ee_oo": _median(qb_ee_oo_pct),
+            "_raw_qb_magic": _median(qb_near_magic_pct),
             "_raw_wkb_med": _median(abs_dex_bcs),
             "_raw_wkb_mean": _mean(abs_dex_bcs),
             "_raw_q208": q_208pb,
@@ -1379,7 +1403,10 @@ def main() -> int:
         if (
             a4["_raw_qb1013"] < a0["_raw_qb1013"]
             and a4["_raw_qb1009"] < a0["_raw_qb1009"]
-            and a4["_raw_qb1013_kev"] < a0["_raw_qb1013_kev"]
+            and a4["_raw_qb_odd"] < a0["_raw_qb_odd"]
+            and a4["_raw_qb_ee_oo"] < a0["_raw_qb_ee_oo"]
+            and a4["_raw_qb1013"] < a4["_raw_qb_2m_pct"]
+            and a4["_raw_qb1013_kev"] < a4["_raw_qb_2m_kev"]
         )
         else 0,
         1,
