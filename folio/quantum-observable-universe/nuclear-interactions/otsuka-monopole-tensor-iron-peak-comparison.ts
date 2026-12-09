@@ -1,0 +1,35 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:otsuka-monopole-tensor-iron-peak-comparison",
+  title:
+    "Zero-parameter $85$-dps $A = 17\\dots 56$ iron-peak Otsuka monopole tensor and $T = 0$ quasideuteron scorecard ($327$ nuclides, ${}^{16}\\mathrm{O} / {}^{40}\\mathrm{Ca}$ zero-shift invariants, and ${}^{56}\\mathrm{Fe}$ closure)",
+  interprets: "prop:otsuka-monopole-tensor-iron-peak",
+  uses: [
+    "prop:otsuka-monopole-tensor-iron-peak",
+    "prop:jucys-murphy-four-row-wigner-cusp",
+  ],
+  cites: [
+    "otsuka2005",
+    "teichmann-wigner1952",
+    "ame2020",
+    "codata2022",
+    "pdg2024",
+  ],
+  tags: [
+    "otsuka-tensor-force",
+    "iron-peak",
+    "iron-56",
+    "calcium-40",
+    "nickel-56",
+    "quasideuteron-pairing",
+    "benchmarks",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "85-dps proton-pinned zero-parameter benchmark comparison for prop:otsuka-monopole-tensor-iron-peak, certified in computations/nuclear/otsuka-monopole-tensor-pf.witness.json (0 float64, 0 fitted parameters, selectedArm = 'none') for bean qou-w5n3.",
+    },
+  ],
+});

@@ -1247,6 +1247,7 @@ import QOU.BraidsAndKnots.ElectronWordCandidates
 import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.ReebTensorSpinOrbitReading
+import QOU.Nuclear.OtsukaMonopoleTensor
 import QOU.BraidsAndKnots.ElectronPositronWrithe
 import QOU.BraidsAndKnots.ElectronLevelWord
 import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
