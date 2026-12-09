@@ -116,6 +116,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/borromean-diquark-quadrupole-split-probe.witness.json", "§2, §3.1a, §3.4a (Borromean diquark–quadrupole m_n, Delta m_np, and free-neutron Q_beta companion rows, conditional)"),
     ("computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json", "§3.2c, §3.4b, §4 (radial-star one-cell edge share + pion-sphere Fermi kinetic + Kramers self-consistent 2,542 binding & 1,009 Q_beta rows, conditional)"),
     ("computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json", "§3.5a–b, §4 (radial-star self-consistent 1,051-emitter Q_alpha & Froman prolate Lambda_FCC quadrupole WKB rows, conditional)"),
+    ("computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json", "§3.2c, §3.4b, §4 (five-class dihedral half-twist edge-share framing & pion-sphere Pauli-ladder unification rows, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1063,6 +1064,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     bdqs = loaded["computations/probes/borromean-diquark-quadrupole-split-probe.witness.json"]["data"]["borromean_diquark_quadrupole_split"]
     shbq = loaded["computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json"]["data"]
     rsqp = loaded["computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json"]["data"]
+    tfk2 = loaded["computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1525,6 +1527,31 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| Radial-star one-cell edge share + pion-sphere Fermi kinetic ($a_{{\\mathrm{{kin}}}}^{{\\mathrm{{sphere}}}} = {_fmt_fixed(sh_asph, 2)}\\;\\mathrm{{MeV}}$) + Kramers pairing: $T_d$ central-$K_4$ barycentre radial stars (`0` fitted parameters, no shell term, corpus Coulomb; self-consistent with the `Table 3.4b` $Q_{{\\beta^-}}$ row; $O_h$ vertex-origin stars give `{_fmt_fixed(_m(sh_orig['binding_mean_pct']), 2)}%` mean / `{_fmt_fixed(_m(sh_orig['binding_median_pct']), 2)}%` median, `{_fmt_fixed(_m(sh_orig['binding_weighted_pct']), 2)}%` weighted) | `{int(sh_hole['n_binding_nuclides'])}` | — | — | "
         f"**`{_fmt_fixed(_m(sh_hole['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(sh_hole['binding_median_pct']), 2)}%`** (`{_fmt_fixed(_m(sh_hole['binding_weighted_pct']), 2)}%` weighted; `{int(sh_hole['binding_within_10pct_count'])}/{int(sh_hole['n_binding_nuclides'])}` $\\le 10\\%$) | "
         f"`{_fmt_ppq(_m(sh_hole['binding_median_abs_rel_err']))}` | {sh_cond_links} |"
+    )
+    tfk2_arms = tfk2["self_consistent_arms"]
+    tfk2_sc = tfk2["tfcg_ribbon_framing_and_k2_scales"]
+    tfk2_disc = tfk2_arms["discrete_tfcg_plus_shell"]
+    tfk2_k1_prod = tfk2_arms["production_plus_k1_fcc_ladder"]
+    tfk2_k2_prod = tfk2_arms["production_plus_k2_pion_sphere_ladder"]
+    tfk2_star_t1 = tfk2_arms["td_star_tfcg_plus_k2_ladder_plus_t1_pairing"]
+    tfk2_oct_t1 = tfk2_arms["td_star_tfcg_plus_oct_plus_k2_ladder_plus_t1_pairing"]
+    tfk2_oct_kr = tfk2_arms["td_star_tfcg_plus_oct_plus_k2_cont_plus_kramers"]
+    tfk2_ak2 = _m(tfk2_sc["a_kin_k2_pion_sphere_mN_MeV"])
+    tfk2_ak1 = _m(tfk2_sc["a_kin_k1_fcc_mN_MeV"])
+    tfk2_cond_links = (
+        f"**[Conditional]({gl_rel})** on "
+        "[`conj:tfcg-half-twist-k2-pion-sphere-unification`](folio/quantum-observable-universe/fluid-dynamics/tfcg-half-twist-k2-pion-sphere-unification.md), "
+        "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), "
+        "[`conj:pauli-ladder-fermi-spacing`](folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md), "
+        "[`conj:one-nuclear-density`](folio/quantum-observable-universe/observations/one-nuclear-density.md), "
+        "[`conj:t1-interface-pairing`](folio/quantum-observable-universe/observations/t1-interface-pairing.md), "
+        "[`conj:three-strand-port-cap`](folio/quantum-observable-universe/observations/three-strand-port-cap.md), "
+        "[`conj:linear-spectral-measure`](folio/quantum-observable-universe/observations/linear-spectral-measure.md)"
+    )
+    binding_3d_band_rows.append(
+        f"| Closed-dihedral spin-$\\tfrac{{1}}{{2}}$ half-twist edge share $s_k = q_0^{{2-k/2}}/[2]_{{q_0}}$ ($k = t_e + o_e \\in \\{{0..4\\}}$, $(q_0^2+1)s_k = q_0^{{(6-k)/2}}$): discrete complex + shell term gives **`{_fmt_fixed(_m(tfk2_disc['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_disc['binding_median_pct']), 2)}%`** (`{_fmt_fixed(_m(tfk2_disc['binding_weighted_pct']), 2)}%` weighted, `{_fmt_fixed(_m(tfk2_disc['mass_mean_pct']), 3)}%` rest-mass mean; `{_fmt_fixed(_m(tfk2_sc['tfcg_2548_reference_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_sc['tfcg_2548_reference_weighted_pct']), 2)}%` on `2,548`); self-consistent $T_d$ radial-star + octahedral cells ($b_{{\\mathrm{{pair}}}}\\rho_{{q,1}}^4$) + pion-sphere Pauli ladder ($a_{{\\mathrm{{kin}}}}^{{\\mathrm{{K2}}}} = {_fmt_fixed(tfk2_ak2, 2)}\\;\\mathrm{{MeV}}$) + $T=1$ pairing (`0` fitted parameters, no shell term, `{_fmt_fixed(_m(tfk2_oct_t1['mass_mean_pct']), 3)}%` rest-mass mean; Kramers arm `{_fmt_fixed(_m(tfk2_oct_kr['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_oct_kr['binding_median_pct']), 2)}%`, `{_fmt_fixed(_m(tfk2_oct_kr['mass_mean_pct']), 3)}%` rest-mass mean) | `{int(tfk2_oct_t1['n_binding_nuclides'])}` | — | — | "
+        f"**`{_fmt_fixed(_m(tfk2_oct_t1['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_oct_t1['binding_median_pct']), 2)}%`** (`{int(tfk2_oct_t1['binding_within_10pct_count'])}/{int(tfk2_oct_t1['n_binding_nuclides'])}` $\\le 10\\%$; discrete `{_fmt_fixed(_m(tfk2_disc['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_disc['binding_median_pct']), 2)}%`) | "
+        f"`{_fmt_ppq(_m(tfk2_oct_t1['binding_median_pct']) / HUNDRED)}` | {tfk2_cond_links} |"
     )
 
     binding_3d_bench_rows: list[str] = []
@@ -2506,6 +2533,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**`{int(sh_hole['qbeta_exothermic_count'])}/{sh_qb_n}`** | `{_fmt_fixed(_m(sh_hole['qbeta_mean_pct']), 1)}%` | "
         f"**`{_fmt_fixed(_m(sh_hole['qbeta_median_pct']), 1)}%`** | `{_fmt_ppq(_m(sh_hole['qbeta_median_abs_rel_err']))}` | "
         f"{sh_cond_links}: exact same zero-fit $B^\\star(Z, N)$ as the `Table 3.2c` radial-star one-cell row (`{_fmt_fixed(_m(sh_hole['binding_mean_pct']), 2)}%` mean / `{_fmt_fixed(_m(sh_hole['binding_median_pct']), 2)}%` median across `2,542` nuclides, no shell term, corpus Coulomb); $T_d$ central-$K_4$ barycentre stars remove discrete single-site step jumps (`{_fmt_fixed(_m(sh_disc['qbeta_median_pct']), 1)}%` median, `{int(sh_disc['qbeta_exothermic_count'])}/{sh_qb_n}` exo on discrete one-cell alone; $O_h$ vertex-origin stars give `{int(sh_orig['qbeta_exothermic_count'])}/{sh_qb_n}` exo, **`{_fmt_fixed(_m(sh_orig['qbeta_median_pct']), 1)}%`** median, `{_fmt_fixed(_m(sh_orig['binding_mean_pct']), 2)}%` binding mean) |"
+    )
+    tfk2_qb_n = int(tfk2_oct_t1["n_composite_qbeta"])
+    beta_band_rows.append(
+        f"| **3D Radial-Star Half-Twist Dihedral Share ($s_k = q_0^{{2-k/2}}/[2]_{{q_0}}$) + Octahedral Cells + Pion-Sphere Pauli Ladder + $T=1$ ($A \\ge 2$, self-consistent)** | `{tfk2_qb_n}` | "
+        f"**`{int(tfk2_oct_t1['qbeta_exothermic_count'])}/{tfk2_qb_n}`** | `{_fmt_fixed(_m(tfk2_oct_t1['qbeta_mean_pct']), 1)}%` | "
+        f"**`{_fmt_fixed(_m(tfk2_oct_t1['qbeta_median_pct']), 1)}%`** | `{_fmt_ppq(_m(tfk2_oct_t1['qbeta_median_abs_rel_err']))}` | "
+        f"{tfk2_cond_links}: exact same zero-fit functional as the `Table 3.2c` half-twist + octahedral + pion-sphere Pauli-ladder row (`{_fmt_fixed(_m(tfk2_oct_t1['binding_mean_pct']), 2)}%` binding mean, `{_fmt_fixed(_m(tfk2_oct_t1['mass_mean_pct']), 3)}%` rest-mass mean; $A$-only octahedral energy cancels identically in $Q_{{\\beta^-}}$, `octahedralCell_cancels_in_isobaric_qbeta`, matching non-octahedral `{_fmt_fixed(_m(tfk2_star_t1['binding_mean_pct']), 2)}%` binding / **`{_fmt_fixed(_m(tfk2_star_t1['qbeta_median_pct']), 1)}%`** $Q_{{\\beta^-}}$; moving the Pauli ladder alone on production binding from $\\tfrac{{3}}{{2}}\\bar\\lambda_\\pi$-FCC `{_fmt_fixed(tfk2_ak1, 2)} MeV` to pion-sphere `{_fmt_fixed(tfk2_ak2, 2)} MeV` cuts median $Q_{{\\beta^-}}$ error `{_fmt_fixed(_m(tfk2_k1_prod['qbeta_median_pct']), 1)}%` $\\to$ **`{_fmt_fixed(_m(tfk2_k2_prod['qbeta_median_pct']), 1)}%`**; Kramers arm gives **`{int(tfk2_oct_kr['qbeta_exothermic_count'])}/{tfk2_qb_n}`** exo, **`{_fmt_fixed(_m(tfk2_oct_kr['qbeta_median_pct']), 1)}%`** median, `{_fmt_fixed(_m(tfk2_oct_kr['binding_mean_pct']), 2)}%` binding mean) |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────

@@ -1,0 +1,391 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T01:07:27.176091+00:00",
+  "commitSha": "17512756514167e9821596b6258d2fde843b5e85",
+  "assertions": [
+    {
+      "name": "tfcg_five_dihedral_shares_identities_and_enclosures_85dps",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "HalfTwistDihedralFramingAndPionSphereLadder.tfcg_cleared_two_q & HalfTwistDihedralFramingReal"
+    },
+    {
+      "name": "k2_k1_fcc_three_scale_unification_exact_85dps",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "HalfTwistDihedralFramingAndPionSphereLadder.k2_k1_fccGrid_three_scale_unification"
+    },
+    {
+      "name": "discrete_tfcg_improves_2542_binding_and_rest_mass_nearly_2x",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Discrete TF-CG (s_k = q_0^(2-k/2)/[2]_{q_0}) across 2,542 nuclides (3.24% mean / 2.21% wgt; 3.79% / 2.26% on 2,548)"
+    },
+    {
+      "name": "k2_pion_sphere_ladder_improves_over_k1_fcc_on_both_binding_and_qbeta",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "K2 pion-sphere ladder (8.0224 MeV) vs K1 FCC ladder (11.6732 MeV): Q_beta median 75.5% -> 46.1%"
+    },
+    {
+      "name": "radial_star_tfcg_oct_k2_closes_self_consistent_binding_mass_and_qbeta",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "conj:tfcg-half-twist-k2-pion-sphere-unification across 2,542 nuclides & 1,009 composite beta- emitters"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 8,
+  "computation": "tf-cg-half-twist-k2-ladder-unification",
+  "scriptFile": "tf_cg_half_twist_k2_ladder_unification_probe.py",
+  "scriptHash": "8a167392a677",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/tf_cg_half_twist_k2_ladder_unification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/tf_cg_half_twist_k2_ladder_unification_probe.py"
+  },
+  "description": "85-dps proton-pinned verification and fast O(1) Horner evaluator for QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder and QOU.Transcendental.Nuclear.HalfTwistDihedralFramingReal (beans qou-ac2t, qou-8d6i): TF-CG closed-dihedral half-twist skein shares s_k = q_0^(2-k/2)/[2]_{q_0} (k = t_e + o_e) and K2 pion-Compton sphere (r_0 = lambda_bar_pi, a_kin = 8.0224 MeV) Pauli-ladder scale unification across 2,542 nuclides (binding & rest mass) and 1,009 composite Q_{beta^-}.",
+  "data": {
+    "tfcg_ribbon_framing_and_k2_scales": {
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+      "q_half": "1.05355521105985746417046869867071918258388297317046912502625",
+      "two_q0": "2.01089686670712229975249197809186281588924074848413291676393",
+      "z_markov_q0": "0.612688037146465251595829863945899248026308391545064759724287",
+      "g_mirror_inv_two_q0": "0.497290545604915555995839231664869631848190730328513976348528",
+      "tfcg_shares_k0_to_4": {
+        "0": "0.612688037146465251595829863945899248026308391545064759724287",
+        "1": "0.581543359773345130153433287794734085539608352616157544333583",
+        "2": "0.551981855026205072838326429268195067783099302080895517923544",
+        "3": "0.523923045732858482250237780125342422713859445345746017562658",
+        "4": "0.497290545604915555995839231664869631848190730328513976348528"
+      },
+      "max_tfcg_cleared_identity_resid": "3.74534108375375866172467953108694125593201867103534665306972e-96",
+      "mirror_geometric_mean_resid": "7.49068216750751732344935906217388251186403734207069330613945e-96",
+      "m_N_avg_mt_MeV": "939.001760992364949162704900000000000000000000000000000000000",
+      "a_kin_k2_pion_sphere_mN_MeV": "8.02239159110975795027929589116557016368913532905239467160381",
+      "a_kin_k2_pion_sphere_mp_MeV": "8.02863041148352313825543320277904759911426650191883172956066",
+      "a_kin_k1_fcc_mN_MeV": "11.6732130066313236141731509141326107234570153404002340742561",
+      "a_kin_fcc_grid_mN_MeV": "13.1323646324602390659447947783991870638891422579502633335381",
+      "a_kin_fcc_grid_mp_MeV": "13.1425773555733191983798825723377771334433414343675915812959",
+      "c_k1_over_lambda_pi": "0.829004185710008547610178584260125451657671297560566441851589",
+      "three_scale_identity_max_resid": "4.71272972668581749097194107678682461725620689199947158250709e-89",
+      "p_t1_interface_pair_MeV": "1.27850292191439588030373758481653512002497681215978198956552",
+      "w_oct_cell_MeV": "5.05330678625628283312442893273024144884725541804486610439995",
+      "max_octahedral_isobaric_qbeta_diff_MeV": "5.75284390464577330440910775974954176911158067871029245911510e-93",
+      "tfcg_2548_reference_mean_pct": "3.79002",
+      "tfcg_2548_reference_weighted_pct": "2.25632",
+      "precompute_ms": "157234.228209000000000000000000000000000000000000000000000000",
+      "o1_sweep_eval_ms": "199.986125000000000000000000000000000000000000000000000000000"
+    },
+    "fcc_dihedral_link_benchmarks": [
+      {
+        "A": 12,
+        "E_total": 32,
+        "octahedra_complete": 2,
+        "k_counts": {
+          "0": 1,
+          "1": 18,
+          "2": 10,
+          "3": 2,
+          "4": 1
+        },
+        "te_oe_classes": {
+          "t0o0": 1,
+          "t0o1": 10,
+          "t1o0": 8,
+          "t1o1": 10,
+          "t2o1": 2,
+          "t2o2": 1
+        }
+      },
+      {
+        "A": 16,
+        "E_total": 48,
+        "octahedra_complete": 4,
+        "k_counts": {
+          "0": 0,
+          "1": 18,
+          "2": 24,
+          "3": 0,
+          "4": 6
+        },
+        "te_oe_classes": {
+          "t0o1": 12,
+          "t1o0": 6,
+          "t1o1": 24,
+          "t2o2": 6
+        }
+      },
+      {
+        "A": 40,
+        "E_total": 150,
+        "octahedra_complete": 16,
+        "k_counts": {
+          "0": 0,
+          "1": 30,
+          "2": 72,
+          "3": 0,
+          "4": 48
+        },
+        "te_oe_classes": {
+          "t0o1": 24,
+          "t1o0": 6,
+          "t1o1": 72,
+          "t2o2": 48
+        }
+      },
+      {
+        "A": 56,
+        "E_total": 222,
+        "octahedra_complete": 22,
+        "k_counts": {
+          "0": 0,
+          "1": 48,
+          "2": 72,
+          "3": 30,
+          "4": 72
+        },
+        "te_oe_classes": {
+          "t0o1": 18,
+          "t1o0": 30,
+          "t1o1": 72,
+          "t2o1": 30,
+          "t2o2": 72
+        }
+      },
+      {
+        "A": 120,
+        "E_total": 532,
+        "octahedra_complete": 60,
+        "k_counts": {
+          "0": 0,
+          "1": 74,
+          "2": 159,
+          "3": 58,
+          "4": 241
+        },
+        "te_oe_classes": {
+          "t0o1": 24,
+          "t1o0": 50,
+          "t1o1": 156,
+          "t2o0": 3,
+          "t2o1": 58,
+          "t2o2": 241
+        }
+      },
+      {
+        "A": 208,
+        "E_total": 961,
+        "octahedra_complete": 111,
+        "k_counts": {
+          "0": 0,
+          "1": 141,
+          "2": 198,
+          "3": 151,
+          "4": 471
+        },
+        "te_oe_classes": {
+          "t0o1": 43,
+          "t1o0": 98,
+          "t1o1": 196,
+          "t2o0": 2,
+          "t2o1": 151,
+          "t2o2": 471
+        }
+      },
+      {
+        "A": 238,
+        "E_total": 1123,
+        "octahedra_complete": 138,
+        "k_counts": {
+          "0": 0,
+          "1": 128,
+          "2": 258,
+          "3": 124,
+          "4": 613
+        },
+        "te_oe_classes": {
+          "t0o1": 48,
+          "t1o0": 80,
+          "t1o1": 258,
+          "t2o1": 124,
+          "t2o2": 613
+        }
+      }
+    ],
+    "self_consistent_arms": {
+      "production_contact_baseline": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "5.84330438087999241989276428608737403885501302825802730876139",
+        "binding_median_pct": "5.41473231488150703889434491781950212733144586438165396316111",
+        "binding_weighted_pct": "4.49784718814217718011156829990084516413180128186706048618386",
+        "binding_within_10pct_count": 2266,
+        "mass_mean_pct": "0.0601618142684532688928551790648623812283837433283991631209817",
+        "mass_median_pct": "0.0577690499644443009952074914935185420754995576284615632644528",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 455,
+        "qbeta_mean_pct": "381.402354083714363041547771781681076380907609231987378475144",
+        "qbeta_median_pct": "121.643908061814645379942563719720434745770651194095813497919",
+        "qbeta_median_abs_rel_err": "1.21643908061814645379942563719720434745770651194095813497919"
+      },
+      "production_plus_k1_fcc_ladder": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "10.8647872660586668150727862910383260750689473662637895725449",
+        "binding_median_pct": "9.44276702718850563493709062856866770971525226646758934171409",
+        "binding_weighted_pct": "8.99906571374551674265302186024391287894515408708148576313181",
+        "binding_within_10pct_count": 1484,
+        "mass_mean_pct": "0.0990801898056642712770301012997125140273048671106603884224118",
+        "mass_median_pct": "0.0926584419616117983460781619203755169049000959202727411314338",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 1005,
+        "qbeta_mean_pct": "419.216052413571201404865447259469388891213493657581356893620",
+        "qbeta_median_pct": "75.4652943431587481872686566397154926251531209403120148903618",
+        "qbeta_median_abs_rel_err": "0.754652943431587481872686566397154926251531209403120148903618"
+      },
+      "production_plus_k2_pion_sphere_ladder": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "9.12848154852729133896666758740617421055591514767143566978899",
+        "binding_median_pct": "8.07592793067514862443221267052939432238247353712304078958299",
+        "binding_weighted_pct": "7.57093177637927858814645338474738748214652286317535328560379",
+        "binding_within_10pct_count": 1896,
+        "mass_mean_pct": "0.0862910918272604770404068329228230071385390360721532563910539",
+        "mass_median_pct": "0.0826601128310657408981588438678426074100990219459617004983401",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 964,
+        "qbeta_mean_pct": "236.398086812015447079788715587145351947919357404935227003724",
+        "qbeta_median_pct": "46.0688329460439742747028497342684998817226120863759436188534",
+        "qbeta_median_abs_rel_err": "0.460688329460439742747028497342684998817226120863759436188534"
+      },
+      "discrete_tfcg_plus_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "3.23807478548337093848518565219646935528269888565285634127746",
+        "binding_median_pct": "2.57830502119748025319897672949345492767286843682527140364800",
+        "binding_weighted_pct": "2.20606007063067923728193358829790527671527653739663384104005",
+        "binding_within_10pct_count": 2482,
+        "mass_mean_pct": "0.0339201184136918148985460035260288327062085332997644224449600",
+        "mass_median_pct": "0.0299048382234840571351180692525942912171224622485484705087102",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 461,
+        "qbeta_mean_pct": "377.390692973687797617547855535397610699438892112872031996772",
+        "qbeta_median_pct": "121.341132585627699147206687609371149331239936610515275117471",
+        "qbeta_median_abs_rel_err": "1.21341132585627699147206687609371149331239936610515275117471"
+      },
+      "discrete_tfcg_plus_k2_ladder_no_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "5.50438346400142777385254362191458425446044039396979193158153",
+        "binding_median_pct": "4.80508674210109386524198732877860074579325779158103533927201",
+        "binding_weighted_pct": "4.22442337273661116987239609743296795423821921477322996721575",
+        "binding_within_10pct_count": 2418,
+        "mass_mean_pct": "0.0552141732054437655278822873623949696458721914581515782185729",
+        "mass_median_pct": "0.0525981831551058639644816134065348219315326536559563516940366",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 963,
+        "qbeta_mean_pct": "241.529999487772627455222875455010752401579963546090671524262",
+        "qbeta_median_pct": "45.5850431296891372209781808965523911401142744155562566977271",
+        "qbeta_median_abs_rel_err": "0.455850431296891372209781808965523911401142744155562566977271"
+      },
+      "oh_star_tfcg_plus_k2_ladder_no_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "5.52388131538703058471797034217972523813128946198588772926538",
+        "binding_median_pct": "4.85129227735966135275318139847753064304071033674382790969130",
+        "binding_weighted_pct": "4.23163046740764149296488133298345189447418524623570842003330",
+        "binding_within_10pct_count": 2424,
+        "mass_mean_pct": "0.0553164866640632602712006086700720350023911756540604791697106",
+        "mass_median_pct": "0.0529457141925860863804476590832593041710096382004723532865714",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 973,
+        "qbeta_mean_pct": "234.287885032051163598921100212805711623820948105967639020342",
+        "qbeta_median_pct": "41.0174194403374965108925523351082238202958280501182511068506",
+        "qbeta_median_abs_rel_err": "0.410174194403374965108925523351082238202958280501182511068506"
+      },
+      "td_star_tfcg_plus_k2_ladder_no_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "5.47797893669377195625166294871558865533114982554393316078098",
+        "binding_median_pct": "4.73762007682653531567520678124366738427238577773602272547710",
+        "binding_weighted_pct": "4.13140260084068780515720119159463687873162975168409001224969",
+        "binding_within_10pct_count": 2424,
+        "mass_mean_pct": "0.0548970161587481016464809008246659880554627562126615650904052",
+        "mass_median_pct": "0.0521359000424711927200987572388980919592001403065777030544075",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 1006,
+        "qbeta_mean_pct": "154.592476865005908135272837564568213597208644102842940574373",
+        "qbeta_median_pct": "28.9656823694072945135406835342939734289454238938122439782069",
+        "qbeta_median_abs_rel_err": "0.289656823694072945135406835342939734289454238938122439782069"
+      },
+      "td_star_tfcg_plus_k2_ladder_plus_t1_pairing": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "5.41376462543458586044944443392767125363022399948910326438424",
+        "binding_median_pct": "4.69738303075060373613364581215858936866591940394831050272330",
+        "binding_weighted_pct": "4.10082181570276051427818889299618682559911094657978953150529",
+        "binding_within_10pct_count": 2436,
+        "mass_mean_pct": "0.0544256602845243785556432826580163141525042043372238590015251",
+        "mass_median_pct": "0.0517280392813172730684782351701242481194842237185549791122644",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 1005,
+        "qbeta_mean_pct": "151.924094487400745142361928833131882151668420430539570894299",
+        "qbeta_median_pct": "25.9756730615603104190788476184119477947772187724837733272501",
+        "qbeta_median_abs_rel_err": "0.259756730615603104190788476184119477947772187724837733272501"
+      },
+      "td_star_tfcg_plus_oct_plus_k2_ladder_plus_t1_pairing": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "4.90527346521876291772562745197409339842490619762422929416035",
+        "binding_median_pct": "4.45943758007108927217394902775962287845720450817060145345454",
+        "binding_weighted_pct": "5.40433018479552139336946044522651359720945486834100393548537",
+        "binding_within_10pct_count": 2493,
+        "mass_mean_pct": "0.0330665119277182563942484012064340930777193599095043638858448",
+        "mass_median_pct": "0.0322959521816913945845702278856508036078563703153038739679367",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 1005,
+        "qbeta_mean_pct": "151.924094487400745142361928833131882151668420430539570894299",
+        "qbeta_median_pct": "25.9756730615603104190788476184119477947772187724837733272501",
+        "qbeta_median_abs_rel_err": "0.259756730615603104190788476184119477947772187724837733272501"
+      },
+      "td_star_tfcg_plus_oct_plus_k2_cont_plus_kramers": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_pct": "4.58991342999668831854152087969363397632409441219283011145311",
+        "binding_median_pct": "4.39720814453088106963204114658093648024163906580013290048031",
+        "binding_weighted_pct": "5.38585910038773735065291215517255651661334859010676114531945",
+        "binding_within_10pct_count": 2503,
+        "mass_mean_pct": "0.0322290672603095404422422846672332221456855707109490791701424",
+        "mass_median_pct": "0.0317830929368582520763799251695722903570074538763565455208548",
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 1009,
+        "qbeta_mean_pct": "151.826910908551597426120789575225206956874608013736613358398",
+        "qbeta_median_pct": "26.2838104663509891801878568696630790197005051344497336861931",
+        "qbeta_median_abs_rel_err": "0.262838104663509891801878568696630790197005051344497336861931"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

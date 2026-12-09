@@ -3381,3 +3381,5 @@ import QOU.PreTranscription.BarInvolutionCosymmetryFolding
 import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb
 import QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry
 import QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift
+import QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder
+import QOU.Transcendental.Nuclear.HalfTwistDihedralFramingReal
