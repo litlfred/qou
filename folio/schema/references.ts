@@ -4173,6 +4173,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "radhakrishnan2024" },
   { id: "paulhus-wootton2025" },
   { id: "lewis-vinroot2026" },
+  // 2026-12-09: Baeyer carbocyclic angle strain, Hückel 4m+2 cyclic aromaticity, & Woodward-Hoffmann pericyclic orbital symmetry (OC-1..OC-6).
+  { id: "baeyer1885" },
+  { id: "huckel1931" },
+  { id: "woodward-hoffmann1969" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
