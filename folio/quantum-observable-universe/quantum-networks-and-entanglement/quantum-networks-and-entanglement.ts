@@ -16,16 +16,11 @@ export default chapter({
   label: "chap:quantum-networks-entanglement",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:quantum-networks-intro",
-      blocks: [
-        "quantum-networks-intro",
-      ],
-    }),
-    section({
       title: "Electrical networks and Kron reduction",
       label: "sec:electrical-networks-kron",
       blocks: [
+        "quantum-networks-intro",
+        "electrical-networks-kron-intro",
         "electrical-network",
         "kron-reduction",
         "kron-reduction-proof",
@@ -45,6 +40,7 @@ export default chapter({
       title: "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
       label: "sec:suq2-circuits-groebner",
       blocks: [
+        "suq2-circuits-groebner-intro",
         "kron-groebner-elimination",
         "kron-groebner-elimination-proof",
         "suq2-kirchhoff-gyrator-right-hand-rule",
@@ -55,6 +51,7 @@ export default chapter({
       title: "Network collisions, rebound forces, and current rerouting",
       label: "sec:network-collisions-rebound-rerouting",
       blocks: [
+        "network-collisions-rebound-rerouting-intro",
         "electrical-collision-rewrite-bridge",
         "electrical-collision-rewrite-bridge-proof",
         "spectral-loop-current-scale-bridge",
@@ -70,19 +67,15 @@ export default chapter({
       ],
     }),
     section({
-      title: "Electroweak Cartan projection and the continuum Maxwell limit",
+      title: "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata",
       label: "sec:maxwell-emergence-cartan-hodge",
+      renamedFrom: ["sec:constructive-strata-electrical-networks"],
       blocks: [
+        "maxwell-emergence-cartan-hodge-intro",
         "qem-cartan-line-projection",
         "qem-cartan-line-projection-proof",
         "reeb-hodge-continuum-maxwell-limit",
         "reeb-hodge-continuum-maxwell-limit-proof",
-      ],
-    }),
-    section({
-      title: "Constructive base-ring strata of the network calculus",
-      label: "sec:constructive-strata-electrical-networks",
-      blocks: [
         "electrical-network-constructive-strata",
         "electrical-network-constructive-strata-proof",
       ],
@@ -91,6 +84,7 @@ export default chapter({
       title: "Huygens $q$-geodesics and tetrahedral belt folding",
       label: "sec:huygens-q-geodesic-belt-folding",
       blocks: [
+        "huygens-q-geodesic-belt-folding-intro",
         "huygens-q-geodesic-caustic-and-belt-folding",
         "huygens-q-geodesic-caustic-and-belt-folding-proof",
         "spacetime-aw3-unimodular-td-pachner",

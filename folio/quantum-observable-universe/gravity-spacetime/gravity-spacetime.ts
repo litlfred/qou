@@ -20,19 +20,31 @@ export default chapter({
   label: "chap:gravity-spacetime-emergence",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:gravity-spacetime-intro",
-      blocks: ["gravity-spacetime-intro"],
-    }),
-    section({
-      title: "Positioning against canonical quantum-gravity programmes",
+      title: "Kinematics and positioning against canonical quantum-gravity programmes",
       label: "sec:gravity-spacetime-lqg-comparison",
-      blocks: ["intro-gravity-spacetime-lqg-comparison", "lqg-adm-ashtekar-comparison", "lqg-quantum-group-hyperbolic-observables-prior-art", "q-holography-two-regime-prior-art", "lqg-entropy-qdim-partition-pole", "sym2-adjoint-spin-two-gauge-not-lorentz", "cr-structure-lorentzian-lift"],
+      renamedFrom: ["sec:gravity-spacetime-intro"],
+      blocks: [
+        "gravity-spacetime-intro",
+        "intro-gravity-spacetime-lqg-comparison",
+        "lqg-adm-ashtekar-comparison",
+        "lqg-quantum-group-hyperbolic-observables-prior-art",
+        "q-holography-two-regime-prior-art",
+        "lqg-entropy-qdim-partition-pole",
+        "sym2-adjoint-spin-two-gauge-not-lorentz",
+        "cr-structure-lorentzian-lift",
+      ],
     }),
     section({
       title: "Routes to a gravitational coupling",
       label: "sec:gravitational-coupling-routes",
-      blocks: ["gravitational-coupling-conjecture", "gravitational-coupling-routes", "gravity-trace-equation-dim3", "gravity-trace-equation-dim3-proof", "outro-gravity-spacetime"],
+      blocks: [
+        "gravitational-coupling-routes-intro",
+        "gravitational-coupling-conjecture",
+        "gravitational-coupling-routes",
+        "gravity-trace-equation-dim3",
+        "gravity-trace-equation-dim3-proof",
+        "outro-gravity-spacetime",
+      ],
     }),
   ],
 });

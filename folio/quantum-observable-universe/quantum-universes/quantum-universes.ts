@@ -18,18 +18,11 @@ export default chapter({
   label: "chap:qu",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:qou-intro",
+      title: "Introduction and rigid monoidal categories",
+      label: "sec:rigid-monoidal",
       blocks: [
         "quantum-universes-intro",
         "scheme-notation",
-      ],
-    }),
-
-    section({
-      title: "Preliminary: rigid monoidal categories",
-      label: "sec:rigid-monoidal",
-      blocks: [
         "rigid-monoidal-intro",
         "snake-identity",
         "rigid-monoidal-category",
