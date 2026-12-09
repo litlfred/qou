@@ -3186,6 +3186,7 @@ import QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge
 import QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation
 import QOU.Nuclear.SeniorityAlphaPreformation
 import QOU.Nuclear.SimplicialRegimeBoundary
+import QOU.StandardModel.BringA4SeesawPMNS
 import MathlibExt.FormalBorelDividedPower
 import QOU.Transcendental.MassTheory.BaseilhacBenedettiSurgeryReal
 import QOU.Transcendental.MassTheory.BondRecurrenceReal
