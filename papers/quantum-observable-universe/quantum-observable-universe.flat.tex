@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-10 (commit \href{https://github.com/litlfred/qou/commit/590d37ca201544d23da4730ca94a5c494532ca09}{\texttt{590d37ca2}})}
+\date{2026-12-10 (commit \href{https://github.com/litlfred/qou/commit/e4ae7f89e90667d6fce3cafe9fa86cc063a9e03f}{\texttt{e4ae7f89e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-10 (commit \href{https://github.com/litlfred/qou/commit/590d37ca201544d23da4730ca94a5c494532ca09}{\texttt{590d37ca2}})}
+{\large 2026-12-10 (commit \href{https://github.com/litlfred/qou/commit/e4ae7f89e90667d6fce3cafe9fa86cc063a9e03f}{\texttt{e4ae7f89e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2169,7 +2169,7 @@ The axioms ask for structure, not for size, so the smallest possible choice alre
 
 \emph{The witness.} Let $\mathbf{C} = R\text{-}\mathbf{Mod}$ with $\otimes_R$, the flip as braiding and the identity as twist, and let $A = R$. The multiplication and comultiplication are the unitors $R \otimes R \cong R$, the unit, counit and antipode are $\mathrm{id}_R$, and the Haar integral is $\int_A = \mathrm{id}_R$; both sides of the invariance condition are then the identity of $R$.
 
-\emph{Axiom 1.} The ordering induced by any braiding on braid words is well-founded, since it compares word length first (\hyperref[prop:braiding-induced-ordering]{braiding-induced ordering}); the flip is a braiding, so the axiom holds.
+\emph{Axiom 1.} The ordering induced by any braiding on braid words compares word length in $\mathbb{N}$ first and is therefore well-founded; the flip is a braiding, so the axiom holds.
 
 \emph{Axiom 2.} For each module $X$, take $\delta_X$ to be the inverse left unitor $X \to R \otimes X$. Unitors are natural, so $(\mathrm{id}_R \otimes f) \circ \delta_X =\allowbreak{} \delta_Y \circ f$ for every $f$.
 
@@ -2177,7 +2177,7 @@ The axioms ask for structure, not for size, so the smallest possible choice alre
 
 \emph{The model.} Take $\tau$ to be the identity, factoring through $\mathcal{D}_R =\allowbreak{} R\text{-}\mathbf{Mod}$ with $F$ the identity, which is faithful, $R$-linear and strong monoidal. Unit simplicity holds because $\mathrm{End}_R(R) = R$. The transcribed multiplication $R \otimes_R R \to R$ is an isomorphism, so its kernel exists and is $0$; the universal first-order calculus is $\Omega^1 = 0$.
 
-This argument works over every commutative ring $R$ and is the one formalised in \texttt{QOU.\allowbreak{}Quantum\allowbreak{}Universe.\allowbreak{}exists\_\allowbreak{}instance}, which builds the witness on \texttt{Module\allowbreak{}Cat R} (\texttt{QOU.\allowbreak{}Trivial\allowbreak{}Witness.\allowbreak{}nonempty\_\allowbreak{}quantum\allowbreak{}Universe}). The witness has no differential geometry, which is why a second one is useful: $\mathbf{C} =\allowbreak{} \mathbf{Rep}(\mathrm{SU}(2))$ with $A$ the regular representation, treated in the next section, is the second witness, treated in the next section. $\square$
+The construction works over every commutative ring $R$, with $R\text{-}\mathbf{Mod}$ and $A = R$ supplying the witness. $\square$
 \end{proof}
 
 \phantomsection\label{sec:tau-notation}
@@ -2651,7 +2651,7 @@ only in the involutory case.
 \textbf{Scalars.} For $r \in R$, $S(r \cdot 1) = r\,S(1) = r \cdot 1$, so on
 $\mathrm{End}(\mathbf{1}) \cong R$ the dagger is $S$ and fixes every scalar.
 
-\textbf{Positivity.} $f^{\dagger} \circ f =\allowbreak{} \int_A \mu(S(f) \otimes f) =\allowbreak{} h(f, f)$,
+\textbf{Positivity.} Evaluating the composite gives $f^{\dagger} \circ f =\allowbreak{} \int_A \mu(S(f) \otimes f) =\allowbreak{} h(f, f)$,
 which is positive for $f \neq 0$ by hypothesis.
 
 Positivity does not follow from non-degeneracy of the pairing: a
@@ -16026,7 +16026,7 @@ of dimension $5$, and that it does not contain $1$. One bracket of photon direct
 
 \begin{proposition}[{The one-photon Markov-trace response determines $q$ under convention D}]
   \label{prop:photon-response-determines-q}
-  \blockannot[compiled]{prop:photon-response-determines-q}{QOU.PhotonJet.audible_q}{quantum-observable-universe/brings-surface/photon-response-determines-q.md}
+  \blockannot[compiled]{prop:photon-response-determines-q}{QOU.PhotonResponseDeterminesQ.photon_response_determines_q}{quantum-observable-universe/brings-surface/photon-response-determines-q.md}
   \uses{def:photon}
 \emph{Let $K$ be a field, $q \in K$ with $q \neq 0$ and $q^2 + 1 \neq 0$, $h = q - q^{-1}$, and let $\mathrm{tr}_M$ be the Markov trace on $H_3(q)$ with parameter $z = q^3/(q^2+1)$. For every \hyperref[def:photon]{photon},}
 
@@ -23960,7 +23960,7 @@ This section turns to the algebraic backbone of the real trace functional over $
 
 \begin{lemma}[{Eigenspace decomposition of the categorical mass integrand}]
   \label{lem:topological-mass-cat-eigenspace}
-  \blockannot[compiled]{lem:topological-mass-cat-eigenspace}{QOU.MassTheory.cat_eigenspace_decomposition}{quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace.md}
+  \blockannot[compiled]{lem:topological-mass-cat-eigenspace}{QOU.TopologicalMass.cat_eigenspace_decomposition}{quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace.md}
   \uses{def:mass-identity, prop:descent-eigenspaces}
 \emph{Let $\alpha =\allowbreak{} (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$
 form the categorical \refterm{mass-identity}{mass integrand} of a closed cycle $\varrho$, read as an element of $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ through left multiplication of $A_{n+1}$ on itself, so that the \refterm{descent-involution}{descent projection} $\hat{\tau}_n$ acts on it. Equip $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ with the Frobenius inner product $\langle x, y \rangle$ and its norm $\lVert x \rVert$. Assume:}
@@ -33112,7 +33112,7 @@ $\mathcal{B}_3$ differs from that of the 3-component unlink, whose trace is $1$.
 The three irreps of $S_3$ / $H_3(q)$ contribute distinctly to the
 Frobenius expansion $\mathrm{tr}_M =\allowbreak{} \sum_\lambda y_\lambda \chi^\lambda$.
 
-The decomposition depends on the normalisation of the trace. Here it is the Jones-closure normalisation $\mathrm{tr}_M =\allowbreak{} V_{\mathrm{Jones}}/[2]_q^{\,c-1}$ of the closed form above, whose weights are $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$ and $y_{(1^3)} = 0$ (\href{h3-markov-wenzl-weights.md}{Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)}). The Wenzl-bridge (Ocneanu) normalisation has non-zero weights on all three partitions and gives a different trace value on $\beta_{\mathrm{Bor}}$, so its per-partition numbers do not apply to the closed form.
+The decomposition depends on the normalisation of the trace. Here it is the Jones-closure normalisation $\mathrm{tr}_M =\allowbreak{} V_{\mathrm{Jones}}/[2]_q^{\,c-1}$ of the closed form above, whose weights are $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$ and $y_{(1^3)} = 0$ (\hyperref[prop:h3-markov-wenzl-weights]{Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)}). The Wenzl-bridge (Ocneanu) normalisation has non-zero weights on all three partitions and gives a different trace value on $\beta_{\mathrm{Bor}}$, so its per-partition numbers do not apply to the closed form.
 
 In this convention the per-partition decomposition is:
 
@@ -35381,7 +35381,7 @@ parameter. Off both, the three are independent.
 
 \begin{proposition}[{The pre-Archimedean aether is polymorphic in its base ring: specializing to $R = \mathbb{C}$ with $|q| > 1$ is admissible without modifying the Hecke quadratic, the bar involution, the Frobenius pairing, or the Markov trace. The current real-axis convention $q_0 \in \mathbb{R}$, $q_0 > 1$ is one such specialization; complex $q_0$ with $|q_0| > 1$ and $\mathrm{Im}(q_0) \neq 0$ is uninstantiated infrastructure.}]
   \label{prop:q-zero-complex-extension}
-  \blockannot[compiled]{prop:q-zero-complex-extension}{QOU.BraidKnot.QZeroComplexExtension.complex_q_is_unit}{quantum-observable-universe/mass-theory/q-zero-complex-extension.md}
+  \blockannot[compiled]{prop:q-zero-complex-extension}{QOU.BraidKnot.QZeroComplexExtension.q_zero_complex_extension}{quantum-observable-universe/mass-theory/q-zero-complex-extension.md}
   \uses{def:bar-involution, thm:jones-markov-trace}
 \emph{Let $R$ be a commutative ring and $q \in R^\times$ a unit. Every pre-Archimedean \refterm{aether} identity—the Hecke quadratic}
 
@@ -35404,16 +35404,21 @@ The codebase evaluates one complex-$q$ regime: the unit circle $q = e^{i\Theta}$
   \label{prf:q-zero-complex-extension}
   \blockannot[drafted]{prf:q-zero-complex-extension}{}{quantum-observable-universe/mass-theory/q-zero-complex-extension-proof.md}
   \uses{prop:q-zero-complex-extension}
-Each \refterm{aether} identity is stated in the cited literature
-(Wenzl 1988; Jones 1987) over a commutative ring with $q$ a unit;
-the aether identities used here (the \refterm{hq-bi-filtration}{bi-filtration} of $H_q$, the
-explicit central idempotent, the categorical $q$-Lie bracket and the bar
-involution) are likewise stated over a commutative ring $R$ (or a stronger
-structure) with $q \in R$ and without any ordering predicate on $q$.
+Each \refterm{aether} identity—the Hecke quadratic
+$\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$, the \refterm{bar-involution}{bar involution}
+sending $q \mapsto q^{-1}$ and $\sigma_i \mapsto\allowbreak{} \sigma_i^{-1} =\allowbreak{} \sigma_i -\allowbreak{} (q -\allowbreak{} q^{-1})$,
+the symmetric \refterm{frobenius-pairing}{Frobenius pairing}
+$\langle x, y\rangle_F =\allowbreak{} \mathrm{tr}_M(xy)$, and the Markov trace $\mathrm{tr}_M$
+with tower stabilisation $\mathrm{tr}_M \circ \iota =\allowbreak{} \mathrm{tr}_M$—is constructed
+over an arbitrary commutative ring $R$ with a unit parameter $q \in R^\times$ (and,
+at the convention-D Markov parameter $z = q^3/(q^2 + 1)$, invertibility of $q^2 + 1$),
+without any ordering predicate on $R$ \cite{wenzl1988, jones1987}.
 
-The condition $\lvert q \rvert > 1$ on $\mathbb{C}$ is sufficient to
-make $q$ a unit (since $\lvert q \rvert > 0$ implies $q \neq 0$), so
-the existing polymorphic identities specialize. $\quad\square$
+For $q \in \mathbb{C}$ with $\lvert q \rvert > 1$, one has $\lvert q \rvert > 0$ so
+$q \in \mathbb{C}^\times$ is a unit, and $\lvert q^2 +\allowbreak{} 1 \rvert \ge\allowbreak{} \lvert q \rvert^2 -\allowbreak{} 1 >\allowbreak{} 0$
+so $q^2 + 1 \in \mathbb{C}^\times$ is also invertible. Instantiating the polymorphic
+commutative-ring constructions at $R = \mathbb{C}$ therefore transfers the Hecke
+quadratic, the bar involution, the Frobenius pairing, and the Markov trace verbatim. $\quad\square$
 \end{proof}
 
 \begin{proposition}[{Cell-depth filtration of $Z(H_n(q))$: GB-depth as Lusztig's $a$-function, a filtration by ideals that the Goldman involution carries to the $n(\lambda)$-filtration; conditional parity transfer}]
@@ -40374,7 +40379,7 @@ which is the claim. The dressing factor $1 - \tfrac h2$ in the deuteron function
 
 The LR coefficient gives the multiplicity of $V_\lambda$ in the outer tensor product $V_\mu \boxtimes V_\nu$ pulled back through the standard inclusion $\mathbf{H}_{n_1}(q) \otimes \mathbf{H}_{n_2}(q) \hookrightarrow \mathbf{H}_{n_1 + n_2}(q)$. This constitutes the Hecke-deformed counterpart of the classical Littlewood-Richardson rule for symmetric groups.
 
-The operator-valued Wenzl 1988 sub-lemma 2.1 (\href{crystal-r-matrix-sub-lemma.md}{Crystal R-matrix Sub-lemma 2.1 (operator-valued)}) sums per $(\mu, \nu)$ block with multiplicity $c^\lambda_{\mu\nu}$:
+The operator-valued Wenzl 1988 sub-lemma 2.1 (\hyperref[prop:crystal-r-matrix-sub-lemma]{Crystal R-matrix Sub-lemma 2.1: pole order of the seminormal diagonal entry}) sums per $(\mu, \nu)$ block with multiplicity $c^\lambda_{\mu\nu}$:
 
 \[
   \chi^\lambda(W_{\mathrm{inner}} \cdot I \cdot \beta_{\mathrm{block}}) = \sum_{\substack{\mu \vdash n_1 \\ \nu \vdash n_2}} c^\lambda_{\mu\nu} \cdot \mathrm{Tr}\bigl(A^\lambda_{\mu\nu}(I) \cdot (\rho_\mu(W_{\mathrm{inner}}) \otimes \rho_\nu(\beta_{\mathrm{block}}))\bigr)
@@ -40890,9 +40895,9 @@ which is $\cosh 2\eta$ when $q = e^{\eta}$. Equivalently, $w =\allowbreak{} \fra
 
 \begin{proposition}[{$S(q) = \mathfrak{Q}_\beta(q)/E_0(q)$ vanishes at the classical point $q = 1$ — the SDP-constraint scalar is not the $c_k$ ladder normalization}]
   \label{prop:q-beta-over-e0-classical-vanishing}
-  \blockannot[compiled]{prop:q-beta-over-e0-classical-vanishing}{QOU.QBeta.OverE0ClassicalVanishing.qbeta_over_e0_numerator_at_one_eq_zero}{quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing.md}
+  \blockannot[compiled]{prop:q-beta-over-e0-classical-vanishing}{QOU.QBeta.OverE0ClassicalVanishing.qbeta_over_e0_classical_vanishing}{quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing.md}
   \uses{prop:neutron-qvalue-symbolic, rem:beta-decay-energy-scale, prop:t-beta-markov-frobenius-collapse}
-\emph{Let $\mathfrak{Q}_\beta(q)$ and $E_0^{(N{=}0)}(q)$ be the \refterm{aether} closed forms from \href{../nuclear-interactions/neutron-qvalue-symbolic.md}{Symbolic $Q$-value of free neutron decay} and \href{../nuclear-interactions/beta-decay-energy-scale.md}{Energy scale of the Hecke normal form: from dimensionless debt to MeV}:}
+\emph{Let $\mathfrak{Q}_\beta(q)$ and $E_0^{(N{=}0)}(q)$ be the \refterm{aether} closed forms from \hyperref[prop:neutron-qvalue-symbolic]{Symbolic $Q$-value of free neutron decay} and \hyperref[rem:beta-decay-energy-scale]{Energy scale of the Hecke normal form: from dimensionless debt to MeV}:}
 
 \[
 \mathfrak{Q}_\beta(q) \;=\; m_e \cdot \frac{(2q + 1 - q^2)(q+1)}{2q^3},
@@ -41510,7 +41515,7 @@ Expanding the square,
 \]
 a polynomial identity in any commutative ring containing $b$ and $\hbar_q$.
 
-In the ladder product $\prod_{k \ge 2}(1 +\allowbreak{} c_k\,u_{\text{ladder}}^k)$, the only factor that contributes to order $u_{\text{ladder}}^2$ is the $k = 2$ factor, since every other factor starts at $u_{\text{ladder}}^3$ or higher. The coefficient of $u_{\text{ladder}}^2$ in the product is therefore exactly $c_2$. Setting the $k = 2$ factor equal to the $N{=}2$ correction $1 - u_{\text{ladder}}^2$ forces $c_2 = -1$, with no reference to a value of $q$. $\blacksquare$
+In the ladder product $\prod_{k \ge 2}(1 +\allowbreak{} c_k\,u_{\text{ladder}}^k)$, the only factor that contributes to order $u_{\text{ladder}}^2$ is the $k = 2$ factor, since every other factor starts at $u_{\text{ladder}}^3$ or higher. Rewriting $1 -\allowbreak{} u_{\text{ladder}}^2 =\allowbreak{} 1 +\allowbreak{} (-1)\,u_{\text{ladder}}^2$ matches the $k = 2$ ladder factor $1 + c_2\,u_{\text{ladder}}^2$ at $c_2 = -1$ identically in any commutative ring, with no reference to a value of $q$; whenever $u_{\text{ladder}}^2$ is a non-zero-divisor (as in a polynomial ring in $b$ and $\hbar_q$ over an integral domain), the difference $(c_2 + 1)\,u_{\text{ladder}}^2 = 0$ uniquely forces $c_2 = -1$. $\blacksquare$
 \end{proof}
 
 \section{Bar-Even Kernel Invariance, Shadow Gates, and Magnitude Screens}
@@ -42354,7 +42359,7 @@ The embedding $B_p \hookrightarrow B_n$ restricts the non-trivial permutation or
 
 \begin{proposition}[{Pole order at $q=0$ of the torus-knot character: $\alpha_{\mathrm{shift}}(T_{p,k}) = k(p-1)$ on $V_{(1^p)}$}]
   \label{prop:alpha-shift-torus-knot}
-  \blockannot[compiled]{prop:alpha-shift-torus-knot}{QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot}{quantum-observable-universe/mass-theory/alpha-shift-torus-knot.md}
+  \blockannot[compiled]{prop:alpha-shift-torus-knot}{QOU.BraidKnot.AlphaShiftTorus.alpha_shift_torus_knot_seminormal}{quantum-observable-universe/mass-theory/alpha-shift-torus-knot.md}
   \uses{def:delta-q-decoration}
 \emph{Let $p \geq 1$, $k \geq 1$ with $\gcd(p, k) = 1$, and let
 $T_{p,k}$ be the $(p, k)$-torus knot, presented as the closure
@@ -42425,7 +42430,7 @@ the same for every tableau, as centrality requires. For $\lambda = (1^p)$ this i
 
 Among all $\lambda \vdash p$ the content sum is smallest for the single column, $c\bigl((1^p)\bigr) = -p(p-1)/2$, and every other shape has a strictly larger content sum, since moving a box up and to the right raises its content. For $\lambda \neq (1^p)$ the bound is therefore strictly less than $k(p-1)$, while $(1^p)$ attains $k(p-1)$ exactly. Hence $V_{(1^p)}$ is the unique maximiser and $\alpha_{\mathrm{shift}}(\beta_{p,k}) =\allowbreak{} k(p-\allowbreak{}1)$.
 
-For the trivial channel the bound is attained with the opposite sign: $c\bigl((p)\bigr) = p(p-1)/2$ and $\chi_{(p)}(\beta_{p,k}) =\allowbreak{} q^{k(p-1)}$, with no pole. The argument uses neither $\gcd(p,k) = 1$ nor the particular values of $(p,k)$, so it holds for every $p, k \geq 1$; for the six test pairs of item 2 the exact characters in \hyperref[tbl:alpha-shift-torus-knot-table-data]{the table of test pairs} agree with it. The whole argument, including the scalar action of the full twist and the valuation bound, is formalised without hypotheses on the representation (Lean \texttt{alpha\_\allowbreak{}shift\_\allowbreak{}torus\_\allowbreak{}knot\_\allowbreak{}seminormal}). $\square$
+For the trivial channel the bound is attained with the opposite sign: $c\bigl((p)\bigr) = p(p-1)/2$ and $\chi_{(p)}(\beta_{p,k}) =\allowbreak{} q^{k(p-1)}$, with no pole. The argument uses neither $\gcd(p,k) = 1$ nor the particular values of $(p,k)$, so it holds for every $p, k \geq 1$; for the six test pairs of item 2 the exact characters in \hyperref[tbl:alpha-shift-torus-knot-table-data]{the table of test pairs} agree with it. $\square$
 \end{proof}
 
 \begin{table}[htbp]
@@ -49859,7 +49864,7 @@ where partitions with three or more rows contribute nothing, because a Schur pol
 
 \textbf{Step 3: the hook form.} The hook-content formula \cite{macdonald1995}, written with balanced $q$-integers, gives $s_\lambda(q, q^{-1}) =\allowbreak{} \prod_{x\in\lambda}[2 +\allowbreak{} c(x)]_q / [h(x)]_q$. This produces the $q$-hook product $H_q(\lambda)$ in the denominator. Setting $n = 3A$ and $x = \mathcal{A}$, the \hyperref[def:atomic-braid]{atomic braid}, gives the decomposition of the statement, with both forms of the weight $w_\lambda$. The $q$-hook product enters the denominator only through this formula, together with the content product and the normalisation $[2]_q^{-3A}$.
 
-\textbf{Check at $A = 1$.} The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$. From $[2]_q^3 = [4]_q + 2[2]_q$ we get $\mathrm{tr}_M(1) =\allowbreak{} ([4]_q +\allowbreak{} 2[2]_q)/[2]_q^3 =\allowbreak{} 1$. Also $\mathrm{tr}_M(\sigma_1) =\allowbreak{} (q[4]_q +\allowbreak{} [2]_q(q -\allowbreak{} q^{-1}))/[2]_q^3 =\allowbreak{} (q^2+\allowbreak{}1)^2/[2]_q^3 =\allowbreak{} z$. So all three Wedderburn blocks of $H_3(q)$ are present, but the alternating block $(1,1,1)$ carries zero weight in $\mathrm{tr}_M$. ∎
+\textbf{Check at $A = 1$.} The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$. From $[2]_q^3 = [4]_q + 2[2]_q$ it follows that $\mathrm{tr}_M(1) =\allowbreak{} ([4]_q +\allowbreak{} 2[2]_q)/[2]_q^3 =\allowbreak{} 1$. Also $\mathrm{tr}_M(\sigma_1) =\allowbreak{} (q[4]_q +\allowbreak{} [2]_q(q -\allowbreak{} q^{-1}))/[2]_q^3 =\allowbreak{} (q^2+\allowbreak{}1)^2/[2]_q^3 =\allowbreak{} z$. So all three Wedderburn blocks of $H_3(q)$ are present, but the alternating block $(1,1,1)$ carries zero weight in $\mathrm{tr}_M$. ∎
 \end{proof}
 
 \phantomsection\label{rem:categorical-mass-positivity}\phantomsection\label{rem:mass-spectrum-generating-function}\begin{proposition}[{Graded Markov trace as the induced trace on $J^\ell / J^{\ell+1}$}]
@@ -54944,7 +54949,7 @@ ${}^{3}$H, ${}^{3}$He & 3 ⊗ nucleon & $H_9 \hookleftarrow H_3^{\otimes 3}$ \\
 
 The leading-order piece $\rho_K^{\mathrm{LO}}$ isolates the constituent mass. The residual block-binding correction $\Delta_\lambda(K)$ encodes the specific interaction mass added by each Wedderburn block.
 
-The mass formula $M(K) =\allowbreak{} \rho_K \cdot m_e \cdot \vert \mathrm{tr}_M(\mathcal{B}_K)\vert$ defines $\rho_K$, so the decomposition above says where the binding contribution sits rather than how accurate $M(K)$ is: given the balance, the whole of $\rho_K - \rho_K^{\mathrm{LO}}$ is carried by the partition-indexed $\Delta_\lambda$ profile. The collapse at $\Delta_\lambda \equiv 0$ is stated as part of the claim rather than as commentary because it follows from the balance and is not a separate assertion. The result is a decomposition parallel to the phenomenological six-term narrative, conditional on the scattering pipeline.
+The mass formula $M(K) =\allowbreak{} \rho_K \cdot m_e \cdot \vert \mathrm{tr}_M(\mathcal{B}_K)\vert$ defines $\rho_K$, so the decomposition above says where the binding contribution sits rather than how accurate $M(K)$ is: given the balance, the whole of $\rho_K - \rho_K^{\mathrm{LO}}$ is carried by the partition-indexed $\Delta_\lambda$ profile. The collapse at $\Delta_\lambda \equiv 0$ is stated as part of the claim rather than as commentary because it follows from the balance and is not a separate assertion. The result is a decomposition parallel to the phenomenological six-term narrative.
 
 The partition list $\Lambda$ is fixed with the atom rather than quantified over. That is not a presentational choice: a hypothesis asserting the displayed identity \emph{for every} list of partitions would force the correction sum to be independent of the list it sums over, which fails as soon as a single $y_\lambda \chi^\lambda \Delta_\lambda$ term is nonzero. That refutation is proved.
 \end{proposition}
@@ -55596,7 +55601,7 @@ The coefficient $c^\nu_{\lambda_1, \ldots, \lambda_k}$ enters the identity as a 
   \blockannot[drafted]{prf:lr-tensor-character-bridge}{}{quantum-observable-universe/mass-theory/lr-tensor-character-bridge-proof.md}
   \uses{cor:lr-tensor-character-bridge}
 Setting $I = \mathbf{1}$ in
-\href{../mass-endomorphism/hecke-branching-trace-decomposition.md}{Hecke branching trace decomposition}
+\hyperref[prop:hecke-branching-trace-decomposition]{Hecke branching trace decomposition}
 collapses the operator-valued coefficient $A^\lambda_{\mu,\nu}(\mathbf{1})$
 to the identity on $V_\mu \otimes V_\nu$, so the trace splits across
 the tensor factors and the scalar prefactor reduces to the
@@ -65901,14 +65906,14 @@ For the trace characterisation, let $\sigma_1$ and $\sigma_2$ act on the two-dim
 
 \begin{proposition}[{Genus-$4$ torus knots: $\{T_{2,9}, T_{3,5}\}$ are the only solutions}]
   \label{prop:torus-knot-genus-four-unique}
-  \blockannot[compiled]{prop:torus-knot-genus-four-unique}{QOU.Archimedean.torus_knot_genus_four_unique}{quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique.md}
+  \blockannot[compiled]{prop:torus-knot-genus-four-unique}{QOU.Archimedean.TorusKnotGenusFour.torus_knot_genus_four_unique_iff}{quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique.md}
   \uses{prop:torus-knot-generators}
 \emph{Let $g \in \mathbb{Z}_{\geq 0}$. Consider torus knots $T_{m,n}$ with $2 \leq m \leq n$ and $\gcd(m, n) = 1$. The genus is $g(T_{m,n}) = (m-1)(n-1)/2$ (\hyperref[prop:torus-knot-generators]{torus knot generators}). At $g = 4$, the equation $(m-1)(n-1) = 8$ has exactly two positive integer solutions with $m \leq n$ and $\gcd(m, n) = 1$:}
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l l}
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.552\linewidth}l}
 \toprule
-Solution & $(m, n)$ & crossing number $c = m(n-1)$ & $\gcd(m, n)$ \\
+Solution & $(m, n)$ & crossing number $c =\allowbreak{} (m-\allowbreak{}1)n =\allowbreak{} \min\bigl(m(n-\allowbreak{}1),\,(m-\allowbreak{}1)n\bigr)$ & $\gcd(m, n)$ \\
 \midrule
 $(m{-}1,\, n{-}1) = (1,\, 8)$ & $(2,\, 9)$ & $9$ & $1$ (yes) \\
 $(m{-}1,\, n{-}1) = (2,\, 4)$ & $(3,\, 5)$ & $10$ & $1$ (yes) \\
@@ -65927,7 +65932,7 @@ $8 = 1 \cdot 8$ and $8 = 2 \cdot 4$.  The remaining $4 \cdot 2$ and
 $8 \cdot 1$ violate $m \leq n$ or recover the listed solutions by
 the symmetry $T_{m,n} \cong T_{n,m}$.  Coprimality $\gcd(m,n) = 1$
 holds in both cases, so $\{T_{2,9},\, T_{3,5}\}$ is the complete
-list of genus-$4$ torus knots $T_{m,n}$ with $2 \leq m \leq n$. $\square$
+list of genus-$4$ torus knots $T_{m,n}$ with $2 \leq m \leq n$. Since $m \leq n$ gives $(m-1)n \leq m(n-1)$, the crossing number $\min\bigl(m(n-1), (m-1)n\bigr)$ equals $(m-1)n$, yielding $1 \cdot 9 = 9$ for $T_{2,9}$ and $2 \cdot 5 = 10$ for $T_{3,5}$. $\square$
 \end{proof}
 
 \begin{proposition}[{$(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots}]
@@ -67100,7 +67105,7 @@ The analytic coherence of the Bloch–Wigner dilogarithm $D(z)$ and the Clausen 
 
 \begin{proposition}[{Partial closures: the $\mathrm{Cl}_2$ pentagon and the Faddeev–Kashaev limit at the boundary}]
   \label{prop:cl2-pentagon-and-faddeev-partial}
-  \blockannot[compiled]{prop:cl2-pentagon-and-faddeev-partial}{QOU.Archimedean.PartialClosures.partial_closures_at_boundary}{quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.md}
+  \blockannot[compiled]{prop:cl2-pentagon-and-faddeev-partial}{QOU.Archimedean.PartialClosures.partial_closures_at_boundary_statement}{quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.md}
 \emph{The boundary cases of the $\mathrm{Cl}_2$ pentagon identity and the Faddeev-Kashaev quasi-classical limit are unconditional theorems:}
 
 \begin{itemize}
@@ -67567,7 +67572,7 @@ Let $\mathcal{N}$ be a nuclear link in Gröbner–Shirshov normal form. Let $\ma
 
 \phantomsection\label{rem:lepton-number-categorical-properties}\begin{proposition}[{Continuant recurrence for the lepton tower $T_{2,n}$}]
   \label{prop:lepton-continuant-recurrence}
-  \blockannot[compiled]{prop:lepton-continuant-recurrence}{QOU.Archimedean.lepton_continuant_recurrence}{quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md}
+  \blockannot[compiled]{prop:lepton-continuant-recurrence}{QOU.Archimedean.LeptonContinuant.lepton_continuant_recurrence_statement}{quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md}
   \uses{def:beta-decay-skein, rem:archimedean-leptons}
 The charged lepton tower $T_{2,n}$ for $n = 3, 5, 7$ describes the $e^-, \mu^-, \tau^-$ generations. It possesses a closed-form normal form in $H_2(q) \subset H_3(q)$. A Morgan–Voyce continuant recurrence defines this form.
 
@@ -78968,7 +78973,7 @@ Readers who know de Broglie–Bohm theory will recognise a two-layer structure h
 
 \emph{So on an edge $e = (x \to y)$ of a mesh, with $\bar\rho_e = L(\rho(x), \rho(y))$, the discrete osmotic flux $\bar\rho_e\,(d_0 \log\rho)(e)$ equals $(d_0\rho)(e)$ exactly.}
 
-\textbf{Proof.} $\log$ is injective on $(0, \infty)$, so $\log y - \log x \neq 0$; multiply out. $\square$
+\textbf{Proof.} Because the real logarithm is strictly increasing and hence injective on $(0, \infty)$, the hypothesis $x \neq y$ gives $\log y - \log x \neq 0$, and multiplying $L(x, y) = (y - x)/(\log y - \log x)$ by $\log y - \log x$ yields $y - x$. On an oriented mesh edge $e = (x \to y)$ with $\rho(x) \neq \rho(y)$, substituting $\rho(x)$ and $\rho(y)$ gives $\bar\rho_e\,(d_0 \log\rho)(e) =\allowbreak{} (d_0\rho)(e)$. $\square$
 \end{lemma}
 
 \section{Markov braid-closure axioms and polynomial bar-involution tables}
@@ -81475,7 +81480,7 @@ Jaeger, Vertigan and Welsh show that exact evaluation of the Jones polynomial $V
   \label{prf:jvw-tractable-orders}
   \blockannot[drafted]{prf:jvw-tractable-orders}{}{quantum-observable-universe/information-theory/jvw-tractable-orders-proof.md}
   \uses{prop:jvw-tractable-orders}
-$1$ has order $1$ and $-1$ has order $2$. Since $i^2 = -1$ and $i^4 = 1$, $i$ is a primitive $4$th root of unity, and $-i = i^3$ is one too because $\gcd(3, 4) = 1$. The number $\omega = e^{2\pi i/3}$ is a primitive cube root of unity, and so is $\omega^{-1}$. A primitive root of unity has a unique order, so none of the six points is a primitive $6$th root. Finally $4 \nmid 6$. $\square$
+The element $1$ has multiplicative order $1$ and $-1$ has order $2$. Since $i^2 = -1$ and $i^4 = 1$, the root $i$ is a primitive $4$th root of unity, and $-i = i^3 = i^{-1}$ is also a primitive $4$th root of unity because $\gcd(3, 4) = 1$. Both $\omega = e^{2\pi i/3}$ and $\omega^{-1}$ satisfy $z^2 + z + 1 = 0$ and are primitive cube roots of unity. Because a primitive root of unity has a unique multiplicative order, none of the six points is a primitive $6$th root of unity, and $4 \nmid 6$, so for $t = q$ the orders form $\{1, 2, 3, 4\} \neq\allowbreak{} \{n : n \mid 6\}$. Under $t = q^{\pm 2}$, taking square roots sends order $1$ to $\{1, 2\}$, order $2$ to $\{4\}$, order $4$ to $\{8\}$, and order $3$ to $\{3, 6\}$, producing $\{1, 2, 3, 4, 6, 8\}$, which contains $8 \nmid 6$ and therefore differs from $\{n : n \mid 6\}$ as well. $\square$
 \end{proof}
 
 \begin{theorem}[{The geometry of incompleteness: a Turing-complete QOU has a nonempty horizon}]
@@ -93294,7 +93299,7 @@ and the bar image of this ratio is $-q^{3}$ times the ratio. In particular the r
   \label{prf:q-step-identities}
   \blockannot[compiled]{prf:q-step-identities}{QOU.Core.QStepIdentities.q_step_identities}{quantum-observable-universe/appendix-formalisation-notes/q-step-identities-proof.md}
   \uses{prop:q-step-identities}
-Each identity is a polynomial identity in $q$ and $q^{-1}$ modulo $q\,q^{-1} = 1$. For instance $\Delta_+\allowbreak{}\Delta_-\allowbreak{} = q -\allowbreak{} q\,q^{-1} -\allowbreak{} 1 +\allowbreak{} q^{-1} =\allowbreak{} [2] -\allowbreak{} 2$, and $([2]+\allowbreak{}2)([2]-\allowbreak{}2) =\allowbreak{} [2]^2 -\allowbreak{} 4 =\allowbreak{} q^2 -\allowbreak{} 2 +\allowbreak{} q^{-2} =\allowbreak{} h^2$. The bar laws follow by exchanging $q$ and $q^{-1}$. For the ratio, $1 - q^{-1} = q^{-1}(q-1)$, so $\Delta_-\allowbreak{}/\Delta_+\allowbreak{}^2 =\allowbreak{} q^{-1}(q-\allowbreak{}1)^{-1}$. Its bar image is $q/(q^{-1} - 1)$, and $q^{-1} - 1 = -q^{-1}(q-1)$ gives $q/(q^{-1}-\allowbreak{}1) =\allowbreak{} -q^{2}/(q-\allowbreak{}1) =\allowbreak{} -q^{3}\cdot q^{-1}(q-\allowbreak{}1)^{-1}$.
+Each identity is a polynomial identity in $q$ and $q^{-1}$ modulo $q\,q^{-1} = 1$. For instance $\Delta_+\allowbreak{}\Delta_-\allowbreak{} = q -\allowbreak{} q\,q^{-1} -\allowbreak{} 1 +\allowbreak{} q^{-1} =\allowbreak{} [2] -\allowbreak{} 2$, and $([2]+\allowbreak{}2)([2]-\allowbreak{}2) =\allowbreak{} [2]^2 -\allowbreak{} 4 =\allowbreak{} q^2 -\allowbreak{} 2 +\allowbreak{} q^{-2} =\allowbreak{} h^2$. The bar laws follow by exchanging $q$ and $q^{-1}$. For the ratio, $1 - q^{-1} = q^{-1}(q-1)$, so $\Delta_-\allowbreak{}/\Delta_+\allowbreak{}^2 =\allowbreak{} q^{-1}(q-\allowbreak{}1)^{-1}$. Its bar image is $q/(q^{-1} - 1)$, and $q^{-1} - 1 = -q^{-1}(q-1)$ gives $q/(q^{-1}-\allowbreak{}1) =\allowbreak{} -q^{2}/(q-\allowbreak{}1) =\allowbreak{} -q^{3}\cdot q^{-1}(q-\allowbreak{}1)^{-1}$. At $q = 2$ over $\mathbb{Q}$, the ratio equals $1/2$ whereas its bar image equals $-4$, so the ratio is not bar-invariant.
 \end{proof}
 
 \phantomsection\label{rem:base-ring-normalisation-constraint}\begin{definition}[{$\mathfrak{Q}_\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt}]
