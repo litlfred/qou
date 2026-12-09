@@ -18,6 +18,10 @@
     "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
+  "cites": [
+    "references/grandis2026",
+    "references/nikolic2017"
+  ],
   "tags": [
     "information-theory",
     "arrow-of-time",

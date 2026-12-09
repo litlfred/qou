@@ -1,4 +1,4 @@
-This construction satisfies three properties:
+The [$\Phi_q$-piece construction](#def:phi-q-piece) satisfies three properties:
 1. **Functoriality:** $K_\emptyset$ is the unlink; $K_{\{0,\dots,n-2\}}$ is the original closure.
 2. **Subset compatibility:** $K_S = (K_T)_S$ for $S \subseteq T$.
 3. **Categorical interpretation:** The pieces $K_S$ constitute the geometric shadow of the Wedderburn-block stratification. The algebraic spectral coordinate $\prod_{i \in S} \hat{V}_i$ localizes geometrically to $K_S$.

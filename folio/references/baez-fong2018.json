@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "baez-fong2018",
+  "type": "article-journal",
+  "title": "A compositional framework for passive linear networks",
+  "author": [
+    {
+      "family": "Baez",
+      "given": "John C."
+    },
+    {
+      "family": "Fong",
+      "given": "Brendan"
+    }
+  ],
+  "container-title": "Theory and Applications of Categories",
+  "volume": "33",
+  "issue": "38",
+  "page": "1158-1222",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.70930/tac/zdyktmkc",
+  "URL": "https://arxiv.org/abs/1504.05625"
+}

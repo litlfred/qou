@@ -4066,6 +4066,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ademollo-gatto1964" },
   { id: "siegert1937" },
   { id: "miyazawa1951" },
+  // 2026-12-09: Compositional passive linear networks & Lawvere-Lorentz metric enrichment (qou-egb3, qou-egb4).
+  { id: "nikolic2017" },
+  { id: "baez-fong2018" },
+  { id: "grandis2026" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
