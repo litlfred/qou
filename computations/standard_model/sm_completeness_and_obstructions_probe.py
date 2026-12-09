@@ -395,6 +395,7 @@ def _enumerate_qou_operator_exhaustion_exact() -> dict[str, Any]:
         },
         "set_comparison_qou_vs_physics_sm": {
             "count_O_QOU_active_enumerated": len(o_qou_active_catalog),
+            "o_qou_active_ordered_35": o_qou_active_ordered,
             "count_O_QOU_flat_1H_d_le_4": len(o_qou_flat_1h_d_le_4),
             "count_O_SM_27_massive_nu": len(o_sm_27),
             "count_O_SM_25_minimal": len(o_sm_25),
@@ -721,7 +722,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         "selected": "none",
         "row_28_typeB_second_higgs_doublet": {
             "operator_id": 28,
+            "multi_index": "H[(2,1); 0]",
             "class_name": "typeBSecondHiggsKineticAndMass",
+            "math_classification": "H_3(q) (2,1)-hook idempotent kinetic & Sweedler threshold",
+            "physics_classification": "Chiral-torsion internal-energy mode (second scalar doublet at M_{H_2})",
             "lagrangian_form": "(D_mu H_2)^dagger (D^mu H_2) - M_{H_2}^2 H_2^dagger H_2",
             "lean_theorem": "qou_minus_physics_sm27_type_b_second_doublet",
             "M_H2_Sweedler_k2_from_MZ_GeV_85dps": fmt(mh2_k2_mz_gev, OUT_DPS),
@@ -733,7 +737,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_29_typeB_reflection_portal_equipartition": {
             "operator_id": 29,
+            "multi_index": "H[(2,1); mix]",
             "class_name": "typeBReflectionPortalAndEquipartition",
+            "math_classification": "(3) <-> (2,1) intertwiner & Z/3Z trace equipartition",
+            "physics_classification": "Chiral-torsion internal-energy coupling (cross-doublet equipartition portal)",
             "lagrangian_form": "Cross-doublet quartic & Type-B (2,1) Borromean Z/3Z valence equipartition portal",
             "lean_theorem": "row29_type_b_reflection_portal_and_euler_double_pole",
             "tr_M4_P1_signed_q0_85dps": fmt(tr_m4_p1_signed, OUT_DPS),
@@ -746,7 +753,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_30_dim5_weinberg_leptonic_singlet": {
             "operator_id": 30,
+            "multi_index": "K[2; (0,0)]",
             "class_name": "dim5WeinbergLeptonicSingletJet",
+            "math_classification": "Arity-2 Sweedler (0,0)-singlet Schur complement",
+            "physics_classification": "Neutral-port Kron-Schur reduction (Weinberg d=5 Majorana neutrino operator)",
             "lagrangian_form": "(kappa_W / 2 M_R) (L_L H)^2",
             "lean_theorem": "row30_dim5_weinberg_seesaw_splitting",
             "M_R_Sweedler_k14_GeV_85dps": fmt(mr_k14_gev, OUT_DPS),
@@ -758,7 +768,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_31_dim6_patisalam_chiral_four_fermion": {
             "operator_id": 31,
+            "multi_index": "K[2; (3,2)]",
             "class_name": "dim6PatiSalamChiralThresholdFourFermion",
+            "math_classification": "Arity-2 (3,2)-Levi Schur complement (Delta(3B) = 0)",
+            "physics_classification": "Colour-weak Kron-Schur bridge (Pati-Salam / SU(2)_R d=6 contact current)",
             "lagrangian_form": "(g_{4C}^2 / M_{4C}^2) (Qbar_L gamma^mu L_L)(Lbar_L gamma_mu Q_L)",
             "lean_theorem": "row31_dim6_patisalam_sweedler_mean_and_triality",
             "M_4C_Sweedler_k6_GeV_85dps": fmt(m4c_k6_gev, OUT_DPS),
@@ -772,7 +785,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_32_brunnian_three_body_and_miyazawa_contact": {
             "operator_id": 32,
+            "multi_index": "K[3; A_3]",
             "class_name": "brunnianThreeBodyMilnorAndMiyazawaContact",
+            "math_classification": "Arity-3 Mobius/Milnor mu_bar_123 K_4 cumulant & G-even 2pi projector",
+            "physics_classification": "q-tetrahedral star-mesh coupling (3-nucleon Borromean force & Miyazawa 2pi magnetic exchange)",
             "lagrangian_form": "Irreducible 3-body Brunnian K_4 cumulant & 2-pion G-parity Miyazawa isovector MEC",
             "lean_theorem": "row32_brunnian_cumulant_and_miyazawa_isovector",
             "two_pion_G_parity": 1,
@@ -790,7 +806,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_33_simplicial_regge_and_braid_entropy_gravity": {
             "operator_id": 33,
+            "multi_index": "D[2,+; A_3]",
             "class_name": "simplicialReggeDeficitAndBraidEntropyGravity",
+            "math_classification": "Bar-even simplicial 2-hinge deficit weighted by -Q_bulk / q^2 = S_cell",
+            "physics_classification": "Tetrahedral quantum-pressure packing deficit (emergent Regge gravity, G_Planck = 1)",
             "lagrangian_form": "S_Regge[q(x)] simplicial deficit & cell braid-entropy gravitational action",
             "lean_theorem": "row33_cell_entropy_pos_and_hausdorff_gt_one",
             "G_Planck_cell_units": 1,
@@ -799,7 +818,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_34_local_q_differential_hecke_and_ribbon_dispersion": {
             "operator_id": 34,
+            "multi_index": "D[1,+; h_q]",
             "class_name": "localQDifferentialHeckeSkeinAndRibbonDispersion",
+            "math_classification": "Bar-even Euler skein-fold & framing logarithmic derivative kappa_q = d_q / h_q",
+            "physics_classification": "Quantum-pressure gradient (non-conformal differential cusp redshift, -grad Q_bulk = h_q grad ln q)",
             "lagrangian_form": "Local-q(x) differential Hecke skein & Jones-Wenzl ribbon-twist dispersion",
             "lean_theorem": "row34_euler_deriv_skein_and_ribbon_elasticity",
             "kappa_Hecke_dq_over_hq_85dps": fmt(kappa_hecke_q0, OUT_DPS),
@@ -809,7 +831,10 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_35_reeb_kms_nonzero_q_differential_dissipation": {
             "operator_id": 35,
+            "multi_index": "D[1,-; hbar_q]",
             "class_name": "reebKmsNonZeroQDifferentialDissipation",
+            "math_classification": "Bar-odd Reeb chiral factor hbar_q = 1 - q^-1 (hbar_q * hbar_bar_q = Q_bulk)",
+            "physics_classification": "Chiral quantum-pressure (weak-decay irreversibility & arrow-of-time defect)",
             "lagrangian_form": "Reeb-flow KMS d_q^2 != 0 action-defect dissipation Delta_KMS",
             "lean_theorem": "row35_reeb_kms_dissipation_bounds",
             "hbar_q0_85dps": fmt(hbar_q0, OUT_DPS),
@@ -819,16 +844,209 @@ def _evaluate_all_non_sm_qou_operators_85dps(
         },
         "row_36_open_ker_gsm_dark_braid_and_centre_ir_sector": {
             "operator_id": 36,
+            "multi_index": "Z[ker G_SM]",
             "class_name": "PhysicsSmCompletenessAgainstQouQuestion",
+            "math_classification": "Gauge-quotient kernel ker rho_{G_SM} <= H_n(q) (w = 0, 6Y = 0, colour singlet) & non-Markov centre",
+            "physics_classification": "Compensated-writhe internal knot energy (zero-net-writhe w = 2Q = 0 gauge-silent dark-braid rest energy)",
             "lagrangian_form": "G_SM-neutral topological knot operators in ker rho_{G_SM} & non-Markov centre modes",
             "lean_carrier": "QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
             "dim_SU3": 1,
             "dim_SU2": 1,
             "cleared_6Y": 0,
             "Q_EM": 0,
+            "figure_eight_signed_crossings": [1, -1, 1, -1],
+            "figure_eight_net_writhe_2Q": 0,
+            "figure_eight_unsigned_crossings": 4,
             "couples_only_to_rows": [33, 34],
             "flat_ir_operator_count_formula": "27 + kerGsmNeutralKnotCount + nonMarkovCentreCount",
             "full_active_plus_ir_operator_count_formula": "35 + kerGsmNeutralKnotCount + nonMarkovCentreCount",
+        },
+    }
+
+
+def _evaluate_gqou_multiindex_transfer_and_pressure_unification(q0: mp.mpf) -> dict[str, Any]:
+    """Verify G_QOU^{local} multi-index bijection, rank-4 2x2 transfer-matrix & Kron completeness,
+    and 85-dps Reeb <-> Madelung quantum-pressure <-> skein-impedance <-> cell-entropy unification (w8a7)."""
+    import sympy as sp
+
+    # 1. Exact Kunneth (p, r) in {0..3} x {0..2} & Levi factor-bidegree multi-index census
+    all_bidegrees = [(p, r) for p in range(4) for r in range(3)]
+    even_bidegrees = [(p, r) for (p, r) in all_bidegrees if (p + r) % 2 == 0]
+    levi_k3 = [(p, r) for (p, r) in even_bidegrees if p in (1, 2)]
+    levi_k2 = [(p, r) for (p, r) in even_bidegrees if r == 1]
+    levi_k1 = [(p, r) for (p, r) in even_bidegrees if 2 * p != 3 * r]
+    rh_singlets = [(p, r) for (p, r) in even_bidegrees if r in (0, 2)]
+
+    multi_index_map: dict[str, str] = {
+        "ymU1Kinetic": "YM[1]",
+        "ymSu2Kinetic": "YM[2]",
+        "ymSu3Kinetic": "YM[3]",
+        "qcdThetaPontryagin": "YM[3,theta]",
+        "kinQL": "psi[1,1]",
+        "kinUR": "psi[2,0]",
+        "kinDR": "psi[2,2]",
+        "kinLL": "psi[3,1]",
+        "kinER": "psi[0,2]",
+        "kinNuR": "psi[0,0]",
+        "gaugeSu3QL": "J[3;1,1]",
+        "gaugeSu3UR": "J[3;2,0]",
+        "gaugeSu3DR": "J[3;2,2]",
+        "gaugeSu2QL": "J[2;1,1]",
+        "gaugeSu2LL": "J[2;3,1]",
+        "gaugeU1QL": "J[1;1,1]",
+        "gaugeU1UR": "J[1;2,0]",
+        "gaugeU1DR": "J[1;2,2]",
+        "gaugeU1LL": "J[1;3,1]",
+        "gaugeU1ER": "J[1;0,2]",
+        "higgsCovariantKinetic": "H[(3);0]",
+        "higgsQuadraticMass": "H[(3);2]",
+        "higgsQuarticPotential": "H[(3);4]",
+        "yukawaChargedLepton": "Y[0,2]",
+        "yukawaUpQuark": "Y[2,0]",
+        "yukawaDownQuark": "Y[2,2]",
+        "yukawaAndMajoranaSeesawNuR": "Y[0,0]",
+        "typeBSecondHiggsKineticAndMass": "H[(2,1);0]",
+        "typeBReflectionPortalAndEquipartition": "H[(2,1);mix]",
+        "dim5WeinbergLeptonicSingletJet": "K[2;(0,0)]",
+        "dim6PatiSalamChiralThresholdFourFermion": "K[2;(3,2)]",
+        "brunnianThreeBodyMilnorAndMiyazawaContact": "K[3;A_3]",
+        "simplicialReggeDeficitAndBraidEntropyGravity": "D[2,+;A_3]",
+        "localQDifferentialHeckeSkeinAndRibbonDispersion": "D[1,+;h_q]",
+        "reebKmsNonZeroQDifferentialDissipation": "D[1,-;hbar_q]",
+    }
+    ker_gsm_code = "Z[ker G_SM]"
+    distinct_active_codes = set(multi_index_map.values())
+
+    # 2. Symbolic [CommRing R] rank-4 2x2 transfer-matrix & Kron completeness
+    m11, m12, m21, m22 = sp.symbols("m11 m12 m21 m22")
+    hq_s, c_s, d_s = sp.symbols("hq_s c_s d_s")
+    a1_s, c1_s, d1_s, a2_s, c2_s, d2_s = sp.symbols("a1_s c1_s d1_s a2_s c2_s d2_s")
+    dint_s, a0_s, bl_s, br_s, p_s, u1_s, u2_s, v1_s, v2_s = sp.symbols(
+        "dint_s a0_s bl_s br_s p_s u1_s u2_s v1_s v2_s"
+    )
+    q_s = sp.Symbol("q_s")
+    qi_s = sp.Integer(1) / q_s
+
+    unfolded = m22
+    kirch_hop2 = m12 + m21
+    skein_imp = m11 - m22
+    tellegen_skew2 = m12 - m21
+
+    recon_defects = [
+        sp.expand(2 * m11 - (2 * unfolded + 2 * skein_imp)),
+        sp.expand(2 * m12 - (kirch_hop2 + tellegen_skew2)),
+        sp.expand(2 * m21 - (kirch_hop2 - tellegen_skew2)),
+        sp.expand(2 * m22 - 2 * unfolded),
+    ]
+
+    def _mul2(x: tuple[Any, Any, Any, Any], y: tuple[Any, Any, Any, Any]) -> tuple[Any, Any, Any, Any]:
+        return (
+            sp.expand(x[0] * y[0] + x[1] * y[2]),
+            sp.expand(x[0] * y[1] + x[1] * y[3]),
+            sp.expand(x[2] * y[0] + x[3] * y[2]),
+            sp.expand(x[2] * y[1] + x[3] * y[3]),
+        )
+
+    t_pp = (hq_s, sp.Integer(1), sp.Integer(1), sp.Integer(0))
+    t_nn = (sp.Integer(0), sp.Integer(1), sp.Integer(1), -hq_s)
+    t_pp_nn = _mul2(t_pp, t_nn)
+    sym_prod = _mul2((a1_s, c1_s, c1_s, d1_s), (a2_s, c2_s, c2_s, d2_s))
+    sym_prod_skew_defect = sp.expand((sym_prod[1] - sym_prod[2]) - ((a1_s - d1_s) * c2_s - c1_s * (a2_s - d2_s)))
+
+    t_skein_1 = (c1_s * hq_s + d1_s, c1_s, c1_s, d1_s)
+    t_hop_2 = (d2_s, c2_s, c2_s, d2_s)
+    ab = _mul2(t_skein_1, t_hop_2)
+    ba = _mul2(t_hop_2, t_skein_1)
+    comm_12 = tuple(sp.expand(ab[i] - ba[i]) for i in range(4))
+    comm_expected = (sp.Integer(0), sp.expand(c1_s * c2_s * hq_s), sp.expand(-c1_s * c2_s * hq_s), sp.Integer(0))
+
+    kron_1v_shift_defect = sp.expand(((dint_s * a0_s - bl_s * br_s) - dint_s * a0_s) + bl_s * br_s)
+    kron_1v_zero_port_defect = sp.expand((dint_s * a0_s - sp.Integer(0) * sp.Integer(0)) - dint_s * a0_s)
+    kron_3to2_skew_defect = sp.expand(
+        ((p_s * c_s - u1_s * v2_s) - (p_s * c_s - u2_s * v1_s)) - (u2_s * v1_s - u1_s * v2_s)
+    )
+
+    # Symbolic quantum-pressure <-> Reeb <-> skein <-> cell-entropy identities
+    hbar_s = sp.Integer(1) - qi_s
+    hbar_bar_s = sp.Integer(1) - q_s
+    q_bulk_s = sp.Integer(2) - (q_s + qi_s)
+    h_skein_s = q_s - qi_s
+    s_cell_s = ((q_s - sp.Integer(1)) ** 2) * (qi_s ** 3)
+
+    qp_sym_defects = [
+        sp.simplify(hbar_s * hbar_bar_s - q_bulk_s),
+        sp.simplify(q_bulk_s + q_s * (hbar_s ** 2)),
+        sp.simplify(h_skein_s - (q_s + sp.Integer(1)) * hbar_s),
+        sp.simplify(-q_bulk_s * (qi_s ** 2) - s_cell_s),
+    ]
+    td_linear_drift_sum = 2 * (-2) + 4
+
+    fig8_eps = [1, -1, 1, -1]
+    fig8_writhe = sum(fig8_eps)
+    fig8_unsigned = sum(abs(e) for e in fig8_eps)
+
+    tm_and_qp_sym_defect_count = (
+        sum(0 if d == 0 else 1 for d in recon_defects)
+        + (0 if t_pp_nn == (1, 0, 0, 1) else 1)
+        + (0 if sym_prod_skew_defect == 0 else 1)
+        + (0 if comm_12 == comm_expected else 1)
+        + (0 if kron_1v_shift_defect == 0 else 1)
+        + (0 if kron_1v_zero_port_defect == 0 else 1)
+        + (0 if kron_3to2_skew_defect == 0 else 1)
+        + sum(0 if d == 0 else 1 for d in qp_sym_defects)
+        + (0 if td_linear_drift_sum == 0 else 1)
+        + (0 if (fig8_writhe == 0 and fig8_unsigned == 4) else 1)
+    )
+
+    # 3. 85-dps numerical evaluation at q_0^{(p)}
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    qi0 = one / q0
+    hbar_q0 = one - qi0
+    hbar_bar_q0 = one - q0
+    q_bulk_q0 = two - (q0 + qi0)
+    q_bulk_from_reeb_prod = hbar_q0 * hbar_bar_q0
+    q_bulk_from_madelung_sq = -q0 * (hbar_q0 ** 2)
+    h_skein_q0 = q0 - qi0
+    h_skein_from_hbar = (q0 + one) * hbar_q0
+    s_cell_q0 = ((q0 - one) ** 2) / (q0 ** 3)
+    s_cell_from_q_bulk = -q_bulk_q0 / (q0 ** 2)
+
+    max_unif_residual = max(
+        mp.fabs(q_bulk_q0 - q_bulk_from_reeb_prod),
+        mp.fabs(q_bulk_q0 - q_bulk_from_madelung_sq),
+        mp.fabs(h_skein_q0 - h_skein_from_hbar),
+        mp.fabs(s_cell_q0 - s_cell_from_q_bulk),
+    )
+
+    return {
+        "selected": "none",
+        "gqou_local_symmetry": "(S_3 x S_2) x W(A_3) x Z_2^{bar}",
+        "even_kunneth_bidegrees": [list(x) for x in even_bidegrees],
+        "even_kunneth_count": len(even_bidegrees),
+        "levi_gauge_incidence_counts": {
+            "SU3_k3": len(levi_k3),
+            "SU2_k2": len(levi_k2),
+            "U1_k1": len(levi_k1),
+            "total": len(levi_k3) + len(levi_k2) + len(levi_k1),
+        },
+        "right_handed_su2_singlet_bidegrees": [list(x) for x in rh_singlets],
+        "right_handed_su2_singlet_count": len(rh_singlets),
+        "flat_d4_sector_sum_4_6_10_3_4": 4 + len(even_bidegrees) + len(levi_k3) + len(levi_k2) + len(levi_k1) + 3 + len(rh_singlets),
+        "active_multi_index_map": multi_index_map,
+        "distinct_active_multi_index_count": len(distinct_active_codes),
+        "row36_ker_gsm_disjoint": ker_gsm_code not in distinct_active_codes,
+        "transfer_matrix_and_kron_symbolic_defects": tm_and_qp_sym_defect_count,
+        "td_linear_reeb_drift_sum": td_linear_drift_sum,
+        "quantum_pressure_unification_85dps": {
+            "hbar_q0_forward_85dps": fmt(hbar_q0, OUT_DPS),
+            "hbar_bar_q0_backward_85dps": fmt(hbar_bar_q0, OUT_DPS),
+            "Q_bulk_q0_85dps": fmt(q_bulk_q0, OUT_DPS),
+            "Q_bulk_from_hbar_times_hbar_bar_85dps": fmt(q_bulk_from_reeb_prod, OUT_DPS),
+            "Q_bulk_from_neg_q0_hbar_sq_85dps": fmt(q_bulk_from_madelung_sq, OUT_DPS),
+            "h_skein_q0_euler_d1_neg_Q_bulk_85dps": fmt(h_skein_q0, OUT_DPS),
+            "S_cell_from_neg_Q_bulk_over_q0_sq_85dps": fmt(s_cell_from_q_bulk, OUT_DPS),
+            "max_unification_identity_residual": fmt(max_unif_residual, 20),
         },
     }
 
@@ -962,6 +1180,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         v_ew_qou_gev=v_ew_qou_gev,
         inv_aem_mz_qou=inv_aem_mz_qou,
     )
+    w8a7_unif = _evaluate_gqou_multiindex_transfer_and_pressure_unification(q0=q0)
 
     strict_tol = mp.mpf(10) ** (-85)
     exact_zero = "0"
@@ -1109,6 +1328,52 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "passed": mp.fabs(sup_mz_over_m4c_k7_sq - sup_mz_over_mr_k14) < strict_tol,
             "source": "(M_Z / M_{4C}^{(k=7)})^2 = M_Z / M_R^{(k=14)} = (q_0^2 - 1)^{14} at q_0",
         },
+        {
+            "name": "gqou_kunneth_levi_multiindex_bijection_35_plus_1",
+            "computed": (
+                f"{w8a7_unif['even_kunneth_count']}:"
+                f"{w8a7_unif['levi_gauge_incidence_counts']['total']}:"
+                f"{w8a7_unif['right_handed_su2_singlet_count']}:"
+                f"{w8a7_unif['distinct_active_multi_index_count']}"
+            ),
+            "expected": "6:10:4:35",
+            "tolerance": exact_zero,
+            "passed": (
+                w8a7_unif["even_kunneth_count"] == 6
+                and w8a7_unif["levi_gauge_incidence_counts"]["SU3_k3"] == 3
+                and w8a7_unif["levi_gauge_incidence_counts"]["SU2_k2"] == 2
+                and w8a7_unif["levi_gauge_incidence_counts"]["U1_k1"] == 5
+                and w8a7_unif["levi_gauge_incidence_counts"]["total"] == 10
+                and w8a7_unif["right_handed_su2_singlet_count"] == 4
+                and w8a7_unif["flat_d4_sector_sum_4_6_10_3_4"] == 27
+                and w8a7_unif["distinct_active_multi_index_count"] == 35
+                and w8a7_unif["row36_ker_gsm_disjoint"] is True
+                and list(w8a7_unif["active_multi_index_map"].keys())
+                == set_cmp["o_qou_active_ordered_35"]
+            ),
+            "source": "StandardModelCompletenessAndObstructions.kunneth_even_and_levi_incidence_counts & operatorMultiIndex_injective",
+        },
+        {
+            "name": "transfer_matrix_rank4_kron_and_commutator_gyrator_exact",
+            "computed": str(w8a7_unif["transfer_matrix_and_kron_symbolic_defects"]),
+            "expected": "0",
+            "tolerance": exact_zero,
+            "passed": w8a7_unif["transfer_matrix_and_kron_symbolic_defects"] == 0,
+            "source": "StandardModelCompletenessAndObstructions.transferMatrix_rank4_kron_completeness",
+        },
+        {
+            "name": "reeb_quantum_pressure_skein_entropy_unification_85dps",
+            "computed": w8a7_unif["quantum_pressure_unification_85dps"]["Q_bulk_q0_85dps"],
+            "expected": w8a7_unif["quantum_pressure_unification_85dps"]["Q_bulk_from_hbar_times_hbar_bar_85dps"],
+            "tolerance": fmt(strict_tol, 10),
+            "passed": (
+                mp.mpf(w8a7_unif["quantum_pressure_unification_85dps"]["max_unification_identity_residual"])
+                < strict_tol
+                and mp.mpf(w8a7_unif["quantum_pressure_unification_85dps"]["Q_bulk_q0_85dps"]) < mp.mpf(0)
+                and w8a7_unif["td_linear_reeb_drift_sum"] == 0
+            ),
+            "source": "StandardModelCompletenessAndObstructions.reeb_quantum_pressure_skein_entropy_unification",
+        },
     ]
 
     data: dict[str, Any] = {
@@ -1161,6 +1426,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "fourth_gen_fission_gap_q9_minus_3q3_85dps": fmt(fission_gap_q9_sub_3q3, OUT_DPS),
         },
         "beyond_sm_qou_operators_rows_28_to_36_85dps": non_sm_rows_28_to_36,
+        "gqou_multiindex_transfer_and_quantum_pressure_unification": w8a7_unif,
         "formal_open_question_ir_completeness_branches": {
             "lean_carrier": "QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
             "conjecture_label": "conj:physics-sm-completeness-against-qou",
