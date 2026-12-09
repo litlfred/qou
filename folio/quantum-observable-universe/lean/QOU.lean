@@ -2460,6 +2460,7 @@ import QOU.StandardModel.SixStrandClusterChargeGellMannNishijima
 import QOU.StandardModel.Sl5BrokenRoots
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
+import QOU.StandardModel.StandardModelCompletenessAndObstructions
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
