@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "siegert1937",
+  "type": "article-journal",
+  "title": "Note on the Interaction Between Nuclei and Electromagnetic Radiation",
+  "author": [
+    {
+      "family": "Siegert",
+      "given": "A. J. F."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "52",
+  "issue": "8",
+  "page": "787-789",
+  "issued": {
+    "date-parts": [
+      [
+        1937
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.52.787",
+  "URL": "https://doi.org/10.1103/PhysRev.52.787"
+}
