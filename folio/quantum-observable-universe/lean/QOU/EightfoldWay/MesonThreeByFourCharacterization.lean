@@ -165,16 +165,8 @@ the pion clasp `(3, 3)` and kaon clasp `(3, 5)` to the **identical** matrix `!![
 of trace `-1`, proving their classical trace ratio is `(-1) / (-1) = 1 ≠ 12`. -/
 theorem claspHecke21_pion_eq_kaon_at_one {K : Type*} [Field K] :
     claspHecke21 (1 : K) 3 3 = claspHecke21 (1 : K) 3 5 ∧
-    (claspHecke21 (1 : K) 3 3).trace = -1 := by
-  have h1 : (1 : K) ≠ 0 := one_ne_zero
-  unfold claspHecke21
-  rw [rho21_sigma0_pow3 h1, rho21_sigma1_inv_pow3 h1, rho21_sigma1_inv_pow5 h1,
-    rho21_sigma0_eq, rho21_sigma1_inv_eq]
-  refine ⟨?_, ?_⟩
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · simp [Matrix.trace_fin_two]
+    (claspHecke21 (1 : K) 3 3).trace = -1 :=
+  QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.claspHecke21_pion_eq_kaon_at_one_commRing
 
 end HeckeClassicalCollapseObstruction
 

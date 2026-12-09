@@ -3394,3 +3394,5 @@ import QOU.Spacetime.OpenInterfaceClosures
 import QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
 import QOU.Transcendental.StandardModel.WeinbergAngleRgRunningReal
+import QOU.EightfoldWay.beta4_hook
+import QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge
