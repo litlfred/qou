@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T00:40:04Z
+updated_at: 2026-12-09T04:57:20Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -79,3 +79,10 @@ Owner-approved Wave-3 Accuracy checklist (2026-12-09, `parent: qou-10v9`):
 - [ ] `qou-ac8h`: Wave-3 Accuracy 4 — Composite nuclear $\beta$-decay half-lives $t_{1/2}$ (${}^3\mathrm{H}$ `-3.0%`, ${}^{137}\mathrm{Cs}$ `+9.5%`) with inner radiative box $\Delta_R^V$ & finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 `[Unclassified]` Table 3.4a $Q_{\beta^-}$ rows (`71.7%` median; `ACCURACY.md` §1c & Table 3.4a);
 - [ ] `qou-ac9f`: Wave-3 Accuracy 5 — Few-body light cluster binding ($A=2..12$: ${}^2\mathrm{H}, {}^3\mathrm{H}, {}^6\mathrm{Li}$ halo, ${}^{12}\mathrm{C}$ $3\alpha$) & touching-dumb-bell $2\alpha$ ${}^8\mathrm{Be} \to 2\alpha$ Gamow resonance width $\Gamma({}^8\mathrm{Be})$ (`-87.0%`; `ACCURACY.md` Priority #7, Table 3.2a & Table 3.7b);
 - [ ] `qou-ac0w`: Wave-3 Accuracy 6 — De-select scan-chosen kaon-to-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ (`[Selected] -> [Conditional]/[Derived]`) & zero-fit 1-loop electroweak RG running $\sin^2\theta_W(0) = 3/8 \to \sin^2\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c).
+
+Owner-approved Wave-4 Zero-Fit Algebraic & Scorecard Closures (2026-12-09, v2.0 Post-Red-Team Scrub `RT-01..RT-10`, `parent: qou-10v9`):
+- [ ] `qou-w4e2`: Wave-4 Phase 1A — Full 3×3 Skew-Cayley Electroweak Unitarity, Correlated `(V_ud^★, g_A^★, Δ_R^V)` `(Ft, τ_n)` Evaluation, & Two-Coupling Projective GQW Weinberg Running (`RT-02, RT-03`);
+- [ ] `qou-w4n1`: Wave-4 Phase 1B — Unified Zero-Fit Nuclear Functional `B★★(Z, N)` & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (`RT-01`, 0 Bulk Double-Count);
+- [ ] `qou-w4s4`: Wave-4 Phase 1C — Closing Spacetime `[OPEN]` Interfaces: `TL_3`/`H_3` `(2,1)` `AW(3)` `q`-Heun Accessory Map, Unimodular `T_d` Cometric `O(h)` Viscosity Cancellation, & `2 ↔ 3` Pachner Regge Cocycle (`RT-06, RT-07`);
+- [ ] `qou-w4m3`: Wave-4 Phase 2A — First-Principles `Δm_np` Closure: Corrected Relativistic Elastic Born Cottingham `(I_0, I_2)` + `SU(6)` Diquark `Q_iso` + `#13260` Type-B Strong Split (`RT-04, RT-05`);
+- [ ] `qou-w4d5`: Wave-4 Phase 2B — Unsaturated Pre-α (`A = 2, 3`) Dipole-Regularized Coupled `³S₁–³D₁` Deuteron System (`G = diag(8,1)` Self-Adjoint) & Hall–Post `K_3` Triton Identity (`RT-08, RT-09, RT-10`).
