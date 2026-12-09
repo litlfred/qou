@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w5e5
-title: "Wave-5C Gap-Closure 5 \u2014 Two-Stage Projective GQW Electroweak Threshold RG (N_H = 2 Type-B Higgs & Bar-Chiral M_R(q\u2080)) + Bottle-vs-Beam \u03c4_n(q\u2080) Discriminator (TwoStageWeinbergThresholdRG.lean)"
-status: todo
+# qou-w5e5
+title: Wave-5C Gap-Closure 5 — Two-Stage Projective GQW Electroweak Threshold RG (N_H = 2 Type-B Higgs & Bar-Chiral M_R(q₀)) + Bottle-vs-Beam τ_n(q₀) Discriminator (TwoStageWeinbergThresholdRG.lean)
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T08:51:21Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -104,3 +103,5 @@ Execute strictly under the serialized Lean lock (/tmp/qou-lean-gate.lock, ≤ 3�
 * **Row-2 Lack of 1p Core & Coulson–Bent Hybridization (qou-w5c7):**  
   * H. A. Bent, *An appraisal of valence-bond structures and hybridization in compounds of the first-row elements*, *Chem. Rev.* **61** (1961), 275–311.  
   * W. Kutzelnigg, *Chemical bonding in higher main group elements*, *Angew. Chem. Int. Ed.* **23** (1984), 272–295.
+
+- 2026-12-09T08:51Z (merge-steward): Completed Wave-5C Gap-Closure 5 (`QOU.StandardModel.TwoStageWeinbergThresholdRG` Stage-`T2` `0 sorry` + 85-dps two-stage LR + `N_H=2` threshold witness: `sin²θ_W(M_Z)` `-336 ppm` / `-1.94σ`, 2-loop `α_s(M_Z) = 0.11617` [`-1.55%`, `22x–28x` desert closure], locked bottle-vs-beam `τ_n* = 882.65 s`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13291 (`3cc7afa926444ec0de36bc4c8eb1b724527b590c` -> `bb585ff3c4a07dfb456c97e90ed9d9ec2ec82197`).
