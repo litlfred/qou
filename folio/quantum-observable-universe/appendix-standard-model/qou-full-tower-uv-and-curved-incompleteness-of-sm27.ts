@@ -11,6 +11,8 @@ export default proposition({
   uses: [
     "prop:qou-flat-d4-operator-exhaustion",
     "def:aether-parameter",
+    "prop:discrete-quantum-pressure",
+    "prop:kron-reduction",
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "thm:nearest-neighbor-complex-cayley-su3",
   ],

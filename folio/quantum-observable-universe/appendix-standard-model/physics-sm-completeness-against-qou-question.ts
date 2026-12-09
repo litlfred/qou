@@ -10,6 +10,7 @@ export default conjecture({
   },
   uses: [
     "thm:qou-operator-exhaustion-vs-physics-sm",
+    "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "def:quantum-observable-universe",
     "def:aether-parameter",
     "def:gauge-action-groupoid",

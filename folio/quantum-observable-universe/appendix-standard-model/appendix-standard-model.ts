@@ -162,6 +162,8 @@ export default chapter({
         "qou-full-tower-uv-and-curved-incompleteness-of-sm27-proof",
         "qou-operator-exhaustion-vs-physics-sm",
         "qou-operator-exhaustion-vs-physics-sm-proof",
+        "gqou-multiindex-transfer-and-quantum-pressure-unification",
+        "gqou-multiindex-transfer-and-quantum-pressure-unification-proof",
         "physics-sm-completeness-against-qou-question",
         "physics-sm-infrared-completeness-branch",
         "physics-sm-infrared-incompleteness-branch",

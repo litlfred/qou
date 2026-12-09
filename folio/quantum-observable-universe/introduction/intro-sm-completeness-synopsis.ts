@@ -2,13 +2,15 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:intro-sm-completeness-synopsis",
-  title: "Standard Model operator exhaustion and beyond-Standard-Model QOU operator ledger (Rows 28--36)",
+  title:
+    "Standard Model operator exhaustion, $G_{\\mathrm{QOU}}^{\\mathrm{local}}$ multi-index and transfer-matrix synthesis, and beyond-Standard-Model operator ledger (Rows 28--36)",
   uses: [
     "tbl:intro-sm-26-parameters",
     "app:standard-model",
     "prop:qou-flat-d4-operator-exhaustion",
     "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
     "thm:qou-operator-exhaustion-vs-physics-sm",
+    "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "conj:physics-sm-completeness-against-qou",
     "conj:physics-sm-infrared-completeness-branch",
     "conj:physics-sm-infrared-incompleteness-branch",
@@ -17,6 +19,11 @@ export default prose({
     "conj:sm-hypercharge-invariant",
     "conj:sm-colour-stabilizer-action",
     "conj:strong-cp-nearest-neighbor-su3-coupling",
+    "prop:discrete-quantum-pressure",
+    "prop:transfer-matrix-identities",
+    "prop:kron-reduction",
+    "prop:kirchhoff-tellegen-ckm-light-binding",
+    "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
     "prop:hypercharge-fermat-cubic",
     "thm:type-b-muon-equipartition-discharge",
@@ -28,6 +35,9 @@ export default prose({
   cites: [
     "codata2022",
     "pdg2024",
+    "madelung1927",
+    "bohm1952",
+    "reshetikhin-turaev1990",
     "lohitsiri-tong2020-hypercharge-flt",
     "minkowski1977",
     "babu-leung-pantaleone1993",
@@ -38,6 +48,8 @@ export default prose({
     "introduction",
     "standard-model",
     "operator-completeness",
+    "transfer-matrix",
+    "quantum-pressure",
     "synopsis",
     "open-problem",
   ],
@@ -46,7 +58,7 @@ export default prose({
       kind: "status",
       date: "2026-12-09",
       body:
-        "Reader-facing synopsis and term-by-term ledger of all 9 beyond-Standard-Model QOU operator sectors (`Rows 28-35` active operators + `Row 36` open `ker rho_{G_SM}` IR sector, continuing `tbl:intro-sm-26-parameters` `Rows 1-27`), backed by Stage-`T2` `[CommRing R]` theorems in `QOU/StandardModel/StandardModelCompletenessAndObstructions.lean` and 85-dps evaluations in `computations/standard_model/sm-completeness-and-obstructions.witness.json` (bean qou-w8a4).",
+        "Reader-facing synopsis uniting the `G_QOU^{local} = (S_3 x S_2) x W(A_3) x Z_2^{bar}` multi-index bijection, rank-4 `2x2` transfer-matrix & Kron-Schur completeness, and Madelung quantum-pressure synthesis (`thm:gqou-multiindex-transfer-and-quantum-pressure-unification`) with the dual mathematical/physical ledger of Rows 28-36 (continuing `tbl:intro-sm-26-parameters` Rows 1-27) and the 12-family braid/tetrahedral/transfer-matrix correspondence table (beans qou-w8a4, qou-w8a7).",
     },
   ],
 });
