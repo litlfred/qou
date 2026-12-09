@@ -1,0 +1,3 @@
+Assembling surface-integral entropy, tick-rate temperature, Frobenius pairing pressure, and [fibre knot-capacity volume](#def:quantum-volume) produces four conjugate state variables defined without classical phase-space averaging. Pairing these four observables across an adiabatic boundary yields an exact deformed equation of state that reduces to $P V = N k_{\mathrm{B}} T$ as the braiding defect vanishes.
+
+Normalising temperature and entropy in natural step units sets the categorical Boltzmann constant to unity while expressing the molar gas scale through the underlying hyperbolic link volume. Evaluating the resulting partition sum on the simplest closed-braid spectrum recovers the discrete electronic energy levels of monatomic hydrogen.

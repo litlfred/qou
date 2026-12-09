@@ -1,12 +1,12 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter 8: Information-Theoretic Perspectives.
+ * Chapter 21: Information-Theoretic Perspectives.
  *
  * Emergent gravity from information geometry, Planck-scale information
- * units, information-theoretic time, Big Bang through an information
- * lens, computation at Planck time lengths, statistical mechanics,
- * and alternative Euler-characteristic scenarios.
+ * units, information-theoretic time, causal velocity and mass--energy
+ * equivalence, computation at Planck time lengths, skein bandwidth rigidity,
+ * statistical mechanics, and jet horizons.
  */
 export default chapter({
   title: "Information-Theoretic Perspectives",
@@ -25,7 +25,7 @@ export default chapter({
       title: "Time and Computation",
       label: "sec:info-time-computation",
       blocks: [
-        "info-time-computation-intro",
+        "time-reeb-planck-dynamics-intro",
         "time-info",
         "planck-time",
         "information-theoretic-time",
@@ -33,12 +33,6 @@ export default chapter({
         "reeb-operations-per-planck-proof",
         "big-bang-info",
         "planck-computation",
-        // Ledger §5 orphan integration (2026-07-12): interpretive remark
-        // on computational time, categorical dynamics, and the proposed
-        // four-domain Planck-step dictionary.
-        // Decision 7: the hbar_q / Reeb-coefficient result and its two
-        // qualifications — the finite-q gradient/Reeb mixing, and the
-        // share-versus-total reading of the two Planck lengths.
         "reeb-coefficient-is-hbar-q",
         "reeb-coefficient-is-hbar-q-proof",
         "connes-distance-not-reeb-step-count",
@@ -56,11 +50,10 @@ export default chapter({
         "jet-planck-steps",
         "jet-planck-steps-table1-data",
         "jet-planck-steps-table2-data",
-
       ],
     }),
-section({
-      title: "Speed of Light and Mass--Energy Equivalence",
+    section({
+      title: "Lieb--Robinson causal velocity, Legendre mass--energy equivalence, and photon threading",
       label: "sec:speed-of-light",
       blocks: [
         "speed-of-light-intro",
@@ -78,6 +71,13 @@ section({
         "mass-energy-pair-creation",
         "photon-threading-mass",
         "photon-threading-mass-interpretation",
+      ],
+    }),
+    section({
+      title: "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension",
+      label: "sec:info-gravitational-constant-julia-hausdorff",
+      blocks: [
+        "info-gravitational-julia-hausdorff-intro",
         "gravitational-constant",
         "gravitational-constant-remark",
         "gravitational-constant-properties",
@@ -110,7 +110,7 @@ section({
       ],
     }),
     section({
-      title: "Computation at Planck Time Lengths",
+      title: "Massive Toffoli transfer amplitudes and linear-programming cone stability",
       label: "sec:planck-scale-computation",
       blocks: [
         "planck-scale-computation-intro",
@@ -124,6 +124,13 @@ section({
         "toffoli-lp-stability-comparison",
         "toffoli-lp-stability-table2-data",
         "toffoli-lp-stability-table1-data",
+      ],
+    }),
+    section({
+      title: "Reversible cellular automata and three-dimensional Reeb Turing completeness",
+      label: "sec:toffoli-automata-reeb-turing-universality",
+      blocks: [
+        "toffoli-automata-reeb-turing-intro",
         "toffoli-hadamard-universality",
         "q-game-of-life",
         "q-game-of-life-proof",
@@ -171,7 +178,7 @@ section({
       ],
     }),
     section({
-      title: "Statistical Mechanics",
+      title: "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       label: "sec:stat-mech",
       blocks: [
         "stat-mech-intro",
@@ -186,6 +193,13 @@ section({
         "quantum-volume",
         "quantum-volume-remark",
         "quantum-volume-interpretation",
+      ],
+    }),
+    section({
+      title: "Braid-partition ideal gas law, natural Boltzmann units, and atomic partition sums",
+      label: "sec:quantum-ideal-gas-partition-thermodynamics",
+      blocks: [
+        "quantum-ideal-gas-partition-intro",
         "quantum-ideal-gas-law",
         "quantum-ideal-gas-law-proof",
         "quantum-ideal-gas-law-interpretation",
@@ -202,14 +216,6 @@ section({
       blocks: [
         "phase-transitions-intro",
         "phase-transition-boundary",
-        // P3 reorder (2026-05-19): composite-crossing-parity moved
-        // before phase-transition-interpretation. The former uses
-        // prop:shell-structure-eigenvalues + prop:noble-gas-
-        // characterization (both in earlier chapters); the latter
-        // interprets the parity test. The detangler-watcher flagged
-        // phase-transition-interpretation → composite-crossing-parity
-        // as an intra-section H1 forward ref; swap makes it a
-        // backward ref, no new cascade.
         "composite-crossing-parity",
         "composite-crossing-sublimation-criteria",
         "phase-transition-interpretation",
@@ -236,7 +242,7 @@ section({
       ],
     }),
     section({
-      title: "Horizons and Aeons",
+      title: "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       label: "sec:horizons-aeons",
       blocks: [
         "horizons-aeons-intro",
@@ -257,6 +263,13 @@ section({
         "aeon-adjacency",
         "aeon-adjacency-remark",
         "observable-beable-correspondence",
+      ],
+    }),
+    section({
+      title: "Horizon functors, graded observational completeness, and conformal cyclic boundaries",
+      label: "sec:horizon-functors-graded-completeness-ccc",
+      blocks: [
+        "horizon-functors-graded-completeness-intro",
         "horizon-functor",
         "horizon-functor-remark",
         "cmb-functor",
@@ -273,20 +286,15 @@ section({
       ],
     }),
     section({
-      title: "Connections to the Swampland Program",
+      title: "Swampland correspondences and alternative Euler-characteristic geometries",
       label: "sec:swampland-connections",
+      renamedFrom: ["sec:info-geometry-variants"],
       blocks: [
         "swampland-connections-intro",
         "swampland-no-global-symmetry",
         "swampland-distance-conjecture",
         "swampland-island-of-consistency",
         "swampland-emergent-coupling",
-      ],
-    }),
-    section({
-      title: "Quantum Geometry Variants",
-      label: "sec:info-geometry-variants",
-      blocks: [
         "quantum-brings-intro",
         "other-euler-intro",
       ],
