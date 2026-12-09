@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T20:06:23.742974+00:00",
-  "commitSha": "1ad797923ecfab4d56d34c498bf47814f51591a7",
+  "computedAt": "2026-12-09T21:37:17.763868+00:00",
+  "commitSha": "9eb70e95616b601dcf0e3613eefe5f1be26b5abe",
   "assertions": [
     {
       "name": "stage_t2_commring_identities_zero_defects",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 13,
   "computation": "miyazawa-mu-twostage-mb-and-cat6-scales",
   "scriptFile": "miyazawa_mu_twostage_mb_and_cat6_scales_probe.py",
   "scriptHash": "1b7c7c257005",
-  "scriptCommitSha": "1ad797923ecfab4d56d34c498bf47814f51591a7",
+  "scriptCommitSha": "8c6a5c01b6febaadd560f35b8b5698a4c0e7e27a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
