@@ -114,6 +114,9 @@ export default chapter({
         "higgs-plancherel-and-spectral-quartic",
         "higgs-plancherel-and-spectral-quartic-proof",
         "sm-params-higgs-mass",
+        "weinberg-dim5-rg-and-chiral-ckm-alpha",
+        "weinberg-dim5-rg-and-chiral-ckm-alpha-proof",
+        "weinberg-dim5-rg-and-chiral-ckm-alpha-comparison",
       ],
     }),
     section({

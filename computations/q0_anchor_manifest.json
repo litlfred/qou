@@ -1759,6 +1759,7 @@
     "wedderburn_mi_constructor_test",
     "wedderburn_weight_canonical_probe",
     "weight_factor_audit",
+    "weinberg_dim5_rg_and_chiral_ckm_alpha_probe",
     "weinberg_rg_running_and_kaon_pion_channel_probe",
     "which_functional_the_substrate_extremises_probe",
     "wlambda_cumulant_specification",
