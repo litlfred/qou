@@ -1793,9 +1793,10 @@
     "gap_attribution_probe",
     "half_c_gap_probe",
     "bcs_alpha_preformation_probe",
+    "cottingham_inelastic_polarizability_probe",
     "pachner_2_3_regge_cocycle_probe",
     "row2_coulson_bent_probe",
-    "thomas_profile_probe"
+    "thomas_profile_probe",
   ],
   "ambiguous": [
     "cal4_disguise_hunt",

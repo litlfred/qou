@@ -408,6 +408,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── CODATA 2022 ───────────────────────────────────────────────
   { id: "codata2022" },
+  // 2026-12-09: Published GLR 2021 PLB Cottingham sum rule & De Rújula-Georgi-Glashow 1975 Breit-Darwin hyperfine recoil (qou-w5m4).
+  { id: "gasser-leutwyler-rusetsky2021-plb" },
+  { id: "de-rujula-georgi-glashow1975" },
 
   // ── CODATA 2018 (superseded; comparison vintage) ──────────────
   { id: "codata2018" },
