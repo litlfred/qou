@@ -4164,6 +4164,15 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-09: Lichtenbaum-Schlessinger cotangent complex & Schlessinger square-zero Artin deformation smoothness.
   { id: "lichtenbaum-schlessinger1967" },
   { id: "schlessinger1968" },
+  // 2026-12-09: Bring's {5,4} Hurwitz voltage-dart walk embedding & cellular Chevalley-Weil A_5 H^1 = 2 W_4 decomposition (qou-pzsi, qou-w8es).
+  { id: "hurwitz1891" },
+  { id: "gross-tucker1987" },
+  { id: "broughton1991" },
+  { id: "thiem-vinroot2007" },
+  { id: "broughton-paulhus-wootton2022" },
+  { id: "radhakrishnan2024" },
+  { id: "paulhus-wootton2025" },
+  { id: "lewis-vinroot2026" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
