@@ -4070,6 +4070,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "nikolic2017" },
   { id: "baez-fong2018" },
   { id: "grandis2026" },
+  // 2026-12-09: One-loop unified electroweak Weinberg-angle running (qou-w4e2).
+  { id: "georgi-quinn-weinberg1974" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

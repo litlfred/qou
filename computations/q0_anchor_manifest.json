@@ -492,6 +492,7 @@
     "ecat_lp_dual_radical_geom_probe",
     "electroweak_bring_schwinger_bridge_probe",
     "electroweak_torus_schur_probe",
+    "electroweak_unitarity_triangle_probe",
     "elliptic_r_theta_single_tau_probe",
     "em_coupling_projection_probe",
     "em_linking_fh_mirror_split_charge_blindness",
