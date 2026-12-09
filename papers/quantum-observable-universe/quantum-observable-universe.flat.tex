@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/a509e3c9e36229e50bfdc5d83addf2c7218624b8}{\texttt{a509e3c9e}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/67224a896004f9c3d72c8c33af0f5238854be9a3}{\texttt{67224a896}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/a509e3c9e36229e50bfdc5d83addf2c7218624b8}{\texttt{a509e3c9e}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/67224a896004f9c3d72c8c33af0f5238854be9a3}{\texttt{67224a896}})}
 \end{center}
 
 \vspace{0.8em}
@@ -71854,7 +71854,81 @@ $Z$ range & Stable \refterm{isotope-knot}{isotopes} & With certificate & Coverag
 \phantomsection\label{sec:mass-predictions-derivations-preamble}
 This section presents the explicit per-particle mass derivations underlying the validation tables: the $q_0$ dressed-quark mass ratios and the knot-theoretic prediction for the $\tau$-lepton mass $m_\tau$.
 
-\phantomsection\label{rem:dressed-quark-numerology-at-q0}\phantomsection\label{rem:m-tau-knot-prediction}\section{Terminal resolution}
+\phantomsection\label{rem:dressed-quark-numerology-at-q0}\phantomsection\label{rem:m-tau-knot-prediction}\begin{theorem}[{Two-pion $G$-parity isovector magnetic-moment monotonicity, two-stage Higgs-doublet bottom--tau anomalous-dimension interpolation, and Borromean Tait-network pion-scale enclosures}]
+  \label{thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales}
+  \blockannot[compiled]{thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales}{QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG.miyazawa_mec_and_twostage_bottom_rg_package}{quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales.md}
+  \uses{def:aether-parameter, def:borromean-baryon}
+Let $R$ be a commutative ring. For cleared constituent-quark magnetic numerators $M_p(S, G) = S + 3G$ and $M_n(S, G) = S - 3G$, axial coupling $g_A(d, G) = G\,d$, and cleared grounded four-node \hyperref[def:borromean-baryon]{Borromean baryon} Tait-network polynomials
+
+\[
+\Delta(q) = q(q^2 + 1)(3q^2 + 1), \qquad R_{0,\mathrm{num}}(q) = q^6 + 6q^4 + 5q^2 + 1, \qquad D_{\infty,\mathrm{num}}(q) = (2q^2 + 1)^2,
+\]
+at the \hyperref[def:aether-parameter]{aether parameter} $q \in R$, the following algebraic identities and ordered-ring bounds hold.
+
+\begin{enumerate}
+  \item \emph{Two-pion $G$-parity selection, isoscalar conservation, and cross-ratio monotonicity.} Under $n$-pion $G$-parity $G(n\pi) = (-1)^n \in \mathbb{Z}$ \cite{siegert1937,miyazawa1951}, every even-pion state satisfies $G((2k)\pi) =\allowbreak{} +1 =\allowbreak{} G(J_\mu^{\mathrm{EM,IV}})$ and $G((2k)\pi) \neq\allowbreak{} -1 =\allowbreak{} G(A_\mu^{\mathrm{IV}})$. Replacing $G$ by $G + \delta G$ in $(M_p, M_n)$ while holding $G_{\mathrm{ax}} = G$ in $g_A(d, G_{\mathrm{ax}})$ preserves $M_p(S, G +\allowbreak{} \delta G) +\allowbreak{} M_n(S, G +\allowbreak{} \delta G) =\allowbreak{} M_p(S, G) +\allowbreak{} M_n(S, G) =\allowbreak{} 2S$ and satisfies
+\[
+M_p(1, G + \delta G)\,M_n(1, G) - M_p(1, G)\,M_n(1, G + \delta G) = 6\,\delta G .
+\]
+Over a strict linearly ordered commutative ring, $1 < 3G$ and $0 < \delta G$ imply $M_n(1, G) < 0$, $M_n(1, G + \delta G) < 0$, $0 < M_n(1, G)\,M_n(1, G + \delta G)$, and $M_p(1, G)\,M_n(1, G +\allowbreak{} \delta G) <\allowbreak{} M_p(1, G +\allowbreak{} \delta G)\,M_n(1, G)$.
+  \item \emph{Higgs wave-function top-loop cancellation and two-stage threshold interpolation.} For cleared one-loop Yukawa anomalous-dimension numerators \cite{pendleton-ross1981} in the single-doublet sector ($20\,T_H =\allowbreak{} 60 y_t^2 +\allowbreak{} 60 y_b^2 +\allowbreak{} 20 y_\tau^2$ shared by $y_b$ and $y_\tau$, with charged-Goldstone vertex $-40 y_t^2$ and $Q_L$ wave-function $+10 y_t^2$ on $y_b$) versus the Type-II two-doublet sector ($20\,T_{H_d} =\allowbreak{} 60 y_b^2 +\allowbreak{} 20 y_\tau^2$ with zero top loop on $H_d$ and zero crossed-Higgs vertex), the $+60 y_t^2$ Higgs trace and $-45 g_2^2$ weak-isospin term cancel identically in the bottom--tau difference:
+\[
+20\,\Delta\beta_{b/\tau}^{(1\mathrm{HDM})} = 10\bigl(-3 y_t^2 + 3(y_b^2 - y_\tau^2) - 16 g_3^2 + 4 g_1^2\bigr), \qquad 20\,\Delta\beta_{b/\tau}^{(2\mathrm{HDM})} = 10\bigl(y_t^2 + 3(y_b^2 - y_\tau^2) - 16 g_3^2 + 4 g_1^2\bigr) .
+\]
+For any decomposition $I_{\mathrm{IR}} +\allowbreak{} I_{\mathrm{UV}} =\allowbreak{} I_t$ of the integrated top-Yukawa weight across an intermediate decoupling threshold, the cleared downward exponent $E_{2\mathrm{stage}}(I_{\mathrm{IR}}, I_{\mathrm{UV}}) =\allowbreak{} 3 I_{\mathrm{IR}} -\allowbreak{} I_{\mathrm{UV}}$ equals $4 I_{\mathrm{IR}} -\allowbreak{} I_t =\allowbreak{} 3 I_t -\allowbreak{} 4 I_{\mathrm{UV}}$, satisfies $-I_t <\allowbreak{} E_{2\mathrm{stage}}(I_{\mathrm{IR}}, I_{\mathrm{UV}}) <\allowbreak{} 3 I_t$ whenever $0 < I_{\mathrm{IR}}$ and $0 < I_{\mathrm{UV}}$, and increases strictly by $4(I_{\mathrm{IR},2} -\allowbreak{} I_{\mathrm{IR},1}) >\allowbreak{} 0$ whenever $I_{\mathrm{IR},1} <\allowbreak{} I_{\mathrm{IR},2}$.
+  \item \emph{Grounded Borromean Tait-Laplacian compliance excess, polarizability clearing, and deconfinement ordering.} The polynomial vectors $u =\allowbreak{} (R_{0,\mathrm{num}}(q), (q^2+\allowbreak{}1)(3q^2+\allowbreak{}1), 5q^4+\allowbreak{}5q^2+\allowbreak{}1, (2q^2+\allowbreak{}1)(3q^2+\allowbreak{}1))$ and $v = (2q^2+1, q^2+1, 2q^2+1, 3q^2+1)$ solve the cleared grounded four-node Tait Laplacian with $R_{0,\mathrm{num}}(q) -\allowbreak{} D_{\infty,\mathrm{num}}(q) =\allowbreak{} q^2(q^2+\allowbreak{}1)^2$ and
+\[
+E_D(1 + u) := D_{\infty,\mathrm{num}}(1 + u) - \Delta(1 + u) = 1 - 4u - 14u^2 - 18u^3 - 11u^4 - 3u^5 .
+\]
+Over a strict linearly ordered commutative ring:
+\begin{itemize}
+  \item for $1 \le q$ and $9q \le 10$, one has $0 < \Delta(q)$, $0 < E_D(q)$, and $D_{\infty,\mathrm{num}}(q) <\allowbreak{} R_{0,\mathrm{num}}(q)$, while $r_{\mathrm{core}} m_p = 2\hbar c$ and $\bar\lambda_\pi m_\pi = \hbar c$ give $m_p r_{\mathrm{core}} \bar\lambda_\pi m_\pi =\allowbreak{} 2(\hbar c)^2$;
+  \item under the Goldberger--Treiman relation $m_p g_A = 4\pi f_\pi$ \cite{ericson-weise1988} and $96\pi f_\pi^2 m_\pi \alpha_E =\allowbreak{} 5\alpha_{\mathrm{EM}} g_A^2 (\hbar c)^3$, one has $16\pi m_\pi f_\pi^2\bigl(6 m_p^2 \alpha_E -\allowbreak{} 5\pi\alpha_{\mathrm{EM}} m_\pi^2 \bar\lambda_\pi^3\bigr) =\allowbreak{} 0$, and for $q q^{-1} = 1$ with $1 < q$, $0 <\allowbreak{} (1 +\allowbreak{} q^{-1})^2 <\allowbreak{} 4 <\allowbreak{} (q +\allowbreak{} q^{-1})^2$, so $4(q +\allowbreak{} q^{-1})^2 \beta_M =\allowbreak{} (1 +\allowbreak{} q^{-1})^2 \alpha_E$ with $0 < \alpha_E$ implies $0 < 4\beta_M < \alpha_E$;
+  \item for $0 < x_D$ with $(2x_D + 3)^2 = 19$ and $0 < x_N$ with $(x_N + 1)^2 = 3$, one has $1 < 2x_D$, $x_D < x_N < 1$, and for $1 < q_0 < q_D < q_N$ with $0 < m_\pi$, $(q_D +\allowbreak{} q_D^{-1}) m_\pi <\allowbreak{} (q_N +\allowbreak{} q_N^{-1}) m_\pi$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof of two-pion $G$-parity magnetic-moment monotonicity, two-stage Higgs-doublet bottom--tau interpolation, and Borromean Tait-network pion-scale enclosures}]
+  \label{prf:miyazawa-mec-twostage-mb-and-cat6-pion-scales}
+  \blockannot[compiled]{prf:miyazawa-mec-twostage-mb-and-cat6-pion-scales}{QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG.miyazawa_mec_and_twostage_bottom_rg_package}{quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-proof.md}
+  \uses{thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, def:aether-parameter, def:borromean-baryon}
+\textbf{Proof.} The three parts reduce to polynomial and ordered-ring identities on the cleared numerators of \hyperref[thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales]{the Miyazawa exchange and pion-scale theorem}.
+
+\emph{Part 1.} Because $(-1)^{2k} =\allowbreak{} \bigl((-1)^2\bigr)^k =\allowbreak{} 1^k =\allowbreak{} 1$, every even-pion state has $G((2k)\pi) = +1$, matching $G(J_\mu^{\mathrm{EM,IV}}) = +1$ and differing from $G(A_\mu^{\mathrm{IV}}) = -1$ (whereas $G(3\pi) = (-1)^3 = -1$). Adding $M_p(S, G +\allowbreak{} \delta G) =\allowbreak{} S +\allowbreak{} 3G +\allowbreak{} 3\delta G$ and $M_n(S, G +\allowbreak{} \delta G) =\allowbreak{} S -\allowbreak{} 3G -\allowbreak{} 3\delta G$ cancels the $\pm 3(G + \delta G)$ terms to give $2S = M_p(S, G) + M_n(S, G)$. At $S = 1$, expanding the cross-multiplied difference gives
+
+\[
+(1 + 3G + 3\delta G)(1 - 3G) - (1 + 3G)(1 - 3G - 3\delta G) = 3\delta G(1 - 3G) + 3\delta G(1 + 3G) = 6\,\delta G .
+\]
+
+In a strict linearly ordered commutative ring, $1 < 3G$ and $0 < \delta G$ imply $M_n(1, G) = 1 - 3G < 0$ and $M_n(1, G +\allowbreak{} \delta G) =\allowbreak{} 1 -\allowbreak{} 3G -\allowbreak{} 3\delta G <\allowbreak{} 0$, so their product is strictly positive, while $6\,\delta G > 0$ gives $M_p(1, G)\,M_n(1, G +\allowbreak{} \delta G) <\allowbreak{} M_p(1, G +\allowbreak{} \delta G)\,M_n(1, G)$.
+
+\emph{Part 2.} In the single-doublet sector, subtracting $20\,\beta(\ln y_\tau) =\allowbreak{} 30 y_\tau^2 +\allowbreak{} (60 y_t^2 +\allowbreak{} 60 y_b^2 +\allowbreak{} 20 y_\tau^2) -\allowbreak{} (45 g_2^2 +\allowbreak{} 45 g_1^2)$ from $20\,\beta(\ln y_b) =\allowbreak{} (10 y_t^2 -\allowbreak{} 40 y_t^2 +\allowbreak{} 30 y_b^2) +\allowbreak{} (60 y_t^2 +\allowbreak{} 60 y_b^2 +\allowbreak{} 20 y_\tau^2) -\allowbreak{} (160 g_3^2 +\allowbreak{} 45 g_2^2 +\allowbreak{} 5 g_1^2)$ cancels the universal Higgs wave-function trace $60 y_t^2 + 60 y_b^2 + 20 y_\tau^2$ and the $-45 g_2^2$ term identically, leaving $-30 y_t^2 +\allowbreak{} 30(y_b^2 -\allowbreak{} y_\tau^2) -\allowbreak{} 160 g_3^2 +\allowbreak{} 40 g_1^2$. In the Type-II two-doublet sector, $H_d$ carries $20\,T_{H_d} =\allowbreak{} 60 y_b^2 +\allowbreak{} 20 y_\tau^2$ and no $-40 y_t^2$ crossed-Higgs vertex, so the same subtraction cancels $20\,T_{H_d}$ and $-45 g_2^2$, leaving $+10 y_t^2 +\allowbreak{} 30(y_b^2 -\allowbreak{} y_\tau^2) -\allowbreak{} 160 g_3^2 +\allowbreak{} 40 g_1^2$. Substituting $I_{\mathrm{UV}} =\allowbreak{} I_t -\allowbreak{} I_{\mathrm{IR}}$ into $E_{2\mathrm{stage}}(I_{\mathrm{IR}}, I_{\mathrm{UV}}) =\allowbreak{} 3 I_{\mathrm{IR}} -\allowbreak{} I_{\mathrm{UV}}$ gives $4 I_{\mathrm{IR}} - I_t$, while substituting $I_{\mathrm{IR}} =\allowbreak{} I_t -\allowbreak{} I_{\mathrm{UV}}$ gives $3 I_t - 4 I_{\mathrm{UV}}$. Positivity $0 < I_{\mathrm{IR}}$ and $0 < I_{\mathrm{UV}}$ immediately yields $-I_t < 4 I_{\mathrm{IR}} - I_t$ and $3 I_t - 4 I_{\mathrm{UV}} < 3 I_t$, and taking the difference between two decompositions of $I_t$ cancels $I_t$ to give $4(I_{\mathrm{IR},2} -\allowbreak{} I_{\mathrm{IR},1}) >\allowbreak{} 0$ for $I_{\mathrm{IR},1} <\allowbreak{} I_{\mathrm{IR},2}$.
+
+\emph{Part 3.} Direct polynomial expansion verifies the four row equations of the cleared grounded \hyperref[def:borromean-baryon]{Borromean baryon} Tait Laplacian on $u$ and $v$, together with $(q^6 +\allowbreak{} 6q^4 +\allowbreak{} 5q^2 +\allowbreak{} 1) -\allowbreak{} (2q^2 +\allowbreak{} 1)^2 =\allowbreak{} q^6 +\allowbreak{} 2q^4 +\allowbreak{} q^2 =\allowbreak{} q^2(q^2 +\allowbreak{} 1)^2$ and the Taylor expansion of $E_D(1 + u)$ at the \hyperref[def:aether-parameter]{aether parameter} $q = 1 + u$. When $1 \le q$ and $9q \le 10$, $u = q - 1$ satisfies $0 \le u$ and $9u \le 1$, so $(9u)^k \le 1$ for $1 \le k \le 5$. Multiplying $E_D(1 + u)$ by $9^5 = 59049$ rearranges it into a positive constant plus non-negative terms:
+
+\[
+59049\,E_D(q) = 21039 + 26244(1 - 9u) + 10206\bigl(1 - (9u)^2\bigr) + 1458\bigl(1 - (9u)^3\bigr) + 99\bigl(1 - (9u)^4\bigr) + 3\bigl(1 - (9u)^5\bigr) > 0 ,
+\]
+whence $E_D(q) > 0$, while $\Delta(q) > 0$ and $R_{0,\mathrm{num}}(q) -\allowbreak{} D_{\infty,\mathrm{num}}(q) =\allowbreak{} q^2(q^2 +\allowbreak{} 1)^2 >\allowbreak{} 0$. Associativity of multiplication gives $m_p r_{\mathrm{core}} \bar\lambda_\pi m_\pi =\allowbreak{} (r_{\mathrm{core}} m_p)(\bar\lambda_\pi m_\pi) =\allowbreak{} (2\hbar c)(\hbar c) =\allowbreak{} 2(\hbar c)^2$. Squaring $m_p g_A = 4\pi f_\pi$ to $m_p^2 g_A^2 = 16\pi^2 f_\pi^2$ and cubing $\hbar c = \bar\lambda_\pi m_\pi$ inside $m_p^2(96\pi f_\pi^2 m_\pi \alpha_E -\allowbreak{} 5\alpha_{\mathrm{EM}} g_A^2 (\hbar c)^3) =\allowbreak{} 0$ factors out $16\pi m_\pi f_\pi^2$. For $q q^{-1} = 1$ and $1 < q$, one has $0 < q^{-1} < 1$, $4 -\allowbreak{} (1 +\allowbreak{} q^{-1})^2 =\allowbreak{} (1 -\allowbreak{} q^{-1})(3 +\allowbreak{} q^{-1}) >\allowbreak{} 0$, and $(q +\allowbreak{} q^{-1})^2 -\allowbreak{} 4 =\allowbreak{} (q -\allowbreak{} q^{-1})^2 >\allowbreak{} 0$, so $(1 + q^{-1})^2 < 4 < (q + q^{-1})^2$, which implies $0 < 4\beta_M < \alpha_E$. Finally, $(2x_D + 3)^2 = 19 > 16 = 4^2$ forces $2x_D > 1$, $(x_N + 1)^2 = 3 < 4 = 2^2$ forces $x_N < 1$, and $(2(x_N + 1))^2 = 12 > 9 = 3^2$ gives $2(x_N + 1) > 3$, whence $(2x_N +\allowbreak{} 3)^2 =\allowbreak{} 4(x_N +\allowbreak{} 1)^2 +\allowbreak{} 4(x_N +\allowbreak{} 1) +\allowbreak{} 1 >\allowbreak{} 12 +\allowbreak{} 6 +\allowbreak{} 1 =\allowbreak{} 19 =\allowbreak{} (2x_D +\allowbreak{} 3)^2$ and therefore $x_D < x_N$. For $1 < q_D < q_N$, the identity $q_D q_N\bigl((q_N +\allowbreak{} q_N^{-1}) -\allowbreak{} (q_D +\allowbreak{} q_D^{-1})\bigr) =\allowbreak{} (q_N -\allowbreak{} q_D)(q_D q_N -\allowbreak{} 1) >\allowbreak{} 0$ gives $q_D + q_D^{-1} < q_N + q_N^{-1}$, and multiplying by $m_\pi > 0$ completes the proof. $\square$
+\end{proof}
+
+\begin{conjecture}[{Physical-bridge assignments for two-body isovector pion magnetic exchange, Sweedler heavy-doublet decoupling, and pion-Compton Category-6 scale maps}]
+  \label{conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture}
+  \blockannot[drafted]{conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture}{}{quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture.md}
+  \uses{thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, def:aether-parameter, def:borromean-baryon, conj:deuteron-counit-skein-binding}
+\textbf{Conjecture (conditional).} Under the algebraic framework of \hyperref[thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales]{the Miyazawa exchange and pion-scale theorem} evaluated at the proton-pinned \hyperref[def:aether-parameter]{aether parameter} $q_0$ with electron mass $m_e$, derived proton mass $m_p(q_0)$, and charged-pion mass $m_{\pi^\pm}$ ($\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$):
+
+\begin{enumerate}
+  \item \emph{Two-body isovector pion-exchange magnetic shift.} On the mirror-invariant spin-up constituent-quark state with one-body spin--isospin element $G_0(q_0) = 3 - 4/[3]_{q_0}$ and $(2,1)$ axial depletion $d(q_0) = [3]_{q_0}/[2]_{q_0}^2$, two-pion $G$-parity protects the one-nucleon axial coupling $g_A(q_0) = d(q_0)\,G_0(q_0)$ while the dimensionless two-quark pion-in-flight and pair-current shift $\delta G_{\mathrm{MEC}}(q_0, m_{\pi^\pm}/m_p(q_0)) >\allowbreak{} 0$ \cite{miyazawa1951,ericson-weise1988} enters the isovector magnetic element $G_{\mathrm{mag}} =\allowbreak{} G_0(q_0) +\allowbreak{} \delta G_{\mathrm{MEC}}$ across the parameter-free Reeb-step ($\hbar_{q_0}\,d(q_0)\,m_{\pi^\pm}/m_p$), skein-crossing ($\tfrac{1}{2}(q_0 -\allowbreak{} q_0^{-1})\,d(q_0)\,m_{\pi^\pm}/m_p$), one-loop chiral ($\tfrac{1}{2\pi}\,d(q_0)^2\,m_{\pi^\pm}/m_p$), and Jucys--Murphy diquark ($h_{q_0}^2(h_{q_0}^2+\allowbreak{}2)/[3]_{q_0} \cdot m_{\pi^\pm}/m_p$) channels.
+  \item \emph{Sweedler heavy-doublet threshold between Pati--Salam unification and the electroweak scale.} Below the Pati--Salam color--lepton threshold $M_{4C}^{(k_U)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_U}$ ($y_b = y_\tau$) \cite{pendleton-ross1981}, the second Higgs doublet decouples at an integer Sweedler rung $M_{H_2}^{(k_H)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_H}$ ($1 \le k_H \le 6$), switching the bottom--tau top-Yukawa anomalous-dimension coefficient from $c_{\mathrm{top}}^{(2\mathrm{HDM})} =\allowbreak{} +1/2$ above $M_{H_2}^{(k_H)}$ to $c_{\mathrm{top}}^{(1\mathrm{HDM})} =\allowbreak{} -3/2$ below $M_{H_2}^{(k_H)}$.
+  \item \emph{Pion-Compton dimensional maps for nucleon scattering, dipole polarizabilities, and thermal deconfinement.} Combining $\bar\lambda_\pi$, \hyperref[conj:deuteron-counit-skein-binding]{the counit-skein deuteron binding energy} $B_d(q_0) =\allowbreak{} \tfrac{1}{3}m_e [3]_{q_0}[4]_{q_0}(1 +\allowbreak{} h_{q_0}^2)$, the grounded \hyperref[def:borromean-baryon]{Borromean baryon} Tait-network compliance $D_\infty(q_0) =\allowbreak{} D_{\infty,\mathrm{num}}(q_0)/\Delta(q_0)$, and the gyrator modulus $\gamma(q_0) = (1 + q_0^{-1})/2$ maps the ${}^3S_1$ effective range $r_{0t} \in \{\tfrac{6}{5}\bar\lambda_\pi, D_\infty(q_0)\tfrac{6}{5}\bar\lambda_\pi\}$ to $a_t =\allowbreak{} [\gamma_d(1 -\allowbreak{} \tfrac{1}{2}\gamma_d r_{0t})]^{-1}$, the sub-saddle compliance excess $D_\infty(q_0) - 1 > 0$ to $a_s \in \{-\allowbreak{}\bar\lambda_\pi/[2(D_\infty(q_0)-\allowbreak{}1)], -\bar\lambda_\pi/[2\gamma(q_0)(D_\infty(q_0)-\allowbreak{}1)]\}$ and ${}^1S_0$ crossover $E_{\mathrm{lab}} \in \{\alpha_{\mathrm{SM}}(q_0) m_{\pi^\pm}, \gamma(q_0)^2\alpha_{\mathrm{SM}}(q_0) m_{\pi^\pm}\}$, the Goldberger--Treiman chiral loop volume $\tfrac{5\pi}{6}\alpha_{\mathrm{EM}}(q_0)(m_{\pi^\pm}/m_p)^2\bar\lambda_\pi^3$ to $(\alpha_E^{(p)}, \beta_M^{(p)})$, and the algebraic deconfinement roots $q_D$ and $q_N$ to the thermal crossover temperature $T_c$ \cite{borsanyi-et-al-2015}.
+\end{enumerate}
+
+Because identifying a particular two-quark loop normalization, Sweedler decoupling integer $k_H$, or thermal holonomy map with the physical realization requires a dynamical derivation from the categorical action beyond the polynomial identities of the theorem, these bridge assignments remain conditional hypotheses.
+\end{conjecture}
+
+\phantomsection\label{rem:miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison}\section{Terminal resolution}
 \label{sec:mass-predictions-derivations-terminal-resolution-proof}
 \sectionannot{sec:mass-predictions-derivations-terminal-resolution-proof}
 \phantomsection\label{sec:mass-predictions-derivations-terminal-resolution-proof-preamble}
