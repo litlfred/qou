@@ -217,4 +217,31 @@ theorem cleared_order2_em_resummation_jets {R : Type*} [CommRing R] (h : R) :
 
 end ClearedDashenShift
 
+/-- **Bundled Stage-`T2` strange `(3, 4)` fusion characterization and cleared Dashen shift theorem.** -/
+theorem strange_fusion_pair_selection_and_dashen_shift_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (t mK0Sq mPi0Sq dK dPi d h_sub : R) (hm : mPi0Sq < mK0Sq) (hd : 0 < d) :
+    (qn t 3 * qn t 4 = qn t 2 + qn t 4 + qn t 6 ∧
+      qn t 3 * qn t 4 - qn t 2 * qn t 3 = qn t 6) ∧
+    (∀ a b : ℕ,
+      ((1 ≤ a ∧ a < b ∧ FundamentalBottomChannel (a, b) ∧ PionSixCrossingTopChannel (a, b)) ↔
+        (a, b) = (3, 4)) ∧
+      (PionKaonHalfSumPair (a, b) ↔ (a, b) = (3, 4))) ∧
+    (∀ h : ℕ, 2 ≤ h → ((3, h) = (h - 1, h) ↔ h = 4)) ∧
+    (clearedSquaredRatioShift mK0Sq mPi0Sq dK dPi =
+        mPi0Sq * (dK - dPi) - (mK0Sq - mPi0Sq) * dPi ∧
+      clearedSquaredRatioShift mK0Sq mPi0Sq d d < 0 ∧
+      (0 < clearedSquaredRatioShift mK0Sq mPi0Sq dK dPi ↔ mK0Sq * dPi < mPi0Sq * dK)) ∧
+    (4 * (2 + 2 * h_sub - h_sub ^ 2 + h_sub ^ 3) ^ 2 - 16 * (1 + 2 * h_sub) =
+        h_sub ^ 4 * (20 - 8 * h_sub + 4 * h_sub ^ 2) ∧
+      (2 + h_sub) * (4 + 4 * h_sub - 2 * h_sub ^ 2 + h_sub ^ 3) - 4 * (2 + 3 * h_sub) =
+        h_sub ^ 4) := by
+  refine ⟨⟨qn_three_mul_four t, qn_three_four_minus_two_three t⟩,
+    fun a b => ⟨strange_kaon_pair_unique_characterization a b, pionKaonHalfSumPair_iff a b⟩,
+    fun h hh => pion_anchored_eq_predecessor_ladder_iff h hh,
+    ⟨clearedSquaredRatioShift_dashen_decomposition mK0Sq mPi0Sq dK dPi,
+      dashen_equal_shift_strictly_negative hm hd,
+      clearedSquaredRatioShift_pos_iff mK0Sq mPi0Sq dK dPi⟩,
+    cleared_order2_em_resummation_jets h_sub⟩
+
 end QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift

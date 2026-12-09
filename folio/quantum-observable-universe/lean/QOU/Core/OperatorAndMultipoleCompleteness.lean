@@ -42,7 +42,9 @@ All declarations are generic-ring algebra (`[CommRing R]` or
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, `AGENTS.md` §7c) with zero division,
 zero `sorry`, and zero custom axioms.
 
--- Ref: [chevalley1955] https://doi.org/10.2307/2372597
+-- Ref: [humphreys1990] https://doi.org/10.1017/CBO9780511623646
+-- Ref: [macdonald1995]
+-- Ref: [stanley1999]
 -- Ref: [wigner1937] https://doi.org/10.1103/PhysRev.51.106
 -/
 
@@ -512,5 +514,85 @@ theorem isobaric_atomic_qbeta_gt_bare {R : Type*} [CommRing R] [LinearOrder R]
   linarith
 
 end TypedComparisonBoundary
+
+section MobiusConnectedCumulants
+
+variable {R : Type*} [CommRing R]
+
+/-- Connected two-body Boolean-lattice Möbius cumulant $\kappa_2(L_{12}, L_1, L_2) = L_{12} - L_1 - L_2$. -/
+def mobiusCum2 (L12 L1 L2 : R) : R :=
+  L12 - L1 - L2
+
+/-- Connected three-body Boolean-lattice Möbius cumulant
+$\kappa_3 = L_{123} - (L_{12} + L_{13} + L_{23}) + (L_1 + L_2 + L_3)$. -/
+def mobiusCum3 (L123 L12 L13 L23 L1 L2 L3 : R) : R :=
+  L123 - (L12 + L13 + L23) + (L1 + L2 + L3)
+
+/-- **Three-body Boolean-lattice Möbius reconstruction and disconnected-split vanishing.**
+Every three-component functional $L_{123}$ decomposes into one-body, connected two-body, and
+connected three-body Möbius cumulants without remainder, and whenever body $1$ decouples additively
+from $\{2, 3\}$ ($L_{12} = L_1 + L_2$, $L_{13} = L_1 + L_3$, $L_{123} = L_1 + L_{23}$), all mixed
+connected cumulants touching body $1$ vanish identically. -/
+theorem mobius_three_body_reconstruction_and_cluster_vanishing
+    (L123 L12 L13 L23 L1 L2 L3 : R) :
+    ((L1 + L2 + L3) +
+        (mobiusCum2 L12 L1 L2 + mobiusCum2 L13 L1 L3 + mobiusCum2 L23 L2 L3) +
+        mobiusCum3 L123 L12 L13 L23 L1 L2 L3 = L123) ∧
+      ((L12 = L1 + L2 ∧ L13 = L1 + L3 ∧ L123 = L1 + L23) →
+        mobiusCum2 L12 L1 L2 = 0 ∧
+          mobiusCum2 L13 L1 L3 = 0 ∧
+          mobiusCum3 L123 L12 L13 L23 L1 L2 L3 = 0) := by
+  constructor
+  · unfold mobiusCum2 mobiusCum3
+    ring
+  · rintro ⟨h12, h13, h123⟩
+    unfold mobiusCum2 mobiusCum3
+    rw [h12, h13, h123]
+    refine ⟨?_, ?_, ?_⟩ <;> ring
+
+end MobiusConnectedCumulants
+
+/-- **Bundled Stage-`T2` operator, multipole, Möbius-cumulant, and comparison-boundary completeness package.** -/
+theorem operator_and_multipole_completeness_package {R : Type*} [CommRing R]
+    {x1 x2 x3 x4 : R} (he1 : elemSym1 x1 x2 x3 x4 = 0)
+    {ps pt : R} (hps : ps ^ 2 = 1) (hpt : pt ^ 2 = 1)
+    (x : SpinIsospinCentralizer R)
+    (L123 L12 L13 L23 L1 L2 L3 : R)
+    (E_parent E_daughter : BareNuclearEnergy R) (Z : ℕ) (m_e B_elec_Z B_elec_Z1 : R) :
+    (∀ k : ℕ, powerSum (k + 4) x1 x2 x3 x4 =
+        -elemSym2 x1 x2 x3 x4 * powerSum (k + 2) x1 x2 x3 x4 +
+          elemSym3 x1 x2 x3 x4 * powerSum (k + 1) x1 x2 x3 x4 -
+          elemSym4 x1 x2 x3 x4 * powerSum k x1 x2 x3 x4 ∧
+      powerSum k x1 x2 x3 x4 ∈ chevalleySubringA3 x1 x2 x3 x4) ∧
+    (wignerProj11 ps pt + wignerProj10 ps pt + wignerProj01 ps pt + wignerProj00 ps pt = 4 ∧
+      (wignerProj11 ps pt ^ 2 = 4 * wignerProj11 ps pt ∧
+        wignerProj10 ps pt ^ 2 = 4 * wignerProj10 ps pt ∧
+        wignerProj01 ps pt ^ 2 = 4 * wignerProj01 ps pt ∧
+        wignerProj00 ps pt ^ 2 = 4 * wignerProj00 ps pt) ∧
+      SpinIsospinCentralizer.smul 4 x =
+        SpinIsospinCentralizer.add
+          (SpinIsospinCentralizer.add
+            (SpinIsospinCentralizer.smul (x.cW + x.cB + x.cH + x.cM) SpinIsospinCentralizer.proj11)
+            (SpinIsospinCentralizer.smul (x.cW + x.cB - x.cH - x.cM) SpinIsospinCentralizer.proj10))
+          (SpinIsospinCentralizer.add
+            (SpinIsospinCentralizer.smul (x.cW - x.cB + x.cH - x.cM) SpinIsospinCentralizer.proj01)
+            (SpinIsospinCentralizer.smul (x.cW - x.cB - x.cH + x.cM) SpinIsospinCentralizer.proj00))) ∧
+    (((L1 + L2 + L3) +
+        (mobiusCum2 L12 L1 L2 + mobiusCum2 L13 L1 L3 + mobiusCum2 L23 L2 L3) +
+        mobiusCum3 L123 L12 L13 L23 L1 L2 L3 = L123) ∧
+      ((L12 = L1 + L2 ∧ L13 = L1 + L3 ∧ L123 = L1 + L23) →
+        mobiusCum2 L12 L1 L2 = 0 ∧
+          mobiusCum2 L13 L1 L3 = 0 ∧
+          mobiusCum3 L123 L12 L13 L23 L1 L2 L3 = 0)) ∧
+    (neutralAtomicQBeta (toNeutralAtom E_parent Z m_e B_elec_Z)
+        (toNeutralAtom E_daughter (Z + 1) m_e B_elec_Z1) =
+      bareNuclearQBeta E_parent E_daughter m_e + (B_elec_Z1 - B_elec_Z)) := by
+  refine ⟨fun k => ⟨powerSum_add_four_of_trace_zero he1 k,
+      powerSum_mem_chevalleySubringA3 he1 k⟩,
+    ⟨wignerProj_partition_of_unity ps pt,
+      wignerProj_cleared_idempotent hps hpt,
+      SpinIsospinCentralizer.four_smul_eq_proj_sum x⟩,
+    mobius_three_body_reconstruction_and_cluster_vanishing L123 L12 L13 L23 L1 L2 L3,
+    isobaric_atomic_qbeta_decomposition E_parent E_daughter Z m_e B_elec_Z B_elec_Z1⟩
 
 end QOU.Core.OperatorAndMultipoleCompleteness

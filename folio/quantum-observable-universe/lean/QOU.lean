@@ -1122,6 +1122,7 @@ import QOU.Core.OneHandedVertexRate
 import QOU.Core.OntologicalTranscriptionAndCountingTower
 import QOU.Core.OpenProblemChecks
 import QOU.Core.OpenProblemQSeries
+import QOU.Core.OperatorAndMultipoleCompleteness
 import QOU.Core.PL.LinkPositions
 import QOU.Core.PL.LinkShape
 import QOU.Core.PL.PlaneCollinear
@@ -1322,6 +1323,7 @@ import QOU.EightfoldWay.SelfDualSectorConfinement
 import QOU.EightfoldWay.SlotFromEvenShape
 import QOU.EightfoldWay.SpinMultiplicityThreeUnique
 import QOU.EightfoldWay.StrandSlotSeparatesGen1
+import QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift
 import QOU.EightfoldWay.SubgroupExtensionObstruction
 import QOU.EightfoldWay.Sym2AdjointSpinTwo
 import QOU.EightfoldWay.Sym2GateComplexType
@@ -2130,6 +2132,7 @@ import QOU.Nuclear.ReebTensorSpinOrbitReading
 import QOU.Nuclear.ReebTowerJacobiAnger
 import QOU.Nuclear.RouteANewtonPolygonDT
 import QOU.Nuclear.RouteCM3CategoryIdentification
+import QOU.Nuclear.S3HaarUniformThreePortPlacement
 import QOU.Nuclear.SLeakMagnitudeOffsetRatio
 import QOU.Nuclear.SLeakMagnitudeTaylorRatio
 import QOU.Nuclear.SLeakZeroCrossing
