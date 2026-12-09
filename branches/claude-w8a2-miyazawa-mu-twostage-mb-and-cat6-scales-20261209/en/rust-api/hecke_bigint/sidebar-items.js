@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["TW_CAP"],"fn":["crossing_sym","ha_poly","main","q0_50"],"mod":["markov"],"struct":["Elem","Eng","LPoly","SymPauliAcc","W"]};
