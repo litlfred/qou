@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9c5t",
+  "dcterms:title": "qou-tower: sparse normal-form vectors, generator actions, word sweep, mod-p sweep",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-03T21:56:05Z",
+  "dcterms:modified": "2026-12-03T22:09:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2swo/",
+    "dcterms:identifier": "qou-2swo",
+    "dcterms:title": "EPIC: compute libraries for the GPU engine (skeletons, issue #11112)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9c5t--qou-tower-sparse-normal-form-vectors-generator-act.md"
+  },
+  "dcterms:description": "Issue #11112. Skeleton landing with SparseVec, GeneratorAction trait, sweep, and a toy action test. Remaining: adapter from gs_basis::TemperleyLiebBasis (diagram indexing, Catalan ranking), the Bratteli path basis for the coloured mtower with the Kauffman-Lins rational gauge in s = q^(1/4) (entries in Z[s,s^-1]), mod-p sweep checked against the exact fmpq gate at q = 3/2 on PR #10969 witness rows (design note 10.5 first experiment, pre-register before running). F4 / Macaulay only later, for quotients with unknown basis.\n\n2026-12-03: skeleton in PR #11114 (branch claude/project-thread-nw8u73). Stays open for the remaining items listed above.\n\n2026-12-03 22:09Z: skeleton merged to main (PR #11114). Remaining items above still open."
+}

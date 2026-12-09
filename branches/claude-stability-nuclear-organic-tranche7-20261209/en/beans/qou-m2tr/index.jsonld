@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m2tr",
+  "dcterms:title": "Are the transient parts of the jet mass integrand traceless? (conj:descended-level-zero)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-04T23:45:00Z",
+  "dcterms:modified": "2026-12-07T14:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx2/",
+    "dcterms:identifier": "qou-mfx2",
+    "dcterms:title": "EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m2tr--are-the-transient-parts-of-the-jet-mass-integrand-traceless.md"
+  },
+  "dcterms:description": "After qou-3d49 (PR #11621, Carl's card 2026-12-04 23:31Z \"Telescoping + named conj\"), conj:descended-level-zero states exactly: tr((1−τ̂_n) α^(n+1)) = 0 for every n. Task: compute the transient traces of the actual jet integrand α^(n) (needs the jet-level integrands of def:mass-identity), prove or refute. Also open: lem:descent step 2 (connection restriction) for noncommutative A, which prop:descended-counted-once uses.\n\n## 2026-12-07 — in review: draft PR #12881 (issue #12880), branch claude/project-thread-8p0ex6 (https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)\nSee docs/audits/2026-12-07-mtower-m2tr-transient-traces.md. Finite type proved (Lean DescendedLevelZeroFiniteType: conj ⇔ stationary tower). Regularised Peter–Weyl: unknot, unlink, Hopf pass under scheme S; knotted components (trefoil, figure-eight, nucleons) have Gaussian summands, so scheme S gives no value. Open: a false-theta regularisation (owner's call); lem:descent step 2 for noncommutative A.\n\n## 2026-12-07 part 2 (owner pick \"Research false-theta sums\"), commit f050bdab9 on #12881\n\nLawrence–Zagier radial limit does not apply (symmetric two-sided sum). Perturbative zeta scheme Z gives 0 for trefoil and figure-eight at every order up to h^8 (even polynomials in N divisible by N², trivial zeros) and for the trefoil level-1 cable at h^0, h^2. Dichotomy: finite tower ⇒ conj iff stationary; regularised Peter–Weyl ⇒ conj holds vacuously (all traces 0). Open: a third kind of tower (infinite, base trace ≠ 0); the MMR expansion still needs ingesting.\n\n## 2026-12-07 part 3 (owner 13:58Z: assume the conjecture false; work the higher levels), commit 5b16a6311 on #12881\n\nLean JetLevelTower: A_N = A_0(1+e)^N; transients telescope; shift-invariant infinite tower = 0. Candidate calculi E (3V0, V2, V0+V2, V1) computed: trivial E only rescales; nontrivial E is a colour walk whose normalised invariants do not settle. Open: owner's choice of E and of the readout (finite level vs normalised vs slot functional)."
+}

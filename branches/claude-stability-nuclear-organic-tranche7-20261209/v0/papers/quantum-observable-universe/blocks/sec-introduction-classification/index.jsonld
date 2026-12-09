@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-introduction-classification",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:introduction-classification",
+  "kind": "prose",
+  "title": "Classification",
+  "text": "intro-classification.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}

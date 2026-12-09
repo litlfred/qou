@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:two-row-stratum</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-two-row-stratum",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:two-row-stratum",
+  "kind": "definition",
+  "title": "Two-row Wedderburn stratum $\\Lambda^2(n) := \\{\\lambda \\vdash n : \\ell(\\lambda) \\le 2\\}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "tags": [
+    "wedderburn-decomposition",
+    "su2-schur-weyl",
+    "magic-shell",
+    "two-row",
+    "projection"
+  ],
+  "defines": [
+    "two-row-stratum"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.TwoRowStratum.TwoRowStratum",
+  "text": "two-row-stratum.md",
+  "leanSource": "two-row-stratum.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-two-row-stratum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:two-row-stratum</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-two-row-stratum</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:two-row-stratum">en/quantum-observable-universe/#def:two-row-stratum</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong>Two-row Wedderburn stratum <code class="language-math math-inline">\Lambda^2(n) := \{\lambda \vdash n : \ell(\lambda) \le 2\}</code>.</strong> Let <code class="language-math math-inline">H_n(q)</code> be the Iwahori–Hecke algebra on <code class="language-math math-inline">n</code> strands. It admits the canonical Wedderburn decomposition</p>
+<pre><code class="language-math math-display">  H_n(q) \;\cong\; \bigoplus_{\lambda \vdash n} \mathrm{End}(V_\lambda)</code></pre>
+<p>indexed by partitions <code class="language-math math-inline">\lambda \vdash n</code>. The <dfn class="defterm" id="term-two-row-stratum">two-row stratum</dfn> contains the partitions with at most two parts:</p>
+<pre><code class="language-math math-display">  \Lambda^2(n) \;:=\; \{\, \lambda \vdash n : \ell(\lambda) \le 2 \,\}
+  \;=\; \{\, (n-k, k) : 0 \le k \le \lfloor n/2 \rfloor \,\}.</code></pre>
+<h2>Structural significance</h2>
+<p>The two-row stratum carries the <code class="language-math math-inline">\mathrm{SU}(2)</code> Schur–Weyl image. Restrict to the <code class="language-math math-inline">\mathrm{SU}(2)</code> action:</p>
+<pre><code class="language-math math-display">  H_n(q) \;\twoheadrightarrow\; \mathrm{End}_{\mathrm{SU}(2)}\!\bigl(V^{\otimes n}\bigr),
+\quad V = \mathbb{C}^2.</code></pre>
+<p>Partitions with <code class="language-math math-inline">\ell(\lambda) > 2</code> map to zero. They correspond to higher-rank symmetry components absent from the <code class="language-math math-inline">\mathrm{SU}(2)</code> spin-pairing observable. The <code class="language-math math-inline">q</code>-deformed spin observables, including the magic-shell stabilisation coupling, live strictly in the two-row sector.</p>
+<p><strong>Scope of the two-row stratum: it is the whole support, in the trace and in the binding sum alike.</strong> At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> the restriction is not a dominance but an identity. The Wenzl weight satisfies <code class="language-math math-inline">y_\lambda = 0</code> exactly when <code class="language-math math-inline">\ell(\lambda) \geq 3</code>, because the Schur–Weyl fibre is the two-dimensional fundamental of <code class="language-math math-inline">\mathrm{SU}_q(2)</code>; so every <code class="language-math math-inline">\ell(\lambda) > 2</code> term of <code class="language-math math-inline">\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda</code> vanishes, and so does every <code class="language-math math-inline">\ell(\lambda) > 2</code> term of the binding sum <code class="language-math math-inline">\sum_\lambda y_\lambda \chi^\lambda \Delta_\lambda</code> — the factor <code class="language-math math-inline">\Delta_\lambda = (-1)^{n(\lambda)} f^\lambda</code> multiplies a weight that is already zero. The binding sum therefore <strong>does</strong> inherit the restriction, at every <code class="language-math math-inline">A</code>, exactly.</p>
+<p><strong>Two-row concentration.</strong> While <code class="language-math math-inline">\Delta_\lambda</code> in isolation grows largest on balanced many-row diagrams, at <code class="language-math math-inline">z = q^3/(q^2+1)</code> all weights with <code class="language-math math-inline">\ell(\lambda) > 2</code> vanish identically (<code class="language-math math-inline">y_\lambda = 0</code>), so only the two-row stratum <code class="language-math math-inline">\Lambda^2(n)</code> contributes to the ordinary Markov trace.</p>
+<h2>Indexing the stratum</h2>
+<p>Then <code class="language-math math-inline">|\Lambda^2(n)| = \lfloor n/2 \rfloor + 1</code>. For the <code class="language-math math-inline">^4\mathrm{He}</code> strand count (<code class="language-math math-inline">n = 12</code>), there are <strong>7</strong> partitions:</p>
+<pre><code class="language-math math-display">\Lambda^2(12) = \{(12), (11,1), (10,2), (9,3), (8,4), (7,5), (6,6)\}.</code></pre>
+<p>Distinguished partitions include:</p>
+<ul>
+<li><code class="language-math math-inline">\lambda = (n)</code>: the trivial representation. It is one-dimensional, <code class="language-math math-inline">V_{(n)} = \mathbb{C}</code>.</li>
+<li><code class="language-math math-inline">\lambda = (n-1, 1)</code>: the standard representation. It has dimension <code class="language-math math-inline">n - 1</code>.</li>
+<li>Self-conjugate <code class="language-math math-inline">\lambda \in \Lambda^2(n)</code>: this is only <code class="language-math math-inline">(n/2, n/2)</code> for even <code class="language-math math-inline">n</code>, the <strong>balanced two-row</strong> partition. For <code class="language-math math-inline">n = 12</code>, this is <code class="language-math math-inline">(6, 6)</code>.</li>
+</ul>
+<p>The non-self-conjugate partitions <code class="language-math math-inline">(n-k, k)</code> with <code class="language-math math-inline">k &#x3C; n/2</code> form mirror pairs under the bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code>. The conjugate partition <code class="language-math math-inline">(n-k, k)'</code> exits <code class="language-math math-inline">\Lambda^2(n)</code>, so each <code class="language-math math-inline">(n-k, k)</code> pairs with itself under the involution.</p>
+<h2>Empirical use</h2>
+<p>The per-partition decomposition is <code class="language-math math-inline">c_\lambda := y_\lambda(q_0) \cdot \chi^\lambda_q(\beta_{^4\mathrm{He}})</code> across all 77 partitions of 12. The two-row stratum <code class="language-math math-inline">\Lambda^2(12)</code> carries the total trace <code class="language-math math-inline">\mathrm{tr}_M(\beta_{^4\mathrm{He}})</code> <strong>exactly</strong> — <code class="language-math math-inline">100\,\%</code>, not as a measurement but as an identity, since <code class="language-math math-inline">y_\lambda = 0</code> for the <code class="language-math math-inline">70</code> partitions of <code class="language-math math-inline">12</code> with <code class="language-math math-inline">\ell(\lambda) > 2</code>.</p>
+<p>The same pattern holds across the <code class="language-math math-inline">\{D, T, {}^3\mathrm{He}, {}^4\mathrm{He}\}</code> series. The dominant block for each atom always lies in <code class="language-math math-inline">\Lambda^2(3A)</code>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/two-row-stratum.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/two-row-stratum.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:two-row-stratum</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Two-row Wedderburn stratum $\Lambda^2(n) := \{\lambda \vdash n : \ell(\lambda) \le 2\}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>tags</dt><dd><ul><li>wedderburn-decomposition</li><li>su2-schur-weyl</li><li>magic-shell</li><li>two-row</li><li>projection</li></ul></dd>
+<dt>defines</dt><dd>two-row-stratum</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.TwoRowStratum.TwoRowStratum</dd>
+<dt>text</dt><dd>two-row-stratum.md</dd>
+<dt>leanSource</dt><dd>two-row-stratum.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

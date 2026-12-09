@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yl2x",
+  "dcterms:title": "RC drain: tetrahedron-plaquette-hinge-spectral-bridge (agreement unreviewed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:43:40Z",
+  "dcterms:modified": "2026-12-08T01:23:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hdub/",
+    "dcterms:identifier": "qou-hdub",
+    "dcterms:title": "Drain fluid-dynamics + quantum-networks result-completeness"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yl2x--rc-drain-tetrahedron-plaquette-hinge-spectral-brid.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.ts: result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain fluid-dynamics and quantum-networks proofs\" (https://claude.ai/code/session_01Qmmkt6usaV2qRSarLvW9rh).\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\n2026-12-07: independent agreement review recorded FAIL with evidence in the .qa.json (PR #13200): the cited Lean proves less than the .md states. Fix route awaits the owner's card."
+}

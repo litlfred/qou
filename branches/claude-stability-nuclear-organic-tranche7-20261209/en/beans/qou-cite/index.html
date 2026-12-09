@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 citations point at bibliography entries that do not exist — the check had never run (qou-cite)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cite",
+  "dcterms:title": "13 citations point at bibliography entries that do not exist — the check had never run",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-30T09:55:00Z",
+  "dcterms:modified": "2026-11-24T03:18:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cite--thirteen-citations-point-at-bibliography-entries-that-do-not-exist.md"
+  },
+  "dcterms:description": "`cites-resolve` — the check that validates every content block's `cites[]`\nagainst `content/schema/references.ts` — **has never run in this folio**, and its\nfirst run finds **13 unresolved keys across 10 blocks**.\n\n## Why it never ran\n\nTwo layers, and the second was invisible behind the first:\n\n1. Until `folio-assistant#150` (merged 2026-08-30), `validate-references` and\n   eight sibling scripts threw on `requirePaper()` in a multi-paper folio —\n   `qou-idxg`.\n2. **Independently**, `scripts/run-validate.ts` never called\n   `configureReferenceRegistry`. It *imports* `references.ts` (to check it\n   parses — bean `qou-3vgs`) and then does not hand it to the platform. So\n   `cites-resolve` no-ops and says so, in an `ℹ` line that has been in every\n   run's output for months:\n\n   > `ℹ [(bibliography)]: no reference registry configured — cites-resolve did\n   > not run, so cites[] entries were NOT validated against references`\n\n   The gate announced its own absence on every run and nobody read it.\n\n## The 13 keys\n\n| key | cited by | held near-miss |\n|---|---|---|\n| `faddeev1996` | `inter-nucleon-channel-color-tube`, `pachner-pentagon-borromean` | `faddeev1994`, `faddeev1995` |\n| `manuscript` | `categorical-proton`, `categorical-proton-properties` | — (see below) |\n| `champanerkar-kofman-mullen2008` | `q-zero-stokes-region-identification` | `champanerkar2003` |\n| `bokut1978` | `phi-q-tower-algebraic-stratification` | `bokut2001`, `bokut2005` |\n| `feigin-hashizume2009` | `dim-master-pentagon` | — |\n| `dimofte-gaiotto-gukov2014` | `mirror-3d-3d-correspondence` | `dimofte-gaiotto-gukov2013` |\n| `terashima-yamazaki2011` | `mirror-3d-3d-correspondence` | `terashima-yamazaki2013` |\n| `kashaev-tirkkonen2014` | `modular-s-transform-q-q-tilde` | `kashaev1995`, `kashaev1997` |\n| `macdonald1971` | `quantum-langlands-dual` | `macdonald1995` |\n| `lusztig1989` | `quantum-langlands-dual` | `lusztig1990`, `lusztig1993` |\n| `frenkel-reshetikhin2002` | `quantum-langlands-dual` | `frenkel2004`, `frenkel2007` |\n\n## `manuscript` is a different defect and should be fixed separately\n\n`[manuscript]` is the placeholder AGENTS.md §1 prescribes for a Lean `-- Ref:`\nwhen no published reference exists. It is **not** a bibliography entry, so using\nit in a content block's `cites[]` can never resolve. Two blocks do. That is a\ncategory error rather than a missing paper, and it is the one item on this list\nthat needs no research.\n\n## DO NOT sweep the near-misses\n\nThe right-hand column is suggestive and is **not** a fix list. Some are probably\nwrong-year typos of a held entry; others are plainly distinct works —\n`macdonald1971` is *Spherical Functions on a Group of p-adic Type*, the held\n`macdonald1995` is *Symmetric Functions and Hall Polynomials*; Lusztig 1989\n(*Modular representations and quantum groups*) is not Lusztig 1990. **Repointing\na citation at a different paper is worse than a broken link** — it puts a claim\nbehind a source that does not support it, silently.\n\nEach of the 13 needs checking against what the citing block actually claims.\nThat is per-citation research, not a rename sweep, and it is why this bean is\nfiled rather than fixed.\n\n## What was done instead\n\n`scripts/run-validate.ts` now configures the registry **under `--strict` only**.\n\n- Default run: unchanged, `✓ Valid — 14`.\n- `--strict`: `cites-resolve` runs and reports the 13, `✗ Invalid — 23`.\n\nConfiguring it unconditionally would take the default gate red for everyone on\nan untriaged backlog. Gating it makes the check *runnable* — which it has never\nbeen — without inflicting that. Once the 13 are resolved, move the call out of\nthe `if (strict)` and the check becomes permanent.\n\n## Suggested order\n\n1. `manuscript` ×2 — category error, no research needed.\n2. The four with a same-author near-miss differing only in year\n   (`dimofte-gaiotto-gukov`, `terashima-yamazaki`, `faddeev`, `champanerkar`) —\n   check the citing claim, then either fix the year or add the work.\n3. The rest — genuinely absent works needing real metadata.\n4. Then un-gate.\n\n\n--------\n\n## VERIFIED 2026-08-31 — the gate fires; and the arithmetic that looked wrong is right\n\nThe commit that landed this (`f5ecea6e36`) said in its own message that one\nthing was NOT confirmed: *that `--strict` under the GATED code actually fires\nthe check*. It does. Measured, three runs, platform `21498cc`:\n\n| run | registry | verdict |\n|---|---|---|\n| default | not configured | `✓ Valid — 14` |\n| strict, registry forced OFF (`if (false)`) | not configured | `✓ Valid — 288` |\n| strict, as committed | configured | `✗ Invalid — 297` |\n\nThe committed strict run prints the line the gate was written to print —\n`bibliography: 805 entries, parses; registry configured (cites-resolve ON)` —\nand carries all 10 `Unresolved citations` lines with the same 13 keys.\n\n### The 9-vs-10 discrepancy, resolved rather than waved past\n\n297 − 288 = **9**, but there are **10** citation lines. That is one short, and\na one-off in a count is exactly the shape of a miscount, so it was chased\nrather than rounded.\n\nIt is not a miscount. Configuring the registry *removes* an issue: the\n`ℹ [(bibliography)]: no reference registry configured — cites-resolve did not\nrun` line, which is itself counted. Verified directly — the with-registry run\ncontains **zero** `ℹ` lines. So 288 − 1 + 10 = 297 exactly.\n\nThat self-announcement is the whole story of this bean in one line: the gate\nreported its own absence on every run for months, was counted as an issue\nevery time, and nobody read it. It only stops being emitted at the moment it\nstops being true.\n\n### What the 288 is NOT\n\n`--strict` also turns on `term-mention-coverage` (AGENTS.md §4c), a separate\npre-existing backlog of unwrapped glossary mentions. **288 of the 297 have\nnothing to do with citations.** Do not quote 297 as the citation debt, and do\nnot read `Valid — 288` as an all-clear either: it is `Valid` only because\nthose are warnings.\n\n**The citation debt is 13 keys across 10 blocks, unchanged.** Still not fixed\nhere, for the reason in the body above: repointing a citation at a\ndifferent paper is worse than a broken link.\n\n\n## CORRECTED 2026-08-31 — \"13 dead citations\" is ONE number over TWO unrelated defects\n\nI filed this bean, and the framing was wrong. Measured against the\nbibliography module itself (`bun -e` importing `content/schema/references.ts`,\n**810 entries**) rather than by grepping for a spelling:\n\n### Class A — 10 orphaned `cites[]` keys, cited in NO prose\n\n`faddeev1996`, `champanerkar-kofman-mullen2008`, `bokut1978`,\n`feigin-hashizume2009`, `dimofte-gaiotto-gukov2014`,\n`terashima-yamazaki2011`, `kashaev-tirkkonen2014`, `macdonald1971`,\n`lusztig1989`, `frenkel-reshetikhin2002`.\n\n**Every one appears ONLY in a `.ts` `cites[]` array. Zero appear in any `.md`\nprose, and zero in any Lean `-- Ref:`.** Measured both ways: a bare grep for\nthe key across `--include=*.md`, and a grep for `\\cite{...}` containing it,\nboth corpus-wide. So none of the ten supports a written claim — they are\n`cites[]` metadata that no sentence draws on.\n\nThat materially changes the fix. It is **not** \"the paper cites a work that\ndoes not exist\"; it is \"a block's metadata lists further reading whose key was\nnever added\". Nothing a reader sees is broken today.\n\n### Class B — `manuscript`, a DOCUMENTED CONVENTION with no backing\n\nDifferent defect entirely, and much larger. `AGENTS.md` §1 says: *\"The `[key]`\nmust match an entry in `content/schema/references.ts` exactly. **If no\npublished reference exists, use `[manuscript]`**\"*. Those two sentences are in\ntension, and the corpus resolves it the wrong way:\n\n- **`manuscript` is NOT an entry.** Absent from all 810.\n- **4436 Lean `-- Ref: [manuscript]` sites use it**, exactly as §1 instructs.\n- The work it means **is** held — `leitner2026`, `type: \"manuscript\"`,\n  `note: \"This manuscript\"`.\n\nSo the two `cites[]` hits this bean counted are the visible tip of a\nconvention that instructs 4436 sites to use a key the same paragraph requires\nto resolve.\n\n### Why the count was one number\n\nClass A is 10 keys across 8 blocks; class B is `manuscript` in 2 blocks, and\n`faddeev1996` is cited by two blocks — giving 13 **citations** across 10\nblocks. The arithmetic was right. The **framing** was wrong: one of those\n\"citations\" is a corpus-wide convention failure and the other twelve are\ndormant metadata.\n\n### What I did NOT do\n\nResearch the ten. Still the right call, and the reason is now confirmed\nagainst the held set rather than asserted: the near-misses are mostly\n**distinct works**. `macdonald1971` *Spherical Functions on a Group of p-adic\nType* vs held `macdonald1995` *Symmetric Functions*; `dimofte-gaiotto-gukov2013`\n(held) and a 2014 companion are separate papers, as are\n`terashima-yamazaki2013` (held) and a 2011 one. Repointing any of these at its\nnear-miss would silently attribute a claim to the wrong paper.\n\nClass B is a **decision, not research**, and is framed for the owner rather\nthan actioned unilaterally: an alias entry would make the documented\nconvention work at all 4436 sites with a one-entry change, but would put the\nsame work in the bibliography twice.\n\n\n## CORRECTED AGAIN 2026-08-31 — Class B was overstated; the Lean layer is FINE\n\nThe Class B analysis above says `manuscript` is *\"a convention that instructs\n4436 sites to use a key the same paragraph requires to resolve\"*, and I put a\ndecision to the owner on that basis, recommending an alias entry. **Both were\nwrong, and the evidence was one grep away.**\n\n`validate-references.ts`, the Lean cross-checker, lines 171-172:\n\n    // Skip cross-paper refs (paper-dir:label format) and manuscript self-refs\n    if (!referenceMap.has(key) && key !== \"manuscript\" && !key.includes(\":\")) {\n\n**`manuscript` is explicitly exempted, deliberately, with a comment saying so.**\nConfirmed by running the checker: `manuscript` errors = **0** of 19. The 4436\nLean sites are working exactly as designed. AGENTS.md §1 is not in tension with\nitself in practice — the checker implements the carve-out §1 implies.\n\n### What the real defect is — much smaller, and obviously fixable\n\n`cites-resolve` (`folio-assistant/schemas/constraints.ts:986-990`) does the\nsame job for `.ts` `cites[]` and has **neither** carve-out:\n\n    const missing = (block.cites as string[]).filter((c) => !ctx.allRefIds!.has(c));\n\nNo `manuscript`, no `key.includes(\":\")`. So two checkers over the same key\nconventions disagree, and only the newer one flags the sanctioned key.\n\n**The fix is one condition in `cites-resolve`, matching the precedent already\nin the sibling checker** — not an alias entry (which would duplicate the work\nin the bibliography), and certainly not a 4436-site sweep. It also picks up the\ncross-paper `:` carve-out, which `cites-resolve` is likewise missing; nothing\nexercises that today, but a qualified `paper-dir:label` in a `cites[]` would\nfalse-positive the same way.\n\nThat change is in **folio-assistant**, not this repo.\n\n### The residue\n\nWith Class B correctly scoped, `qou-cite` is: **10 orphaned `cites[]` keys\nsupporting no prose** (Class A, unchanged) plus **2 false positives from a\nmissing carve-out**. Neither is a broken citation in the paper.\n\nThe genuinely load-bearing citation defect found while checking this is a\ndifferent bean: `qou-e4eu`, 19 dead Lean `-- Ref:` keys, 7 of which are not\ncitations at all.\n\n\n## Recovered 2026-09-06 from a duplicate-ID file (`qou-cite--13-citations-point-at-bibliography-entries-that.md`, no front matter; merged here and deleted)\n\n## Re-measured 2026-09-04 — 13 keys is now 4, and the gate's status is different\n\n**Do not act on the table above; it is stale in both directions.** Re-measured by\n**importing** `content/schema/references.ts` (827 entries) rather than grepping\nfor a spelling, which is the method this bean's own successor comment in\n`scripts/run-validate.ts` recommends:\n\n| key | status now | citing blocks left |\n|---|---|---|\n| `feigin-hashizume2009` | **PRESENT** | — |\n| `dimofte-gaiotto-gukov2014` | **PRESENT** | — |\n| `terashima-yamazaki2011` | **PRESENT** | — |\n| `kashaev-tirkkonen2014` | **PRESENT** | — |\n| `macdonald1971` | **PRESENT** | — |\n| `lusztig1989` | **PRESENT** | — |\n| `frenkel-reshetikhin2002` | absent, **and no longer cited** | 0 |\n| `champanerkar-kofman-mullen2008` | absent — **fixed in this branch** | 0 |\n| `faddeev1996` | absent | 2 |\n| `bokut1978` | absent | 1 |\n| `manuscript` | absent — but see below | 2 |\n\n**The six were resolved CORRECTLY, and that is worth recording**, because this\nbean's central warning was that they must not be collapsed into their\nnear-misses. They were not: `macdonald1971` is *Spherical Functions on a Group\nof p-adic Type* and `lusztig1989` is *Modular representations and quantum\ngroups* — the two distinct works this bean names, added as themselves rather\nthan repointed at `macdonald1995` / `lusztig1990`.\n\n### `champanerkar-kofman-mullen2008` needed no research either — it was already adjudicated\n\n`references.ts:5251` carries a note on `champanerkar2003`: it was added\n2026-06-28 to correct *\"the phantom key 'champanerkar-kofman-mullen2008' … no\nsuch Champanerkar–Kofman–Mullen 2008 A-polynomial paper exists (the 2008\nChampanerkar–Kofman paper is on Khovanov homology)\"*. That drain fixed one of\nthe two citing blocks; `q-zero-stokes-region-identification`, which `uses` the\nblock that was fixed, kept the dead key. Repointed here.\n\n### The gate: it is wired, and it is deliberately `--strict`-only\n\nThis bean says the check \"has never run\". It now runs — **under `--strict`**.\n`scripts/run-validate.ts` (`9f1322dd81f`, 2026-08-30) imports and calls\n`configureReferenceRegistry`, inside `if (strict)`. A default run still prints\nthe `ℹ no reference registry configured` line and reports `✓ Valid — 14\nissue(s)`; that is the documented choice, not a regression — enabling it\nunconditionally would move the default from `Valid — 14` to `Invalid — 23` on an\nuntriaged backlog.\n\n**So a clean default `run-validate` is NOT evidence the citations are clean.**\nUse `--strict` when you want the citation gate.\n\n### 🟡 `manuscript` — a DECISION, and AGENTS.md §1 contradicts itself\n\nNot a typo and not research. AGENTS.md §1 says two things that cannot both hold:\n\n> The `[key]` must match an entry in `content/schema/references.ts` exactly.\n> If no published reference exists, use `[manuscript]` …\n\n`manuscript` is **not** an entry — it is a CSL *type* name. So every site\nfollowing the second sentence violates the first. Measured: **4436 Lean\n`-- Ref:` sites** use `[manuscript]`, plus the 2 content blocks here\n(`categorical-proton`, `categorical-proton-properties`; neither `.md` contains\nany `\\cite{}`, so the key is hand-set metadata, not extracted from prose).\n\n**The work it means IS held**, as `leitner2026` — *\"Quantum Observable\nUniverse\", Leitner, Fred, 2026, `type: \"manuscript\"`*, i.e. this paper.\n\nTwo ways to close it, and they differ in blast radius:\n\n- **(a) Add an alias entry `manuscript` → the same work.** One bibliography\n  entry. Makes §1 self-consistent and makes all 4438 sites resolve at once.\n  Risk: a duplicate CSL entry for one work, which the duplicate-detection and\n  BibTeX export would then see twice.\n- **(b) Re-key the 2 content blocks to `leitner2026`, leave the Lean convention\n  alone.** Two lines. `cites-resolve` does not validate Lean `-- Ref:`, so the\n  4436 are untouched either way — but §1 stays self-contradictory and the next\n  author to put `manuscript` in a `cites[]` reintroduces the defect.\n\n**Default if nobody decides: nothing changes** — the two blocks keep a key that\ncannot resolve, and the gate reports them under `--strict` only. That is safe;\nno reader-visible claim is broken, because neither block's prose cites anything.\n\n**My judgement, not a finding: (a).** It is smaller, it fixes the rule rather\nthan two instances of it, and the \"duplicate entry\" objection is weak for a\nself-citation. But it edits the bibliography, so it is the owner's call and is\ndeliberately not done here.\n\n### Still needing real research (2 keys, 3 blocks)\n\n- **`faddeev1996`** — `inter-nucleon-channel-color-tube`,\n  `pachner-pentagon-borromean`. Held Faddeev entries are `faddeev1994`,\n  `faddeev1995`, `faddeev_kashaev1994`, `faddeev-kashaev-volkov2000`. The\n  library holds no Faddeev 1996 either (INDEX scan: the Faddeev hits are\n  Skyrme–Faddeev soliton papers and quantum-dilogarithm work by others).\n- **`bokut1978`** — `phi-q-tower-algebraic-stratification`. Held Bokut entries\n  are `bokut2001`, `bokut2005`, `bokutchen2011/2014/2015pbw`. Library holds\n  `arxiv-0910.0096v1` (*Gröbner–Shirshov bases for Coxeter groups*), which\n  *cites* Bokut–Shiao but is not the 1978 work.\n\nBoth still need checking against what the citing block claims. The bean's\nstanding warning holds for these two: repointing a citation at a different paper\nis worse than a broken link.\n\n### Audited the six — they hold, and one of them made the hard call correctly\n\nThe claim \"the six were resolved correctly\" above was checked rather than\nassumed: each entry's `issued` year was compared against the year its own key\nasserts. Five match. **One does not, and it is the interesting one.**\n\n`kashaev-tirkkonen2014` carries **`issued: 2003`**, and its own note says why:\n\n> Cited in q-geometric-langlands/modular-s-transform-q-q-tilde for the Volume\n> Conjecture. The citing key says 2014, but the sole Kashaev–Tirkkonen paper is\n> the torus-knot VC proof: Zap. Nauchn. Sem. POMI 269 (2000) 262–268, English\n> transl. J. Math. Sci. 115 (2003) 2033–2036. **Key year is wrong; entry carries\n> the true year.**\n\nThat is precisely the judgement this bean exists to demand. The lazy resolution\nwas available and cheap — mint an entry dated 2014 so the key stops failing — and\nit would have put a fabricated year behind a real citation. Instead the agent\nfound the actual work, entered its true year, and recorded the mismatch. Do not\n\"correct\" the entry's year to match the key.\n\n**Latent, and deliberately not fixed here: the KEY is now a misnomer.**\n`kashaev-tirkkonen2014` names a work published 2000 (Russian) / 2003 (English\ntranslation). Anyone reading the citation without opening the entry will date it\nthirteen years late. Renaming the key would touch the citing block and any\n`\\cite{}`; the note prevents the misreading for anyone who looks, so this is\nrecorded rather than swept — consistent with this bean's own standing rule that a\ncitation's *identity* is not something to change casually.\n\nThe other five (`feigin-hashizume2009`, `dimofte-gaiotto-gukov2014`,\n`terashima-yamazaki2011`, `macdonald1971`, `lusztig1989`) match their key years\nand carry distinct titles from their near-misses.\n\n\n--------\n\n## 🟧 OWNER RULING 2026-09-26 — the `manuscript` decision is closed, and the answer is NEITHER (a) NOR (b)\n\nThis bean twice put the self-citation to the owner as a two-way choice:\n\n> **(a) Add an alias entry `manuscript` → the same work.** … **(b) Re-key the 2\n> content blocks to `leitner2026`, leave the Lean convention alone.**\n>\n> **My judgement, not a finding: (a).**\n\n**The owner chose a third option**, verbatim:\n\n> *\"leitner2026 should be in folio/. its the new paper/book thing\"*\n\n`leitner2026` is not to be a bibliography entry at all. It is **the work** — the\npaper/book — and works live in `folio/`. That rejects (a) on its own terms: (a)\nwould have added a *second* bibliography entry for the self-citation, when the\nruling says the *first* one is already in the wrong place. My recommendation was\npointing the wrong way, not merely at the smaller of two options.\n\n### Why the corpus supports the ruling, checked rather than assumed\n\n- `content/schema/references.ts:2339` holds `leitner2026` with title\n  **\"Quantum Observable Universe\"**, `type: \"manuscript\"`,\n  `note: \"This manuscript\"`.\n- `content/folio.ts:14` lists the folio's first paper with title\n  **\"Quantum Observable Universe\"**, `dir: \"quantum-observable-universe\"`.\n\n**Same work, same title, held twice** — once as a folio node, once as a\nreference to itself. That duplication is the defect the ruling removes, and it is\na stronger objection than the \"duplicate CSL entry\" risk I raised against (a):\nthe duplication already exists.\n\n- `scripts/cited-source-availability-audit.py:86` already carries\n  `SELF_KEYS = {\"manuscript\", \"leitner2026\"}`. The corpus had already concluded\n  these are one thing; it just had no place to put it.\n\n### What this does and does not change\n\n- **The Lean layer stays fine.** The 2026-08-31 correction in this bean stands\n  and is not affected: `validate-references.ts:171-172` exempts `manuscript`\n  explicitly, with a comment saying so, and the checker reports **0**\n  `manuscript` errors of 19. There is **no** 4,436-site sweep, and re-measured\n  today the Lean `-- Ref: [manuscript]` population is **3,998**, not 4,436 —\n  quote a fresh measurement, not either figure.\n- **`cites-resolve` still lacks both carve-outs** (`manuscript`, and the\n  cross-paper `key.includes(\":\")`) that its sibling checker has. That is still a\n  one-condition fix **in folio-assistant, not here**, and it is still the real\n  residue for the 2 content blocks. The ruling does not remove it: whatever\n  `folio/` ends up holding, a `cites[]` entry naming the folio's own work needs\n  the checker to know that is legal.\n- **Class A is untouched.** The remaining genuinely-absent keys are\n  `faddeev1996` (2 blocks) and `bokut1978` (1 block), and this bean's standing\n  warning still binds on both: repointing a citation at a near-miss is worse\n  than a broken link.\n\n### Sequencing — this cannot land yet, and that is not a stall\n\n`folio/` **does not exist**. The rehoming is part of `qou-yqko`\n(`content/` → `folio/`), where this ruling is also recorded. Doing it before\n`folio/` exists would mean deleting the only held record of the work's\nmetadata with nowhere to put it.\n\nMeasured consumers that will need to resolve the key afterwards: **32 Lean\n`-- Ref:` sites, 4 `.ts` `cites[]`, 3 `.jsonld`** (the knowledge graph — so this\ntouches the KG the owner has made authoritative), plus the generated\n`references.bib`.\n\n**Status stays `todo`.** Per AGENTS.md §13a the ruling settles *what* to do, not\nthat it is done.\n\n\n## 2026-11-21 — expo-chapter drain (session https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN, issue #8826)\n\nRe-measured on main 2ae54ab40 by importing `folio/schema/references.ts` (973 entries) and checking every `cites:[...]` key in `folio/quantum-observable-universe/**/*.ts` (keys with `:` skipped as cross-paper): **0 unresolved**. `faddeev1996` and `bokut1978` are no longer cited anywhere; the two `manuscript` blocks now cite `leitner2026`. The citation debt this bean was filed for is gone. What remains is not citation work: (1) the owner's 2026-09-26 ruling to move `leitner2026` into `folio/` (with `qou-yqko`); (2) the missing `manuscript` / `:` carve-outs in folio-assistant's `cites-resolve`; (3) moving `configureReferenceRegistry` out of `if (strict)` in `scripts/run-validate.ts`, which this session could not verify because the light platform lacks `unist-util-visit` for the validator. Recommend closing this bean once (3) is done by someone with the full platform.\n\n\n2026-11-21 (expo-chapter, 68ebfb21a, PR #8889): step 4 DONE on branch. Full platform installed (pin 82b3899): --strict reports 0 cites-resolve issues; registry call moved out of if (strict). Default run Valid 6 before and after (identical lines); planted key zz-bogus-key-9999 gives Invalid 7. manuscript/leitner2026 already resolved on main (owner ruling 2026-11-15). Stays todo until #8889 merges.\n\nVerified 100% live on origin/main (e330ab6aa04): configureReferenceRegistry runs unconditionally in scripts/run-validate.ts:146 across 1,109 bib entries with 0 cites-resolve errors."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cite/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-cite</span>
+    <span class="bb-pill is-type is-bug">bug</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>13 citations point at bibliography entries that do not exist — the check had never run</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-30T09:55:00Z">2026-08-30 09:55 UTC</time></span>
+      <span>Updated <time datetime="2026-11-24T03:18:16Z">2026-11-24 03:18 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cite--thirteen-citations-point-at-bibliography-entries-that-do-not-exist.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cite--thirteen-citations-point-at-bibliography-entries-that-do-not-exist.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-cite</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>bug</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-30T09:55:00Z">2026-08-30 09:55 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T03:18:16Z">2026-11-24 03:18 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p><code>cites-resolve</code> — the check that validates every content block's <code>cites[]</code>
+against <code>content/schema/references.ts</code> — <strong>has never run in this folio</strong>, and its
+first run finds <strong>13 unresolved keys across 10 blocks</strong>.</p>
+<h2>Why it never ran</h2>
+<p>Two layers, and the second was invisible behind the first:</p>
+<ol>
+<li>
+<p>Until <code>folio-assistant#150</code> (merged 2026-08-30), <code>validate-references</code> and
+eight sibling scripts threw on <code>requirePaper()</code> in a multi-paper folio —
+<a href="../qou-idxg/"><code>qou-idxg</code></a>.</p>
+</li>
+<li>
+<p><strong>Independently</strong>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> never called
+<code>configureReferenceRegistry</code>. It <em>imports</em> <code>references.ts</code> (to check it
+parses — bean <a href="../qou-3vgs/"><code>qou-3vgs</code></a>) and then does not hand it to the platform. So
+<code>cites-resolve</code> no-ops and says so, in an <code>ℹ</code> line that has been in every
+run's output for months:</p>
+<blockquote>
+<p><code>ℹ [(bibliography)]: no reference registry configured — cites-resolve did not run, so cites[] entries were NOT validated against references</code></p>
+</blockquote>
+<p>The gate announced its own absence on every run and nobody read it.</p>
+</li>
+</ol>
+<h2>The 13 keys</h2>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>cited by</th>
+<th>held near-miss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>faddeev1996</code></td>
+<td><code>inter-nucleon-channel-color-tube</code>, <code>pachner-pentagon-borromean</code></td>
+<td><code>faddeev1994</code>, <code>faddeev1995</code></td>
+</tr>
+<tr>
+<td><code>manuscript</code></td>
+<td><code>categorical-proton</code>, <code>categorical-proton-properties</code></td>
+<td>— (see below)</td>
+</tr>
+<tr>
+<td><code>champanerkar-kofman-mullen2008</code></td>
+<td><code>q-zero-stokes-region-identification</code></td>
+<td><code>champanerkar2003</code></td>
+</tr>
+<tr>
+<td><code>bokut1978</code></td>
+<td><code>phi-q-tower-algebraic-stratification</code></td>
+<td><code>bokut2001</code>, <code>bokut2005</code></td>
+</tr>
+<tr>
+<td><code>feigin-hashizume2009</code></td>
+<td><code>dim-master-pentagon</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dimofte-gaiotto-gukov2014</code></td>
+<td><code>mirror-3d-3d-correspondence</code></td>
+<td><code>dimofte-gaiotto-gukov2013</code></td>
+</tr>
+<tr>
+<td><code>terashima-yamazaki2011</code></td>
+<td><code>mirror-3d-3d-correspondence</code></td>
+<td><code>terashima-yamazaki2013</code></td>
+</tr>
+<tr>
+<td><code>kashaev-tirkkonen2014</code></td>
+<td><code>modular-s-transform-q-q-tilde</code></td>
+<td><code>kashaev1995</code>, <code>kashaev1997</code></td>
+</tr>
+<tr>
+<td><code>macdonald1971</code></td>
+<td><code>quantum-langlands-dual</code></td>
+<td><code>macdonald1995</code></td>
+</tr>
+<tr>
+<td><code>lusztig1989</code></td>
+<td><code>quantum-langlands-dual</code></td>
+<td><code>lusztig1990</code>, <code>lusztig1993</code></td>
+</tr>
+<tr>
+<td><code>frenkel-reshetikhin2002</code></td>
+<td><code>quantum-langlands-dual</code></td>
+<td><code>frenkel2004</code>, <code>frenkel2007</code></td>
+</tr>
+</tbody>
+</table>
+<h2><code>manuscript</code> is a different defect and should be fixed separately</h2>
+<p><code>[manuscript]</code> is the placeholder AGENTS.md §1 prescribes for a Lean <code>-- Ref:</code>
+when no published reference exists. It is <strong>not</strong> a bibliography entry, so using
+it in a content block's <code>cites[]</code> can never resolve. Two blocks do. That is a
+category error rather than a missing paper, and it is the one item on this list
+that needs no research.</p>
+<h2>DO NOT sweep the near-misses</h2>
+<p>The right-hand column is suggestive and is <strong>not</strong> a fix list. Some are probably
+wrong-year typos of a held entry; others are plainly distinct works —
+<code>macdonald1971</code> is <em>Spherical Functions on a Group of p-adic Type</em>, the held
+<code>macdonald1995</code> is <em>Symmetric Functions and Hall Polynomials</em>; Lusztig 1989
+(<em>Modular representations and quantum groups</em>) is not Lusztig 1990. <strong>Repointing
+a citation at a different paper is worse than a broken link</strong> — it puts a claim
+behind a source that does not support it, silently.</p>
+<p>Each of the 13 needs checking against what the citing block actually claims.
+That is per-citation research, not a rename sweep, and it is why this bean is
+filed rather than fixed.</p>
+<h2>What was done instead</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> now configures the registry <strong>under <code>--strict</code> only</strong>.</p>
+<ul>
+<li>Default run: unchanged, <code>✓ Valid — 14</code>.</li>
+<li><code>--strict</code>: <code>cites-resolve</code> runs and reports the 13, <code>✗ Invalid — 23</code>.</li>
+</ul>
+<p>Configuring it unconditionally would take the default gate red for everyone on
+an untriaged backlog. Gating it makes the check <em>runnable</em> — which it has never
+been — without inflicting that. Once the 13 are resolved, move the call out of
+the <code>if (strict)</code> and the check becomes permanent.</p>
+<h2>Suggested order</h2>
+<ol>
+<li><code>manuscript</code> ×2 — category error, no research needed.</li>
+<li>The four with a same-author near-miss differing only in year
+(<code>dimofte-gaiotto-gukov</code>, <code>terashima-yamazaki</code>, <code>faddeev</code>, <code>champanerkar</code>) —
+check the citing claim, then either fix the year or add the work.</li>
+<li>The rest — genuinely absent works needing real metadata.</li>
+<li>Then un-gate.</li>
+</ol>
+<hr>
+<h2>VERIFIED 2026-08-31 — the gate fires; and the arithmetic that looked wrong is right</h2>
+<p>The commit that landed this (<a href="https://github.com/litlfred/qou/commit/f5ecea6e36"><code>f5ecea6e36</code></a>) said in its own message that one
+thing was NOT confirmed: <em>that <code>--strict</code> under the GATED code actually fires
+the check</em>. It does. Measured, three runs, platform <a href="https://github.com/litlfred/qou/commit/21498cc"><code>21498cc</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>registry</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>default</td>
+<td>not configured</td>
+<td><code>✓ Valid — 14</code></td>
+</tr>
+<tr>
+<td>strict, registry forced OFF (<code>if (false)</code>)</td>
+<td>not configured</td>
+<td><code>✓ Valid — 288</code></td>
+</tr>
+<tr>
+<td>strict, as committed</td>
+<td>configured</td>
+<td><code>✗ Invalid — 297</code></td>
+</tr>
+</tbody>
+</table>
+<p>The committed strict run prints the line the gate was written to print —
+<code>bibliography: 805 entries, parses; registry configured (cites-resolve ON)</code> —
+and carries all 10 <code>Unresolved citations</code> lines with the same 13 keys.</p>
+<h3>The 9-vs-10 discrepancy, resolved rather than waved past</h3>
+<p>297 − 288 = <strong>9</strong>, but there are <strong>10</strong> citation lines. That is one short, and
+a one-off in a count is exactly the shape of a miscount, so it was chased
+rather than rounded.</p>
+<p>It is not a miscount. Configuring the registry <em>removes</em> an issue: the
+<code>ℹ [(bibliography)]: no reference registry configured — cites-resolve did not run</code> line, which is itself counted. Verified directly — the with-registry run
+contains <strong>zero</strong> <code>ℹ</code> lines. So 288 − 1 + 10 = 297 exactly.</p>
+<p>That self-announcement is the whole story of this bean in one line: the gate
+reported its own absence on every run for months, was counted as an issue
+every time, and nobody read it. It only stops being emitted at the moment it
+stops being true.</p>
+<h3>What the 288 is NOT</h3>
+<p><code>--strict</code> also turns on <code>term-mention-coverage</code> (AGENTS.md §4c), a separate
+pre-existing backlog of unwrapped glossary mentions. <strong>288 of the 297 have
+nothing to do with citations.</strong> Do not quote 297 as the citation debt, and do
+not read <code>Valid — 288</code> as an all-clear either: it is <code>Valid</code> only because
+those are warnings.</p>
+<p><strong>The citation debt is 13 keys across 10 blocks, unchanged.</strong> Still not fixed
+here, for the reason in the body above: repointing a citation at a
+different paper is worse than a broken link.</p>
+<h2>CORRECTED 2026-08-31 — "13 dead citations" is ONE number over TWO unrelated defects</h2>
+<p>I filed this bean, and the framing was wrong. Measured against the
+bibliography module itself (<code>bun -e</code> importing <code>content/schema/references.ts</code>,
+<strong>810 entries</strong>) rather than by grepping for a spelling:</p>
+<h3>Class A — 10 orphaned <code>cites[]</code> keys, cited in NO prose</h3>
+<p><code>faddeev1996</code>, <code>champanerkar-kofman-mullen2008</code>, <code>bokut1978</code>,
+<code>feigin-hashizume2009</code>, <code>dimofte-gaiotto-gukov2014</code>,
+<code>terashima-yamazaki2011</code>, <code>kashaev-tirkkonen2014</code>, <code>macdonald1971</code>,
+<code>lusztig1989</code>, <code>frenkel-reshetikhin2002</code>.</p>
+<p><strong>Every one appears ONLY in a <code>.ts</code> <code>cites[]</code> array. Zero appear in any <code>.md</code>
+prose, and zero in any Lean <code>-- Ref:</code>.</strong> Measured both ways: a bare grep for
+the key across <code>--include=*.md</code>, and a grep for <code>\cite{...}</code> containing it,
+both corpus-wide. So none of the ten supports a written claim — they are
+<code>cites[]</code> metadata that no sentence draws on.</p>
+<p>That materially changes the fix. It is <strong>not</strong> "the paper cites a work that
+does not exist"; it is "a block's metadata lists further reading whose key was
+never added". Nothing a reader sees is broken today.</p>
+<h3>Class B — <code>manuscript</code>, a DOCUMENTED CONVENTION with no backing</h3>
+<p>Different defect entirely, and much larger. <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §1 says: <em>"The <code>[key]</code>
+must match an entry in <code>content/schema/references.ts</code> exactly. <strong>If no
+published reference exists, use <code>[manuscript]</code></strong>"</em>. Those two sentences are in
+tension, and the corpus resolves it the wrong way:</p>
+<ul>
+<li><strong><code>manuscript</code> is NOT an entry.</strong> Absent from all 810.</li>
+<li><strong>4436 Lean <code>-- Ref: [manuscript]</code> sites use it</strong>, exactly as §1 instructs.</li>
+<li>The work it means <strong>is</strong> held — <code>leitner2026</code>, <code>type: "manuscript"</code>,
+<code>note: "This manuscript"</code>.</li>
+</ul>
+<p>So the two <code>cites[]</code> hits this bean counted are the visible tip of a
+convention that instructs 4436 sites to use a key the same paragraph requires
+to resolve.</p>
+<h3>Why the count was one number</h3>
+<p>Class A is 10 keys across 8 blocks; class B is <code>manuscript</code> in 2 blocks, and
+<code>faddeev1996</code> is cited by two blocks — giving 13 <strong>citations</strong> across 10
+blocks. The arithmetic was right. The <strong>framing</strong> was wrong: one of those
+"citations" is a corpus-wide convention failure and the other twelve are
+dormant metadata.</p>
+<h3>What I did NOT do</h3>
+<p>Research the ten. Still the right call, and the reason is now confirmed
+against the held set rather than asserted: the near-misses are mostly
+<strong>distinct works</strong>. <code>macdonald1971</code> <em>Spherical Functions on a Group of p-adic
+Type</em> vs held <code>macdonald1995</code> <em>Symmetric Functions</em>; <code>dimofte-gaiotto-gukov2013</code>
+(held) and a 2014 companion are separate papers, as are
+<code>terashima-yamazaki2013</code> (held) and a 2011 one. Repointing any of these at its
+near-miss would silently attribute a claim to the wrong paper.</p>
+<p>Class B is a <strong>decision, not research</strong>, and is framed for the owner rather
+than actioned unilaterally: an alias entry would make the documented
+convention work at all 4436 sites with a one-entry change, but would put the
+same work in the bibliography twice.</p>
+<h2>CORRECTED AGAIN 2026-08-31 — Class B was overstated; the Lean layer is FINE</h2>
+<p>The Class B analysis above says <code>manuscript</code> is <em>"a convention that instructs
+4436 sites to use a key the same paragraph requires to resolve"</em>, and I put a
+decision to the owner on that basis, recommending an alias entry. <strong>Both were
+wrong, and the evidence was one grep away.</strong></p>
+<p><code>validate-references.ts</code>, the Lean cross-checker, lines 171-172:</p>
+<pre><code>// Skip cross-paper refs (paper-dir:label format) and manuscript self-refs
+if (!referenceMap.has(key) &#x26;&#x26; key !== "manuscript" &#x26;&#x26; !key.includes(":")) {
+</code></pre>
+<p><strong><code>manuscript</code> is explicitly exempted, deliberately, with a comment saying so.</strong>
+Confirmed by running the checker: <code>manuscript</code> errors = <strong>0</strong> of 19. The 4436
+Lean sites are working exactly as designed. AGENTS.md §1 is not in tension with
+itself in practice — the checker implements the carve-out §1 implies.</p>
+<h3>What the real defect is — much smaller, and obviously fixable</h3>
+<p><code>cites-resolve</code> (<code>folio-assistant/schemas/constraints.ts:986-990</code>) does the
+same job for <code>.ts</code> <code>cites[]</code> and has <strong>neither</strong> carve-out:</p>
+<pre><code>const missing = (block.cites as string[]).filter((c) => !ctx.allRefIds!.has(c));
+</code></pre>
+<p>No <code>manuscript</code>, no <code>key.includes(":")</code>. So two checkers over the same key
+conventions disagree, and only the newer one flags the sanctioned key.</p>
+<p><strong>The fix is one condition in <code>cites-resolve</code>, matching the precedent already
+in the sibling checker</strong> — not an alias entry (which would duplicate the work
+in the bibliography), and certainly not a 4436-site sweep. It also picks up the
+cross-paper <code>:</code> carve-out, which <code>cites-resolve</code> is likewise missing; nothing
+exercises that today, but a qualified <code>paper-dir:label</code> in a <code>cites[]</code> would
+false-positive the same way.</p>
+<p>That change is in <strong>folio-assistant</strong>, not this repo.</p>
+<h3>The residue</h3>
+<p>With Class B correctly scoped, <a href="./"><code>qou-cite</code></a> is: <strong>10 orphaned <code>cites[]</code> keys
+supporting no prose</strong> (Class A, unchanged) plus <strong>2 false positives from a
+missing carve-out</strong>. Neither is a broken citation in the paper.</p>
+<p>The genuinely load-bearing citation defect found while checking this is a
+different bean: <a href="../qou-e4eu/"><code>qou-e4eu</code></a>, 19 dead Lean <code>-- Ref:</code> keys, 7 of which are not
+citations at all.</p>
+<h2>Recovered 2026-09-06 from a duplicate-ID file (<code>qou-cite--13-citations-point-at-bibliography-entries-that.md</code>, no front matter; merged here and deleted)</h2>
+<h2>Re-measured 2026-09-04 — 13 keys is now 4, and the gate's status is different</h2>
+<p><strong>Do not act on the table above; it is stale in both directions.</strong> Re-measured by
+<strong>importing</strong> <code>content/schema/references.ts</code> (827 entries) rather than grepping
+for a spelling, which is the method this bean's own successor comment in
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> recommends:</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>status now</th>
+<th>citing blocks left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feigin-hashizume2009</code></td>
+<td><strong>PRESENT</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>dimofte-gaiotto-gukov2014</code></td>
+<td><strong>PRESENT</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>terashima-yamazaki2011</code></td>
+<td><strong>PRESENT</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>kashaev-tirkkonen2014</code></td>
+<td><strong>PRESENT</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>macdonald1971</code></td>
+<td><strong>PRESENT</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>lusztig1989</code></td>
+<td><strong>PRESENT</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>frenkel-reshetikhin2002</code></td>
+<td>absent, <strong>and no longer cited</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>champanerkar-kofman-mullen2008</code></td>
+<td>absent — <strong>fixed in this branch</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>faddeev1996</code></td>
+<td>absent</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>bokut1978</code></td>
+<td>absent</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>manuscript</code></td>
+<td>absent — but see below</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The six were resolved CORRECTLY, and that is worth recording</strong>, because this
+bean's central warning was that they must not be collapsed into their
+near-misses. They were not: <code>macdonald1971</code> is <em>Spherical Functions on a Group
+of p-adic Type</em> and <code>lusztig1989</code> is <em>Modular representations and quantum
+groups</em> — the two distinct works this bean names, added as themselves rather
+than repointed at <code>macdonald1995</code> / <code>lusztig1990</code>.</p>
+<h3><code>champanerkar-kofman-mullen2008</code> needed no research either — it was already adjudicated</h3>
+<p><code>references.ts:5251</code> carries a note on <code>champanerkar2003</code>: it was added
+2026-06-28 to correct <em>"the phantom key 'champanerkar-kofman-mullen2008' … no
+such Champanerkar–Kofman–Mullen 2008 A-polynomial paper exists (the 2008
+Champanerkar–Kofman paper is on Khovanov homology)"</em>. That drain fixed one of
+the two citing blocks; <code>q-zero-stokes-region-identification</code>, which <code>uses</code> the
+block that was fixed, kept the dead key. Repointed here.</p>
+<h3>The gate: it is wired, and it is deliberately <code>--strict</code>-only</h3>
+<p>This bean says the check "has never run". It now runs — <strong>under <code>--strict</code></strong>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> (<a href="https://github.com/litlfred/qou/commit/9f1322dd81f"><code>9f1322dd81f</code></a>, 2026-08-30) imports and calls
+<code>configureReferenceRegistry</code>, inside <code>if (strict)</code>. A default run still prints
+the <code>ℹ no reference registry configured</code> line and reports <code>✓ Valid — 14 issue(s)</code>; that is the documented choice, not a regression — enabling it
+unconditionally would move the default from <code>Valid — 14</code> to <code>Invalid — 23</code> on an
+untriaged backlog.</p>
+<p><strong>So a clean default <code>run-validate</code> is NOT evidence the citations are clean.</strong>
+Use <code>--strict</code> when you want the citation gate.</p>
+<h3>🟡 <code>manuscript</code> — a DECISION, and AGENTS.md §1 contradicts itself</h3>
+<p>Not a typo and not research. AGENTS.md §1 says two things that cannot both hold:</p>
+<blockquote>
+<p>The <code>[key]</code> must match an entry in <code>content/schema/references.ts</code> exactly.
+If no published reference exists, use <code>[manuscript]</code> …</p>
+</blockquote>
+<p><code>manuscript</code> is <strong>not</strong> an entry — it is a CSL <em>type</em> name. So every site
+following the second sentence violates the first. Measured: <strong>4436 Lean
+<code>-- Ref:</code> sites</strong> use <code>[manuscript]</code>, plus the 2 content blocks here
+(<code>categorical-proton</code>, <code>categorical-proton-properties</code>; neither <code>.md</code> contains
+any <code>\cite{}</code>, so the key is hand-set metadata, not extracted from prose).</p>
+<p><strong>The work it means IS held</strong>, as <code>leitner2026</code> — <em>"Quantum Observable
+Universe", Leitner, Fred, 2026, <code>type: "manuscript"</code></em>, i.e. this paper.</p>
+<p>Two ways to close it, and they differ in blast radius:</p>
+<ul>
+<li><strong>(a) Add an alias entry <code>manuscript</code> → the same work.</strong> One bibliography
+entry. Makes §1 self-consistent and makes all 4438 sites resolve at once.
+Risk: a duplicate CSL entry for one work, which the duplicate-detection and
+BibTeX export would then see twice.</li>
+<li><strong>(b) Re-key the 2 content blocks to <code>leitner2026</code>, leave the Lean convention
+alone.</strong> Two lines. <code>cites-resolve</code> does not validate Lean <code>-- Ref:</code>, so the
+4436 are untouched either way — but §1 stays self-contradictory and the next
+author to put <code>manuscript</code> in a <code>cites[]</code> reintroduces the defect.</li>
+</ul>
+<p><strong>Default if nobody decides: nothing changes</strong> — the two blocks keep a key that
+cannot resolve, and the gate reports them under <code>--strict</code> only. That is safe;
+no reader-visible claim is broken, because neither block's prose cites anything.</p>
+<p><strong>My judgement, not a finding: (a).</strong> It is smaller, it fixes the rule rather
+than two instances of it, and the "duplicate entry" objection is weak for a
+self-citation. But it edits the bibliography, so it is the owner's call and is
+deliberately not done here.</p>
+<h3>Still needing real research (2 keys, 3 blocks)</h3>
+<ul>
+<li><strong><code>faddeev1996</code></strong> — <code>inter-nucleon-channel-color-tube</code>,
+<code>pachner-pentagon-borromean</code>. Held Faddeev entries are <code>faddeev1994</code>,
+<code>faddeev1995</code>, <code>faddeev_kashaev1994</code>, <code>faddeev-kashaev-volkov2000</code>. The
+library holds no Faddeev 1996 either (INDEX scan: the Faddeev hits are
+Skyrme–Faddeev soliton papers and quantum-dilogarithm work by others).</li>
+<li><strong><code>bokut1978</code></strong> — <code>phi-q-tower-algebraic-stratification</code>. Held Bokut entries
+are <code>bokut2001</code>, <code>bokut2005</code>, <code>bokutchen2011/2014/2015pbw</code>. Library holds
+<code>arxiv-0910.0096v1</code> (<em>Gröbner–Shirshov bases for Coxeter groups</em>), which
+<em>cites</em> Bokut–Shiao but is not the 1978 work.</li>
+</ul>
+<p>Both still need checking against what the citing block claims. The bean's
+standing warning holds for these two: repointing a citation at a different paper
+is worse than a broken link.</p>
+<h3>Audited the six — they hold, and one of them made the hard call correctly</h3>
+<p>The claim "the six were resolved correctly" above was checked rather than
+assumed: each entry's <code>issued</code> year was compared against the year its own key
+asserts. Five match. <strong>One does not, and it is the interesting one.</strong></p>
+<p><code>kashaev-tirkkonen2014</code> carries <strong><code>issued: 2003</code></strong>, and its own note says why:</p>
+<blockquote>
+<p>Cited in q-geometric-langlands/modular-s-transform-q-q-tilde for the Volume
+Conjecture. The citing key says 2014, but the sole Kashaev–Tirkkonen paper is
+the torus-knot VC proof: Zap. Nauchn. Sem. POMI 269 (2000) 262–268, English
+transl. J. Math. Sci. 115 (2003) 2033–2036. <strong>Key year is wrong; entry carries
+the true year.</strong></p>
+</blockquote>
+<p>That is precisely the judgement this bean exists to demand. The lazy resolution
+was available and cheap — mint an entry dated 2014 so the key stops failing — and
+it would have put a fabricated year behind a real citation. Instead the agent
+found the actual work, entered its true year, and recorded the mismatch. Do not
+"correct" the entry's year to match the key.</p>
+<p><strong>Latent, and deliberately not fixed here: the KEY is now a misnomer.</strong>
+<code>kashaev-tirkkonen2014</code> names a work published 2000 (Russian) / 2003 (English
+translation). Anyone reading the citation without opening the entry will date it
+thirteen years late. Renaming the key would touch the citing block and any
+<code>\cite{}</code>; the note prevents the misreading for anyone who looks, so this is
+recorded rather than swept — consistent with this bean's own standing rule that a
+citation's <em>identity</em> is not something to change casually.</p>
+<p>The other five (<code>feigin-hashizume2009</code>, <code>dimofte-gaiotto-gukov2014</code>,
+<code>terashima-yamazaki2011</code>, <code>macdonald1971</code>, <code>lusztig1989</code>) match their key years
+and carry distinct titles from their near-misses.</p>
+<hr>
+<h2>🟧 OWNER RULING 2026-09-26 — the <code>manuscript</code> decision is closed, and the answer is NEITHER (a) NOR (b)</h2>
+<p>This bean twice put the self-citation to the owner as a two-way choice:</p>
+<blockquote>
+<p><strong>(a) Add an alias entry <code>manuscript</code> → the same work.</strong> … <strong>(b) Re-key the 2
+content blocks to <code>leitner2026</code>, leave the Lean convention alone.</strong></p>
+<p><strong>My judgement, not a finding: (a).</strong></p>
+</blockquote>
+<p><strong>The owner chose a third option</strong>, verbatim:</p>
+<blockquote>
+<p><em>"leitner2026 should be in folio/. its the new paper/book thing"</em></p>
+</blockquote>
+<p><code>leitner2026</code> is not to be a bibliography entry at all. It is <strong>the work</strong> — the
+paper/book — and works live in <code>folio/</code>. That rejects (a) on its own terms: (a)
+would have added a <em>second</em> bibliography entry for the self-citation, when the
+ruling says the <em>first</em> one is already in the wrong place. My recommendation was
+pointing the wrong way, not merely at the smaller of two options.</p>
+<h3>Why the corpus supports the ruling, checked rather than assumed</h3>
+<ul>
+<li><code>content/schema/references.ts:2339</code> holds <code>leitner2026</code> with title
+<strong>"Quantum Observable Universe"</strong>, <code>type: "manuscript"</code>,
+<code>note: "This manuscript"</code>.</li>
+<li><code>content/folio.ts:14</code> lists the folio's first paper with title
+<strong>"Quantum Observable Universe"</strong>, <code>dir: "quantum-observable-universe"</code>.</li>
+</ul>
+<p><strong>Same work, same title, held twice</strong> — once as a folio node, once as a
+reference to itself. That duplication is the defect the ruling removes, and it is
+a stronger objection than the "duplicate CSL entry" risk I raised against (a):
+the duplication already exists.</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/cited-source-availability-audit.py#L86"><code>scripts/cited-source-availability-audit.py:86</code></a> already carries
+<code>SELF_KEYS = {"manuscript", "leitner2026"}</code>. The corpus had already concluded
+these are one thing; it just had no place to put it.</li>
+</ul>
+<h3>What this does and does not change</h3>
+<ul>
+<li><strong>The Lean layer stays fine.</strong> The 2026-08-31 correction in this bean stands
+and is not affected: <code>validate-references.ts:171-172</code> exempts <code>manuscript</code>
+explicitly, with a comment saying so, and the checker reports <strong>0</strong>
+<code>manuscript</code> errors of 19. There is <strong>no</strong> 4,436-site sweep, and re-measured
+today the Lean <code>-- Ref: [manuscript]</code> population is <strong>3,998</strong>, not 4,436 —
+quote a fresh measurement, not either figure.</li>
+<li><strong><code>cites-resolve</code> still lacks both carve-outs</strong> (<code>manuscript</code>, and the
+cross-paper <code>key.includes(":")</code>) that its sibling checker has. That is still a
+one-condition fix <strong>in folio-assistant, not here</strong>, and it is still the real
+residue for the 2 content blocks. The ruling does not remove it: whatever
+<code>folio/</code> ends up holding, a <code>cites[]</code> entry naming the folio's own work needs
+the checker to know that is legal.</li>
+<li><strong>Class A is untouched.</strong> The remaining genuinely-absent keys are
+<code>faddeev1996</code> (2 blocks) and <code>bokut1978</code> (1 block), and this bean's standing
+warning still binds on both: repointing a citation at a near-miss is worse
+than a broken link.</li>
+</ul>
+<h3>Sequencing — this cannot land yet, and that is not a stall</h3>
+<p><code>folio/</code> <strong>does not exist</strong>. The rehoming is part of <a href="../qou-yqko/"><code>qou-yqko</code></a>
+(<code>content/</code> → <code>folio/</code>), where this ruling is also recorded. Doing it before
+<code>folio/</code> exists would mean deleting the only held record of the work's
+metadata with nowhere to put it.</p>
+<p>Measured consumers that will need to resolve the key afterwards: <strong>32 Lean
+<code>-- Ref:</code> sites, 4 <code>.ts</code> <code>cites[]</code>, 3 <code>.jsonld</code></strong> (the knowledge graph — so this
+touches the KG the owner has made authoritative), plus the generated
+<a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>.</p>
+<p><strong>Status stays <code>todo</code>.</strong> Per AGENTS.md §13a the ruling settles <em>what</em> to do, not
+that it is done.</p>
+<h2>2026-11-21 — expo-chapter drain (session <a href="https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN">https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN</a>, <a href="https://github.com/litlfred/qou/issues/8826">issue #8826</a>)</h2>
+<p>Re-measured on main 2ae54ab40 by importing <a href="https://github.com/litlfred/qou/blob/HEAD/folio/schema/references.ts"><code>folio/schema/references.ts</code></a> (973 entries) and checking every <code>cites:[...]</code> key in <code>folio/quantum-observable-universe/**/*.ts</code> (keys with <code>:</code> skipped as cross-paper): <strong>0 unresolved</strong>. <code>faddeev1996</code> and <code>bokut1978</code> are no longer cited anywhere; the two <code>manuscript</code> blocks now cite <code>leitner2026</code>. The citation debt this bean was filed for is gone. What remains is not citation work: (1) the owner's 2026-09-26 ruling to move <code>leitner2026</code> into <code>folio/</code> (with <a href="../qou-yqko/"><code>qou-yqko</code></a>); (2) the missing <code>manuscript</code> / <code>:</code> carve-outs in folio-assistant's <code>cites-resolve</code>; (3) moving <code>configureReferenceRegistry</code> out of <code>if (strict)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a>, which this session could not verify because the light platform lacks <code>unist-util-visit</code> for the validator. Recommend closing this bean once (3) is done by someone with the full platform.</p>
+<p>2026-11-21 (expo-chapter, 68ebfb21a, <a href="https://github.com/litlfred/qou/pull/8889">PR #8889</a>): step 4 DONE on branch. Full platform installed (pin 82b3899): --strict reports 0 cites-resolve issues; registry call moved out of if (strict). Default run Valid 6 before and after (identical lines); planted key zz-bogus-key-9999 gives Invalid 7. manuscript/leitner2026 already resolved on main (owner ruling 2026-11-15). Stays todo until <a href="https://github.com/litlfred/qou/issues/8889">#8889</a> merges.</p>
+<p>Verified 100% live on origin/main (e330ab6aa04): configureReferenceRegistry runs unconditionally in scripts/run-validate.ts:146 across 1,109 bib entries with 0 cites-resolve errors.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

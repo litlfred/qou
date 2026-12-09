@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:three-calibration-discipline</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:three-calibration-discipline",
+  "kind": "definition",
+  "title": "Three-calibration discipline ($m_e$, $m_\\mu/m_e$, $m_\\pi$) and the calibrated aether parameter $q_0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
+    "papers/quantum-observable-universe/blocks/prop-meson-scale-independence",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/def-categorical-action"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/kock2004",
+    "references/wenzl1988",
+    "references/pdg2024",
+    "references/codata2022"
+  ],
+  "tags": [
+    "calibration",
+    "dimensional-analysis",
+    "substrate-parameter",
+    "mass",
+    "binding-energy",
+    "beta-decay",
+    "cohomology",
+    "audit"
+  ],
+  "defines": [
+    "three-calibration-discipline"
+  ],
+  "leanRef": "qou:QOU.Observations.CalibrationTriple",
+  "text": "three-calibration-discipline.md",
+  "leanSource": "three-calibration-discipline.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-three-calibration-discipline/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:three-calibration-discipline</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-three-calibration-discipline</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">en/quantum-observable-universe/#def:three-calibration-discipline</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition III.2.4</span> <strong>Three-calibration discipline (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_\mu/m_e</code>, <code class="language-math math-inline">m_\pi</code>) and the calibrated aether parameter <code class="language-math math-inline">q_0</code>.</strong> <em>The QOU framework takes exactly three external calibration inputs:</em></p>
+<table>
+<thead>
+<tr>
+<th>Calibration</th>
+<th>Canonical observable</th>
+<th>What it fixes</th>
+<th>Numerical proxy (source)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAL-1</td>
+<td><code class="language-math math-inline">m_e</code> (leptonic mass scale)</td>
+<td>the dimensional unit (scale)</td>
+<td><code class="language-math math-inline">m_e</code>, CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> mass)</td>
+</tr>
+<tr>
+<td>CAL-2</td>
+<td><code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel)</td>
+<td><code class="language-math math-inline">q_0</code> via <code class="language-math math-inline">m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2</code></td>
+<td><code class="language-math math-inline">\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}</code>; modulus pinned most precisely by <code class="language-math math-inline">m_\mu/m_e</code> (CODATA muon mass)</td>
+</tr>
+<tr>
+<td>CAL-3</td>
+<td><code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (pion-sector bar-even channel)</td>
+<td>the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> scale, not fixed by the volume normalisation or the Hecke character ratios (<a href="../../../../../en/quantum-observable-universe/#prop:meson-scale-independence">meson scale independence</a>)</td>
+<td><code class="language-math math-inline">m_\pi</code>, PDG <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span> (charged-pion mass)</td>
+</tr>
+</tbody>
+</table>
+<p><strong><dfn class="defterm" id="term-three-calibration-discipline">Definition (calibrated aether parameter).</dfn></strong> Let <code class="language-math math-inline">r = \mathrm{Vol}(4_1)/(m_\mu/m_e)</code>, where <code class="language-math math-inline">\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)</code> is the hyperbolic volume of the figure-eight knot. Since <code class="language-math math-inline">0 &#x3C; r &#x3C; 1</code>, the equation</p>
+<pre><code class="language-math math-display">  \bigl(1 - q^{-1}\bigr)^{2} = r</code></pre>
+<p>has exactly one root <code class="language-math math-inline">q > 1</code>, namely <code class="language-math math-inline">q = 1/(1 - \sqrt{r})</code>, because <code class="language-math math-inline">q \mapsto (1 - q^{-1})^2</code> increases strictly from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">1</code> on <code class="language-math math-inline">(1, \infty)</code>. The <strong>calibrated <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a></strong> <code class="language-math math-inline">q_0</code> is this root. In terms of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-planck-constant">quantum Planck constant</a> <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>, the defining equation reads <code class="language-math math-inline">m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_{q_0}^{2}</code>.</p>
+<p>This is the definition of <code class="language-math math-inline">q_0</code> in the ideal layer. In all active Physical-Observations evaluations, <code class="language-math math-inline">q_0</code> is pinned on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> ratio <code class="language-math math-inline">m_p/m_e</code> (which is measured more precisely), while the muon-ratio pin remains on hold pending rederivation of the <code class="language-math math-inline">4_1</code> Higgs period coupling from the three-strand muon word <code class="language-math math-inline">\sigma_0^4\sigma_1^{-1} \to T(2,4)</code>. That anchor substitution introduces no fourth calibration and turns <code class="language-math math-inline">m_\mu = m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2</code> into a <code class="language-math math-inline">+211.21\;\mathrm{ppb}</code> forward prediction.</p>
+<p>The definition makes no claim about how masses depend on the three inputs. The claim that every hadronic mass factors as <code class="language-math math-inline">m_e^{a}\,m_\pi^{c}\,Q_X(q_0)</code> with <code class="language-math math-inline">Q_X \in \mathbb{Q}(q)</code> is the conjecture <a href="../../../../../en/quantum-observable-universe/#conj:three-calibration-inputs">Exactly three calibration inputs</a>. The claim that the three inputs are the three real moduli of the polarised Hodge structure on <code class="language-math math-inline">H^1(\text{Bring}) = 2(W \otimes \mathrm{sgn})</code> (<a href="../../../../../en/quantum-observable-universe/#rem:equivariant-hodge-moduli-calibration-reading">sign-twisted module</a>) is the conjecture <a href="../../../../../en/quantum-observable-universe/#conj:calibration-cohomology-alignment">CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)</a>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-calibration-discipline.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-calibration-discipline.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:three-calibration-discipline</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Three-calibration discipline ($m_e$, $m_\mu/m_e$, $m_\pi$) and the calibrated aether parameter $q_0$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-quantum-planck-constant</li><li>papers/quantum-observable-universe/blocks/prop-meson-scale-independence</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/def-categorical-action</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/kock2004</li><li>references/wenzl1988</li><li>references/pdg2024</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>calibration</li><li>dimensional-analysis</li><li>substrate-parameter</li><li>mass</li><li>binding-energy</li><li>beta-decay</li><li>cohomology</li><li>audit</li></ul></dd>
+<dt>defines</dt><dd>three-calibration-discipline</dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.CalibrationTriple</dd>
+<dt>text</dt><dd>three-calibration-discipline.md</dd>
+<dt>leanSource</dt><dd>three-calibration-discipline.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

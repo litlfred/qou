@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0n1r",
+  "dcterms:title": "E1b: odd-series bridge b6 test — c3-bridge term FORCED by the b4 equation, exact kappa3 = 1081*sqrt(3)*pi^3/21870 makes order b6 parameter-free; extend the E1 probe (parent qou-yh67, follows qou-vfn2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T04:29:22Z",
+  "dcterms:modified": "2026-08-15T10:16:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0n1r--e1b-odd-series-bridge-b6-test-c3-bridge-term-force.md"
+  },
+  "dcterms:description": "## Verdict (2026-08-15, witness qbeta-ohtsuki-nz-bridge-b6)\n\n1. **2-TERM ODD BRIDGE REFUTED at b⁶, scope-(a)**: with (c, c₃) exactly\n   consumed by the b²/b⁴ equations, the b⁶ residual is 0.911 (N=1) /\n   0.910 (N=2) — nowhere near. Combined with E1 (linear refuted at b⁴):\n   polynomial u(b) bridges fail at every tested order, each order\n   demanding a fresh correction. Honest reading: the Ohtsuki (quantum ℏ)\n   and NZ (classical modulus) expansions are NOT substitution-related —\n   the fibre↔observable wall, computationally confirmed at two orders.\n   The OhtsukiNZBridgeScale lock survives as pure conditional machinery.\n2. **log-cos closed form REFUTED**: measured a₆ = i·0.0184431195 (4-pt\n   Richardson, a₂ validated 3e-20, a₄ validated 4e-15) vs the\n   −(√3/2)i·log cos u prediction i·√3/90 = i·0.0192450 — 4.2% off, far\n   beyond extraction error. The i√3(u²/4 + u⁴/24) pattern does NOT\n   continue as log cos; a₆ recorded as measured, no clean form claimed.\n3. Consequence for qou-x88s (a₄ Lean): target stays the exact NZ\n   longitude derivation of a₄ = i√3/24; do NOT formalize via a log-cos\n   closed form (refuted here)."
+}

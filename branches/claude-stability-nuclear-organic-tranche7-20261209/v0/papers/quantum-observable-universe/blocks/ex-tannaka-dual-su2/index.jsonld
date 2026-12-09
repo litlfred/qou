@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-tannaka-dual-su2",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:tannaka-dual-su2",
+  "kind": "example",
+  "title": "Tannaka dual of $\\mathrm{Rep}(\\mathrm{SU}(2))$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-tannaka-dual",
+    "papers/quantum-observable-universe/blocks/ex-fundamental-object-su2"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-tannaka-dual",
+  "tags": [
+    "su2",
+    "tannaka-krein",
+    "gauge-group"
+  ],
+  "text": "tannaka-dual-su2.md",
+  "provenance": "authored"
+}

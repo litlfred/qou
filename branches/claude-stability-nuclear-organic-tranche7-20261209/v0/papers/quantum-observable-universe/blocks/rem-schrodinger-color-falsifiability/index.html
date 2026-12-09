@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:schrodinger-color-falsifiability</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-schrodinger-color-falsifiability",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:schrodinger-color-falsifiability",
+  "kind": "remark",
+  "title": "Schrödinger's color metric, diminishing returns, and a falsifiable $q_0$ prediction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-q-chromaticity"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-chromaticity",
+  "cites": [
+    "references/bujack2022",
+    "references/schrodinger1920color"
+  ],
+  "tags": [
+    "color",
+    "chromaticity",
+    "color-perception",
+    "schrodinger",
+    "weber-fechner",
+    "falsifiability",
+    "non-riemannian",
+    "skein",
+    "substrate-parameter"
+  ],
+  "text": "schrodinger-color-falsifiability.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-schrodinger-color-falsifiability/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:schrodinger-color-falsifiability</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-schrodinger-color-falsifiability</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:schrodinger-color-falsifiability">en/quantum-observable-universe/#rem:schrodinger-color-falsifiability</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Schrödinger's color metric, diminishing returns, and a falsifiable <code class="language-math math-inline">q_0</code> prediction.</strong> The categorical <a href="../../../../../en/quantum-observable-universe/#rem:q-chromaticity"><code class="language-math math-inline">q</code>-chromaticity construction</a> yields a falsifiable prediction regarding human color perception. This challenges the Riemannian paradigm <span class="cite" data-keys="schrodinger1920color">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/schrodinger1920color/">Schrödinger 1920</a>]</span> and aligns with the modern psychophysical results of Bujack et al. <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>]</span>.</p>
+<p><strong>The empirical result (Bujack et al., 2022).</strong></p>
+<p>Bujack et al. <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>]</span> report experimental evidence that perceived color differences violate Riemannian additivity along geodesics. The observed differences satisfy the strict inequality:</p>
+<pre><code class="language-math math-display">  \Delta E(A, B) + \Delta E(B, C) > \Delta E(A, C).</code></pre>
+<p>This diminishing-returns principle contradicts the assumptions of Riemann, Helmholtz, and Schrödinger <span class="cite" data-keys="schrodinger1920color">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/schrodinger1920color/">Schrödinger 1920</a>]</span>. A crowdsourced color-triad experiment (<code class="language-math math-inline">75{,}896</code> training trials across ten splits, <code class="language-math math-inline">R^2 = 0.556</code>, <code class="language-math math-inline">F(3, 60) = 25.00</code>, <code class="language-math math-inline">p &#x3C; 0.001</code>) yielded a negative average-difference coefficient (<code class="language-math math-inline">\beta_{\bar d} = -0.005</code>, <code class="language-math math-inline">t(60) = -5.566</code>, <code class="language-math math-inline">p &#x3C; 0.001</code>) <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>, Results, Table 1]</span>. Among the parameterized scaling candidates in <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>, Eq. (18)]</span>, the logarithmic model <code class="language-math math-inline">f_{\log}(\Delta\psi) = b\log(a\Delta\psi + 1)/\log(a + 1)</code> matched the flexible monotonic spline in predictive accuracy, leading Bujack et al. to propose a second-order Weber–Fechner law in which perceived differences grow logarithmically at large stimulus separations <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>, Discussion]</span>. Prior psychophysical studies fit perceived color differences to a power law with an exponent near <code class="language-math math-inline">0.5</code>.</p>
+<p><strong>The categorical prediction.</strong></p>
+<p>The Skein relation <code class="language-math math-inline">q[L_+] - q^{-1}[L_-] = (q^{1/2} - q^{-1/2})[L_0]</code> deforms the distance on the <code class="language-math math-inline">q</code>-chromaticity simplex. The distance inherits a non-Riemannian correction matching the quantum-integer arc-length:</p>
+<pre><code class="language-math math-display">  \Delta E_{\mathrm{perc}}(d)
+  \;=\;
+  \frac{1}{\eta}\,\mathrm{arsinh}\!\bigl(\eta\,d\bigr),
+  \qquad
+  \eta := \frac{q - q^{-1}}{2}.</code></pre>
+<p>Here <code class="language-math math-inline">d</code> denotes the Riemannian chord length, and <code class="language-math math-inline">\Delta E_{\mathrm{perc}}</code> denotes the perceived geodesic difference. This function constitutes the unique analytic one-parameter extension of <code class="language-math math-inline">[n]_q = (q^n - q^{-n})/(q - q^{-1})</code> to a projective chromaticity 2-simplex metric. The limit <code class="language-math math-inline">\eta \to 0</code> recovers the purely Riemannian metric <code class="language-math math-inline">\Delta E_{\mathrm{perc}} = d</code>.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:schrodinger-color-falsifiability-table1-data">Table 1</a>.</p>
+<p>The large-<code class="language-math math-inline">d</code> logarithmic asymptote precisely matches the second-order Weber–Fechner law suggested by <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>]</span>. The empirical power-law exponent of <code class="language-math math-inline">\approx 0.5</code> captures the intermediate-<code class="language-math math-inline">d</code> behavior of <code class="language-math math-inline">\mathrm{arsinh}(\eta d)/\eta</code>, mapping the transition between the linear and logarithmic regimes.</p>
+<p><strong>Numerical prediction from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>.</strong></p>
+<p>Evaluation at the proton-pinned <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> value <code class="language-math math-inline">q_0 = 1.1099785827513808\ldots</code> determines <code class="language-math math-inline">\eta</code> and the crossover scale <code class="language-math math-inline">d^{\,*}</code>:</p>
+<pre><code class="language-math math-display">  \eta = \frac{q_0 - q_0^{-1}}{2} = 0.10453015\ldots \approx 0.1045,
+  \qquad
+  d^{\,*} := 1/\eta = 9.5666179\ldots \approx 9.57.</code></pre>
+<p>On this reading the transition from Riemannian to Weber–Fechner scaling occurs near <code class="language-math math-inline">\Delta E \approx 9.57</code> on a normalized <code class="language-math math-inline">L^{*}</code>-style scale. The cited experiment does not measure a crossover scale, so it neither corroborates nor refutes this value. In its regression the two coefficients indexed by the difference of differences, <code class="language-math math-inline">\beta_{\Delta d = 5} = 0.048</code> (<code class="language-math math-inline">t(60) = 2.815</code>, <code class="language-math math-inline">p = 0.010</code>) and <code class="language-math math-inline">\beta_{\Delta d = 10} = 0.119</code> (<code class="language-math math-inline">t(60) = 6.632</code>, <code class="language-math math-inline">p &#x3C; 0.001</code>), are level effects of <code class="language-math math-inline">\Delta d</code>, not the onset of diminishing returns at a particular scale. The only diminishing-returns coefficient is <code class="language-math math-inline">\beta_{\bar d} = -0.005</code>, and the authors read its negativity as weak support for nonadditivity, conditional on the <code class="language-math math-inline">L^{*}</code> axis being nearly perceptually uniform, an assumption they note may not hold due to background crispening <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>, Results, Table 1; Fig. 7]</span>. The crossover scale <code class="language-math math-inline">d^{\,*} \approx 9.57</code> therefore has no empirical comparison in that source.</p>
+<p><strong>Falsifiability protocol.</strong></p>
+<p>The categorical prediction forms a one-parameter family <code class="language-math math-inline">\Delta E_{\mathrm{perc}}(d) = \mathrm{arsinh}(\eta d)/\eta</code>. A high-precision color-perception experiment can fit <code class="language-math math-inline">\eta</code> to a confidence interval <code class="language-math math-inline">[\eta_-, \eta_+]</code>. This forces three possible outcomes:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:schrodinger-color-falsifiability-table2-data">Table 2</a>.</p>
+<p>An inconsistent measurement falsifies the hypothesis that retinal <code class="language-math math-inline">\Delta E</code> directly measures the Skein metric on the Bring-surface chromaticity simplex. It leaves the broader framework intact, because color perception operates several decoherence layers above the aether.</p>
+<p><strong>Sign and functional-form predictions.</strong></p>
+<p>The framework makes three qualitative predictions already confirmed by <span class="cite" data-keys="bujack2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bujack2022/">Bujack et al. 2022</a>]</span>, independent of numerical fitting:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:schrodinger-color-falsifiability-table3-data">Table 3</a>.</p>
+<p>The final empirical test lies in measuring the magnitude of <code class="language-math math-inline">\eta</code>.</p>
+<p><strong>Connection to confinement.</strong></p>
+<p>The deformation parameter <code class="language-math math-inline">q - q^{-1} = 2\eta</code> determines the magnitude of the forced negative coefficients driving <a href="../../../../../en/quantum-observable-universe/#rem:q-chromaticity">color confinement</a>. Measuring <code class="language-math math-inline">\eta \approx 0.10</code> via macroscopic color perception provides an independent measurement of the aether deformation governing quark confinement.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/schrodinger-color-falsifiability.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/schrodinger-color-falsifiability.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:schrodinger-color-falsifiability</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Schrödinger's color metric, diminishing returns, and a falsifiable $q_0$ prediction</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-q-chromaticity</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-q-chromaticity</dd>
+<dt>cites</dt><dd><ul><li>references/bujack2022</li><li>references/schrodinger1920color</li></ul></dd>
+<dt>tags</dt><dd><ul><li>color</li><li>chromaticity</li><li>color-perception</li><li>schrodinger</li><li>weber-fechner</li><li>falsifiability</li><li>non-riemannian</li><li>skein</li><li>substrate-parameter</li></ul></dd>
+<dt>text</dt><dd>schrodinger-color-falsifiability.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

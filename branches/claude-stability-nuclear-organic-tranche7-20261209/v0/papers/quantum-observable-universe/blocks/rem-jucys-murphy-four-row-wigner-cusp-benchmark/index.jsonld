@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-jucys-murphy-four-row-wigner-cusp-benchmark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:jucys-murphy-four-row-wigner-cusp-benchmark",
+  "kind": "remark",
+  "title": "Empirical comparison of the $[k^4]$ $A = 16$ zero-crossing, $q$-Wigner $\\mathrm{SU}(4)$ isobar cusp, and $O(1)$ mass-table evaluation across $2{,}542$ nuclides",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/wigner1937",
+    "references/saito1969",
+    "references/okounkov-vershik1996",
+    "references/cherednik1992"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "wigner-su4",
+    "oxygen-16",
+    "alpha-clustering",
+    "ame2020",
+    "benchmark",
+    "pauli-exclusion"
+  ],
+  "text": "jucys-murphy-four-row-wigner-cusp-benchmark.md",
+  "provenance": "authored"
+}

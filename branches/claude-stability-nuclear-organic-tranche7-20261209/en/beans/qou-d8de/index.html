@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP W1: construct the q-difference prolongation D_q from the color spectral curve Σ (qou-d8de)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d8de",
+  "dcterms:title": "GAP W1: construct the q-difference prolongation D_q from the color spectral curve Σ",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T01:43:06Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d8de--gap-w1-construct-the-q-difference-prolongation-d-q.md"
+  },
+  "dcterms:description": "## The wall (W1 / G1 of the C1↔SW leg)\n\nParent: `qou-3cgi` (C1↔SW geometric leg). Keystone conjecture\n`conj:qdifference-kernel-prolongation-symbol`: the proved binding q-difference\ncarrier **C1** (`[m+2]_q b_{m+2} = b_{m+1} + b_m`, Lean `qlift_normalized_kernel_exists`)\nIS the principal symbol of the jet-prolongation operator `J^n E → J^{n+1} E` of the\nSeiberg–Witten connection on the color spectral curve\n\n  `Σ:  P(X,z) = X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1) = 0`,   `λ_SW = X dz`.\n\n**W1 = build the prolongation operator itself.** A genuine derivation needs an\noperator `D_q : J^n E → J^{n+1} E` lifting the SW connection to the jet tower over\nΣ. This bean is *only* W1 (construct `D_q`); the downstream symbol extraction (W2)\nand the anti-fit symbol=C1 check (W3/G3) are separate.\n\n## Why the obvious candidate is DEAD (proved, load-bearing)\n\nThe classical lift `D = d/dz` is **proved wrong** — do not retry it:\n- `prop:sw-classical-jet-exactness` (Lean `classical_jet_period_zero`,\n  `classical_jet_period_ne_lw`, `fresidue_fderiv`, generic `CommRing`, sorry-free):\n  classical jets `λ_SW^(n) = d(X^{(n-1)})` are **exact** ⇒ all periods/residues `= 0`\n  ⇒ can never equal the binding period `I(m)/m > 0`.\n- Ramification-parity (Lean `QOU/Brings/RamificationParityMonodromy.lean`, sorry-free):\n  at a simple branch `z = z_c + t²` the covering monodromy `t ↦ −t` acts by `(−1)^k`\n  on `a_k t^k`; classical `d/dz = (1/2t) d/dt` shifts the `t`-exponent by exactly −2,\n  hence **preserves t-parity** — so the classical jet cannot generate the Door-v\n  `(−1)^n` twist that `C1⊗C1` vs GGM differ by.\n- `ColorCubicPowerSums.color_power_sums`: the power sums `pₙ = −(zⁿ+1)` are **q-free**,\n  so any operator reproducing the q-deformed C1 must be **non-classical (q-difference)**,\n  not built from the classical differential of Σ.\n\nSo the \"which prolongation\" question is closed down to **q-difference**; W1 is to\nactually construct that q-difference `D_q` from Σ.\n\n## What is missing (the real gap)\n\nNeither Mathlib nor the corpus has a **q-jet bundle / q-D-module prolongation of a\nconnection on an algebraic curve**. There is no object `J^n_q E` and no q-difference\nconnection lift.\n\n> 🛑 **Correction (2026-09-06, `qou-p6m1`).** This sentence also said “no q-symbol calculus at a ramified pole”. That half is **false since 2026-09-03**: `QOU.Mathlib.RamifiedShiftCalculus` builds exactly that, sorry-free. `J^n_q E` and the connection lift remain absent, so **this gap stands** — narrowed, not closed. This is genuine\nmathematical-infrastructure construction, not a probe.\n\n## Existing infra to build on\n\n- `QOU/Mass/ColorSpectralCubicGeometry.lean` — `color_cubic_discriminant`\n  (disc = −branchSextic), `branchSextic_palindromic` (`z ↦ 1/z`), the branch locus.\n- `QOU/Mass/sw-classical-jet-exactness.lean` — the proved `fresidue`/jet model\n  (`fresidue_fderiv`, `classical_jet_period_zero`) — the model to *extend* with a\n  q-difference (rather than classical `d/dz`) prolongation.\n- `QOU/Brings/RamificationParityMonodromy.lean` — the `t ↦ −t` parity involution at\n  the branch point (the local coordinate where `D_q`'s symbol would be read).\n- `computations/probes/zgeometric_ramification_parity_probe.py` — numerical branch\n  point `z_c` (|P_X(X0,z_c)| ≈ 6e−21), local `t`-expansion machinery.\n\n## Honest candidate routes (none attempted — this is the open work)\n\n1. **q-shift on the base.** Define `D_q` from the base q-shift `z ↦ q² z` (or the\n   multiplicative structure the fibre root-of-unity singularity induces on Σ), and a\n   q-connection lift on the jet tower; test whether the induced symbol is depth-2.\n2. **Root-of-unity fibre monodromy.** The fibre singularity is a root of unity; a\n   q-difference connection may arise naturally from its local monodromy. Construct the\n   q-D-module from that datum.\n3. **Literature.** q-difference D-modules / q-jets: Sauloy; Di Vizio; van der Put–\n   Singer *Galois Theory of Difference Equations*; Ramis–Sauloy–Zhang local\n   classification of q-difference modules (needed for W2 anyway). Import the\n   right definitional framework before hand-rolling.\n\n## Anti-laundering (STRICT — carries to W3/G3)\n\nC1 is *already* fixed by the binding recurrence. A symbol match is meaningful ONLY\nif `D_q` and its symbol are computed from Σ **independently** — never fitted to\nreproduce `[m+2]_q(·)=(·)+(·)`. Constructing `D_q` \"so that\" its symbol is C1 is a\nfit, not a derivation, and must not be wired to production (owner directive; §Axioms\nare NOT a Proof; Subgoal-2 open-for-all grants permission to *derive*, not to fit).\n\n## Verdict / scope\n\nMulti-month geometric-analysis construction (per\n`docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md` §3–4:\n\"cannot be closed by a probe or a short Lean lemma\"). Not a session brick. Honest\nnext step: pick route 3 (import the q-difference D-module framework from the\nliterature) before attempting routes 1–2, so `D_q` is built on a real definitional\nfoundation rather than an ad-hoc operator.\n\n## Progress (2026-08-01, PR #4449) — two concrete ingredients landed\n\nBoth sorry-free, non-circular (computed from Σ / the operator, independent of C1),\nno fit, no conjecture-class asserting the identification:\n\n1. **Candidate base operator** (`QOU/Mass/QDiffProlongationBaseOperator.lean`): the\n   q-shift / Jackson q-derivative names the quantum integer —\n   `(q·z)^n − z^n = [n]_q·(q−1)·z^n`, i.e. `D_q(z^n) = [n]_q·z^{n−1}` (vs classical\n   `n·z^{n−1}`, q-free per `ColorCubicPowerSums`); `[n]_1 = n` (classical limit).\n2. **Σ is a q-integer curve** (`QOU/Mass/ColorCurveQIntegerForm.lean`):\n   `C_z(X) = [1]_z X³ + [2]_z X² + [3]_z X + [4]_z` — the coefficients ARE quantum\n   integers; `[k+1]_z = [k]_z + z^k` (q-integer ladder). So the base q-shift acts\n   naturally on Σ through the coefficient functional equations.\n\n## Precise remaining obstruction (the genuine multi-month core)\n\nThe **jet-tower lift** `D_q : Jⁿ E → Jⁿ⁺¹ E` over Σ compatible with the SW connection\nis still open, blocked on TWO things:\n\n- **(i) Missing infra.** No q-jet bundle prolongation of a connection on\n  an algebraic curve exists in Mathlib or the corpus (the ingredients above are\n  the *base* operator + the *curve* structure, not the bundle lift). The\n  *symbol calculus* half of this item's original wording is **PRESENT** since\n  2026-09-03 — `QOU.Mathlib.RamifiedShiftCalculus`, sorry-free; see `qou-p6m1`.\n- **(ii) q-chain-rule obstruction.** The classical jet uses implicit differentiation\n  `X' = −(∂_z C)/(∂_X C)` of `C_z(X(z))=0`. The Jackson q-derivative has **no clean\n  chain rule** for `D_q(C_z(X(z)))`, so the classical implicit-jet route does not\n  q-deform directly. A single-valued `D_q` on the jet bundle requires choosing a\n  branch of the z↦qz correspondence on Σ (the fibre root-of-unity datum) — this is\n  the geometric heart, not yet constructed.\n\nHonest next step (if resumed): either (a) the q-partial-derivatives `D_q^{(z)} C`,\n`D_q^{(X)} C` as an intermediate (well-defined, no chain rule) then attack the\nbranch-selected assembly; or (b) import a q-difference D-module / q-jet framework from\nthe literature (Sauloy; van der Put–Singer) before hand-rolling the bundle. Still a\nmulti-month construction; not a session brick.\n\n## Update (2026-08-01, PR #4449) — 5 ingredients; wall localized to single monodromy\n\nAdded beyond the two above:\n3. q-difference operator infra (`QOU/MathlibExt/QDifferenceOperator.lean`): q-Leibniz\n   (clean), monomial q-chain rule (q→q^m), and the PROVED no-naive-chain-rule\n   counterexample — why a non-monomial branch X(z) admits no implicit-jet q-recurrence.\n4. q-partials + branch-selection defect (`QOU/Mass/ColorCurveQPartials.lean`):\n   on Σ, `Δ_q^z C(X,z) = C_{qz}(X)` — the defect measuring X leaving Σ under z↦qz.\n5. sheet structure (`QOU/Mass/ColorCurveSheets.lean`): Vieta reconstruction (sheets ↔\n   q-integer symmetric functions) + `defect = (X−Y₁)(X−Y₂)(X−Y₃)` (gaps to the shifted\n   sheets); branch coherent ⟺ X is a shifted sheet.\n\n**The wall is now ONE thing:** which shifted sheet Yᵢ continues X **single-valuedly** —\nthe monodromy of the 3-sheeted cover around the branchSextic zeros (fibre root-of-unity\ndatum; (−1)ⁿ parity proved on main, `Brings.RamificationParityMonodromy`). Everything\nalgebraic around it is now formalized; the global single-valued algebraic `D_q` is the\ntranscendental core. **Honest terminus for the calculus/algebra approach** — closing it\nneeds the q-difference D-module / monodromy-representation framework from the literature\n(the branch is a section of the cover, not a rational function). Not faked; not a session\nbrick.\n\n\n\n## Route 1 PRUNED (2026-09-04, bean qou-1z28, PR #6695) — scope (b), invariant cited\n\nA rational q-connection on the base z-line (z -> lambda z, lambda not a root of unity) with the three colour sheets as flat sections does NOT exist. Shape: the colour cubic is irreducible over K(z) for every char-0 field K (Lean QOU.Mass.ColorCubicIrreducible.colorCubicAt_ne_zero + colorCubic_no_ratFunc_root, sorry-free) so no sheet is rational in z; each sheet is algebraic hence D-finite (explicit order-3 ODE in the probe, leading coefficient vanishing on the branch sextic); a rational rank-3 q-difference system with the sheets as solutions would make a sheet q-holonomic; D-finite AND q-holonomic => rational (Bezivin 1992 / Ramis 1992 / Schaefke-Singer JEMS 2019). Contradiction.\n\nNOT pruned: non-rational coefficients, operators on Sigma rather than the base, and the LOCAL q-dilation t -> qt at a branch point (the theorem does not apply there — every power series is trivially first-order q-holonomic with a power-series coefficient). Routes 2 and 3 untouched; 3 (RSZ / Sauloy local framework) is the natural next step since the surviving object is local. Audit: docs/audits/2026-09-04-w1-route1-base-qshift-rationality-prune.md.\n\n\n\n## Route 1 prune STRENGTHENED 2026-09-05 (bean qou-7fnr, PR #6738) — it covers the local chart too\n\nThe route-1 entry above ends by saying the LOCAL q-dilation t -> mu t at a branch point is not pruned because the theorem does not apply there. That is wrong: the reason given concerned power-series coefficients, the theorem concerns rational ones. In the local coordinate the sheets are still algebraic over K(t) hence D-finite, and still not rational (t^2 = z - z_c makes K(t)/K(z) quadratic, and an irreducible cubic has no root of degree <= 2 — QOU.Mass.IrreducibleCubicNoQuadraticRoot, sorry-free). So a rational q-dilation is excluded in the local chart as well.\n\nRoute 1 is now excluded in BOTH coordinates. Routes 2 (root-of-unity fibre monodromy) and 3 (RSZ / Sauloy local framework) remain, and route 3 now has to supply an operator whose coefficients are NOT rational in a coordinate — a sharper requirement than the earlier entry implied. Audit: docs/audits/2026-09-05-w1-local-qdilation-also-excluded-correction.md.\n\n## Route 1 closed on Sigma too (2026-09-05, bean qou-lmnq, PR #6769)\n\nThe 2026-09-04 entry above closed route 1 in the base and local COORDINATES, by the coefficient field. It left an operator on Sigma itself untouched. That is now closed for the dilation: no nontrivial z -> lambda z lifts to an automorphism of Sigma at all, because such a lift would permute the six finite branch points and hence satisfy D(lambda z) = c D(z), whose constant and linear coefficients force c = 1 then lambda = 1 (Lean QOU.Mass.DilationBranchLocusRigidity, sorry-free). Holds for every lambda including roots of unity, so it is complementary to Bezivin-Ramis rather than dependent on it.\n\nRoute 1 is therefore closed in all three charts. ROUTE 2 (root-of-unity FIBRE monodromy) is untouched — it acts on the fibre, not the z-line — and is now the live route; route 3 (RSZ/Sauloy framework import) likewise.\n\n\n## Route 2's EIGENVALUE reading is closed (2026-09-07, bean qou-hmrm, PR #7114)\n\nRoute 2 above proposes building D_q from the \"root-of-unity fibre monodromy\". Which\nroot of unity that datum supplies is now settled, and it is `-1`.\n\nThe branch sextic is squarefree, and the colour cubic has **no triple root for any\nz** (Lean `QOU.Mass.FibreMonodromyOrderTwo.colorCubic_no_triple_root`, sorry-free:\nmatching against `(X-r)^3` and eliminating r forces both `2z^2+z+2 = 0` and\n`26z^3+24z^2+24z+26 = 0`, which give `15z = 30` and then `12 = 0`). So no THREE\nsheets ever collide: every branch point is simple, its local monodromy is a\ntransposition, order exactly 2, eigenvalue `-1`.\n\nAnd `q = -1` is exactly where C1 cannot live: `[2]_{-1} = 0` FALSIFIES the standing\nhypothesis `forall k >= 1, [k]_q != 0` of `qlift_normalized_kernel_exists`, so that\ncarrier does not apply there rather than merely degenerating\n(`c1_hypothesis_fails_at_neg_one`).\n\nScope (b) over ONE identification: q = the eigenvalue of the local fibre monodromy.\nStill open at scope (a) at most, and NOT pruned: a structure using the monodromy\n*representation* without setting q to an eigenvalue; a construction at `z = infinity`;\none from the global S_3 rather than a local generator.\n\n**NEW STRUCTURAL FACT, and route 3 wants it: SIGMA IS AN ELLIPTIC CURVE, g = 1.**\nThe fibre at infinity is `(Y+1)(Y^2+1)`, disc = -16 — three distinct sheets, so the\ncover is unramified there; Riemann-Hurwitz gives `2g-2 = 3*(-2) + 6 = 0`. The corpus\nhad not computed the genus of Sigma before. Route 3 (Ramis-Sauloy-Zhang / Sauloy) is\nstated against a curve of known genus, so it now has its input.\n\n**And a symmetry none of the route-1 work covers.** The fibre at infinity coinciding\nwith the fibre at `z = 0` is the palindromic `z -> 1/z` symmetry of the branch sextic\nappearing geometrically. #6769 closed dilations `z -> lambda z`; `z -> 1/z` is not of\nthat form, so the dilation rigidity says nothing about it. That involution is the\nnatural next automorphism to test.\n\nAudit: docs/audits/2026-09-07-w1-route2-fibre-monodromy-is-order-two.md.\n\n\n## Route 2, second reading (2026-09-08, bean `qou-ei4q`) — the involution lifts, and the base route is now closed ENTIRELY\n\nThe `z -> 1/z` opening this bean recorded after #7114 is resolved, and it went\nboth ways at once.\n\n**It lifts.** `z^3 * P(X/z, 1/z) = P(X, z)`, so `iota~ : (X,z) |-> (X/z, 1/z)` is\nan automorphism of Sigma. Unlike every dilation, `iota` passes the branch-locus\ntest #6769 uses -- because `D` is palindromic -- and unlike the eigenvalue reading\nof #7114 it produces a real object. Sigma's **first recorded nontrivial\nautomorphism**.\n\n**It is the elliptic involution.** 4 fixed points, genus-1 Sigma, quotient `P^1`.\nIndependently: the `w = z + 1/z` reciprocal cubic `16w^3+24w^2-13w+2` that the\ncorpus has used since 2026-05-19 to index the three Galois orbits IS the base\nquotient coordinate for exactly this involution. That connection was not recorded.\n\n**But the base-automorphism route is now closed entirely, not narrowed.** This is\nthe part that supersedes rather than extends #6769: a Moebius map is determined by\nthree points, so `Stab(B)` embeds in `Sym(B) = S_6` and EVERY base automorphism\npreserving the branch locus has order at most 6 -- for any squarefree sextic\nbranch locus, not just this `D`. The substrate shift has infinite order\n(`q_0 = 1.10997858... > 1`). So no automorphism of the base supplies the W1\nq-shift, dilation or not, root of unity or not.\n\nExplicitly, `Stab(B) = {id, iota} = Z/2` (120 dps, labelled numerical).\n\n**What that leaves for W1.** Route 3 (Ramis-Sauloy-Zhang / Sauloy) is the live\none, and it is now better supplied than it has ever been: Sigma has a genus (1), a\ndistinguished involution, and an identified quotient (`P^1`). The three\nalternatives still open at scope (a) are unchanged from #7114 -- a structure not\narising from a base automorphism at all, one built from the monodromy\nREPRESENTATION rather than an automorphism, and one built at `z = infinity`.\n\n`D_q` is still NOT constructed. The verdict of this bean -- import the framework\nbefore hand-rolling an operator -- is unchanged and is now better founded: four\ntranches have each closed a way of hand-rolling one.\n\nAudit: `docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md`.\n\n\n## Route 3's spectral-curve reading is closed (2026-09-12, `qou-ar4v`, PR #7208)\n\nThe \"honest next step\" of this bean was: *import the q-difference D-module framework\nfrom the literature before attempting routes 1–2.* Done, from the sources this corpus\nholds (RSZ Astérisque 355 §2.1.1; DVRSZ §2.4–2.5).\n\n**The framework's input is a difference field `(K, σ)`, and a system is read modulo a\nTWISTED gauge** — DVRSZ eq. (2.4.1), `B = (σ_q F)⁻¹ A F`, **not** conjugation. That\nsingle fact decides the obvious instantiation:\n\n- `F = z^k·1` gives `A ↦ q^{-k}A`, and a scalar multiple **moves** the characteristic\n  cubic (`X^{3−k}` coefficient picks up `t^k`).\n- Stability of ANY monic cubic under `X ↦ tX` forces\n  `a₀(1−t³) = a₁t(1−t²) = a₂t²(1−t) = 0`; at any non-root-of-unity `t` — every real\n  `t > 1`, so every `q₀^{-k}` — all three non-leading coefficients **vanish**.\n- So **the only gauge-stable monic cubic is `X³ = 0`**, and Σ is not it: its `z = 0`\n  fibre is `X³+X²+X+1`.\n\n**Consequence for obstruction (ii) of this bean.** The bean states the geometric heart\nas *\"a single-valued `D_q` on the jet bundle requires CHOOSING A BRANCH of the `z↦qz`\ncorrespondence on Σ.\"* Taken with #6769 and #7185 (no base automorphism preserving the\nbranch locus has infinite order) and with this tranche (no fibre motion preserves the\ncubic), the honest restatement is stronger: **there is no branch to choose.** The\ndifficulty is not selection, it is non-existence — for the reading in which Σ carries\nthe structure.\n\n**What is still open, and it is now a sharper question than before.** Route 3 is NOT\ndead. A q-difference module over `(ℂ(z), σ_q)` is a perfectly good object, and this\ncorpus already uses RSZ that way for scalar kernels\n(`docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md`). What has been removed is\nthe reading everything upstream was pointing at. So the question this bean now carries\nis:\n\n> **If Σ is not the spectral curve of the q-difference module, what is it?**\n\nCandidates the framework itself offers, none tested: Newton polygon / slope data, the\nBirkhoff connection matrix, the bundle on the Tate curve `E_q = ℂ*/q^ℤ` (RSZ §6.3) —\nnoting that Σ is itself genus 1 (#7114) with its elliptic involution identified\n(#7185), so a comparison of the two elliptic structures is available and has not been\nmade. Treat any numerical coincidence between them as suspect until derived.\n\n**The bridge remains an assumption.** *\"The sought `D_q` would have Σ as its spectral\ncurve\"* is what `λ_SW = X dz` sets up, but it is a hypothesis, carried as one in the\nLean and the probe. A tranche that gives Σ a different role in the module is not\nobstructed by any of this. `D_q` is still NOT constructed.\n\n\n## The prose chain is now ONE link long (2026-09-12, `qou-6pib`, PR #7208)\n\nEvery W1 tranche to date ended by naming a step it did not formalise. Three such steps\nare now proved; **one** remains, and it is the only genuinely geometric one.\n\n| step | was | now |\n|---|---|---|\n| a scaling preserving a finite nonzero set has finite order | prose (#6769, #7185) | `BranchLocusFiniteOrder.exists_pow_eq_one_of_stabilizes` — pigeonhole |\n| a Möbius map is determined by three points (`Stab(B) ↪ S₆`) | prose; #7185 said it \"would need Möbius machinery Mathlib does not carry\" | `MoebiusThreePointRigidity` — it needed none; cleared, it is a quadratic |\n| the gauge / spectral-curve dictionary (DVRSZ 2.4.1) | cited, not proved (#7208) | `QDifferenceGaugeMatrix` — `scalar_gauge_eq`, `det_charMatrix_smul`, `det_charMatrix_conj` |\n| **an automorphism of `Σ` permutes the branch locus** | **prose** | **still prose — the one remaining link** |\n\nTwo of the three were blocked by their **formulation**, not their content. Clearing\ndenominators turned the Möbius fixed-point condition into a quadratic (no chart at `∞`);\nclearing the inverse turned DVRSZ (2.4.1) into a hypothesis with no invertibility\nside-condition. Worth remembering the next time a Lean gap here is blamed on missing\nMathlib machinery.\n\n## And the two existing W1 bricks have been joined (same PR)\n\n`QDiffProlongationBaseOperator` proves `D_q(zⁿ) = [n]_q·z^{n−1}`.\n`ColorCurveQIntegerForm` proves the colour cubic **is** a q-integer curve,\n`C_z(X) = [1]_z X³ + [2]_z X² + [3]_z X + [4]_z`, and asserts *in prose* that the q-shift\n\"acts on each coefficient through the q-integer functional equations\". Neither computed\nthe composite. `QOU/Mass/QShiftColorCoefficientLadder.lean` does:\n\n  `[n+1]_{q·z} − [n+1]_z = (q−1)·z·∑_{k<n} [k+1]_q·z^k`\n\nso `D_q [n+1]_z = gradedZInt q z n`, against the classical `d/dz [n+1]_z = ∑ (k+1)z^k`:\n**the Jackson operator puts `[k+1]_q` exactly where the classical derivative puts `k+1`**,\nand they agree at `q = 1`. This is the mechanism by which `q` enters data that is itself\nq-free — the gap the 2026-06-25 z2bn audit named when it excluded the classical\nprolongation for precisely that reason.\n\nConsequence for the curve: `D_q C = g₁X² + g₂X + g₃` with `gᵢ = gradedZInt q z i` —\nthe same shape as `C_z`, ladder index dropped by one, `[k]_z ↦ gradedZInt q z (k−1)`.\n**The operator preserves the q-integer-curve class.** A computation, not an assertion.\n\n**Branch-free by construction, which is the point.** Obstruction (ii) of this bean —\n*\"requires choosing a branch of the `z↦qz` correspondence on Σ\"* — does not arise,\nbecause the coefficients are symmetric functions of the sheets and hence single-valued in\n`z`. The prolongation is taken where the obstruction does not live.\n\n**Still not done, and not fudged:** this is not the jet-tower lift `Jⁿ E → Jⁿ⁺¹ E`,\n`λ_SW^{(n)}` is not constructed, no period `∮` is computed, and there is deliberately\n**no** comparison with the anchors `a_D^{(n)}` — those are functions of `q` alone while\n`D_q [n]_z` is a function of `z` and `q`, so matching them would be numerology, not a\nresult. `D_q` is not constructed.\n\n\n## Triaged 2026-10-10 — tagged `8f-open`; this is the arc's live research wall, not a scaffold\n\nRead as part of finishing the `8f-lean` front's triage. No re-classification of\ncontent needed — this bean is actively maintained, correctly scoped, and it ends\non the sentence a reader needs: **\"`D_q` is not constructed.\"** Tagged `8f-open`\nonly so the front's queue separates research from repairs.\n\nTwo things worth surfacing for anyone scoping from the front list:\n\n- **It is the downstream home of `qou-an6y`**, closed today. `an6y` established\n  (scope-(a), PR #6652 merged) that the Jackson + q-`d/dz` residue tower fails C1\n  from level 2 on the actual Σ seed, and that with free weights the level-axis\n  constraint is underdetermined — 6/10/14/18 weight values at `m = 0..3`, of\n  which 6/4/4/4 new, all linear, against one constraint per level. Its prune\n  lands here: **do not fit the weights to the recurrence, a fit always exists.**\n  The content is in where `D_q`'s weights come from, which is this bean.\n- **Its own best reusable finding is a Lean one and is not about this wall.** Two\n  of three gaps closed in it were blocked by their *formulation*, not by missing\n  Mathlib: clearing denominators turned the Möbius fixed-point condition into a\n  quadratic (no chart at `∞` needed), and clearing the inverse turned DVRSZ\n  (2.4.1) into a hypothesis with no invertibility side-condition. A prior pass\n  had recorded one of them as needing \"Möbius machinery Mathlib does not carry\".\n  Worth remembering the next time a gap on this arc is blamed on Mathlib.\n\n## Progress (2026-11-16, PR #8200)\n- [x] Formalized `spectralCubicE1`, `spectralCubicE2`, `spectralCubicE3`, `spectralCubicP1`, `spectralCubicP2`, `spectralCubicP3`, `spectral_cubic_p1_p2_closed_form`, and `spectral_cubic_power_sums_and_ramified_parity` in `folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean` + 50-dps mpmath witness (`qou_d8de_spectral_cubic_power_sums_and_ramified_parity`) in PR #8200 (`ec7070e7f1b47f4548cd7f98fc2a7948b28854b0`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8200, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-13: \"lean(qou-d8de): close the prose-only finite-order step -- it was pigeonhole, not Moebius\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-d8de/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-d8de</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP W1: construct the q-difference prolongation D_q from the color spectral curve Σ</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-01T01:43:06Z">2026-08-01 01:43 UTC</time></span>
+      <span>Updated <time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d8de--gap-w1-construct-the-q-difference-prolongation-d-q.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-d8de--gap-w1-construct-the-q-difference-prolongation-d-q.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-d8de</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-01T01:43:06Z">2026-08-01 01:43 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The wall (W1 / G1 of the C1↔SW leg)</h2>
+<p>Parent: <a href="../qou-3cgi/"><code>qou-3cgi</code></a> (C1↔SW geometric leg). Keystone conjecture
+<code>conj:qdifference-kernel-prolongation-symbol</code>: the proved binding q-difference
+carrier <strong>C1</strong> (<code>[m+2]_q b_{m+2} = b_{m+1} + b_m</code>, Lean <code>qlift_normalized_kernel_exists</code>)
+IS the principal symbol of the jet-prolongation operator <code>J^n E → J^{n+1} E</code> of the
+Seiberg–Witten connection on the color spectral curve</p>
+<p><code>Σ:  P(X,z) = X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1) = 0</code>,   <code>λ_SW = X dz</code>.</p>
+<p><strong>W1 = build the prolongation operator itself.</strong> A genuine derivation needs an
+operator <code>D_q : J^n E → J^{n+1} E</code> lifting the SW connection to the jet tower over
+Σ. This bean is <em>only</em> W1 (construct <code>D_q</code>); the downstream symbol extraction (W2)
+and the anti-fit symbol=C1 check (W3/G3) are separate.</p>
+<h2>Why the obvious candidate is DEAD (proved, load-bearing)</h2>
+<p>The classical lift <code>D = d/dz</code> is <strong>proved wrong</strong> — do not retry it:</p>
+<ul>
+<li><code>prop:sw-classical-jet-exactness</code> (Lean <code>classical_jet_period_zero</code>,
+<code>classical_jet_period_ne_lw</code>, <code>fresidue_fderiv</code>, generic <code>CommRing</code>, sorry-free):
+classical jets <code>λ_SW^(n) = d(X^{(n-1)})</code> are <strong>exact</strong> ⇒ all periods/residues <code>= 0</code>
+⇒ can never equal the binding period <code>I(m)/m > 0</code>.</li>
+<li>Ramification-parity (Lean <code>QOU/Brings/RamificationParityMonodromy.lean</code>, sorry-free):
+at a simple branch <code>z = z_c + t²</code> the covering monodromy <code>t ↦ −t</code> acts by <code>(−1)^k</code>
+on <code>a_k t^k</code>; classical <code>d/dz = (1/2t) d/dt</code> shifts the <code>t</code>-exponent by exactly −2,
+hence <strong>preserves t-parity</strong> — so the classical jet cannot generate the Door-v
+<code>(−1)^n</code> twist that <code>C1⊗C1</code> vs GGM differ by.</li>
+<li><code>ColorCubicPowerSums.color_power_sums</code>: the power sums <code>pₙ = −(zⁿ+1)</code> are <strong>q-free</strong>,
+so any operator reproducing the q-deformed C1 must be <strong>non-classical (q-difference)</strong>,
+not built from the classical differential of Σ.</li>
+</ul>
+<p>So the "which prolongation" question is closed down to <strong>q-difference</strong>; W1 is to
+actually construct that q-difference <code>D_q</code> from Σ.</p>
+<h2>What is missing (the real gap)</h2>
+<p>Neither Mathlib nor the corpus has a <strong>q-jet bundle / q-D-module prolongation of a
+connection on an algebraic curve</strong>. There is no object <code>J^n_q E</code> and no q-difference
+connection lift.</p>
+<blockquote>
+<p>🛑 <strong>Correction (2026-09-06, <a href="../qou-p6m1/"><code>qou-p6m1</code></a>).</strong> This sentence also said “no q-symbol calculus at a ramified pole”. That half is <strong>false since 2026-09-03</strong>: <code>QOU.Mathlib.RamifiedShiftCalculus</code> builds exactly that, sorry-free. <code>J^n_q E</code> and the connection lift remain absent, so <strong>this gap stands</strong> — narrowed, not closed. This is genuine
+mathematical-infrastructure construction, not a probe.</p>
+</blockquote>
+<h2>Existing infra to build on</h2>
+<ul>
+<li><code>QOU/Mass/ColorSpectralCubicGeometry.lean</code> — <code>color_cubic_discriminant</code>
+(disc = −branchSextic), <code>branchSextic_palindromic</code> (<code>z ↦ 1/z</code>), the branch locus.</li>
+<li><code>QOU/Mass/sw-classical-jet-exactness.lean</code> — the proved <code>fresidue</code>/jet model
+(<code>fresidue_fderiv</code>, <code>classical_jet_period_zero</code>) — the model to <em>extend</em> with a
+q-difference (rather than classical <code>d/dz</code>) prolongation.</li>
+<li><code>QOU/Brings/RamificationParityMonodromy.lean</code> — the <code>t ↦ −t</code> parity involution at
+the branch point (the local coordinate where <code>D_q</code>'s symbol would be read).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/zgeometric_ramification_parity_probe.py"><code>computations/probes/zgeometric_ramification_parity_probe.py</code></a> — numerical branch
+point <code>z_c</code> (|P_X(X0,z_c)| ≈ 6e−21), local <code>t</code>-expansion machinery.</li>
+</ul>
+<h2>Honest candidate routes (none attempted — this is the open work)</h2>
+<ol>
+<li><strong>q-shift on the base.</strong> Define <code>D_q</code> from the base q-shift <code>z ↦ q² z</code> (or the
+multiplicative structure the fibre root-of-unity singularity induces on Σ), and a
+q-connection lift on the jet tower; test whether the induced symbol is depth-2.</li>
+<li><strong>Root-of-unity fibre monodromy.</strong> The fibre singularity is a root of unity; a
+q-difference connection may arise naturally from its local monodromy. Construct the
+q-D-module from that datum.</li>
+<li><strong>Literature.</strong> q-difference D-modules / q-jets: Sauloy; Di Vizio; van der Put–
+Singer <em>Galois Theory of Difference Equations</em>; Ramis–Sauloy–Zhang local
+classification of q-difference modules (needed for W2 anyway). Import the
+right definitional framework before hand-rolling.</li>
+</ol>
+<h2>Anti-laundering (STRICT — carries to W3/G3)</h2>
+<p>C1 is <em>already</em> fixed by the binding recurrence. A symbol match is meaningful ONLY
+if <code>D_q</code> and its symbol are computed from Σ <strong>independently</strong> — never fitted to
+reproduce <code>[m+2]_q(·)=(·)+(·)</code>. Constructing <code>D_q</code> "so that" its symbol is C1 is a
+fit, not a derivation, and must not be wired to production (owner directive; §Axioms
+are NOT a Proof; Subgoal-2 open-for-all grants permission to <em>derive</em>, not to fit).</p>
+<h2>Verdict / scope</h2>
+<p>Multi-month geometric-analysis construction (per
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md"><code>docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md</code></a> §3–4:
+"cannot be closed by a probe or a short Lean lemma"). Not a session brick. Honest
+next step: pick route 3 (import the q-difference D-module framework from the
+literature) before attempting routes 1–2, so <code>D_q</code> is built on a real definitional
+foundation rather than an ad-hoc operator.</p>
+<h2>Progress (2026-08-01, <a href="https://github.com/litlfred/qou/pull/4449">PR #4449</a>) — two concrete ingredients landed</h2>
+<p>Both sorry-free, non-circular (computed from Σ / the operator, independent of C1),
+no fit, no conjecture-class asserting the identification:</p>
+<ol>
+<li><strong>Candidate base operator</strong> (<code>QOU/Mass/QDiffProlongationBaseOperator.lean</code>): the
+q-shift / Jackson q-derivative names the quantum integer —
+<code>(q·z)^n − z^n = [n]_q·(q−1)·z^n</code>, i.e. <code>D_q(z^n) = [n]_q·z^{n−1}</code> (vs classical
+<code>n·z^{n−1}</code>, q-free per <code>ColorCubicPowerSums</code>); <code>[n]_1 = n</code> (classical limit).</li>
+<li><strong>Σ is a q-integer curve</strong> (<code>QOU/Mass/ColorCurveQIntegerForm.lean</code>):
+<code>C_z(X) = [1]_z X³ + [2]_z X² + [3]_z X + [4]_z</code> — the coefficients ARE quantum
+integers; <code>[k+1]_z = [k]_z + z^k</code> (q-integer ladder). So the base q-shift acts
+naturally on Σ through the coefficient functional equations.</li>
+</ol>
+<h2>Precise remaining obstruction (the genuine multi-month core)</h2>
+<p>The <strong>jet-tower lift</strong> <code>D_q : Jⁿ E → Jⁿ⁺¹ E</code> over Σ compatible with the SW connection
+is still open, blocked on TWO things:</p>
+<ul>
+<li><strong>(i) Missing infra.</strong> No q-jet bundle prolongation of a connection on
+an algebraic curve exists in Mathlib or the corpus (the ingredients above are
+the <em>base</em> operator + the <em>curve</em> structure, not the bundle lift). The
+<em>symbol calculus</em> half of this item's original wording is <strong>PRESENT</strong> since
+2026-09-03 — <code>QOU.Mathlib.RamifiedShiftCalculus</code>, sorry-free; see <a href="../qou-p6m1/"><code>qou-p6m1</code></a>.</li>
+<li><strong>(ii) q-chain-rule obstruction.</strong> The classical jet uses implicit differentiation
+<code>X' = −(∂_z C)/(∂_X C)</code> of <code>C_z(X(z))=0</code>. The Jackson q-derivative has <strong>no clean
+chain rule</strong> for <code>D_q(C_z(X(z)))</code>, so the classical implicit-jet route does not
+q-deform directly. A single-valued <code>D_q</code> on the jet bundle requires choosing a
+branch of the z↦qz correspondence on Σ (the fibre root-of-unity datum) — this is
+the geometric heart, not yet constructed.</li>
+</ul>
+<p>Honest next step (if resumed): either (a) the q-partial-derivatives <code>D_q^{(z)} C</code>,
+<code>D_q^{(X)} C</code> as an intermediate (well-defined, no chain rule) then attack the
+branch-selected assembly; or (b) import a q-difference D-module / q-jet framework from
+the literature (Sauloy; van der Put–Singer) before hand-rolling the bundle. Still a
+multi-month construction; not a session brick.</p>
+<h2>Update (2026-08-01, <a href="https://github.com/litlfred/qou/pull/4449">PR #4449</a>) — 5 ingredients; wall localized to single monodromy</h2>
+<p>Added beyond the two above:
+3. q-difference operator infra (<code>QOU/MathlibExt/QDifferenceOperator.lean</code>): q-Leibniz
+(clean), monomial q-chain rule (q→q^m), and the PROVED no-naive-chain-rule
+counterexample — why a non-monomial branch X(z) admits no implicit-jet q-recurrence.
+4. q-partials + branch-selection defect (<code>QOU/Mass/ColorCurveQPartials.lean</code>):
+on Σ, <code>Δ_q^z C(X,z) = C_{qz}(X)</code> — the defect measuring X leaving Σ under z↦qz.
+5. sheet structure (<code>QOU/Mass/ColorCurveSheets.lean</code>): Vieta reconstruction (sheets ↔
+q-integer symmetric functions) + <code>defect = (X−Y₁)(X−Y₂)(X−Y₃)</code> (gaps to the shifted
+sheets); branch coherent ⟺ X is a shifted sheet.</p>
+<p><strong>The wall is now ONE thing:</strong> which shifted sheet Yᵢ continues X <strong>single-valuedly</strong> —
+the monodromy of the 3-sheeted cover around the branchSextic zeros (fibre root-of-unity
+datum; (−1)ⁿ parity proved on main, <code>Brings.RamificationParityMonodromy</code>). Everything
+algebraic around it is now formalized; the global single-valued algebraic <code>D_q</code> is the
+transcendental core. <strong>Honest terminus for the calculus/algebra approach</strong> — closing it
+needs the q-difference D-module / monodromy-representation framework from the literature
+(the branch is a section of the cover, not a rational function). Not faked; not a session
+brick.</p>
+<h2>Route 1 PRUNED (2026-09-04, bean <a href="../qou-1z28/">qou-1z28</a>, <a href="https://github.com/litlfred/qou/pull/6695">PR #6695</a>) — scope (b), invariant cited</h2>
+<p>A rational q-connection on the base z-line (z -> lambda z, lambda not a root of unity) with the three colour sheets as flat sections does NOT exist. Shape: the colour cubic is irreducible over K(z) for every char-0 field K (Lean QOU.Mass.ColorCubicIrreducible.colorCubicAt_ne_zero + colorCubic_no_ratFunc_root, sorry-free) so no sheet is rational in z; each sheet is algebraic hence D-finite (explicit order-3 ODE in the probe, leading coefficient vanishing on the branch sextic); a rational rank-3 q-difference system with the sheets as solutions would make a sheet q-holonomic; D-finite AND q-holonomic => rational (Bezivin 1992 / Ramis 1992 / Schaefke-Singer JEMS 2019). Contradiction.</p>
+<p>NOT pruned: non-rational coefficients, operators on Sigma rather than the base, and the LOCAL q-dilation t -> qt at a branch point (the theorem does not apply there — every power series is trivially first-order q-holonomic with a power-series coefficient). Routes 2 and 3 untouched; 3 (RSZ / Sauloy local framework) is the natural next step since the surviving object is local. Audit: docs/audits/2026-09-04-w1-route1-base-qshift-rationality-prune.md.</p>
+<h2>Route 1 prune STRENGTHENED 2026-09-05 (bean <a href="../qou-7fnr/">qou-7fnr</a>, <a href="https://github.com/litlfred/qou/pull/6738">PR #6738</a>) — it covers the local chart too</h2>
+<p>The route-1 entry above ends by saying the LOCAL q-dilation t -> mu t at a branch point is not pruned because the theorem does not apply there. That is wrong: the reason given concerned power-series coefficients, the theorem concerns rational ones. In the local coordinate the sheets are still algebraic over K(t) hence D-finite, and still not rational (t^2 = z - z_c makes K(t)/K(z) quadratic, and an irreducible cubic has no root of degree &#x3C;= 2 — QOU.Mass.IrreducibleCubicNoQuadraticRoot, sorry-free). So a rational q-dilation is excluded in the local chart as well.</p>
+<p>Route 1 is now excluded in BOTH coordinates. Routes 2 (root-of-unity fibre monodromy) and 3 (RSZ / Sauloy local framework) remain, and route 3 now has to supply an operator whose coefficients are NOT rational in a coordinate — a sharper requirement than the earlier entry implied. Audit: docs/audits/2026-09-05-w1-local-qdilation-also-excluded-correction.md.</p>
+<h2>Route 1 closed on Sigma too (2026-09-05, bean <a href="../qou-lmnq/">qou-lmnq</a>, <a href="https://github.com/litlfred/qou/pull/6769">PR #6769</a>)</h2>
+<p>The 2026-09-04 entry above closed route 1 in the base and local COORDINATES, by the coefficient field. It left an operator on Sigma itself untouched. That is now closed for the dilation: no nontrivial z -> lambda z lifts to an automorphism of Sigma at all, because such a lift would permute the six finite branch points and hence satisfy D(lambda z) = c D(z), whose constant and linear coefficients force c = 1 then lambda = 1 (Lean QOU.Mass.DilationBranchLocusRigidity, sorry-free). Holds for every lambda including roots of unity, so it is complementary to Bezivin-Ramis rather than dependent on it.</p>
+<p>Route 1 is therefore closed in all three charts. ROUTE 2 (root-of-unity FIBRE monodromy) is untouched — it acts on the fibre, not the z-line — and is now the live route; route 3 (RSZ/Sauloy framework import) likewise.</p>
+<h2>Route 2's EIGENVALUE reading is closed (2026-09-07, bean <a href="../qou-hmrm/">qou-hmrm</a>, <a href="https://github.com/litlfred/qou/pull/7114">PR #7114</a>)</h2>
+<p>Route 2 above proposes building D_q from the "root-of-unity fibre monodromy". Which
+root of unity that datum supplies is now settled, and it is <code>-1</code>.</p>
+<p>The branch sextic is squarefree, and the colour cubic has <strong>no triple root for any
+z</strong> (Lean <code>QOU.Mass.FibreMonodromyOrderTwo.colorCubic_no_triple_root</code>, sorry-free:
+matching against <code>(X-r)^3</code> and eliminating r forces both <code>2z^2+z+2 = 0</code> and
+<code>26z^3+24z^2+24z+26 = 0</code>, which give <code>15z = 30</code> and then <code>12 = 0</code>). So no THREE
+sheets ever collide: every branch point is simple, its local monodromy is a
+transposition, order exactly 2, eigenvalue <code>-1</code>.</p>
+<p>And <code>q = -1</code> is exactly where C1 cannot live: <code>[2]_{-1} = 0</code> FALSIFIES the standing
+hypothesis <code>forall k >= 1, [k]_q != 0</code> of <code>qlift_normalized_kernel_exists</code>, so that
+carrier does not apply there rather than merely degenerating
+(<code>c1_hypothesis_fails_at_neg_one</code>).</p>
+<p>Scope (b) over ONE identification: q = the eigenvalue of the local fibre monodromy.
+Still open at scope (a) at most, and NOT pruned: a structure using the monodromy
+<em>representation</em> without setting q to an eigenvalue; a construction at <code>z = infinity</code>;
+one from the global S_3 rather than a local generator.</p>
+<p><strong>NEW STRUCTURAL FACT, and route 3 wants it: SIGMA IS AN ELLIPTIC CURVE, g = 1.</strong>
+The fibre at infinity is <code>(Y+1)(Y^2+1)</code>, disc = -16 — three distinct sheets, so the
+cover is unramified there; Riemann-Hurwitz gives <code>2g-2 = 3*(-2) + 6 = 0</code>. The corpus
+had not computed the genus of Sigma before. Route 3 (Ramis-Sauloy-Zhang / Sauloy) is
+stated against a curve of known genus, so it now has its input.</p>
+<p><strong>And a symmetry none of the route-1 work covers.</strong> The fibre at infinity coinciding
+with the fibre at <code>z = 0</code> is the palindromic <code>z -> 1/z</code> symmetry of the branch sextic
+appearing geometrically. <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> closed dilations <code>z -> lambda z</code>; <code>z -> 1/z</code> is not of
+that form, so the dilation rigidity says nothing about it. That involution is the
+natural next automorphism to test.</p>
+<p>Audit: docs/audits/2026-09-07-w1-route2-fibre-monodromy-is-order-two.md.</p>
+<h2>Route 2, second reading (2026-09-08, bean <a href="../qou-ei4q/"><code>qou-ei4q</code></a>) — the involution lifts, and the base route is now closed ENTIRELY</h2>
+<p>The <code>z -> 1/z</code> opening this bean recorded after <a href="https://github.com/litlfred/qou/issues/7114">#7114</a> is resolved, and it went
+both ways at once.</p>
+<p><strong>It lifts.</strong> <code>z^3 * P(X/z, 1/z) = P(X, z)</code>, so <code>iota~ : (X,z) |-> (X/z, 1/z)</code> is
+an automorphism of Sigma. Unlike every dilation, <code>iota</code> passes the branch-locus
+test <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> uses -- because <code>D</code> is palindromic -- and unlike the eigenvalue reading
+of <a href="https://github.com/litlfred/qou/issues/7114">#7114</a> it produces a real object. Sigma's <strong>first recorded nontrivial
+automorphism</strong>.</p>
+<p><strong>It is the elliptic involution.</strong> 4 fixed points, genus-1 Sigma, quotient <code>P^1</code>.
+Independently: the <code>w = z + 1/z</code> reciprocal cubic <code>16w^3+24w^2-13w+2</code> that the
+corpus has used since 2026-05-19 to index the three Galois orbits IS the base
+quotient coordinate for exactly this involution. That connection was not recorded.</p>
+<p><strong>But the base-automorphism route is now closed entirely, not narrowed.</strong> This is
+the part that supersedes rather than extends <a href="https://github.com/litlfred/qou/issues/6769">#6769</a>: a Moebius map is determined by
+three points, so <code>Stab(B)</code> embeds in <code>Sym(B) = S_6</code> and EVERY base automorphism
+preserving the branch locus has order at most 6 -- for any squarefree sextic
+branch locus, not just this <code>D</code>. The substrate shift has infinite order
+(<code>q_0 = 1.10997858... > 1</code>). So no automorphism of the base supplies the W1
+q-shift, dilation or not, root of unity or not.</p>
+<p>Explicitly, <code>Stab(B) = {id, iota} = Z/2</code> (120 dps, labelled numerical).</p>
+<p><strong>What that leaves for W1.</strong> Route 3 (Ramis-Sauloy-Zhang / Sauloy) is the live
+one, and it is now better supplied than it has ever been: Sigma has a genus (1), a
+distinguished involution, and an identified quotient (<code>P^1</code>). The three
+alternatives still open at scope (a) are unchanged from <a href="https://github.com/litlfred/qou/issues/7114">#7114</a> -- a structure not
+arising from a base automorphism at all, one built from the monodromy
+REPRESENTATION rather than an automorphism, and one built at <code>z = infinity</code>.</p>
+<p><code>D_q</code> is still NOT constructed. The verdict of this bean -- import the framework
+before hand-rolling an operator -- is unchanged and is now better founded: four
+tranches have each closed a way of hand-rolling one.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md"><code>docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md</code></a>.</p>
+<h2>Route 3's spectral-curve reading is closed (2026-09-12, <a href="../qou-ar4v/"><code>qou-ar4v</code></a>, <a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>)</h2>
+<p>The "honest next step" of this bean was: <em>import the q-difference D-module framework
+from the literature before attempting routes 1–2.</em> Done, from the sources this corpus
+holds (RSZ Astérisque 355 §2.1.1; DVRSZ §2.4–2.5).</p>
+<p><strong>The framework's input is a difference field <code>(K, σ)</code>, and a system is read modulo a
+TWISTED gauge</strong> — DVRSZ eq. (2.4.1), <code>B = (σ_q F)⁻¹ A F</code>, <strong>not</strong> conjugation. That
+single fact decides the obvious instantiation:</p>
+<ul>
+<li><code>F = z^k·1</code> gives <code>A ↦ q^{-k}A</code>, and a scalar multiple <strong>moves</strong> the characteristic
+cubic (<code>X^{3−k}</code> coefficient picks up <code>t^k</code>).</li>
+<li>Stability of ANY monic cubic under <code>X ↦ tX</code> forces
+<code>a₀(1−t³) = a₁t(1−t²) = a₂t²(1−t) = 0</code>; at any non-root-of-unity <code>t</code> — every real
+<code>t > 1</code>, so every <code>q₀^{-k}</code> — all three non-leading coefficients <strong>vanish</strong>.</li>
+<li>So <strong>the only gauge-stable monic cubic is <code>X³ = 0</code></strong>, and Σ is not it: its <code>z = 0</code>
+fibre is <code>X³+X²+X+1</code>.</li>
+</ul>
+<p><strong>Consequence for obstruction (ii) of this bean.</strong> The bean states the geometric heart
+as <em>"a single-valued <code>D_q</code> on the jet bundle requires CHOOSING A BRANCH of the <code>z↦qz</code>
+correspondence on Σ."</em> Taken with <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> and <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> (no base automorphism preserving the
+branch locus has infinite order) and with this tranche (no fibre motion preserves the
+cubic), the honest restatement is stronger: <strong>there is no branch to choose.</strong> The
+difficulty is not selection, it is non-existence — for the reading in which Σ carries
+the structure.</p>
+<p><strong>What is still open, and it is now a sharper question than before.</strong> Route 3 is NOT
+dead. A q-difference module over <code>(ℂ(z), σ_q)</code> is a perfectly good object, and this
+corpus already uses RSZ that way for scalar kernels
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md"><code>docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md</code></a>). What has been removed is
+the reading everything upstream was pointing at. So the question this bean now carries
+is:</p>
+<blockquote>
+<p><strong>If Σ is not the spectral curve of the q-difference module, what is it?</strong></p>
+</blockquote>
+<p>Candidates the framework itself offers, none tested: Newton polygon / slope data, the
+Birkhoff connection matrix, the bundle on the Tate curve <code>E_q = ℂ*/q^ℤ</code> (RSZ §6.3) —
+noting that Σ is itself genus 1 (<a href="https://github.com/litlfred/qou/issues/7114">#7114</a>) with its elliptic involution identified
+(<a href="https://github.com/litlfred/qou/issues/7185">#7185</a>), so a comparison of the two elliptic structures is available and has not been
+made. Treat any numerical coincidence between them as suspect until derived.</p>
+<p><strong>The bridge remains an assumption.</strong> <em>"The sought <code>D_q</code> would have Σ as its spectral
+curve"</em> is what <code>λ_SW = X dz</code> sets up, but it is a hypothesis, carried as one in the
+Lean and the probe. A tranche that gives Σ a different role in the module is not
+obstructed by any of this. <code>D_q</code> is still NOT constructed.</p>
+<h2>The prose chain is now ONE link long (2026-09-12, <a href="../qou-6pib/"><code>qou-6pib</code></a>, <a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>)</h2>
+<p>Every W1 tranche to date ended by naming a step it did not formalise. Three such steps
+are now proved; <strong>one</strong> remains, and it is the only genuinely geometric one.</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>was</th>
+<th>now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a scaling preserving a finite nonzero set has finite order</td>
+<td>prose (<a href="https://github.com/litlfred/qou/issues/6769">#6769</a>, <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>)</td>
+<td><code>BranchLocusFiniteOrder.exists_pow_eq_one_of_stabilizes</code> — pigeonhole</td>
+</tr>
+<tr>
+<td>a Möbius map is determined by three points (<code>Stab(B) ↪ S₆</code>)</td>
+<td>prose; <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> said it "would need Möbius machinery Mathlib does not carry"</td>
+<td><code>MoebiusThreePointRigidity</code> — it needed none; cleared, it is a quadratic</td>
+</tr>
+<tr>
+<td>the gauge / spectral-curve dictionary (DVRSZ 2.4.1)</td>
+<td>cited, not proved (<a href="https://github.com/litlfred/qou/issues/7208">#7208</a>)</td>
+<td><code>QDifferenceGaugeMatrix</code> — <code>scalar_gauge_eq</code>, <code>det_charMatrix_smul</code>, <code>det_charMatrix_conj</code></td>
+</tr>
+<tr>
+<td><strong>an automorphism of <code>Σ</code> permutes the branch locus</strong></td>
+<td><strong>prose</strong></td>
+<td><strong>still prose — the one remaining link</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two of the three were blocked by their <strong>formulation</strong>, not their content. Clearing
+denominators turned the Möbius fixed-point condition into a quadratic (no chart at <code>∞</code>);
+clearing the inverse turned DVRSZ (2.4.1) into a hypothesis with no invertibility
+side-condition. Worth remembering the next time a Lean gap here is blamed on missing
+Mathlib machinery.</p>
+<h2>And the two existing W1 bricks have been joined (same PR)</h2>
+<p><code>QDiffProlongationBaseOperator</code> proves <code>D_q(zⁿ) = [n]_q·z^{n−1}</code>.
+<code>ColorCurveQIntegerForm</code> proves the colour cubic <strong>is</strong> a q-integer curve,
+<code>C_z(X) = [1]_z X³ + [2]_z X² + [3]_z X + [4]_z</code>, and asserts <em>in prose</em> that the q-shift
+"acts on each coefficient through the q-integer functional equations". Neither computed
+the composite. <code>QOU/Mass/QShiftColorCoefficientLadder.lean</code> does:</p>
+<p><code>[n+1]_{q·z} − [n+1]_z = (q−1)·z·∑_{k&#x3C;n} [k+1]_q·z^k</code></p>
+<p>so <code>D_q [n+1]_z = gradedZInt q z n</code>, against the classical <code>d/dz [n+1]_z = ∑ (k+1)z^k</code>:
+<strong>the Jackson operator puts <code>[k+1]_q</code> exactly where the classical derivative puts <code>k+1</code></strong>,
+and they agree at <code>q = 1</code>. This is the mechanism by which <code>q</code> enters data that is itself
+q-free — the gap the 2026-06-25 z2bn audit named when it excluded the classical
+prolongation for precisely that reason.</p>
+<p>Consequence for the curve: <code>D_q C = g₁X² + g₂X + g₃</code> with <code>gᵢ = gradedZInt q z i</code> —
+the same shape as <code>C_z</code>, ladder index dropped by one, <code>[k]_z ↦ gradedZInt q z (k−1)</code>.
+<strong>The operator preserves the q-integer-curve class.</strong> A computation, not an assertion.</p>
+<p><strong>Branch-free by construction, which is the point.</strong> Obstruction (ii) of this bean —
+<em>"requires choosing a branch of the <code>z↦qz</code> correspondence on Σ"</em> — does not arise,
+because the coefficients are symmetric functions of the sheets and hence single-valued in
+<code>z</code>. The prolongation is taken where the obstruction does not live.</p>
+<p><strong>Still not done, and not fudged:</strong> this is not the jet-tower lift <code>Jⁿ E → Jⁿ⁺¹ E</code>,
+<code>λ_SW^{(n)}</code> is not constructed, no period <code>∮</code> is computed, and there is deliberately
+<strong>no</strong> comparison with the anchors <code>a_D^{(n)}</code> — those are functions of <code>q</code> alone while
+<code>D_q [n]_z</code> is a function of <code>z</code> and <code>q</code>, so matching them would be numerology, not a
+result. <code>D_q</code> is not constructed.</p>
+<h2>Triaged 2026-10-10 — tagged <code>8f-open</code>; this is the arc's live research wall, not a scaffold</h2>
+<p>Read as part of finishing the <code>8f-lean</code> front's triage. No re-classification of
+content needed — this bean is actively maintained, correctly scoped, and it ends
+on the sentence a reader needs: <strong>"<code>D_q</code> is not constructed."</strong> Tagged <code>8f-open</code>
+only so the front's queue separates research from repairs.</p>
+<p>Two things worth surfacing for anyone scoping from the front list:</p>
+<ul>
+<li><strong>It is the downstream home of <a href="../qou-an6y/"><code>qou-an6y</code></a></strong>, closed today. <code>an6y</code> established
+(scope-(a), <a href="https://github.com/litlfred/qou/pull/6652">PR #6652</a> merged) that the Jackson + q-<code>d/dz</code> residue tower fails C1
+from level 2 on the actual Σ seed, and that with free weights the level-axis
+constraint is underdetermined — 6/10/14/18 weight values at <code>m = 0..3</code>, of
+which 6/4/4/4 new, all linear, against one constraint per level. Its prune
+lands here: <strong>do not fit the weights to the recurrence, a fit always exists.</strong>
+The content is in where <code>D_q</code>'s weights come from, which is this bean.</li>
+<li><strong>Its own best reusable finding is a Lean one and is not about this wall.</strong> Two
+of three gaps closed in it were blocked by their <em>formulation</em>, not by missing
+Mathlib: clearing denominators turned the Möbius fixed-point condition into a
+quadratic (no chart at <code>∞</code> needed), and clearing the inverse turned DVRSZ
+(2.4.1) into a hypothesis with no invertibility side-condition. A prior pass
+had recorded one of them as needing "Möbius machinery Mathlib does not carry".
+Worth remembering the next time a gap on this arc is blamed on Mathlib.</li>
+</ul>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8200">PR #8200</a>)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>spectralCubicE1</code>, <code>spectralCubicE2</code>, <code>spectralCubicE3</code>, <code>spectralCubicP1</code>, <code>spectralCubicP2</code>, <code>spectralCubicP3</code>, <code>spectral_cubic_p1_p2_closed_form</code>, and <code>spectral_cubic_power_sums_and_ramified_parity</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean</code> + 50-dps mpmath witness (<code>qou_d8de_spectral_cubic_power_sums_and_ramified_parity</code>) in <a href="https://github.com/litlfred/qou/pull/8200">PR #8200</a> (<a href="https://github.com/litlfred/qou/commit/ec7070e7f1b47f4548cd7f98fc2a7948b28854b0"><code>ec7070e7f1b47f4548cd7f98fc2a7948b28854b0</code></a>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8200">#8200</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "lean(<a href="./">qou-d8de</a>): close the prose-only finite-order step -- it was pigeonhole, not Moebius"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

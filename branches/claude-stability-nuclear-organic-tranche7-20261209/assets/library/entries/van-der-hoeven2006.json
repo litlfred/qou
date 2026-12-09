@@ -1,0 +1,1013 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "van-der-hoeven2006",
+  "blocks": [
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 9,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Transseries\nand\nReal Diﬀerential Algebra\nby Joris van der Hoeven\nTable of Contents\nForeword\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n9\nIntroduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1 1\nThe ﬁeld with no escape\n. . . . . . . . . . . . . . . . . . . . . . . . . . .\n1 1\nHistorical perspectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1 3\nOutline of the contents\n. . . . . . . . . . . . . . . . . . . . . . . . . . . .\n1 7\nNotations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Foreword",
+      "pageStart": 9,
+      "pageEnd": 21,
+      "target": "../sections/sec-000-foreword.md",
+      "narrative": null,
+      "content": "Transseries ﬁnd their origin in at least three diﬀerent areas of mathematics:\nanalysis, model theory and computer algebra. They play a crucial role in\nÉcalle’s proof of Dulac’s conjecture, which is closely related to Hilbert’s 1 6-th\nproblem.\nI personally became interested in transseries because they provide an\nexcellent framework for automating asymptotic calculus. While developing\nseveral algorithms for computing asymptotic expansions of solutions to non-\nlinear diﬀerential equations, it turned out that still a lot of theoretical work\non transseries had to be done. This led to part A of my t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Orderings",
+      "pageStart": 21,
+      "pageEnd": 22,
+      "target": "../sections/sec-001-1-orderings.md",
+      "narrative": null,
+      "content": "Orderings\nIn this chapter, we will introduce some order-theoretical concepts, which pre-\npare the study of generalized power series in the next chapter. Orderings occur\nin at least two important ways in this study.\nFirst, the terms of a series are naturally ordered according to their asymp-\ntotic magnitudes. For instance, the support of 1 + z + z2 +\n\u0000∈R[[z]],\nconsidered as an ordered set, is isomorphic to N. More interesting examples\nare\n1 + z1 + z1\n2 +\n\u0000+ z2 + z1 z2 + z1\n2 z2 +\n\u0000+ z2\n2 + z1 z2\n2 +\n\u0000∈R[[z1]][[z2]]\nand\n1\n+\nz1\n+\nz1\n2\n+\n\u0000+\nz2 +\nz1 z2 +\nz1\n2 z2 +\n\u0000+\nz2\n2 + z1 z2\n2 + z1\n2 z2\n2 +\n\u0000+",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 1 Quasi-orderings",
+      "pageStart": 22,
+      "pageEnd": 25,
+      "target": "../sections/sec-002-1-1-quasi-orderings.md",
+      "narrative": null,
+      "content": "Let E be a set. In all what follows, a quasi-ordering on E is reﬂexive and\ntransitive relation ⩽on E; in other words, for all x, y, z ∈E we have\nO1. x ⩽x;\nO2. x ⩽y ∧y ⩽z ⇒x ⩽z.\nAn ordering is a quasi-ordering which is also antisymmetric:\nO3. x ⩽y ∧y ⩽x ⇒x = y.\nWe sometimes write ⩽E instead of ⩽in order to avoid confusion. A mapping\nϕ: E →F between two quasi-ordered sets is said to be increasing (or a mor-\nphism of quasi-ordered sets) , if x ⩽y ⇒ϕ( x) ⩽ϕ( y) , for all x, y ∈E.\nGiven a quasi-ordering E, we say that x, y ∈E are comparable if x ⩽y\nor y ⩽x. If every two elements in E are comparable",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 2 Ordinal numbers",
+      "pageStart": 25,
+      "pageEnd": 27,
+      "target": "../sections/sec-003-1-2-ordinal-numbers.md",
+      "narrative": null,
+      "content": "Let E be a quasi-ordered set. The quasi-ordering on E is said to be well-\nfounded, if there is no inﬁnite strictly decreasing sequence in E. A total well-\nfounded ordering is called a well-ordering. A total ordering is a well-ordering\nif and only if each of its non-empty subsets has a least element. The following\nclassical theorems are implied by the axiom of choice [Bou70, Mal79]:\nTheorem 1 .1 . Every set can be well-ordered.\n□\nTheorem 1 .2. ( Zorn’s lemma) Let E be a non-empty ordered set, such\nthat each non-empty totally ordered subset of E has an upper bound. Then E\nadmits a maximal elemen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 3 Well-quasi-orderings",
+      "pageStart": 27,
+      "pageEnd": 29,
+      "target": "../sections/sec-004-1-3-well-quasi-orderings.md",
+      "narrative": null,
+      "content": "Let E be a quasi-ordered set. A chain in E is a subset of E which is totally\nordered for the induced quasi-ordering. An anti-chain is a subset of E of pair-\nwise incomparable elements. A well-quasi-ordering is a well-founded quasi-\nordering without inﬁnite anti-chains.\nA ﬁnal segment is a subset F of E, such that x ∈F ∧x ⩽y ⇒y ∈F,\nfor all x, y ∈E. Given an arbitrary subset A of E, we denote by\nﬁn(A) = { y ∈E: ∃x ∈A, x ⩽y}\nthe ﬁnal segment generated by A. Dually, an initial segment is a subset I\nof E, such that y ∈I ∧x ⩽y ⇒x ∈I, for all x, y ∈E. We denote by\nin( A) = { y ∈E: ∃x ∈A, y ⩽x}\nthe in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 4 Kruskal’s theorem",
+      "pageStart": 29,
+      "pageEnd": 32,
+      "target": "../sections/sec-005-1-4-kruskals-theorem.md",
+      "narrative": null,
+      "content": "An unoriented tree is a ﬁnite set T of nodes with a partial ordering ⩽T, such\nthat T admits a minimal element root(T), called the root of T, and such\nthat each other node admits a predecessor. Given a, b ∈T, we recall that a is\na predecessor of b (and b a successor of a) if a < Tb and c⩽Ta for any c∈T with\nc < Tb. A node without successors is called a leaf. Any node a ∈T naturally\ninduces a subtree Ta = {b ∈T: b ⩾T a} with root a. Since T is ﬁnite, an easy\ninduction shows that any two nodes a, b of T admit an inﬁmum a ∧b w. r. t. ⩽T,\nfor which a ∧b ⩽Ta, a ∧b ⩽Tb and c ⩽Ta ∧b for all c ∈T with",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 5 Ordered structures",
+      "pageStart": 32,
+      "pageEnd": 35,
+      "target": "../sections/sec-006-1-5-ordered-structures.md",
+      "narrative": null,
+      "content": "In what follows, all monoids, groups and rings will be commutative and all\nrings unitary. The following ordered structures will be encountered frequently\nthroughout this book. Recall that we systematically understand all orderings\nto be partial (contrary to what is customary for certain structures).\n•\nAn ordered monoid is a monoid X with an ordering ⩽such that\nOM. x ⩽y ∧x ′ ⩽y′ ⇒x x ′ ⩽y y′\nfor all x, y, x ′, y′ ∈X. If X is rather an additive monoid (in which case X\nis assumed to be abelian), then OM becomes\nOA.\nx ⩽y ∧x ′ ⩽y′ ⇒x + x ′ ⩽y + y′.\n•\nAn ordered ring is a ring R with an ordering ⩽wi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 6 Asymptotic relations",
+      "pageStart": 35,
+      "pageEnd": 39,
+      "target": "../sections/sec-007-1-6-asymptotic-relations.md",
+      "narrative": null,
+      "content": "Let f and g be two germs of real valued functions at inﬁnity. Then we have\nthe following classical deﬁnitions of the domination and neglection relations ≼\nresp. ≺:\nf ≼g ⇔f = O( g)\n⇔∃C ∈R, ∃x0 ∈R, ∀x ⩾x0, | f(x)| ⩽C | g( x) |\nf ≺g ⇔\nf = o( g)\n⇔∀ε > 0, ∃x0 ∈R, ∀x ⩾x0, | f( x) | < ε | g( x) | .\nConsidered as relations on the R-algebra of germs of real valued functions\nat inﬁnity, ≼and ≺satisfy a certain number of easy to prove algebraic\nproperties. In this section, we will take these properties as the axioms of\nabstract domination and neglection relations on more general modules and\nalgebras.\nLet",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 7 Hahn spaces",
+      "pageStart": 39,
+      "pageEnd": 40,
+      "target": "../sections/sec-008-1-7-hahn-spaces.md",
+      "narrative": null,
+      "content": "Let K be a totally ordered ﬁeld and V a totally ordered K-vector space. We\nsay that V is a Hahn space , if for each x, y ∈V with x ≍y, there exists a λ ∈K,\nwith x ∼λ y.\nProposition 1 .22. Let K be a totally ordered ﬁeld and V a ﬁnite dimensional\nHahn space over K. Then V admits a basis b1,\n\u0001\n, bn with b1 ≺\n\u0000≺bn.\nProof. We prove the proposition by induction over the dimension n of V. If\nn = 0, then we have nothing to prove. So assume that n > 0, and let H be\na hyperplane in V of dimension n −1 . By the induction hypothesis, H admits\na basis a1 ≺\n\u0000≺an −1.\nWe claim that there exists an x ∈V \\ H,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": ". 8 Groups and rings with generalized powers",
+      "pageStart": 40,
+      "pageEnd": 43,
+      "target": "../sections/sec-009-1-8-groups-and-rings-with-generalized-powers.md",
+      "narrative": null,
+      "content": "Let G be a multiplicative group. For any x ∈G and n ∈Z, we can take the\nn-th power xn of x in G. We say that G is a group with Z-powers. More\ngenerally, given a ring R, a group with R-powers is an R-module G, such that\nR acts on G through exponentiation. We also say that G is an exponential\nR-module . If R and G are ordered, then we say that G is an ordered group\nwith R-powers if 1 ⩽x ∧0 ⩽α ⇒1 ⩽xα, for all x ∈G and α ∈R.\nExample 1 . 23. Let G be any group with R-powers and let S be an R-algebra.\nThen we may form the group GS | R with S-powers, by tensoring the R-mod-\nules G and S. However, the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Grid-based series",
+      "pageStart": 43,
+      "pageEnd": 44,
+      "target": "../sections/sec-010-2-grid-based-series.md",
+      "narrative": null,
+      "content": "Grid-based series\nLet C be a commutative ring, and M a quasi-ordered monomial monoid. In\nthis chapter, we will introduce the ring C[[ M]] of generalized power series\nin M over C. For the purpose of this book, we have chosen to limit ourselves\nto the study of grid-based series, whose supports satisfy a strong ﬁniteness\nproperty. On the other hand, we allow M to be partially ordered, so that\nmultivariate power series naturally ﬁt into our context. Let us brieﬂy discuss\nthese choices.\nIn order to deﬁne a multiplication on C[[ M]] , we have already noticed\nin the previous chapter that the supports",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "1 Grid-based sets",
+      "pageStart": 44,
+      "pageEnd": 46,
+      "target": "../sections/sec-011-2-1-grid-based-sets.md",
+      "narrative": null,
+      "content": "Let M be a commutative, multiplicative monoid of monomials, quasi-ordered\nby ≼. A subset G ⊆M is said to be grid-based , if there exist m1,\n\u0001\n, mm, n1,\n\u0001\n,\nnn ∈M, with m1,\n\u0001\n, mm ≺1 , and such that\nG ⊆{m1,\n\u0001\n, mm} ∗{n1,\n\u0001\n, nn}.\n(2. 1 )\nIn other words, for each monomial v ∈G, there exist k1,\n\u0001\n, km ∈N and l with\nv = m1\nk 1\n\u0000mm\nkm nl.\nNotice that we can always take n = 1 if the ordering on M is total.\nBy Dickson’s lemma, grid-based sets are well-quasi-ordered for the oppo-\nsite quasi-ordering of ≼(carefully notice the fact that this is true for the\nopposite quasi-ordering of ≼and not for ≼itsel",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "2 Grid-based series",
+      "pageStart": 46,
+      "pageEnd": 50,
+      "target": "../sections/sec-012-2-2-grid-based-series.md",
+      "narrative": null,
+      "content": "2. 2 Grid-based series\nLet C be a commutative, unitary ring of coeﬃcients and M a commutative,\nmultiplicative monoid of monomials. The support of a mapping f: M →C is\ndeﬁned by\nsupp f = {m ∈M: f(m)\n\u00000}.\nIf supp f is grid-based, then we call f a grid-based series. We denote the set\nof all grid-based series with coeﬃcients in C and monomials in M by C[[ M]] .\nWe also write fm = f( m) for the coeﬃcient of m ∈M in such a series and\nP\nm∈M fm m for f. Each fm m with m ∈supp f is called a term occurring in f.\nLet ( fi) i ∈I be a family of grid-based series in C[[ M]] . We say that ( fi) i∈I\nis a grid",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3 Asymptotic relations",
+      "pageStart": 50,
+      "pageEnd": 50,
+      "target": "../sections/sec-013-2-3-asymptotic-relations.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 1 Dominance and neglection relations",
+      "pageStart": 50,
+      "pageEnd": 52,
+      "target": "../sections/sec-014-2-3-1-dominance-and-neglection-relations.md",
+      "narrative": null,
+      "content": "Let f ∈C[[ M]] be a grid-based power series. The set of maximal elements\nfor ≼in the support of f is called its set ofdominant monomials. If this set is\na singleton, then we say that f is regular, we denote by df or d( f) its unique\ndominant monomial, by cf = fd f its dominant coeﬃcient , and by τf = cf df\nits dominant term . If τf is invertible, then we also denote δf = f\nτf −1 , so that\nf = τf( 1 + δf).\nNotice that any grid-based series f can be written as a ﬁnite sum of regular\nseries. Indeed, let d1,\n\u0001\n, dn be the dominant monomials of f. Then we have\nf =\nX\ni= 1\nn \"\nX\nm∈in( d 1 ,\n\u0002\n, d i)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 2 Flatness relations",
+      "pageStart": 52,
+      "pageEnd": 52,
+      "target": "../sections/sec-015-2-3-2-flatness-relations.md",
+      "narrative": null,
+      "content": "Assume now that C is both a totally ordered R-module and a totally ordered\nﬁeld with R-powers, for some totally ordered ring R, and assume that M\nis a totally ordered group with R-powers.\nLet f ∈C[[ M]] > and write\nf = cf d f (1 + ε) with ε ≺1 . Given λ ∈R, let πλ(z) = ( 1 + z) λ· 1 ∈C[[z]].\nThen we deﬁne\nfλ = cf\nλ df\nλ (πλ ◦ε).\n(2. 3)\nIn this way, we give the ﬁeld C[[ M]] the structure of a C-algebra with\nR-powers, by taking\nC[[ M]] × = { f ∈C[[ M]]\n\u0000 : cf ∈C× }.\nIndeed, πλ + µ ◦ε = ( πλ πµ) ◦ε = (πλ ◦ε) ( πµ ◦ε) for all λ, µ ∈R and inﬁnitesimal\nε ∈C[[ M]] .\nProposition 2.8. Let C, M and R be",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 3 Truncations",
+      "pageStart": 52,
+      "pageEnd": 54,
+      "target": "../sections/sec-016-2-3-3-truncations.md",
+      "narrative": null,
+      "content": "Let M be an arbitrary monomial monoid and f ∈C[[ M]] . Given a subset\nS ⊆M, we deﬁne the restriction fS ∈C[[ S]] ⊆C[[ M]] of f to S by\nfS =\nX\nm∈S ∩supp f\nfm m.\n52\n2 Grid-based series\nFor instance, f≻= fM ≻, f≍= f{ 1 }, f≺= fM ≺and f{ m} = fm m. By our general\nnotations, we recall that FS = { fS: f ∈F}, for sets F ⊆C[[ M]] . Notice that\nM≻= MM ≻= M≻, M≺= M≺, etc.\nGiven two series f, g ∈C[[ M]] , we say that f is a truncation of g (and\nwe write f P g), if there exists a ﬁnal segment F of supp g, such that f = gF.\nThe truncation P is a partial ordering on C[[ M]] .\nLet ( fi) i ∈I ∈C[[ M]] I be a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4 Strong linear algebra",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../sections/sec-017-2-4-strong-linear-algebra.md",
+      "narrative": null,
+      "content": "Just as “absolutely summable series” provide a useful setting for doing analysis\non inﬁnite sums (for instance, they provide a context for changing the order\nof two summations), “grid-based families” provide an analogue setting for\nformal asymptotics. Actually, there exists an abstract theory for capturing\nthe relevant properties of inﬁnite summation symbols, which can be applied in\nboth cases. In this section, we brieﬂy outline this theory, which we call “strong\nlinear algebra”.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4. 1 Set-like notations for families",
+      "pageStart": 54,
+      "pageEnd": 55,
+      "target": "../sections/sec-018-2-4-1-set-like-notations-for-families.md",
+      "narrative": null,
+      "content": "It will be convenient to generalize several notations for sets to families. We\nwill denote families by calligraphic characters F, G ,\n\u0001\nand write F(S) for\nthe collection of all families with values in S. Explicit families ( fi) i∈I will\nsometimes be denoted by ( fi: i ∈I) . Consider two families F = ( fi) i ∈I ∈SI\nand G = ( gj) ∈SJ, where I, J and S are arbitrary sets. Then we deﬁne\nF ⨿G = (hi) i ∈I⨿J, where hi =\n\u001a\nfi if i ∈I\ngi if i ∈J\nF × G = ( fi , gj) ( i, j) ∈I × J\nMore generally, if I = `\nj∈J Ij, and Gj = ( fi) i∈Ij for all j ∈J, then we denote\na\nj∈J\nGj = F.\n54\n2 Grid-based series\nGiven",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4. 2 Inﬁnitary operators",
+      "pageStart": 55,
+      "pageEnd": 56,
+      "target": "../sections/sec-019-2-4-2-inﬁnitary-operators.md",
+      "narrative": null,
+      "content": "The main idea behind strong linear algebra is to consider classical algebraic\nstructures with additional inﬁnitary summation operators P. These sum-\nmation symbols are usually only partially deﬁned and they satisfy natural\naxioms, which will be speciﬁed below for a few structures. Most abstract\nnonsense properties for classical algebraic structures admit natural strong\nanalogues (see exercise 2. 20) .\nA partial inﬁnitary operator on a set S is a partial map\nΦ: P (κ; S) ⇀S,\nwhere κ is an inﬁnite cardinal number and\nP (κ; S) =\n[\nI ⊆κ\nSI.\nWe call κ the maximal arity of the operator Φ. For our pur",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4. 3 Strong abelian groups",
+      "pageStart": 56,
+      "pageEnd": 57,
+      "target": "../sections/sec-020-2-4-3-strong-abelian-groups.md",
+      "narrative": null,
+      "content": "Let A be an abelian group with a partial inﬁnitary operator P: P (κ; A) ⇀A.\nWe will denote by S( A) the domain of P. We say that A is a strong abelian\ngroup, if\nSA1 . P is strongly commutative.\nSA2. For all I ⊆κ and OI = (0) i ∈I, we have P OI = 0.\nSA3. For all x ∈A and Sx = ( x) , we have P Sx = x.\nSA4. For all F, G ∈S(A), we have P F ⨿G = P F + P G.\nSA5. For all F ∈S(A) and decompositions F = `\nj∈J Gj, we have\nX\nj∈J\nX\nGj =\nX\nF.\nSA6. For all F = ( nj fj) i∈J ∈S(A) with (nj) j∈J ∈( N> ) J, we have\nX\nj∈J\n1 ⩽i⩽nj\nfj =\nX\nF.\nWe understand that F ∈S( A) , whenever we use the notation P F. For\ninsta",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4. 4 Other strong structures",
+      "pageStart": 57,
+      "pageEnd": 58,
+      "target": "../sections/sec-021-2-4-4-other-strong-structures.md",
+      "narrative": null,
+      "content": "Let R be a ring with a strong summation P (which satisﬁes SA1 –SA6) . We\nsay that R is a strong ring if\nSR. For all F, G ∈S( A) , we have\nX\nFG =\n\u0010 X\nF\n\u0011 \u0010 X\nG\n\u0011\n.\nLet M be a module over such a strong ring R and assume that we also have\na strong summation on M. Then M is said to be a strong R-module if\nSM. For all F ∈S(R) and G ∈S( M) , we have\nX\nFG =\n\u0010 X\nF\n\u0011 \u0010 X\nG\n\u0011\n.\nNotice that SM is trivially satisﬁed when R carries the trivial strong struc-\nture. We say that M is an ultra-strong R-module , if we also have\nUM. For all (λi) i∈I ∈RI and ( fi) i∈I ∈S(M), we have (λi fi) i ∈I ∈S(M) .\nA strong R",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5 Grid-based summation",
+      "pageStart": 58,
+      "pageEnd": 58,
+      "target": "../sections/sec-022-2-5-grid-based-summation.md",
+      "narrative": null,
+      "content": "Let C[[ M]] be a grid-based algebra as in section 2. 2. Given a countable family\nF ∈F( C[[ M]] ) , we deﬁne F to be summable if and only if F is a grid-based\nfamily, in which case its sum is given by formula ( 2. 2) . After extension of the\nstrong summation operator to arbitrary families using remark 2. 1 0, it can be\nchecked that the notions of strong summation and summation of grid-based\nfamilies coincide.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 1 Ultra-strong grid-based algebras",
+      "pageStart": 58,
+      "pageEnd": 59,
+      "target": "../sections/sec-023-2-5-1-ultra-strong-grid-based-algebras.md",
+      "narrative": null,
+      "content": "Proposition 2.1 3. C[[ M]] is an ultra-strong C-algebra.\nProof. The proof does not present any real diﬃculties. In order to familiarize\nthe reader with strong summability, we will prove SA5 and SR in detail. The\nproofs of the other properties are left as exercises.\nLet F be a countable grid-based family and F= `\nj∈J Gj a decomposition\nof F. For each m ∈M, let F; m = ( f ∈F: fm\n\u00000) and Gj; m = ( f ∈Gj: fm\n\u00000),\nso that\nF; m =\na\nj∈J\nGj; m\n(2. 5)\nNow Gj is a grid-based family for all j ∈J, since S\nf ∈G j supp f ⊆S\nf ∈F supp f\nand Gj; m ⊆F; m is ﬁnite for all m ∈M. Furthermore,\n[\nj∈J\nsupp\nX\nGj ⊆\n[",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 2 Properties of grid-based summation",
+      "pageStart": 59,
+      "pageEnd": 60,
+      "target": "../sections/sec-024-2-5-2-properties-of-grid-based-summation.md",
+      "narrative": null,
+      "content": "Let C[[ M]] be a grid-based algebra. Given F ∈F(C[[ M]] ), let\nterm F = ( fm m) f ∈F, m∈supp f\nmon F = ( m) f ∈F, m∈supp f\nWe have\nF ∈S( C[[ M]] )\n⇔term F ∈S( C[[ M]] )\n(2. 6)\n⇔mon F ∈S(C[[ M]] )\n(2. 7)\nIndeed,\n[\nf ∈F\nsupp f =\n[\nf ∈term F\nsupp f =\n[\nf ∈mon F\nsupp f\n2. 5 Grid-based summation\nand for every m ∈M,\ncard ( f ∈F: fm\n\u00000)\n= card ( f ∈term F: fm\n\u00000)\n= card ( f ∈mon F: fm\n\u00000) .\nMoreover, if F is a grid-based, then term F reﬁnes F.\nIt is convenient to generalize proposition 2. 1 to grid-based families. Given\nF = ( fi) i∈I ∈C[[ M]] I, we denote\nF ≺1\n⇔( ∀i ∈I, fi ≺1 )\nF∗\n=\n( fi1\n\u0000fin) i1\n\u0001",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 3 Extension by strong linearity",
+      "pageStart": 60,
+      "pageEnd": 63,
+      "target": "../sections/sec-025-2-5-3-extension-by-strong-linearity.md",
+      "narrative": null,
+      "content": "Let C[[ M]] and C[[ N]] be two grid-based algebras. A mapping ϕ: M →\nC[[ N]] is said to be grid-based if grid-based subsets S ⊆M are mapped to\ngrid-based families ( ϕ( m)) m∈S.\nProposition 2.1 5. Let ϕ: M →C[[ N]] be a grid-based mapping. Then ϕ\nextends uniquely to a strongly linear mapping ϕˆ : C[[ M]] →C[[ N]] .\nProof. Let f ∈C[[ M]] . Then ( ϕ( m)) m∈supp f is a grid-based family, by deﬁ-\nnition, and so is ( fm ϕ(m) ) m∈supp f. We will prove that\nϕˆ : C[[ M]]\n\u0000C[[ N]]\nf\n\u0001\nX\nm∈supp f\nfm ϕ(m)\nis the unique strongly linear mapping which coincides with ϕ on M.\n60\n2 Grid-based series\nGiven λ ∈C",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "6 Asymptotic scales",
+      "pageStart": 63,
+      "pageEnd": 67,
+      "target": "../sections/sec-026-2-6-asymptotic-scales.md",
+      "narrative": null,
+      "content": "Let C both be an R-module and a ﬁeld with R-powers, for some ring R, and\nlet M be an ordered monomial group with R-powers. The the deﬁnition of\nfλ in (2. 3) generalizes to the case when f ∈C[[ M]] is a regular series with\ncf ∈C× . As before, the group C[[ M]] × of such f has R-powers.\nProposition 2.1 9. Let N be another ordered monomial group with R-powers\nand let ϕ: M →C[[ N]] be a grid-based mapping such that\n•\nϕ(m) ∈C[[ N]] × , for all m ∈M.\n•\nϕ(m n) = ϕ( m) ϕ( n) and ϕ( mλ) = ϕ(m) λ, for all m, n ∈M and λ ∈R.\n•\nThe mapping d ◦ϕ: M →N, m\n\u0000dϕ( m) is increasing.\nThen\na) ϕˆ ( fg) = ϕˆ ( f) ϕˆ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Newton polygon method",
+      "pageStart": 67,
+      "pageEnd": 68,
+      "target": "../sections/sec-027-3-the-newton-polygon-method.md",
+      "narrative": null,
+      "content": "The Newton polygon method\nAlmost all techniques for solving asymptotic systems of equations are explic-\nitly or implicitly based on the Newton polygon method. In this section we\nexplain this technique in the elementary case of algebraic equations over grid-\nbased algebras C[[ M]] , where C is a constant ﬁeld of characteristic zero\nand M a totally ordered monomial group with Q-powers. In later chapters of\nthis book, the method will be generalized to linear and non-linear diﬀerential\nequations.\nIn section 3. 1 , we ﬁrst illustrate the Newton polygon method by some\nexamples.\nOne important feature",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "1 The method illustrated by examples",
+      "pageStart": 68,
+      "pageEnd": 68,
+      "target": "../sections/sec-028-3-1-the-method-illustrated-by-examples.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "1 . 1 The Newton polygon and its slopes",
+      "pageStart": 68,
+      "pageEnd": 72,
+      "target": "../sections/sec-029-3-1-1-the-newton-polygon-and-its-slopes.md",
+      "narrative": null,
+      "content": "Consider the equation\nP( f) =\nX\ni⩾0\nPi fi = z3 f6 + z4 f5 + f4 −2 f3 + f2 +\nz\n1 −z2 f +\nz3\n1 −z = 0\n(3. 1 )\nand a Puiseux series f = c z µ +\n\u0000∈C[c][[ zQ]] , where c\n\u00000 is a formal\nparameter. We call µ = val f the dominant exponent or valuation of f. Then\nα = min\ni\nval(Pi ziµ) = min {3, µ + 1 , 2 µ, 3 µ, 4 µ, 5 µ + 4, 6 µ + 3}\nis the dominant exponent of P( f) ∈C[c][[ zQ]] and\nNP , z µ(c)\n\u0000P( f) zα = 0\n(3. 2)\nis a non-trivial polynomial equation in c. We call NP , z µ and (3. 2) the Newton\npolynomial resp. Newton equation associated to z µ.\nLet us now replace c by a non-zero value in C, so that",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "1 . 3 Almost double roots",
+      "pageStart": 72,
+      "pageEnd": 73,
+      "target": "../sections/sec-030-3-1-3-almost-double-roots.md",
+      "narrative": null,
+      "content": "Usually the Newton degrees rapidly decreases during reﬁnements and we are\nquickly left with only quasi-linear equations. However, in the presence of\nalmost multiple roots, the Newton degree may remain bigger than two for\nquite a while. Consider for instance the equation\n\u0012\nf −\n1\n1 −z\n\u0013 2\n= ε2\n(3. 7)\nover C[[ z; ε]] , with z ≺1 and ε ≺1 . This equation has Newton degree 2, and\nafter n steps of the ordinary Newton polygon method, we obtain the equation\n\u0012\nf˜ −\nzn\n1 −z\n\u0013 2\n= ε2\n( f˜ ≺zn −1),\nwhich still has Newton degree 2. In order to enforce termination, an additional\ntrick is applied: consider t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "2 The implicit series theorem",
+      "pageStart": 73,
+      "pageEnd": 75,
+      "target": "../sections/sec-031-3-2-the-implicit-series-theorem.md",
+      "narrative": null,
+      "content": "In the previous section, we have stressed the particular importance of quasi-\nlinear equations when solving asymptotic polynomial equations. In this sec-\ntion, we will prove an implicit series theorem for polynomial equations. In the\nnext section, we will apply this theorem to show that quasi-linear equations\nadmit unique solutions. The implicit series theorem admits several proofs (see\nthe exercises) . The proof we present here uses a powerful syntactic technique,\nwhich will be generalized in chapter 6.\nTheorem 3.3. Let C be a ring and M a monomial monoid. Consider the\npolynomial equation\nPn",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3 The Newton polygon method",
+      "pageStart": 75,
+      "pageEnd": 75,
+      "target": "../sections/sec-032-3-3-the-newton-polygon-method.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 1 Newton polynomials and Newton degree",
+      "pageStart": 75,
+      "pageEnd": 76,
+      "target": "../sections/sec-033-3-3-1-newton-polynomials-and-newton-degree.md",
+      "narrative": null,
+      "content": "Let C be a constant ﬁeld of characteristic zero and M a totally ordered\nmonomial group with Q-powers. Consider the asymptotic polynomial equation\nPn fn +\n\u0000+ P0 = 0\n( f ≺v) ,\n(3. 1 3)\nwith coeﬃcients in C[[ M]] and v ∈M. In order to capture ordinary polyno-\nmial equations, we will also allow v = ⊤M, where ⊤M is a formal monomial\nwith ⊤M ≻M. A starting monomial of f relative to (3. 1 3) is a monomial m ≺v\nin M, such that there exist 0 ⩽i < j ⩽n and n ∈M with Pi mi ≍Pj mj ≍n and\nPk mk ≼n for all other k. To such a starting monomial m we associate the\nequation\nNP , m(c) = Pn, n/md cn +\n\u0000+ P0, n =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 2 Decrease of the Newton degree during reﬁnements",
+      "pageStart": 76,
+      "pageEnd": 77,
+      "target": "../sections/sec-034-3-3-2-decrease-of-the-newton-degree-during-reﬁne.md",
+      "narrative": null,
+      "content": "A reﬁnement is a change of variables together with the imposition of an\nasymptotic constraint:\nf = ϕ + f˜\n( f˜ ≺v˜ ),\n(3. 1 5)\nwhere ϕ ≺v and v˜ ≼v. Such a reﬁnement transforms ( 3. 1 3) into an asymptotic\npolynomial equation in f˜ :\nP˜ n f˜ n +\n\u0000+ P˜ 0 = 0\n( f˜ ≺v˜ ),\n(3. 1 6)\nwhere\nP˜ i = 1\ni! P( i)( ϕ) =\nX\nk = i\nn \u0010 k\ni\n\u0011\nPk ϕk −i,\n(3. 1 7)\nfor each i. We say that the reﬁnement (3. 1 5) is admissible if the Newton degree\nof (3. 1 6) is strictly positive.\nLemma 3.6. Consider the reﬁnement (3. 1 5) with v˜ = dϕ. Then\na) The Newton degree of (3. 1 6) coincides with the multiplicity of c as a r",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 3 Resolution of asymptotic polynomial equations",
+      "pageStart": 77,
+      "pageEnd": 79,
+      "target": "../sections/sec-035-3-3-3-resolution-of-asymptotic-polynomial-equati.md",
+      "narrative": null,
+      "content": "Theorem 3.8. Let C be an algebraically closed ﬁeld of characteristic zero\nand M a totally ordered monomial group with Q-powers. Then C[[ M]] is\nalgebraically closed.\nProof. Consider the following algorithm:\nAlgorithm polynomial_solve\nInput: An asymptotic polynomial equation ( 3. 1 3) .\nOutput: The set of solutions to ( 3. 1 3).\n1 . Compute the starting terms c1 m1,\n\u0001\n, cν mν of f relative to (3. 1 3).\n2. If ν = 1 and c1 is a root of multiplicity d of NP , m1, then let ϕ be the unique\nsolution to (3. 1 8) . Reﬁne (3. 1 5) and apply polynomial_solve to (3. 1 6).\nReturn the so obtained solutions",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4 Cartesian representations",
+      "pageStart": 79,
+      "pageEnd": 79,
+      "target": "../sections/sec-036-3-4-cartesian-representations.md",
+      "narrative": null,
+      "content": "In this section, we show that grid-based series may be represented by (ﬁnite\nsums of) multivariate Laurent series in which we substitute an inﬁnitesimal\nmonomial for each variable. Such representations are very useful for ﬁner\ncomputations with grid-based series.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4. 1 Cartesian representations",
+      "pageStart": 79,
+      "pageEnd": 81,
+      "target": "../sections/sec-037-3-4-1-cartesian-representations.md",
+      "narrative": null,
+      "content": "Let C[[ M]] be a grid-based algebra. A Cartesian representation for a series\nf ∈C[[ M]] is a multivariate Laurent series fˇ ∈C(( zˇ 1,\n\u0001\n, zˇ k) ), such that\nf = ϕˆ ( fˇ ) for some morphism of monomial monoids ϕ: zˇ 1\nZ\n\u0000zˇ k\nZ →M. Writing\nfˇ = gˇ zˇ 1\nα 1\n\u0000zˇ k\nα k, with gˇ ∈C[[ zˇ 1,\n\u0001\n, zˇ k]], we may also interpret f as the product\nof a “series” ϕˆ ( gˇ ) in ϕ( zˇ 1) ,\n\u0001\n, ϕ( zˇ k) and the monomial m = ϕ( zˇ 1\nα 1\n\u0000zˇ k\nα k).\nMore generally, a semi-Cartesian representation for f ∈C[[ M]] is an\nexpression of the form\nf = ϕˆ ( gˇ 1) m1 +\n\u0000+ ϕˆ ( gˇ l) ml ,\nwhere g1,\n\u0001\n, gl ∈C[[ zˇ 1,\n\u0001\n, zˇ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "4. 2 Inserting new inﬁnitesimal monomials",
+      "pageStart": 81,
+      "pageEnd": 82,
+      "target": "../sections/sec-038-3-4-2-inserting-new-inﬁnitesimal-monomials.md",
+      "narrative": null,
+      "content": "In proposition 3. 1 2 we drastically increased the size of the Cartesian basis in\norder to obtain compatible Cartesian representations. The following lemma\nis often useful, if one wants to keep this size as low as possible.\nLemma 3.1 3. Let z1,\n\u0001\n, zk, m1,\n\u0001\n, ml be inﬁnitesimal elements of a totally\nordered monomial group M with Q-powers, such that m1,\n\u0001\n, ml ∈z1\nZ\n\u0000zk\nZ.\nThen there exist inﬁnitesimal z1\n′ ,\n\u0001\n, zk\n′ ∈z1\nQ\n\u0000zk\nQ with z1,\n\u0001\n, zk, m1,\n\u0001\n,\nml ∈(z1\n′ ) N\n\u0000( zk\n′ ) N.\nProof. It suﬃces to prove the lemma for l = 1 ; the general case follows by\ninduction over l. The case l = 1 is pr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 1 Cartesian communities",
+      "pageStart": 82,
+      "pageEnd": 82,
+      "target": "../sections/sec-039-3-5-1-cartesian-communities.md",
+      "narrative": null,
+      "content": "Let C be a ring. A sequence (Ak) k ∈N with Ak ⊆C[[z1,\n\u0001\n, zk]] is said to be\na Cartesian community over C, if the following conditions are satisﬁed:\nCC1 . z1 ∈A1.\nCC2. Ak is a C-algebra for each k ∈N.\nCC3. The Ak are stable under strong monomial morphisms.\nIn CC3, a strong monomial morphism is strong C-algebra morphism which\nmaps monomials to monomials. In our case, a monomial preserving strong\nmorphism from C[[z1,\n\u0001\n, zk]] into C[[z1,\n\u0001\n, zk ′]] is always of the form\nσ: C[[z1,\n\u0001\n, zk]]\n\u0000C[[z1,\n\u0001\n, zk ′]];\nf( z1,\n\u0001\n, zk)\n\u0001\nf(z1\nα 1 , 1\n\u0000zk ′\nα 1 , k ′,\n\u0001\n, z1\nα k , 1\n\u0000zk ′\nα k , k ′),\nwhere αi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 2 Local communities",
+      "pageStart": 82,
+      "pageEnd": 83,
+      "target": "../sections/sec-040-3-5-2-local-communities.md",
+      "narrative": null,
+      "content": "A local community is a Cartesian community (Ak) k ∈N, which satisﬁes the\nfollowing additional conditions:\nLC1 . For each f ∈Ak with [zk\n0] f = 0, we have f/zk ∈Ak.\nLC2. Given g ∈Ak and f1,\n\u0001\n, fk ∈Al\n≺, we have g ◦( f1,\n\u0001\n, fk) ∈Al.\nLC3. Given f ∈Ak + 1 with [z1\n0\n\u0000zk + 1\n0\n] f = 0 and [z1\n0\n\u0000zk\n0 zk + 1\n1\n] f ∈C∗, the\nunique series ϕ ∈C[[z1,\n\u0001\n, zk]] with f ◦(z1,\n\u0001\n, zk, ϕ) = 0 belongs to Ak.\nIn LC1 and LC3, the notation [z1\nα 1\n\u0000z p\nα p] f stands for the coeﬃcient of\nz1\nα 1\n\u0000z p\nα p in f. The condition LC3 should be considered as an implicit function\ntheorem for the local community. Notice t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 3 Faithful Cartesian representations",
+      "pageStart": 83,
+      "pageEnd": 84,
+      "target": "../sections/sec-041-3-5-3-faithful-cartesian-representations.md",
+      "narrative": null,
+      "content": "In this and the next section, A = (Ak) k ∈N is a local community. A Cartesian\nrepresentation f ∈C(( z1,\n\u0001\n, zk)) is said to be faithful, if for each dominant\nmonomial d of f, there exists a dominant monomial dˆ ′ of fˆ , with dˆ ≼dˆ ′.\nProposition 3.1 8. Let (Ai) i∈N be a local community and f ∈Ak. Then\na) For each 1 ⩽i ⩽k and α ∈Z, we have [zk\nα] f ∈Ak −1.\nb ) For each initial segment I ⊆z1\nZ\n\u0000zk\nZ, we have\nfI =\nX\nm∈I\nfm m ∈Ak.\nProof. For each α, let fα = [zk\nα] f. We will prove (a) by a weak induction over α.\nIf α = 0, then [zk\n0] f = f ◦(z1,\n\u0001\n, zk −1, 0) ∈Ak −1. If α > 0, then\n[zk\nα] f = f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 4 Applications of faithful Cartesian representations",
+      "pageStart": 84,
+      "pageEnd": 85,
+      "target": "../sections/sec-042-3-5-4-applications-of-faithful-cartesian-represe.md",
+      "narrative": null,
+      "content": "Proposition 3.20. Let fˆ ∈C[[ M]] A be series, which is either\na) inﬁnitesimal,\nb ) bounded, or\nc) regular.\nThen fˆ admits a Cartesian representation in Ak z1\nZ\n\u0000zk\nZ for some k ∈N, which\nis also inﬁnitesimal, bounded resp. regular.\nProof. Assume that fˆ is inﬁnitesimal and let f ∈Ak z1\nZ\n\u0000zk\nZ be a faithful\nCartesian representation of fˆ , with dominant monomials d1,\n\u0001\n, dl ≺1 . For\neach i ∈{1 ,\n\u0001\n, l}, let\nfi = fin( d 1 ,\n\u0002\n, d i) −fin( d 1 ,\n\u0002\n, d i −1 ) ∈Ak z1\nZ\n\u0000zk\nZ,\nwith d fi = di. Then f = f1 +\n\u0000+ fl and\nf˜ =\nX\ni= 1\nl\nfi d1\ndi zk + i\nis an inﬁnitesimal Cartesian representation of fˆ in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "5. 5 The Newton polygon method revisited",
+      "pageStart": 85,
+      "pageEnd": 89,
+      "target": "../sections/sec-043-3-5-5-the-newton-polygon-method-revisited.md",
+      "narrative": null,
+      "content": "Theorem 3.21 . Let (Ak) k ∈N be a local community over a ring C and let M\nbe a monomial monoid. Consider the polynomial equation\nPˆ n fˆ n +\n\u0000+ Pˆ 0 = 0\n(3. 20)\nwith coeﬃcients Pˆ 0,\n\u0001\n, Pˆ n ∈C[[ M≼]] A, such that ( Pˆ 0) 1 = 0 and (Pˆ 1) 1 ∈C∗.\nThen (3. 20) admits a unique solution in C[[ M≺]] A.\nProof. By proposition 3. 20, there exist bounded Cartesian representations\nP0,\n\u0001\n, Pn ∈Ak for certain zˆ 1,\n\u0001\n, zˆ k ∈M. Now consider the series\nP = P0 + P1 zk + 1 +\n\u0000+ Pn zk + 1\nn\n∈Ak + 1.\nWe have [z1\n0\n\u0000zk + 1\n0\n] P = 0 and [z1\n0\n\u0000zk\n0 zk + 1\n1\n] P ∈C∗, so there exists a f ∈Ak with\nP ◦( z1,\n\u0001\n, zk",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Transseries",
+      "pageStart": 89,
+      "pageEnd": 90,
+      "target": "../sections/sec-044-4-transseries.md",
+      "narrative": null,
+      "content": "Transseries\nLet C be a totally ordered exp-log ﬁeld. This means that C is a totally ordered\nﬁeld with an exponential function and a partial logarithmic function which\nsatisﬁes similar properties as those deﬁned on the real numbers. Axioms for\nexp-log ﬁelds will be given in section 4. 1 . For the moment, the reader may\nassume that C = R.\nThe aim of this chapter is the construction of the totally ordered exp-log\nﬁeld C[[[ x]]] of grid-based transseries in x over C. This means that C[[[ x]]] is\na ﬁeld of grid-based series with an additional exponential structure. Further-\nmore, C[[[ x]]] contains",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "1 Totally ordered exp-log ﬁelds",
+      "pageStart": 90,
+      "pageEnd": 94,
+      "target": "../sections/sec-045-4-1-totally-ordered-exp-log-ﬁelds.md",
+      "narrative": null,
+      "content": "A partial exponential ring is a ring R with a partial exponential function\nexp: R →R, such that\nE1 . exp 0 = 1 .\nE2. exp y = exp( y −x) exp x, for all x, y ∈dom exp.\nThe second condition stipulates in particular that y −x ∈dom exp, whenever\nx, y ∈dom exp. If dom exp = R, then we say that R is an exponential ring. If\nexp is an exponential function, then we will also write ex for exp x and expn\nfor the n-th iterate of exp (i. e. exp0 = Id and expn+ 1 = exp ◦expn for all b ∈N).\nThe ﬁeld R of real numbers is a classical example of an exponential ﬁeld.\nMoreover, the real numbers carry an ordering a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "2 Fields of grid-based transseries",
+      "pageStart": 94,
+      "pageEnd": 97,
+      "target": "../sections/sec-046-4-2-fields-of-grid-based-transseries.md",
+      "narrative": null,
+      "content": "Let C be a totally ordered exp-log ﬁeld, T a totally ordered monomial group\nwith C-powers. Assume that we have a partial logarithmic function on the\ntotally ordered ﬁeld T = C[[ T]] with C-powers. We say that T is a ﬁeld of\ngrid-based transseries (or a ﬁeld of transseries) if\nT1 . dom log = T> .\nT2. log m ∈T≻, for all m ∈T.\nT3. log (1 + ε) = l ◦ε, for all ε ∈T≺, where l = P\nk = 1\n∞\n( −1 ) k + 1\nk\nzk ∈C[[z]].\nIntuitively speaking, the above conditions express a strong compatibility\nbetween the logarithmic and the serial structure of T.\nExample 4. 5. Assume that T is a ﬁeld of transseries, such",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3 The ﬁeld of grid-based transseries in x",
+      "pageStart": 97,
+      "pageEnd": 98,
+      "target": "../sections/sec-047-4-3-the-ﬁeld-of-grid-based-transseries-in-x.md",
+      "narrative": null,
+      "content": "a) Show that exp f = e ◦f for all f ∈T≺, where e = P\nk = 0\n∞\n1\nk ! zk ∈C[[z]].\nb) For each f ∈dom exp, show that\nexp f =\n(exp f≻)\n·\n(exp f≍)\n·\n(exp f≺)\n\u0000\u0000\u0000dexp f\ncexp f\n(1 + δexp f)\nc) For each f ∈dom exp ∩T> , ≻, show that exp f ∈T> , ≻, f ≺exp f and\nf\n\u0001\nexp f.\nExercise 4.6.\nLet e(z) = P\nk = 0\n∞\n1\nk ! zk, l(z) = P\nk = 1\n∞\n( −1 ) k + 1\nk\nzk and πλ =\nP\nk = 0\n∞\nλ\n\u0000( λ −k + 1 )\nk !\nzk be as above. Prove the following formal identities:\na) e(z1 + z2) = e(z1) e(z2);\nb) l( z 1 −z 2\n1 + z 2 ) = l(z1) −l(z2);\nc) e(l(z)) = 1 + z;\nd)\nl(πλ(z) −1 ) = λ l(z).\nHint: prove that the left and right hands sides",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 1 Logarithmic transseries in x",
+      "pageStart": 98,
+      "pageEnd": 98,
+      "target": "../sections/sec-048-4-3-1-logarithmic-transseries-in-x.md",
+      "narrative": null,
+      "content": "Consider the ﬁeld L = C[[ L]] , where\nL =\n\u0000\u0001\nlog2\nC x\n\u0001\nlogC x\n\u0001\nxC.\nGiven a monomial m = xα 0\n\u0000logk\nα k x ∈L, we deﬁne log m by\nlog (xα 0\n\u0000logk\nα k x) = α0 log x +\n\u0000+ αk logk + 1 x.\nWe extend this deﬁnition to L> , by setting\nlog f = log df + log cf + l ◦δf\nfor each f ∈L> . Here we recall that l = P\nk = 1\n∞\n( −1 ) k + 1\nk\nzk ∈C[[z]].\nProposition 4.8. L is a ﬁeld of transseries.\nProof. Clearly, log ( mλ n) = λ log m + log n, for all m, n ∈L and λ ∈C. Now let\nm∈L≻. Then m = logi\nα i x\n\u0000logk\nα k x, for certain αi,\n\u0001\n, αk ∈C with αi > 0. Hence,\n0 < logm≺m, since logm∼αi logi+ 1 x and 0 < αi logi+",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 2 Exponential extensions",
+      "pageStart": 98,
+      "pageEnd": 99,
+      "target": "../sections/sec-049-4-3-2-exponential-extensions.md",
+      "narrative": null,
+      "content": "Let T = C[[ T]] be a ﬁeld of transseries and let\nTexp = exp T≻\nbe the monomial group of formal exponentials exp f with f ∈T≻, which is\nisomorphic to the totally ordered C-module T≻: we deﬁne ( exp f) λ (exp g) =\nexp(λ f + g) and exp f ≽exp g ⇔f ⩾g for all f, g ∈T≻and λ ∈C.\nNow the mapping ν: T →Texp, m\n\u0000exp( log m) is an injective morphism\nof monomial groups, since m ≼n ⇔log m ⩽log n ⇔ν( m) ≼ν(n) for all m,\nn ∈T. Therefore, we may identify T with its image in Texp and T with\nthe image of the strongly linear extension νˆ of ν in Texp = C[[ Texp]] . We\nextend the logarithm on T to Texp by settin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 3 Increasing unions",
+      "pageStart": 99,
+      "pageEnd": 99,
+      "target": "../sections/sec-050-4-3-3-increasing-unions.md",
+      "narrative": null,
+      "content": "Proposition 4.1 0. Let I be a totally ordered set and let (Ti) i∈I be a family of\nﬁelds oftransseries ofthe form Ti = C[[ Ti]] , such that Ti ⊆Tj and Ti ⊆Tj,\nwhenever i ⩽j. Then T = C[[ S\ni ∈I Ti]] = S\ni ∈I Ti is a ﬁeld of transseries.\nProof. Clearly S\ni ∈I Ti ⊆C[[ S\ni ∈I Ti]] . Inversely, assume that\nf ∈C[[\n[\ni ∈I\nTi]] .\nSince f is grid-based, there exist m1,\n\u0001\n, mn, n ∈S\ni ∈I Ti, such that\nsupp f ⊆{m1,\n\u0001\n, mn} ∗n.\nFor suﬃciently large i ∈I, we have m1,\n\u0001\n, mn, n ∈Ti, since I is totally ordered.\nHence, supp f ⊆Ti and f ∈Ti. This proves that C[[ S\ni∈I Ti]] ⊆S\ni∈I Ti.\nSimilarly, one veriﬁes tha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/van-der-hoeven2006/blocks/prose-sec-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3. 4 General transseries in x",
+      "pageStart": 99,
+      "pageEnd": 267,
+      "target": "../sections/sec-051-4-3-4-general-transseries-in-x.md",
+      "narrative": null,
+      "content": "Let (Ln) n∈N be the sequence deﬁned by L0 = L and Ln+ 1 = Ln, exp for all n.\nBy propositions 4. 8, 4. 9 and 4. 1 0,\nC[[[ x]]] = L0 ∪L1 ∪L2 ∪\n\u0000is a ﬁeld of transseries. We call it the ﬁeld ofgrid-based transseries in x over C.\nThe exponential height of a transseries in C[[[ x]]] is the smallest index n,\nsuch that f ∈Ln. A transseries of exponential height 0 is called a logarithmic\ntransseries.\nIntuitively speaking, we have constructed C[[[ x]]] by closing C[[ x]] ﬁrst\nunder logarithm and next under exponentiation. It is also possible to construct\nC[[[ x]]] the other way around: let En be the sm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

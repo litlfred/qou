@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-categorical-polyjets-and-q-perturbations",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:categorical-polyjets-and-q-perturbations",
+  "kind": "theorem",
+  "title": "Categorical poly-jets, simultaneous non-Eisenstein obstructions, Bombieri–Siegel remainder transfer, and bi-graded $q = 1 + \\varepsilon$ perturbation jets",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks",
+    "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-polyjets-and-q-perturbations"
+  ],
+  "cites": [
+    "references/kontsevich-zagier2001",
+    "references/zagier-dilogarithm",
+    "references/washington1997",
+    "references/beukers1979",
+    "references/nesterenko1996",
+    "references/koelink-swarttouw-1994",
+    "references/askey1989qhermite"
+  ],
+  "tags": [
+    "polylogarithms",
+    "formal-power-series",
+    "eisenstein-series",
+    "q-bessel",
+    "little-q-jacobi",
+    "transcendence",
+    "perturbation-theory"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.CategoricalPolyjetsAndQPerturbations.categorical_polyjets_and_q_perturbations",
+  "text": "categorical-polyjets-and-q-perturbations.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wk5c",
+  "dcterms:title": "GAP: weak couplings g_A, |V_ud|, mu_p/mu_n and the electroweak fixed point (ACCURACY frontier #5)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-07T15:55:00Z",
+  "dcterms:modified": "2026-12-07T15:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wk5c--gap-weak-couplings-ga-vud-mup-mun-and-the-ew-fixed-point.md"
+  },
+  "dcterms:description": "Opened 2026-12-07 by the thread \"Staff every remaining open gap\" (owner, 15:34Z: \"what open gaps still? launch agents dedicated if not alreayd\"). No live thread owns this gap.\n\n**Gap (ACCURACY.md §5.1, priority 5).** g_A^(0) at -1.64 %, |V_ud| at +0.55 %. mu_p/mu_n shares the same spin-isospin weight, and a Lean lemma shows g_A and mu_p/mu_n cannot both close with one weight. The Bring–Schwinger fixed point gives v_weak at -29.37 ppb. Rows moved: g_a_zero, g_a_shared_g, mu_p_mu_n, v_ud_cayley, tau_n_bare, tau_n_coulomb, tau_n_outer.\n\n**Conjectures under these rows (ACCURACY §2b).** conj:weak-axial-cabibbo-cayley, conj:shared-g-within-large-nc-band, conj:shared-spin-isospin-element, conj:electroweak-vev-fixed-point.\n\n**Done when.** Each conjecture above is proved, refuted, or reduced to a named premise in Lean; the one-weight no-go is resolved by a derived second weight or recorded as a theorem with the rows relabelled; ACCURACY rows regenerated. Literature first (corpus-grep-checklist). No measured value enters a formal proof.\n\nRelated beans: qou-serz (inner gamma-W box), qou-jbnv (radiative factor on ft), qou-tcl1 (EM rank-one nucleon scale)."
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fcc-gamow-teller-selection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fcc-gamow-teller-selection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fcc-gamow-teller-selection",
+  "kind": "proof",
+  "title": "Proof of the discrete $\\Lambda_{\\mathrm{FCC}}$ beta-selection, parity-orthogonality, $K_3$ mirror-doublet, and Mayer--Jensen pair-bound proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package",
+  "text": "fcc-gamow-teller-selection-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fcc-gamow-teller-selection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fcc-gamow-teller-selection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fcc-gamow-teller-selection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fcc-gamow-teller-selection">en/quantum-observable-universe/#prf:fcc-gamow-teller-selection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the discrete <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> beta-selection, parity-orthogonality, <code class="language-math math-inline">K_3</code> mirror-doublet, and Mayer--Jensen pair-bound proposition.</strong> <em>Item 1.</em> Under the <code class="language-math math-inline">|S_3| = 6</code> equatorial-belt activation rule <code class="language-math math-inline">N(N + 1) > 6</code> (<a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-belt-scale">ribbon spin--orbit and equatorial-belt unification</a>), layers <code class="language-math math-inline">N = 0, 1, 2</code> retain full tetrahedral capacities <code class="language-math math-inline">(2, 6, 12)</code>, while each layer <code class="language-math math-inline">N \ge 3</code> folds its <code class="language-math math-inline">2(N + 1)</code>-state equatorial belt down and shifts its <code class="language-math math-inline">N(N + 1)</code> interior states to shell <code class="language-math math-inline">N + 1</code>, giving major-shell capacities <code class="language-math math-inline">(2, 6, 12, 8, 22, 32, 44, 58)</code> and cumulative sums <code class="language-math math-inline">(2, 8, 20, 28, 50, 82, 126, 184)</code>. On <code class="language-math math-inline">\mathbb{N}</code>, <code class="language-math math-inline">d(n_1, n_2) = (n_1 - n_2) + (n_2 - n_1) = 0</code> implies <code class="language-math math-inline">n_1 = n_2</code> and hence <code class="language-math math-inline">\pi(n_1) = \pi(n_2)</code>, whereas <code class="language-math math-inline">d(n_1, n_2) = 1</code> implies <code class="language-math math-inline">n_1 = n_2 \pm 1</code>, flipping residue modulo <code class="language-math math-inline">2</code> and reversing <code class="language-math math-inline">\pi \in \{+1, -1\}</code>. For <code class="language-math math-inline">(Z, N) = (Z, Z + 1)</code>, the neutron count <code class="language-math math-inline">N = Z + 1</code> and the daughter proton count <code class="language-math math-inline">Z' = Z + 1</code> coincide identically, so <code class="language-math math-inline">d(n_{\mathrm{osc}}(Z + 1), n_{\mathrm{osc}}(Z + 1)) = 0</code> and <code class="language-math math-inline">d(K_{\mathrm{belt}}(Z + 1), K_{\mathrm{belt}}(Z + 1)) = 0</code>, placing <code class="language-math math-inline">(Z, Z + 1, 1, 1)</code> in <code>superallowedMirror</code> and <code>mirrorHalf</code>. Finite evaluation against the oscillator closures <code class="language-math math-inline">(2, 8, 20, 40, 70, 112, 168)</code> and belt closures <code class="language-math math-inline">(2, 8, 20, 28, 50, 82, 126, 184)</code> verifies all sixteen sector, grade, and parity equalities across <code class="language-math math-inline">(6, 8, 0, 0)</code>, <code class="language-math math-inline">{}^3\mathrm{H}</code>, <code class="language-math math-inline">{}^{14}\mathrm{C}</code>, <code class="language-math math-inline">{}^{60}\mathrm{Co}</code>, <code class="language-math math-inline">{}^{90}\mathrm{Sr}</code>, <code class="language-math math-inline">{}^{137}\mathrm{Cs}</code>, and <code class="language-math math-inline">{}^{210}\mathrm{Bi}</code>.</p>
+<p><em>Item 2.</em> For any operator <code class="language-math math-inline">\mathcal{O} \in \{\mathcal{O}_{\mathrm{F}}, \mathcal{O}_{\mathrm{GT}}\}</code> satisfying <code class="language-math math-inline">(\mathcal{O}\psi_i)(P(x)) = \pi_i\,(\mathcal{O}\psi_i)(x)</code>, reindexing the finite sum <code class="language-math math-inline">S := \sum_{x \in X} \psi_f(x)\,(\mathcal{O}\psi_i)(x)</code> along the bijection <code class="language-math math-inline">P \colon X \to X</code> yields</p>
+<pre><code class="language-math math-display">S = \sum_{x \in X} \psi_f(P(x))\,(\mathcal{O}\psi_i)(P(x)) = \sum_{x \in X} \bigl(-\pi_i\,\psi_f(x)\bigr)\bigl(\pi_i\,(\mathcal{O}\psi_i)(x)\bigr) = -\sum_{x \in X} \pi_i^2\,\psi_f(x)\,(\mathcal{O}\psi_i)(x) = -S,</code></pre>
+<p>where the final step uses <code class="language-math math-inline">\pi_i^2 = 1</code>. Thus <code class="language-math math-inline">2S = 0</code> in <code class="language-math math-inline">R</code>, and <code class="language-math math-inline">2</code>-torsion-freeness forces <code class="language-math math-inline">S = 0</code>.</p>
+<p><em>Item 3.</em> Labeling single-nucleon states by <code class="language-math math-inline">2\tau + s \in \{0, 1, 2, 3\}</code> (<code class="language-math math-inline">p{\uparrow}, p{\downarrow}, n{\uparrow}, n{\downarrow}</code>), the determinant <code class="language-math math-inline">\lvert {}^3\mathrm{H}\uparrow\rangle = \lvert 0 \wedge 2 \wedge 3\rangle</code> is supported on the <code class="language-math math-inline">3! = 6</code> permutations of <code class="language-math math-inline">(0, 2, 3)</code> with values <code class="language-math math-inline">\pm 1</code>, giving <code class="language-math math-inline">\langle {}^3\mathrm{H}\uparrow \vert {}^3\mathrm{H}\uparrow\rangle = 6</code>, and similarly <code class="language-math math-inline">\langle {}^3\mathrm{H}\downarrow \vert {}^3\mathrm{H}\downarrow\rangle = 6</code> on <code class="language-math math-inline">(1, 2, 3)</code>. Applying <code class="language-math math-inline">\tau_+</code> converts <code class="language-math math-inline">n{\uparrow} \mapsto p{\uparrow}</code> (which vanishes against the occupied <code class="language-math math-inline">p{\uparrow}</code> slot in <code class="language-math math-inline">\lvert {}^3\mathrm{H}\uparrow\rangle</code>) and <code class="language-math math-inline">n{\downarrow} \mapsto p{\downarrow}</code>, producing <code class="language-math math-inline">\lvert {}^3\mathrm{He}\uparrow\rangle = -\lvert 0 \wedge 1 \wedge 2\rangle</code> and <code class="language-math math-inline">\lvert {}^3\mathrm{He}\downarrow\rangle = \lvert 0 \wedge 1 \wedge 3\rangle</code>, each of squared norm <code class="language-math math-inline">6</code>, mutually orthogonal, antisymmetric under <code class="language-math math-inline">(1 \leftrightarrow 2)</code> and <code class="language-math math-inline">(2 \leftrightarrow 3)</code>, and annihilated by <code class="language-math math-inline">S_+</code> (and by <code class="language-math math-inline">\tau_+</code> on <code class="language-math math-inline">\lvert {}^3\mathrm{He}\uparrow\rangle</code>). Direct finite summation over the <code class="language-math math-inline">64</code> basis configurations gives <code class="language-math math-inline">\mathcal{N}_3 = 6 \times 6 = 36</code>, <code class="language-math math-inline">\mathcal{F}_3 = 6^2 + 0^2 = 36 = 1 \cdot \mathcal{N}_3</code>, and <code class="language-math math-inline">\mathcal{G}_3 = (-6)^2 + 0^2 + 2 \cdot 0^2 + 2 \cdot 0^2 + 2 \cdot 0^2 + 2 \cdot 6^2 = 108 = 3 \cdot \mathcal{N}_3</code>. Ring homomorphism invariance of integer casts into any commutative ring <code class="language-math math-inline">R</code> then yields <code class="language-math math-inline">\mathcal{F}_3 + g_A^2\mathcal{G}_3 = \mathcal{N}_3(1 + 3g_A^2)</code> and <code class="language-math math-inline">9[2]_q^4\mathcal{F}_3 + 25[3]_q^2\mathcal{G}_3 = \mathcal{N}_3(9[2]_q^4 + 75[3]_q^2)</code>, while division by <code class="language-math math-inline">36 \neq 0</code> in <code class="language-math math-inline">\mathbb{Q}</code> gives <code class="language-math math-inline">1</code> and <code class="language-math math-inline">3</code>.</p>
+<p><em>Item 4.</em> Since <code class="language-math math-inline">2j_n + 1 \ge 1</code> and <code class="language-math math-inline">2j_p + 1 \ge 1</code> in <code class="language-math math-inline">\mathbb{N}</code>, their product satisfies <code class="language-math math-inline">D_{\mathrm{MJ}}(2j_n, 2j_p) \ge 1</code>, so its image <code class="language-math math-inline">d</code> in any strict linearly ordered commutative ring <code class="language-math math-inline">K</code> satisfies <code class="language-math math-inline">d \ge 1 > 0</code>. If <code class="language-math math-inline">s_{\mathrm{MJ}} \le 0</code>, then <code class="language-math math-inline">d \cdot s_{\mathrm{MJ}} \le 0 &#x3C; 1</code>, contradicting <code class="language-math math-inline">d \cdot s_{\mathrm{MJ}} = 1</code>; hence <code class="language-math math-inline">s_{\mathrm{MJ}} > 0</code>. Consequently <code class="language-math math-inline">(d - 1)\,s_{\mathrm{MJ}} \ge 0</code>, so <code class="language-math math-inline">s_{\mathrm{MJ}} \le d \cdot s_{\mathrm{MJ}} = 1</code>. Specialising <code class="language-math math-inline">(2j_n, 2j_p)</code> to <code class="language-math math-inline">(11, 3)</code>, <code class="language-math math-inline">(5, 1)</code>, <code class="language-math math-inline">(7, 3)</code>, and <code class="language-math math-inline">(9, 9)</code> gives <code class="language-math math-inline">D_{\mathrm{MJ}} = 12 \times 4 = 48</code>, <code class="language-math math-inline">6 \times 2 = 12</code>, <code class="language-math math-inline">8 \times 4 = 32</code>, and <code class="language-math math-inline">10 \times 10 = 100</code>, whose reciprocals in <code class="language-math math-inline">\mathbb{Q}</code> are <code class="language-math math-inline">\tfrac{1}{48}</code>, <code class="language-math math-inline">\tfrac{1}{12}</code>, <code class="language-math math-inline">\tfrac{1}{32}</code>, and <code class="language-math math-inline">\tfrac{1}{100}</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fcc-gamow-teller-selection</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the discrete $\Lambda_{\mathrm{FCC}}$ beta-selection, parity-orthogonality, $K_3$ mirror-doublet, and Mayer--Jensen pair-bound proposition</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package</dd>
+<dt>text</dt><dd>fcc-gamow-teller-selection-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

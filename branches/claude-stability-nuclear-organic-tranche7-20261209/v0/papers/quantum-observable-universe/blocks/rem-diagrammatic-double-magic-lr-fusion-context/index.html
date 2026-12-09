@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:diagrammatic-double-magic-lr-fusion-context</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-diagrammatic-double-magic-lr-fusion-context",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:diagrammatic-double-magic-lr-fusion-context",
+  "kind": "remark",
+  "title": "LR-fusion rigidity: setup, mechanism, examples, and predictions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion",
+  "tags": [
+    "double-magic",
+    "LR-fusion",
+    "rigidity",
+    "binding-energy"
+  ],
+  "text": "diagrammatic-double-magic-lr-fusion-context.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-diagrammatic-double-magic-lr-fusion-context/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:diagrammatic-double-magic-lr-fusion-context</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-diagrammatic-double-magic-lr-fusion-context</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:diagrammatic-double-magic-lr-fusion-context">en/quantum-observable-universe/#rem:diagrammatic-double-magic-lr-fusion-context</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>LR-fusion rigidity: setup, mechanism, examples, and predictions.</strong> This remark records the setup, mechanism, worked cases, higher-magic predictions, and proof outlook for <a href="../../../../../en/quantum-observable-universe/#conj:diagrammatic-double-magic-lr-fusion">Conjecture (diagrammatic double-magic): LR-fusion rigidity at <code class="language-math math-inline">Z, N \in \mathfrak{M}</code></a>.</p>
+<p>A nuclide is double-magic when its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> counts both fall in <code class="language-math math-inline">\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}</code>. Canonical examples include <code class="language-math math-inline">^4\mathrm{He}</code>, <code class="language-math math-inline">^{16}\mathrm{O}</code>, <code class="language-math math-inline">^{40}\mathrm{Ca}</code>, <code class="language-math math-inline">^{48}\mathrm{Ca}</code>, <code class="language-math math-inline">^{56}\mathrm{Ni}</code>, <code class="language-math math-inline">^{132}\mathrm{Sn}</code>, and <code class="language-math math-inline">^{208}\mathrm{Pb}</code>. The empirical signature is exceptional binding-energy stability: these nuclei occupy sharp local maxima on the binding-per-nucleon curve. The Littlewood-Richardson (LR) fusion of the two saturated <code class="language-math math-inline">Z</code>- and <code class="language-math math-inline">N</code>-blocks is rigid (a single self-conjugate Specht module on the diagonal) and permits no off-diagonal flux.</p>
+<h2>Setup</h2>
+<p>Let <code class="language-math math-inline">Z, N \in \mathbb{N}</code> with <code class="language-math math-inline">A = Z + N</code>. The atomic-knot framework (<a href="../../../../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas.md">the recursive atom-knot atlas</a>) constructs the nuclide knot <code class="language-math math-inline">\mathfrak{H}(Z, N)</code> as a fused product of the <code class="language-math math-inline">Z</code>-block (proton braid word at level <code class="language-math math-inline">Z</code>) and the <code class="language-math math-inline">N</code>-block (neutron braid word at level <code class="language-math math-inline">N</code>). On the Hecke side, fusion executes the LR product</p>
+<pre><code class="language-math math-display">  V_\lambda(Z) \otimes V_\mu(N)
+  \;\cong\;
+  \bigoplus_{\nu \vdash A} c^\nu_{\lambda, \mu} V_\nu(A),</code></pre>
+<p>with LR coefficients <code class="language-math math-inline">c^\nu_{\lambda, \mu} \in \mathbb{Z}_{\geq 0}</code> <span class="cite" data-keys="ariki1996 ram1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ariki1996/">Ariki 1996</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ram1991/">Ram 1991</a>]</span>. The Wedderburn-decomposition support of the categorical mass at level <code class="language-math math-inline">A</code> is determined by the partitions <code class="language-math math-inline">\nu</code> entering the fusion with non-zero coefficients.</p>
+<p>The content sum is additive along the LR fusion: <code class="language-math math-inline">c(\nu) = c(\lambda) + c(\mu)</code>. The full-twist eigenvalue at level <code class="language-math math-inline">A</code> is <code class="language-math math-inline">q^{c(\lambda) + c(\mu)}</code>. When both <code class="language-math math-inline">\lambda</code> and <code class="language-math math-inline">\mu</code> are self-conjugate (<code class="language-math math-inline">\lambda = \lambda'</code>, <code class="language-math math-inline">\mu = \mu'</code>, carrying content sum zero), the full-twist eigenvalue at the fused level <code class="language-math math-inline">A</code> is <code class="language-math math-inline">q^0 = 1</code>. The LR fusion is constrained to self-conjugate partitions <code class="language-math math-inline">\nu = \nu'</code>.</p>
+<h2>Meaning of "rigidity"</h2>
+<p>The classical LR rule <span class="cite" data-keys="ariki1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ariki1996/">Ariki 1996</a>]</span> generally produces a sum over many <code class="language-math math-inline">\nu</code>, with multiplicities counting LR tableaux. The conjecture dictates that at double-magic levels, the sum collapses to a single term with unit multiplicity. Self-conjugacy (<code class="language-math math-inline">\lambda = \lambda'</code>, <code class="language-math math-inline">\mu = \mu'</code>) constrains the LR product to <code class="language-math math-inline">\nu = \nu'</code>. The saturated-shell content-sum-zero condition (<code class="language-math math-inline">c(\lambda) = c(\mu) = 0</code>) constrains <code class="language-math math-inline">c(\nu) = 0</code>. Rigidity asserts that these two constraints combined leave at most one admissible <code class="language-math math-inline">\nu</code>.</p>
+<p>Physically, there is no Wedderburn block at the double-magic level capable of absorbing further binding energy through Hecke channels. Exceptional double-magic stability is the algebraic absence of decomposition channels, not a fitted shell-correction term.</p>
+<h2>Examples</h2>
+<p>The illustration blocks <a href="../../../../../en/quantum-observable-universe/single-magic-O18-diagram.md">Single-magic illustration: <code class="language-math math-inline">^{18}\mathrm{O}</code> at <code class="language-math math-inline">Z = 8</code>, <code class="language-math math-inline">N = 10</code></a>, <a href="../../../../../en/quantum-observable-universe/double-magic-Ca40-diagram.md">Double-magic illustration: <code class="language-math math-inline">^{40}\mathrm{Ca}</code> at <code class="language-math math-inline">Z = N = 20</code> (LR fusion rigid)</a>, and <a href="../../../../../en/quantum-observable-universe/non-magic-Li6-diagram.md">Non-magic illustration: <code class="language-math math-inline">^{6}\mathrm{Li}</code> at <code class="language-math math-inline">Z = N = 3</code> (frayed both sides)</a> display the diagrammatic content of LR-fusion at the partition level for one representative case from each regime:</p>
+<ul>
+<li><code class="language-math math-inline">^{40}\mathrm{Ca}</code> (<code class="language-math math-inline">Z = N = 20</code>): both blocks are self-conjugate. LR fusion yields a single <code class="language-math math-inline">\nu = \nu'</code> with zero content sum (<strong>rigid</strong>).</li>
+<li><code class="language-math math-inline">^{18}\mathrm{O}</code> (<code class="language-math math-inline">Z = 8</code>, <code class="language-math math-inline">N = 10</code>): the <code class="language-math math-inline">Z</code>-block is self-conjugate (saturated), but <code class="language-math math-inline">N = 10 \notin \mathfrak{M}</code>. The fusion is non-rigid. The <code class="language-math math-inline">\kappa</code>-leakage from the <code class="language-math math-inline">N</code> side is the algebraic source of the binding tail beyond the saturated <code class="language-math math-inline">Z = 8</code> contribution.</li>
+<li><code class="language-math math-inline">^{6}\mathrm{Li}</code> (<code class="language-math math-inline">Z = N = 3</code>): neither block is saturated. Frobenius "arms" exceed Frobenius "legs" in both partitions. The fusion produces non-zero full-twist flux vectors, placing the binding curve far from a magic peak.</li>
+</ul>
+<h2>Predictions for the higher-magic ladder</h2>
+<p>The combinatorial barrier at <code class="language-math math-inline">k \geq 12</code> prevents Hoefsmit matrix-evaluation for <code class="language-math math-inline">\{50, 82, 126\}</code>. The LR-rigidity conjecture nonetheless predicts a uniquely determined <code class="language-math math-inline">\nu_{ZN}</code> at each double-magic candidate independent of matrix evaluations. Predicted targets in the higher-magic ladder include <code class="language-math math-inline">^{132}\mathrm{Sn}</code> (<code class="language-math math-inline">Z = 50, N = 82</code>) and <code class="language-math math-inline">^{208}\mathrm{Pb}</code> (<code class="language-math math-inline">Z = 82, N = 126</code>). At each target, the LR fusion is conjecturally rigid. The algebraic prediction of the binding-per-nucleon peak is a zero-parameter statement.</p>
+<p><em>The dominant component <code class="language-math math-inline">V_{\lambda_A}</code> in the LR decomposition need not be self-conjugate. Empirical Yamanouchi enumeration finds the dominant <code class="language-math math-inline">\nu</code> is non-self-conjugate at every tested <code class="language-math math-inline">(Z, N)</code>. The criterion is content additivity on the LR-fusion, not self-conjugacy of the dominant component.</em></p>
+<h2>Discussion</h2>
+<p>This conjecture is conditional on <a href="../../../../../en/mass-endomorphism/categorical-neutrality-saturated-shells.md">Categorical neutrality of saturated shells: full-twist identity action on <code class="language-math math-inline">\Phi_n</code> at magic <code class="language-math math-inline">n</code></a> and <a href="../../../../../en/mass-endomorphism/homological-shell-condensation.md">Proposition (homological shell condensation): BB-stratified <code class="language-math math-inline">E_\infty^{p,>0}(n) = 0</code> at magic <code class="language-math math-inline">n</code></a>. A proof proceeds in two steps: (1) the upstream conjectures force self-conjugate support of <code class="language-math math-inline">\Phi_Z</code> and <code class="language-math math-inline">\Phi_N</code>; (2) a self-conjugacy and content-sum LR rigidity lemma (provable Hecke fragment) collapses the LR product to a single <code class="language-math math-inline">\nu</code>.</p>
+<p>Step 2 is plausibly provable in pure Hecke combinatorics. It is not attempted here.</p>
+<p>The downstream consequence is the double-magic prediction set. Every binding-energy claim for <code class="language-math math-inline">\{^{132}\mathrm{Sn}, ^{208}\mathrm{Pb}, \ldots\}</code> remains conjectural until the upstream conjectures are closed.</p>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/diagrammatic-double-magic-lr-fusion-context.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/diagrammatic-double-magic-lr-fusion-context.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:diagrammatic-double-magic-lr-fusion-context</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>LR-fusion rigidity: setup, mechanism, examples, and predictions</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion</dd>
+<dt>tags</dt><dd><ul><li>double-magic</li><li>LR-fusion</li><li>rigidity</li><li>binding-energy</li></ul></dd>
+<dt>text</dt><dd>diagrammatic-double-magic-lr-fusion-context.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

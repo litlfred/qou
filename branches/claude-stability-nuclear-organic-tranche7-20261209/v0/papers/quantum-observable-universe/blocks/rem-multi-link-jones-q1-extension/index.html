@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:multi-link-jones-q1-extension</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-multi-link-jones-q1-extension",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:multi-link-jones-q1-extension",
+  "kind": "remark",
+  "title": "Multi-link classical Jones values at $q=1$ as candidate $c_5, c_6$ inputs and mismatch with empirical ladder coefficients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-ck-extraction-from-algebraic-rules"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
+  "cites": [
+    "references/jones1985",
+    "references/habiro2002",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "lean-infrastructure",
+    "multi-link",
+    "jones-q1",
+    "borromean",
+    "trefoil",
+    "double-hopf",
+    "c5-c6-investigation",
+    "open-rd"
+  ],
+  "text": "multi-link-jones-q1-extension.md",
+  "leanSource": "multi-link-jones-q1-extension.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-multi-link-jones-q1-extension/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:multi-link-jones-q1-extension</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-multi-link-jones-q1-extension</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:multi-link-jones-q1-extension">en/quantum-observable-universe/#rem:multi-link-jones-q1-extension</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Multi-link classical Jones values at <code class="language-math math-inline">q=1</code> as candidate <code class="language-math math-inline">c_5, c_6</code> inputs and mismatch with empirical ladder coefficients.</strong> <strong>Multi-link Jones values at <code class="language-math math-inline">q = 1</code> — infrastructure for the <code class="language-math math-inline">c_5 / c_6</code> candidate investigation.</strong></p>
+<p>The <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder (<a href="../../../../../en/quantum-observable-universe/#rem:q-beta-categorical-precision-ladder"><code class="language-math math-inline">\mathfrak{Q}_\beta</code> categorical-derivation precision ladder</a>) closed <code class="language-math math-inline">c_1, c_2</code> from Kashiwara (<code class="language-math math-inline">b, b^2</code>), <code class="language-math math-inline">c_3</code> from <code class="language-math math-inline">J_{\mathrm{Hopf}}(q{=}1) = -2</code> at the 3-fold Markov closure, and <code class="language-math math-inline">c_4</code> from the mixed Kashiwara-plus-Hopf-half <code class="language-math math-inline">b^2 + 1/2</code>. The simple alternating Kashiwara <code class="language-math math-inline">\times</code> Jones pattern at odd <code class="language-math math-inline">k = 3</code> suggests trying multi-link Jones values for <code class="language-math math-inline">c_5, c_7, \ldots</code> (e.g., Borromean rings, double-Hopf).</p>
+<table>
+<thead>
+<tr>
+<th align="center">coefficient</th>
+<th align="right">empirical</th>
+<th align="right">closest simple multi-link Jones candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">c_5</code></td>
+<td align="right"><code class="language-math math-inline">\approx -395.4</code></td>
+<td align="right"><code class="language-math math-inline">-J_{\mathrm{Borromean}} = +8</code> (50<code class="language-math math-inline">\times</code> off in scale and sign)</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">c_6</code></td>
+<td align="right"><code class="language-math math-inline">\approx -45{,}485</code></td>
+<td align="right"><code class="language-math math-inline">J_{\mathrm{Hopf}} \cdot J_{\mathrm{Borromean}} = 16</code> (3000<code class="language-math math-inline">\times</code> off)</td>
+</tr>
+</tbody>
+</table>
+<h2>Contents</h2>
+<p>What follows is <strong>infrastructure, not closure</strong>. Three further links are adjoined to <a href="../../../../../en/quantum-observable-universe/#rem:braid-link-types">the concrete braid and link types</a> (the trefoil, the Borromean rings and the double Hopf link), with Jones values at <code class="language-math math-inline">q = 1</code>:</p>
+<table>
+<thead>
+<tr>
+<th>link</th>
+<th align="right"><code class="language-math math-inline">J_L(q{=}1)</code></th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trefoil</td>
+<td align="right"><code class="language-math math-inline">+1</code></td>
+<td>Jones 1985, <code class="language-math math-inline">T(2,3)</code> 1-component unnormalised</td>
+</tr>
+<tr>
+<td>Borromean rings</td>
+<td align="right"><code class="language-math math-inline">-8</code></td>
+<td>Jones 1985 / Habiro 2002, 3-component Brunnian</td>
+</tr>
+<tr>
+<td>double Hopf link</td>
+<td align="right"><code class="language-math math-inline">+4</code></td>
+<td><code class="language-math math-inline">J_{\mathrm{Hopf}}^2</code> by disjoint-union multiplicativity</td>
+</tr>
+</tbody>
+</table>
+<p>Two combination values are recorded alongside: <code class="language-math math-inline">J_{\mathrm{Hopf}} \cdot J_{\mathrm{Borromean}} = 16</code> and <code class="language-math math-inline">-J_{\mathrm{Borromean}} = 8</code>. Both are recorded together with the empirical mismatch. They are not closures.</p>
+<h2>Failure of the simple multi-link pattern</h2>
+<p>One posits three structural hypotheses for the 50–3000<code class="language-math math-inline">\times</code> mismatch:</p>
+<ol>
+<li><strong>Precision-ladder normalisation revision</strong>: the <code class="language-math math-inline">b^k</code> factor multiplying <code class="language-math math-inline">c_k</code> beyond <code class="language-math math-inline">k = 4</code> may carry an extra Wedderburn-weight or coupling-constant prefactor not captured by the <code class="language-math math-inline">(b \cdot \hbar_q^2)^k</code> expansion ansatz.</li>
+<li><strong>Sum-over-Wedderburn-blocks</strong>: multi-link contributions enter via a non-trivial sum over <code class="language-math math-inline">\lambda \vdash n</code> rather than as a direct scalar multiple of a single Jones value. The <code class="language-math math-inline">y_\lambda</code> normalisation in the Wenzl bridge could redistribute weight in a way that magnifies single-Jones values into the empirical <code class="language-math math-inline">c_5, c_6</code> scale.</li>
+<li><strong>New categorical input at <code class="language-math math-inline">k \geq 5</code></strong>: a higher-rank irrep coupling, a Mostow rigidity gap correction, or a non-trivial Habiro residue contribution may enter only at orders <code class="language-math math-inline">k \geq 5</code>.</li>
+</ol>
+<p>One must test whether the per-Wedderburn-block contribution at <code class="language-math math-inline">k = 5, 6</code> matches the empirical values when properly weighted by the <code class="language-math math-inline">q</code>-deformed dimensions <code class="language-math math-inline">\dim_q(V_\lambda)</code>. This requires extending the Wenzl-bridge <code class="language-math math-inline">y_\lambda</code> infrastructure to <code class="language-math math-inline">\varepsilon^{10}, \varepsilon^{12}</code> evaluations of the <code class="language-math math-inline">\mathrm{tr}_M</code> expansion on <code class="language-math math-inline">V_{(2,1)}, V_{(3)}, V_{(1,1,1)}</code> separately.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/multi-link-jones-q1-extension.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/multi-link-jones-q1-extension.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:multi-link-jones-q1-extension</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Multi-link classical Jones values at $q=1$ as candidate $c_5, c_6$ inputs and mismatch with empirical ladder coefficients</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-ck-extraction-from-algebraic-rules</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder</dd>
+<dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/habiro2002</li><li>references/wenzl1988</li></ul></dd>
+<dt>tags</dt><dd><ul><li>lean-infrastructure</li><li>multi-link</li><li>jones-q1</li><li>borromean</li><li>trefoil</li><li>double-hopf</li><li>c5-c6-investigation</li><li>open-rd</li></ul></dd>
+<dt>text</dt><dd>multi-link-jones-q1-extension.md</dd>
+<dt>leanSource</dt><dd>multi-link-jones-q1-extension.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

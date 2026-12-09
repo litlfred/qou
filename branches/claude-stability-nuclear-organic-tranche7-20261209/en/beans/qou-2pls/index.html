@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-09 Swarm Quota Handover: Publishing, Wave-7B Accuracy Closures, Draft PRs #13318-#13324, Paper Detangle, &amp; Chemistry Toolbox (qou-2pls)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2pls",
+  "dcterms:title": "2026-12-09 Swarm Quota Handover: Publishing, Wave-7B Accuracy Closures, Draft PRs #13318-#13324, Paper Detangle, & Chemistry Toolbox",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-09T16:38:56Z",
+  "dcterms:modified": "2026-12-09T16:44:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2pls--2026-12-09-swarm-quota-handover-publishing-wave-7b.md"
+  },
+  "dcterms:description": "## Context & Quota Pause (2026-12-09)\n\nWeekly quota reached the `<= 5%` reserve threshold after landing **80 merged PRs** across Waves 1–7 and the Paper PDF LaTeX hotfix onto `origin/main`. All subagents and background cron timers were cleanly terminated (`0` lost work), and all 7 in-flight worktree branches were committed, pushed to `origin`, and opened as Draft PRs (`#13318`–`#13324`).\n\n---\n\n## 1. Publishing & Corpus State at Handover (`origin/main`)\n\n- **`ACCURACY.md` & `folio/quantum-observable-universe/introduction/accuracy-dashboard.{md,ts}`:** Refreshed and audited across `82` upstream witnesses (`0` hygiene leaks) in `#13316` (`337cb591c052`), including `[Derived]` promotion of Type-B boundary-pole muon mass (`-1.0250 ppb`, `0.047σ`) and the 27-term Standard Model Lagrangian + 26-parameter derivation ledger (`intro-sm-26-parameters.{md,ts}`, `sm-params-intro.{md,ts}`).\n  - *5-minute follow-up once `qou-w7a5` lands:* Wire the new `#13312` (`nilsson-deformed-shell-and-oddodd-pairing.witness.json`) keys (`11.15%` `1,009`-transition $Q_{\\beta^-}$ median and `${}^{210}\\mathrm{Po}$ `+3.413 dex` derived-$Q_\\alpha$ cliff closure) directly into `scripts/generate-accuracy-scorecard.py` so top-level `ACCURACY.md` displays the post-`#13312` nuclear figures alongside the older 3D simplicial rows.\n- **`Paper PDF` (`paper-pdf.yml`) & `Site publish` (`site-publish.yml`):**\n  - Root cause of `48305996029` / `48328336081` (`errors=80`) diagnosed and fixed on `origin/main`: `w6s6_s1_dm31_ev2` and `w6s6_s1_dm21_ev2` in `folio/values/registry.ts` had `units: \"eV^2\"`, causing `render-value.ts` to emit `\\text{eV^2}` (`4` occurrences $\\times$ `4` `\\mathchoice` branches $\\times$ `5` error lines = `80` `Missing $ inserted` errors), plus ``[`|Err|`]`` unparsed table header pipe in `fujita-miyazawa-3n-bbn-qvalues-comparison.md` and pandoc `[@...]` citations in 5 Wave-7 blocks. Both `paper-pdf.yml` and `site-publish.yml` re-dispatched on `origin/main`.\n\n### Key Wave 6–7 Milestones Landed on `origin/main` (`#13305`–`#13317` + PDF hotfix)\n- **`#13305` / `#13309` (`qou-w6s5`, `qou-w7a3`):** Stage-`T2` heavy-quark Pendleton–Ross / Georgi–Jarlskog identities (`m_t = 172.514 GeV` `-0.033%`, `m_c = 1.2757 GeV` `+0.21%`, `m_b = 4.097 GeV` `-2.07%`), 1-loop dim-5 Weinberg-operator RG, chiral Kaplan–Manohar $m_u/m_d = 0.4779$ (`+0.070σ`), Bring-$\\mathbb{Z}_5$ CKM $\\alpha = 83.85^\\circ\\text{–}84.60^\\circ$ (`-0.13σ`), $\\bar\\theta_{\\mathrm{tree}} = 0$.\n- **`#13306` (`qou-w6s6`):** Stage-`T2` `BringA4SeesawPMNS.lean` — Weinberg-locked Type-I seesaw ($\\Delta m_{31}^2 = 2.554 \\times 10^{-3}\\;\\mathrm{eV}^2$ `+1.61%`, $\\Delta m_{21}^2/\\Delta m_{31}^2 = 16 h_0^4 = 0.03056$, $\\sum m_\\nu = 0.0594\\;\\mathrm{eV}$) & radical-free $6\\times$-cleared Bring-$A_4$ + Georgi–Jarlskog PMNS ($\\theta_{13} = 8.483^\\circ$ `-0.36σ`).\n- **`#13307` / `#13312` (`qou-w6n4`, `qou-w7a2`):** Stage-`T2` Davies–Nix $1/r$ Coulomb + $\\kappa_{SS}(q_0) = \\tfrac{9}{4}q_0^{-1}$ droplet stiffening (`159.4% -> 14.3%` heavy-$A$ slope; `1,051`-emitter $Q_\\alpha$ median `13.68%`) + `NilssonDeformedShellAndOddOddPairing.lean` (`1,009`-transition composite $Q_{\\beta^-}$ median `24.43% -> 10.84%–11.32%`, `1,004/1,009` exothermic, odd-odd `29.48% -> 9.73%`; ${}^{210}\\mathrm{Po}$ $N=126$ cliff `+21.07 -> +3.413 dex`; ${}^{238}\\mathrm{U}$ `+0.0029%` / `+0.0158 dex`).\n- **`#13308` (`qou-w7a1`):** Stage-`T2` `FujitaMiyazawaThreeBodyAndBbnQValues.lean` (${}^4\\mathrm{He}$ `-4.355% -> +0.0733%`, 12 primordial BBN $Q$-values `34.3% -> 1.071%` median, `d+d` mirror split `+33.84% -> -0.7833%`).\n- **`#13310`–`#13311`, `#13313`–`#13315`, `#13317`:** Stage-`T2` `FibreRankTwoAndE0Closure.lean` (`qou-ihvf + qou-b7w0`), `NonKoszulLengthFiltrationStabilization.lean` (`qou-533j`), `NamedChoiceWave2Closures.lean` (`qou-nt00`, counted Named Choices `19 -> 11`), `FeynmanHistoryVsSpectralCollapse.lean` + 9-classical/7-new *For mathematicians* highlights (`#13317`), and strangler baseline drains (`local-classical` `-37`, `coev-routing` `-11`, `pre-transcription` `-27`, `base-ring` `-26`, `transcendental-per-theorem` `-54`).\n\n---\n\n## 2. Checkpointed Draft PRs Ready to Finish & Merge First (`#13318`–`#13324`)\n\nResume in order of highest immediate impact / completion percentage:\n\n1. **PR `#13318` (~98% complete — Notation & Categorical Bra-Ket):**\n   - Branch: `claude/categorical-bra-ket-definition-and-notation-20261209` (`4f1537f8fd4b`, worktree `ws15-p3-p5-p6`).\n   - Scope: Stage-`T1` `QOU/Foundations/CategoricalBraKet.lean`, `glossary-categorical-bra-ket`, `categorical-bra-ket-complements`, asymmetric math-default / physics-exception directive in `notation-collisions.md`, and `intro-physics-notation-translation` in §0.4 *For physicists*.\n   - Remaining: Rebase onto `origin/main`, run single-module Lean + `check-references-bib.ts` + pre-merge gate, mark ready, merge.\n2. **PR `#13321` (~90% complete — Predictive Nuclear/Chemistry Accuracy Closure):**\n   - Branch: `claude/wave7-triton-axial-mec-and-zerofit-h2o-lvap-20261209` (`c718bd54ce4a`, worktree `ws5-nov19-rebase`).\n   - Scope: `QOU/Nuclear/TritonAxialMecAndRow2BondEnergy.lean` + 85-dps witness `triton-axial-mec-and-zerofit-h2o-lvap.witness.json` + 6 CrossRef bib entries (closes triton $\\beta$-decay $t_{1/2}({}^3\\mathrm{H})$ two-body axial MEC gap and zero-fit $\\mathrm{H_2O}$ latent heat $L_{\\mathrm{vap}}$).\n   - Remaining: Add `.ts/.md` folio comparison blocks, run `check-references-bib.ts --write` (ensuring `ORDER` in `folio/schema/references.ts` includes the 6 new `.json` stems!), rebase, merge.\n3. **PR `#13319` (~95% complete — Spectral Duality, Cima–Clark Resolvent & Exact Saddles):**\n   - Branch: `claude/spectral-duality-clark-resolvent-and-exact-saddles-20261209` (`d27a11793b36`, worktree `ws2-bridge-hecke`).\n   - Scope: Stage-`T2` `QOU/Foundations/SpectralDualityAndClarkResolvent.lean` + Ch. 3 `spectral-duality-clark-limit-diagram` (`qou-0pkv`, `qou-sdx0`).\n   - Remaining: Incorporate `SRS v4 M5.1` Horner–Hankel `B_P` vs `2n-1` Toeplitz persymmetry distinction (`BUG-02`), rebase, verify Lean gate, merge.\n4. **PR `#13320` (Lean complete — Shaped $q$-Tetrahedra, $q$-SC & Non-Abelian Stokes):**\n   - Branch: `claude/shaped-qtetrahedra-sc-nonabelian-stokes-20261209` (`0e8bdb7d21ab`, worktree `ws4-mathlib-infra`).\n   - Scope: Stage-`T1/T2` `QOU/BraidsAndKnots/ShapedTetrahedraScAndNonAbelianStokes.lean` (`597` lines).\n   - Remaining: Wire expository `.ts/.md` blocks in `braids-and-knots` (and optionally extend with `SRS v4 M1–M3`: division-free `u_0(2-r)` Newton–Hensel smoothness, $\\Delta^4$ crossed-module 2-Bianchi, and `U_4Tuple R`), rebase, merge.\n5. **PR `#13322` (Lean complete — Bring's Surface Hurwitz Dart-Walk & Chevalley–Weil $A_5$):**\n   - Branch: `claude/brings-hurwitz-embedding-and-chevalley-weil-a5-20261209` (`5fda37532da7`, worktree `ws12-pr9180`).\n   - Scope: `QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean` (`qou-pzsi`, `qou-w8es` — Wootton–Broughton–Paulhus finite group-character proof of $H^1(M_0) = 2W$ and voltage-dart embedding).\n   - Remaining: Add `brings-surface` `.ts/.md` blocks + CrossRef bib entries, rebase, merge.\n6. **PRs `#13323` & `#13324` (Strangler Stability Milestones):**\n   - `#13323` (`claude/strangler-result-completeness-structural-batch1-20261209`, `344c7abb9076`, `ws1-precision`): `result-completeness` + `qou-165j` (`UnitModulusEigenvalue.lean`).\n   - `#13324` (`claude/strangler-exact-forms-saddle-and-lean-float-20261209`, `9e1b23005a31`, `ws16-stalled-prs`): `32` Lean files refactored for `qou-sdx0` (`saddle-exactness`) and `qou-sdx11` (Lean `Float -> 0`); run baseline `--update` scripts and single-pass Lean check.\n\n---\n\n## 3. Prioritized Next-Wave Queue: Predictive Accuracy, Derivation Gaps & Salvaged Specs\n\n### Priority A — Predictive Accuracy & Conditional-to-Derived Gap Closures\n1. **Sub-`5–8%` Composite Nuclear $Q_{\\beta^-}$ Isobaric Perturbation (`qou-w7a5`, clean branch ready in `ws17-oa-exp-tangent`):**\n   - Formulate $\\Delta B_{\\mathrm{isobar}}$ directly as a pre-Archimedean shared-$A$-core isobaric difference operator ($\\Delta Z = +1, \\Delta N = -1$, canceling bulk/smooth core terms identically before evaluation), add unit-exact Cottingham free-neutron anchor $Q_n(q_0) = 0.78237\\;\\mathrm{MeV}$ (`+0.0046%` vs legacy `0.836 MeV`), Wigner $\\mathrm{SU}(4)$ $T = |N - Z|/2$ kink (`|N-Z|+4`), Lipkin–Nogami pairing stabilization across deformed $N=98,104,152$ subshells, and zero-fit categorical Hartree–Thomas–Fermi–Scott atomic electron-shell rearrangement $\\Delta B_e(Z)$ (`~15–20 keV` at high $Z$, `CAL-1` $m_e$ + derived $\\alpha_{\\mathrm{EM}}(q_0)$, zero new parameters).\n2. **Trans-Lead $N=126$ (${}^{210,212}\\mathrm{Po}$) Valence Quartet Pocket & Discrete 4-Nucleon $Q_\\alpha$:**\n   - Add seniority-0 valence $\\alpha$-clustering / $K_4$ quartet pocket above ${}^{208}\\mathrm{Pb}$ ($1h_{9/2}^2 \\otimes 2g_{9/2}^2$) to close the remaining `-231 keV` (`-2.58%`) ${}^{212}\\mathrm{Po}$ $Q_\\alpha$ residual and pull canonical 6-emitter derived-$Q_\\alpha$ WKB median below `< 0.5 dex`.\n3. **Discharge `[Conditional] -> [Derived]` Bridges in Lean (`Stage T1–T2`):**\n   - `conj:alpha-em-two-loop-bloch-schwinger` (`-0.024 ppb` Form C $\\alpha_{\\mathrm{EM}}^{-1}$): couple the $U_4(R)$ / weight-3 Bloch $\\Delta_{B_3}(q_0) = \\zeta(3) - \\mathrm{Li}_3(q_0^{-2})$ lift (from Lichtenbaum–Schlessinger nilpotent jet tower + `SRS v4 M1/M3/M4`) to discharge the two-loop measure gap.\n   - `StrongChargeSymmetryK3` ($K_3$ equilateral graph automorphism invariant under $p \\leftrightarrow n$), 4-loop QCD + NLO $\\chi\\mathrm{PT}$ $m_s(2\\;\\mathrm{GeV})$ running, and 3-eigenvalue Weinberg-operator RG.\n\n### Priority B — Salvaged Pre-Archimedean Extensions (`SRS v4 M1–M9`, `/tmp/colors.md`) & Organic Chemistry Toolbox (`/tmp/chem.md`, `OC-1..OC-6`)\n- **High-Value Stage-`T1..T4` Lean Modules (Approved with Zone-Boundary Guards):**\n  - `M1–M3` (`ClearedThurstonSmoothness`, `CrossedModule2Bianchi`, `UnipotentStokesTuple`): division-free `u_0(2 - r)` square-zero Newton–Hensel smoothness (`T^1 = T^2 = 0` without `1/2`, $\\mathbb{F}_4$ witness), 5-tetrahedron $\\Delta^4$ 2-Bianchi (`ff012..ff234` explicit fake-flatness fields), and matrix-free 6-scalar `U_4Tuple R` (`⁅E12 x, ⁅E23 y, E34 z⁆⁆ = E14 (x*y*z)`).\n  - `M4` (`KontsevichCathelineauJets`): `DualNumber R` Thurston tangent lift (Stage `T2`) + `(hp2 : p ≠ 2)` Wilson-cleared Kontsevich 1.5-logarithm 4-term cocycle (**must live in `QOU/Core/` Stage `T4`**, not `QOU/Algebra/`, because `[Field F]` is forbidden in `T0–T3` by `pre-transcription-audit.py`!).\n  - `M5–M6.1` & `M9.1–M9.3` (`PersymmetricSylvesterQuotient`, `DiscreteTRKAndParitySelection`, `TetrahedralFoldingFormalGroup`): Horner–Hankel Frobenius self-duality `B_P` (all monic `P`, fixing `BUG-02` counterexample `z^3 + cz^2 + cz + 1`; **place `Ideal.Quotient`/`LinearMap` modules in Stage `T3`**), `[CommRing R]` Laporte selection `(1 + ε_0 ε_k) * c_k = 0` + TRK `μ_0`/`μ_1` sum rules, 4-scalar `SL_2PolyTuple R` (`0 Matrix`), cleared hyperbolic formal group Cayley isomorphism, and subtraction-free `q`-Chebyshev Cassini identity `U(N+2)X * U N X - U(N+1)X^2 = -1` (zero fitted Kuhn $V_0$).\n  - `OC-1..OC-5` (`QOU/Chemistry/`): 14-word Lee GS `TL_4` algebra via `Module.End R (LinkState4 -> R)` (`< 12k` heartbeats, `0 Matrix`), cleared Jones–Wenzl `F_2`/`F_3`, Gram `sp^3/sp^2/sp` balance `k*(L + (k-1)*c) = 0`, `GB-L1` `O(1)` Markov alkyl subtree folding (`tr(W_core ⋈ T_alkyl)`) restricted strictly to `b = 1` single-bond cut-edges (`OC-BUG-06`), pre-Archimedean isodesmic `1s^2` core cancellation (`OC-BUG-01`), edge-based staggered gauche count `g_min(k_u, k_v)` (`neopentane > isopentane > n-pentane`), exact $\\mathbb{Z}^3$ chair cyclohexane zero-strain witness, Jordan–Wigner `(-1)^{N-1}` Hückel `4m+2` vs `4m` parity (`OC-BUG-10`), and `P_bisect` Woodward–Hoffmann `[4+2]` vs `[2+2]` parity (`by omega`).\n- **Mandatory Anti-Fit & Repo-Layout Guards on `M6.2–M8` & `OC-6`:**\n  1. **Zero hidden scale fitting (`🟥 NO FITTING, EXCEPT CAL-1/2/3`):** Neither `κ_geom` (`SRS v4 M6.2`) nor `J_rad(Z_A, Z_B; q_0)` / `E_σ` / `t_π` (`OC-1..OC-6`) may introduce empirical bond-energy literals or per-family fitted scale multipliers. All eV / `kJ/mol` predictions must descend strictly from `E_h(q_0) = m_e c^2 \\alpha_{\\mathrm{EM}}(q_0)^2` and Ch. 16/18/19 sub-Hopf radial integrals, preregistered with `selected = none` where multiple zero-fit candidate arms exist.\n  2. **Preregistered 85/95-dps Python Witness First (`computations/chemistry/`), Repo Layout Respected:** Land and benchmark `computations/chemistry/organic_toolbox_95dps.py` + `polyene_gas_phase_color_probe.py` against NIST gas-phase tracks `B1–B8` (`H_2`, `C_2H_6/C_2H_4/C_2H_2`, `C_4/C_5` isodesmic branching, `C_3/C_4/C_6` ring strain, `N=1..11` gas-phase polyenes, `C=O` / amide barrier) **before** building any `folio-visualizer` UI (`M8`, which belongs in `folio/visualizer/`, not a nonexistent top-level `ts/visualizer/` directory).\n\n---\n\n## 4. Paper Detangling, 5-Step / `T0..T5` Narrative Reorganization & Unwired-Lean Audit\n\n- **Measured State (`8b27130bdf72`, 2026-12-09):**\n  - `mass-theory` (`Ch. 12`) has grown to **`1,074` blocks** (`266` thm/prop, `296` remarks, `113` conjectures); `quantum-observable-universes` (`Ch. 2`) has `391` blocks (`115` remarks); `predicted-spectra` (`333`), `observations` (`321`), and `nuclear-interactions` (`309`) carry overlapping post-wall comparison notes while `gravity-spacetime` (`13` blocks) and `organic-chemistry` (`29` blocks, `0` thms) remain thin scaffolds.\n  - Across `6,565` `QOU/*.lean` library modules (`5,027` touched in the last 10 days), `405` carry direct `.ts` `lean.ref` pointers and `6,160` (`4,759` recent) lack a direct `.ts` `lean.ref` (a mix of internal strangler helper splits and substantive un-exposited theorems).\n- **Skills to Execute Upon Owner Selection:** `detangler-integration-watcher.md`, `content-graph.md`, `chapter-complexity-review.md`, `remark-audit.md` (`Spine -> Задачи -> Compléments`), `fsh-guts-recycle-bin.md` (retire construction-history notes per owner 2026-12-07 ruling), and `exposition-swarm-drain.md` (Milnor `H1–H8`, strict `DO-NOT-TOUCH-DERIVATIONS`).\n\n## 5. Salvaged Local-$q(x)$ / Gabriel's-Horn Hyperbolic Cusp & JWST Little Red Dots (`qou-lr2s` Bridge)\n\n- Pairs directly with existing open bean **`qou-lr2s`** (*Supra-Planck causal-cone rebound cores and JWST Little Red Dots*, `folio/speculative-open-problems/`) and `tilting-module-rigidity-context` (`predicted-spectra`).\n- **Valid Stage-`T2` / `T5` Salvage:**\n  1. Exact `DualNumber R` logarithmic sensitivity operator $\\kappa_O(q) := \\frac{d \\ln O(q)}{d \\ln q}$ comparing single-strand Rydberg scaling $E_{\\mathrm{Ryd}}(q) \\propto m_e \\alpha_{\\mathrm{EM}}(q)^2$ against multi-strand Hecke skein dispersion $\\frac{d\\ln(q - q^{-1})}{d\\ln q} = \\frac{q + q^{-1}}{q - q^{-1}} \\approx 9.6188$ at $q_0$ (a $9.62\\times$ differential multiplet amplification!).\n  2. `M9.2` cleared hyperbolic formal-group redshift composition $F_{\\mathrm{hyp}}(X_1, X_2) = (X_1 + X_2)/(1 + X_1 X_2)$ along a `ThurstonShape` hyperbolic pseudosphere / Gabriel's-horn cusp ($ds^2 = d\\rho^2 + e^{-2\\rho}d\\theta^2$: finite 3D volume / Markov mass budget, infinite throat optical depth), yielding non-Gaussian $q$-exponential Balmer wings and waveguide cutoff above the $n=2$ (`364.6 nm`) Balmer cliff without hot dust (`matthee2024`, `greene2024`).\n- **Strict Guards:** Keep `CAL-1` ($m_e$) as the local observer ruler (never vary dimensionful $m_e(q)$ independently of dimensionless ratios $m_p/m_e(q)$ and $\\alpha_{\\mathrm{EM}}(q)$!), respect fine-structure $|\\Delta\\alpha/\\alpha| \\lesssim 10^{-5}\\text{–}10^{-6}$ bounds in narrow outer-rim `[O III]` lines (restricting steep $\\delta q$ strictly to the optically thick inner cusp throat $r \\ll 1\\;\\mathrm{pc}$, *not* cosmic-wide ambient gas that would falsify quasar absorption doublets!), and house the astrophysical LRD model in `qou-lr2s` (`folio/speculative-open-problems/` or `observations` `[Conditional]`, `0` fitted parameters).\n\n- **Owner-Approved Stability Detangle & Exposition Epic (`qou-aajn`, parent `qou-5vkl`):**\n  - `Created qou-r8nu qou-r8nu--q1-rec-5-step-arc-archimedean-wall-chapter-split-d.md`\n  - `Created qou-trt3 qou-trt3--q2-rec-1-triage-wire-2008-unreached-qoulean-module.md`\n  - `Created qou-ylm8 qou-ylm8--q2-rec-2-retire-construction-history-lab-log-remar.md`\n  - `Created qou-6dtd qou-6dtd--q2-rec-3-draft-lecturer-cadence-story-leads-for-14.md`"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-2pls/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-2pls</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>2026-12-09 Swarm Quota Handover: Publishing, Wave-7B Accuracy Closures, Draft PRs #13318-#13324, Paper Detangle, &amp; Chemistry Toolbox</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-12-09T16:38:56Z">2026-12-09 16:38 UTC</time></span>
+      <span>Updated <time datetime="2026-12-09T16:44:55Z">2026-12-09 16:44 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2pls--2026-12-09-swarm-quota-handover-publishing-wave-7b.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2pls--2026-12-09-swarm-quota-handover-publishing-wave-7b.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-2pls</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-12-09T16:38:56Z">2026-12-09 16:38 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-09T16:44:55Z">2026-12-09 16:44 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Context &#x26; Quota Pause (2026-12-09)</h2>
+<p>Weekly quota reached the <code>&#x3C;= 5%</code> reserve threshold after landing <strong>80 merged PRs</strong> across Waves 1–7 and the Paper PDF LaTeX hotfix onto <code>origin/main</code>. All subagents and background cron timers were cleanly terminated (<code>0</code> lost work), and all 7 in-flight worktree branches were committed, pushed to <code>origin</code>, and opened as Draft PRs (<a href="https://github.com/litlfred/qou/issues/13318"><code>#13318</code></a>–<a href="https://github.com/litlfred/qou/issues/13324"><code>#13324</code></a>).</p>
+<hr>
+<h2>1. Publishing &#x26; Corpus State at Handover (<code>origin/main</code>)</h2>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/ACCURACY.md"><code>ACCURACY.md</code></a> &#x26; <code>folio/quantum-observable-universe/introduction/accuracy-dashboard.{md,ts}</code>:</strong> Refreshed and audited across <code>82</code> upstream witnesses (<code>0</code> hygiene leaks) in <a href="https://github.com/litlfred/qou/issues/13316"><code>#13316</code></a> (<a href="https://github.com/litlfred/qou/commit/337cb591c052"><code>337cb591c052</code></a>), including <code>[Derived]</code> promotion of Type-B boundary-pole muon mass (<code>-1.0250 ppb</code>, <code>0.047σ</code>) and the 27-term Standard Model Lagrangian + 26-parameter derivation ledger (<code>intro-sm-26-parameters.{md,ts}</code>, <code>sm-params-intro.{md,ts}</code>).
+<ul>
+<li><em>5-minute follow-up once <code>qou-w7a5</code> lands:</em> Wire the new <a href="https://github.com/litlfred/qou/issues/13312"><code>#13312</code></a> (<code>nilsson-deformed-shell-and-oddodd-pairing.witness.json</code>) keys (<code>11.15%</code> <code>1,009</code>-transition $Q_{\beta^-}$ median and <code>${}^{210}\mathrm{Po}$ </code>+3.413 dex<code>derived-$Q_\alpha$ cliff closure) directly into</code>scripts/generate-accuracy-scorecard.py<code>so top-level</code>ACCURACY.md<code> displays the post-</code><a href="https://github.com/litlfred/qou/issues/13312">#13312</a>` nuclear figures alongside the older 3D simplicial rows.</li>
+</ul>
+</li>
+<li><strong><code>Paper PDF</code> (<code>paper-pdf.yml</code>) &#x26; <code>Site publish</code> (<code>site-publish.yml</code>):</strong>
+<ul>
+<li>Root cause of <code>48305996029</code> / <code>48328336081</code> (<code>errors=80</code>) diagnosed and fixed on <code>origin/main</code>: <code>w6s6_s1_dm31_ev2</code> and <code>w6s6_s1_dm21_ev2</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/values/registry.ts"><code>folio/values/registry.ts</code></a> had <code>units: "eV^2"</code>, causing <code>render-value.ts</code> to emit <code>\text{eV^2}</code> (<code>4</code> occurrences $\times$ <code>4</code> <code>\mathchoice</code> branches $\times$ <code>5</code> error lines = <code>80</code> <code>Missing $ inserted</code> errors), plus <code>[`|Err|`]</code> unparsed table header pipe in <code>fujita-miyazawa-3n-bbn-qvalues-comparison.md</code> and pandoc <code>[@...]</code> citations in 5 Wave-7 blocks. Both <code>paper-pdf.yml</code> and <code>site-publish.yml</code> re-dispatched on <code>origin/main</code>.</li>
+</ul>
+</li>
+</ul>
+<h3>Key Wave 6–7 Milestones Landed on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/issues/13305"><code>#13305</code></a>–<a href="https://github.com/litlfred/qou/issues/13317"><code>#13317</code></a> + PDF hotfix)</h3>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13305"><code>#13305</code></a> / <a href="https://github.com/litlfred/qou/issues/13309"><code>#13309</code></a> (<a href="../qou-w6s5/"><code>qou-w6s5</code></a>, <code>qou-w7a3</code>):</strong> Stage-<code>T2</code> heavy-quark Pendleton–Ross / Georgi–Jarlskog identities (<code>m_t = 172.514 GeV</code> <code>-0.033%</code>, <code>m_c = 1.2757 GeV</code> <code>+0.21%</code>, <code>m_b = 4.097 GeV</code> <code>-2.07%</code>), 1-loop dim-5 Weinberg-operator RG, chiral Kaplan–Manohar $m_u/m_d = 0.4779$ (<code>+0.070σ</code>), Bring-$\mathbb{Z}<em>5$ CKM $\alpha = 83.85^\circ\text{–}84.60^\circ$ (<code>-0.13σ</code>), $\bar\theta</em>{\mathrm{tree}} = 0$.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13306"><code>#13306</code></a> (<a href="../qou-w6s6/"><code>qou-w6s6</code></a>):</strong> Stage-<code>T2</code> <code>BringA4SeesawPMNS.lean</code> — Weinberg-locked Type-I seesaw ($\Delta m_{31}^2 = 2.554 \times 10^{-3};\mathrm{eV}^2$ <code>+1.61%</code>, $\Delta m_{21}^2/\Delta m_{31}^2 = 16 h_0^4 = 0.03056$, $\sum m_\nu = 0.0594;\mathrm{eV}$) &#x26; radical-free $6\times$-cleared Bring-$A_4$ + Georgi–Jarlskog PMNS ($\theta_{13} = 8.483^\circ$ <code>-0.36σ</code>).</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13307"><code>#13307</code></a> / <a href="https://github.com/litlfred/qou/issues/13312"><code>#13312</code></a> (<code>qou-w6n4</code>, <code>qou-w7a2</code>):</strong> Stage-<code>T2</code> Davies–Nix $1/r$ Coulomb + $\kappa_{SS}(q_0) = \tfrac{9}{4}q_0^{-1}$ droplet stiffening (<code>159.4% -> 14.3%</code> heavy-$A$ slope; <code>1,051</code>-emitter $Q_\alpha$ median <code>13.68%</code>) + <code>NilssonDeformedShellAndOddOddPairing.lean</code> (<code>1,009</code>-transition composite $Q_{\beta^-}$ median <code>24.43% -> 10.84%–11.32%</code>, <code>1,004/1,009</code> exothermic, odd-odd <code>29.48% -> 9.73%</code>; ${}^{210}\mathrm{Po}$ $N=126$ cliff <code>+21.07 -> +3.413 dex</code>; ${}^{238}\mathrm{U}$ <code>+0.0029%</code> / <code>+0.0158 dex</code>).</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13308"><code>#13308</code></a> (<code>qou-w7a1</code>):</strong> Stage-<code>T2</code> <code>FujitaMiyazawaThreeBodyAndBbnQValues.lean</code> (${}^4\mathrm{He}$ <code>-4.355% -> +0.0733%</code>, 12 primordial BBN $Q$-values <code>34.3% -> 1.071%</code> median, <code>d+d</code> mirror split <code>+33.84% -> -0.7833%</code>).</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/13310"><code>#13310</code></a>–<a href="https://github.com/litlfred/qou/issues/13311"><code>#13311</code></a>, <a href="https://github.com/litlfred/qou/issues/13313"><code>#13313</code></a>–<a href="https://github.com/litlfred/qou/issues/13315"><code>#13315</code></a>, <a href="https://github.com/litlfred/qou/issues/13317"><code>#13317</code></a>:</strong> Stage-<code>T2</code> <code>FibreRankTwoAndE0Closure.lean</code> (<code>qou-ihvf + qou-b7w0</code>), <code>NonKoszulLengthFiltrationStabilization.lean</code> (<a href="../qou-533j/"><code>qou-533j</code></a>), <code>NamedChoiceWave2Closures.lean</code> (<a href="../qou-nt00/"><code>qou-nt00</code></a>, counted Named Choices <code>19 -> 11</code>), <code>FeynmanHistoryVsSpectralCollapse.lean</code> + 9-classical/7-new <em>For mathematicians</em> highlights (<a href="https://github.com/litlfred/qou/issues/13317"><code>#13317</code></a>), and strangler baseline drains (<code>local-classical</code> <code>-37</code>, <code>coev-routing</code> <code>-11</code>, <code>pre-transcription</code> <code>-27</code>, <code>base-ring</code> <code>-26</code>, <code>transcendental-per-theorem</code> <code>-54</code>).</li>
+</ul>
+<hr>
+<h2>2. Checkpointed Draft PRs Ready to Finish &#x26; Merge First (<a href="https://github.com/litlfred/qou/issues/13318"><code>#13318</code></a>–<a href="https://github.com/litlfred/qou/issues/13324"><code>#13324</code></a>)</h2>
+<p>Resume in order of highest immediate impact / completion percentage:</p>
+<ol>
+<li><strong>PR <a href="https://github.com/litlfred/qou/issues/13318"><code>#13318</code></a> (~98% complete — Notation &#x26; Categorical Bra-Ket):</strong>
+<ul>
+<li>Branch: <code>claude/categorical-bra-ket-definition-and-notation-20261209</code> (<a href="https://github.com/litlfred/qou/commit/4f1537f8fd4b"><code>4f1537f8fd4b</code></a>, worktree <code>ws15-p3-p5-p6</code>).</li>
+<li>Scope: Stage-<code>T1</code> <code>QOU/Foundations/CategoricalBraKet.lean</code>, <code>glossary-categorical-bra-ket</code>, <code>categorical-bra-ket-complements</code>, asymmetric math-default / physics-exception directive in <code>notation-collisions.md</code>, and <code>intro-physics-notation-translation</code> in §0.4 <em>For physicists</em>.</li>
+<li>Remaining: Rebase onto <code>origin/main</code>, run single-module Lean + <code>check-references-bib.ts</code> + pre-merge gate, mark ready, merge.</li>
+</ul>
+</li>
+<li><strong>PR <a href="https://github.com/litlfred/qou/issues/13321"><code>#13321</code></a> (~90% complete — Predictive Nuclear/Chemistry Accuracy Closure):</strong>
+<ul>
+<li>Branch: <code>claude/wave7-triton-axial-mec-and-zerofit-h2o-lvap-20261209</code> (<a href="https://github.com/litlfred/qou/commit/c718bd54ce4a"><code>c718bd54ce4a</code></a>, worktree <code>ws5-nov19-rebase</code>).</li>
+<li>Scope: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/TritonAxialMecAndRow2BondEnergy.lean"><code>QOU/Nuclear/TritonAxialMecAndRow2BondEnergy.lean</code></a> + 85-dps witness <code>triton-axial-mec-and-zerofit-h2o-lvap.witness.json</code> + 6 CrossRef bib entries (closes triton $\beta$-decay $t_{1/2}({}^3\mathrm{H})$ two-body axial MEC gap and zero-fit $\mathrm{H_2O}$ latent heat $L_{\mathrm{vap}}$).</li>
+<li>Remaining: Add <code>.ts/.md</code> folio comparison blocks, run <code>check-references-bib.ts --write</code> (ensuring <code>ORDER</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/schema/references.ts"><code>folio/schema/references.ts</code></a> includes the 6 new <code>.json</code> stems!), rebase, merge.</li>
+</ul>
+</li>
+<li><strong>PR <a href="https://github.com/litlfred/qou/issues/13319"><code>#13319</code></a> (~95% complete — Spectral Duality, Cima–Clark Resolvent &#x26; Exact Saddles):</strong>
+<ul>
+<li>Branch: <code>claude/spectral-duality-clark-resolvent-and-exact-saddles-20261209</code> (<a href="https://github.com/litlfred/qou/commit/d27a11793b36"><code>d27a11793b36</code></a>, worktree <code>ws2-bridge-hecke</code>).</li>
+<li>Scope: Stage-<code>T2</code> <code>QOU/Foundations/SpectralDualityAndClarkResolvent.lean</code> + Ch. 3 <code>spectral-duality-clark-limit-diagram</code> (<a href="../qou-0pkv/"><code>qou-0pkv</code></a>, <a href="../qou-sdx0/"><code>qou-sdx0</code></a>).</li>
+<li>Remaining: Incorporate <code>SRS v4 M5.1</code> Horner–Hankel <code>B_P</code> vs <code>2n-1</code> Toeplitz persymmetry distinction (<code>BUG-02</code>), rebase, verify Lean gate, merge.</li>
+</ul>
+</li>
+<li><strong>PR <a href="https://github.com/litlfred/qou/issues/13320"><code>#13320</code></a> (Lean complete — Shaped $q$-Tetrahedra, $q$-SC &#x26; Non-Abelian Stokes):</strong>
+<ul>
+<li>Branch: <code>claude/shaped-qtetrahedra-sc-nonabelian-stokes-20261209</code> (<a href="https://github.com/litlfred/qou/commit/0e8bdb7d21ab"><code>0e8bdb7d21ab</code></a>, worktree <code>ws4-mathlib-infra</code>).</li>
+<li>Scope: Stage-<code>T1/T2</code> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ShapedTetrahedraScAndNonAbelianStokes.lean"><code>QOU/BraidsAndKnots/ShapedTetrahedraScAndNonAbelianStokes.lean</code></a> (<code>597</code> lines).</li>
+<li>Remaining: Wire expository <code>.ts/.md</code> blocks in <code>braids-and-knots</code> (and optionally extend with <code>SRS v4 M1–M3</code>: division-free <code>u_0(2-r)</code> Newton–Hensel smoothness, $\Delta^4$ crossed-module 2-Bianchi, and <code>U_4Tuple R</code>), rebase, merge.</li>
+</ul>
+</li>
+<li><strong>PR <a href="https://github.com/litlfred/qou/issues/13322"><code>#13322</code></a> (Lean complete — Bring's Surface Hurwitz Dart-Walk &#x26; Chevalley–Weil $A_5$):</strong>
+<ul>
+<li>Branch: <code>claude/brings-hurwitz-embedding-and-chevalley-weil-a5-20261209</code> (<a href="https://github.com/litlfred/qou/commit/5fda37532da7"><code>5fda37532da7</code></a>, worktree <code>ws12-pr9180</code>).</li>
+<li>Scope: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean"><code>QOU/BringsSurface/HurwitzDartWalkAndChevalleyWeilA5.lean</code></a> (<a href="../qou-pzsi/"><code>qou-pzsi</code></a>, <a href="../qou-w8es/"><code>qou-w8es</code></a> — Wootton–Broughton–Paulhus finite group-character proof of $H^1(M_0) = 2W$ and voltage-dart embedding).</li>
+<li>Remaining: Add <code>brings-surface</code> <code>.ts/.md</code> blocks + CrossRef bib entries, rebase, merge.</li>
+</ul>
+</li>
+<li><strong>PRs <a href="https://github.com/litlfred/qou/issues/13323"><code>#13323</code></a> &#x26; <a href="https://github.com/litlfred/qou/issues/13324"><code>#13324</code></a> (Strangler Stability Milestones):</strong>
+<ul>
+<li><a href="https://github.com/litlfred/qou/issues/13323"><code>#13323</code></a> (<code>claude/strangler-result-completeness-structural-batch1-20261209</code>, <a href="https://github.com/litlfred/qou/commit/344c7abb9076"><code>344c7abb9076</code></a>, <code>ws1-precision</code>): <code>result-completeness</code> + <a href="../qou-165j/"><code>qou-165j</code></a> (<code>UnitModulusEigenvalue.lean</code>).</li>
+<li><a href="https://github.com/litlfred/qou/issues/13324"><code>#13324</code></a> (<code>claude/strangler-exact-forms-saddle-and-lean-float-20261209</code>, <a href="https://github.com/litlfred/qou/commit/9e1b23005a31"><code>9e1b23005a31</code></a>, <code>ws16-stalled-prs</code>): <code>32</code> Lean files refactored for <a href="../qou-sdx0/"><code>qou-sdx0</code></a> (<code>saddle-exactness</code>) and <a href="../qou-sdx11/"><code>qou-sdx11</code></a> (Lean <code>Float -> 0</code>); run baseline <code>--update</code> scripts and single-pass Lean check.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>3. Prioritized Next-Wave Queue: Predictive Accuracy, Derivation Gaps &#x26; Salvaged Specs</h2>
+<h3>Priority A — Predictive Accuracy &#x26; Conditional-to-Derived Gap Closures</h3>
+<ol>
+<li><strong>Sub-<code>5–8%</code> Composite Nuclear $Q_{\beta^-}$ Isobaric Perturbation (<code>qou-w7a5</code>, clean branch ready in <code>ws17-oa-exp-tangent</code>):</strong>
+<ul>
+<li>Formulate $\Delta B_{\mathrm{isobar}}$ directly as a pre-Archimedean shared-$A$-core isobaric difference operator ($\Delta Z = +1, \Delta N = -1$, canceling bulk/smooth core terms identically before evaluation), add unit-exact Cottingham free-neutron anchor $Q_n(q_0) = 0.78237;\mathrm{MeV}$ (<code>+0.0046%</code> vs legacy <code>0.836 MeV</code>), Wigner $\mathrm{SU}(4)$ $T = |N - Z|/2$ kink (<code>|N-Z|+4</code>), Lipkin–Nogami pairing stabilization across deformed $N=98,104,152$ subshells, and zero-fit categorical Hartree–Thomas–Fermi–Scott atomic electron-shell rearrangement $\Delta B_e(Z)$ (<code>~15–20 keV</code> at high $Z$, <code>CAL-1</code> $m_e$ + derived $\alpha_{\mathrm{EM}}(q_0)$, zero new parameters).</li>
+</ul>
+</li>
+<li><strong>Trans-Lead $N=126$ (${}^{210,212}\mathrm{Po}$) Valence Quartet Pocket &#x26; Discrete 4-Nucleon $Q_\alpha$:</strong>
+<ul>
+<li>Add seniority-0 valence $\alpha$-clustering / $K_4$ quartet pocket above ${}^{208}\mathrm{Pb}$ ($1h_{9/2}^2 \otimes 2g_{9/2}^2$) to close the remaining <code>-231 keV</code> (<code>-2.58%</code>) ${}^{212}\mathrm{Po}$ $Q_\alpha$ residual and pull canonical 6-emitter derived-$Q_\alpha$ WKB median below <code>&#x3C; 0.5 dex</code>.</li>
+</ul>
+</li>
+<li><strong>Discharge <code>[Conditional] -> [Derived]</code> Bridges in Lean (<code>Stage T1–T2</code>):</strong>
+<ul>
+<li><code>conj:alpha-em-two-loop-bloch-schwinger</code> (<code>-0.024 ppb</code> Form C $\alpha_{\mathrm{EM}}^{-1}$): couple the $U_4(R)$ / weight-3 Bloch $\Delta_{B_3}(q_0) = \zeta(3) - \mathrm{Li}_3(q_0^{-2})$ lift (from Lichtenbaum–Schlessinger nilpotent jet tower + <code>SRS v4 M1/M3/M4</code>) to discharge the two-loop measure gap.</li>
+<li><code>StrongChargeSymmetryK3</code> ($K_3$ equilateral graph automorphism invariant under $p \leftrightarrow n$), 4-loop QCD + NLO $\chi\mathrm{PT}$ $m_s(2;\mathrm{GeV})$ running, and 3-eigenvalue Weinberg-operator RG.</li>
+</ul>
+</li>
+</ol>
+<h3>Priority B — Salvaged Pre-Archimedean Extensions (<code>SRS v4 M1–M9</code>, <code>/tmp/colors.md</code>) &#x26; Organic Chemistry Toolbox (<code>/tmp/chem.md</code>, <code>OC-1..OC-6</code>)</h3>
+<ul>
+<li><strong>High-Value Stage-<code>T1..T4</code> Lean Modules (Approved with Zone-Boundary Guards):</strong>
+<ul>
+<li><code>M1–M3</code> (<code>ClearedThurstonSmoothness</code>, <code>CrossedModule2Bianchi</code>, <code>UnipotentStokesTuple</code>): division-free <code>u_0(2 - r)</code> square-zero Newton–Hensel smoothness (<code>T^1 = T^2 = 0</code> without <code>1/2</code>, $\mathbb{F}_4$ witness), 5-tetrahedron $\Delta^4$ 2-Bianchi (<code>ff012..ff234</code> explicit fake-flatness fields), and matrix-free 6-scalar <code>U_4Tuple R</code> (<code>⁅E12 x, ⁅E23 y, E34 z⁆⁆ = E14 (x*y*z)</code>).</li>
+<li><code>M4</code> (<code>KontsevichCathelineauJets</code>): <code>DualNumber R</code> Thurston tangent lift (Stage <code>T2</code>) + <code>(hp2 : p ≠ 2)</code> Wilson-cleared Kontsevich 1.5-logarithm 4-term cocycle (<strong>must live in <code>QOU/Core/</code> Stage <code>T4</code></strong>, not <code>QOU/Algebra/</code>, because <code>[Field F]</code> is forbidden in <code>T0–T3</code> by <code>pre-transcription-audit.py</code>!).</li>
+<li><code>M5–M6.1</code> &#x26; <code>M9.1–M9.3</code> (<code>PersymmetricSylvesterQuotient</code>, <code>DiscreteTRKAndParitySelection</code>, <code>TetrahedralFoldingFormalGroup</code>): Horner–Hankel Frobenius self-duality <code>B_P</code> (all monic <code>P</code>, fixing <code>BUG-02</code> counterexample <code>z^3 + cz^2 + cz + 1</code>; <strong>place <code>Ideal.Quotient</code>/<code>LinearMap</code> modules in Stage <code>T3</code></strong>), <code>[CommRing R]</code> Laporte selection <code>(1 + ε_0 ε_k) * c_k = 0</code> + TRK <code>μ_0</code>/<code>μ_1</code> sum rules, 4-scalar <code>SL_2PolyTuple R</code> (<code>0 Matrix</code>), cleared hyperbolic formal group Cayley isomorphism, and subtraction-free <code>q</code>-Chebyshev Cassini identity <code>U(N+2)X * U N X - U(N+1)X^2 = -1</code> (zero fitted Kuhn $V_0$).</li>
+<li><code>OC-1..OC-5</code> (<code>QOU/Chemistry/</code>): 14-word Lee GS <code>TL_4</code> algebra via <code>Module.End R (LinkState4 -> R)</code> (<code>&#x3C; 12k</code> heartbeats, <code>0 Matrix</code>), cleared Jones–Wenzl <code>F_2</code>/<code>F_3</code>, Gram <code>sp^3/sp^2/sp</code> balance <code>k*(L + (k-1)*c) = 0</code>, <code>GB-L1</code> <code>O(1)</code> Markov alkyl subtree folding (<code>tr(W_core ⋈ T_alkyl)</code>) restricted strictly to <code>b = 1</code> single-bond cut-edges (<code>OC-BUG-06</code>), pre-Archimedean isodesmic <code>1s^2</code> core cancellation (<code>OC-BUG-01</code>), edge-based staggered gauche count <code>g_min(k_u, k_v)</code> (<code>neopentane > isopentane > n-pentane</code>), exact $\mathbb{Z}^3$ chair cyclohexane zero-strain witness, Jordan–Wigner <code>(-1)^{N-1}</code> Hückel <code>4m+2</code> vs <code>4m</code> parity (<code>OC-BUG-10</code>), and <code>P_bisect</code> Woodward–Hoffmann <code>[4+2]</code> vs <code>[2+2]</code> parity (<code>by omega</code>).</li>
+</ul>
+</li>
+<li><strong>Mandatory Anti-Fit &#x26; Repo-Layout Guards on <code>M6.2–M8</code> &#x26; <code>OC-6</code>:</strong>
+<ol>
+<li><strong>Zero hidden scale fitting (<code>🟥 NO FITTING, EXCEPT CAL-1/2/3</code>):</strong> Neither <code>κ_geom</code> (<code>SRS v4 M6.2</code>) nor <code>J_rad(Z_A, Z_B; q_0)</code> / <code>E_σ</code> / <code>t_π</code> (<code>OC-1..OC-6</code>) may introduce empirical bond-energy literals or per-family fitted scale multipliers. All eV / <code>kJ/mol</code> predictions must descend strictly from <code>E_h(q_0) = m_e c^2 \alpha_{\mathrm{EM}}(q_0)^2</code> and Ch. 16/18/19 sub-Hopf radial integrals, preregistered with <code>selected = none</code> where multiple zero-fit candidate arms exist.</li>
+<li><strong>Preregistered 85/95-dps Python Witness First (<a href="https://github.com/litlfred/qou/tree/HEAD/computations/chemistry"><code>computations/chemistry/</code></a>), Repo Layout Respected:</strong> Land and benchmark <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chemistry/organic_toolbox_95dps.py"><code>computations/chemistry/organic_toolbox_95dps.py</code></a> + <code>polyene_gas_phase_color_probe.py</code> against NIST gas-phase tracks <code>B1–B8</code> (<code>H_2</code>, <code>C_2H_6/C_2H_4/C_2H_2</code>, <code>C_4/C_5</code> isodesmic branching, <code>C_3/C_4/C_6</code> ring strain, <code>N=1..11</code> gas-phase polyenes, <code>C=O</code> / amide barrier) <strong>before</strong> building any <code>folio-visualizer</code> UI (<code>M8</code>, which belongs in <a href="https://github.com/litlfred/qou/tree/HEAD/folio/visualizer"><code>folio/visualizer/</code></a>, not a nonexistent top-level <code>ts/visualizer/</code> directory).</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2>4. Paper Detangling, 5-Step / <code>T0..T5</code> Narrative Reorganization &#x26; Unwired-Lean Audit</h2>
+<ul>
+<li><strong>Measured State (<a href="https://github.com/litlfred/qou/commit/8b27130bdf72"><code>8b27130bdf72</code></a>, 2026-12-09):</strong>
+<ul>
+<li><code>mass-theory</code> (<code>Ch. 12</code>) has grown to <strong><code>1,074</code> blocks</strong> (<code>266</code> thm/prop, <code>296</code> remarks, <code>113</code> conjectures); <code>quantum-observable-universes</code> (<code>Ch. 2</code>) has <code>391</code> blocks (<code>115</code> remarks); <code>predicted-spectra</code> (<code>333</code>), <code>observations</code> (<code>321</code>), and <code>nuclear-interactions</code> (<code>309</code>) carry overlapping post-wall comparison notes while <code>gravity-spacetime</code> (<code>13</code> blocks) and <code>organic-chemistry</code> (<code>29</code> blocks, <code>0</code> thms) remain thin scaffolds.</li>
+<li>Across <code>6,565</code> <code>QOU/*.lean</code> library modules (<code>5,027</code> touched in the last 10 days), <code>405</code> carry direct <code>.ts</code> <code>lean.ref</code> pointers and <code>6,160</code> (<code>4,759</code> recent) lack a direct <code>.ts</code> <code>lean.ref</code> (a mix of internal strangler helper splits and substantive un-exposited theorems).</li>
+</ul>
+</li>
+<li><strong>Skills to Execute Upon Owner Selection:</strong> <code>detangler-integration-watcher.md</code>, <code>content-graph.md</code>, <code>chapter-complexity-review.md</code>, <code>remark-audit.md</code> (<code>Spine -> Задачи -> Compléments</code>), <code>fsh-guts-recycle-bin.md</code> (retire construction-history notes per owner 2026-12-07 ruling), and <code>exposition-swarm-drain.md</code> (Milnor <code>H1–H8</code>, strict <code>DO-NOT-TOUCH-DERIVATIONS</code>).</li>
+</ul>
+<h2>5. Salvaged Local-$q(x)$ / Gabriel's-Horn Hyperbolic Cusp &#x26; JWST Little Red Dots (<a href="../qou-lr2s/"><code>qou-lr2s</code></a> Bridge)</h2>
+<ul>
+<li>
+<p>Pairs directly with existing open bean <strong><a href="../qou-lr2s/"><code>qou-lr2s</code></a></strong> (<em>Supra-Planck causal-cone rebound cores and JWST Little Red Dots</em>, <a href="https://github.com/litlfred/qou/tree/HEAD/folio/speculative-open-problems"><code>folio/speculative-open-problems/</code></a>) and <code>tilting-module-rigidity-context</code> (<code>predicted-spectra</code>).</p>
+</li>
+<li>
+<p><strong>Valid Stage-<code>T2</code> / <code>T5</code> Salvage:</strong></p>
+<ol>
+<li>Exact <code>DualNumber R</code> logarithmic sensitivity operator $\kappa_O(q) := \frac{d \ln O(q)}{d \ln q}$ comparing single-strand Rydberg scaling $E_{\mathrm{Ryd}}(q) \propto m_e \alpha_{\mathrm{EM}}(q)^2$ against multi-strand Hecke skein dispersion $\frac{d\ln(q - q^{-1})}{d\ln q} = \frac{q + q^{-1}}{q - q^{-1}} \approx 9.6188$ at $q_0$ (a $9.62\times$ differential multiplet amplification!).</li>
+<li><code>M9.2</code> cleared hyperbolic formal-group redshift composition $F_{\mathrm{hyp}}(X_1, X_2) = (X_1 + X_2)/(1 + X_1 X_2)$ along a <code>ThurstonShape</code> hyperbolic pseudosphere / Gabriel's-horn cusp ($ds^2 = d\rho^2 + e^{-2\rho}d\theta^2$: finite 3D volume / Markov mass budget, infinite throat optical depth), yielding non-Gaussian $q$-exponential Balmer wings and waveguide cutoff above the $n=2$ (<code>364.6 nm</code>) Balmer cliff without hot dust (<code>matthee2024</code>, <code>greene2024</code>).</li>
+</ol>
+</li>
+<li>
+<p><strong>Strict Guards:</strong> Keep <code>CAL-1</code> ($m_e$) as the local observer ruler (never vary dimensionful $m_e(q)$ independently of dimensionless ratios $m_p/m_e(q)$ and $\alpha_{\mathrm{EM}}(q)$!), respect fine-structure $|\Delta\alpha/\alpha| \lesssim 10^{-5}\text{–}10^{-6}$ bounds in narrow outer-rim <code>[O III]</code> lines (restricting steep $\delta q$ strictly to the optically thick inner cusp throat $r \ll 1;\mathrm{pc}$, <em>not</em> cosmic-wide ambient gas that would falsify quasar absorption doublets!), and house the astrophysical LRD model in <a href="../qou-lr2s/"><code>qou-lr2s</code></a> (<a href="https://github.com/litlfred/qou/tree/HEAD/folio/speculative-open-problems"><code>folio/speculative-open-problems/</code></a> or <code>observations</code> <code>[Conditional]</code>, <code>0</code> fitted parameters).</p>
+</li>
+<li>
+<p><strong>Owner-Approved Stability Detangle &#x26; Exposition Epic (<a href="../qou-aajn/"><code>qou-aajn</code></a>, parent <a href="../qou-5vkl/"><code>qou-5vkl</code></a>):</strong></p>
+<ul>
+<li><code>Created qou-r8nu qou-r8nu--q1-rec-5-step-arc-archimedean-wall-chapter-split-d.md</code></li>
+<li><code>Created qou-trt3 qou-trt3--q2-rec-1-triage-wire-2008-unreached-qoulean-module.md</code></li>
+<li><code>Created qou-ylm8 qou-ylm8--q2-rec-2-retire-construction-history-lab-log-remar.md</code></li>
+<li><code>Created qou-6dtd qou-6dtd--q2-rec-3-draft-lecturer-cadence-story-leads-for-14.md</code></li>
+</ul>
+</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

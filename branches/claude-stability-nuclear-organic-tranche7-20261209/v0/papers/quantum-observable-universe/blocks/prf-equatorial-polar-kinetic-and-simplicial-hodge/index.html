@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:equatorial-polar-kinetic-and-simplicial-hodge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-equatorial-polar-kinetic-and-simplicial-hodge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:equatorial-polar-kinetic-and-simplicial-hodge",
+  "kind": "proof",
+  "title": "Twisted-Leibniz unitary cancellation, incidence double-counting, boundary edge-share splitting, and Garland triangle-link sums of squares",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
+    "papers/quantum-observable-universe/blocks/conj-one-cell-edge-share-rule"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge.equatorial_polar_kinetic_and_simplicial_hodge_package",
+  "text": "equatorial-polar-kinetic-and-simplicial-hodge-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-equatorial-polar-kinetic-and-simplicial-hodge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:equatorial-polar-kinetic-and-simplicial-hodge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-equatorial-polar-kinetic-and-simplicial-hodge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:equatorial-polar-kinetic-and-simplicial-hodge">en/quantum-observable-universe/#prf:equatorial-polar-kinetic-and-simplicial-hodge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Twisted-Leibniz unitary cancellation, incidence double-counting, boundary edge-share splitting, and Garland triangle-link sums of squares.</strong> For Item 1, expanding <code class="language-math math-inline">d_q(r u) = (d_q r)\cdot u + \sigma_q(r)\cdot (d_q u)</code> and rewriting <code class="language-math math-inline">d_q u = (d_q u)\cdot 1 = (d_q u)\cdot (u^* u) = \omega_U \cdot u</code> by right-action associativity gives <code class="language-math math-inline">d_q(r u) = \xi \cdot u</code> with <code class="language-math math-inline">\xi = d_q r + \sigma_q(r)\cdot \omega_U</code>. Applying right-<code class="language-math math-inline">A_0</code> sesquilinearity <code class="language-math math-inline">\langle \xi \cdot u, \xi \cdot u\rangle_G = u^* \langle \xi, \xi\rangle_G u</code> and trace cyclicity <code class="language-math math-inline">\operatorname{tr}_A(u^* \langle \xi, \xi\rangle_G u) = \operatorname{tr}_A\bigl((u u^*)\langle \xi, \xi\rangle_G\bigr) = \operatorname{tr}_A\langle \xi, \xi\rangle_G</code> eliminates <code class="language-math math-inline">u</code>. When <code class="language-math math-inline">\omega_U = 0</code> and <code class="language-math math-inline">r^* = r</code>, the current and cross terms vanish and <code class="language-math math-inline">\operatorname{tr}_A\langle d_q r, d_q r\rangle_G = \operatorname{tr}_A(r^*\,d_q^\dagger(d_q r)) = \operatorname{tr}_A(r\,\Delta_q r)</code>. Using <code class="language-math math-inline">q q^{-1} = 1</code>, <code class="language-math math-inline">2 q(1 - q^{-1})^2 - 2(q - 1)^2 q^{-1} = (2 q^{-1} - 2 q)(q q^{-1} - 1) = 0</code>, so subtracting <code class="language-math math-inline">2 q \hbar_q^2</code> from <code class="language-math math-inline">2 q \hbar_q^2 \nu_{\mathrm{ratio}} = [2]_q u_{\mathrm{sq}}</code> yields <code class="language-math math-inline">[2]_q u_{\mathrm{sq}} - 2(q - 1)^2 q^{-1}</code>, and expanding <code class="language-math math-inline">12((2 + u_{\mathrm{sq}}) u_{\mathrm{sq}}) - 2 u_{\mathrm{sq}}(12 + u_{\mathrm{sq}}) = 24 u_{\mathrm{sq}} + 12 u_{\mathrm{sq}}^2 - 24 u_{\mathrm{sq}} - 2 u_{\mathrm{sq}}^2 = 10 u_{\mathrm{sq}}^2</code>.</p>
+<p>For Item 2, each <code class="language-math math-inline">1</code>-edge bounds <code class="language-math math-inline">2</code> vertices (<code class="language-math math-inline">\operatorname{Tr}(\Delta_0) = 2 E</code>), each <code class="language-math math-inline">2</code>-face bounds <code class="language-math math-inline">3</code> <code class="language-math math-inline">1</code>-edges (<code class="language-math math-inline">\operatorname{Tr}(\Delta_2^{\mathrm{hollow}}) = 3 F</code>), and each filled <code class="language-math math-inline">3</code>-simplex bounds <code class="language-math math-inline">4</code> <code class="language-math math-inline">2</code>-faces, so adding <code class="language-math math-inline">3 F = 3(F_0 + F_1 + F_2)</code> to <code class="language-math math-inline">4 N_\alpha = F_1 + 2 F_2</code> yields <code class="language-math math-inline">3 F + 4 N_\alpha = 3 F_0 + 4 F_1 + 5 F_2</code>. When <code class="language-math math-inline">F_0 = 0</code> (<code class="language-math math-inline">F = F_{\mathrm{ext}} + F_{\mathrm{int}}</code>, <code class="language-math math-inline">4 N_\alpha = F_{\mathrm{ext}} + 2 F_{\mathrm{int}}</code>), subtracting <code class="language-math math-inline">4 N_\alpha</code> from <code class="language-math math-inline">F</code> eliminates <code class="language-math math-inline">F_{\mathrm{ext}}</code> to give <code class="language-math math-inline">F = 4 N_\alpha - F_{\mathrm{int}}</code>, <code class="language-math math-inline">F_{\mathrm{ext}} = 4 N_\alpha - 2 F_{\mathrm{int}}</code>, and <code class="language-math math-inline">3 F + 4 N_\alpha = 3(4 N_\alpha - F_{\mathrm{int}}) + 4 N_\alpha = 16 N_\alpha - 3 F_{\mathrm{int}}</code>; subtracting <code class="language-math math-inline">4 N_\alpha \varphi_{\mathrm{surf}} = F_{\mathrm{ext}}</code> from <code class="language-math math-inline">4 N_\alpha = F_{\mathrm{ext}} + 2 F_{\mathrm{int}}</code> gives <code class="language-math math-inline">4 N_\alpha(1 - \varphi_{\mathrm{surf}}) = 2 F_{\mathrm{int}}</code>. From <code class="language-math math-inline">6 a_{\mathrm{sphere}} m_p = 2 m_p(3 a_{\mathrm{sphere}}) = 2 m_p \varepsilon_s = u_s^2 m_\pi^2</code> and <code class="language-math math-inline">8 u_s^3 = 9\pi_{\mathrm{val}}</code>, <code class="language-math math-inline">64(6 a_{\mathrm{sphere}} m_p)^3 = (8 u_s^3)^2 m_\pi^6 = 81 \pi_{\mathrm{sq}} m_\pi^6</code>; cancelling <code class="language-math math-inline">27 \neq 0</code> leaves <code class="language-math math-inline">512(a_{\mathrm{sphere}} m_p)^3 = 3 \pi_{\mathrm{sq}} m_\pi^6</code>, and combining <code class="language-math math-inline">3 \cdot 384(a_{\mathrm{fcc}} m_p)^3 = 3 \pi_{\mathrm{sq}}^2 m_\pi^6 = \pi_{\mathrm{sq}} \cdot 512(a_{\mathrm{sphere}} m_p)^3</code> before cancelling <code class="language-math math-inline">128 m_p^3 m_\pi^6 \neq 0</code> yields <code class="language-math math-inline">9 a_{\mathrm{fcc}}^3 = 4 \pi_{\mathrm{sq}} a_{\mathrm{sphere}}^3</code>.</p>
+<p>For Item 3, splitting the disjoint sum over <code class="language-math math-inline">E_{\le 1} \sqcup E_{\ge 2}</code> substitutes <code class="language-math math-inline">\mathrm{share}(e) = z_D</code> on <code class="language-math math-inline">E_{\le 1}</code> and <code class="language-math math-inline">\mathrm{share}(e) = \mathrm{half}</code> on <code class="language-math math-inline">E_{\ge 2}</code>, giving <code class="language-math math-inline">z_D W_{\le 1} + \mathrm{half}\,W_{\ge 2} = \mathrm{half}(W_{\le 1} + W_{\ge 2}) + (z_D - \mathrm{half}) W_{\le 1}</code>. Multiplying <code class="language-math math-inline">z_D(q^2 + 1) = q^3</code> by <code class="language-math math-inline">2</code> and subtracting <code class="language-math math-inline">(q^2 + 1)(2\,\mathrm{half}) = q^2 + 1</code> gives <code class="language-math math-inline">2(z_D - \mathrm{half})(q^2 + 1) = 2 q^3 - q^2 - 1 = (q - 1)(2 q^2 + q + 1)</code>, which multiplies by <code class="language-math math-inline">W_{\le 1}</code> to yield the cleared excess. Under the three-strand port cap, <code class="language-math math-inline">d \cdot \mathrm{share}(d) \le 3</code>, so for <code class="language-math math-inline">d \ge 6</code> it follows that <code class="language-math math-inline">d(2\,\mathrm{share}(d)) \le 6 \le d \cdot 1</code> and <code class="language-math math-inline">d > 0</code>, forcing <code class="language-math math-inline">2\,\mathrm{share}(d) \le 1</code>.</p>
+<p>For Item 4, expanding <code class="language-math math-inline">(a + c)^2 + (a + b)^2 + (b + c)^2 - (a^2 + b^2 + c^2) = a^2 + b^2 + c^2 + 2(ab + bc + ca) = (a + b + c)^2</code> proves Garland's triangle identity, and expanding <code class="language-math math-inline">3(x^2 + y^2 + z^2) - (x + y + z)^2 = 2(x^2 + y^2 + z^2) - 2(xy + yz + zx) = (x - y)^2 + (y - z)^2 + (z - x)^2</code> proves the <code class="language-math math-inline">K_3</code> link identity. On <code class="language-math math-inline">K_4 = \partial\Delta^3</code>, summing the triangle identity across the four faces <code class="language-math math-inline">(012), (013), (023), (123)</code> counts each of the six edges twice (<code class="language-math math-inline">\|d_1 e\|^2 = \mathcal{L}_{K_4}(e) - 2\|e\|^2</code>), while summing the <code class="language-math math-inline">K_3</code> link identity across the four vertices <code class="language-math math-inline">0, 1, 2, 3</code> counts each squared edge twice (<code class="language-math math-inline">\mathcal{L}_{K_4}(e) = 3 \cdot 2\|e\|^2 - \|d_0^* e\|^2 = 6\|e\|^2 - \|d_0^* e\|^2</code>), whence <code class="language-math math-inline">\|d_1 e\|^2 + \|d_0^* e\|^2 = (6 - 2)\|e\|^2 = 4\|e\|^2</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/equatorial-polar-kinetic-and-simplicial-hodge-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/equatorial-polar-kinetic-and-simplicial-hodge-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:equatorial-polar-kinetic-and-simplicial-hodge</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Twisted-Leibniz unitary cancellation, incidence double-counting, boundary edge-share splitting, and Garland triangle-link sums of squares</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge</li><li>papers/quantum-observable-universe/blocks/conj-one-cell-edge-share-rule</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge.equatorial_polar_kinetic_and_simplicial_hodge_package</dd>
+<dt>text</dt><dd>equatorial-polar-kinetic-and-simplicial-hodge-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

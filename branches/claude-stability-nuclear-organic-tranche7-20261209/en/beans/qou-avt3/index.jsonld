@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-avt3",
+  "dcterms:title": "ATTACK 3 (blocked upstream): c3^odd is not well-posed until (H1) is derived or dropped",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T04:14:19Z",
+  "dcterms:modified": "2026-11-15T17:33:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-cds1/",
+      "dcterms:identifier": "qou-cds1",
+      "dcterms:title": "S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-avt3--attack-c3-odd-is-not-well-posed-derive-or-drop-h1-f.md"
+  },
+  "dcterms:description": "Recording WHY c3^odd should not be attacked directly yet, so the next agent does\nnot spend a session on it.\n\nS := c_3 + Vol(4_1) is a DEFINED RESIDUAL, and AGENTS.md's own rule \"Defined\nresidual != derived decomposition\" applies verbatim. All three of its checks\nfail here:\n\n1. The bar-split is NOT empirically accessible. A bar-decomposition needs the\n   function at both q and 1/q; every substrate anchor sits at q ~ 1.10998 and\n   none supplies q ~ 0.901. So the split always comes from an assumed structural\n   form.\n2. The offset is NOT forced. The sign flip across the anchors is produced by\n   ANY constant strictly between the two values -- a window of width 0.049,\n   including 2 + 1/36, 63/31 and e^0.708. The flip restates \"c_3 differs between\n   anchors\"; it says nothing about Vol(4_1).\n3. (H1) c_3^even = -Vol(4_1) is NOT derived, and the corpus carries a DIFFERENT\n   bar-even split of the same object (the exact Q(sqrt 3) u-ladder in KC21).\n\nOn top of that, every value-level fact is convention-C-frame and inherits\nqou-cds1.\n\nSo \"close c3^odd\" currently asks for the odd half of a quantity whose SPLIT is\nan assumption and whose FRAME is excised. The honest prerequisite is to derive\n(H1) or drop it. What IS bankable and unaffected: S = h*D(u-tilde) with D\nconvergent, radius rho = u-tilde(q*_rho), closed form\nD(w) = phi(w)log(1 - w/rho) + psi(w) with phi(rho) = 1/(2*h*_rho) pinned and no\nfree parameters, plus certified non-holonomicity across every tested class\nincluding the log-closure.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: BLOCKED.** Correct as a \"do not attack\" note. It waits on qou-cds1 (no D-frame c_3) and on (H1) being derived. It largely restates qou-qb8g obstacles 1–2, so consider folding it into qb8g.\n\nEvidence: Blocked on (H1) being derived or dropped, and on `qou-cds1`. Evidence that (H1) is neither derived nor testable: `qbeta_h1_significance_against_cal3_band.py` (0.031σ proton / 0.008σ muon). Evidence that the extractor cannot reach 1/q0: `qbeta_c3_bar_partner_extractor_breakdown.py`, re-run exit 0, reproduces c_3(1/q0) = -352599.7. Overlaps qou-qb8g almost entirely.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

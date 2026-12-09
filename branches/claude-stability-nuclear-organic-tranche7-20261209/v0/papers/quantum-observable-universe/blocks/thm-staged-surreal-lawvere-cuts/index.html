@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:staged-surreal-lawvere-cuts</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-staged-surreal-lawvere-cuts",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:staged-surreal-lawvere-cuts",
+  "kind": "theorem",
+  "title": "Laurent pole-jet grades, staged rational Lawvere cuts, and the $W_0$-to-$W_2$ morphism obstruction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hyperreal-limit-transfer",
+    "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge"
+  ],
+  "cites": [
+    "references/lawvere1973",
+    "references/conway1976",
+    "references/mahler1932",
+    "references/bugeaud2004",
+    "references/bettin-drappeau2019"
+  ],
+  "tags": [
+    "surreals",
+    "lawvere-cuts",
+    "laurent-polynomials",
+    "figure-eight-knot",
+    "mahler-measure",
+    "liouville-bound",
+    "kashaev-invariant"
+  ],
+  "leanRef": "qou:QOU.Core.StagedSurrealLawvereCut.staged_surreal_lawvere_cuts",
+  "text": "staged-surreal-lawvere-cuts.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-staged-surreal-lawvere-cuts/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:staged-surreal-lawvere-cuts</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-staged-surreal-lawvere-cuts</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:staged-surreal-lawvere-cuts">en/quantum-observable-universe/#thm:staged-surreal-lawvere-cuts</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Laurent pole-jet grades, staged rational Lawvere cuts, and the <code class="language-math math-inline">W_0</code>-to-<code class="language-math math-inline">W_2</code> morphism obstruction.</strong></p>
+<h2>What survives when continuum projection is withheld</h2>
+<p>Projecting sequences to <code class="language-math math-inline">\mathbb{R}</code> through the standard-part map examined in <a href="../../../../../en/quantum-observable-universe/#thm:hyperreal-limit-transfer">hyperreal limit transfer</a> collapses every finite nonzero scale onto a single Archimedean class of Conway order zero and discards the rate at which rational approximations tighten. Keeping the pre-limit structure inside Laurent polynomials and resource-graded rational cuts <span class="cite" data-keys="lawvere1973 conway1976">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawvere1973/">Lawvere 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>]</span> preserves three invariants that continuum projection erases: simultaneous pole and infinitesimal jet grades on the Pachner pentagon, morphism obstructions between torus-knot and hyperbolic-knot complexity classes, and exact integer Galois norms of Kashaev invariants.</p>
+<p><em>Let <code class="language-math math-inline">R</code> be a commutative ring. Then:</em></p>
+<ol>
+<li><em><strong>Two-sided Conway pole-jet span on the cleared Pachner pentagon.</strong></em> <em>In the Laurent polynomial ring <code class="language-math math-inline">R[T, T^{-1}]</code> with Conway leader <code class="language-math math-inline">T = \omega</code> and infinitesimal <code class="language-math math-inline">T^{-1} = \varepsilon</code>, substituting <code class="language-math math-inline">y = 1 - T^{-1}</code> into the cleared degree-<code class="language-math math-inline">N</code> five-term Pachner relation (<code class="language-math math-inline">N \ge 1</code>) produces a Laurent polynomial supported strictly in grades <code class="language-math math-inline">[-N, +N]</code> whose extreme coefficients are</em></li>
+</ol>
+<pre><code class="language-math math-display">  \mathrm{coeff}_{+N} \;=\; p_N (x^N - 1)(1 - x)^N,
+  \qquad
+  \mathrm{coeff}_{-N} \;=\; (-1)^N p_N (1 - x^N),</code></pre>
+<p><em>where <code class="language-math math-inline">p_N</code> is the degree-<code class="language-math math-inline">N</code> jet coefficient. Over <code class="language-math math-inline">\mathbb{Q}</code> at <code class="language-math math-inline">x = 2</code>, both extreme grades <code class="language-math math-inline">+N</code> and <code class="language-math math-inline">-N</code> are nonzero whenever <code class="language-math math-inline">p_N \neq 0</code>, spanning <code class="language-math math-inline">2N</code> nontrivial Conway grades.</em></p>
+<ol start="2">
+<li><em><strong>Resource-graded staged rational Lawvere cuts and the <code class="language-math math-inline">W_0</code>-to-<code class="language-math math-inline">W_2</code> obstruction.</strong></em> <em>Define a staged rational cut <code class="language-math math-inline">S</code> as a sequence of Lawvere cuts on <code class="language-math math-inline">\mathbb{Q}</code> equipped with monotone lower brackets <code class="language-math math-inline">l_N \in \mathbb{Q}</code>, antitone upper brackets <code class="language-math math-inline">u_N \in \mathbb{Q}</code>, width <code class="language-math math-inline">w_N = u_N - l_N \ge 0</code>, birthday <code class="language-math math-inline">b_N \in \mathbb{N}</code>, algebraic degree <code class="language-math math-inline">d_N \in \mathbb{N}</code>, and logarithmic stage height <code class="language-math math-inline">H_N \in \mathbb{N}</code>. Every pair of stages satisfies cross-stage soundness <code class="language-math math-inline">l_M \le u_N</code> without Dedekind completeness; any integer polynomial <code class="language-math math-inline">P \in \mathbb{Z}[X]</code> of degree <code class="language-math math-inline">\le d</code> with <code class="language-math math-inline">P(l_N) \neq 0</code>, Lipschitz constant <code class="language-math math-inline">L \ge 0</code> on <code class="language-math math-inline">[l_N, u_N]</code>, and denominator <code class="language-math math-inline">q_N > 0</code> for <code class="language-math math-inline">l_N = p_N / q_N</code> has no rational root in <code class="language-math math-inline">[l_N, u_N]</code> whenever <code class="language-math math-inline">q_N^d L w_N &#x3C; 1</code>; and in the category of staged cuts with monotone linear-distortion morphisms <code class="language-math math-inline">(N \mapsto \rho(N) \le C N + D,\; H_N(T) \le K H_{\rho(N)}(S) + B,\; w_N(T) \le \lambda w_{\rho(N)}(S))</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  \mathrm{Hom}(S, T) \;=\; \varnothing</code></pre>
+<p><em>whenever <code class="language-math math-inline">S</code> has sublinear <code class="language-math math-inline">W_0</code> torus-knot height (<code class="language-math math-inline">\forall M,\,\exists m_0,\,\forall m \ge m_0,\; M(H_m(S) + 1) \le m</code>) and <code class="language-math math-inline">T</code> has linear <code class="language-math math-inline">W_2</code> hyperbolic-knot height (<code class="language-math math-inline">\exists c \ge 1, N_0,\;\forall N \ge N_0,\; N \le c(H_N(T) + 1)</code>).</em></p>
+<ol start="3">
+<li><em><strong>Galois-conjugate positivity and exact integer norms of <code class="language-math math-inline">J_N(4_1)</code>.</strong></em> <em>Over any strict ordered commutative ring, whenever the Dickson cosine traces <code class="language-math math-inline">c_j \le 2</code> represent <code class="language-math math-inline">2\cos(2\pi r j / N)</code> across <code class="language-math math-inline">(r, N) = 1</code>, every Galois conjugate of the figure-eight Kashaev invariant satisfies <code class="language-math math-inline">\sigma_r\bigl(J_N(4_1)\bigr) \ge 1</code>. Consequently, Mahler's <code class="language-math math-inline">\max(1, \lvert\sigma_r\rvert)</code> product <span class="cite" data-keys="mahler1932">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mahler1932/">Mahler 1932</a>]</span> equals the unweighted algebraic norm <code class="language-math math-inline">\prod_{r \in (\mathbb{Z}/N\mathbb{Z})^\times/\{\pm 1\}}\sigma_r(J_N(4_1)) \in \mathbb{Z}_{>0}</code> from <code class="language-math math-inline">\mathbb{Q}(\zeta_N)^+</code>, one factor for each <code class="language-math math-inline">r</code> up to sign, taking the exact values <code class="language-math math-inline">13</code>, <code class="language-math math-inline">27</code>, <code class="language-math math-inline">2096</code>, and <code class="language-math math-inline">1332731</code> at <code class="language-math math-inline">N = 3, 4, 5, 7</code>.</em></li>
+</ol>
+<h2>Constructive cross-stage soundness and exponential Catalan cuts</h2>
+<p>Cross-stage soundness <code class="language-math math-inline">l_M \le u_N</code> requires neither real limits nor non-constructive completeness: setting <code class="language-math math-inline">K = \max(M, N)</code> gives <code class="language-math math-inline">l_M \le l_K</code> by monotonicity of <code class="language-math math-inline">l</code>, <code class="language-math math-inline">l_K \le u_K</code> by Lawvere's evaluation axiom inside stage <code class="language-math math-inline">K</code>, and <code class="language-math math-inline">u_K \le u_N</code> by antitonicity of <code class="language-math math-inline">u</code>. Applying this construction to the <code class="language-math math-inline">X = 1/16</code> Catalan series of <a href="../../../../../en/quantum-observable-universe/#thm:huygens-abel-catalan-period-bridge">the Huygens–Abel–Catalan period bridge</a> produces rational staged cuts (<code class="language-math math-inline">d_N = 1</code> at every stage) for both <code class="language-math math-inline">\pi</code> and <code class="language-math math-inline">\mathrm{Vol}(4_1)</code> whose brackets tighten as <code class="language-math math-inline">O(4^{-N})</code>: by stage <code class="language-math math-inline">N = 133</code> (<code class="language-math math-inline">134</code> Catalan summands), the certified rational interval width drops below <code class="language-math math-inline">10^{-80}</code>, whereas Kashaev's root-of-unity sum with <code class="language-math math-inline">O(N^{-1}\ln N)</code> remainder requires <code class="language-math math-inline">N</code> of order <code class="language-math math-inline">10^{80}</code> to reach comparable resolution <span class="cite" data-keys="bettin-drappeau2019">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bettin-drappeau2019/">Bettin and Drappeau 2022</a>]</span>.</p>
+<h2>Why no linear-distortion morphism connects <code class="language-math math-inline">W_0</code> to <code class="language-math math-inline">W_2</code></h2>
+<p>Suppose <code class="language-math math-inline">f \colon S \to T</code> were a staged-cut morphism from a <code class="language-math math-inline">W_0</code> cut <code class="language-math math-inline">S</code> (such as a torus knot, where cyclotomic values have bounded or <code class="language-math math-inline">O(\ln N)</code> logarithmic height) to a <code class="language-math math-inline">W_2</code> cut <code class="language-math math-inline">T</code> (such as <code class="language-math math-inline">4_1</code>, where <code class="language-math math-inline">H_N(T)</code> grows linearly with <code class="language-math math-inline">N</code>). Linear stage distortion bounds <code class="language-math math-inline">\rho(N) \le C N + D</code>, while sublinearity of <code class="language-math math-inline">S</code> eventually forces <code class="language-math math-inline">H_{\rho(N)}(S) + 1 \le \rho(N)/M</code> for arbitrarily large <code class="language-math math-inline">M</code>. Choosing <code class="language-math math-inline">M > 2 c (K + 1)(C + 1)</code> makes <code class="language-math math-inline">c\bigl(K H_{\rho(N)}(S) + B + 1\bigr) &#x3C; N</code> for explicit large <code class="language-math math-inline">N</code>, contradicting <code class="language-math math-inline">N \le c(H_N(T) + 1)</code>. Collapsing both cuts to single real numbers erases the stage grading <code class="language-math math-inline">(w_N, H_N)</code> and destroys this invariant.</p>
+<h2>Scope</h2>
+<p>Enriched Dedekind–MacNeille cuts as bimodal profunctors are due to Lawvere <span class="cite" data-keys="lawvere1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawvere1973/">Lawvere 1973</a>]</span>, surreal leaders and birthdays to Conway <span class="cite" data-keys="conway1976">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>]</span>, Mahler's measure and Liouville's root separation to Mahler and Bugeaud <span class="cite" data-keys="mahler1932 bugeaud2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mahler1932/">Mahler 1932</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bugeaud2004/">Bugeaud 2004</a>]</span>, and the Galois-orbit asymptotics of <code class="language-math math-inline">J_N(4_1)</code> to Bettin and Drappeau <span class="cite" data-keys="bettin-drappeau2019">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bettin-drappeau2019/">Bettin and Drappeau 2022</a>]</span>. What is established here is the purely rational and ring-theoretic package: simultaneous <code class="language-math math-inline">\pm N</code> Laurent grades on the cleared Pachner relation, the staged Liouville exclusion criterion, the non-existence of staged morphisms from <code class="language-math math-inline">W_0</code> to <code class="language-math math-inline">W_2</code>, and the identity <code class="language-math math-inline">\max(1, \sigma_r(J_N(4_1))) = \sigma_r(J_N(4_1))</code> across all Galois conjugates.</p>
+<p>Notice what the staged Liouville inequality does and does not yield on its own: at fixed polynomial degree <code class="language-math math-inline">d</code>, it constructively excludes rational roots whenever <code class="language-math math-inline">q_N^d L w_N &#x3C; 1</code>, whereas unconditional irrationality or transcendence of a limit period requires <code class="language-math math-inline">q_N^d w_N \to 0</code> — which fails for naive partial-sum denominators unless denominators are compressed below the naive least common multiple, just as Apéry's recurrence compresses denominators for <code class="language-math math-inline">\zeta(3)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:staged-surreal-lawvere-cuts</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Laurent pole-jet grades, staged rational Lawvere cuts, and the $W_0$-to-$W_2$ morphism obstruction</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-hyperreal-limit-transfer</li><li>papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/lawvere1973</li><li>references/conway1976</li><li>references/mahler1932</li><li>references/bugeaud2004</li><li>references/bettin-drappeau2019</li></ul></dd>
+<dt>tags</dt><dd><ul><li>surreals</li><li>lawvere-cuts</li><li>laurent-polynomials</li><li>figure-eight-knot</li><li>mahler-measure</li><li>liouville-bound</li><li>kashaev-invariant</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.StagedSurrealLawvereCut.staged_surreal_lawvere_cuts</dd>
+<dt>text</dt><dd>staged-surreal-lawvere-cuts.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

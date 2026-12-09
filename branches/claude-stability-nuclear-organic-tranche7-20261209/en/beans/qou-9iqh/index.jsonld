@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9iqh",
+  "dcterms:title": "Paper voice: remove audit/agent commentary from Ch1-2 + detector",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-11T06:09:31Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9iqh--paper-voice-remove-auditagent-commentary-from-ch1.md"
+  },
+  "dcterms:description": "Owner 2026-10-11: paper prose must not carry audit or agent-discussion commentary; open conjectures may keep one brief status remark. Ch1 quantum-universes + Ch2 quantum-observable-universes swept (9 blocks), new folio/pipeline/paper-commentary-audit.ts, skills updated. Corpus-wide 240/3634 blocks still fail the detector — outside this tranche. Audit: docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md\n\n## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-mub3`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n\n\n## 2026-11-17 sibling sweep\n240-block exposition sweep done by a sibling; 3 contradictions between blocks found and not fixed. Left: fix the 3 (listed in the table), owner review.\nRecorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10202 (Chapters 1-4 Milnor voice & zero branch jargon) (`f48c14debca4180006031f311ee14caf5f82a8d8`)."
+}

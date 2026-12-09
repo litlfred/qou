@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vutt",
+  "dcterms:title": "Find and extract infrastructure/testing commentary from mass-theory .md files",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-28T23:17:35Z",
+  "dcterms:modified": "2026-07-05T05:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vutt--find-and-extract-infrastructuretesting-commentary.md"
+  },
+  "dcterms:description": "> **Resolved 2026-07-05 (swarm 2, PR #3346).** Infra/testing working-draft commentary found + recorded in docs/audits/2026-06-28-audit-move-mass-theory.md."
+}

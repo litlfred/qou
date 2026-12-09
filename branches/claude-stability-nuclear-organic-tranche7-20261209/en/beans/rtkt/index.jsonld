@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "rtkt",
+  "dcterms:title": "Rewrite markdown with scholarly tone",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-28T23:04:44Z",
+  "dcterms:modified": "2026-06-28T23:05:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rtkt--rewrite-markdown-with-scholarly-tone.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,878 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-9804015v2",
+  "title": "arxiv-math-9804015v2",
+  "variant": "pdf",
+  "pages": 39,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 1,
+      "pageLabel": null,
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Duality for corepresentations",
+      "number": "1",
+      "page": 6,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-001-1-duality-for-corepresentations"
+    },
+    {
+      "level": 1,
+      "title": "Algebras of symmetries",
+      "number": "2",
+      "page": 12,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-002-2-algebras-of-symmetries"
+    },
+    {
+      "level": 1,
+      "title": "Representations of Popa systems",
+      "number": "3",
+      "page": 16,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-003-3-representations-of-popa-systems"
+    },
+    {
+      "level": 1,
+      "title": "The universal monoidal category associated to a Popa system",
+      "number": "4",
+      "page": 21,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-004-4-the-universal-monoidal-category-associated-to"
+    },
+    {
+      "level": 1,
+      "title": "From Woronowicz algebras to Popa systems and back",
+      "number": "5",
+      "page": 27,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-005-5-from-woronowicz-algebras-to-popa-systems-and-b"
+    },
+    {
+      "level": 1,
+      "title": "Amenability",
+      "number": "6",
+      "page": 33,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-006-6-amenability"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 37,
+      "pageLabel": null,
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-007-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 130,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "popa systems",
+          "heading": false
+        },
+        {
+          "term": "compact quantum",
+          "heading": false
+        },
+        {
+          "term": "subfactors",
+          "heading": false
+        },
+        {
+          "term": "quantum groups",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:math/9804015v2 [math.QA] 28 Oct 1998 Representations of compact quantum groups and subfactors Teodor Banica Abstract: We associate Popa systems (= standard invariants of subfactors ) to the ﬁnite dimensional representations of compact quantum gro ups. We characterise the systems arising in this way: these are the ones wh ich can be “represented” on ﬁnite dimensional Hilbert spaces. This is prove d by a",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-math-9804015v2/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1789,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "popa systems",
+          "heading": false
+        },
+        {
+          "term": "woronowicz algebras",
+          "heading": false
+        },
+        {
+          "term": "haar measure",
+          "heading": false
+        },
+        {
+          "term": "compact quantum",
+          "heading": false
+        },
+        {
+          "term": "aij",
+          "heading": false
+        },
+        {
+          "term": "relative commutants",
+          "heading": false
+        },
+        {
+          "term": "monoidal category",
+          "heading": false
+        },
+        {
+          "term": "monoidal functor",
+          "heading": false
+        }
+      ],
+      "extract": "In this paper we investigate the relationship between representat ions of com- pact quantum groups and standard invariants of subfactors. We construct and study three operations connecting these objects (see the a bstract) and we discuss the notion of amenability. In a certain sense, these are t he only universal operations connecting representations of compact qu antum groups and Popa systems (see the concluding",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-1-duality-for-corepresentations",
+      "number": "1",
+      "title": "Duality for corepresentations",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 12,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2637,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "unitary corepresentation",
+          "heading": false
+        },
+        {
+          "term": "woronowicz algebras",
+          "heading": false
+        },
+        {
+          "term": "fusion semiring",
+          "heading": false
+        },
+        {
+          "term": "unitary corepresenta",
+          "heading": false
+        },
+        {
+          "term": "fuf unitary",
+          "heading": false
+        },
+        {
+          "term": "dimensional corepresentations",
+          "heading": false
+        },
+        {
+          "term": "cmi",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite dimensional",
+          "heading": false
+        }
+      ],
+      "extract": "The Woronowicz algebras are the Hopf C∗-algebras which correspond (by [33],[34],[35],[1] etc.) to both notions of “algebras of continuous functio ns on compact quantum groups” and “ C∗-algebras of discrete quantum groups”. They can be deﬁned as being the bisimpliﬁable unital Hopf C∗-algebras, see [35]. One alternative deﬁnition, which will be used in this paper (see the note below), is as follows. Consider pairs (",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-2-algebras-of-symmetries",
+      "number": "2",
+      "title": "Algebras of symmetries",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 16,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1236,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "involutive monoid",
+          "heading": false
+        },
+        {
+          "term": "ifi",
+          "heading": false
+        },
+        {
+          "term": "monoidal category",
+          "heading": false
+        },
+        {
+          "term": "antimultiplicativity",
+          "heading": false
+        },
+        {
+          "term": "βαβ",
+          "heading": false
+        }
+      ],
+      "extract": "We use the following notation for tensor products and related lattic es (we re- call that in this paper the word lattice will always mean system of inclusions ; see the introduction). Notations. Let N∗2 =< α,β >be the free monoid consisting of words in α,β , plus the empty word denoted by e. We deﬁne an involution ˆ on N∗2 by ˆα =β, ˆβ =α and antimultiplicativity. If ( C, ⊗, 1, ˆ) is an involutive monoid, and if A ∈",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-3-representations-of-popa-systems",
+      "number": "3",
+      "title": "Representations of Popa systems",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 21,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1658,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "popa",
+          "heading": true
+        },
+        {
+          "term": "eai",
+          "heading": false
+        },
+        {
+          "term": "popa system",
+          "heading": false
+        },
+        {
+          "term": "idγ",
+          "heading": false
+        },
+        {
+          "term": "iγpˆγ",
+          "heading": false
+        },
+        {
+          "term": "πij",
+          "heading": false
+        },
+        {
+          "term": "conditional expectations",
+          "heading": false
+        },
+        {
+          "term": "pˆγ",
+          "heading": false
+        }
+      ],
+      "extract": "There are several restrictions on the Popa systems associated t o corepresen- tations of Woronowicz algebras, for instance the index is always ≥ 4 and the index of the amenable ones is the square of an integer (see section 6 ). We will prove that in fact the only extra structure of a Popa system of the form End(v⊗[i,j ])0≤i≤j<∞ comes from the fact that it can be embedded into the lattice L(H ⊗[i,j ])0≤i≤j<∞, where H",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-4-the-universal-monoidal-category-associated-to",
+      "number": "4",
+      "title": "The universal monoidal category associated to a Popa system",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 27,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2417,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ida idb",
+          "heading": false
+        },
+        {
+          "term": "idg idh",
+          "heading": false
+        },
+        {
+          "term": "normalised block",
+          "heading": false
+        },
+        {
+          "term": "idf idg",
+          "heading": false
+        },
+        {
+          "term": "some alt",
+          "heading": false
+        },
+        {
+          "term": "monoidal category",
+          "heading": true
+        },
+        {
+          "term": "idy idt",
+          "heading": false
+        },
+        {
+          "term": "degenerate blocks",
+          "heading": false
+        }
+      ],
+      "extract": "to a Popa system We prove in this section the implication (ii) =⇒ (i) in theorem 3.1. Let (Aij)0≤i≤j<∞ be a Popa system, H be a ﬁnite dimensional Hilbert space and π be a representation of ( Aij)0≤i≤j<∞ on H such that π02(e2) is a rank one projection. We will construct a pair ( A,u ) satisfying (w1-3) such that (Aij)0≤i≤j<∞ =End(u⊗[i,j ])0≤i≤j<∞. This pair is far from being unique (see section 5); we will construct",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-5-from-woronowicz-algebras-to-popa-systems-and-b",
+      "number": "5",
+      "title": "From Woronowicz algebras to Popa systems and back",
+      "level": 1,
+      "pageStart": 27,
+      "pageEnd": 33,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2626,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "numbers dim",
+          "heading": false
+        },
+        {
+          "term": "strong morphism",
+          "heading": false
+        },
+        {
+          "term": "popa",
+          "heading": true
+        },
+        {
+          "term": "non-trivial corepresentations",
+          "heading": false
+        },
+        {
+          "term": "woronowicz",
+          "heading": true
+        },
+        {
+          "term": "haar measure",
+          "heading": false
+        },
+        {
+          "term": "get strong",
+          "heading": false
+        },
+        {
+          "term": "alternating product",
+          "heading": false
+        }
+      ],
+      "extract": "tems and back Let X be the set of pairs (Woronowicz algebra, corepresentation) and Y be the set of pairs (Popa system, normalised representation). In th eorem 2.1 we constructed a map L :X →Y by L(A,u ) = (End(u⊗[i,j ])0≤i≤j<∞,π ) whereπ is the canonical representation (see example 3.1). The Theorem 3.1 says that L is surjective. Moreover, the proof of theorem 3.1 was as follows - to any a ∈Y we have associated a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-6-amenability",
+      "number": "6",
+      "title": "Amenability",
+      "level": 1,
+      "pageStart": 33,
+      "pageEnd": 37,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1502,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bred dim",
+          "heading": false
+        },
+        {
+          "term": "woronowicz algebra",
+          "heading": false
+        },
+        {
+          "term": "amenable",
+          "heading": false
+        },
+        {
+          "term": "haar measure",
+          "heading": false
+        },
+        {
+          "term": "ared",
+          "heading": false
+        },
+        {
+          "term": "norm",
+          "heading": false
+        },
+        {
+          "term": "inequalities",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we prove a Kesten type result for the (discrete qua ntum groups represented by) Woronowicz algebras. This will give a characterisa tion of the amenable Popa systems of the form End(u⊗[i,j ])0≤i≤j<∞. Deﬁnition 6.1 Let A be a Woronowicz algebra and let h ∈A∗ be its Haar measure. Deﬁne Ared =A/{x ∈A |h(x∗x) = 0 } and Ap = envelopping C∗- algebra of As. Then Ap andAred are Woronowicz algebras, called the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 37,
+      "pageEnd": 39,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 718,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "math ematiques",
+          "heading": false
+        },
+        {
+          "term": "alg ebres",
+          "heading": false
+        },
+        {
+          "term": "popa",
+          "heading": false
+        },
+        {
+          "term": "subfactors",
+          "heading": false
+        },
+        {
+          "term": "compact quantum",
+          "heading": false
+        },
+        {
+          "term": "quantum groups",
+          "heading": false
+        },
+        {
+          "term": "wassermann",
+          "heading": false
+        },
+        {
+          "term": "jussieu",
+          "heading": false
+        }
+      ],
+      "extract": "[1] S. Baaj and G. Skandalis , Unitaires multiplicatifs et dualit´ e pour les produits crois´ es deC ∗-alg` ebres, Ann. Sci. Ec. Norm. Sup. 26 (1993), 425-488. [2] T. Banica , Th´ eorie des repr´ esentations du groupe quantique compact libre O(n). C. R. Acad. Sci. Paris 322 (1996), 241-244. [3] T. Banica , Le groupe quantique compact libre U(n), Commun. Math. Phys. 190 (1997), 143-172. [4] D. Bisch , Bimodules,",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "popa systems",
+      "heading": true
+    },
+    {
+      "term": "woronowicz algebras",
+      "heading": true
+    },
+    {
+      "term": "unitary corepresentation",
+      "heading": false
+    },
+    {
+      "term": "haar measure",
+      "heading": false
+    },
+    {
+      "term": "compact groups",
+      "heading": false
+    },
+    {
+      "term": "monoidal category",
+      "heading": true
+    },
+    {
+      "term": "compact quantum",
+      "heading": false
+    },
+    {
+      "term": "idγ iˆγ",
+      "heading": false
+    },
+    {
+      "term": "dimensional corepresentations",
+      "heading": false
+    },
+    {
+      "term": "some alt",
+      "heading": false
+    },
+    {
+      "term": "discrete groups",
+      "heading": false
+    },
+    {
+      "term": "hopf algebras",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 25,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 26,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 27,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 28,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 29,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 30,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 31,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 32,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 33,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 34,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 35,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 36,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 37,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 38,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 39,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 8,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 9,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p37); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 9 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-9804015v2"
+  }
+}

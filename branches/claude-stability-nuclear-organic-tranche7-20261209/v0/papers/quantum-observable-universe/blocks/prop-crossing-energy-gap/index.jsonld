@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crossing-energy-gap",
+  "kind": "proposition",
+  "title": "Crossing-energy gap positivity and $\\mu_2$-vanishing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion"
+  ],
+  "tags": [
+    "crossing-energy",
+    "positivity",
+    "gm-torsion",
+    "symmetric-point"
+  ],
+  "leanRef": "qou:QOU.Torsion.crossingEnergyGap_pos",
+  "text": "crossing-energy-gap.md",
+  "provenance": "authored"
+}

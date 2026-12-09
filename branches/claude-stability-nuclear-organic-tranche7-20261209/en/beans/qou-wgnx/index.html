@@ -1,0 +1,2362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: theta-normalised canonical solutions for C1 — the genuine untried route to the Stokes multipliers (qou-wgnx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wgnx",
+  "dcterms:title": "GAP: theta-normalised canonical solutions for C1 — the genuine untried route to the Stokes multipliers",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T08:45:09Z",
+  "dcterms:modified": "2026-12-01T14:59:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-frzo/",
+    "dcterms:identifier": "qou-frzo",
+    "dcterms:title": "EPIC: q-native alien calculus — the C1 successor route the RSZ closure names"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wgnx--gap-theta-normalised-canonical-solutions-for-c1-th.md"
+  },
+  "dcterms:description": "---\n\n# STATUS SUMMARY (2026-08-07, current) — read this first\n\n**The connection matrix and its invariant are DONE, in closed form. The Stokes\nmultipliers are TRIVIAL — the target dissolved rather than being computed.**\n\n> **⚠ This summary was STALE from 2026-08-07 until 2026-08-08.** It previously\n> read *\"The Stokes multipliers proper are not [done]\"* and listed them as open\n> item #1 — the position of entry ~18, **superseded by entries 21, 22 and 23**\n> of this same bean, which conclude the opposite. Because the block is headed\n> \"read this first\", it was the first thing a later agent saw, and it cost one\n> (`qou-vkg5`, PR #4790) a full re-derivation plus a wrong \"still open\" claim\n> published to a merged PR. Entry 23's standing lesson — *grep the corpus first,\n> especially when the target is phrased as \"open\"* — is defeated if the summary\n> at the top of the bean is itself the stale thing. Fixed here.\n\n## Achieved\n\n| result | status |\n|---|---|\n| ∞-side theta-normalised canonical solutions | built, residual `1e-62` |\n| 0-side exponents `t² + (q−1)t + (q−1) = 0`, conjugate pair for `1<q<5` | Lean, sorry-free |\n| Connection matrix `P = Y₀⁻¹Y_∞` | obtained; `[[c₊,c₋],[c̄₊,c̄₋]]`, elliptic per entry |\n| Pole divisor `[−1]`, `[±T]`, all `p`-orbits of `θ_p`'s zero set | symbolic; residue theorem confirms completeness |\n| `θ_p(w)=0` for `w ∈ −p^ℤ` (⊇ direction) | Lean, sorry-free |\n| **Invariant `χ = P₀₀P₁₁/(P₀₁P₁₀)`, order 2** | half-annulus count `= 2.0` exact |\n| **Closed form** `χ = θ_p(z/α)θ_p(−z/ᾱ)/[θ_p(−z/α)θ_p(z/ᾱ)]`, `α = t₂/T`, `C = 1` | verified, worst dev `5.3e-63` over 12 points |\n| Literature confirmation of that shape | Lin–Ma–Xu arXiv:2412.02281 Thm 1.2 |\n\n## Lean (all sorry-free, `[propext, Classical.choice, Quot.sound]`)\n\n`QOU/QBeta/C1ConnectionPoles.lean` — `qTheta_neg_zpow_eq_zero`,\n`summable_qThetaTerm`, `qTheta_functional_equation`, `qThetaC_conj`,\n`norm_qThetaC_conj_pair`, `thetaRatio_multiplier`, `connRatio_reflect`,\n`connRatio_elliptic`.\n`QOU/QBeta/C1ZeroSideExponents.lean` — the 0-side exponent geometry.\n\n## Open\n\n1. ~~**Stokes multipliers proper.**~~ **CLOSED — trivial, by four independent\n   routes.** Not \"computed\"; the object does not exist as a separate invariant\n   for a pure isoclinic module.\n   * corpus, 2026-07-20 — `conj:qdifference-kernel-prolongation-symbol` author\n     notes: C1 pure isoclinic, *\"the residual is NOT a Stokes datum (unipotent\n     part trivial)\"*, RSZ Thms 2.2.1 / 2.2.4 / 5.5.7 cited by number;\n   * entry 21 — RSZ §5 read directly: one slope ⇒ `Λ_I(M)` trivial ⇒\n     `H¹(E_q, Λ_I(M₀))` a point;\n   * entry 22 — DVRSZ survey confirms *pur ⟺ une seule pente*, and that `T±`\n     are two **exponents at one slope**, not two slopes;\n   * `qou-vkg5` / PR #4790, 2026-08-08 — independently via a *different* RSZ\n     statement, Thm 3.3.5's dimension formula\n     `dim F = Σ_{i<j} rᵢrⱼ(μⱼ−μᵢ)`, an empty sum at `k = 1`. Lean:\n     `QOU.MathlibExt.RSZ.c1_infinity_isoformalDim_eq_zero`.\n\n   Entry 21's flagged caveat (RSZ's constructions are for *integral* slopes;\n   ours is integral only after ramification) is answered by the 07-20 corpus\n   note, which cites the theorems for the isoclinicity invariant directly.\n\n   **Correction owed to PR #4790:** its \"read this first\" table lists the\n   connection-matrix multipliers as *\"OPEN and live\"*. That came from this\n   summary while it was stale. The two objects it distinguishes are genuinely\n   distinct — local isoformal moduli vs connection-matrix data — but the second\n   one's **status** is wrong there: both are trivial/dissolved, and the\n   deliverable on this axis is the connection matrix and `χ`.\n2. **Jacobi triple product in Lean** — needed for the *converse* of the zero\n   locus. Mathlib has neither JTP nor the argument principle. Multi-session job;\n   scoped in the twelfth entry.\n3. **`χ = closed form` as a theorem**, not just the shape — needs the analytic\n   construction formalised. Not currently feasible.\n\n## Method notes worth keeping (each cost a wrong turn)\n\n- `P(pz) = P(z)` is an **algebraic identity**, hence a free error meter — check\n  it before believing any off-axis number.\n- `p` is real positive, so `pz` has the **same argument** as `z`: any function of\n  `arg z` alone passes an ellipticity check **trivially**.\n- Agreement across resolutions is **not** convergence if every resolution is\n  equally too coarse to resolve the feature. Cost two retractions.\n- The torus is **thin** (`log p = 0.052`), so `log|χ|` moves ~13.7 decades\n  between angular samples spaced `π/12`. Coarse scans hide everything.\n- To find a zero, use **winding concentration**, never a magnitude dip: the dip\n  has width ~ the miss distance.\n\n---\n\n\nTwo routes are closed with NEGATIVES (steps 3 and 4): the sector data is\nsimply not visible in b_m asymptotics. Both tried to shortcut past building\nthe canonical solutions, and failed for that same underlying reason.\n\nThe untried route is the real one: construct the theta-normalised canonical\nsolutions in the ramified single-slope picture and read the connection\nmatrix off them directly.\n\nPrerequisites ALREADY IN HAND (both algebraic, both survived):\n  - B_1,2 = ±sqrt(q-1)/q from the ramified edge polynomial (bean qou-pw8l)\n  - q-Gevrey order = Newton slope = 1/2, cross-checked independently\n\nThis is real work, not a refinement of steps 3-4. Level d=2 q-Borel /\ntheta-kernel resummation (RSZ, Asterisque 355 §3.3).\n\n## 2026-08-07 — canonical solutions BUILT; connection matrix NOT obtained\n\n**Done and solid.**\n- Both theta-normalised canonical solutions at ∞ constructed and verified by\n  substitution (residual ~1e-62 at 60 dps, z = 50/200/1000).\n  `computations/qbeta/c3_w2_c1_theta_canonical.py`\n- The theta-normalised series `h` is **entire in 1/z** — `|h_n|^{1/n}` falls\n  monotonically to 0.128 by n=80, `h_n ~ T^n p^{-n(n-1)/2}`. So the theta\n  normalisation fully absorbs the q-Gevrey divergence, and the ∞-solutions are\n  genuinely analytic rather than merely asymptotic. This is what makes a\n  numerical connection matrix feasible at all.\n- 0-side: indicial `t² + (q−1)t + (q−1) = 0`, discriminant `(q−1)(q−5)`, so a\n  conjugate pair exactly for `1 < q < 5` (substrate q₀ ≈ 1.11 is inside).\n  `|t| = √(q−1) = 0.33163018974662244642` (20 digits). Series recursion\n  derived; radius exactly 1. Lean: `QOU/QBeta/C1ZeroSideExponents.lean`.\n\n**NOT obtained — and the first attempt produced a false positive.**\n\nThe bases share no domain (`g` radius 1, `h` entire in 1/z), so the 0-solutions\nmust be propagated outward by the functional equation\n`y(p²w) = [(p²−1)y(pw) + (p²−1)y(w)]/(p⁴w²−1)`. Doing that and forming\n`P = Y₀⁻¹Y_∞` gave `P(pz) = P(z)` to all printed digits — which looks like the\nellipticity check passing and is **vacuous**. The basis is degenerate:\n\n    normalised determinant |det|/max²\n      k=0   2.4e-18      k=30  2.4e-20      k=60  9.1e-22      k=98  8.5e-23\n\nAlready 1e-18 **at the matching point, before any propagation**. A\nrank-collapsed matrix satisfies `P(pz) = P(z)` trivially, so the agreement\ncarried no information. Recorded as a negative.\n\n**Cause.** The normalisation `e_t(z) = θ_p(z)/θ_p(z/t)` puts the two conjugate\nexponents ~17 orders of magnitude apart (`col0/col1 ~ 1e17` at k=0), so the two\ncolumns are near-parallel numerically from the start. This is a construction\nproblem, not only propagation loss.\n\n**Next honest step.** A numerically stable 0-side basis. Candidates, none\ntried: rescale each column by its own magnitude before forming the matrix;\nbackward (Miller) recurrence, which is stable in the direction the forward one\nis not; or work with the solution *ratio* `y₁/y₂` and its elliptic transform\ndirectly, avoiding the matrix inverse entirely. Until one of these lands the\nStokes multipliers stay open.\n\n**Process note.** This is the fourth object in this arc whose name outran its\ncontent, and the first where the agent nearly committed the error rather than\nfinding it — the check that caught it was looking at the *conditioning* of a\nmatrix whose ellipticity had already \"passed\".\n\n## 2026-08-07 (later) — THE NEGATIVE ABOVE IS REFUTED; connection matrix OBTAINED\n\nEverything under \"NOT obtained\" is wrong, and none of the three proposed\nrepairs was needed. `computations/qbeta/c3_w2_c1_connection_matrix.py`,\nwitness `c3-w2-c1-connection-matrix.witness.json`, 7/7 checks.\n\n**The basis was never degenerate — it cannot be.** `p = √q` is real, so `θ_p`\nhas real coefficients and `θ_p(conj w) = conj θ_p(w)`. The exponents are a\nconjugate pair, so for real `z`, `|e_{t₁}(z)| = |e_{t₂}(z)|` **exactly**.\nMeasured ratio `1.0`; max deviation `0.0`. The \"~17 orders of magnitude apart\"\ndiagnosis describes something that cannot happen. Scale-invariant conditioning\n`|det|/(‖col₀‖‖col₁‖)` is **0.59 … 0.72** across the disc, not `1e-18`.\n\n**Three premises, all wrong:**\n\n1. *\"|det|/max² ≈ 2.4e-18 means rank collapse.\"* `|det|/max²` is not\n   conditioning — it is not invariant under rescaling one column. The\n   Casoratian obeys `W(pz) = −(q−1)W(z)/(p⁴z²−1)` **exactly** (verified to\n   `1e-150`), so it decays under outward propagation analytically, columns\n   staying independent. The decay that looked like collapse is a theorem.\n2. *\"The two bases share no domain.\"* `h` **entire in 1/z** means `Σ hₖz^{-k}`\n   converges for *every* `z ≠ 0`. With the 0-side radius 1 they overlap on the\n   whole punctured disc and match directly. The propagation that lost the\n   conditioning was never required.\n3. *\"`P(pz) = P(z)` passed, but vacuously.\"* It is **automatic** — for any two\n   fundamental matrices, `Y₀(pz) = A(z)Y₀(z)` and `Y_∞(pz) = A(z)Y_∞(z)`, so\n   `A` cancels. Never evidence, at any conditioning. Correctness check only.\n\nMost likely origin of the original numbers: a fixed symmetric truncation of\n`θ_p`. Its dominant term sits at `n* = log|w|/log p − 1/2`, already `~96` at\n`|w| ~ 150`, so a window like `n ∈ [−50, 50]` misses the peak entirely. This\nscript uses an adaptive window centred on `n*`.\n\n**Result.** `P = [[c₊, c₋], [conj c₊, conj c₋]]` — conjugate structure exact\n(dev `0.0`), elliptic per entry `1e-27 … 1e-55`, converged in (dps, NG, NH) to\n`1.4e-38`. `c₋` has **simple poles exactly at `z ∈ T·p^ℤ`** (zeros of\n`θ_p(−z/T)`); `|c₋·θ_p(−z/T)| → 1.1846e-18`, finite.\n\n**NOT claimed — flagging before it becomes the fifth instance.** `c₊` looks\nconstant at the substrate (`z`-spread `2.0e-27`, `arg c₊ =\n1.26603946254300268722`) and I was about to call it *the connection constant*\non Liouville grounds. It is **not** an exact constant: the `z`-variation is real\nand grows with `q` — `3.1e-23` at `q=1.35`, `1.2e-10` at `1.8`, `6.9e-6` at\n`2.5`, `2.5e-3` at `3.4`, `0.72` at `4.8` — and is **identical across dps\n140→320, NG 800→2200**, so it is not a precision artifact. \"Connection constant\"\nis a `q → 1` statement only. The law behind it is unidentified: fitting\n`ln(variation)` vs `1/log p` gives local slopes bouncing over `8.0 … 10.5`, and\nthe small-`q` points go non-monotonic at the numerical floor. `π² = 9.8696` (the\nq-modular scale) sits in that band — **observation, not identification**.\n\n**Stokes multipliers: STILL OPEN.** The connection matrix is a prerequisite for\nthem, not the same thing. That is the remaining work on this bean.\n\n## 2026-08-07 (later still) — POLE DIVISOR pinned, symbolic + Lean; π² retired\n\n`computations/qbeta/c3_w2_c1_pole_divisor.py`, witness\n`c3-w2-c1-pole-divisor.witness.json` (3/3), Lean\n`QOU/QBeta/C1ConnectionPoles.lean` (**sorry-free, machine-verified**).\n\n**The divisor is symbolic — nothing fitted.** Every pole of `P` sits where some\n`θ_p` vanishes, and `θ_p`'s zero set is a single `p`-orbit: `θ_p(w) = 0 ⟺\nw ∈ −p^ℤ`. With `T = √(q−1)/q^{3/4}`:\n\n| pole on `ℂ*/p^ℤ` | locus | source | intrinsic? |\n|---|---|---|---|\n| `[−1]` | `z ∈ −p^ℤ` | `θ_p(z)`, the **common** numerator of `e_t(z) = θ_p(z)/θ_p(z/t)` | **NO — normalisation artifact** |\n| `[−T]` | `z ∈ −T·p^ℤ` | `θ_p(z/T₊)` | yes |\n| `[+T]` | `z ∈ +T·p^ℤ` | `θ_p(−z/T)` | yes |\n\nSo `c₊` has simple poles at `[−1]`, `[−T]`; `c₋` at `[−1]`, `[+T]`. The `[−1]`\npole sits in **both** columns because it comes from the 0-side character's\ncommon numerator — it is an artifact of that normalisation, **not** connection\ndata. Only `[±T]` carry it.\n\n**Divisor proved COMPLETE by the residue theorem.** On `ℂ*/p^ℤ` the invariant\ndifferential is `dz/z`, so residues must sum to zero — and an elliptic function\n**cannot have a single simple pole** per fundamental domain, so finding one\nwould have proved a pole was still missing. All three poles fall in one\nfundamental annulus (radii ratio `1.0181 < p = 1.0536`), and each entry's two\nresidues cancel with a leftover falling **exactly linearly** in `ε` (decay\nfactors `10.0, 10.0`) — the `O(ε)` truncation of the limit estimate. Sum is\nexactly zero.\n\n**This resolves the `c₊` puzzle from the previous entry.** Both of `c₊`'s poles\n(`[−1]`, `[−T]`) lie on the **negative** real ray. The positive axis — the only\nregion the earlier script sampled — is maximally far from them on the torus,\nso `c₊` is flat there to `1e-27`; the residual wobble is just their tail, and it\ngrows with `q` because the torus shortens. **The π² observation is RETIRED** —\nwith the mechanism in hand there is no need to posit a modular constant, and no\nevidence for one. (It was recorded as \"observation, not identification\"; that\nwas the right call, and this is the follow-through.)\n\n**Lean, `C1ConnectionPoles.lean` — machine-verified, `lean-verify` exit 0,\n`#print axioms` = `[propext, Classical.choice, Quot.sound]` (no `sorryAx`):**\n\n- `qTheta_neg_zpow_eq_zero` : `θ_P(−P^{2k}) = 0` for **all** `k ∈ ℤ` — the `⊇`\n  direction of the zero locus, which is what places the poles.\n- Proof is an **involution** `n ↦ 2k−1−n`: it fixes the exponent\n  `−n(n+1)+2kn` (pure `ring`) and flips `(−1)ⁿ` (since `n + (2k−1−n) = 2k−1` is\n  odd), so the series is its own negative. **No summability hypothesis needed** —\n  `Equiv.tsum_eq` and `tsum_neg` are both unconditional in Mathlib. That is what\n  made this cheap; the analytic route would have needed bilateral summability.\n- Reparametrised by `p = P²` so the exponent is `−n(n+1)` with no integer\n  division. Nothing mathematical turns on it.\n\n**NOT proved in Lean, and stated in the file:** the **converse** (that `−p^ℤ`\nare the *only* zeros) is the Jacobi triple product; that these zeros are poles\n*of `P`* needs the analytic construction; divisor completeness needs elliptic\nfunction theory on `ℂ*/p^ℤ`. Whether Mathlib carries JTP was **not** settled —\nthe environment had only a partial olean cache and no Mathlib source, so its\nabsence there is not evidence either way. Worth checking before anyone scopes it.\n\n**Env note for whoever picks this up:** Lean *does* work in the web sandbox via\n`scripts/lean-toolchain-cache-restore.sh` + `scripts/lean-cache-restore.sh`\n(`release.lean-lang.org` and the GitHub release-asset path both 403; the vendored\n`lake-cache/toolchain-v4-24-0` branch is the only route). `lean` lands in\n`~/.elan/toolchains/…/bin` and is **not** put on `PATH` — export it, then\n`scripts/lean-verify.sh` works.\n\n**Stokes multipliers: STILL OPEN.** Unchanged. The divisor is now known\nsymbolically, which is the natural input to extracting them.\n\n## 2026-08-07 (fourth) — the INVARIANT `χ`; `[−1]` is unremovable but invisible; Mathlib has no JTP\n\n`computations/qbeta/c3_w2_c1_connection_invariant.py`, witness\n`c3-w2-c1-connection-invariant.witness.json` (5/5).\n\n**The basis-invariant connection datum is the cross-ratio**\n\n    χ(z) = P₀₀ P₁₁ / (P₀₁ P₁₀)\n\n0-side rebasing scales `P`'s **rows** by elliptic functions; ∞-side rescaling\nscales its **columns**; the cross-ratio is invariant under both. On the real\naxis, where `P = [[c₊, c₋], [c̄₊, c̄₋]]`,\n\n    χ = exp(2i (arg c₊ − arg c₋)),    |χ| = 1 **exactly**\n\nmatching the phase formula to `1e-121`, elliptic to `4.8e-26`.\n\n**`[−1]` cannot be removed — the obvious fix is impossible.** Any character\nwith multiplier `t` must be `e_t(z) = θ_p(cz)/θ_p(cz/t)` (the numerator has to\ncarry multiplier `cz`), so its zeros sit at `z ∈ −c⁻¹p^ℤ`: varying `c` **moves**\nthe artifact pole to `[−1/c]` but never deletes it. Worse, the rebasing ratio\n`r_t = e^{(c)}_t/e^{(1)}_t` drags in a further pole at `[−t]`. So \"re-normalise\nthe 0-side character to kill `[−1]`\" does not work as stated.\n\n**It does not need to.** `[−1]` is common to a **row** of `P`, so it appears\nonce in χ's numerator and once in its denominator and **cancels**. Confirmed\nboth ways: at the artifact pole `|P₀₀|` diverges to `1e73` while `|χ|` stays\nexactly `1`; and χ is numerically **identical** across `c ∈ {1, 1.7, 0.43, 2.9}`\n(dev `1e-109`). The artifact pole's location is a basis choice the invariant\ndoes not see.\n\n**Mathlib has NO Jacobi triple product** (source inspected at HEAD). It has\n`NumberTheory/ModularForms/JacobiTheta/{OneVariable,TwoVariable,Bounds,Manifold}`\ndefining the *additive* `jacobiTheta₂ z τ = ∑' n : ℤ, …`, but no triple product\n(the \"triple product\" matches are Jordan algebras, Hermitian functional\ncalculus, vector cross product) and **no theta zero-locus/vanishing results at\nall**. So the converse of `qTheta_neg_zpow_eq_zero` cannot be closed by reuse —\nit needs JTP from scratch *plus* a bridge from the additive theta to the\nmultiplicative `θ_p`. Recorded so it is not re-scoped as cheap.\n\n**Stokes multipliers: STILL OPEN.** χ is the invariant they must be functions\nof, not the multipliers themselves. That remains the work.\n\n## 2026-08-07 (fifth) — JTP infrastructure: summability + functional equation, both proved\n\n`QOU/QBeta/C1ConnectionPoles.lean` extended; `lean-verify` exit 0, all\n`#print axioms` = `[propext, Classical.choice, Quot.sound]` (no `sorryAx`).\n\nTwo new sorry-free theorems, the **shared prefix of every route to the\nconverse**:\n\n- `summable_qThetaTerm` — the bilateral series converges for `P > 1`, `w ≠ 0`.\n  `|term n| = exp(−L n² + (M−L)n)` with `L = log P > 0`, `M = log|w|`; one\n  completed square gives `−L t² + B t ≤ B²/(4L)`, so it is dominated by\n  `C·e^{−|n|}` with `B = |M−L|+1`, `C = exp(B²/(4L))`. Built from\n  `Summable.of_nat_of_neg` + `summable_geometric_of_lt_one` — Mathlib's own\n  `jacobiTheta₂` bound is not importable here (partial olean cache).\n- `qTheta_functional_equation` — `θ_P(P²w) = w·θ_P(w)`, i.e. `θ_p(pw) = wθ_p(w)`.\n  Both sides are `∑ P^{−n(n−1)}wⁿ`; reindex by `Equiv.subRight 1`.\n  Unconditional.\n\n**Why these and not JTP itself.** The vanishing theorem needs neither (the\ninvolution is unconditional), but *any* converse route needs `θ_p` to be a\ngenuine analytic object, and the functional equation is what forces the zero set\nto be a union of `p`-orbits.\n\n**Scoping the rest, from the Mathlib source.** Mathlib **has**\n`HasProd`/`Multipliable`/`tprod` and `Analysis/Meromorphic/{Divisor,\nIsolatedZeros, Order}`. It **lacks the argument principle** — which kills the\ncheap route (\"`θ_p` holomorphic on `ℂ*` plus `θ_p(pw) = wθ_p(w)` forces exactly\none zero per fundamental annulus; `−1` is one; done\"). So the two viable routes:\n\n  (a) prove the argument principle, then zero-count; or\n  (b) prove JTP via the product side — define `∏(1−xᵐ)(1+xᵐw)(1+xᵐ⁻¹w⁻¹)`,\n      show it satisfies the same functional equation, conclude the ratio is\n      elliptic and bounded hence constant.\n\nBoth are substantial multi-session jobs; (b) additionally needs Liouville on\n`ℂ*/p^ℤ`. **Not** a small job — do not re-scope it as one. The two lemmas above\nare the shared prefix either way, and are now done.\n\n## 2026-08-07 (sixth) — χ off-axis; TWO CORRECTIONS; precision warning\n\n`computations/qbeta/c3_w2_c1_invariant_structure.py`, witness\n`c3-w2-c1-invariant-structure.witness.json` (4/4).\n\n**⚠ PRECISION WARNING — the sibling scripts have NO off-axis signal.** They run\nat `DPS=120, NG=500, NH=60`, ample on the real axis but not off it: the ∞-side\ntruncation `|hₖz^{-k}| ~ |T/z|^k p^{-k(k-1)/2}` is ~`1e-48` at `|z|=0.42, k=60`,\nthe same size as the quantities measured there. At `z = 0.42i` those settings\nreport `log10|χ| = −45.80`; the **converged value is −73.4468**. The first\nnumber is pure truncation noise, and I nearly read a divisor off it.\n\nThe diagnostic that catches it: **`P(pz) = P(z)` is an algebraic identity**\n(both `Y₀`, `Y_∞` satisfy `Y(pz) = A(z)Y(z)`, so `A` cancels), so any measured\ndeviation is error and nothing else — a free error meter. It is `1.1` at the\ncoarse settings (no signal), `3.7e-66` at `DPS=200/NG=800/NH=110`, `5.9e-230`\nat `DPS=300`. **Check it before believing any off-axis number.**\n\n**CORRECTION: `|χ| = 1` on the real axis is automatic, not a finding.** The\noperator has real coefficients, so conjugation swaps the two 0-side solutions\n(a conjugate pair) while fixing the ∞-side ones (real), hence swaps `P`'s rows:\n\n    χ(conj z) = 1 / conj(χ(z))          (verified to 1e-268)\n\nOn the real axis `z = conj z`, so `|χ|² = 1` identically. The earlier entry\nreported `|χ| = 1` as characterising χ; it is a consequence of this symmetry.\nWhat the real axis genuinely carries is `arg χ = 2(arg c₊ − arg c₋)`.\n\n**Off-axis structure.** `|χ|` is independent of `|z|` (spread `3.1e-9` over a\nfull `p`-period at `arg = π/2`), and `log|χ|` is **exactly linear in `arg z`**\nout to `arg/π ≈ 0.4`, slope `−52.3046553508` per radian —\n`−2π/(log p · ln 10)` to `2.4e-65`. So χ behaves like `z^{i·2π/log p}` in that\nsector. It cannot *be* that (`z^{iλ}` is not single-valued on `ℂ*`). It then\n**saturates** at `−73.4468`, bend near `arg/π = 0.447` — and\n`arg(−t₂)/π = 0.446975`, a **0-side exponent direction**.\n\nPower-like behaviour in sectors, switching across rays fixed by the exponents,\nis the signature of a **theta quotient**: which term dominates the θ series\nchanges across those rays. So χ is presumably a ratio of `θ_p`'s in the\nexponents and `T`.\n\n**NOT determined: χ's divisor, hence not its closed form.** An elliptic function\nis fixed by its divisor up to a constant; the sector data constrains it but does\nnot supply it. That is the concrete next step, and it needs `DPS ≥ 200` throughout.\n\n**Stokes multipliers: STILL OPEN.**\n\n## 2026-08-07 (seventh) — conjugation, now in Lean\n\n**Now in Lean (2026-08-07, seventh):** the reflection law's core is formalised.\n`qThetaC_conj` — `θ_P` has real coefficients so it commutes with conjugation —\nand `norm_qThetaC_conj_pair` — for **real** `z`, `z/conj t = conj(z/t)`, so the\ntwo conjugate `0`-side exponents give **exactly equal** magnitudes. Both\nsorry-free (`[propext, Classical.choice, Quot.sound]`). That is the formal core\nof the refutation this whole arc restarted from: a basis putting the two\nexponents \"~17 orders of magnitude apart\" is **impossible**, not merely\nunobserved. No hypothesis on `t` needed.\n\nThe χ-level reflection law `χ(conj z) = 1/conj(χ(z))` itself stays numerical —\nit needs the full analytic construction (`Y₀`, `Y_∞`, matrix inverse), which is\nnot formalised.\n\n## 2026-08-07 (eighth) — χ's shape pinned; an UNRESOLVED CONTRADICTION, recorded not papered over\n\nChasing χ's divisor turned up a conflict in my own readings that I have **not**\nresolved. Recording it as an open problem rather than picking a story.\n\n**Solid (DPS=200, NG=800, NH=110; two independent routes agreeing to `1e-165`\n— the `Y₀⁻¹` route and an adjugate route that never forms the inverse or\ndivides by `det Y₀`):**\n\n- `log10|χ|` is **exactly linear** in `arg z`: `0, −13.693, −27.387, −41.080,\n  −54.773, −68.467` at `arg/π = 0 … 5/12` — perfect multiples. Slope\n  `−2π/log p` per radian.\n- `arg(χ)` is **constant on circles**, taking only `±0.566289281101`.\n- Together these are the signature of `χ = C·z^{i·2π/log p}`: then\n  `|χ| = |C|e^{−λ arg z}` varies with `arg z` while\n  `arg χ = arg C + λ ln|z|` is constant at fixed `|z|` — exactly as measured.\n- The profile is a symmetric **tent** about `arg = ±π/2`, apex `−73.4468`\n  (*not* the linear continuation `−82.16`), and `arg χ` **flips sign** there.\n\n**The contradiction.** These four measurements are jointly impossible:\n\n1. χ is `p`-elliptic (phase check `6.3e-90 … 6.2e-66` at complex `z`);\n2. χ is non-constant (`|χ|` ranges over `10^±73.4`);\n3. `|χ|` is **bounded** (the apex is real, not a cancellation floor — the\n   adjugate route, which has no `det Y₀` division, agrees to `1e-165`);\n4. χ is meromorphic in `z` (it is built from holomorphic `Y₀`, `Y_∞`).\n\nA bounded non-constant elliptic function on the compact torus `ℂ*/p^ℤ` does not\nexist (Liouville). So one of (1)–(4) is wrong.\n\n**Prime suspect: (1), and my checks of it were weak.** `p` is real positive, so\n`pz` has the *same argument* as `z`. Any function of `arg z` alone therefore\npasses `χ(pz) = χ(z)` **trivially** — and `|χ|` is very nearly a function of\n`arg z` alone (spread `3e-9` over a `p`-period). So the ellipticity checks in\nthe three earlier entries may carry much less information than claimed. The\nphase part is not vacuous, but it is consistent with `χ = C z^{iλ}` where\n`p^{iλ} = 1` by construction.\n\n**Second suspect: single-valuedness.** `z^{iλ}` is multivalued, and the tent\nplus the sign flip of `arg χ` at `±π/2` looks like branch structure, not a\nmeromorphic function's behaviour.\n\n**Consequence for the earlier entries.** Wherever they say \"χ is elliptic\",\nread \"χ passes `χ(pz) = χ(z)`, a check that is weak because `p` is real\". The\ncommitted witnesses' `chi_is_elliptic` check should be read that way too. The\ncross-ratio's *invariance under rebasing* (verified across `c`) is unaffected —\nthat was a genuinely different test.\n\n**Next step is to settle (1)–(4), not to hunt the divisor.** Concretely: compute\nthe winding number of χ around a closed loop generating the torus (the argument\nprinciple gives zeros − poles directly), and test single-valuedness by\ncontinuing `arg χ` around a full circle rather than sampling principal values.\nUntil that is done, **χ's divisor and closed form stay open**, and so do the\nStokes multipliers.\n\n## 2026-08-07 (ninth) — contradiction SHARPENED, and the search re-aimed\n\nRan the two tests the previous entry named. Both came back clean, which rules\nout the easy escapes and leaves one concrete possibility.\n\n**Single-valued.** Continuous unwrap of `arg χ` around the full circle\n`|z| = 0.41`, 48 points: total change `8.2e-202`, **winding number 0**. So χ is\nsingle-valued — the tent plus sign-flip is *not* branch structure, and suspect\n(2) of the previous entry is dead.\n\n**No divisor at the apex.** Dense sweep across `arg = π/2`: `|χ|` saturates\nsmoothly at `−73.446816124` and `arg χ` passes through zero *antisymmetrically*\n(`−8.05e-10` at `0.499π`, `+8.05e-10` at `0.501π`, `−4.8e-129` at `0.5π`). No\nzero, no pole, nothing singular there.\n\n**So the contradiction stands** — bounded + p-periodic + non-constant +\nmeromorphic. But one measurement I had been treating as exact turns out not to\nbe, and it is the way out.\n\n**The `|z|`-independence is NOT exact.** At `arg = π/2` across a full\n`p`-period: `−73.44681612731, −73.44681612555, −73.44681612442,\n−73.44681612731`. That wiggle is ~`3e-9` in `log10` and **returns exactly at\nthe period** — so it is real structure, not noise.\n\nThis matters because a non-constant meromorphic `f` **cannot** have `|f|`\ndepending on `arg z` alone: `log|f|` would be harmonic and therefore linear in\n`θ`, contradicting the measured tent. So the near-`|z|`-independence is an\napproximation, and the true function is (linear in `θ`) + (small periodic in\n`ln|z|`) — exactly how elliptic functions look on a **thin** torus, which\n`ℂ*/p^ℤ` is here: `log p = 0.0522` is small, so one period is far longer than\nthe other and everything is dominated by a single term with exponentially small\ncorrections.\n\n**Re-aimed search.** The divisor is a discrete set of *points*, and I was\nscanning one circle assuming `|z|`-independence made that sufficient. It does\nnot. Near a simple pole `|χ| ~ A/|z−z₀|`; with angular spacing `~0.05` at\n`r = 0.41`, a pole with residue `A ≲ 1e72` never lifts a neighbouring sample\nabove the observed `1e73.4` ceiling. **A weak-residue pole is entirely\nconsistent with everything measured** — which on a thin torus is exactly what\nto expect.\n\nSo: do **not** conclude χ is pole-free from a bounded scan. The next step is a\ntargeted 2D search over the fundamental annulus at `DPS ≥ 200`, or better, an\nargument-principle count on a *small* contour swept over the annulus, which\ndetects a weak pole regardless of residue size. Until then:\n\n- χ's divisor and closed form: **OPEN**\n- the bounded/elliptic/non-constant tension: **OPEN, and now precisely stated**\n- Stokes multipliers: **OPEN**\n\n## 2026-08-07 (tenth) — χ is NOT a cross-ratio in modulus; divisor still unlocated\n\nTwo structural gains, one negative. Divisor **not** found; stopping the search\nhere rather than half-running a wider sweep.\n\n**χ's modulus is a simple ratio, not a cross-ratio.** Working with\n`N = adj(Y₀)·Y_∞` (no inverse, no `det Y₀` division — the `det` cancels in the\ncross-ratio anyway):\n\n    |N₀₀| / |N₁₀| = 1.0   exactly, at every point tested\n\nand `N₀₀/N₁₀` is a **pure phase** that varies with `arg z`\n(`−0.820+0.572i` at `0.31π`, `0.931+0.364i` at `0.77π`). Hence\n\n    |χ| = |N₁₁| / |N₀₁|\n\nVerified against the tent directly: `log10|N₁₁| − log10|N₀₁|` gives\n`0, −27.39, −54.77, −73.45` at `arg/π = 0, 1/6, 1/3, 1/2` — reproducing the\nmeasured profile **including the apex** that broke linearity. So the apex is\njust where those two entries' magnitudes cross over; nothing singular about it,\nconsistent with the dense sweep finding no divisor there.\n\n`N₀₀ = W[y₂, yi₁]` and `N₁₀ = −W[y₁, yi₁]` are Casoratians of each 0-solution\nagainst the *same* ∞-solution. At **real** `z` the conjugate structure forces\n`N₀₀ = −conj(N₁₀)`, hence equal moduli — but this is measured at **complex** `z`\ntoo, where that argument does not apply. **Why `|N₀₀| = |N₁₀|` off the real axis\nis not explained**, and it is worth understanding: it may be the structural fact\nthat makes the whole invariant tractable.\n\n**Negative: the divisor is not where the entry minima suggested.** `N₀₁` and\n`N₁₁` range over ~92 orders of magnitude with minima near `arg/π ≈ 1.333` and\n`0.667`, so I zoomed there (`arg/π ∈ [1.25, 1.45]`, four radii over a\n`p`-period). `log10|N₀₁|` sits smoothly around `−37 … −38` and decreases\nmonotonically with radius — **no zero**. A zero needs `→ −∞`; nothing like it.\n\nSo: not at the apex, not at the entry minima I checked. Combined with the\nearlier weak-residue argument, a targeted 2D sweep over the **whole**\nfundamental annulus at `DPS ≥ 200` is what is left — or an argument-principle\ncount on small contours, which finds a weak pole regardless of residue.\n\n**Cheapest next probe, for whoever picks this up:** work with `N₁₁/N₀₁`\ndirectly rather than χ. It has the same divisor, needs half the evaluations, and\nits two factors are individually smooth and easy to scan for `→ −∞`.\n\nχ's divisor, the bounded/elliptic tension, and the Stokes multipliers all remain\n**OPEN**.\n\n## 2026-08-07 (eleventh) — χ = (A₁B₂)/(A₂B₁); winding flat but NOT decisive\n\nReal structural progress, divisor still unlocated, and one of my own tests\ncorrectly diagnosed as inconclusive.\n\n**The entries are Casoratians.** Writing `yi_j = A_j y₁ + B_j y₂`:\n\n    N₀₀ = W[y₂,yi₁] = −A₁W,   N₁₀ = −B₁W,   N₀₁ = −A₂W,   N₁₁ = −B₂W\n\nwith `W = W[y₁,y₂]`. So `χ = (A₁B₂)/(A₂B₁)`, and the earlier `|N₀₀| = |N₁₀|`\nsays **`|A₁| = |B₁|`** — the first ∞-solution has equal-modulus components in\nthe 0-basis. Still unexplained off the real axis.\n\n**Why the previous entry's zoom was looking for the wrong thing.** Every `N`\nobeys the Casoratian equation `W(pz) = −(q−1)W(z)/(p⁴z²−1)`. Verified: at\n`arg = 0.25π` that predicts `−0.967` decades per `p`-step; measured `−0.967`.\nSo `N₀₁` decreasing steadily is **quasi-periodicity, not a zero** — it never\ndives to `−∞` because it isn't supposed to. Only the elliptic *ratio*\n`N₁₁/N₀₁` can show the divisor.\n\n**`|χ|` is bounded, and now quantitatively so.** Spread of `log10|χ|` over a\n`p`-period, by angle: `1.5e-60, 7.2e-47, 3.5e-33, 1.7e-19, 8.6e-6` at\n`arg/π = 1/12 … 5/12` — **exactly geometric**, ratio `4.9e13` per step, i.e.\n`log10(spread) = −log10|χ| − 73.4`. Max spread `8.6e-6`: `|χ|` varies by a\nfactor `1.00002` across a full period. So `|χ| ∈ [1e−73.4, 1e73.4]` really is\nbounded, and the bounded/elliptic/non-constant tension is **sharp**, not an\nartifact of coarse sampling.\n\n**Winding vs radius: flat — and NOT decisive.** `W(r)` at 7 radii spanning a\n`p`-period: all `~1e-202`, i.e. **0** throughout. I ran this expecting it to\nlocalise the divisor by jumping. It cannot: the winding around `|z| = r` counts\nzeros *minus* poles inside the disc, so a zero and a pole at the **same\nmodulus, different angles** enter together and cancel `(+1) + (−1) = 0`,\nleaving `W(r)` flat. Recording this so nobody reads the flat result as \"χ has\nno divisor\" — it is consistent with a zero/pole pair at equal radius, which is\nexactly what the reflection law `χ(z̄) = 1/conj χ(z)` **predicts**: a zero at\n`z₀` forces a pole at `conj z₀`, same modulus, mirrored angle.\n\n**That is the strongest lead in this arc.** The reflection law makes zero/pole\npairs conjugate, hence equal-modulus, hence invisible to every radius-based\ntest I have run — which explains why the apex sweep, the entry-minimum zoom,\nand the winding scan all came back clean.\n\n**Next probe (specified, not run):** an argument-principle count over a\n**half-annulus** — `r ≤ |z| ≤ pr` restricted to `Im z > 0` — whose boundary\nseparates a conjugate pair. Non-zero count localises the zero; its conjugate is\nthe pole. Needs `DPS ≥ 200` and care with the contour along the real axis,\nwhere `|χ| = 1` exactly and `arg χ` is well-behaved.\n\nχ's divisor, the bounded/elliptic tension, and the Stokes multipliers remain\n**OPEN**.\n\n## 2026-08-07 (twelfth) — CONTRADICTION RESOLVED: χ is an order-2 elliptic function\n\nThe half-annulus count specified in the previous entry works, and it is **cheap**\n— which I should have seen sooner. By `p`-periodicity the two arcs of the\nhalf-annulus boundary cancel (`χ(pz) = χ(z)`, traversed in opposite directions),\nso the count reduces to tracking `arg χ` along the **two real segments**, where\n`|χ| = 1` exactly.\n\n    Δarg(χ) along [r, pr]     = 6.28318530718   = exactly 1 turn\n    Δarg(χ) along [−pr, −r]   = 6.28318530718   = exactly 1 turn\n    ---------------------------------------------------------------\n    zeros − poles in the UPPER half-annulus  =  2.0     (exact integer)\n\n**So χ is a genuine elliptic function of order 2**: two zeros in the upper\nhalf-annulus, and by the reflection law `χ(z̄) = 1/conj χ(z)` two poles at their\nconjugates in the lower half. Over the full torus zeros = poles, which is why\nevery full-circle winding came back 0.\n\n**Why every earlier scan came back clean — and it was not a weak residue.**\n`log|χ|` is linear in `arg z` with slope `164.3` per unit `arg/π`, and my\nangular sampling was `π/12`. So `log|χ|` moves **13.7 decades between adjacent\nsamples**. A pole sitting between two samples is completely masked by that\nvariation. The \"`|χ|` is bounded by `1e±73.4`\" reading was therefore a\n**sampling artifact**, not a fact — the poles are there, my grid straddled them.\nThe weak-residue hypothesis from the ninth entry was not needed.\n\n**Standalone fact worth keeping:** along each real ray, `arg χ` winds **exactly\nonce per `p`-period** while `|χ| = 1` identically. So χ restricted to `ℝ*`\ntraverses the unit circle once per period — a clean normalisation-free statement\nof the connection data.\n\n**Status of the four-way tension (eighth entry).** Resolved: (3) was the false\none. χ is *not* bounded; it is p-elliptic, non-constant, meromorphic and of\norder 2, with all four now consistent.\n\n**Next, and now well-posed:** locate the two zeros in the upper half-annulus by\nbisecting on the half-annulus count over angular sub-sectors (the same cheap\nreal-segment trick does not apply to sub-sectors, so this needs arc\ncontributions — but the count is small and the bisection is short). Their\nconjugates are the poles. With the divisor in hand, χ follows in closed form as\na ratio of `θ_p`'s up to a constant, which is what the Stokes multipliers need.\n\nStokes multipliers: still open, but the obstruction is now a bounded search, not\na contradiction.\n\n## 2026-08-07 (thirteenth) — LITERATURE MATCH for the symbolic form; one guess killed\n\n### The literature gives the shape, and it agrees with the measured order 2\n\nSearched the q-difference connection-problem literature. The relevant family is\n**q-Airy / Ramanujan / Hahn–Exton q-Bessel** — rank-2, regular singular at `0`,\nslope-1 irregular at `∞`, i.e. exactly our C1 setting. Key sources:\n\n- **Morita**, *A connection formula between the Ramanujan function and the\n  q-Airy function*, arXiv:1104.0755 — and *A Connection Formula of the\n  Hahn–Exton q-Bessel Function*, SIGMA 7 (2011) 115, arXiv:1105.1998.\n- **Morita**, *The Stokes phenomenon for the q-difference equation satisfied by\n  the Ramanujan entire function*, Ramanujan J. (2013); and for `₃φ₁`,\n  arXiv:1402.3903.\n- **Ramis–Sauloy–Zhang**, *Local analytic classification of q-difference\n  equations*, Astérisque **355** (2013), arXiv:0903.0853 — the framework\n  (q-analogue of Birkhoff–Malgrange–Sibuya, Stokes sheaf, Zhang's discrete\n  summation).\n- **Explicit evaluation of the q-Stokes matrices for certain confluent\n  hypergeometric q-difference equations**, arXiv:2412.02281 — closest to a\n  ready-made answer; **not read** (arxiv.org is egress-blocked from this\n  sandbox, as are numdam, emis, sigma-journal, even wikipedia — only WebSearch\n  works here).\n\n**Morita's connection formula**, in the form the search surfaced:\n\n    A_{q²}(−q³/x²) = 1/((q,−1;q)_∞) · { θ(x/q)·Ai_q(−x) + θ(−x/q)·Ai_q(x) }\n\nThe connection coefficients are **theta functions whose arguments differ by a\nsign** — structurally the same `[±T]` pairing we found. Consequently\n`χ = (A₁B₂)/(A₂B₁)` is a ratio of **four** thetas, hence an elliptic function of\n**order 2** — which is exactly the order measured independently by the\nhalf-annulus count. Two independent routes to the same order is a genuine\ncross-check, and it makes the expected closed form\n\n    χ(z) = C · θ_p(z/α)·θ_p(−z/ᾱ) / [ θ_p(−z/α)·θ_p(z/ᾱ) ]\n\n(the conjugate pairing forced by `χ(z̄) = 1/conj χ(z)`), with `α` in the lower\nhalf-plane so that both zeros land in the upper half-annulus, as counted.\n\n### Killed: the guess `α = t₂`\n\n`arg(−t₂)/π = 0.446975` and `arg(t₁)/π = 0.553025` straddle `π/2` and coincide\nwith where the tent bends, so `α = t₂` looked compelling. **It is not\nestablished, and the numbers I first took for confirmation are invalid.**\n\nAt `z = −t₂p^k` we have `z/t₂ = −p^k`, so `θ_p(z/t₂) = 0` and the 0-side basis\nelement `y₂ = θ_p(z)/θ_p(z/t₂)·g₂(z)` **itself blows up**. χ cannot be evaluated\nthere by this construction. The tell: `log10|χ|` at `k = 3,4,5` came out\n`−32.22, −32.45, −31.98` — but χ is `p`-periodic, so those must be **equal**.\nThey are not, so they are noise. A 1% step off the point moves the value from\n`−32.4` to `−73.1`; that is the singular basis element, not χ.\n\nSo the divisor angles remain **unmeasured**. The bend at `arg(−t₂)` is\nsuggestive but is equally explained by the basis singularity sitting there.\n\n### State\n\n- Order 2: **established** (half-annulus count = 2.0 exact, plus literature).\n- Closed form up to `α` and `C`: **predicted**, not verified.\n- `α`: **open**. Must be found by a method that avoids evaluating χ where the\n  0-side basis is singular, i.e. away from `−t_j p^ℤ` and `−p^ℤ`.\n- The `D(θ)` bisection (sector count `= (D(θ₁)−D(θ₂))/2π`, arcs cancelling by\n  periodicity) was launched but had not finished when the session ran out; it\n  is the right method and is cheap per angle. **Re-run it** —\n  `scratchpad/probe_bisect.py`, ~273 evaluations at `DPS=200`.\n\nStokes multipliers: still open, but the target is now a two-parameter fit\n(`α`, `C`) against a known functional form, not an open-ended search.\n\n## 2026-08-07 (fourteenth) — zeros LOCALISED by bisection; `α = t₂` excluded by a hair\n\nThe `D(θ)` sector count works and is fast (~15 s per angle at `DPS=200`,\n`N=16`). Recall `count[θ₁,θ₂] = (D(θ₁) − D(θ₂))/2π` with the arcs cancelling by\nperiodicity, so `D(θ)/2π` steps **down by 1** at each zero's angle.\n\n    θ/π   ≤ 0.44        D/2π = +1\n    θ/π ∈ [0.46, 0.54]  D/2π =  0\n    θ/π   ≥ 0.56        D/2π = −1\n\nSo the two upper-half zeros sit at `θ/π ∈ (0.44, 0.46)` and `(0.54, 0.56)`,\nsymmetric about `π/2` — as the reflection law requires. Twelve bisection steps\non the first:\n\n    zero angle / π  ∈  [0.4469677734375, 0.44697265625]      (width 4.9e-6)\n    arg(−t₂)/π      =   0.4469745097210151\n\n**`arg(−t₂)/π` lies OUTSIDE that bracket**, above it by `≈1.85e-6`.\n\n**This survived the obvious objection.** The bisection's worst discretisation is\nexactly at the step, where `arg χ` turns fastest, so I re-ran with radial\nresolution `N = 16, 32, 64`. The verdict is **identical at every N**:\n`D(tgt−1e-5) = 1.0` while `D(tgt−1e-7) = 0`, i.e. the step sits strictly *below*\n`arg(−t₂)`. Not a sampling artifact.\n\nSo the zero angle agrees with `arg(−t₂)` to about **five significant figures**\nand is **not equal to it**. `α = t₂` is excluded — another instance of this\narc's signature pattern, an object that almost carries the name.\n\n**Caveat, stated because the margin is thin.** The discrepancy is `~1.4e-5`\nradians. χ is accurate to `~1e-66` relative there (the entrywise ellipticity\ncheck at `DPS=200`), and the step is sharp (`D` reads `1.0` vs `2.3e-60`, never\nanything between), so the localisation should be trustworthy — but **one\nconfirmation at `DPS ≥ 300` is worth doing before treating the exclusion as\nfinal**, since a `4e-6` relative near-miss is precisely the size where I would\nwant a second precision to agree.\n\n### Where this leaves the symbolic form\n\nThe predicted shape from the literature stands:\n\n    χ(z) = C · θ_p(z/α)·θ_p(−z/ᾱ) / [ θ_p(−z/α)·θ_p(z/ᾱ) ]\n\norder 2, zeros at `−α p^ℤ` and `ᾱ p^ℤ`, poles at the conjugates — all\nconsistent with the measured count and symmetry. What is now pinned is\n`arg(−α)/π ∈ [0.44696777, 0.44697266]`, and `|α|` is **not yet measured** (the\n`D(θ)` method sees only angles). Getting `|α|` needs a radial locator: fix\n`θ = θ₀` and find where `|χ|` actually vanishes along that ray — now feasible\nbecause the angle is known to `5e-6`, so the ray passes essentially through the\nzero.\n\n**Next:** (i) re-confirm the exclusion at `DPS = 300`; (ii) locate `|α|` by a\nradial scan at `θ₀`; (iii) with `α` in hand, fit `C` and verify the closed form\nagainst χ at a dozen independent points. Then the Stokes multipliers follow.\n\n## 2026-08-07 (fifteenth) — zero LOCALISED in both coordinates; α ≠ t₂ confirmed twice\n\n**(i) The exclusion holds at two precisions.** `D(tgt−1e-5) = 1.0` but\n`D(tgt−1e-7) = D(tgt) = 0`, identical at `DPS=200` and `DPS=300`. The step sits\nstrictly below `arg(−t₂)`, so **`α ≠ t₂`** — the five-significant-figure\nagreement is a near-miss, not an identity.\n\n**(ii) A method that could not have worked, and why.** I first tried a radial\nscan at the known angle looking for `|χ|` to dip. It gave a mild 1.2-decade dip\nwith its minimum at a non-integer `p^3.68` — useless. The reason is structural:\nwith the ray passing within `~1e-6` of the zero, the dip has **radial width\n`~1e-6`**, while my 24 samples were spaced `9e-4` apart. A dip-hunting scan\nneeds ~10⁴ points to see anything. Recording so it is not retried.\n\n**(iii) The method that works: winding concentration.** Along a ray at `θ` just\nbelow the zero's angle, `D(θ) = 1`, and that `2π` is not spread out — it\naccumulates **at the zero's radius**. Tracking cumulative `Δarg` along the ray\nwith 40 radial points, one step carries `0.4979` of a turn (the next largest is\n`0.016`), pinning\n\n    zero radius  |z₀| ∈ [0.4010447693, 0.4015681768]     (mod p^ℤ)\n    zero angle   arg(z₀)/π ∈ [0.4469677734, 0.4469726563]\n\nSo, with zeros at `−α p^ℤ`, normalising `|α|` into `[|t₂|, |t₂|p)`:\n\n    α ≈ 0.34317 · exp(−i · 0.55303 π)        (mod p^ℤ)\n    t₂ =  0.33163 · exp(−i · 0.5530255 π)\n\nSame angle to `~5e-6`, but `|α|/|t₂| ≈ 1.0348 = p^0.656` — **not** a power of\n`p`, so they differ in modulus too, consistently with the angular exclusion.\n\n**Not identified, and deliberately not guessed.** `|α|` is currently known only\nto `~0.13%` (the radial bracket width), which is far too loose to name.\n`|α|/T ≈ 1.119` is within `0.8%` of `q = 1.10998` — that is *not* an\nidentification, and at this precision it would be exactly the kind of claim this\narc keeps having to retract. Tighten the bracket first.\n\n**Next:** bisect the radial bracket by the same winding-concentration trick\n(each step halves it, ~10 steps gets `|α|` to `1e-6`), then identify `α` against\n`T`, `t_j`, `q` and their `p`-powers, then fit `C` and verify the closed form at\na dozen independent points.\n\n## 2026-08-07 (sixteenth) — |α| IN CLOSED FORM: `q^{3/4}`; and my angular \"exclusion\" retracted\n\n**`|α|` is identified.** Four rounds of winding-concentration refinement on the\nradial bracket:\n\n    |z₀| = 0.4013259652699224 ± 1.6e-9\n\nand then\n\n    |α|/q = p^(−22.4999999639)      →   |α| = q · p^(−22.5)\n\n`p^{−22.5}` to `3.6e-8`, comfortably inside the `4.8e-9` relative uncertainty on\n`|α|`. Reducing mod `p^ℤ` (α is only defined up to that):\n\n    **|α| ≡ q^{3/4}**          (measured/q^{3/4} = p^(−22.00), exact)\n\n`|α| = 0.3431826791252214`, `q^{3/4} = 1.0813989643155`, ratio `p^{−22}` on the\nnose. This is a genuine closed form, not a fit: the exponent lands on an integer\nto 8 digits.\n\n**And `q^{3/4} = |t|/T` identically** (since `T = √(q−1)/q^{3/4}` and\n`|t| = √(q−1)`). So `|t₂/T| = q^{3/4}` matches the measured `|α|` **exactly**,\nmaking\n\n    **α = t₂ / T**      (mod p^ℤ)\n\nthe natural candidate — right modulus exactly, and right angle to `~2e-6`.\n\n### RETRACTION: the angular exclusion of `α = t₂` was not established\n\nThe fifteenth entry claimed `α ≠ t₂` partly on an angular step sitting `1.85e-6`\nbelow `arg(−t₂)`, and defended it by noting the answer was **identical at radial\nresolution `N = 16, 32, 64`**. That defence is void.\n\nThe zero sits within `~1e-6` of the probing ray, so `arg χ` executes its fast\nswing over a radial width `~1e-6`. Radial spacing at `N = 64` is `3.3e-4`. **All\nthree resolutions step clean over the swing in exactly the same way** — their\nagreement is not evidence of convergence, it is evidence that none of them\nresolves the feature. I read insensitivity as robustness. Same error class as\nthe `|χ|`-is-bounded reading: a null result from a probe that could not have\ndetected the thing.\n\n**What survives.** `α ≠ t₂` still holds, but on the *modulus*, which is solid\nand independent: `|z₀|/|t₂| = p^3.65675`, not an integer power, whereas\n`|z₀|/q^{3/4} = p^{−19}`… i.e. `|α| ≡ q^{3/4} ≠ |t₂|`. So `t₂` itself is out;\n`t₂/T` is not, and is now the leading candidate.\n\n**Next:** test `α = t₂/T` directly — predict the zero at `z = −(t₂/T)p^k`,\nchoose `k` putting it in the working annulus, and check the winding\nconcentration lands there. If it does, fit `C` and verify\n\n    χ(z) = C · θ_p(z/α)·θ_p(−z/ᾱ) / [θ_p(−z/α)·θ_p(z/ᾱ)]\n\nat a dozen independent points. Note `α = t₂/T` is *dimensionally* the natural\nobject: it is the 0-side exponent measured in units of the ∞-side scale, which\nis exactly what a connection coefficient between those two singularities should\ndepend on.\n\n## 2026-08-07 (seventeenth) — **CLOSED FORM OBTAINED**; the retraction was right\n\n**χ has a closed form, and the constant is 1.**\n\n    χ(z) = θ_p(z/α) · θ_p(−z/ᾱ) / [ θ_p(−z/α) · θ_p(z/ᾱ) ],    α = t₂/T\n\ni.e. `χ(z) = θ_p(zT/t₂)·θ_p(−zT/t₁) / [θ_p(−zT/t₂)·θ_p(zT/t₁)]`.\n\n**Verification:** fitted `C = 1.0 + 3.7e-73i` (so `C = 1` exactly, no constant\nneeded), and worst relative deviation **`5.3e-63`** across **twelve independent\npoints** spanning `|z| ∈ [0.29, 0.62]` and `arg/π ∈ [0, 1.83]` — including the\nreal axis, the imaginary axis, and generic complex points.\n`|α| = 1.081398964315461 = q^{3/4}` exactly.\n\n**The sixteenth entry's retraction was correct.** With the radius known\nprecisely, a fine *angular* scan at that radius resolves the zero, and its\nminimum lands on `arg(−t₂)/π = 0.446974509721015132` with **difference exactly\n`0.0`** (dip to `1e-80`, ~3.5 decades below neighbours at `±2e-6`, symmetric).\nSo `α = t₂/T` — the angular \"exclusion\" of the fifteenth entry was indeed the\nunresolvable-ray artifact, as suspected.\n\n**`α = t₂/T` is the dimensionally natural object:** the 0-side exponent measured\nin units of the ∞-side scale — exactly what a coefficient connecting those two\nsingularities should depend on. `|α| = q^{3/4} = |t|/T` follows identically.\n\n**Lean:** `connRatio_elliptic` (sorry-free) proves this closed form is\n`p`-elliptic, division-free (cross-multiplied, so no nonzero hypotheses on the\ntheta values), directly from `qTheta_functional_equation`. The four factors\n`z/a, −z/b` over `−z/a, z/b` contribute `−z²/(ab)` to each side and cancel. That\nproves the *shape* is right; that χ **equals** it stays numerical, since it\nneeds the analytic construction.\n\n**Stokes multipliers.** With χ in closed form the invariant is fully determined.\nWhat remains is the (convention-dependent) step from χ to the multipliers\nproper — and the literature to lean on is arXiv:2412.02281, still unread here\n(arxiv is egress-blocked from this sandbox).\n\n## 2026-08-07 (nineteenth) — WHY the multipliers never fell out: they need the DIVERGENT presentation\n\nRead Lin–Ma–Xu §3.1 (`library/arxiv-2412.02281v1/2412.02281v1.pdf`, uploaded by the owner). Their\n**Definition 3.3**:\n\n    connection matrix:  F_q^(∞)(z,λ) · U_q(z,λ) = F_q^(0)(z)\n    q-Stokes matrix:    F_q^(∞)(z,μ) = F_q^(∞)(z,λ) · S_q(z,λ,μ)\n\nso `S_q(λ,μ) = U_q(λ)·U_q(μ)⁻¹`. The Stokes matrix compares **two q-Borel\nresummations in different directions `λ, μ`** of the *same* formal solution.\nTheir `Ĥ_q` is genuinely **divergent** (their Prop 3.1: only the last column\nconverges), and `[λ;q]`-summability is what produces the `λ`-dependence.\n\n**Our ∞-side series is CONVERGENT.** The theta normalisation\n`y = θ_p(z/T)⁻¹h(z)` absorbs the q-Gevrey divergence completely — `h` is entire\nin `1/z` (first entry of this bean). So our construction has **no `λ` at all**,\nno direction-dependence, and therefore the q-Stokes matrix in the Lin–Ma–Xu\nsense **cannot be read off what we built**, and is plausibly trivial in this\nnormalisation.\n\n**This explains the whole arc's residual puzzle.** Every time the connection\nmatrix got sharper, the \"Stokes multipliers\" did not follow — because they are\nnot a function of the connection matrix in the theta-normalised presentation.\nThey live in the *summation-direction* dependence, which theta-normalisation\nremoves by construction. The trade is real, not a loss: the divergence went\ninto the theta factor, so the Stokes data now sits in the **choice of theta**\n(the theta torsor / Stokes sheaf of Ramis–Sauloy–Zhang), not in `λ`.\n\n**So the remaining work is one of two concrete routes:**\n\n(a) **Redo the ∞-side without theta-normalisation.** Keep the divergent formal\n    series, q-Borel–Laplace resum it in two directions `λ ≠ μ` avoiding the\n    singular set, and form `S_q = U_q(λ)U_q(μ)⁻¹` directly. This is Lin–Ma–Xu's\n    route and is fully explicit for their family; our operator must first be\n    matched to their normal form (their Fuchsian point is at `∞`, ours at `0`,\n    and their convention is `0 < q < 1` vs our `p > 1` — a reciprocal-and-swap\n    away).\n\n(b) **Stay theta-normalised and use the theta torsor.** Compare normalisations\n    `θ_p(cz/T)` across `c`; the transition cocycle is the Stokes data in the RSZ\n    picture. Note we already proved χ is invariant under the *0-side* rebasing\n    `c` — the ∞-side analogue is exactly the untested direction, and is the\n    cheap next probe.\n\nRoute (b) is closer to what is already built and reuses the existing machinery;\nroute (a) is the one with a ready-made explicit answer in the literature.\n\n**Nothing here retracts the closed form** — χ and its divisor stand. What is\ncorrected is the expectation that the multipliers follow from them directly.\n\n## 2026-08-07 (twentieth) — Morita read; SAME ramification convention; inversion formula in Lean\n\nOwner uploaded the requested papers (`library/`): Morita arXiv:1104.0755v2 and\n1105.1998v3, arXiv:1203.3404v1, 1404.2541v1, Sauloy AIF 2000\n(`AIF_2000__50_4_1021_0.pdf`) and AIF 2009. **RSZ Astérisque 355 was already\nthere** as `library/arxiv-0903.0853v3/0903.0853v3.pdf` — worth knowing the folder is a large\nexisting library, not just today's additions.\n\n**Morita uses `q = p²` — our exact ramification convention.** (1105.1998 §2:\n\"We assume `q` satisfies `0 < |q| < 1` and `q = p²`.\") So his Hahn–Exton\nq-Bessel setting is not merely analogous to C1; it is set up the same way. The\none mismatch is `|q| < 1` against our `p > 1` — reciprocal.\n\n**His Theorem 1** (Hahn–Exton connection formula, origin ↔ infinity) has exactly\nthe structure we found: two terms whose coefficients are **theta quotients with\nsign-flipped arguments**, `θ_p(p^{ν+2}/x)` against `θ_p(−p^{ν+2}/x)`, over\nq-Pochhammer constants. That is the third independent confirmation of the\n`[±α]` pairing, after Lin–Ma–Xu and our own numerics.\n\n**Two identities he records that we did not have:**\n\n1. **Jacobi triple product**, stated outright: `θ(x) = (q, −x, −q/x; q)_∞`.\n   Confirms the product form for the converse of our zero locus. Still not a\n   Lean proof, but it settles what the target statement is.\n2. **Inversion formula** `x·θ(1/x) = θ(x)`. In our normalisation this reads\n\n       θ_P(1/w) = w · θ_P(w)\n\n   — **now proved in Lean**, `qTheta_inversion`, sorry-free and unconditional.\n   Reindex `n ↦ −n` on the left, `n ↦ n−1` on the right; both sides are\n   `∑ P^{−n(n−1)} wⁿ`. It is genuinely new information, not a restatement of\n   the functional equation `θ_P(P²w) = w θ_P(w)`.\n\n**Convention map, for anyone porting his formulas.** With `n ↦ −n`,\n`θ_ours(w) = θ_Morita(1/w)` up to that reindex, and his `|q| < 1` is our\n`p > 1`. So a Morita formula transfers by inverting the argument and the base.\n\n**Still open, unchanged:** the Stokes multipliers need the divergent\npresentation (nineteenth entry). Morita obtains his connection formula by\nq-Borel/q-Laplace resummation following Zhang — i.e. exactly route (a). His\npapers are therefore the worked rank-2 template for it, and are now in-repo.\n\n## 2026-08-07 (twenty-first) — the Stokes multipliers are very likely TRIVIAL, and the connection matrix is the whole story\n\nRead RSZ (`library/arxiv-0903.0853v3/0903.0853v3.pdf`) §5. Their definitions:\n\n- `Λ_I := Iₙ + Matₙ(A₀)`, automorphisms **infinitely tangent to the identity**;\n- `Λ_I(M) ⊂ Λ_I`, those that are automorphisms of `M` — *\"this is also called the\n  **Stokes sheaf** of the module `M`\"*;\n- *\"`Λ_I(M)` is a sheaf of **unipotent (and even triangular)** groups\"* —\n  triangular **with respect to the slope filtration**;\n- and the classification: `F(M₀) ≅ H¹(E_q, Λ_I(M₀))`, the analytic isoformal\n  classes inside a formal class. Their formal class is\n  `M₀ = P₁ ⊕ … ⊕ P_k` with **distinct** slopes `μ₁ < … < μ_k`.\n\n**Consequence for a pure isoclinic module (one slope): the slope filtration has\na single step, the unipotent group is trivial, `H¹` is a point, and the formal\nclass contains exactly one analytic class. No Stokes phenomenon.**\n\n**C1 after ramification is pure of a single slope.** The Newton polygon result\nfrom the top of this arc is *single edge, slope −1/2*, non-integral, ramified to\n`−1` (integral) — one edge, hence one slope, hence pure isoclinic. The two\ncanonical solutions `T₊ = +T`, `T₋ = −T` are two *exponents at the same slope*,\nnot two slopes.\n\n**So the object this bean has been chasing since its creation very likely does\nnot exist as a separate invariant.** All the transcendental data sits in the\nconnection matrix between `0` and `∞` — which we now have, in closed form, with\nconstant 1:\n\n    χ(z) = θ_p(zT/t₂)·θ_p(−zT/t₁) / [θ_p(−zT/t₂)·θ_p(zT/t₁)]\n\n**Cross-check that this is the right reading, not a convenient one.** Lin–Ma–Xu\nget *nontrivial* q-Stokes matrices because their system\n`D_qF = (E_nn + A/z)F` has `E_nn = diag(0,…,0,1)`: slopes `{0, 1}` — **two**\nof them, so their `Λ_I(M₀)` has genuine off-diagonal blocks\n`Hom(P_0, P_1)`. That is exactly the structural difference, and it explains\nboth why they have Stokes data and why we could never extract any.\n\nIt also retroactively explains the nineteenth entry: our ∞-side series came out\n**convergent** under theta-normalisation. For a pure module that is not a\nsurprise or an artifact of a lucky ansatz — there is nothing to resum, because\nthere is no Stokes phenomenon to be summed across.\n\n**Confidence and what would falsify it.** The argument is: (i) single Newton\nedge ⇒ pure isoclinic; (ii) pure ⇒ trivial Stokes sheaf ⇒ `H¹` a point. Step\n(ii) is RSZ's own framework read directly. Step (i) rests on this arc's Newton\npolygon computation, which is independently checked and was never disturbed by\nany of the corrections. **Caveat worth stating:** RSZ's explicit constructions\nare developed for *integral* slopes; ours is integral only after ramification,\nand the non-integral case is van der Put–Reversat [56]. Someone who owns the\ndomain should confirm that the ramified module is the right object to apply the\ntriviality to — I am reading a framework, not deriving it.\n\n**Recommended status change:** this bean's stated goal (\"the genuine untried\nroute to the Stokes multipliers\") is arguably **achieved by dissolution** — the\nroute was built, and it showed the target is trivial. The deliverable is the\nconnection matrix and its invariant, both in closed form, plus nine sorry-free\nLean theorems. Leaving `in-progress` for the owner to decide, since retiring a\nlong-standing target is not mine to call unilaterally.\n\n## 2026-08-07 (twenty-second) — DVRSZ confirms \"pure\"; Mathlib entry point found; ROAST\n\n### DVRSZ survey confirms the triviality reading, in its own words\n\n`library/equations-aux-q-differences/Equations_aux_q-differences.pdf` (Di Vizio–Ramis–Sauloy–Zhang):\n\n- *\"On parle de système ou de module **pur** lorsqu'il y a **une seule pente**\"* —\n  pure ⟺ a single slope. Our terminology matches theirs exactly.\n- *\"à chaque pente du polygone de Newton une équation caractéristique … dont les\n  racines sont les **exposants** attachés à cette pente\"* — exponents belong to a\n  slope. So `T₊, T₋` are two **exponents at one slope**, not two slopes. This is\n  the step the twenty-first entry needed and it is now confirmed from the\n  survey's own definitions, not inferred.\n- *\"le module admet une filtration canonique à quotients purs de pentes\n  décroissantes\"* — the slope filtration, whose single step (for us) is what\n  makes `Λ_I(M)` trivial.\n\n### Mathlib entry point for step 1 (holomorphy) — FOUND\n\n    TendstoLocallyUniformlyOn.differentiableOn :\n      TendstoLocallyUniformlyOn F f φ U → (∀ᶠ n in φ, DifferentiableOn ℂ (F n) U)\n        → IsOpen U → DifferentiableOn ℂ f U\n\nexists in `Mathlib.Analysis.Complex.LocallyUniformLimit`. So `qThetaC`\nholomorphic on `ℂ*` is reachable: partial sums are finite sums of\n`P^{−n(n+1)} wⁿ`, differentiable off `0`; Weierstrass M-test on a compact\nannulus `r ≤ |w| ≤ R` gives locally uniform convergence (the bound is the same\ncompleted square already used in `summable_qThetaTerm`). **Not attempted yet** —\nthis is the concrete next Lean task and needs no new literature.\n\nAbsent, confirmed by search: `DifferentiableOn.tsum`,\n`differentiableOn_tsum_of_summable_norm`. The `TendstoLocallyUniformlyOn` route\nis the one that exists.\n\n### ROAST — critical assessment of this whole arc\n\nStanding red-team license, AGENTS.md. Being blunt because the arc's own history\njustifies it.\n\n1. **The headline is numerics, not a derivation.** `χ = closed form` rests on 12\n   sample points at `5.3e-63`. That is strong evidence and it is *not* a proof.\n   Every \"verification\" in this arc has been evaluation at chosen points; the\n   arc has never derived the closed form from the recursions.\n\n2. **The triviality conclusion is a framework reading by a non-expert.** I read\n   RSZ's definitions and drew a corollary. I did **not** check that the\n   *ramified* module is the right object to apply it to. RSZ explicitly restrict\n   their constructions to **integral** slopes and point at van der Put–Reversat\n   for the non-integral case — and our slope is non-integral **before**\n   ramification. \"Ramify, then apply integral-slope theory\" is exactly the step\n   I skipped. This is the weakest load-bearing claim in the arc.\n\n3. **Four retractions in one session.** The degeneracy negative (wrong), `π²`\n   (retired), the angular exclusion of `α = t₂` (retracted), `|χ| bounded`\n   (sampling artifact). The common cause every time: **a null result from a probe\n   that could not have detected the thing**. The closed form is vulnerable to the\n   same failure mode — it is verified where it was sampled.\n\n4. **`α = t₂/T` is clean but thinly pinned.** `|α| = q^{3/4}` landed on\n   `p^{−22.5}` to `3.6e-8`, and the angle was fixed by a dip minimum at one\n   radius. One number, one method. It has not been re-derived independently.\n\n5. **No stated connection to the physics.** This arc is a q-difference\n   connection problem. Whether C1's connection data feeds the mass-binding chain\n   — what the folio is actually about — is nowhere established here. If the\n   multipliers are trivial, then the \"Stokes multipliers for C1\" thread may have\n   been chasing a non-object from its creation, and the payoff is a closed-form\n   connection matrix **with no stated downstream consumer**. That should be\n   settled before more effort goes in.\n\n6. **The Lean coverage is inverted.** Nine sorry-free theorems, all on the easy\n   algebraic layer (reindexing identities on a bilateral series). **Zero** of\n   them support any claim that would change a conclusion. The Lean work is real\n   and reusable, but it is not load-bearing for anything asserted in this arc.\n\n**Recommendation.** Before further formalisation, settle (5) — does anything\nconsume this? — and get a domain owner to rule on (2). Formalising step 1 is\ncheap and safe; formalising toward the triviality claim would be building on the\nleast-verified thing here.\n\n## 2026-08-07 (twenty-third) — CORPUS-GREP MISS: the triviality was already known here\n\n**I re-derived a result the corpus already had, because I never ran the\ncorpus-grep AGENTS.md mandates.** Owning it plainly.\n\n`conj:qdifference-kernel-prolongation-symbol` (`mass-theory/`), author notes\ndated **2026-07-20**, already records:\n\n- *\"(Door-i) analytic q-summation AND ramified pullback both obstructed by\n  **ISOCLINICITY** (**C1 pure isoclinic**, GGM anisoclinic; **RSZ Thm 2.2.1 /\n  2.2.4 / 5.5.7**) — a permanent invariant preserved by every module\n  transform.\"*\n- *\"Door-v: the residual … is **NOT a Stokes datum** (unipotent part trivial,\n  `U → I`; connecting matrix constant on `gr`).\"*\n- *\"(B) numeric **connection-matrix theta-growth `q^{m²/4}`**\"*\n\nSo: **C1 pure isoclinic** and **unipotent part trivial** were both already\nestablished in-corpus, with RSZ theorems cited *by number* — months before this\nsession. My twenty-first entry re-derived them from RSZ §5 and flagged the\nintegral-vs-non-integral-slope caveat as the weak point. The corpus had already\ncrossed that gap and named the theorems.\n\n**What this changes:**\n\n- The triviality conclusion is **confirmed**, and by a prior independent route.\n  It is no longer \"a framework reading by a non-expert\" (roast item 2) — it is\n  corroborated by existing corpus work citing specific RSZ theorems. Roast item\n  2 is **substantially downgraded**; the remaining question is only whether\n  those theorem numbers say what the note says, which is a cheap check.\n- Roast item 5 sharpens: there **is** a natural home\n  (`conj:qdifference-kernel-prolongation-symbol`), but that block is itself a\n  **leaf** — nothing `uses[]` it. Tracked in `qou-c1wr`.\n- **The process failure is mine.** AGENTS.md requires a corpus-grep before\n  declaring anything open or new. I declared the Stokes multipliers open and\n  chased them for most of a session without checking whether the corpus already\n  knew the answer. It did. The cost was large and entirely avoidable.\n\n**Standing lesson for this bean:** grep the corpus *first*, especially when the\ntarget is phrased as \"open\". This arc's other four retractions were all probes\nthat could not detect what they looked for; this one is worse — the answer was\nwritten down and I did not look.\n\nNew beans: `qou-c1ln` (discharge the numerics in Lean), `qou-c1wr` (the C1 work\nis invisible to the manifest graph, and its natural home is a leaf).\n\n\n\n## TAKEN UP 2026-09-07 (owner: \"take up idle as relevant\")\n\nThe owner has ruled that dormancy is not a reason to stand down. Claiming this\nbean under the stalled-claim protocol, with the staleness recorded rather than\nglossed:\n\n- last genuine commit is a month old (see the dormancy table in `qou-hok7`);\n- the whole C1 ∞ arc stopped on 2026-08-08, the day the RSZ route closed;\n- **no sibling branch is touched and none will be force-pushed.**\n\nWork continues from `main` on `claude/alien-calculus-surreal-integration-2t823z`.\n\n**Scope of the takeover is the q-NATIVE ALIEN CALCULUS route**, which is what the\nclosure audit names as the successor — NOT the retired RSZ slope-½ chain, and NOT\nthe local-isoformal object that `2026-08-08-c1-infinity-has-no-stokes-multiplier.md`\nproves has dimension 0.\n\n\n\n## 🛑 TARGET DISSOLVED — recorded 2026-09-07, status left for the owner\n\nI took this bean up today under the owner's \"take up idle as relevant\" ruling, on the\nstrength of the RSZ closure audit naming it the successor. **Its target does not exist**,\nand this bean already says so: line 16, *\"multipliers are TRIVIAL — the target dissolved\nrather than being computed\"*, and item 1 struck through as *\"CLOSED — trivial, by four\nindependent routes.\"*\n\nMachine-checked: `RSZIsoformalInterface.lean:148` `c1_infinity_isoformalDim_eq_zero`,\nstrengthened by `isoformalDim_eq_zero_of_pure` — *\"what kills the Stokes data is\n`k = 1` alone.\"*\n\n**This bean's own line 74 notes that its STATUS field is wrong.** That is the third\nstatus-field-vs-content mismatch found today (`qou-odh5`, `qou-wgnx`, and the\n`QBorelKernelLevel` scope note). I read the audit's recommendation and the status\nfield, and did not read this bean's own body until after claiming it.\n\n**Status deliberately NOT changed** — same treatment as `qou-odh5`. Dissolving a target\nis not the same as finishing the work, and which of scrap / re-title / fold is right is\nthe owner's call. What is certain is that it is not \"in-progress\" on the object named\nin its title.\n\nThe genuinely open residue is `qou-vkg5` item 2: **exhibit an analytic q-difference\nmodule satisfying the q-bridge relation, and compute its weights.** Tracked in `qou-frzo`.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress Note (2026-11-16, PR #8201)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/C1ConnectionThetaAndKSWallCrossing.lean` (wired into `QOU.lean`, `0` `sorry`, `0` `axiom`, `0 CRITICAL / 0 advisory` across all 7 Lean static vacuity/borrowed-name audits).\n- Verified by 80-dps `mpmath` / exact rational probe `computations/probes/c1_connection_theta_and_ks_wall_crossing_probe.py` and witness `computations/probes/c1-connection-theta-and-ks-wall-crossing.witness.json` (`scriptCommitSha: 6a7d9973a198adec786d4227a4bfc12f4785934e`, `scriptHash: c4713523ced0`, `allPassed: true`, `0` raw `float64` fields).\n- PR: https://github.com/litlfred/qou/pull/8201 (`671820c7c233d2a9562f6f72f68cfb5b01b9b764`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\nClosed post-merge: landed on origin/main in PR #10280 (c504badc538)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wgnx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-wgnx</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>GAP: theta-normalised canonical solutions for C1 — the genuine untried route to the Stokes multipliers</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-07T08:45:09Z">2026-08-07 08:45 UTC</time></span>
+      <span>Updated <time datetime="2026-12-01T14:59:43Z">2026-12-01 14:59 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wgnx--gap-theta-normalised-canonical-solutions-for-c1-th.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wgnx--gap-theta-normalised-canonical-solutions-for-c1-th.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-wgnx</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-07T08:45:09Z">2026-08-07 08:45 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T14:59:43Z">2026-12-01 14:59 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<hr>
+<h1>STATUS SUMMARY (2026-08-07, current) — read this first</h1>
+<p><strong>The connection matrix and its invariant are DONE, in closed form. The Stokes
+multipliers are TRIVIAL — the target dissolved rather than being computed.</strong></p>
+<blockquote>
+<p><strong>⚠ This summary was STALE from 2026-08-07 until 2026-08-08.</strong> It previously
+read <em>"The Stokes multipliers proper are not [done]"</em> and listed them as open
+item #1 — the position of entry ~18, <strong>superseded by entries 21, 22 and 23</strong>
+of this same bean, which conclude the opposite. Because the block is headed
+"read this first", it was the first thing a later agent saw, and it cost one
+(<a href="../qou-vkg5/"><code>qou-vkg5</code></a>, <a href="https://github.com/litlfred/qou/pull/4790">PR #4790</a>) a full re-derivation plus a wrong "still open" claim
+published to a merged PR. Entry 23's standing lesson — <em>grep the corpus first,
+especially when the target is phrased as "open"</em> — is defeated if the summary
+at the top of the bean is itself the stale thing. Fixed here.</p>
+</blockquote>
+<h2>Achieved</h2>
+<table>
+<thead>
+<tr>
+<th>result</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>∞-side theta-normalised canonical solutions</td>
+<td>built, residual <code>1e-62</code></td>
+</tr>
+<tr>
+<td>0-side exponents <code>t² + (q−1)t + (q−1) = 0</code>, conjugate pair for <code>1&#x3C;q&#x3C;5</code></td>
+<td>Lean, sorry-free</td>
+</tr>
+<tr>
+<td>Connection matrix <code>P = Y₀⁻¹Y_∞</code></td>
+<td>obtained; <code>[[c₊,c₋],[c̄₊,c̄₋]]</code>, elliptic per entry</td>
+</tr>
+<tr>
+<td>Pole divisor <code>[−1]</code>, <code>[±T]</code>, all <code>p</code>-orbits of <code>θ_p</code>'s zero set</td>
+<td>symbolic; residue theorem confirms completeness</td>
+</tr>
+<tr>
+<td><code>θ_p(w)=0</code> for <code>w ∈ −p^ℤ</code> (⊇ direction)</td>
+<td>Lean, sorry-free</td>
+</tr>
+<tr>
+<td><strong>Invariant <code>χ = P₀₀P₁₁/(P₀₁P₁₀)</code>, order 2</strong></td>
+<td>half-annulus count <code>= 2.0</code> exact</td>
+</tr>
+<tr>
+<td><strong>Closed form</strong> <code>χ = θ_p(z/α)θ_p(−z/ᾱ)/[θ_p(−z/α)θ_p(z/ᾱ)]</code>, <code>α = t₂/T</code>, <code>C = 1</code></td>
+<td>verified, worst dev <code>5.3e-63</code> over 12 points</td>
+</tr>
+<tr>
+<td>Literature confirmation of that shape</td>
+<td>Lin–Ma–Xu arXiv:2412.02281 Thm 1.2</td>
+</tr>
+</tbody>
+</table>
+<h2>Lean (all sorry-free, <code>[propext, Classical.choice, Quot.sound]</code>)</h2>
+<p><code>QOU/QBeta/C1ConnectionPoles.lean</code> — <code>qTheta_neg_zpow_eq_zero</code>,
+<code>summable_qThetaTerm</code>, <code>qTheta_functional_equation</code>, <code>qThetaC_conj</code>,
+<code>norm_qThetaC_conj_pair</code>, <code>thetaRatio_multiplier</code>, <code>connRatio_reflect</code>,
+<code>connRatio_elliptic</code>.
+<code>QOU/QBeta/C1ZeroSideExponents.lean</code> — the 0-side exponent geometry.</p>
+<h2>Open</h2>
+<ol>
+<li>
+<p><del><strong>Stokes multipliers proper.</strong></del> <strong>CLOSED — trivial, by four independent
+routes.</strong> Not "computed"; the object does not exist as a separate invariant
+for a pure isoclinic module.</p>
+<ul>
+<li>corpus, 2026-07-20 — <code>conj:qdifference-kernel-prolongation-symbol</code> author
+notes: C1 pure isoclinic, <em>"the residual is NOT a Stokes datum (unipotent
+part trivial)"</em>, RSZ Thms 2.2.1 / 2.2.4 / 5.5.7 cited by number;</li>
+<li>entry 21 — RSZ §5 read directly: one slope ⇒ <code>Λ_I(M)</code> trivial ⇒
+<code>H¹(E_q, Λ_I(M₀))</code> a point;</li>
+<li>entry 22 — DVRSZ survey confirms <em>pur ⟺ une seule pente</em>, and that <code>T±</code>
+are two <strong>exponents at one slope</strong>, not two slopes;</li>
+<li><a href="../qou-vkg5/"><code>qou-vkg5</code></a> / <a href="https://github.com/litlfred/qou/pull/4790">PR #4790</a>, 2026-08-08 — independently via a <em>different</em> RSZ
+statement, Thm 3.3.5's dimension formula
+<code>dim F = Σ_{i&#x3C;j} rᵢrⱼ(μⱼ−μᵢ)</code>, an empty sum at <code>k = 1</code>. Lean:
+<code>QOU.MathlibExt.RSZ.c1_infinity_isoformalDim_eq_zero</code>.</li>
+</ul>
+<p>Entry 21's flagged caveat (RSZ's constructions are for <em>integral</em> slopes;
+ours is integral only after ramification) is answered by the 07-20 corpus
+note, which cites the theorems for the isoclinicity invariant directly.</p>
+<p><strong>Correction owed to <a href="https://github.com/litlfred/qou/pull/4790">PR #4790</a>:</strong> its "read this first" table lists the
+connection-matrix multipliers as <em>"OPEN and live"</em>. That came from this
+summary while it was stale. The two objects it distinguishes are genuinely
+distinct — local isoformal moduli vs connection-matrix data — but the second
+one's <strong>status</strong> is wrong there: both are trivial/dissolved, and the
+deliverable on this axis is the connection matrix and <code>χ</code>.</p>
+</li>
+<li>
+<p><strong>Jacobi triple product in Lean</strong> — needed for the <em>converse</em> of the zero
+locus. Mathlib has neither JTP nor the argument principle. Multi-session job;
+scoped in the twelfth entry.</p>
+</li>
+<li>
+<p><strong><code>χ = closed form</code> as a theorem</strong>, not just the shape — needs the analytic
+construction formalised. Not currently feasible.</p>
+</li>
+</ol>
+<h2>Method notes worth keeping (each cost a wrong turn)</h2>
+<ul>
+<li><code>P(pz) = P(z)</code> is an <strong>algebraic identity</strong>, hence a free error meter — check
+it before believing any off-axis number.</li>
+<li><code>p</code> is real positive, so <code>pz</code> has the <strong>same argument</strong> as <code>z</code>: any function of
+<code>arg z</code> alone passes an ellipticity check <strong>trivially</strong>.</li>
+<li>Agreement across resolutions is <strong>not</strong> convergence if every resolution is
+equally too coarse to resolve the feature. Cost two retractions.</li>
+<li>The torus is <strong>thin</strong> (<code>log p = 0.052</code>), so <code>log|χ|</code> moves ~13.7 decades
+between angular samples spaced <code>π/12</code>. Coarse scans hide everything.</li>
+<li>To find a zero, use <strong>winding concentration</strong>, never a magnitude dip: the dip
+has width ~ the miss distance.</li>
+</ul>
+<hr>
+<p>Two routes are closed with NEGATIVES (steps 3 and 4): the sector data is
+simply not visible in b_m asymptotics. Both tried to shortcut past building
+the canonical solutions, and failed for that same underlying reason.</p>
+<p>The untried route is the real one: construct the theta-normalised canonical
+solutions in the ramified single-slope picture and read the connection
+matrix off them directly.</p>
+<p>Prerequisites ALREADY IN HAND (both algebraic, both survived):</p>
+<ul>
+<li>B_1,2 = ±sqrt(q-1)/q from the ramified edge polynomial (bean <a href="../qou-pw8l/">qou-pw8l</a>)</li>
+<li>q-Gevrey order = Newton slope = 1/2, cross-checked independently</li>
+</ul>
+<p>This is real work, not a refinement of steps 3-4. Level d=2 q-Borel /
+theta-kernel resummation (RSZ, Asterisque 355 §3.3).</p>
+<h2>2026-08-07 — canonical solutions BUILT; connection matrix NOT obtained</h2>
+<p><strong>Done and solid.</strong></p>
+<ul>
+<li>Both theta-normalised canonical solutions at ∞ constructed and verified by
+substitution (residual ~1e-62 at 60 dps, z = 50/200/1000).
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_theta_canonical.py"><code>computations/qbeta/c3_w2_c1_theta_canonical.py</code></a></li>
+<li>The theta-normalised series <code>h</code> is <strong>entire in 1/z</strong> — <code>|h_n|^{1/n}</code> falls
+monotonically to 0.128 by n=80, <code>h_n ~ T^n p^{-n(n-1)/2}</code>. So the theta
+normalisation fully absorbs the q-Gevrey divergence, and the ∞-solutions are
+genuinely analytic rather than merely asymptotic. This is what makes a
+numerical connection matrix feasible at all.</li>
+<li>0-side: indicial <code>t² + (q−1)t + (q−1) = 0</code>, discriminant <code>(q−1)(q−5)</code>, so a
+conjugate pair exactly for <code>1 &#x3C; q &#x3C; 5</code> (substrate q₀ ≈ 1.11 is inside).
+<code>|t| = √(q−1) = 0.33163018974662244642</code> (20 digits). Series recursion
+derived; radius exactly 1. Lean: <code>QOU/QBeta/C1ZeroSideExponents.lean</code>.</li>
+</ul>
+<p><strong>NOT obtained — and the first attempt produced a false positive.</strong></p>
+<p>The bases share no domain (<code>g</code> radius 1, <code>h</code> entire in 1/z), so the 0-solutions
+must be propagated outward by the functional equation
+<code>y(p²w) = [(p²−1)y(pw) + (p²−1)y(w)]/(p⁴w²−1)</code>. Doing that and forming
+<code>P = Y₀⁻¹Y_∞</code> gave <code>P(pz) = P(z)</code> to all printed digits — which looks like the
+ellipticity check passing and is <strong>vacuous</strong>. The basis is degenerate:</p>
+<pre><code>normalised determinant |det|/max²
+  k=0   2.4e-18      k=30  2.4e-20      k=60  9.1e-22      k=98  8.5e-23
+</code></pre>
+<p>Already 1e-18 <strong>at the matching point, before any propagation</strong>. A
+rank-collapsed matrix satisfies <code>P(pz) = P(z)</code> trivially, so the agreement
+carried no information. Recorded as a negative.</p>
+<p><strong>Cause.</strong> The normalisation <code>e_t(z) = θ_p(z)/θ_p(z/t)</code> puts the two conjugate
+exponents ~17 orders of magnitude apart (<code>col0/col1 ~ 1e17</code> at k=0), so the two
+columns are near-parallel numerically from the start. This is a construction
+problem, not only propagation loss.</p>
+<p><strong>Next honest step.</strong> A numerically stable 0-side basis. Candidates, none
+tried: rescale each column by its own magnitude before forming the matrix;
+backward (Miller) recurrence, which is stable in the direction the forward one
+is not; or work with the solution <em>ratio</em> <code>y₁/y₂</code> and its elliptic transform
+directly, avoiding the matrix inverse entirely. Until one of these lands the
+Stokes multipliers stay open.</p>
+<p><strong>Process note.</strong> This is the fourth object in this arc whose name outran its
+content, and the first where the agent nearly committed the error rather than
+finding it — the check that caught it was looking at the <em>conditioning</em> of a
+matrix whose ellipticity had already "passed".</p>
+<h2>2026-08-07 (later) — THE NEGATIVE ABOVE IS REFUTED; connection matrix OBTAINED</h2>
+<p>Everything under "NOT obtained" is wrong, and none of the three proposed
+repairs was needed. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_connection_matrix.py"><code>computations/qbeta/c3_w2_c1_connection_matrix.py</code></a>,
+witness <code>c3-w2-c1-connection-matrix.witness.json</code>, 7/7 checks.</p>
+<p><strong>The basis was never degenerate — it cannot be.</strong> <code>p = √q</code> is real, so <code>θ_p</code>
+has real coefficients and <code>θ_p(conj w) = conj θ_p(w)</code>. The exponents are a
+conjugate pair, so for real <code>z</code>, <code>|e_{t₁}(z)| = |e_{t₂}(z)|</code> <strong>exactly</strong>.
+Measured ratio <code>1.0</code>; max deviation <code>0.0</code>. The "~17 orders of magnitude apart"
+diagnosis describes something that cannot happen. Scale-invariant conditioning
+<code>|det|/(‖col₀‖‖col₁‖)</code> is <strong>0.59 … 0.72</strong> across the disc, not <code>1e-18</code>.</p>
+<p><strong>Three premises, all wrong:</strong></p>
+<ol>
+<li><em>"|det|/max² ≈ 2.4e-18 means rank collapse."</em> <code>|det|/max²</code> is not
+conditioning — it is not invariant under rescaling one column. The
+Casoratian obeys <code>W(pz) = −(q−1)W(z)/(p⁴z²−1)</code> <strong>exactly</strong> (verified to
+<code>1e-150</code>), so it decays under outward propagation analytically, columns
+staying independent. The decay that looked like collapse is a theorem.</li>
+<li><em>"The two bases share no domain."</em> <code>h</code> <strong>entire in 1/z</strong> means <code>Σ hₖz^{-k}</code>
+converges for <em>every</em> <code>z ≠ 0</code>. With the 0-side radius 1 they overlap on the
+whole punctured disc and match directly. The propagation that lost the
+conditioning was never required.</li>
+<li><em>"<code>P(pz) = P(z)</code> passed, but vacuously."</em> It is <strong>automatic</strong> — for any two
+fundamental matrices, <code>Y₀(pz) = A(z)Y₀(z)</code> and <code>Y_∞(pz) = A(z)Y_∞(z)</code>, so
+<code>A</code> cancels. Never evidence, at any conditioning. Correctness check only.</li>
+</ol>
+<p>Most likely origin of the original numbers: a fixed symmetric truncation of
+<code>θ_p</code>. Its dominant term sits at <code>n* = log|w|/log p − 1/2</code>, already <code>~96</code> at
+<code>|w| ~ 150</code>, so a window like <code>n ∈ [−50, 50]</code> misses the peak entirely. This
+script uses an adaptive window centred on <code>n*</code>.</p>
+<p><strong>Result.</strong> <code>P = [[c₊, c₋], [conj c₊, conj c₋]]</code> — conjugate structure exact
+(dev <code>0.0</code>), elliptic per entry <code>1e-27 … 1e-55</code>, converged in (dps, NG, NH) to
+<code>1.4e-38</code>. <code>c₋</code> has <strong>simple poles exactly at <code>z ∈ T·p^ℤ</code></strong> (zeros of
+<code>θ_p(−z/T)</code>); <code>|c₋·θ_p(−z/T)| → 1.1846e-18</code>, finite.</p>
+<p><strong>NOT claimed — flagging before it becomes the fifth instance.</strong> <code>c₊</code> looks
+constant at the substrate (<code>z</code>-spread <code>2.0e-27</code>, <code>arg c₊ = 1.26603946254300268722</code>) and I was about to call it <em>the connection constant</em>
+on Liouville grounds. It is <strong>not</strong> an exact constant: the <code>z</code>-variation is real
+and grows with <code>q</code> — <code>3.1e-23</code> at <code>q=1.35</code>, <code>1.2e-10</code> at <code>1.8</code>, <code>6.9e-6</code> at
+<code>2.5</code>, <code>2.5e-3</code> at <code>3.4</code>, <code>0.72</code> at <code>4.8</code> — and is <strong>identical across dps
+140→320, NG 800→2200</strong>, so it is not a precision artifact. "Connection constant"
+is a <code>q → 1</code> statement only. The law behind it is unidentified: fitting
+<code>ln(variation)</code> vs <code>1/log p</code> gives local slopes bouncing over <code>8.0 … 10.5</code>, and
+the small-<code>q</code> points go non-monotonic at the numerical floor. <code>π² = 9.8696</code> (the
+q-modular scale) sits in that band — <strong>observation, not identification</strong>.</p>
+<p><strong>Stokes multipliers: STILL OPEN.</strong> The connection matrix is a prerequisite for
+them, not the same thing. That is the remaining work on this bean.</p>
+<h2>2026-08-07 (later still) — POLE DIVISOR pinned, symbolic + Lean; π² retired</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_pole_divisor.py"><code>computations/qbeta/c3_w2_c1_pole_divisor.py</code></a>, witness
+<code>c3-w2-c1-pole-divisor.witness.json</code> (3/3), Lean
+<code>QOU/QBeta/C1ConnectionPoles.lean</code> (<strong>sorry-free, machine-verified</strong>).</p>
+<p><strong>The divisor is symbolic — nothing fitted.</strong> Every pole of <code>P</code> sits where some
+<code>θ_p</code> vanishes, and <code>θ_p</code>'s zero set is a single <code>p</code>-orbit: <code>θ_p(w) = 0 ⟺ w ∈ −p^ℤ</code>. With <code>T = √(q−1)/q^{3/4}</code>:</p>
+<table>
+<thead>
+<tr>
+<th>pole on <code>ℂ*/p^ℤ</code></th>
+<th>locus</th>
+<th>source</th>
+<th>intrinsic?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[−1]</code></td>
+<td><code>z ∈ −p^ℤ</code></td>
+<td><code>θ_p(z)</code>, the <strong>common</strong> numerator of <code>e_t(z) = θ_p(z)/θ_p(z/t)</code></td>
+<td><strong>NO — normalisation artifact</strong></td>
+</tr>
+<tr>
+<td><code>[−T]</code></td>
+<td><code>z ∈ −T·p^ℤ</code></td>
+<td><code>θ_p(z/T₊)</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>[+T]</code></td>
+<td><code>z ∈ +T·p^ℤ</code></td>
+<td><code>θ_p(−z/T)</code></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>c₊</code> has simple poles at <code>[−1]</code>, <code>[−T]</code>; <code>c₋</code> at <code>[−1]</code>, <code>[+T]</code>. The <code>[−1]</code>
+pole sits in <strong>both</strong> columns because it comes from the 0-side character's
+common numerator — it is an artifact of that normalisation, <strong>not</strong> connection
+data. Only <code>[±T]</code> carry it.</p>
+<p><strong>Divisor proved COMPLETE by the residue theorem.</strong> On <code>ℂ*/p^ℤ</code> the invariant
+differential is <code>dz/z</code>, so residues must sum to zero — and an elliptic function
+<strong>cannot have a single simple pole</strong> per fundamental domain, so finding one
+would have proved a pole was still missing. All three poles fall in one
+fundamental annulus (radii ratio <code>1.0181 &#x3C; p = 1.0536</code>), and each entry's two
+residues cancel with a leftover falling <strong>exactly linearly</strong> in <code>ε</code> (decay
+factors <code>10.0, 10.0</code>) — the <code>O(ε)</code> truncation of the limit estimate. Sum is
+exactly zero.</p>
+<p><strong>This resolves the <code>c₊</code> puzzle from the previous entry.</strong> Both of <code>c₊</code>'s poles
+(<code>[−1]</code>, <code>[−T]</code>) lie on the <strong>negative</strong> real ray. The positive axis — the only
+region the earlier script sampled — is maximally far from them on the torus,
+so <code>c₊</code> is flat there to <code>1e-27</code>; the residual wobble is just their tail, and it
+grows with <code>q</code> because the torus shortens. <strong>The π² observation is RETIRED</strong> —
+with the mechanism in hand there is no need to posit a modular constant, and no
+evidence for one. (It was recorded as "observation, not identification"; that
+was the right call, and this is the follow-through.)</p>
+<p><strong>Lean, <code>C1ConnectionPoles.lean</code> — machine-verified, <code>lean-verify</code> exit 0,
+<code>#print axioms</code> = <code>[propext, Classical.choice, Quot.sound]</code> (no <code>sorryAx</code>):</strong></p>
+<ul>
+<li><code>qTheta_neg_zpow_eq_zero</code> : <code>θ_P(−P^{2k}) = 0</code> for <strong>all</strong> <code>k ∈ ℤ</code> — the <code>⊇</code>
+direction of the zero locus, which is what places the poles.</li>
+<li>Proof is an <strong>involution</strong> <code>n ↦ 2k−1−n</code>: it fixes the exponent
+<code>−n(n+1)+2kn</code> (pure <code>ring</code>) and flips <code>(−1)ⁿ</code> (since <code>n + (2k−1−n) = 2k−1</code> is
+odd), so the series is its own negative. <strong>No summability hypothesis needed</strong> —
+<code>Equiv.tsum_eq</code> and <code>tsum_neg</code> are both unconditional in Mathlib. That is what
+made this cheap; the analytic route would have needed bilateral summability.</li>
+<li>Reparametrised by <code>p = P²</code> so the exponent is <code>−n(n+1)</code> with no integer
+division. Nothing mathematical turns on it.</li>
+</ul>
+<p><strong>NOT proved in Lean, and stated in the file:</strong> the <strong>converse</strong> (that <code>−p^ℤ</code>
+are the <em>only</em> zeros) is the Jacobi triple product; that these zeros are poles
+<em>of <code>P</code></em> needs the analytic construction; divisor completeness needs elliptic
+function theory on <code>ℂ*/p^ℤ</code>. Whether Mathlib carries JTP was <strong>not</strong> settled —
+the environment had only a partial olean cache and no Mathlib source, so its
+absence there is not evidence either way. Worth checking before anyone scopes it.</p>
+<p><strong>Env note for whoever picks this up:</strong> Lean <em>does</em> work in the web sandbox via
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-toolchain-cache-restore.sh"><code>scripts/lean-toolchain-cache-restore.sh</code></a> + <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-cache-restore.sh"><code>scripts/lean-cache-restore.sh</code></a>
+(<code>release.lean-lang.org</code> and the GitHub release-asset path both 403; the vendored
+<code>lake-cache/toolchain-v4-24-0</code> branch is the only route). <code>lean</code> lands in
+<code>~/.elan/toolchains/…/bin</code> and is <strong>not</strong> put on <code>PATH</code> — export it, then
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify.sh"><code>scripts/lean-verify.sh</code></a> works.</p>
+<p><strong>Stokes multipliers: STILL OPEN.</strong> Unchanged. The divisor is now known
+symbolically, which is the natural input to extracting them.</p>
+<h2>2026-08-07 (fourth) — the INVARIANT <code>χ</code>; <code>[−1]</code> is unremovable but invisible; Mathlib has no JTP</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_connection_invariant.py"><code>computations/qbeta/c3_w2_c1_connection_invariant.py</code></a>, witness
+<code>c3-w2-c1-connection-invariant.witness.json</code> (5/5).</p>
+<p><strong>The basis-invariant connection datum is the cross-ratio</strong></p>
+<pre><code>χ(z) = P₀₀ P₁₁ / (P₀₁ P₁₀)
+</code></pre>
+<p>0-side rebasing scales <code>P</code>'s <strong>rows</strong> by elliptic functions; ∞-side rescaling
+scales its <strong>columns</strong>; the cross-ratio is invariant under both. On the real
+axis, where <code>P = [[c₊, c₋], [c̄₊, c̄₋]]</code>,</p>
+<pre><code>χ = exp(2i (arg c₊ − arg c₋)),    |χ| = 1 **exactly**
+</code></pre>
+<p>matching the phase formula to <code>1e-121</code>, elliptic to <code>4.8e-26</code>.</p>
+<p><strong><code>[−1]</code> cannot be removed — the obvious fix is impossible.</strong> Any character
+with multiplier <code>t</code> must be <code>e_t(z) = θ_p(cz)/θ_p(cz/t)</code> (the numerator has to
+carry multiplier <code>cz</code>), so its zeros sit at <code>z ∈ −c⁻¹p^ℤ</code>: varying <code>c</code> <strong>moves</strong>
+the artifact pole to <code>[−1/c]</code> but never deletes it. Worse, the rebasing ratio
+<code>r_t = e^{(c)}_t/e^{(1)}_t</code> drags in a further pole at <code>[−t]</code>. So "re-normalise
+the 0-side character to kill <code>[−1]</code>" does not work as stated.</p>
+<p><strong>It does not need to.</strong> <code>[−1]</code> is common to a <strong>row</strong> of <code>P</code>, so it appears
+once in χ's numerator and once in its denominator and <strong>cancels</strong>. Confirmed
+both ways: at the artifact pole <code>|P₀₀|</code> diverges to <code>1e73</code> while <code>|χ|</code> stays
+exactly <code>1</code>; and χ is numerically <strong>identical</strong> across <code>c ∈ {1, 1.7, 0.43, 2.9}</code>
+(dev <code>1e-109</code>). The artifact pole's location is a basis choice the invariant
+does not see.</p>
+<p><strong>Mathlib has NO Jacobi triple product</strong> (source inspected at HEAD). It has
+<code>NumberTheory/ModularForms/JacobiTheta/{OneVariable,TwoVariable,Bounds,Manifold}</code>
+defining the <em>additive</em> <code>jacobiTheta₂ z τ = ∑' n : ℤ, …</code>, but no triple product
+(the "triple product" matches are Jordan algebras, Hermitian functional
+calculus, vector cross product) and <strong>no theta zero-locus/vanishing results at
+all</strong>. So the converse of <code>qTheta_neg_zpow_eq_zero</code> cannot be closed by reuse —
+it needs JTP from scratch <em>plus</em> a bridge from the additive theta to the
+multiplicative <code>θ_p</code>. Recorded so it is not re-scoped as cheap.</p>
+<p><strong>Stokes multipliers: STILL OPEN.</strong> χ is the invariant they must be functions
+of, not the multipliers themselves. That remains the work.</p>
+<h2>2026-08-07 (fifth) — JTP infrastructure: summability + functional equation, both proved</h2>
+<p><code>QOU/QBeta/C1ConnectionPoles.lean</code> extended; <code>lean-verify</code> exit 0, all
+<code>#print axioms</code> = <code>[propext, Classical.choice, Quot.sound]</code> (no <code>sorryAx</code>).</p>
+<p>Two new sorry-free theorems, the <strong>shared prefix of every route to the
+converse</strong>:</p>
+<ul>
+<li><code>summable_qThetaTerm</code> — the bilateral series converges for <code>P > 1</code>, <code>w ≠ 0</code>.
+<code>|term n| = exp(−L n² + (M−L)n)</code> with <code>L = log P > 0</code>, <code>M = log|w|</code>; one
+completed square gives <code>−L t² + B t ≤ B²/(4L)</code>, so it is dominated by
+<code>C·e^{−|n|}</code> with <code>B = |M−L|+1</code>, <code>C = exp(B²/(4L))</code>. Built from
+<code>Summable.of_nat_of_neg</code> + <code>summable_geometric_of_lt_one</code> — Mathlib's own
+<code>jacobiTheta₂</code> bound is not importable here (partial olean cache).</li>
+<li><code>qTheta_functional_equation</code> — <code>θ_P(P²w) = w·θ_P(w)</code>, i.e. <code>θ_p(pw) = wθ_p(w)</code>.
+Both sides are <code>∑ P^{−n(n−1)}wⁿ</code>; reindex by <code>Equiv.subRight 1</code>.
+Unconditional.</li>
+</ul>
+<p><strong>Why these and not JTP itself.</strong> The vanishing theorem needs neither (the
+involution is unconditional), but <em>any</em> converse route needs <code>θ_p</code> to be a
+genuine analytic object, and the functional equation is what forces the zero set
+to be a union of <code>p</code>-orbits.</p>
+<p><strong>Scoping the rest, from the Mathlib source.</strong> Mathlib <strong>has</strong>
+<code>HasProd</code>/<code>Multipliable</code>/<code>tprod</code> and <code>Analysis/Meromorphic/{Divisor, IsolatedZeros, Order}</code>. It <strong>lacks the argument principle</strong> — which kills the
+cheap route ("<code>θ_p</code> holomorphic on <code>ℂ*</code> plus <code>θ_p(pw) = wθ_p(w)</code> forces exactly
+one zero per fundamental annulus; <code>−1</code> is one; done"). So the two viable routes:</p>
+<p>(a) prove the argument principle, then zero-count; or
+(b) prove JTP via the product side — define <code>∏(1−xᵐ)(1+xᵐw)(1+xᵐ⁻¹w⁻¹)</code>,
+show it satisfies the same functional equation, conclude the ratio is
+elliptic and bounded hence constant.</p>
+<p>Both are substantial multi-session jobs; (b) additionally needs Liouville on
+<code>ℂ*/p^ℤ</code>. <strong>Not</strong> a small job — do not re-scope it as one. The two lemmas above
+are the shared prefix either way, and are now done.</p>
+<h2>2026-08-07 (sixth) — χ off-axis; TWO CORRECTIONS; precision warning</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_invariant_structure.py"><code>computations/qbeta/c3_w2_c1_invariant_structure.py</code></a>, witness
+<code>c3-w2-c1-invariant-structure.witness.json</code> (4/4).</p>
+<p><strong>⚠ PRECISION WARNING — the sibling scripts have NO off-axis signal.</strong> They run
+at <code>DPS=120, NG=500, NH=60</code>, ample on the real axis but not off it: the ∞-side
+truncation <code>|hₖz^{-k}| ~ |T/z|^k p^{-k(k-1)/2}</code> is ~<code>1e-48</code> at <code>|z|=0.42, k=60</code>,
+the same size as the quantities measured there. At <code>z = 0.42i</code> those settings
+report <code>log10|χ| = −45.80</code>; the <strong>converged value is −73.4468</strong>. The first
+number is pure truncation noise, and I nearly read a divisor off it.</p>
+<p>The diagnostic that catches it: <strong><code>P(pz) = P(z)</code> is an algebraic identity</strong>
+(both <code>Y₀</code>, <code>Y_∞</code> satisfy <code>Y(pz) = A(z)Y(z)</code>, so <code>A</code> cancels), so any measured
+deviation is error and nothing else — a free error meter. It is <code>1.1</code> at the
+coarse settings (no signal), <code>3.7e-66</code> at <code>DPS=200/NG=800/NH=110</code>, <code>5.9e-230</code>
+at <code>DPS=300</code>. <strong>Check it before believing any off-axis number.</strong></p>
+<p><strong>CORRECTION: <code>|χ| = 1</code> on the real axis is automatic, not a finding.</strong> The
+operator has real coefficients, so conjugation swaps the two 0-side solutions
+(a conjugate pair) while fixing the ∞-side ones (real), hence swaps <code>P</code>'s rows:</p>
+<pre><code>χ(conj z) = 1 / conj(χ(z))          (verified to 1e-268)
+</code></pre>
+<p>On the real axis <code>z = conj z</code>, so <code>|χ|² = 1</code> identically. The earlier entry
+reported <code>|χ| = 1</code> as characterising χ; it is a consequence of this symmetry.
+What the real axis genuinely carries is <code>arg χ = 2(arg c₊ − arg c₋)</code>.</p>
+<p><strong>Off-axis structure.</strong> <code>|χ|</code> is independent of <code>|z|</code> (spread <code>3.1e-9</code> over a
+full <code>p</code>-period at <code>arg = π/2</code>), and <code>log|χ|</code> is <strong>exactly linear in <code>arg z</code></strong>
+out to <code>arg/π ≈ 0.4</code>, slope <code>−52.3046553508</code> per radian —
+<code>−2π/(log p · ln 10)</code> to <code>2.4e-65</code>. So χ behaves like <code>z^{i·2π/log p}</code> in that
+sector. It cannot <em>be</em> that (<code>z^{iλ}</code> is not single-valued on <code>ℂ*</code>). It then
+<strong>saturates</strong> at <code>−73.4468</code>, bend near <code>arg/π = 0.447</code> — and
+<code>arg(−t₂)/π = 0.446975</code>, a <strong>0-side exponent direction</strong>.</p>
+<p>Power-like behaviour in sectors, switching across rays fixed by the exponents,
+is the signature of a <strong>theta quotient</strong>: which term dominates the θ series
+changes across those rays. So χ is presumably a ratio of <code>θ_p</code>'s in the
+exponents and <code>T</code>.</p>
+<p><strong>NOT determined: χ's divisor, hence not its closed form.</strong> An elliptic function
+is fixed by its divisor up to a constant; the sector data constrains it but does
+not supply it. That is the concrete next step, and it needs <code>DPS ≥ 200</code> throughout.</p>
+<p><strong>Stokes multipliers: STILL OPEN.</strong></p>
+<h2>2026-08-07 (seventh) — conjugation, now in Lean</h2>
+<p><strong>Now in Lean (2026-08-07, seventh):</strong> the reflection law's core is formalised.
+<code>qThetaC_conj</code> — <code>θ_P</code> has real coefficients so it commutes with conjugation —
+and <code>norm_qThetaC_conj_pair</code> — for <strong>real</strong> <code>z</code>, <code>z/conj t = conj(z/t)</code>, so the
+two conjugate <code>0</code>-side exponents give <strong>exactly equal</strong> magnitudes. Both
+sorry-free (<code>[propext, Classical.choice, Quot.sound]</code>). That is the formal core
+of the refutation this whole arc restarted from: a basis putting the two
+exponents "~17 orders of magnitude apart" is <strong>impossible</strong>, not merely
+unobserved. No hypothesis on <code>t</code> needed.</p>
+<p>The χ-level reflection law <code>χ(conj z) = 1/conj(χ(z))</code> itself stays numerical —
+it needs the full analytic construction (<code>Y₀</code>, <code>Y_∞</code>, matrix inverse), which is
+not formalised.</p>
+<h2>2026-08-07 (eighth) — χ's shape pinned; an UNRESOLVED CONTRADICTION, recorded not papered over</h2>
+<p>Chasing χ's divisor turned up a conflict in my own readings that I have <strong>not</strong>
+resolved. Recording it as an open problem rather than picking a story.</p>
+<p><strong>Solid (DPS=200, NG=800, NH=110; two independent routes agreeing to <code>1e-165</code>
+— the <code>Y₀⁻¹</code> route and an adjugate route that never forms the inverse or
+divides by <code>det Y₀</code>):</strong></p>
+<ul>
+<li><code>log10|χ|</code> is <strong>exactly linear</strong> in <code>arg z</code>: <code>0, −13.693, −27.387, −41.080, −54.773, −68.467</code> at <code>arg/π = 0 … 5/12</code> — perfect multiples. Slope
+<code>−2π/log p</code> per radian.</li>
+<li><code>arg(χ)</code> is <strong>constant on circles</strong>, taking only <code>±0.566289281101</code>.</li>
+<li>Together these are the signature of <code>χ = C·z^{i·2π/log p}</code>: then
+<code>|χ| = |C|e^{−λ arg z}</code> varies with <code>arg z</code> while
+<code>arg χ = arg C + λ ln|z|</code> is constant at fixed <code>|z|</code> — exactly as measured.</li>
+<li>The profile is a symmetric <strong>tent</strong> about <code>arg = ±π/2</code>, apex <code>−73.4468</code>
+(<em>not</em> the linear continuation <code>−82.16</code>), and <code>arg χ</code> <strong>flips sign</strong> there.</li>
+</ul>
+<p><strong>The contradiction.</strong> These four measurements are jointly impossible:</p>
+<ol>
+<li>χ is <code>p</code>-elliptic (phase check <code>6.3e-90 … 6.2e-66</code> at complex <code>z</code>);</li>
+<li>χ is non-constant (<code>|χ|</code> ranges over <code>10^±73.4</code>);</li>
+<li><code>|χ|</code> is <strong>bounded</strong> (the apex is real, not a cancellation floor — the
+adjugate route, which has no <code>det Y₀</code> division, agrees to <code>1e-165</code>);</li>
+<li>χ is meromorphic in <code>z</code> (it is built from holomorphic <code>Y₀</code>, <code>Y_∞</code>).</li>
+</ol>
+<p>A bounded non-constant elliptic function on the compact torus <code>ℂ*/p^ℤ</code> does not
+exist (Liouville). So one of (1)–(4) is wrong.</p>
+<p><strong>Prime suspect: (1), and my checks of it were weak.</strong> <code>p</code> is real positive, so
+<code>pz</code> has the <em>same argument</em> as <code>z</code>. Any function of <code>arg z</code> alone therefore
+passes <code>χ(pz) = χ(z)</code> <strong>trivially</strong> — and <code>|χ|</code> is very nearly a function of
+<code>arg z</code> alone (spread <code>3e-9</code> over a <code>p</code>-period). So the ellipticity checks in
+the three earlier entries may carry much less information than claimed. The
+phase part is not vacuous, but it is consistent with <code>χ = C z^{iλ}</code> where
+<code>p^{iλ} = 1</code> by construction.</p>
+<p><strong>Second suspect: single-valuedness.</strong> <code>z^{iλ}</code> is multivalued, and the tent
+plus the sign flip of <code>arg χ</code> at <code>±π/2</code> looks like branch structure, not a
+meromorphic function's behaviour.</p>
+<p><strong>Consequence for the earlier entries.</strong> Wherever they say "χ is elliptic",
+read "χ passes <code>χ(pz) = χ(z)</code>, a check that is weak because <code>p</code> is real". The
+committed witnesses' <code>chi_is_elliptic</code> check should be read that way too. The
+cross-ratio's <em>invariance under rebasing</em> (verified across <code>c</code>) is unaffected —
+that was a genuinely different test.</p>
+<p><strong>Next step is to settle (1)–(4), not to hunt the divisor.</strong> Concretely: compute
+the winding number of χ around a closed loop generating the torus (the argument
+principle gives zeros − poles directly), and test single-valuedness by
+continuing <code>arg χ</code> around a full circle rather than sampling principal values.
+Until that is done, <strong>χ's divisor and closed form stay open</strong>, and so do the
+Stokes multipliers.</p>
+<h2>2026-08-07 (ninth) — contradiction SHARPENED, and the search re-aimed</h2>
+<p>Ran the two tests the previous entry named. Both came back clean, which rules
+out the easy escapes and leaves one concrete possibility.</p>
+<p><strong>Single-valued.</strong> Continuous unwrap of <code>arg χ</code> around the full circle
+<code>|z| = 0.41</code>, 48 points: total change <code>8.2e-202</code>, <strong>winding number 0</strong>. So χ is
+single-valued — the tent plus sign-flip is <em>not</em> branch structure, and suspect
+(2) of the previous entry is dead.</p>
+<p><strong>No divisor at the apex.</strong> Dense sweep across <code>arg = π/2</code>: <code>|χ|</code> saturates
+smoothly at <code>−73.446816124</code> and <code>arg χ</code> passes through zero <em>antisymmetrically</em>
+(<code>−8.05e-10</code> at <code>0.499π</code>, <code>+8.05e-10</code> at <code>0.501π</code>, <code>−4.8e-129</code> at <code>0.5π</code>). No
+zero, no pole, nothing singular there.</p>
+<p><strong>So the contradiction stands</strong> — bounded + p-periodic + non-constant +
+meromorphic. But one measurement I had been treating as exact turns out not to
+be, and it is the way out.</p>
+<p><strong>The <code>|z|</code>-independence is NOT exact.</strong> At <code>arg = π/2</code> across a full
+<code>p</code>-period: <code>−73.44681612731, −73.44681612555, −73.44681612442, −73.44681612731</code>. That wiggle is ~<code>3e-9</code> in <code>log10</code> and <strong>returns exactly at
+the period</strong> — so it is real structure, not noise.</p>
+<p>This matters because a non-constant meromorphic <code>f</code> <strong>cannot</strong> have <code>|f|</code>
+depending on <code>arg z</code> alone: <code>log|f|</code> would be harmonic and therefore linear in
+<code>θ</code>, contradicting the measured tent. So the near-<code>|z|</code>-independence is an
+approximation, and the true function is (linear in <code>θ</code>) + (small periodic in
+<code>ln|z|</code>) — exactly how elliptic functions look on a <strong>thin</strong> torus, which
+<code>ℂ*/p^ℤ</code> is here: <code>log p = 0.0522</code> is small, so one period is far longer than
+the other and everything is dominated by a single term with exponentially small
+corrections.</p>
+<p><strong>Re-aimed search.</strong> The divisor is a discrete set of <em>points</em>, and I was
+scanning one circle assuming <code>|z|</code>-independence made that sufficient. It does
+not. Near a simple pole <code>|χ| ~ A/|z−z₀|</code>; with angular spacing <code>~0.05</code> at
+<code>r = 0.41</code>, a pole with residue <code>A ≲ 1e72</code> never lifts a neighbouring sample
+above the observed <code>1e73.4</code> ceiling. <strong>A weak-residue pole is entirely
+consistent with everything measured</strong> — which on a thin torus is exactly what
+to expect.</p>
+<p>So: do <strong>not</strong> conclude χ is pole-free from a bounded scan. The next step is a
+targeted 2D search over the fundamental annulus at <code>DPS ≥ 200</code>, or better, an
+argument-principle count on a <em>small</em> contour swept over the annulus, which
+detects a weak pole regardless of residue size. Until then:</p>
+<ul>
+<li>χ's divisor and closed form: <strong>OPEN</strong></li>
+<li>the bounded/elliptic/non-constant tension: <strong>OPEN, and now precisely stated</strong></li>
+<li>Stokes multipliers: <strong>OPEN</strong></li>
+</ul>
+<h2>2026-08-07 (tenth) — χ is NOT a cross-ratio in modulus; divisor still unlocated</h2>
+<p>Two structural gains, one negative. Divisor <strong>not</strong> found; stopping the search
+here rather than half-running a wider sweep.</p>
+<p><strong>χ's modulus is a simple ratio, not a cross-ratio.</strong> Working with
+<code>N = adj(Y₀)·Y_∞</code> (no inverse, no <code>det Y₀</code> division — the <code>det</code> cancels in the
+cross-ratio anyway):</p>
+<pre><code>|N₀₀| / |N₁₀| = 1.0   exactly, at every point tested
+</code></pre>
+<p>and <code>N₀₀/N₁₀</code> is a <strong>pure phase</strong> that varies with <code>arg z</code>
+(<code>−0.820+0.572i</code> at <code>0.31π</code>, <code>0.931+0.364i</code> at <code>0.77π</code>). Hence</p>
+<pre><code>|χ| = |N₁₁| / |N₀₁|
+</code></pre>
+<p>Verified against the tent directly: <code>log10|N₁₁| − log10|N₀₁|</code> gives
+<code>0, −27.39, −54.77, −73.45</code> at <code>arg/π = 0, 1/6, 1/3, 1/2</code> — reproducing the
+measured profile <strong>including the apex</strong> that broke linearity. So the apex is
+just where those two entries' magnitudes cross over; nothing singular about it,
+consistent with the dense sweep finding no divisor there.</p>
+<p><code>N₀₀ = W[y₂, yi₁]</code> and <code>N₁₀ = −W[y₁, yi₁]</code> are Casoratians of each 0-solution
+against the <em>same</em> ∞-solution. At <strong>real</strong> <code>z</code> the conjugate structure forces
+<code>N₀₀ = −conj(N₁₀)</code>, hence equal moduli — but this is measured at <strong>complex</strong> <code>z</code>
+too, where that argument does not apply. <strong>Why <code>|N₀₀| = |N₁₀|</code> off the real axis
+is not explained</strong>, and it is worth understanding: it may be the structural fact
+that makes the whole invariant tractable.</p>
+<p><strong>Negative: the divisor is not where the entry minima suggested.</strong> <code>N₀₁</code> and
+<code>N₁₁</code> range over ~92 orders of magnitude with minima near <code>arg/π ≈ 1.333</code> and
+<code>0.667</code>, so I zoomed there (<code>arg/π ∈ [1.25, 1.45]</code>, four radii over a
+<code>p</code>-period). <code>log10|N₀₁|</code> sits smoothly around <code>−37 … −38</code> and decreases
+monotonically with radius — <strong>no zero</strong>. A zero needs <code>→ −∞</code>; nothing like it.</p>
+<p>So: not at the apex, not at the entry minima I checked. Combined with the
+earlier weak-residue argument, a targeted 2D sweep over the <strong>whole</strong>
+fundamental annulus at <code>DPS ≥ 200</code> is what is left — or an argument-principle
+count on small contours, which finds a weak pole regardless of residue.</p>
+<p><strong>Cheapest next probe, for whoever picks this up:</strong> work with <code>N₁₁/N₀₁</code>
+directly rather than χ. It has the same divisor, needs half the evaluations, and
+its two factors are individually smooth and easy to scan for <code>→ −∞</code>.</p>
+<p>χ's divisor, the bounded/elliptic tension, and the Stokes multipliers all remain
+<strong>OPEN</strong>.</p>
+<h2>2026-08-07 (eleventh) — χ = (A₁B₂)/(A₂B₁); winding flat but NOT decisive</h2>
+<p>Real structural progress, divisor still unlocated, and one of my own tests
+correctly diagnosed as inconclusive.</p>
+<p><strong>The entries are Casoratians.</strong> Writing <code>yi_j = A_j y₁ + B_j y₂</code>:</p>
+<pre><code>N₀₀ = W[y₂,yi₁] = −A₁W,   N₁₀ = −B₁W,   N₀₁ = −A₂W,   N₁₁ = −B₂W
+</code></pre>
+<p>with <code>W = W[y₁,y₂]</code>. So <code>χ = (A₁B₂)/(A₂B₁)</code>, and the earlier <code>|N₀₀| = |N₁₀|</code>
+says <strong><code>|A₁| = |B₁|</code></strong> — the first ∞-solution has equal-modulus components in
+the 0-basis. Still unexplained off the real axis.</p>
+<p><strong>Why the previous entry's zoom was looking for the wrong thing.</strong> Every <code>N</code>
+obeys the Casoratian equation <code>W(pz) = −(q−1)W(z)/(p⁴z²−1)</code>. Verified: at
+<code>arg = 0.25π</code> that predicts <code>−0.967</code> decades per <code>p</code>-step; measured <code>−0.967</code>.
+So <code>N₀₁</code> decreasing steadily is <strong>quasi-periodicity, not a zero</strong> — it never
+dives to <code>−∞</code> because it isn't supposed to. Only the elliptic <em>ratio</em>
+<code>N₁₁/N₀₁</code> can show the divisor.</p>
+<p><strong><code>|χ|</code> is bounded, and now quantitatively so.</strong> Spread of <code>log10|χ|</code> over a
+<code>p</code>-period, by angle: <code>1.5e-60, 7.2e-47, 3.5e-33, 1.7e-19, 8.6e-6</code> at
+<code>arg/π = 1/12 … 5/12</code> — <strong>exactly geometric</strong>, ratio <code>4.9e13</code> per step, i.e.
+<code>log10(spread) = −log10|χ| − 73.4</code>. Max spread <code>8.6e-6</code>: <code>|χ|</code> varies by a
+factor <code>1.00002</code> across a full period. So <code>|χ| ∈ [1e−73.4, 1e73.4]</code> really is
+bounded, and the bounded/elliptic/non-constant tension is <strong>sharp</strong>, not an
+artifact of coarse sampling.</p>
+<p><strong>Winding vs radius: flat — and NOT decisive.</strong> <code>W(r)</code> at 7 radii spanning a
+<code>p</code>-period: all <code>~1e-202</code>, i.e. <strong>0</strong> throughout. I ran this expecting it to
+localise the divisor by jumping. It cannot: the winding around <code>|z| = r</code> counts
+zeros <em>minus</em> poles inside the disc, so a zero and a pole at the <strong>same
+modulus, different angles</strong> enter together and cancel <code>(+1) + (−1) = 0</code>,
+leaving <code>W(r)</code> flat. Recording this so nobody reads the flat result as "χ has
+no divisor" — it is consistent with a zero/pole pair at equal radius, which is
+exactly what the reflection law <code>χ(z̄) = 1/conj χ(z)</code> <strong>predicts</strong>: a zero at
+<code>z₀</code> forces a pole at <code>conj z₀</code>, same modulus, mirrored angle.</p>
+<p><strong>That is the strongest lead in this arc.</strong> The reflection law makes zero/pole
+pairs conjugate, hence equal-modulus, hence invisible to every radius-based
+test I have run — which explains why the apex sweep, the entry-minimum zoom,
+and the winding scan all came back clean.</p>
+<p><strong>Next probe (specified, not run):</strong> an argument-principle count over a
+<strong>half-annulus</strong> — <code>r ≤ |z| ≤ pr</code> restricted to <code>Im z > 0</code> — whose boundary
+separates a conjugate pair. Non-zero count localises the zero; its conjugate is
+the pole. Needs <code>DPS ≥ 200</code> and care with the contour along the real axis,
+where <code>|χ| = 1</code> exactly and <code>arg χ</code> is well-behaved.</p>
+<p>χ's divisor, the bounded/elliptic tension, and the Stokes multipliers remain
+<strong>OPEN</strong>.</p>
+<h2>2026-08-07 (twelfth) — CONTRADICTION RESOLVED: χ is an order-2 elliptic function</h2>
+<p>The half-annulus count specified in the previous entry works, and it is <strong>cheap</strong>
+— which I should have seen sooner. By <code>p</code>-periodicity the two arcs of the
+half-annulus boundary cancel (<code>χ(pz) = χ(z)</code>, traversed in opposite directions),
+so the count reduces to tracking <code>arg χ</code> along the <strong>two real segments</strong>, where
+<code>|χ| = 1</code> exactly.</p>
+<pre><code>Δarg(χ) along [r, pr]     = 6.28318530718   = exactly 1 turn
+Δarg(χ) along [−pr, −r]   = 6.28318530718   = exactly 1 turn
+---------------------------------------------------------------
+zeros − poles in the UPPER half-annulus  =  2.0     (exact integer)
+</code></pre>
+<p><strong>So χ is a genuine elliptic function of order 2</strong>: two zeros in the upper
+half-annulus, and by the reflection law <code>χ(z̄) = 1/conj χ(z)</code> two poles at their
+conjugates in the lower half. Over the full torus zeros = poles, which is why
+every full-circle winding came back 0.</p>
+<p><strong>Why every earlier scan came back clean — and it was not a weak residue.</strong>
+<code>log|χ|</code> is linear in <code>arg z</code> with slope <code>164.3</code> per unit <code>arg/π</code>, and my
+angular sampling was <code>π/12</code>. So <code>log|χ|</code> moves <strong>13.7 decades between adjacent
+samples</strong>. A pole sitting between two samples is completely masked by that
+variation. The "<code>|χ|</code> is bounded by <code>1e±73.4</code>" reading was therefore a
+<strong>sampling artifact</strong>, not a fact — the poles are there, my grid straddled them.
+The weak-residue hypothesis from the ninth entry was not needed.</p>
+<p><strong>Standalone fact worth keeping:</strong> along each real ray, <code>arg χ</code> winds <strong>exactly
+once per <code>p</code>-period</strong> while <code>|χ| = 1</code> identically. So χ restricted to <code>ℝ*</code>
+traverses the unit circle once per period — a clean normalisation-free statement
+of the connection data.</p>
+<p><strong>Status of the four-way tension (eighth entry).</strong> Resolved: (3) was the false
+one. χ is <em>not</em> bounded; it is p-elliptic, non-constant, meromorphic and of
+order 2, with all four now consistent.</p>
+<p><strong>Next, and now well-posed:</strong> locate the two zeros in the upper half-annulus by
+bisecting on the half-annulus count over angular sub-sectors (the same cheap
+real-segment trick does not apply to sub-sectors, so this needs arc
+contributions — but the count is small and the bisection is short). Their
+conjugates are the poles. With the divisor in hand, χ follows in closed form as
+a ratio of <code>θ_p</code>'s up to a constant, which is what the Stokes multipliers need.</p>
+<p>Stokes multipliers: still open, but the obstruction is now a bounded search, not
+a contradiction.</p>
+<h2>2026-08-07 (thirteenth) — LITERATURE MATCH for the symbolic form; one guess killed</h2>
+<h3>The literature gives the shape, and it agrees with the measured order 2</h3>
+<p>Searched the q-difference connection-problem literature. The relevant family is
+<strong>q-Airy / Ramanujan / Hahn–Exton q-Bessel</strong> — rank-2, regular singular at <code>0</code>,
+slope-1 irregular at <code>∞</code>, i.e. exactly our C1 setting. Key sources:</p>
+<ul>
+<li><strong>Morita</strong>, <em>A connection formula between the Ramanujan function and the
+q-Airy function</em>, arXiv:1104.0755 — and <em>A Connection Formula of the
+Hahn–Exton q-Bessel Function</em>, SIGMA 7 (2011) 115, arXiv:1105.1998.</li>
+<li><strong>Morita</strong>, <em>The Stokes phenomenon for the q-difference equation satisfied by
+the Ramanujan entire function</em>, Ramanujan J. (2013); and for <code>₃φ₁</code>,
+arXiv:1402.3903.</li>
+<li><strong>Ramis–Sauloy–Zhang</strong>, <em>Local analytic classification of q-difference
+equations</em>, Astérisque <strong>355</strong> (2013), arXiv:0903.0853 — the framework
+(q-analogue of Birkhoff–Malgrange–Sibuya, Stokes sheaf, Zhang's discrete
+summation).</li>
+<li><strong>Explicit evaluation of the q-Stokes matrices for certain confluent
+hypergeometric q-difference equations</strong>, arXiv:2412.02281 — closest to a
+ready-made answer; <strong>not read</strong> (arxiv.org is egress-blocked from this
+sandbox, as are numdam, emis, sigma-journal, even wikipedia — only WebSearch
+works here).</li>
+</ul>
+<p><strong>Morita's connection formula</strong>, in the form the search surfaced:</p>
+<pre><code>A_{q²}(−q³/x²) = 1/((q,−1;q)_∞) · { θ(x/q)·Ai_q(−x) + θ(−x/q)·Ai_q(x) }
+</code></pre>
+<p>The connection coefficients are <strong>theta functions whose arguments differ by a
+sign</strong> — structurally the same <code>[±T]</code> pairing we found. Consequently
+<code>χ = (A₁B₂)/(A₂B₁)</code> is a ratio of <strong>four</strong> thetas, hence an elliptic function of
+<strong>order 2</strong> — which is exactly the order measured independently by the
+half-annulus count. Two independent routes to the same order is a genuine
+cross-check, and it makes the expected closed form</p>
+<pre><code>χ(z) = C · θ_p(z/α)·θ_p(−z/ᾱ) / [ θ_p(−z/α)·θ_p(z/ᾱ) ]
+</code></pre>
+<p>(the conjugate pairing forced by <code>χ(z̄) = 1/conj χ(z)</code>), with <code>α</code> in the lower
+half-plane so that both zeros land in the upper half-annulus, as counted.</p>
+<h3>Killed: the guess <code>α = t₂</code></h3>
+<p><code>arg(−t₂)/π = 0.446975</code> and <code>arg(t₁)/π = 0.553025</code> straddle <code>π/2</code> and coincide
+with where the tent bends, so <code>α = t₂</code> looked compelling. <strong>It is not
+established, and the numbers I first took for confirmation are invalid.</strong></p>
+<p>At <code>z = −t₂p^k</code> we have <code>z/t₂ = −p^k</code>, so <code>θ_p(z/t₂) = 0</code> and the 0-side basis
+element <code>y₂ = θ_p(z)/θ_p(z/t₂)·g₂(z)</code> <strong>itself blows up</strong>. χ cannot be evaluated
+there by this construction. The tell: <code>log10|χ|</code> at <code>k = 3,4,5</code> came out
+<code>−32.22, −32.45, −31.98</code> — but χ is <code>p</code>-periodic, so those must be <strong>equal</strong>.
+They are not, so they are noise. A 1% step off the point moves the value from
+<code>−32.4</code> to <code>−73.1</code>; that is the singular basis element, not χ.</p>
+<p>So the divisor angles remain <strong>unmeasured</strong>. The bend at <code>arg(−t₂)</code> is
+suggestive but is equally explained by the basis singularity sitting there.</p>
+<h3>State</h3>
+<ul>
+<li>Order 2: <strong>established</strong> (half-annulus count = 2.0 exact, plus literature).</li>
+<li>Closed form up to <code>α</code> and <code>C</code>: <strong>predicted</strong>, not verified.</li>
+<li><code>α</code>: <strong>open</strong>. Must be found by a method that avoids evaluating χ where the
+0-side basis is singular, i.e. away from <code>−t_j p^ℤ</code> and <code>−p^ℤ</code>.</li>
+<li>The <code>D(θ)</code> bisection (sector count <code>= (D(θ₁)−D(θ₂))/2π</code>, arcs cancelling by
+periodicity) was launched but had not finished when the session ran out; it
+is the right method and is cheap per angle. <strong>Re-run it</strong> —
+<code>scratchpad/probe_bisect.py</code>, ~273 evaluations at <code>DPS=200</code>.</li>
+</ul>
+<p>Stokes multipliers: still open, but the target is now a two-parameter fit
+(<code>α</code>, <code>C</code>) against a known functional form, not an open-ended search.</p>
+<h2>2026-08-07 (fourteenth) — zeros LOCALISED by bisection; <code>α = t₂</code> excluded by a hair</h2>
+<p>The <code>D(θ)</code> sector count works and is fast (~15 s per angle at <code>DPS=200</code>,
+<code>N=16</code>). Recall <code>count[θ₁,θ₂] = (D(θ₁) − D(θ₂))/2π</code> with the arcs cancelling by
+periodicity, so <code>D(θ)/2π</code> steps <strong>down by 1</strong> at each zero's angle.</p>
+<pre><code>θ/π   ≤ 0.44        D/2π = +1
+θ/π ∈ [0.46, 0.54]  D/2π =  0
+θ/π   ≥ 0.56        D/2π = −1
+</code></pre>
+<p>So the two upper-half zeros sit at <code>θ/π ∈ (0.44, 0.46)</code> and <code>(0.54, 0.56)</code>,
+symmetric about <code>π/2</code> — as the reflection law requires. Twelve bisection steps
+on the first:</p>
+<pre><code>zero angle / π  ∈  [0.4469677734375, 0.44697265625]      (width 4.9e-6)
+arg(−t₂)/π      =   0.4469745097210151
+</code></pre>
+<p><strong><code>arg(−t₂)/π</code> lies OUTSIDE that bracket</strong>, above it by <code>≈1.85e-6</code>.</p>
+<p><strong>This survived the obvious objection.</strong> The bisection's worst discretisation is
+exactly at the step, where <code>arg χ</code> turns fastest, so I re-ran with radial
+resolution <code>N = 16, 32, 64</code>. The verdict is <strong>identical at every N</strong>:
+<code>D(tgt−1e-5) = 1.0</code> while <code>D(tgt−1e-7) = 0</code>, i.e. the step sits strictly <em>below</em>
+<code>arg(−t₂)</code>. Not a sampling artifact.</p>
+<p>So the zero angle agrees with <code>arg(−t₂)</code> to about <strong>five significant figures</strong>
+and is <strong>not equal to it</strong>. <code>α = t₂</code> is excluded — another instance of this
+arc's signature pattern, an object that almost carries the name.</p>
+<p><strong>Caveat, stated because the margin is thin.</strong> The discrepancy is <code>~1.4e-5</code>
+radians. χ is accurate to <code>~1e-66</code> relative there (the entrywise ellipticity
+check at <code>DPS=200</code>), and the step is sharp (<code>D</code> reads <code>1.0</code> vs <code>2.3e-60</code>, never
+anything between), so the localisation should be trustworthy — but <strong>one
+confirmation at <code>DPS ≥ 300</code> is worth doing before treating the exclusion as
+final</strong>, since a <code>4e-6</code> relative near-miss is precisely the size where I would
+want a second precision to agree.</p>
+<h3>Where this leaves the symbolic form</h3>
+<p>The predicted shape from the literature stands:</p>
+<pre><code>χ(z) = C · θ_p(z/α)·θ_p(−z/ᾱ) / [ θ_p(−z/α)·θ_p(z/ᾱ) ]
+</code></pre>
+<p>order 2, zeros at <code>−α p^ℤ</code> and <code>ᾱ p^ℤ</code>, poles at the conjugates — all
+consistent with the measured count and symmetry. What is now pinned is
+<code>arg(−α)/π ∈ [0.44696777, 0.44697266]</code>, and <code>|α|</code> is <strong>not yet measured</strong> (the
+<code>D(θ)</code> method sees only angles). Getting <code>|α|</code> needs a radial locator: fix
+<code>θ = θ₀</code> and find where <code>|χ|</code> actually vanishes along that ray — now feasible
+because the angle is known to <code>5e-6</code>, so the ray passes essentially through the
+zero.</p>
+<p><strong>Next:</strong> (i) re-confirm the exclusion at <code>DPS = 300</code>; (ii) locate <code>|α|</code> by a
+radial scan at <code>θ₀</code>; (iii) with <code>α</code> in hand, fit <code>C</code> and verify the closed form
+against χ at a dozen independent points. Then the Stokes multipliers follow.</p>
+<h2>2026-08-07 (fifteenth) — zero LOCALISED in both coordinates; α ≠ t₂ confirmed twice</h2>
+<p><strong>(i) The exclusion holds at two precisions.</strong> <code>D(tgt−1e-5) = 1.0</code> but
+<code>D(tgt−1e-7) = D(tgt) = 0</code>, identical at <code>DPS=200</code> and <code>DPS=300</code>. The step sits
+strictly below <code>arg(−t₂)</code>, so <strong><code>α ≠ t₂</code></strong> — the five-significant-figure
+agreement is a near-miss, not an identity.</p>
+<p><strong>(ii) A method that could not have worked, and why.</strong> I first tried a radial
+scan at the known angle looking for <code>|χ|</code> to dip. It gave a mild 1.2-decade dip
+with its minimum at a non-integer <code>p^3.68</code> — useless. The reason is structural:
+with the ray passing within <code>~1e-6</code> of the zero, the dip has <strong>radial width
+<code>~1e-6</code></strong>, while my 24 samples were spaced <code>9e-4</code> apart. A dip-hunting scan
+needs ~10⁴ points to see anything. Recording so it is not retried.</p>
+<p><strong>(iii) The method that works: winding concentration.</strong> Along a ray at <code>θ</code> just
+below the zero's angle, <code>D(θ) = 1</code>, and that <code>2π</code> is not spread out — it
+accumulates <strong>at the zero's radius</strong>. Tracking cumulative <code>Δarg</code> along the ray
+with 40 radial points, one step carries <code>0.4979</code> of a turn (the next largest is
+<code>0.016</code>), pinning</p>
+<pre><code>zero radius  |z₀| ∈ [0.4010447693, 0.4015681768]     (mod p^ℤ)
+zero angle   arg(z₀)/π ∈ [0.4469677734, 0.4469726563]
+</code></pre>
+<p>So, with zeros at <code>−α p^ℤ</code>, normalising <code>|α|</code> into <code>[|t₂|, |t₂|p)</code>:</p>
+<pre><code>α ≈ 0.34317 · exp(−i · 0.55303 π)        (mod p^ℤ)
+t₂ =  0.33163 · exp(−i · 0.5530255 π)
+</code></pre>
+<p>Same angle to <code>~5e-6</code>, but <code>|α|/|t₂| ≈ 1.0348 = p^0.656</code> — <strong>not</strong> a power of
+<code>p</code>, so they differ in modulus too, consistently with the angular exclusion.</p>
+<p><strong>Not identified, and deliberately not guessed.</strong> <code>|α|</code> is currently known only
+to <code>~0.13%</code> (the radial bracket width), which is far too loose to name.
+<code>|α|/T ≈ 1.119</code> is within <code>0.8%</code> of <code>q = 1.10998</code> — that is <em>not</em> an
+identification, and at this precision it would be exactly the kind of claim this
+arc keeps having to retract. Tighten the bracket first.</p>
+<p><strong>Next:</strong> bisect the radial bracket by the same winding-concentration trick
+(each step halves it, ~10 steps gets <code>|α|</code> to <code>1e-6</code>), then identify <code>α</code> against
+<code>T</code>, <code>t_j</code>, <code>q</code> and their <code>p</code>-powers, then fit <code>C</code> and verify the closed form at
+a dozen independent points.</p>
+<h2>2026-08-07 (sixteenth) — |α| IN CLOSED FORM: <code>q^{3/4}</code>; and my angular "exclusion" retracted</h2>
+<p><strong><code>|α|</code> is identified.</strong> Four rounds of winding-concentration refinement on the
+radial bracket:</p>
+<pre><code>|z₀| = 0.4013259652699224 ± 1.6e-9
+</code></pre>
+<p>and then</p>
+<pre><code>|α|/q = p^(−22.4999999639)      →   |α| = q · p^(−22.5)
+</code></pre>
+<p><code>p^{−22.5}</code> to <code>3.6e-8</code>, comfortably inside the <code>4.8e-9</code> relative uncertainty on
+<code>|α|</code>. Reducing mod <code>p^ℤ</code> (α is only defined up to that):</p>
+<pre><code>**|α| ≡ q^{3/4}**          (measured/q^{3/4} = p^(−22.00), exact)
+</code></pre>
+<p><code>|α| = 0.3431826791252214</code>, <code>q^{3/4} = 1.0813989643155</code>, ratio <code>p^{−22}</code> on the
+nose. This is a genuine closed form, not a fit: the exponent lands on an integer
+to 8 digits.</p>
+<p><strong>And <code>q^{3/4} = |t|/T</code> identically</strong> (since <code>T = √(q−1)/q^{3/4}</code> and
+<code>|t| = √(q−1)</code>). So <code>|t₂/T| = q^{3/4}</code> matches the measured <code>|α|</code> <strong>exactly</strong>,
+making</p>
+<pre><code>**α = t₂ / T**      (mod p^ℤ)
+</code></pre>
+<p>the natural candidate — right modulus exactly, and right angle to <code>~2e-6</code>.</p>
+<h3>RETRACTION: the angular exclusion of <code>α = t₂</code> was not established</h3>
+<p>The fifteenth entry claimed <code>α ≠ t₂</code> partly on an angular step sitting <code>1.85e-6</code>
+below <code>arg(−t₂)</code>, and defended it by noting the answer was <strong>identical at radial
+resolution <code>N = 16, 32, 64</code></strong>. That defence is void.</p>
+<p>The zero sits within <code>~1e-6</code> of the probing ray, so <code>arg χ</code> executes its fast
+swing over a radial width <code>~1e-6</code>. Radial spacing at <code>N = 64</code> is <code>3.3e-4</code>. <strong>All
+three resolutions step clean over the swing in exactly the same way</strong> — their
+agreement is not evidence of convergence, it is evidence that none of them
+resolves the feature. I read insensitivity as robustness. Same error class as
+the <code>|χ|</code>-is-bounded reading: a null result from a probe that could not have
+detected the thing.</p>
+<p><strong>What survives.</strong> <code>α ≠ t₂</code> still holds, but on the <em>modulus</em>, which is solid
+and independent: <code>|z₀|/|t₂| = p^3.65675</code>, not an integer power, whereas
+<code>|z₀|/q^{3/4} = p^{−19}</code>… i.e. <code>|α| ≡ q^{3/4} ≠ |t₂|</code>. So <code>t₂</code> itself is out;
+<code>t₂/T</code> is not, and is now the leading candidate.</p>
+<p><strong>Next:</strong> test <code>α = t₂/T</code> directly — predict the zero at <code>z = −(t₂/T)p^k</code>,
+choose <code>k</code> putting it in the working annulus, and check the winding
+concentration lands there. If it does, fit <code>C</code> and verify</p>
+<pre><code>χ(z) = C · θ_p(z/α)·θ_p(−z/ᾱ) / [θ_p(−z/α)·θ_p(z/ᾱ)]
+</code></pre>
+<p>at a dozen independent points. Note <code>α = t₂/T</code> is <em>dimensionally</em> the natural
+object: it is the 0-side exponent measured in units of the ∞-side scale, which
+is exactly what a connection coefficient between those two singularities should
+depend on.</p>
+<h2>2026-08-07 (seventeenth) — <strong>CLOSED FORM OBTAINED</strong>; the retraction was right</h2>
+<p><strong>χ has a closed form, and the constant is 1.</strong></p>
+<pre><code>χ(z) = θ_p(z/α) · θ_p(−z/ᾱ) / [ θ_p(−z/α) · θ_p(z/ᾱ) ],    α = t₂/T
+</code></pre>
+<p>i.e. <code>χ(z) = θ_p(zT/t₂)·θ_p(−zT/t₁) / [θ_p(−zT/t₂)·θ_p(zT/t₁)]</code>.</p>
+<p><strong>Verification:</strong> fitted <code>C = 1.0 + 3.7e-73i</code> (so <code>C = 1</code> exactly, no constant
+needed), and worst relative deviation <strong><code>5.3e-63</code></strong> across <strong>twelve independent
+points</strong> spanning <code>|z| ∈ [0.29, 0.62]</code> and <code>arg/π ∈ [0, 1.83]</code> — including the
+real axis, the imaginary axis, and generic complex points.
+<code>|α| = 1.081398964315461 = q^{3/4}</code> exactly.</p>
+<p><strong>The sixteenth entry's retraction was correct.</strong> With the radius known
+precisely, a fine <em>angular</em> scan at that radius resolves the zero, and its
+minimum lands on <code>arg(−t₂)/π = 0.446974509721015132</code> with <strong>difference exactly
+<code>0.0</code></strong> (dip to <code>1e-80</code>, ~3.5 decades below neighbours at <code>±2e-6</code>, symmetric).
+So <code>α = t₂/T</code> — the angular "exclusion" of the fifteenth entry was indeed the
+unresolvable-ray artifact, as suspected.</p>
+<p><strong><code>α = t₂/T</code> is the dimensionally natural object:</strong> the 0-side exponent measured
+in units of the ∞-side scale — exactly what a coefficient connecting those two
+singularities should depend on. <code>|α| = q^{3/4} = |t|/T</code> follows identically.</p>
+<p><strong>Lean:</strong> <code>connRatio_elliptic</code> (sorry-free) proves this closed form is
+<code>p</code>-elliptic, division-free (cross-multiplied, so no nonzero hypotheses on the
+theta values), directly from <code>qTheta_functional_equation</code>. The four factors
+<code>z/a, −z/b</code> over <code>−z/a, z/b</code> contribute <code>−z²/(ab)</code> to each side and cancel. That
+proves the <em>shape</em> is right; that χ <strong>equals</strong> it stays numerical, since it
+needs the analytic construction.</p>
+<p><strong>Stokes multipliers.</strong> With χ in closed form the invariant is fully determined.
+What remains is the (convention-dependent) step from χ to the multipliers
+proper — and the literature to lean on is arXiv:2412.02281, still unread here
+(arxiv is egress-blocked from this sandbox).</p>
+<h2>2026-08-07 (nineteenth) — WHY the multipliers never fell out: they need the DIVERGENT presentation</h2>
+<p>Read Lin–Ma–Xu §3.1 (<code>library/arxiv-2412.02281v1/2412.02281v1.pdf</code>, uploaded by the owner). Their
+<strong>Definition 3.3</strong>:</p>
+<pre><code>connection matrix:  F_q^(∞)(z,λ) · U_q(z,λ) = F_q^(0)(z)
+q-Stokes matrix:    F_q^(∞)(z,μ) = F_q^(∞)(z,λ) · S_q(z,λ,μ)
+</code></pre>
+<p>so <code>S_q(λ,μ) = U_q(λ)·U_q(μ)⁻¹</code>. The Stokes matrix compares <strong>two q-Borel
+resummations in different directions <code>λ, μ</code></strong> of the <em>same</em> formal solution.
+Their <code>Ĥ_q</code> is genuinely <strong>divergent</strong> (their Prop 3.1: only the last column
+converges), and <code>[λ;q]</code>-summability is what produces the <code>λ</code>-dependence.</p>
+<p><strong>Our ∞-side series is CONVERGENT.</strong> The theta normalisation
+<code>y = θ_p(z/T)⁻¹h(z)</code> absorbs the q-Gevrey divergence completely — <code>h</code> is entire
+in <code>1/z</code> (first entry of this bean). So our construction has <strong>no <code>λ</code> at all</strong>,
+no direction-dependence, and therefore the q-Stokes matrix in the Lin–Ma–Xu
+sense <strong>cannot be read off what we built</strong>, and is plausibly trivial in this
+normalisation.</p>
+<p><strong>This explains the whole arc's residual puzzle.</strong> Every time the connection
+matrix got sharper, the "Stokes multipliers" did not follow — because they are
+not a function of the connection matrix in the theta-normalised presentation.
+They live in the <em>summation-direction</em> dependence, which theta-normalisation
+removes by construction. The trade is real, not a loss: the divergence went
+into the theta factor, so the Stokes data now sits in the <strong>choice of theta</strong>
+(the theta torsor / Stokes sheaf of Ramis–Sauloy–Zhang), not in <code>λ</code>.</p>
+<p><strong>So the remaining work is one of two concrete routes:</strong></p>
+<p>(a) <strong>Redo the ∞-side without theta-normalisation.</strong> Keep the divergent formal
+series, q-Borel–Laplace resum it in two directions <code>λ ≠ μ</code> avoiding the
+singular set, and form <code>S_q = U_q(λ)U_q(μ)⁻¹</code> directly. This is Lin–Ma–Xu's
+route and is fully explicit for their family; our operator must first be
+matched to their normal form (their Fuchsian point is at <code>∞</code>, ours at <code>0</code>,
+and their convention is <code>0 &#x3C; q &#x3C; 1</code> vs our <code>p > 1</code> — a reciprocal-and-swap
+away).</p>
+<p>(b) <strong>Stay theta-normalised and use the theta torsor.</strong> Compare normalisations
+<code>θ_p(cz/T)</code> across <code>c</code>; the transition cocycle is the Stokes data in the RSZ
+picture. Note we already proved χ is invariant under the <em>0-side</em> rebasing
+<code>c</code> — the ∞-side analogue is exactly the untested direction, and is the
+cheap next probe.</p>
+<p>Route (b) is closer to what is already built and reuses the existing machinery;
+route (a) is the one with a ready-made explicit answer in the literature.</p>
+<p><strong>Nothing here retracts the closed form</strong> — χ and its divisor stand. What is
+corrected is the expectation that the multipliers follow from them directly.</p>
+<h2>2026-08-07 (twentieth) — Morita read; SAME ramification convention; inversion formula in Lean</h2>
+<p>Owner uploaded the requested papers (<code>library/</code>): Morita arXiv:1104.0755v2 and
+1105.1998v3, arXiv:1203.3404v1, 1404.2541v1, Sauloy AIF 2000
+(<code>AIF_2000__50_4_1021_0.pdf</code>) and AIF 2009. <strong>RSZ Astérisque 355 was already
+there</strong> as <code>library/arxiv-0903.0853v3/0903.0853v3.pdf</code> — worth knowing the folder is a large
+existing library, not just today's additions.</p>
+<p><strong>Morita uses <code>q = p²</code> — our exact ramification convention.</strong> (1105.1998 §2:
+"We assume <code>q</code> satisfies <code>0 &#x3C; |q| &#x3C; 1</code> and <code>q = p²</code>.") So his Hahn–Exton
+q-Bessel setting is not merely analogous to C1; it is set up the same way. The
+one mismatch is <code>|q| &#x3C; 1</code> against our <code>p > 1</code> — reciprocal.</p>
+<p><strong>His Theorem 1</strong> (Hahn–Exton connection formula, origin ↔ infinity) has exactly
+the structure we found: two terms whose coefficients are <strong>theta quotients with
+sign-flipped arguments</strong>, <code>θ_p(p^{ν+2}/x)</code> against <code>θ_p(−p^{ν+2}/x)</code>, over
+q-Pochhammer constants. That is the third independent confirmation of the
+<code>[±α]</code> pairing, after Lin–Ma–Xu and our own numerics.</p>
+<p><strong>Two identities he records that we did not have:</strong></p>
+<ol>
+<li>
+<p><strong>Jacobi triple product</strong>, stated outright: <code>θ(x) = (q, −x, −q/x; q)_∞</code>.
+Confirms the product form for the converse of our zero locus. Still not a
+Lean proof, but it settles what the target statement is.</p>
+</li>
+<li>
+<p><strong>Inversion formula</strong> <code>x·θ(1/x) = θ(x)</code>. In our normalisation this reads</p>
+<pre><code>θ_P(1/w) = w · θ_P(w)
+</code></pre>
+<p>— <strong>now proved in Lean</strong>, <code>qTheta_inversion</code>, sorry-free and unconditional.
+Reindex <code>n ↦ −n</code> on the left, <code>n ↦ n−1</code> on the right; both sides are
+<code>∑ P^{−n(n−1)} wⁿ</code>. It is genuinely new information, not a restatement of
+the functional equation <code>θ_P(P²w) = w θ_P(w)</code>.</p>
+</li>
+</ol>
+<p><strong>Convention map, for anyone porting his formulas.</strong> With <code>n ↦ −n</code>,
+<code>θ_ours(w) = θ_Morita(1/w)</code> up to that reindex, and his <code>|q| &#x3C; 1</code> is our
+<code>p > 1</code>. So a Morita formula transfers by inverting the argument and the base.</p>
+<p><strong>Still open, unchanged:</strong> the Stokes multipliers need the divergent
+presentation (nineteenth entry). Morita obtains his connection formula by
+q-Borel/q-Laplace resummation following Zhang — i.e. exactly route (a). His
+papers are therefore the worked rank-2 template for it, and are now in-repo.</p>
+<h2>2026-08-07 (twenty-first) — the Stokes multipliers are very likely TRIVIAL, and the connection matrix is the whole story</h2>
+<p>Read RSZ (<code>library/arxiv-0903.0853v3/0903.0853v3.pdf</code>) §5. Their definitions:</p>
+<ul>
+<li><code>Λ_I := Iₙ + Matₙ(A₀)</code>, automorphisms <strong>infinitely tangent to the identity</strong>;</li>
+<li><code>Λ_I(M) ⊂ Λ_I</code>, those that are automorphisms of <code>M</code> — <em>"this is also called the
+<strong>Stokes sheaf</strong> of the module <code>M</code>"</em>;</li>
+<li><em>"<code>Λ_I(M)</code> is a sheaf of <strong>unipotent (and even triangular)</strong> groups"</em> —
+triangular <strong>with respect to the slope filtration</strong>;</li>
+<li>and the classification: <code>F(M₀) ≅ H¹(E_q, Λ_I(M₀))</code>, the analytic isoformal
+classes inside a formal class. Their formal class is
+<code>M₀ = P₁ ⊕ … ⊕ P_k</code> with <strong>distinct</strong> slopes <code>μ₁ &#x3C; … &#x3C; μ_k</code>.</li>
+</ul>
+<p><strong>Consequence for a pure isoclinic module (one slope): the slope filtration has
+a single step, the unipotent group is trivial, <code>H¹</code> is a point, and the formal
+class contains exactly one analytic class. No Stokes phenomenon.</strong></p>
+<p><strong>C1 after ramification is pure of a single slope.</strong> The Newton polygon result
+from the top of this arc is <em>single edge, slope −1/2</em>, non-integral, ramified to
+<code>−1</code> (integral) — one edge, hence one slope, hence pure isoclinic. The two
+canonical solutions <code>T₊ = +T</code>, <code>T₋ = −T</code> are two <em>exponents at the same slope</em>,
+not two slopes.</p>
+<p><strong>So the object this bean has been chasing since its creation very likely does
+not exist as a separate invariant.</strong> All the transcendental data sits in the
+connection matrix between <code>0</code> and <code>∞</code> — which we now have, in closed form, with
+constant 1:</p>
+<pre><code>χ(z) = θ_p(zT/t₂)·θ_p(−zT/t₁) / [θ_p(−zT/t₂)·θ_p(zT/t₁)]
+</code></pre>
+<p><strong>Cross-check that this is the right reading, not a convenient one.</strong> Lin–Ma–Xu
+get <em>nontrivial</em> q-Stokes matrices because their system
+<code>D_qF = (E_nn + A/z)F</code> has <code>E_nn = diag(0,…,0,1)</code>: slopes <code>{0, 1}</code> — <strong>two</strong>
+of them, so their <code>Λ_I(M₀)</code> has genuine off-diagonal blocks
+<code>Hom(P_0, P_1)</code>. That is exactly the structural difference, and it explains
+both why they have Stokes data and why we could never extract any.</p>
+<p>It also retroactively explains the nineteenth entry: our ∞-side series came out
+<strong>convergent</strong> under theta-normalisation. For a pure module that is not a
+surprise or an artifact of a lucky ansatz — there is nothing to resum, because
+there is no Stokes phenomenon to be summed across.</p>
+<p><strong>Confidence and what would falsify it.</strong> The argument is: (i) single Newton
+edge ⇒ pure isoclinic; (ii) pure ⇒ trivial Stokes sheaf ⇒ <code>H¹</code> a point. Step
+(ii) is RSZ's own framework read directly. Step (i) rests on this arc's Newton
+polygon computation, which is independently checked and was never disturbed by
+any of the corrections. <strong>Caveat worth stating:</strong> RSZ's explicit constructions
+are developed for <em>integral</em> slopes; ours is integral only after ramification,
+and the non-integral case is van der Put–Reversat [56]. Someone who owns the
+domain should confirm that the ramified module is the right object to apply the
+triviality to — I am reading a framework, not deriving it.</p>
+<p><strong>Recommended status change:</strong> this bean's stated goal ("the genuine untried
+route to the Stokes multipliers") is arguably <strong>achieved by dissolution</strong> — the
+route was built, and it showed the target is trivial. The deliverable is the
+connection matrix and its invariant, both in closed form, plus nine sorry-free
+Lean theorems. Leaving <code>in-progress</code> for the owner to decide, since retiring a
+long-standing target is not mine to call unilaterally.</p>
+<h2>2026-08-07 (twenty-second) — DVRSZ confirms "pure"; Mathlib entry point found; ROAST</h2>
+<h3>DVRSZ survey confirms the triviality reading, in its own words</h3>
+<p><code>library/equations-aux-q-differences/Equations_aux_q-differences.pdf</code> (Di Vizio–Ramis–Sauloy–Zhang):</p>
+<ul>
+<li><em>"On parle de système ou de module <strong>pur</strong> lorsqu'il y a <strong>une seule pente</strong>"</em> —
+pure ⟺ a single slope. Our terminology matches theirs exactly.</li>
+<li><em>"à chaque pente du polygone de Newton une équation caractéristique … dont les
+racines sont les <strong>exposants</strong> attachés à cette pente"</em> — exponents belong to a
+slope. So <code>T₊, T₋</code> are two <strong>exponents at one slope</strong>, not two slopes. This is
+the step the twenty-first entry needed and it is now confirmed from the
+survey's own definitions, not inferred.</li>
+<li><em>"le module admet une filtration canonique à quotients purs de pentes
+décroissantes"</em> — the slope filtration, whose single step (for us) is what
+makes <code>Λ_I(M)</code> trivial.</li>
+</ul>
+<h3>Mathlib entry point for step 1 (holomorphy) — FOUND</h3>
+<pre><code>TendstoLocallyUniformlyOn.differentiableOn :
+  TendstoLocallyUniformlyOn F f φ U → (∀ᶠ n in φ, DifferentiableOn ℂ (F n) U)
+    → IsOpen U → DifferentiableOn ℂ f U
+</code></pre>
+<p>exists in <code>Mathlib.Analysis.Complex.LocallyUniformLimit</code>. So <code>qThetaC</code>
+holomorphic on <code>ℂ*</code> is reachable: partial sums are finite sums of
+<code>P^{−n(n+1)} wⁿ</code>, differentiable off <code>0</code>; Weierstrass M-test on a compact
+annulus <code>r ≤ |w| ≤ R</code> gives locally uniform convergence (the bound is the same
+completed square already used in <code>summable_qThetaTerm</code>). <strong>Not attempted yet</strong> —
+this is the concrete next Lean task and needs no new literature.</p>
+<p>Absent, confirmed by search: <code>DifferentiableOn.tsum</code>,
+<code>differentiableOn_tsum_of_summable_norm</code>. The <code>TendstoLocallyUniformlyOn</code> route
+is the one that exists.</p>
+<h3>ROAST — critical assessment of this whole arc</h3>
+<p>Standing red-team license, AGENTS.md. Being blunt because the arc's own history
+justifies it.</p>
+<ol>
+<li>
+<p><strong>The headline is numerics, not a derivation.</strong> <code>χ = closed form</code> rests on 12
+sample points at <code>5.3e-63</code>. That is strong evidence and it is <em>not</em> a proof.
+Every "verification" in this arc has been evaluation at chosen points; the
+arc has never derived the closed form from the recursions.</p>
+</li>
+<li>
+<p><strong>The triviality conclusion is a framework reading by a non-expert.</strong> I read
+RSZ's definitions and drew a corollary. I did <strong>not</strong> check that the
+<em>ramified</em> module is the right object to apply it to. RSZ explicitly restrict
+their constructions to <strong>integral</strong> slopes and point at van der Put–Reversat
+for the non-integral case — and our slope is non-integral <strong>before</strong>
+ramification. "Ramify, then apply integral-slope theory" is exactly the step
+I skipped. This is the weakest load-bearing claim in the arc.</p>
+</li>
+<li>
+<p><strong>Four retractions in one session.</strong> The degeneracy negative (wrong), <code>π²</code>
+(retired), the angular exclusion of <code>α = t₂</code> (retracted), <code>|χ| bounded</code>
+(sampling artifact). The common cause every time: <strong>a null result from a probe
+that could not have detected the thing</strong>. The closed form is vulnerable to the
+same failure mode — it is verified where it was sampled.</p>
+</li>
+<li>
+<p><strong><code>α = t₂/T</code> is clean but thinly pinned.</strong> <code>|α| = q^{3/4}</code> landed on
+<code>p^{−22.5}</code> to <code>3.6e-8</code>, and the angle was fixed by a dip minimum at one
+radius. One number, one method. It has not been re-derived independently.</p>
+</li>
+<li>
+<p><strong>No stated connection to the physics.</strong> This arc is a q-difference
+connection problem. Whether C1's connection data feeds the mass-binding chain
+— what the folio is actually about — is nowhere established here. If the
+multipliers are trivial, then the "Stokes multipliers for C1" thread may have
+been chasing a non-object from its creation, and the payoff is a closed-form
+connection matrix <strong>with no stated downstream consumer</strong>. That should be
+settled before more effort goes in.</p>
+</li>
+<li>
+<p><strong>The Lean coverage is inverted.</strong> Nine sorry-free theorems, all on the easy
+algebraic layer (reindexing identities on a bilateral series). <strong>Zero</strong> of
+them support any claim that would change a conclusion. The Lean work is real
+and reusable, but it is not load-bearing for anything asserted in this arc.</p>
+</li>
+</ol>
+<p><strong>Recommendation.</strong> Before further formalisation, settle (5) — does anything
+consume this? — and get a domain owner to rule on (2). Formalising step 1 is
+cheap and safe; formalising toward the triviality claim would be building on the
+least-verified thing here.</p>
+<h2>2026-08-07 (twenty-third) — CORPUS-GREP MISS: the triviality was already known here</h2>
+<p><strong>I re-derived a result the corpus already had, because I never ran the
+corpus-grep AGENTS.md mandates.</strong> Owning it plainly.</p>
+<p><code>conj:qdifference-kernel-prolongation-symbol</code> (<code>mass-theory/</code>), author notes
+dated <strong>2026-07-20</strong>, already records:</p>
+<ul>
+<li><em>"(Door-i) analytic q-summation AND ramified pullback both obstructed by
+<strong>ISOCLINICITY</strong> (<strong>C1 pure isoclinic</strong>, GGM anisoclinic; <strong>RSZ Thm 2.2.1 /
+2.2.4 / 5.5.7</strong>) — a permanent invariant preserved by every module
+transform."</em></li>
+<li><em>"Door-v: the residual … is <strong>NOT a Stokes datum</strong> (unipotent part trivial,
+<code>U → I</code>; connecting matrix constant on <code>gr</code>)."</em></li>
+<li><em>"(B) numeric <strong>connection-matrix theta-growth <code>q^{m²/4}</code></strong>"</em></li>
+</ul>
+<p>So: <strong>C1 pure isoclinic</strong> and <strong>unipotent part trivial</strong> were both already
+established in-corpus, with RSZ theorems cited <em>by number</em> — months before this
+session. My twenty-first entry re-derived them from RSZ §5 and flagged the
+integral-vs-non-integral-slope caveat as the weak point. The corpus had already
+crossed that gap and named the theorems.</p>
+<p><strong>What this changes:</strong></p>
+<ul>
+<li>The triviality conclusion is <strong>confirmed</strong>, and by a prior independent route.
+It is no longer "a framework reading by a non-expert" (roast item 2) — it is
+corroborated by existing corpus work citing specific RSZ theorems. Roast item
+2 is <strong>substantially downgraded</strong>; the remaining question is only whether
+those theorem numbers say what the note says, which is a cheap check.</li>
+<li>Roast item 5 sharpens: there <strong>is</strong> a natural home
+(<code>conj:qdifference-kernel-prolongation-symbol</code>), but that block is itself a
+<strong>leaf</strong> — nothing <code>uses[]</code> it. Tracked in <a href="../qou-c1wr/"><code>qou-c1wr</code></a>.</li>
+<li><strong>The process failure is mine.</strong> AGENTS.md requires a corpus-grep before
+declaring anything open or new. I declared the Stokes multipliers open and
+chased them for most of a session without checking whether the corpus already
+knew the answer. It did. The cost was large and entirely avoidable.</li>
+</ul>
+<p><strong>Standing lesson for this bean:</strong> grep the corpus <em>first</em>, especially when the
+target is phrased as "open". This arc's other four retractions were all probes
+that could not detect what they looked for; this one is worse — the answer was
+written down and I did not look.</p>
+<p>New beans: <a href="../qou-c1ln/"><code>qou-c1ln</code></a> (discharge the numerics in Lean), <a href="../qou-c1wr/"><code>qou-c1wr</code></a> (the C1 work
+is invisible to the manifest graph, and its natural home is a leaf).</p>
+<h2>TAKEN UP 2026-09-07 (owner: "take up idle as relevant")</h2>
+<p>The owner has ruled that dormancy is not a reason to stand down. Claiming this
+bean under the stalled-claim protocol, with the staleness recorded rather than
+glossed:</p>
+<ul>
+<li>last genuine commit is a month old (see the dormancy table in <a href="../qou-hok7/"><code>qou-hok7</code></a>);</li>
+<li>the whole C1 ∞ arc stopped on 2026-08-08, the day the RSZ route closed;</li>
+<li><strong>no sibling branch is touched and none will be force-pushed.</strong></li>
+</ul>
+<p>Work continues from <code>main</code> on <code>claude/alien-calculus-surreal-integration-2t823z</code>.</p>
+<p><strong>Scope of the takeover is the q-NATIVE ALIEN CALCULUS route</strong>, which is what the
+closure audit names as the successor — NOT the retired RSZ slope-½ chain, and NOT
+the local-isoformal object that <code>2026-08-08-c1-infinity-has-no-stokes-multiplier.md</code>
+proves has dimension 0.</p>
+<h2>🛑 TARGET DISSOLVED — recorded 2026-09-07, status left for the owner</h2>
+<p>I took this bean up today under the owner's "take up idle as relevant" ruling, on the
+strength of the RSZ closure audit naming it the successor. <strong>Its target does not exist</strong>,
+and this bean already says so: line 16, <em>"multipliers are TRIVIAL — the target dissolved
+rather than being computed"</em>, and item 1 struck through as <em>"CLOSED — trivial, by four
+independent routes."</em></p>
+<p>Machine-checked: <code>RSZIsoformalInterface.lean:148</code> <code>c1_infinity_isoformalDim_eq_zero</code>,
+strengthened by <code>isoformalDim_eq_zero_of_pure</code> — <em>"what kills the Stokes data is
+<code>k = 1</code> alone."</em></p>
+<p><strong>This bean's own line 74 notes that its STATUS field is wrong.</strong> That is the third
+status-field-vs-content mismatch found today (<a href="../qou-odh5/"><code>qou-odh5</code></a>, <a href="./"><code>qou-wgnx</code></a>, and the
+<code>QBorelKernelLevel</code> scope note). I read the audit's recommendation and the status
+field, and did not read this bean's own body until after claiming it.</p>
+<p><strong>Status deliberately NOT changed</strong> — same treatment as <a href="../qou-odh5/"><code>qou-odh5</code></a>. Dissolving a target
+is not the same as finishing the work, and which of scrap / re-title / fold is right is
+the owner's call. What is certain is that it is not "in-progress" on the object named
+in its title.</p>
+<p>The genuinely open residue is <a href="../qou-vkg5/"><code>qou-vkg5</code></a> item 2: <strong>exhibit an analytic q-difference
+module satisfying the q-bridge relation, and compute its weights.</strong> Tracked in <a href="../qou-frzo/"><code>qou-frzo</code></a>.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Progress Note (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8201">PR #8201</a>)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/C1ConnectionThetaAndKSWallCrossing.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL / 0 advisory</code> across all 7 Lean static vacuity/borrowed-name audits).</li>
+<li>Verified by 80-dps <code>mpmath</code> / exact rational probe <code>computations/probes/c1_connection_theta_and_ks_wall_crossing_probe.py</code> and witness <code>computations/probes/c1-connection-theta-and-ks-wall-crossing.witness.json</code> (<code>scriptCommitSha: 6a7d9973a198adec786d4227a4bfc12f4785934e</code>, <code>scriptHash: c4713523ced0</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8201">https://github.com/litlfred/qou/pull/8201</a> (<a href="https://github.com/litlfred/qou/commit/671820c7c233d2a9562f6f72f68cfb5b01b9b764"><code>671820c7c233d2a9562f6f72f68cfb5b01b9b764</code></a>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/10280">PR #10280</a> (c504badc538).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

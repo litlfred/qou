@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the computational tower of sub-collisions (multi-strand convolution, C+O to CO) (qou-a1hh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a1hh",
+  "dcterms:title": "Explore the computational tower of sub-collisions (multi-strand convolution, C+O to CO)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-12T18:48:36Z",
+  "dcterms:modified": "2026-11-29T10:23:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics scope (SM / eightfold way)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a1hh--explore-the-computational-tower-of-sub-collisions.md"
+  },
+  "dcterms:description": "Owner 2026-10-12: explore two types of towers. Parent context: qou-jfx8 (segment collision datum, PR #7741). Prior-work grep in progress.\n\n\n## 2026-10-12 — formalized (SegmentCollisionDatum.lean Parts E, F, lean-direct exit 0)\nPart F chain3_trace: under the disjoint-block law, solved pieces joined by single-crossing letters compose by traces: tr(a ℓ₁ b ℓ₂ c) = μ₁μ₂ tr a tr b tr c. Part E: a window state depends only on the strands above the nearest bond it does not reach. Scale (exact integers): under convention D the trace factors through the two-row (TL) blocks, Σ dim² = Catalan(n): T/3He n=9 4862; ⁴He 2.08e5; C (n=36) 1.20e19; O (n=48) 1.31e26; CO (n=84) 2.71e47, max block 2.2e23. Direct evaluation of CO is impossible; composition by traces is O(#bonds) once pieces are solved. Open: what a depth-k window costs at a multi-strand (molecular) junction.\n\n\n## 2026-10-12 — prior art\nThe chain law I derived (chain3_trace, conditional on DisjointBlockMultiplicative) was already MEASURED: docs/audits/2026-09-16-sdp-analysis-entangled-deviation-and-light-cone-recursion.md — tr(atom)/tr(free) = ∏(z_D + d_kind) to 1e-50 on D, T, ³He, ⁴He. chain3_trace is its derivation from the disjoint-block law (itself conditional on TowerSpan). Related: qou-tower ('There is no tower': GS reduction in H₃ leaves the same 6-dim state for every nucleus), molecular-construction/ (parabolic H_λ ↪ H_N; co-molecular-braid; co_lp_dual_binding.lean), universal-ilp-algorithm, ComputationalHorizon.lean, qou-sv7h (O(dim³) cost). No cost-per-level law exists in the corpus.\n\n\n## 2026-10-12 — molecular junction window (PR #7769, stacked on #7741; probe 33/33, Lean junction corollaries exit 0)\nCO vs N₂ (both 28 nucleons): for windows NOT containing the junction generator, they first separate at depth k* = 19 on the carbon side (agree over 6 nucleons; gap 1.85e-50 one short, 0.921 at k*, at the bond at carbon's p|n interface) and k* = 22 on the oxygen side. Lean (junction_window_above/below, junction_cannot_separate_above): a window off the junction generator sees one atom only, whatever the junction letter. Caveats: the depth is set by the builder's sorted p…p n…n ordering (a convention, D1 note), and the corpus has NO molecular junction letter (molecular-braid.md names a 'molecular crossing table' never specified; A+Z strands with electrons vs 3A nucleus words), so junction-containing windows were not measured and none was invented.\n\n## 2026-10-13 — bond-order gap (U5 of #7773) is an encoding artifact; owner points to the dual-space operator\nOwner: \"there is a knot-convoluted tensor product that acts on braids, part of dual space\" (answer to: which #_β?).\n- Why U5 failed: #7773 read L_b (covalent-bond-shared-trefoil) as adjacent Artin letters linking extra trefoil BLOCKS laid contiguously on one line; only one block fits between the nuclei. Scope (a): a statement about that encoding, not about bonds. Correction comment posted on #7773.\n- Corpus match for the owner's operator: prop:ilp-covalent-bond (molecular-construction/ilp-covalent-bond.md): the bond is a KNOT OPERATOR K acting by x ↦ NF(x·K), chosen in the LP's DUAL space (\"the dual space of the LP is the knot operator space\"); K = T_{2,3}^{-1}, min crossing s.t. G·NF(x·K) ≥ 0, tr(x·K) ≤ tr(x). Acting by multiplication on existing strands, k operators need NO new strands, so the contiguity obstruction does not arise.\n- Corpus CONFLICT found: covalent-bond-shared-trefoil says \"Hopf linking\" of shared trefoils; ilp-covalent-bond says knots not links and \"the Hopf link gives repulsive or weak binding\". #7773 followed the former under the 2026-10-12 ruling \"corpus L_b\".\n- Not fixed by the corpus: which strands of A⊗B the operator K acts on; and whether order k is K^k on one site or k sites. Existing producer molecular-trefoil-scan.py uses a 2-generator crossing-list \"vertex volume\" model in float64 with α_em/E_mol, not a Hecke product. Its D0(H₂) 0.1% figure is not re-derived here.\n\n## 2026-10-13 — H₂ corpus LP for ⊗_K, both electron words, γγ-restricted (probe 5/5, KnotConvolutedTensor.lean exit 0)\nOwner: \"try both\" (electron = corpus T_w0 σ0σ1σ0, which closes to a Hopf link; vs true trefoil σ0³σ1) and γγ-restricted K (σ_sσ_{s+1}⁻¹ = unknot, its square = 4₁). 8 configurations each (atom2 pe/ep, intra-atom p–e letter on/off, junction crossing-table letter on/off).\n- p–e letter ON: reading 3 fails on the H₂ state itself in all 8 (both electrons) → no K feasible. Measured, scope (a).\n- p–e OFF, junction letter OFF: γγ LP selects the vertex σσ⁻¹ (unknot) for both electrons, both orientations.\n- p–e OFF, junction letter ON: T_w0 electron: full LP selects σ0⁻³σ1^± (true inverse trefoil) for e|p, unknot words for e|e; γγ selects nothing for e|p and the vertex for e|e. Trefoil electron: NO K feasible at all (full and γγ) in either orientation.\n- γγ never selects 4₁ (min crossing picks the length-2 vertex whenever any γγ word is feasible).\n- Corpus naming: σ0σ1σ0 \"trefoil\" closes to a Hopf link; σ0σ1 \"Hopf link\" closes to the unknot. Algebra unaffected; names shifted. Not edited (owner call).\n\n## 2026-10-13 — 🛑 RETRACTION: both H₂ ⊗_K runs (e1ef182f22, 94552dacf2) computed tr(Mᵀ K), not tr(M K)\n- Bug: knot_convoluted_tensor_h2_probe.py::tr_prod indexed M[j][i]; K[i] is column i ({j: K_ji}), so it returned tr(MᵀK). The probe's cross-check used M = identity, which cannot see a transpose.\n- Invalidated: EVERY x·K figure — ratios, reading 3 on x·K, trace-decrease, hence every \"LP selects\" / \"γγ selects\" / \"none feasible\" row in the 2026-10-13 entry above and in the PR #7741 comments 6147812696 / 6147079940-follow-ups and chat.\n- NOT affected: reading 3 on the H₂ state x itself (chi_x is read off the prefix diagonal) — \"p–e letter on ⇒ x fails reading 3\" stands; the knot-vs-link closure checks; the Lean file.\n- Fix: M[i][j], plus a cross-check with a NON-identity prefix against chi of the concatenated word (old formula misses by 1.92, new by 4.6e-41). Re-run in progress.\n- Found by a locality test (owner pick \"try 1\"): with the correct product, the ratio of σ0⁻³σ1^± at the e|p junction is identical on 6-, 9- and 12-strand windows (0.52575295871417605185 / 0.45095163122811970554 at 40 dps), and disagreed with the witness's 0.8865 / 0.8117.\n\n## 2026-10-13 — corrected H₂ ⊗_K run (6/6 checks, tr(MK) fixed); owner pick \"try 1\" = drop p–e letter, keep junction letter\nOption-1 cells (pe_letter=0, cmol=1), 40 dps, measured:\n- Corpus orientation p|e|p|e (the interleaved ordering h2-lp-dual-binding selects) + corpus electron T_w0: full LP selects K = σ1^{±1}σ0⁻³ at site 4 (min crossing 4). Both close to the INVERSE TREFOIL — the knot prop:ilp-covalent-bond names. Ratios tr(xK)/tr(x): 0.88645508185181440444 (σ1σ0⁻³), 0.81165375436575805813 (σ1⁻¹σ0⁻³). The LP's min-crossing objective does not break that tie.\n- Same cell, γγ-restricted (σσ⁻¹ unknot, its square 4₁): NOTHING feasible — all four raise the trace (1.31–1.60).\n- Conjugate braid reps of the same knot are NOT interchangeable: σ0⁻³σ1 at site 4 gives 0.52575 but fails reading 3 on (6,6); σ1σ0⁻³ gives 0.88646 and passes. The bond value depends on the braid word, not only the knot.\n- e|e orientation: LP selects length-2 words (unknot closures), 6-way tie, ratios 0.6588 / 0.7723 / 0.8865; γγ nothing.\n- True-trefoil electron σ0³σ1: nothing feasible in either orientation.\n- Locality (this config): ratio identical on 6-, 9-, 12-strand windows → CO can be done on a junction window, conditional on chain multiplicativity (not proved).\nStill open (owner): tie-break between the two inverse-trefoil braids; γγ ruling vs ilp-covalent-bond conflict on H₂.\n\n## 2026-11-15: correction, takeover, and the H₂ run under the one rule\nTakeover: thread \"Map SM and eightfold way, probe option C\" (session_01Qmmkt9BEcDtGHY9hqeKYab). The last commit on this branch before the takeover was b3e86396f5a.\n- Owner ruling 2026-11-15: \"molecular bonds should be same... all one rule.\" So γγ + SDP (qou-ales) governs bonds. The bond exemption was an agent recommendation (2026-10-13), never a ruling.\n- Correction: \"γγ selects nothing on H₂\" (above) was over-stated. In the option-1 cell the γγ words fail only on the trace-drop clause, and that cell's junction letter is a single crossing, so it is not γγ. In the cell with no junction letter, V passed at n = 12. Re-audit doc: https://claude.ai/artifact/YEvvHTsb8EY6Suwp4hXX2d\n- One-rule cell (no p–e letter, no junction letter), with reading 3 at EVERY level by top closing. Pre-registered 4ff6d8d594d; results 3a88b14ab5c (4/4 checks). Outcome (ii): the bare x fails at level 3 in all 4 cells, because of the production proton block's (2,1) character (−0.08436 for T_w0, −0.04773 for the trefoil electron). So the bond is UNDECIDED until the atom is γγ-derived (re-audit decision C).\n- Observation: V³ never adds a failing level beyond the atom's. V and V² do (levels 7–12). At n = 12 only, V had looked feasible.\nStatus: open. It waits on re-audit decisions A, B and C.\n\n## 2026-11-15: owner rulings A and B\n- A: the one γγ rule also covers nuclear bond letters (g+d_k). The binding thread is notified.\n- B: trace drop is a RESULT, not a selection clause. Bonds are selected by γγ + reading 3 (every level). tr(xK) < tr(x) is reported. prop:ilp-covalent-bond still lists it as a clause; the rewording will be put to the owner before any edit.\n- C (origin of the 3-letter quark block) is still open.\n\n## 2026-11-15 — decision C (\"try γγ first\"): H₂ with a γγ nucleon (PR #7741, `h2_gg_atom/`)\n\nPre-registered (97dacc709d3), then computed (4901ed2c59b). Nucleon block Vᵐ, m = 3…7. On H₃ only V³ and V⁶ pass reading 3 at every level; p and n are the same word (no flavour on three strands). With the T_w0 electron the bare H₂ word passes every level and the bonds that pass are exactly V³ at s = 4 and 5 (trace ratio 0.9974/0.9985, ep at s=5 ratio 1). With the trefoil electron the bare word fails at level 6, block (3,3), so the electron is now the only non-γγ ingredient blocking. Open owner question: does the one rule cover the electron? Scope (a).\n\n## 2026-11-15 — γγ electron (owner: \"Yes, test a γγ electron\"), PR #7741 `h2_gg_electron/`\n\nPre-registered e1e22ebfb1d. Nucleon V³/V⁶, electron V^k, k = 0…7, 224 rows. Bare H₂ passes iff k ∈ {0, 3, 6}; then the passing bonds are exactly V³ at s = 4, 5 (ratio ≈ 0.9984). Under the one rule on three strands nucleon, electron and bond all come from {V³, V⁶} and the bond is V³; nucleon and electron are not distinguished by the grammar. Open: which power is the electron (owner). Scope (a).\n\n## 2026-11-15 — level-6 trefoil failure derived (owner request)\n\nClosed form, PR #7741 `h2_gg_atom/level6_trefoil_derivation.py` (7/7). χ_(3,3)(p⊗e) = χ_(3)(p)χ_(3)(e) + χ_(2,1)(p)χ_(2,1)(e); χ_(2,1)(σ₀³σ₁) = −1 exactly, χ_(2,1)(σ₀σ₁σ₀) = 0, χ_(2,1)(V³) ≈ 1.99419 > q⁴ ≈ 1.51795 ⇒ negative; matches witness to 1e-18. Negative for 1 ≤ q < 1.18313. The T_w0 \"pass\" holds only because its (2,1) character vanishes (Hopf link). Bare word only.\n\n## 2026-11-15 — electron generator: (b) weak vertex, then (a) torus knots (owner: \"b, then a as fall back\")\n\n- (b) `computations/probes/h2_weak_vertex_electron/`: W = (σ+σ⁻¹)/(q[2]) and W′ = q²W, so it is\n  mirror-symmetric. The passing set is unchanged from plain γγ: the electron must be V³ or V⁶, and the\n  passing H₂ cells are bare and V³@4,5. Outcome (i), with no new information.\n- (a) `computations/probes/h2_torus_electron/`: e = σ₀^m σ₁^t, with m odd in [−9, 9] and t = ±1. The atom\n  passes level 6 only for m ∈ {7, 9} with t = +1, a q₀-dependent threshold predicted before the run. Those\n  H₂ cells pass every level (bare and several bonds), and every mirror fails, so the rule is chiral on this\n  family. The electron fails reading 3 on its own three strands. **OPEN (owner):** must an electron pass\n  on its own? If yes, no torus electron survives. The passing set is a tail m ≥ 7, not a choice.\n\n## 2026-11-15 — order test (h2_order_test, PR #7741)\n\nOutcome (i), order-dependent. The torus T(2,7) electron passes H₂ only with the proton on the bottom strands;\nwith the electron on the bottom it fails levels 2–4 (it fails alone). The V³ electron passes in every order\n(P = V³, V⁶). Higher levels also test upper particles. Still OPEN (owner): must each particle pass alone?\nOwner leans to option 1 (\"i think A\").\n\n## 2026-11-15 — OWNER RULING: each particle must pass alone\n\nOwner chose option 1 on \"Must each particle pass reading 3 on its own strands?\": yes. Consequence: torus electrons\n(fail alone) are excluded; the electron is in {V⁰, V³, V⁶} within the 3-strand γγ grammar, and H₂ bonds by exactly V³\n(h2_gg_electron). Verdict is order-independent in every cell of h2_order_test. Which power is the electron stays OPEN.\n\n## 2026-11-15 — symmetry and mirror-electron probes (PR #7741, af40380ef81)\n\ngg_symmetry: inverse/mirror/swap of Vᵏ keep the full level-3 characters and the pass-alone set (k = 3, 6, 9 in 1..9),\nbut change the level-2 restriction (V³: χ_(1,1) 1.0112 vs V̄³ 0.9830). Pre-registered check S0 failed at level 2.\nh2_mirror_electron: electron V̄³, V̄⁶, V⁹, V̄⁹ with nucleon V³/V⁶ → passing bonds exactly {bare, V³@4, V³@5}.\nSo H₂ cannot select the electron. Still OPEN (owner card pending): which observable decides the electron.\n\n\n## 2026-11-15 owner ruling (thread 'Map SM and eightfold way', decision card): D-H2 restated at the pair level\nD-H2 = no stays for single letters (flip_ne_swap). Added: on γγ pairs the swap ι: σ ↦ −σ⁻¹ sends V = σᵢσᵢ₊₁⁻¹ to V̄ = σᵢ⁻¹σᵢ₊₁ (signs cancel on even words), so the pair orientation bit V/V̄ IS the chirality mirror. Flavour must come from elsewhere (n ≥ 4 lead, qou-wkcd). Lean lemma ι(V)=V̄ not yet written. Evidence: PR #7741 gg_two_orientations (03b13f15561), gg_decay (6ff2aaaa8bf).\n\n## 2026-11-15 — 4-strand γγ grammar (branch claude/gg-four-strand-2026-11-15, 1d8f88a737c)\nReading 3 on H₄, vertices V/V̄ at sites 0,1, m=1..6. Pass counts 0/4, 0/16, 16/64, 32/256, 0/1024, 518/4096. Passing is fixed by the SITE PATTERN (000,111; 0101,1010; rotations of 000111) and is nearly blind to V/V̄ orientation; six mixed-site m=6 words are the exception. Site pattern is a new binary label beyond the pair bit; its relation to the σ₃-eigenline flavour (qou-wkcd) is untested. Scope (a).\n\n## 2026-11-15 — J₄-projected reading 3 (8f8c472b110, PR #7950)\n454 m=6 passing words with a site-1 vertex, (3,1) rep from PR #7957. 448 pass in every J₄ sector (all 111111 and 000111-rotation words). The six mixed-site words fail: tr(Jb w Jb) ∈ [−0.40, −0.20]. Two rotation words (V1.B0.V0.B0.B1.V1, B1.V0.B0.V0.V1.B1) give d_a = 1 and flip = 0 (identity on Ja). Scope (a).\n\n## 2026-11-15 — reading 3 tracks pure braids (c8b20019919, PR #7950; post hoc)\nAt m ≤ 6 on 4 strands: every pure γγ word passes reading 3 (560/560); the only non-pure passes are the six mixed-site words, which fail the J₄ projection. So J₄-projected reading 3 ⟺ pure braid. At q = 1 it is S₄ character theory under convention D. Open: a uniform bound in q−1 (pure words of length m pass for q ≤ 1 + c/m) and whether it holds for m > 6. Lean (7fd7a7ec2de): site-0 vertices fix Ja; two strand-4 words commute with J₄.\n\n## 2026-11-15 — PR #7950 merged (rebase, main d0f681f5be9)\n- Amendment 3 (q-threshold on pure γγ words, 4 strands): m(q* − 1) ≥ 1.187 on m ≤ 12 (m = 9, 12 sampled); first failure always level-2 χ_(1,1).\n- Lean `QOU.QuarkState.GammaGammaFourStrandPureBound.pure_gg_reading3`: every pure γγ word of length m passes reading 3 for 1 ≤ q ≤ 1 + (1/12)/m. Sorry-free; axioms propext/choice/Quot.sound. Generic lemma `QOU.MathlibExt.ListProdPerturbation.prod_perturb`.\n- Still open: a sharp constant (measured ≥ 1.187 vs proved 1/12), whether long pure words fail at q₀ (the bound reaches q₀ only for m = 1), and pure ⟺ pass for m > 6.\n\n## 2026-11-15 — amendment 4: pure ⟺ pass FAILS at q₀ for long words (c0e1d67e816, branch claude/gg-pure-long-words-q0-2026-11-15)\nAt q₀ (proton, conv D, 40 dps). Exhaustive m = 7, 8: every pure word passes (min level char 0.50999), but 208 non-pure words pass at m = 8. Powers u^k of the 560 pure u (|u| = 3..6, k ≤ 10): 18 have a failing power, earliest at length 24 (u = V0.B0.V0.V0.B0.B0, k = 4). Seeded samples: pure fails 1/2000 at m = 24, 6/2000 at m = 30; non-pure passers 9 → 80 from m = 10 to 30. So pure ⟺ pass is false at q₀ in both directions. Still open: the shortest failing pure length (9..23 only sampled), and the sharp constant. Scope (a).\n\n## 2026-11-15 — amendment 5: shortest failing pure word at q₀ (dbdcdebf265, branch claude/gg-shortest-failing-pure-2026-11-15)\nEvery pure word of length ≤ 11 passes reading 3 at q₀ (exhaustive; min level char 0.3200 at m = 11). Squares of pure words of length 9, 10, 11 fail 3, 10, 34 times, so the shortest failing pure word found has length 18, e.g. (B0.B0.V0.V0.B0.B0.V0.V0.B0)². Open: lengths 12–17 (only powers tested). Scope (a).\n\n## 2026-11-16 amendment 6 (PR #8122, issue #8121)\nExhaustive m=12: 1,351,680 pure words, 0 fail (min level char 0.0232). Seeded 20,000 per m=13..17: 0 fail. Every pure word of length <= 12 passes reading 3 at q0; shortest known failing pure word stays length 18. 13-17 sampled, not enumerated.\n\n## 2026-11-16 electron observables (PR #8126, issue #8125)\nV^0/V^3/V^6 are the unlink / Borromean (vol 7.3277) / L12a1882 (vol 21.6316). All 3-component, zero linking, amphichiral: none is chiral. On (2,1) V is a rotation, 2cos(theta) = -1-h^2. Which power is the electron is an owner ruling (card posted).\n\n\n## 2026-11-16 twist recheck + trefoil (PR #8128)\nL± added: pass ⟺ pure (5460 words). H₂ with chiral electrons σ₁², V⁻¹L₋, L₊V⁻¹, L₋V⁻¹: bare passes, bond V³@4,5 always; σ₁² also V²@4. Trefoil fails reading 3 alone and bound; negative trace is exact in q (2-strand char product (−1)^k; (2,1) trace −1), so readings 1/2 and any q fail too; only z=q truncation escapes. Electron power ruling held by owner pending this.\n\n## 2026-11-16 08:30Z — full-photon stage 3, bound-electron shift (PR #8128)\n- Stage 3: full-photon γγ words (B₃, L± included), length ≤ 7. Knots 0/720 pass, pure 372/372 pass, 2-component 1214/3280 pass by placement. The site reading is not conjugation-invariant. The conjugation-invariant reading 3 gives pass ⟺ pure exactly.\n- Owner, 08:16Z: \"bound electrons q power shifted\". Measured: the handed electrons σ₁², L₊V⁻¹ (χ₃ = q₀²) and V⁻¹L₋, L₋V⁻¹ (q₀⁻²) against free V³ (χ₃ = 1); χ₍₂,₁₎ = 2.04371 for all four.\n- Owner, 08:20Z: no virtual photons in qou. Card, 08:21Z: option A, the q^{±2} shift. Read as one prior entangled γγ pair (L term × V⁻¹) across p|e. Stage 4 pre-registered (3f6f5a66d4b), running.\n- STANDBY backups (owner, 08:22Z): (i) put the q² on the bond letter, with the electron staying V³; (ii) unseen emitters at the exceptional divisor = the conjugation-invariant reading.\n\n**2026-11-16 (PR #8128, 04e78f0 / 8519534).** Connected-part principle formalised: `connected`, `connected_eq_zero_of_split` (sorry-free) in observations/virtual-subword.lean. Borromean three-party Jones cumulant exact: log(1 − (t−1)⁴(t²+t+1)/(t²(t+1)²)) ≈ −¾(log t)⁴, pairs 0. Stage 4: entangled pair admissible but reading 3 does not discriminate it from a self-twist or no pair (scope a). Stage 5 (6-node ring) pre-registered, not run. Open: t↔q dictionary; whether φ is b₃.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-0uga`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-a1hh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0uga/">Physics scope (SM / eightfold way)</a> <a href="../qou-0uga/"><code>qou-0uga</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-a1hh</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Explore the computational tower of sub-collisions (multi-strand convolution, C+O to CO)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-10-12T18:48:36Z">2026-10-12 18:48 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:23:56Z">2026-11-29 10:23 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a1hh--explore-the-computational-tower-of-sub-collisions.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-a1hh--explore-the-computational-tower-of-sub-collisions.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-a1hh</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0uga/">Physics scope (SM / eightfold way)</a> <a href="../qou-0uga/"><code>qou-0uga</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-10-12T18:48:36Z">2026-10-12 18:48 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:56Z">2026-11-29 10:23 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Owner 2026-10-12: explore two types of towers. Parent context: <a href="../qou-jfx8/">qou-jfx8</a> (segment collision datum, <a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a>). Prior-work grep in progress.</p>
+<h2>2026-10-12 — formalized (SegmentCollisionDatum.lean Parts E, F, lean-direct exit 0)</h2>
+<p>Part F chain3_trace: under the disjoint-block law, solved pieces joined by single-crossing letters compose by traces: tr(a ℓ₁ b ℓ₂ c) = μ₁μ₂ tr a tr b tr c. Part E: a window state depends only on the strands above the nearest bond it does not reach. Scale (exact integers): under convention D the trace factors through the two-row (TL) blocks, Σ dim² = Catalan(n): T/3He n=9 4862; ⁴He 2.08e5; C (n=36) 1.20e19; O (n=48) 1.31e26; CO (n=84) 2.71e47, max block 2.2e23. Direct evaluation of CO is impossible; composition by traces is O(#bonds) once pieces are solved. Open: what a depth-k window costs at a multi-strand (molecular) junction.</p>
+<h2>2026-10-12 — prior art</h2>
+<p>The chain law I derived (chain3_trace, conditional on DisjointBlockMultiplicative) was already MEASURED: docs/audits/2026-09-16-sdp-analysis-entangled-deviation-and-light-cone-recursion.md — tr(atom)/tr(free) = ∏(z_D + d_kind) to 1e-50 on D, T, ³He, ⁴He. chain3_trace is its derivation from the disjoint-block law (itself conditional on TowerSpan). Related: <a href="../qou-tower/">qou-tower</a> ('There is no tower': GS reduction in H₃ leaves the same 6-dim state for every nucleus), molecular-construction/ (parabolic H_λ ↪ H_N; co-molecular-braid; co_lp_dual_binding.lean), universal-ilp-algorithm, ComputationalHorizon.lean, <a href="../qou-sv7h/">qou-sv7h</a> (O(dim³) cost). No cost-per-level law exists in the corpus.</p>
+<h2>2026-10-12 — molecular junction window (<a href="https://github.com/litlfred/qou/pull/7769">PR #7769</a>, stacked on <a href="https://github.com/litlfred/qou/issues/7741">#7741</a>; probe 33/33, Lean junction corollaries exit 0)</h2>
+<p>CO vs N₂ (both 28 nucleons): for windows NOT containing the junction generator, they first separate at depth k* = 19 on the carbon side (agree over 6 nucleons; gap 1.85e-50 one short, 0.921 at k*, at the bond at carbon's p|n interface) and k* = 22 on the oxygen side. Lean (junction_window_above/below, junction_cannot_separate_above): a window off the junction generator sees one atom only, whatever the junction letter. Caveats: the depth is set by the builder's sorted p…p n…n ordering (a convention, D1 note), and the corpus has NO molecular junction letter (molecular-braid.md names a 'molecular crossing table' never specified; A+Z strands with electrons vs 3A nucleus words), so junction-containing windows were not measured and none was invented.</p>
+<h2>2026-10-13 — bond-order gap (U5 of <a href="https://github.com/litlfred/qou/issues/7773">#7773</a>) is an encoding artifact; owner points to the dual-space operator</h2>
+<p>Owner: "there is a knot-convoluted tensor product that acts on braids, part of dual space" (answer to: which #_β?).</p>
+<ul>
+<li>Why U5 failed: <a href="https://github.com/litlfred/qou/issues/7773">#7773</a> read L_b (covalent-bond-shared-trefoil) as adjacent Artin letters linking extra trefoil BLOCKS laid contiguously on one line; only one block fits between the nuclei. Scope (a): a statement about that encoding, not about bonds. Correction comment posted on <a href="https://github.com/litlfred/qou/issues/7773">#7773</a>.</li>
+<li>Corpus match for the owner's operator: prop:ilp-covalent-bond (molecular-construction/ilp-covalent-bond.md): the bond is a KNOT OPERATOR K acting by x ↦ NF(x·K), chosen in the LP's DUAL space ("the dual space of the LP is the knot operator space"); K = T_{2,3}^{-1}, min crossing s.t. G·NF(x·K) ≥ 0, tr(x·K) ≤ tr(x). Acting by multiplication on existing strands, k operators need NO new strands, so the contiguity obstruction does not arise.</li>
+<li>Corpus CONFLICT found: covalent-bond-shared-trefoil says "Hopf linking" of shared trefoils; ilp-covalent-bond says knots not links and "the Hopf link gives repulsive or weak binding". <a href="https://github.com/litlfred/qou/issues/7773">#7773</a> followed the former under the 2026-10-12 ruling "corpus L_b".</li>
+<li>Not fixed by the corpus: which strands of A⊗B the operator K acts on; and whether order k is K^k on one site or k sites. Existing producer molecular-trefoil-scan.py uses a 2-generator crossing-list "vertex volume" model in float64 with α_em/E_mol, not a Hecke product. Its D0(H₂) 0.1% figure is not re-derived here.</li>
+</ul>
+<h2>2026-10-13 — H₂ corpus LP for ⊗_K, both electron words, γγ-restricted (probe 5/5, KnotConvolutedTensor.lean exit 0)</h2>
+<p>Owner: "try both" (electron = corpus T_w0 σ0σ1σ0, which closes to a Hopf link; vs true trefoil σ0³σ1) and γγ-restricted K (σ_sσ_{s+1}⁻¹ = unknot, its square = 4₁). 8 configurations each (atom2 pe/ep, intra-atom p–e letter on/off, junction crossing-table letter on/off).</p>
+<ul>
+<li>p–e letter ON: reading 3 fails on the H₂ state itself in all 8 (both electrons) → no K feasible. Measured, scope (a).</li>
+<li>p–e OFF, junction letter OFF: γγ LP selects the vertex σσ⁻¹ (unknot) for both electrons, both orientations.</li>
+<li>p–e OFF, junction letter ON: T_w0 electron: full LP selects σ0⁻³σ1^± (true inverse trefoil) for e|p, unknot words for e|e; γγ selects nothing for e|p and the vertex for e|e. Trefoil electron: NO K feasible at all (full and γγ) in either orientation.</li>
+<li>γγ never selects 4₁ (min crossing picks the length-2 vertex whenever any γγ word is feasible).</li>
+<li>Corpus naming: σ0σ1σ0 "trefoil" closes to a Hopf link; σ0σ1 "Hopf link" closes to the unknot. Algebra unaffected; names shifted. Not edited (owner call).</li>
+</ul>
+<h2>2026-10-13 — 🛑 RETRACTION: both H₂ ⊗_K runs (e1ef182f22, 94552dacf2) computed tr(Mᵀ K), not tr(M K)</h2>
+<ul>
+<li>Bug: knot_convoluted_tensor_h2_probe.py::tr_prod indexed M[j][i]; K[i] is column i ({j: K_ji}), so it returned tr(MᵀK). The probe's cross-check used M = identity, which cannot see a transpose.</li>
+<li>Invalidated: EVERY x·K figure — ratios, reading 3 on x·K, trace-decrease, hence every "LP selects" / "γγ selects" / "none feasible" row in the 2026-10-13 entry above and in the <a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a> comments 6147812696 / 6147079940-follow-ups and chat.</li>
+<li>NOT affected: reading 3 on the H₂ state x itself (chi_x is read off the prefix diagonal) — "p–e letter on ⇒ x fails reading 3" stands; the knot-vs-link closure checks; the Lean file.</li>
+<li>Fix: M[i][j], plus a cross-check with a NON-identity prefix against chi of the concatenated word (old formula misses by 1.92, new by 4.6e-41). Re-run in progress.</li>
+<li>Found by a locality test (owner pick "try 1"): with the correct product, the ratio of σ0⁻³σ1^± at the e|p junction is identical on 6-, 9- and 12-strand windows (0.52575295871417605185 / 0.45095163122811970554 at 40 dps), and disagreed with the witness's 0.8865 / 0.8117.</li>
+</ul>
+<h2>2026-10-13 — corrected H₂ ⊗_K run (6/6 checks, tr(MK) fixed); owner pick "try 1" = drop p–e letter, keep junction letter</h2>
+<p>Option-1 cells (pe_letter=0, cmol=1), 40 dps, measured:</p>
+<ul>
+<li>Corpus orientation p|e|p|e (the interleaved ordering h2-lp-dual-binding selects) + corpus electron T_w0: full LP selects K = σ1^{±1}σ0⁻³ at site 4 (min crossing 4). Both close to the INVERSE TREFOIL — the knot prop:ilp-covalent-bond names. Ratios tr(xK)/tr(x): 0.88645508185181440444 (σ1σ0⁻³), 0.81165375436575805813 (σ1⁻¹σ0⁻³). The LP's min-crossing objective does not break that tie.</li>
+<li>Same cell, γγ-restricted (σσ⁻¹ unknot, its square 4₁): NOTHING feasible — all four raise the trace (1.31–1.60).</li>
+<li>Conjugate braid reps of the same knot are NOT interchangeable: σ0⁻³σ1 at site 4 gives 0.52575 but fails reading 3 on (6,6); σ1σ0⁻³ gives 0.88646 and passes. The bond value depends on the braid word, not only the knot.</li>
+<li>e|e orientation: LP selects length-2 words (unknot closures), 6-way tie, ratios 0.6588 / 0.7723 / 0.8865; γγ nothing.</li>
+<li>True-trefoil electron σ0³σ1: nothing feasible in either orientation.</li>
+<li>Locality (this config): ratio identical on 6-, 9-, 12-strand windows → CO can be done on a junction window, conditional on chain multiplicativity (not proved).
+Still open (owner): tie-break between the two inverse-trefoil braids; γγ ruling vs ilp-covalent-bond conflict on H₂.</li>
+</ul>
+<h2>2026-11-15: correction, takeover, and the H₂ run under the one rule</h2>
+<p>Takeover: thread "Map SM and eightfold way, probe option C" (session_01Qmmkt9BEcDtGHY9hqeKYab). The last commit on this branch before the takeover was b3e86396f5a.</p>
+<ul>
+<li>Owner ruling 2026-11-15: "molecular bonds should be same... all one rule." So γγ + SDP (<a href="../qou-ales/">qou-ales</a>) governs bonds. The bond exemption was an agent recommendation (2026-10-13), never a ruling.</li>
+<li>Correction: "γγ selects nothing on H₂" (above) was over-stated. In the option-1 cell the γγ words fail only on the trace-drop clause, and that cell's junction letter is a single crossing, so it is not γγ. In the cell with no junction letter, V passed at n = 12. Re-audit doc: <a href="https://claude.ai/artifact/YEvvHTsb8EY6Suwp4hXX2d">https://claude.ai/artifact/YEvvHTsb8EY6Suwp4hXX2d</a></li>
+<li>One-rule cell (no p–e letter, no junction letter), with reading 3 at EVERY level by top closing. Pre-registered 4ff6d8d594d; results 3a88b14ab5c (4/4 checks). Outcome (ii): the bare x fails at level 3 in all 4 cells, because of the production proton block's (2,1) character (−0.08436 for T_w0, −0.04773 for the trefoil electron). So the bond is UNDECIDED until the atom is γγ-derived (re-audit decision C).</li>
+<li>Observation: V³ never adds a failing level beyond the atom's. V and V² do (levels 7–12). At n = 12 only, V had looked feasible.
+Status: open. It waits on re-audit decisions A, B and C.</li>
+</ul>
+<h2>2026-11-15: owner rulings A and B</h2>
+<ul>
+<li>A: the one γγ rule also covers nuclear bond letters (g+d_k). The binding thread is notified.</li>
+<li>B: trace drop is a RESULT, not a selection clause. Bonds are selected by γγ + reading 3 (every level). tr(xK) &#x3C; tr(x) is reported. prop:ilp-covalent-bond still lists it as a clause; the rewording will be put to the owner before any edit.</li>
+<li>C (origin of the 3-letter quark block) is still open.</li>
+</ul>
+<h2>2026-11-15 — decision C ("try γγ first"): H₂ with a γγ nucleon (<a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a>, <code>h2_gg_atom/</code>)</h2>
+<p>Pre-registered (97dacc709d3), then computed (4901ed2c59b). Nucleon block Vᵐ, m = 3…7. On H₃ only V³ and V⁶ pass reading 3 at every level; p and n are the same word (no flavour on three strands). With the T_w0 electron the bare H₂ word passes every level and the bonds that pass are exactly V³ at s = 4 and 5 (trace ratio 0.9974/0.9985, ep at s=5 ratio 1). With the trefoil electron the bare word fails at level 6, block (3,3), so the electron is now the only non-γγ ingredient blocking. Open owner question: does the one rule cover the electron? Scope (a).</p>
+<h2>2026-11-15 — γγ electron (owner: "Yes, test a γγ electron"), <a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a> <code>h2_gg_electron/</code></h2>
+<p>Pre-registered e1e22ebfb1d. Nucleon V³/V⁶, electron V^k, k = 0…7, 224 rows. Bare H₂ passes iff k ∈ {0, 3, 6}; then the passing bonds are exactly V³ at s = 4, 5 (ratio ≈ 0.9984). Under the one rule on three strands nucleon, electron and bond all come from {V³, V⁶} and the bond is V³; nucleon and electron are not distinguished by the grammar. Open: which power is the electron (owner). Scope (a).</p>
+<h2>2026-11-15 — level-6 trefoil failure derived (owner request)</h2>
+<p>Closed form, <a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/h2_gg_atom/level6_trefoil_derivation.py"><code>h2_gg_atom/level6_trefoil_derivation.py</code></a> (7/7). χ_(3,3)(p⊗e) = χ_(3)(p)χ_(3)(e) + χ_(2,1)(p)χ_(2,1)(e); χ_(2,1)(σ₀³σ₁) = −1 exactly, χ_(2,1)(σ₀σ₁σ₀) = 0, χ_(2,1)(V³) ≈ 1.99419 > q⁴ ≈ 1.51795 ⇒ negative; matches witness to 1e-18. Negative for 1 ≤ q &#x3C; 1.18313. The T_w0 "pass" holds only because its (2,1) character vanishes (Hopf link). Bare word only.</p>
+<h2>2026-11-15 — electron generator: (b) weak vertex, then (a) torus knots (owner: "b, then a as fall back")</h2>
+<ul>
+<li>(b) <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/h2_weak_vertex_electron"><code>computations/probes/h2_weak_vertex_electron/</code></a>: W = (σ+σ⁻¹)/(q[2]) and W′ = q²W, so it is
+mirror-symmetric. The passing set is unchanged from plain γγ: the electron must be V³ or V⁶, and the
+passing H₂ cells are bare and V³@4,5. Outcome (i), with no new information.</li>
+<li>(a) <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/h2_torus_electron"><code>computations/probes/h2_torus_electron/</code></a>: e = σ₀^m σ₁^t, with m odd in [−9, 9] and t = ±1. The atom
+passes level 6 only for m ∈ {7, 9} with t = +1, a q₀-dependent threshold predicted before the run. Those
+H₂ cells pass every level (bare and several bonds), and every mirror fails, so the rule is chiral on this
+family. The electron fails reading 3 on its own three strands. <strong>OPEN (owner):</strong> must an electron pass
+on its own? If yes, no torus electron survives. The passing set is a tail m ≥ 7, not a choice.</li>
+</ul>
+<h2>2026-11-15 — order test (h2_order_test, <a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a>)</h2>
+<p>Outcome (i), order-dependent. The torus T(2,7) electron passes H₂ only with the proton on the bottom strands;
+with the electron on the bottom it fails levels 2–4 (it fails alone). The V³ electron passes in every order
+(P = V³, V⁶). Higher levels also test upper particles. Still OPEN (owner): must each particle pass alone?
+Owner leans to option 1 ("i think A").</p>
+<h2>2026-11-15 — OWNER RULING: each particle must pass alone</h2>
+<p>Owner chose option 1 on "Must each particle pass reading 3 on its own strands?": yes. Consequence: torus electrons
+(fail alone) are excluded; the electron is in {V⁰, V³, V⁶} within the 3-strand γγ grammar, and H₂ bonds by exactly V³
+(h2_gg_electron). Verdict is order-independent in every cell of h2_order_test. Which power is the electron stays OPEN.</p>
+<h2>2026-11-15 — symmetry and mirror-electron probes (<a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a>, af40380ef81)</h2>
+<p>gg_symmetry: inverse/mirror/swap of Vᵏ keep the full level-3 characters and the pass-alone set (k = 3, 6, 9 in 1..9),
+but change the level-2 restriction (V³: χ_(1,1) 1.0112 vs V̄³ 0.9830). Pre-registered check S0 failed at level 2.
+h2_mirror_electron: electron V̄³, V̄⁶, V⁹, V̄⁹ with nucleon V³/V⁶ → passing bonds exactly {bare, V³@4, V³@5}.
+So H₂ cannot select the electron. Still OPEN (owner card pending): which observable decides the electron.</p>
+<h2>2026-11-15 owner ruling (thread 'Map SM and eightfold way', decision card): D-H2 restated at the pair level</h2>
+<p>D-H2 = no stays for single letters (flip_ne_swap). Added: on γγ pairs the swap ι: σ ↦ −σ⁻¹ sends V = σᵢσᵢ₊₁⁻¹ to V̄ = σᵢ⁻¹σᵢ₊₁ (signs cancel on even words), so the pair orientation bit V/V̄ IS the chirality mirror. Flavour must come from elsewhere (n ≥ 4 lead, <a href="../qou-wkcd/">qou-wkcd</a>). Lean lemma ι(V)=V̄ not yet written. Evidence: <a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a> gg_two_orientations (03b13f15561), gg_decay (6ff2aaaa8bf).</p>
+<h2>2026-11-15 — 4-strand γγ grammar (branch claude/gg-four-strand-2026-11-15, 1d8f88a737c)</h2>
+<p>Reading 3 on H₄, vertices V/V̄ at sites 0,1, m=1..6. Pass counts 0/4, 0/16, 16/64, 32/256, 0/1024, 518/4096. Passing is fixed by the SITE PATTERN (000,111; 0101,1010; rotations of 000111) and is nearly blind to V/V̄ orientation; six mixed-site m=6 words are the exception. Site pattern is a new binary label beyond the pair bit; its relation to the σ₃-eigenline flavour (<a href="../qou-wkcd/">qou-wkcd</a>) is untested. Scope (a).</p>
+<h2>2026-11-15 — J₄-projected reading 3 (8f8c472b110, <a href="https://github.com/litlfred/qou/pull/7950">PR #7950</a>)</h2>
+<p>454 m=6 passing words with a site-1 vertex, (3,1) rep from <a href="https://github.com/litlfred/qou/pull/7957">PR #7957</a>. 448 pass in every J₄ sector (all 111111 and 000111-rotation words). The six mixed-site words fail: tr(Jb w Jb) ∈ [−0.40, −0.20]. Two rotation words (V1.B0.V0.B0.B1.V1, B1.V0.B0.V0.V1.B1) give d_a = 1 and flip = 0 (identity on Ja). Scope (a).</p>
+<h2>2026-11-15 — reading 3 tracks pure braids (c8b20019919, <a href="https://github.com/litlfred/qou/pull/7950">PR #7950</a>; post hoc)</h2>
+<p>At m ≤ 6 on 4 strands: every pure γγ word passes reading 3 (560/560); the only non-pure passes are the six mixed-site words, which fail the J₄ projection. So J₄-projected reading 3 ⟺ pure braid. At q = 1 it is S₄ character theory under convention D. Open: a uniform bound in q−1 (pure words of length m pass for q ≤ 1 + c/m) and whether it holds for m > 6. Lean (7fd7a7ec2de): site-0 vertices fix Ja; two strand-4 words commute with J₄.</p>
+<h2>2026-11-15 — <a href="https://github.com/litlfred/qou/pull/7950">PR #7950</a> merged (rebase, main d0f681f5be9)</h2>
+<ul>
+<li>Amendment 3 (q-threshold on pure γγ words, 4 strands): m(q* − 1) ≥ 1.187 on m ≤ 12 (m = 9, 12 sampled); first failure always level-2 χ_(1,1).</li>
+<li>Lean <code>QOU.QuarkState.GammaGammaFourStrandPureBound.pure_gg_reading3</code>: every pure γγ word of length m passes reading 3 for 1 ≤ q ≤ 1 + (1/12)/m. Sorry-free; axioms propext/choice/Quot.sound. Generic lemma <code>QOU.MathlibExt.ListProdPerturbation.prod_perturb</code>.</li>
+<li>Still open: a sharp constant (measured ≥ 1.187 vs proved 1/12), whether long pure words fail at q₀ (the bound reaches q₀ only for m = 1), and pure ⟺ pass for m > 6.</li>
+</ul>
+<h2>2026-11-15 — amendment 4: pure ⟺ pass FAILS at q₀ for long words (c0e1d67e816, branch claude/gg-pure-long-words-q0-2026-11-15)</h2>
+<p>At q₀ (proton, conv D, 40 dps). Exhaustive m = 7, 8: every pure word passes (min level char 0.50999), but 208 non-pure words pass at m = 8. Powers u^k of the 560 pure u (|u| = 3..6, k ≤ 10): 18 have a failing power, earliest at length 24 (u = V0.B0.V0.V0.B0.B0, k = 4). Seeded samples: pure fails 1/2000 at m = 24, 6/2000 at m = 30; non-pure passers 9 → 80 from m = 10 to 30. So pure ⟺ pass is false at q₀ in both directions. Still open: the shortest failing pure length (9..23 only sampled), and the sharp constant. Scope (a).</p>
+<h2>2026-11-15 — amendment 5: shortest failing pure word at q₀ (dbdcdebf265, branch claude/gg-shortest-failing-pure-2026-11-15)</h2>
+<p>Every pure word of length ≤ 11 passes reading 3 at q₀ (exhaustive; min level char 0.3200 at m = 11). Squares of pure words of length 9, 10, 11 fail 3, 10, 34 times, so the shortest failing pure word found has length 18, e.g. (B0.B0.V0.V0.B0.B0.V0.V0.B0)². Open: lengths 12–17 (only powers tested). Scope (a).</p>
+<h2>2026-11-16 amendment 6 (<a href="https://github.com/litlfred/qou/pull/8122">PR #8122</a>, <a href="https://github.com/litlfred/qou/issues/8121">issue #8121</a>)</h2>
+<p>Exhaustive m=12: 1,351,680 pure words, 0 fail (min level char 0.0232). Seeded 20,000 per m=13..17: 0 fail. Every pure word of length &#x3C;= 12 passes reading 3 at q0; shortest known failing pure word stays length 18. 13-17 sampled, not enumerated.</p>
+<h2>2026-11-16 electron observables (<a href="https://github.com/litlfred/qou/pull/8126">PR #8126</a>, <a href="https://github.com/litlfred/qou/issues/8125">issue #8125</a>)</h2>
+<p>V^0/V^3/V^6 are the unlink / Borromean (vol 7.3277) / L12a1882 (vol 21.6316). All 3-component, zero linking, amphichiral: none is chiral. On (2,1) V is a rotation, 2cos(theta) = -1-h^2. Which power is the electron is an owner ruling (card posted).</p>
+<h2>2026-11-16 twist recheck + trefoil (<a href="https://github.com/litlfred/qou/pull/8128">PR #8128</a>)</h2>
+<p>L± added: pass ⟺ pure (5460 words). H₂ with chiral electrons σ₁², V⁻¹L₋, L₊V⁻¹, L₋V⁻¹: bare passes, bond V³@4,5 always; σ₁² also V²@4. Trefoil fails reading 3 alone and bound; negative trace is exact in q (2-strand char product (−1)^k; (2,1) trace −1), so readings 1/2 and any q fail too; only z=q truncation escapes. Electron power ruling held by owner pending this.</p>
+<h2>2026-11-16 08:30Z — full-photon stage 3, bound-electron shift (<a href="https://github.com/litlfred/qou/pull/8128">PR #8128</a>)</h2>
+<ul>
+<li>Stage 3: full-photon γγ words (B₃, L± included), length ≤ 7. Knots 0/720 pass, pure 372/372 pass, 2-component 1214/3280 pass by placement. The site reading is not conjugation-invariant. The conjugation-invariant reading 3 gives pass ⟺ pure exactly.</li>
+<li>Owner, 08:16Z: "bound electrons q power shifted". Measured: the handed electrons σ₁², L₊V⁻¹ (χ₃ = q₀²) and V⁻¹L₋, L₋V⁻¹ (q₀⁻²) against free V³ (χ₃ = 1); χ₍₂,₁₎ = 2.04371 for all four.</li>
+<li>Owner, 08:20Z: no virtual photons in qou. Card, 08:21Z: option A, the q^{±2} shift. Read as one prior entangled γγ pair (L term × V⁻¹) across p|e. Stage 4 pre-registered (3f6f5a66d4b), running.</li>
+<li>STANDBY backups (owner, 08:22Z): (i) put the q² on the bond letter, with the electron staying V³; (ii) unseen emitters at the exceptional divisor = the conjugation-invariant reading.</li>
+</ul>
+<p><strong>2026-11-16 (<a href="https://github.com/litlfred/qou/pull/8128">PR #8128</a>, 04e78f0 / 8519534).</strong> Connected-part principle formalised: <code>connected</code>, <code>connected_eq_zero_of_split</code> (sorry-free) in observations/virtual-subword.lean. Borromean three-party Jones cumulant exact: log(1 − (t−1)⁴(t²+t+1)/(t²(t+1)²)) ≈ −¾(log t)⁴, pairs 0. Stage 4: entangled pair admissible but reading 3 does not discriminate it from a self-twist or no pair (scope a). Stage 5 (6-node ring) pre-registered, not run. Open: t↔q dictionary; whether φ is b₃.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-0uga/"><code>qou-0uga</code></a>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

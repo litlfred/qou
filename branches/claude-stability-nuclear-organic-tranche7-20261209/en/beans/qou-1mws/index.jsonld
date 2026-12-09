@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1mws",
+  "dcterms:title": "Copy built mathlib oleans into qou .lake/packages/mathlib + verify Chebyshev/full Mathlib.Tactic files check",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:55:00Z",
+  "dcterms:modified": "2026-07-14T01:34:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1mws--copy-built-mathlib-oleans-into-qou-lakepackagesmat.md"
+  },
+  "dcterms:description": ""
+}

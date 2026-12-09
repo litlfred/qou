@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-njgs",
+  "dcterms:title": "PR #4886 merge prep: Copilot review + prepare-merge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T02:19:52Z",
+  "dcterms:modified": "2026-08-15T15:05:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-koce/",
+    "dcterms:identifier": "qou-koce",
+    "dcterms:title": "Session: agent-4886 completion — Vol(4_1)/Lambda-Cl2 slip, Langlands wiring, base-ring swarm round 2, #4886 merge prep"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-njgs--pr-4886-merge-prep-copilot-review-prepare-merge.md"
+  },
+  "dcterms:description": ""
+}

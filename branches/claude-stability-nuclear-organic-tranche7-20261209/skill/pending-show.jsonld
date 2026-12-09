@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/pending-show.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/stability-nuclear-organic-tranche7-20261209",
+    "sha": "415bf2ffde8e8bc95ae219de006a08ff19159c24",
+    "pr": "claude/stability-nuclear-organic-tranche7-20261209",
+    "run": "48383479157"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/pending-show",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "pending-show",
+      "title": "/pending-show — what is this session working on?",
+      "description": "Show the current session's pending work — beans list + ledger intent. Read-only.",
+      "instructionsPath": "skills/local/pending-show.md",
+      "instructionLines": 58,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g020",
+  "dcterms:title": "2-adic ℤ/2 grading: parity/denominator structural fact on binding side (lower priority)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T21:14:17Z",
+  "dcterms:modified": "2026-07-14T01:58:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g020--2-adic-%E2%84%A42-grading-paritydenominator-structural-f.md"
+  },
+  "dcterms:description": ""
+}

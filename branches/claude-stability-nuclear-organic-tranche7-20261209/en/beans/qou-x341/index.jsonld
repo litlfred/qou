@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x341",
+  "dcterms:title": "A2: modular-involution prune — Lean-constrain arg u(q0) from Phi_b self-duality before any scan (parent qou-82w7)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T02:49:29Z",
+  "dcterms:modified": "2026-08-15T03:22:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x341--a2-modular-involution-prune-lean-constrain-arg-uq0.md"
+  },
+  "dcterms:description": ""
+}

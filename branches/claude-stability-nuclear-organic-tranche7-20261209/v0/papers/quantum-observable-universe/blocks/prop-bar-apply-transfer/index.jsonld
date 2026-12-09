@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bar-apply-transfer",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bar-apply-transfer",
+  "kind": "proposition",
+  "title": "Bar-transfer principle: one-sided bounds on bar-invariant properties extend for free",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether"
+  ],
+  "tags": [
+    "bar-involution",
+    "skew-symmetry",
+    "transfer-principle",
+    "stability-margin",
+    "proof-reuse"
+  ],
+  "leanRef": "qou:QOU.Archimedean.BarApplyTransfer.bar_apply_transfer_statement",
+  "text": "bar-apply-transfer.md",
+  "leanSource": "bar-apply-transfer.lean",
+  "provenance": "authored"
+}

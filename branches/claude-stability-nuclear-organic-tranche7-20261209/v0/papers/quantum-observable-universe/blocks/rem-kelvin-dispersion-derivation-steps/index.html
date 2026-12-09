@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:kelvin-dispersion-derivation-steps</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-kelvin-dispersion-derivation-steps",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kelvin-dispersion-derivation-steps",
+  "kind": "remark",
+  "title": "Derivation of the Kelvin dispersion from the $q$-Laplacian eigenvalue problem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-step",
+    "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation",
+    "papers/quantum-observable-universe/blocks/def-q-navier-stokes"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation",
+  "tags": [
+    "kelvin-wave",
+    "dispersion",
+    "q-laplacian",
+    "eigenvalue",
+    "derivation"
+  ],
+  "text": "kelvin-dispersion-derivation-steps.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-kelvin-dispersion-derivation-steps/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:kelvin-dispersion-derivation-steps</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-kelvin-dispersion-derivation-steps</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:kelvin-dispersion-derivation-steps">en/quantum-observable-universe/#rem:kelvin-dispersion-derivation-steps</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark IV.1.35</span> <strong>Derivation of the Kelvin dispersion from the <code class="language-math math-inline">q</code>-Laplacian eigenvalue problem.</strong> <strong>Setup.</strong>
+Let <code class="language-math math-inline">\varrho</code> describe a stable vortex filament of length <code class="language-math math-inline">L</code> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> fluid, parametrised by arc length <code class="language-math math-inline">s \in [0, L]</code> under periodic boundary conditions <code class="language-math math-inline">\varrho(0) = \varrho(L)</code>. Let <code class="language-math math-inline">\eta(s, t)</code> denote a small normal displacement of the filament from equilibrium (a Kelvin wave). The linearised <a href="../../../../../en/quantum-observable-universe/#def:q-navier-stokes">q-Navier--Stokes equation</a> governing normal perturbations of <code class="language-math math-inline">\varrho</code> reads</p>
+<pre><code class="language-math math-display">  \partial_t^2 \eta
+  = 
+  \frac{\Gamma_q}{4\pi a_q^2}\Delta_q\eta
+  -  \nu_q\Delta_q\partial_t \eta,</code></pre>
+<p>where <code class="language-math math-inline">\Gamma_q = [j]_q[j+1]_q</code> fixes the quantised circulation at intensity level <code class="language-math math-inline">j</code>, <code class="language-math math-inline">a_q</code> specifies the <code class="language-math math-inline">q</code>-deformed vortex core radius, and the trailing term applies viscous damping.</p>
+<p><strong>The <code class="language-math math-inline">q</code>-Laplacian eigenvalue problem.</strong>
+The <code class="language-math math-inline">q</code>-Laplacian evaluated on a circle of length <code class="language-math math-inline">L</code> acts exclusively on <code class="language-math math-inline">L</code>-periodic functions <code class="language-math math-inline">f(s)</code>. Its eigenvalue problem reads</p>
+<pre><code class="language-math math-display">  \Delta_qf_k
+  =  -\mu_kf_k,
+  \qquad
+  f_k(s + L) = f_k(s).</code></pre>
+<p>For the classical Laplacian (<code class="language-math math-inline">q = 1</code>) in arc length <code class="language-math math-inline">s</code>, the eigenfunctions are <code class="language-math math-inline">e^{2\pi i k s / L}</code> with eigenvalues <code class="language-math math-inline">\mu_k = (2\pi k/L)^2</code>. The <code class="language-math math-inline">q</code>-Laplacian replaces the integer <code class="language-math math-inline">k</code> with the <code class="language-math math-inline">q</code>-integer <code class="language-math math-inline">[k]_q = (q^k - q^{-k})/(q - q^{-1})</code>. The derivation below works in the variable <code class="language-math math-inline">z = e^{2\pi i s / L}</code>, where the eigenvalue is the dimensionless</p>
+<pre><code class="language-math math-display">  \mu_k^{(q)}
+  = 
+  [k]_q^2 .</code></pre>
+<p>The arc-length factor <code class="language-math math-inline">(2\pi/L)^2</code> is a change of unit, not part of the algebraic operator. All units are restored at once by the single factor <code class="language-math math-inline">\hbar_q / L_q^2</code> below. So <code class="language-math math-inline">L_q</code> is the length in that normalisation: matching <code class="language-math math-inline">\hbar_q</code> times the arc-length eigenvalue <code class="language-math math-inline">(2\pi[k]_q/L)^2</code> sets <code class="language-math math-inline">L_q = L/(2\pi)</code>, whereas writing <code class="language-math math-inline">(2\pi[k]_q/L_q)^2</code> at <code class="language-math math-inline">L_q = L</code> would differ from <code class="language-math math-inline">\lambda_k^{(q)}</code> below by the factor <code class="language-math math-inline">4\pi^2/\hbar_q</code>.</p>
+<p><strong>Derivation.</strong>
+The <code class="language-math math-inline">q</code>-derivative operators define the <code class="language-math math-inline">q</code>-Laplacian. Assign <code class="language-math math-inline">z = e^{2\pi i s / L}</code> for a function <code class="language-math math-inline">f</code> on the circle. Then:</p>
+<pre><code class="language-math math-display">  D_q f(z) = \frac{f(qz) - f(q^{-1}z)}{(q - q^{-1})z},</code></pre>
+<p>whose denominator is the two-sided <a href="../../../../../en/quantum-observable-universe/#def:q-step"><code class="language-math math-inline">q</code>-step</a> <code class="language-math math-inline">h = q - q^{-1}</code> times <code class="language-math math-inline">z</code>,
+and <code class="language-math math-inline">\Delta_q = -zD_q \circ zD_q</code> (composing the radial part of the <code class="language-math math-inline">q</code>-Casimir). Operating on the monomial <code class="language-math math-inline">z^k</code> yields</p>
+<pre><code class="language-math math-display">  D_q(z^k)
+  = \frac{q^k z^k - q^{-k} z^k}{(q - q^{-1})z}
+  = [k]_qz^{k-1}.</code></pre>
+<p>Consequently <code class="language-math math-inline">zD_q(z^k) = [k]_qz^k</code>, proving</p>
+<pre><code class="language-math math-display">  \Delta_q(z^k) = -[k]_q^2z^k.</code></pre>
+<p>The exact eigenvalue reads <code class="language-math math-inline">\mu_k^{(q)} = [k]_q^2</code>. Restoring physical units (filament length <code class="language-math math-inline">L_q</code> and quantum of action <code class="language-math math-inline">\hbar_q</code>) produces:</p>
+<pre><code class="language-math math-display">  \lambda_k^{(q)}
+  = 
+  [k]_q^2 \cdot \frac{\hbar_q}{L_q^2}.</code></pre>
+<p>This precisely matches the formula declared in the <a href="../../../../../en/quantum-observable-universe/#conj:discrete-vortex-spectrum">discrete vortex spectrum</a>.</p>
+<p><strong>Dispersion relation.</strong>
+Inserting <code class="language-math math-inline">\eta(s,t) = f_k(s)e^{-i\omega t}</code> into the linearised equation and applying <code class="language-math math-inline">\Delta_q f_k = -[k]_q^2 f_k / L_q^2</code> yields</p>
+<pre><code class="language-math math-display">  -\omega^2
+  = 
+  -\frac{\Gamma_q}{4\pi a_q^2}\frac{[k]_q^2}{L_q^2}
+  +  i\omega\nu_q\frac{[k]_q^2}{L_q^2}.</code></pre>
+<p>In the undamped limit (<code class="language-math math-inline">\nu_q = 0</code>, tracing the Euler limit), the dispersion relation simplifies to</p>
+<pre><code class="language-math math-display">  \omega_k^{(q)}
+  = 
+  \frac{\Gamma_q^{1/2}}{2\sqrt{\pi}a_q}
+  \frac{[k]_q}{L_q},</code></pre>
+<p>producing the <code class="language-math math-inline">q</code>-deformed Kelvin dispersion. In the damped regime (<code class="language-math math-inline">\nu_q > 0</code>), the complex frequency isolates the decay rate</p>
+<pre><code class="language-math math-display">  \gamma_k^{(q)}
+  = 
+  \frac{\nu_q}{2}\frac{[k]_q^2}{L_q^2}
+  = 
+  \frac{\hbar_q}{4}\frac{[k]_q^2}{L_q^2}.</code></pre>
+<p>Mode <code class="language-math math-inline">k</code> decays on the timescale <code class="language-math math-inline">\tau_k = 1/\gamma_k^{(q)} = 4L_q^2 / (\hbar_q[k]_q^2)</code>. Because <code class="language-math math-inline">[k]_q \sim q^k</code> at large <code class="language-math math-inline">k</code>, high modes decay <strong>doubly exponentially</strong> in <code class="language-math math-inline">k</code>. This generates the rigorous exponential UV cutoff built into the <a href="../../../../../en/quantum-observable-universe/#def:q-navier-stokes">q-Navier--Stokes definition</a>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation-steps.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation-steps.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:kelvin-dispersion-derivation-steps</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Derivation of the Kelvin dispersion from the $q$-Laplacian eigenvalue problem</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-q-step</li><li>papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation</li><li>papers/quantum-observable-universe/blocks/def-q-navier-stokes</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation</dd>
+<dt>tags</dt><dd><ul><li>kelvin-wave</li><li>dispersion</li><li>q-laplacian</li><li>eigenvalue</li><li>derivation</li></ul></dd>
+<dt>text</dt><dd>kelvin-dispersion-derivation-steps.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

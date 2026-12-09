@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6m79",
+  "dcterms:title": "Remark interpreting [gauthier2019] at folio/quantum-observable-universe/observations/bec-vortex…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:40Z",
+  "dcterms:modified": "2026-11-29T10:26:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vva9/",
+    "dcterms:identifier": "qou-vva9",
+    "dcterms:title": "Remark-interpreting queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6m79--remark-interpreting-gauthier2019-at-contentquantum.md"
+  },
+  "dcterms:description": "The block leans on a specific empirical claim (cluster circulation quantised in multiples of the single-vortex quantum) that is stronger than the paper's title-level result and cannot be checked with the document missing. Either re-obtain it and add a figure/section locator, or weaken the sentence to what is uncontroversially reported.\n\nSource: `gauthier2019` (bib key; PDF not committed to this repo)\nRelevance: **undetermined** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

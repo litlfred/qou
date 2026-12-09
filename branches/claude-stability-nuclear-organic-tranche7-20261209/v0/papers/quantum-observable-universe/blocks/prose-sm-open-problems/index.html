@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:sm-open-problems</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-sm-open-problems",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-open-problems",
+  "kind": "prose",
+  "title": "Open problems",
+  "cites": [
+    "references/todorov2018",
+    "references/muger2000-galois",
+    "references/dgno2010",
+    "references/deligne2002-categories-tensorielles",
+    "references/lohitsiri-tong2020-hypercharge-flt"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "open-problem",
+    "epistemic-status"
+  ],
+  "text": "sm-open-problems.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-sm-open-problems/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:sm-open-problems</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-sm-open-problems</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:sm-open-problems">en/quantum-observable-universe/#prose:sm-open-problems</a>.</p>
+<section class="fa-node-text">
+<p><strong>Open problems.</strong></p>
+<p>The following ledger consolidates the epistemic status of every structural ingredient this appendix uses; the per-parameter status of the 26 Standard-Model parameters is tabulated in the parameter sections above and is not repeated here. Items marked <em>open</em> name the missing object precisely; none of them is discharged elsewhere in this paper.</p>
+<table>
+<thead>
+<tr>
+<th>Ingredient</th>
+<th>Status</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gauge symmetry as action groupoid; reversal, gauge equivalence, residual-symmetry monoid</td>
+<td>proved</td>
+<td><a href="../../../../../en/quantum-observable-universe/#def:gauge-action-groupoid">gauge action groupoid</a></td>
+</tr>
+<tr>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">Braid group</a> onto <code class="language-math math-inline">H_n(q)</code> by the Hecke relation</td>
+<td>standard</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:hecke-algebra-from-braiding">Hecke algebra from braiding</a></td>
+</tr>
+<tr>
+<td>Fibre gauge group <code class="language-math math-inline">\mathrm{Aut}^{\otimes}(\tau) \cong \mathrm{SU}(2)</code></td>
+<td>proved in the framework</td>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:su2-emergence"><code class="language-math math-inline">\mathrm{SU}(2)</code> emergence</a></td>
+</tr>
+<tr>
+<td>Faithful Hecke realization of gauge automorphisms</td>
+<td>conjectural. Via the canonical quotient on <code class="language-math math-inline">B_n</code>: proved for <code class="language-math math-inline">n = 2</code> (iff <code class="language-math math-inline">q</code> is not a root of unity); faithful at generic <code class="language-math math-inline">q</code> for <code class="language-math math-inline">n = 3</code> (Magnus–Peluso) and <code class="language-math math-inline">n = 4</code> (Bharathram–Birman–Brendle, arXiv:2607.05283) through the Burau summand; <strong>open problem</strong> for <code class="language-math math-inline">n \geq 5</code>. Negative evidence at <code class="language-math math-inline">n = 5, 6</code>, not a proof: Bigelow's Burau-kernel braids <code class="language-math math-inline">\beta_5, \beta_6</code> act non-trivially in <code class="language-math math-inline">H_n(q)</code> (on the non-hook modules), so neither refutes the conjecture, and a bounded search found no commutator in the kernel of <code class="language-math math-inline">B_5 \to H_5(q)</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#conj:gauge-hecke-realization">Hecke realization</a></td>
+</tr>
+<tr>
+<td>Coulomb charge <code class="language-math math-inline">Q = w/2</code></td>
+<td>derived, no fitted scale</td>
+<td><a href="../../../../../en/quantum-observable-universe/#def:coulomb-charge">Coulomb charge</a></td>
+</tr>
+<tr>
+<td>Writhe-to-isospin map <code class="language-math math-inline">w \mapsto I_3</code></td>
+<td>derived (sign and ratio, scale-free)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#conj:sm-gauge-truncation">gauge truncation</a></td>
+</tr>
+<tr>
+<td>Hypercharge <code class="language-math math-inline">Y</code></td>
+<td>open: writhe map falsified; candidate second datum defined — the strand twist, with gauge invariance proved and the first-generation spectrum battery run — but that battery corroborates <strong>nothing</strong>, as is proved: it collapses to the single linear equation <code class="language-math math-inline">T = 3Q</code> per flavour (the <code class="language-math math-inline">-2I_3</code> common to candidate and target cancels, leaving the <em>defining</em> equation of <code class="language-math math-inline">Q_{\mathrm{twist}}</code> rather than a test of it), the nucleon check is entailed by charge additivity, and the <code class="language-math math-inline">\mathbb{Z}_6</code> condition never sees the assignment. Each flavour is therefore filtered independently, so the <code class="language-math math-inline">4</code> survivors are <code class="language-math math-inline">1 \times 2 \times 2 \times 1</code> multiset counting against totals <code class="language-math math-inline">3Q = (2,-1,0,-3)</code> — <strong>not</strong> a <code class="language-math math-inline">2500\!:\!1</code> filter — and the "uniquely determined" <code class="language-math math-inline">u</code> and <code class="language-math math-inline">e</code> multisets are simply the two totals admitting a single multiset. Whether the twist multisets are <em>forced</em> by the categorical braid words is the entire open content; the braid words are <strong>not</strong> missing — <a href="../../../../../en/quantum-observable-universe/#tbl:knot-particle-dictionary-table4-data">the knot-particle dictionary</a> gives the quark braid element in <code class="language-math math-inline">\mathcal{B}_3</code> as a single generator (<code class="language-math math-inline">\sigma_i</code> for <code class="language-math math-inline">\mathfrak{u}</code>, <code class="language-math math-inline">\sigma_i^{-1}</code> for <code class="language-math math-inline">\mathfrak{d}</code>, <code class="language-math math-inline">\mathfrak{s}</code>, <code class="language-math math-inline">\mathfrak{b}</code>), so the quark writhe is <code class="language-math math-inline">\pm 1</code>; what this <em>closes off</em> is the braid element as carrier, since the anti-up and the down share <code class="language-math math-inline">\sigma_i^{-1}</code> yet carry <code class="language-math math-inline">-2/3</code> and <code class="language-math math-inline">-1/3</code>. The genuinely missing datum is the <strong>environment</strong> label — <a href="../../../../../en/quantum-observable-universe/#def:up-quark">the up quark</a> is "the unknot distinguished by its environment", and nothing defines that colour-tube datum. Chirality (<code class="language-math math-inline">u_L</code> vs <code class="language-math math-inline">u_R</code>) is likewise unrepresented. <strong>Constraint proved (2026-11-27):</strong> on the <code class="language-math math-inline">\mathrm{SU}(3)\times\mathrm{SU}(2)</code> content of one generation, anomaly freedom forces the hypercharges <code class="language-math math-inline">y_Q(1,-4,2,-3,6)</code> up to the <code class="language-math math-inline">u \leftrightarrow d</code> label, and one neutral lepton fixes <code class="language-math math-inline">y_Q = \pm 1/6</code>; what stays open is that content and anomaly freedom from the axioms. For rational charges the three gauge anomalies alone already force this pattern up to scale and <code class="language-math math-inline">u \leftrightarrow d</code>, or a vector-like assignment (Lohitsiri–Tong, through Fermat's last theorem for exponent <code class="language-math math-inline">3</code> <span class="cite" data-keys="lohitsiri-tong2020-hypercharge-flt">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lohitsiri-tong2020-hypercharge-flt/">Lohitsiri and Tong 2020</a>]</span>); the gravitational anomaly then follows</td>
+<td><a href="../../../../../en/quantum-observable-universe/#def:strand-twist-datum">strand twist datum</a>; <a href="../../../../../en/quantum-observable-universe/#conj:sm-hypercharge-invariant">hypercharge invariant</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{SU}(3)</code> colour factor from three-strand structure</td>
+<td>partially constructed: the stabilizer <code class="language-math math-inline">\mathfrak{su}(3) = \ker(\mathrm{ev}_e)</code> carries the proved <code class="language-math math-inline">\dim = 8</code> gate, is a Lie subalgebra of <code class="language-math math-inline">\mathfrak{g}_2</code> (bracket closure), and acts faithfully on the octonion base module (<code class="language-math math-inline">\mathbf{1} \oplus \mathbf{3}</code>, tautological instance); open: the action on the framework's own three-strand Hecke state space. <strong>Excluded</strong> on the single-fibre three-strand space <code class="language-math math-inline">(V)^{\otimes 3}</code>, <code class="language-math math-inline">\dim V = 2</code>, once the action must commute with the braiding and the fibre <code class="language-math math-inline">\mathfrak{sl}_2</code> (commutant of dimension <code class="language-math math-inline">2 &#x3C; 8</code>, proved at <code class="language-math math-inline">q = 1</code>); the conjecture's linear-injectivity class alone is a dimension count and holds trivially. The colour object <code class="language-math math-inline">W</code> can be realised as the Levi object <code class="language-math math-inline">V \oplus \det^{-1}</code>, which carries Kuperberg's <code class="language-math math-inline">A_2</code> webs and has a pivotal structure restricting to convention D on <code class="language-math math-inline">V^{\otimes n}</code> (a reading, N34). The aether's own braiding on <code class="language-math math-inline">W \otimes W</code> is a Hecke braiding only at <code class="language-math math-inline">q^2 = 1</code> (proved), so the <code class="language-math math-inline">\mathfrak{gl}_3</code> Jimbo braiding is an added datum, and Lusztig's <code class="language-math math-inline">T_1, T_2</code> on <code class="language-math math-inline">W</code> generate <code class="language-math math-inline">B_3</code>, not <code class="language-math math-inline">S_3</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#conj:sm-colour-stabilizer-action">colour stabilizer action</a></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathbb{Z}_6</code> global form of <code class="language-math math-inline">G_{\mathrm{SM}}</code></td>
+<td>doubly grounded: representation-kernel condition (Baez–Huerta) and geometric <code class="language-math math-inline">F_4</code>-stabilizer derivation (Dubois-Violette–Todorov <span class="cite" data-keys="todorov2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/todorov2018/">Todorov and Dubois-Violette 2018</a>, §4, eq. (4.4)]</span>) agree; implemented as the battery condition <code class="language-math math-inline">\tau/3 + w/2 + Y/2 \in \mathbb{Z}</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#conj:sm-hypercharge-invariant">hypercharge invariant</a></td>
+</tr>
+<tr>
+<td>Truncation ("freeze-out") mechanism and suppression rate</td>
+<td>open: heuristic, no derivation. On the subcategory generated by <code class="language-math math-inline">V</code> two readings are excluded: the Müger centre is trivial at generic <code class="language-math math-inline">q</code>, so de-equivariantising by it gives the trivial group, and at a root of unity it gives at most <code class="language-math math-inline">\mathbb{Z}/2</code>; the <code class="language-math math-inline">q \to 1</code> specialisation gives only <code class="language-math math-inline">\mathrm{SU}(2)</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:sm-lagrangian-selection-rules">selection-rules remark</a></td>
+</tr>
+<tr>
+<td>Electroweak identifications <code class="language-math math-inline">W, Z, H = T(2,4), T(2,6), T(2,8)</code></td>
+<td>conjectural; ratio-level numerics within a factor of two</td>
+<td><a href="../../../../../en/quantum-observable-universe/#conj:electroweak-higgs-torus-link-triplet">electroweak triplet</a></td>
+</tr>
+<tr>
+<td>Mass hierarchies from morphism amplitudes</td>
+<td>open: must reduce to the canonical volume–density / Hecke-energy mass chain</td>
+<td><a href="../../../../../en/quantum-observable-universe/#alg:aether-period-mass-resolvent">aether-period mass resolvent</a></td>
+</tr>
+<tr>
+<td>2-group refinement (morphisms between morphisms)</td>
+<td>unformalised; groupoid is the 1-truncation. Categorical home identified in the literature: the strand twist is an abelian-<code class="language-math math-inline">H</code>, <code class="language-math math-inline">t = 0</code> crossed-module datum, and the automorphism 2-group of a state is the generic template</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:self-dual-2group">self-dual 2-group remark</a>; <a href="../../../../../en/quantum-observable-universe/#def:strand-twist-datum">strand twist datum</a></td>
+</tr>
+<tr>
+<td>Three-generation structure (why three copies of each fermion?)</td>
+<td><strong>Conditional.</strong> On the even lepton ladder (generation <code class="language-math math-inline">g</code> is the torus link <code class="language-math math-inline">T(2,2g)</code>, named choice N5), if each lepton component stays null-homologous on the aether, exactly <code class="language-math math-inline">g = 1, 2, 3</code> fit, and these are the <code class="language-math math-inline">g</code> for which <code class="language-math math-inline">S_5</code> has an element of order <code class="language-math math-inline">2g</code> (<a href="../../../../../en/quantum-observable-universe/#prop:three-generations-even-ladder">three generations</a>); the premise is a named hypothesis, not derived. Anomaly freedom does not fix the count: the <code class="language-math math-inline">\mathbb{Z}/16</code> class of <code class="language-math math-inline">N</code> generations with <code class="language-math math-inline">k</code> neutral singlets vanishes iff <code class="language-math math-inline">k \equiv N \pmod{16}</code>, proved in Lean, so it ties the singlets to the generations and leaves <code class="language-math math-inline">N</code> free. The routes in the literature that give three each add an input: six dimensions <span class="cite" data-keys="dobrescu-poppitz-2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dobrescu-poppitz-2001/">Dobrescu and Poppitz 2001</a>]</span>, a framing condition on the chiral central charge, or a discrete <code class="language-math math-inline">B + L</code> symmetry with a minimality assumption. The odd-winding route no longer assigns generations. Also open: the bridge from a framework state to a generation label</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:three-generations-even-ladder">three generations</a>; <a href="../../../../../en/quantum-observable-universe/#prose:sm-params-neutrino">neutrino-sector section</a></td>
+</tr>
+</tbody>
+</table>
+<p>Three of these are the items a derivation of the Standard Model cannot do without. The hypercharge assignment requires a second crossing invariant independent of the writhe; the strand twist datum now supplies a gauge-invariant candidate with the falsifiable consistency <code class="language-math math-inline">Q_{\mathrm{twist}} = Q</code> against the crossing-derived charge, but deriving the per-fermion twist multisets from framework states — rather than enumerating them — remains open. The <code class="language-math math-inline">\mathrm{SU}(3)</code> factor now has its algebra: the octonion stabilizer with proved dimension gate and bracket closure; what it lacks is an action on the framework's own state space, which is the surviving open content of the colour conjecture. And the truncation mechanism — why the observable-scale symmetry should be a finite-dimensional Lie group rather than the full groupoid symmetry — has no derivation; every use of the phrase "freeze-out" in this appendix is a heuristic label for that gap, not an explanation. One categorical candidate has been tested and narrowed. Müger's Galois theory removes the transparent objects (the Müger centre) of a braided category and returns the group that Doplicher–Roberts or Deligne reconstruction attaches to them <span class="cite" data-keys="muger2000-galois dgno2010 deligne2002-categories-tensorielles">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/muger2000-galois/">Müger 2000</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dgno2010/">Drinfeld et al. 2010</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/deligne2002-categories-tensorielles/">Deligne 2002</a>]</span>. On the subcategory generated by <code class="language-math math-inline">V</code> the Müger centre is trivial at generic <code class="language-math math-inline">q</code> and at every root of unity up to level <code class="language-math math-inline">24</code>, and it is the whole subcategory only at <code class="language-math math-inline">q \to 1</code>, where the group is <code class="language-math math-inline">\mathrm{SL}_2</code> with compact form <code class="language-math math-inline">\mathrm{SU}(2)</code>. So this route recovers the fibre group and nothing more; the <code class="language-math math-inline">\mathrm{SU}(3)</code> and <code class="language-math math-inline">\mathrm{U}(1)</code> factors would have to come from the colour object <code class="language-math math-inline">W</code> and the framing grading.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:sm-open-problems</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Open problems</dd>
+<dt>cites</dt><dd><ul><li>references/todorov2018</li><li>references/muger2000-galois</li><li>references/dgno2010</li><li>references/deligne2002-categories-tensorielles</li><li>references/lohitsiri-tong2020-hypercharge-flt</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>open-problem</li><li>epistemic-status</li></ul></dd>
+<dt>text</dt><dd>sm-open-problems.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

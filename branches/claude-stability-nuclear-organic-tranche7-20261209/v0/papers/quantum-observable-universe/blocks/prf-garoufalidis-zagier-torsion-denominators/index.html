@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:garoufalidis-zagier-torsion-denominators</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-garoufalidis-zagier-torsion-denominators",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:garoufalidis-zagier-torsion-denominators",
+  "kind": "proof",
+  "title": "Proof of the torsion rescaling and the 4^k$ denominator law for _1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-garoufalidis-zagier-torsion-denominators",
+    "papers/quantum-observable-universe/blocks/thm-all-orders-saddle-and-knot-cut-separation"
+  ],
+  "text": "garoufalidis-zagier-torsion-denominators-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-garoufalidis-zagier-torsion-denominators/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:garoufalidis-zagier-torsion-denominators</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-garoufalidis-zagier-torsion-denominators</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:garoufalidis-zagier-torsion-denominators">en/quantum-observable-universe/#prf:garoufalidis-zagier-torsion-denominators</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the torsion rescaling and the 4^k<code class="language-math math-inline"> denominator law for _1</code>.</strong> <strong>Proof.</strong> All three parts are exact arithmetic on the nine stored loop coefficients, organised so that each step explains where a denominator comes from. The guiding observation is that the powers of <code class="language-math math-inline">3</code> and <code class="language-math math-inline">\sqrt{3}</code> in <code class="language-math math-inline">\widehat{\omega}_k</code> belong to the expansion unit rather than to the coefficients: once <code class="language-math math-inline">\pi</code> is replaced by the torsion unit <code class="language-math math-inline">u = 2\pi/(3\sqrt{3})</code>, what remains is rational with denominators of Bernoulli type.</p>
+<p><em>Part 1: factorization.</em> In <code class="language-math math-inline">\mathbb{Q}[\sqrt{3}]</code>, <code class="language-math math-inline">\widehat{u} = 2\sqrt{3}/9</code> has <code class="language-math math-inline">\widehat{u}^2 = 12/81 = 4/27</code>, so <code class="language-math math-inline">\widehat{u}^{2m} = (4/27)^m</code> is rational and <code class="language-math math-inline">\widehat{u}^{2m+1} = (4/27)^m \cdot 2\sqrt{3}/9</code> is a rational multiple of <code class="language-math math-inline">\sqrt{3}</code>. Dividing each <code class="language-math math-inline">\widehat{\omega}_k</code> by <code class="language-math math-inline">\widehat{u}^k</code> therefore lands in <code class="language-math math-inline">\mathbb{Q}</code> exactly because of the Galois parity of the <a href="../../../../../en/quantum-observable-universe/#thm:all-orders-saddle-and-knot-cut-separation">all-orders saddle theorem</a>: odd <code class="language-math math-inline">\widehat{\omega}_k</code> are rational multiples of <code class="language-math math-inline">\sqrt{3}</code>, as are odd powers of <code class="language-math math-inline">\widehat{u}</code>. For example <code class="language-math math-inline">\frac{11}{24} \cdot \frac{2\sqrt{3}}{9} = \frac{11\sqrt{3}}{108}</code> and <code class="language-math math-inline">\frac{1}{2} \cdot \frac{4}{27} = \frac{2}{27}</code>; the same division for <code class="language-math math-inline">k \le 9</code> gives the listed <code class="language-math math-inline">z_k</code>, all positive. The split of <code class="language-math math-inline">z_1</code> is the rational identity <code class="language-math math-inline">(-\tfrac34 + \tfrac56) + (\tfrac32 - \tfrac38 - \tfrac34) = \tfrac{2}{24} + \tfrac{9}{24} = \tfrac{11}{24}</code>; its reading as Gaussian Wick terms at the saddle <code class="language-math math-inline">x_* = 5/6</code> plus Euler--Maclaurin boundary terms is the origin of those numbers in the saddle computation <span class="cite" data-keys="zagier2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/zagier2010/">Zagier 2010</a>]</span>.</p>
+<p><em>Part 2: the denominator law.</em> Reducing <code class="language-math math-inline">24^k z_k</code> for <code class="language-math math-inline">k = 1, \dots, 9</code> gives the stated denominators <code class="language-math math-inline">1, 1, 5, 1, 35, 5, 25, 35, 385</code>, none divisible by <code class="language-math math-inline">2</code> or <code class="language-math math-inline">3</code>; this is a finite check. The pattern has a reason: the factors <code class="language-math math-inline">2</code> and <code class="language-math math-inline">3</code> in <code class="language-math math-inline">z_k</code> come from <code class="language-math math-inline">\mathrm{den}(B_2) = 6</code> and the Gaussian moments, at most one factor of <code class="language-math math-inline">24</code> per loop, while by von Staudt--Clausen a prime <code class="language-math math-inline">p \ge 5</code> divides the denominator of <code class="language-math math-inline">B_{2m}</code> exactly when <code class="language-math math-inline">p - 1 \mid 2m</code>, so <code class="language-math math-inline">5</code>, <code class="language-math math-inline">7</code> and <code class="language-math math-inline">11</code> first appear with <code class="language-math math-inline">B_4</code>, <code class="language-math math-inline">B_6</code> and <code class="language-math math-inline">B_{10}</code>. The even-rung integrality is again direct: <code class="language-math math-inline">2! \cdot \tfrac12 = 1</code>, <code class="language-math math-inline">4! \cdot \tfrac{49}{8} = 147</code>, <code class="language-math math-inline">6! \cdot \tfrac{51973}{240} = 155919</code>, <code class="language-math math-inline">8! \cdot \tfrac{69709147}{4480} = 627382323</code>.</p>
+<p><em>Part 3: the exponential bridge.</em> Put <code class="language-math math-inline">c_k = 24^k z_k</code> and <code class="language-math math-inline">F(v) = \exp\bigl(\sum_k c_k v^k\bigr) = \sum_n a_n v^n/n!</code>. Differentiating gives <code class="language-math math-inline">F' = C' F</code> with <code class="language-math math-inline">C = \sum_k c_k v^k</code>, and comparing coefficients of <code class="language-math math-inline">v^n/n!</code> yields the recurrence <code class="language-math math-inline">a_0 = 1</code>, <code class="language-math math-inline">a_{n+1} = \sum_{j=0}^{n} \binom{n}{j} (j+1)!\, c_{j+1}\, a_{n-j}</code>; the factor <code class="language-math math-inline">(j+1)!</code> appears because <code class="language-math math-inline">C</code> is an ordinary series while <code class="language-math math-inline">F</code> is exponential. Running the recurrence to <code class="language-math math-inline">n = 9</code> and reducing each <code class="language-math math-inline">a_n</code> to lowest terms gives numerators and denominators equal to the published Garoufalidis sequences <span class="cite" data-keys="garoufalidis2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis2018/">Garoufalidis 2018</a>]</span>. At <code class="language-math math-inline">n = 2</code> the recurrence reads <code class="language-math math-inline">a_2 = c_1 a_1 + 2\,c_2 = 11^2 + 2 \cdot 576 \cdot z_2</code>, so <code class="language-math math-inline">a_2 = 697</code> holds if and only if <code class="language-math math-inline">z_2 = 1/2</code>. Re-indexed by <code class="language-math math-inline">k = n + 1</code> and <code class="language-math math-inline">j \mapsto j + 1</code>, this is the recurrence of the statement, with weight <code class="language-math math-inline">j!\binom{k-1}{j-1}</code>; at <code class="language-math math-inline">k = 3</code> it gives <code class="language-math math-inline">A_3/B_3 = 724351/5</code>.</p>
+<p>Because the logarithm inverts the exponential on series with constant term <code class="language-math math-inline">1</code>, matching <code class="language-math math-inline">A_0/B_0, \dots, A_9/B_9</code> determines <code class="language-math math-inline">z_1, \dots, z_9</code> uniquely. The stored coefficients are therefore the ones of the published asymptotic series of <code class="language-math math-inline">4_1</code>, granted the published values. Every identity above is a finite computation, which is why the statement restricts to <code class="language-math math-inline">k \le 9</code>; the uniform statements for all <code class="language-math math-inline">k</code> are the integrality questions of <span class="cite" data-keys="garoufalidis-zagier2023">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-zagier2023/">Garoufalidis and Zagier 2023</a>]</span> and are not claimed. The Lean module proves each finite identity without <code>sorry</code>, with the exponential bridge also stated over an arbitrary commutative ring with divided powers. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/garoufalidis-zagier-torsion-denominators-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/garoufalidis-zagier-torsion-denominators-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:garoufalidis-zagier-torsion-denominators</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the torsion rescaling and the 4^k$ denominator law for _1$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-garoufalidis-zagier-torsion-denominators</li><li>papers/quantum-observable-universe/blocks/thm-all-orders-saddle-and-knot-cut-separation</li></ul></dd>
+<dt>text</dt><dd>garoufalidis-zagier-torsion-denominators-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:formalisation-coverage</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-formalisation-coverage",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:formalisation-coverage",
+  "kind": "prose",
+  "text": "formalisation-coverage.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-formalisation-coverage/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:formalisation-coverage</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-formalisation-coverage</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:formalisation-coverage">en/quantum-observable-universe/#prose:formalisation-coverage</a>.</p>
+<section class="fa-node-text">
+<p>Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. <strong>777 of 782 (99.4%) provable claims</strong> (theorems, lemmas, propositions, corollaries) carry <strong>full Lean proofs</strong>; the remainder bear the <code>sorry</code> marker against an explicit bibliographic reference. The paper poses <strong>104 primary open conjectures</strong> of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which <strong>74 (71.2%) are class-axiomatised in Lean</strong> using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at <a href="https://github.com/litlfred/qou">https://github.com/litlfred/qou</a>.</p>
+<h2>Four-tier knowledge-graph directed acyclic graph</h2>
+<p>Across <code class="language-math math-inline">5{,}416</code> Lean 4 modules in the main Lake workspace (<code class="language-math math-inline">4{,}511</code> library modules across eight <code>[[lean_lib]]</code> targets sharing <code>srcDir = "."</code> plus <code class="language-math math-inline">905</code> content-block sibling modules in <code>QOUBlocks</code>), together with <code class="language-math math-inline">47</code> modules in the companion non-commutative Gröbner--Shirshov package <code>ugb</code> and <code class="language-math math-inline">4</code> formal-group modules in <code>fred2005</code>, every declaration sits inside a strict four-tier directed acyclic graph so that reusable pure mathematics never imports physical interpretations or numerical constants:</p>
+<pre><code class="language-mermaid">flowchart TD
+  T0["Tier 0: Mathlib4 + Cross-Paper ugb (HeckeGS / Non-Commutative Grobner-Shirshov, 47 modules)"]
+  TA["Tier A: MathlibExt Core Upstreaming Staging (295 modules, 0 QOU.* upward edges)"]
+  TB["Tier B: 6 Standalone Reservoir Community Libraries (1,465 modules: QCalculus, TwistedFrobeniusHopf, ToricConicOpt, CompactQuantumMetrics, HeckeTemperleyLieb, BraidKnotOctonion)"]
+  TC1["Tier C1: QOU [CommRing R] &#x26; Ordered-Ring Categorical Core (2,349 modules across 13 subgraphs: QuantumUniverse, HurwitzSeries R, StagedCut)"]
+  TC2["Tier C2: QOU/Transcendental Archimedean &#x26; Empirical Comparison Boundary (402 modules; outside-boundary ratchet &#x3C;= 377)"]
+
+  T0 --> TA
+  T0 --> TB
+  TA --> TB
+  TA --> TC1
+  TB --> TC1
+  TA --> TC2
+  TB --> TC2
+  TC1 --> TC2
+</code></pre>
+<ol>
+<li><strong>Tier 0 — <code>Mathlib4</code> and <code>ugb</code> foundation.</strong> Commutative algebra, monoidal and rigid categories, representation theory, algebraic topology, measure theory, and analytic special functions imported from <code>Mathlib</code>, paired with the standalone package <code>ugb</code> supplying confluent Gröbner--Shirshov normal forms (<code>HeckeGS</code>).</li>
+<li><strong>Tier A — <code>MathlibExt</code> core staging library (<code class="language-math math-inline">295</code> modules).</strong> Top-level Lake target <code>MathlibExt</code> containing general-purpose theorems engineered for upstream <code>Mathlib</code> namespaces: Laurent polynomial unit groups <code class="language-math math-inline">\mathbb{Z}[q,q^{-1}]^\times = \{\pm q^m\}</code>, Clausen and Bloch--Wigner dilogarithm identities, piecewise-linear polygonal links, categorical polynomial jets (<code>CategoricalPolyJets</code>), Grothendieck--Berthelot divided-power Hurwitz series (<code>DividedPowerHurwitzRing</code>), Borel <code class="language-math math-inline">K</code>-rank and motivic period filtrations (<code>MotivicPeriodFiltration</code>), <code class="language-math math-inline">R</code>-module spectral sequences (<code>PagedSpectralSequence</code>), cubical Serre fibrations (<code>HomotopyLifting</code>), and Grothendieck-site torsor gerbes (<code>CechGerbe</code>, <code>StackGerbe</code>).</li>
+<li><strong>Tier B — Six standalone Reservoir community libraries (<code class="language-math math-inline">1{,}465</code> modules).</strong> Top-level Lake targets <code>QCalculus</code> (<code class="language-math math-inline">75</code>), <code>TwistedFrobeniusHopf</code> (<code class="language-math math-inline">24</code>), <code>ToricConicOpt</code> (<code class="language-math math-inline">19</code>), <code>CompactQuantumMetrics</code> (<code class="language-math math-inline">37</code>), <code>HeckeTemperleyLieb</code> (<code class="language-math math-inline">532</code>), and <code>BraidKnotOctonion</code> (<code class="language-math math-inline">778</code>), ordered acyclically in <code>lakefile.toml</code> with zero upward imports into <code>QOU.*</code>.</li>
+<li><strong>Tier C — <code>QOU</code> categorical core (<code class="language-math math-inline">2{,}349</code> modules) and <code>QOU/Transcendental/</code> Archimedean comparison boundary (<code class="language-math math-inline">402</code> modules).</strong> Pre-evaluation constructions over generic commutative rings <code>[CommRing R]</code> (<code>QOU/Core/</code>, <code>QOU/BraidsAndKnots/</code>, <code>QOU/BringsSurface/</code>, <code>QOU/Confinement/</code>, <code>QOU/EightfoldWay/</code>, <code>QOU/Nuclear/</code>, <code>QOU/MassTheory/</code>, <code>QOU/StandardModel/</code>, <code>QOU/FluidDynamics/</code>, <code>QOU/LiftingDescent/</code>, <code>QOU/InformationTheory/</code>, <code>QOU/Observations/</code>, <code>QOU/GaussManin/</code>) separated from real and complex analytic evaluations (<code>QOU/Transcendental/</code>) by an automated import ratchet capping legacy real-importing modules outside <code>QOU/Transcendental/</code> at <code class="language-math math-inline">\le 377</code> (<code class="language-math math-inline">0</code> new additions permitted).</li>
+</ol>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:formalisation-coverage</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>text</dt><dd>formalisation-coverage.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

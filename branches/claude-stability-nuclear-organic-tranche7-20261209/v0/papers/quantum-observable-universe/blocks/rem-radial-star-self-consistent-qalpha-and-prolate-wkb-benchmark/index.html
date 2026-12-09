@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark",
+  "kind": "remark",
+  "title": "Empirical comparison of radial-star self-consistent $Q_\\alpha^\\star$ across $1{,}051$ emitters and Fr\\\"oman prolate $\\Lambda_{\\mathrm{FCC}}$ WKB half-lives",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/conj-star-homogenized-one-cell-kinetic-binding",
+    "papers/quantum-observable-universe/blocks/conj-prolate-fcc-quadrupole-wkb"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/gamow1928",
+    "references/mayer1949",
+    "references/nilsson1955",
+    "references/rasmussen-segall1956",
+    "references/froman1957"
+  ],
+  "tags": [
+    "alpha-decay",
+    "ame2020",
+    "benchmark",
+    "radial-star",
+    "quadrupole",
+    "prolate-deformation",
+    "wkb",
+    "actinides"
+  ],
+  "text": "radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark">en/quantum-observable-universe/#rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Empirical comparison of radial-star self-consistent <code class="language-math math-inline">Q_\alpha^\star</code> across <code class="language-math math-inline">1{,}051</code> emitters and Fr"oman prolate <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> WKB half-lives.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:radial-star-self-consistent-qalpha-and-prolate-wkb">the radial-star self-consistent <code class="language-math math-inline">Q_\alpha^\star</code> and Fr"oman--Jensen prolate WKB theorem</a> at the proton-calibrated substrate parameter <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> [@codata2022], and <code class="language-math math-inline">m_{\pi^\pm}</code> [@pdg2024]) against all <code class="language-math math-inline">1{,}051</code> measured exothermic <code class="language-math math-inline">\alpha</code>-emitters (<code class="language-math math-inline">A \ge 6</code>, <code class="language-math math-inline">Q_\alpha^{\mathrm{AME}} > 0.5\;\mathrm{MeV}</code>) [@ame2020] and the trans-lead Gamow tunneling cohort (<code class="language-math math-inline">{}^{210,212,214}\mathrm{Po}</code>, <code class="language-math math-inline">{}^{222}\mathrm{Rn}</code>, <code class="language-math math-inline">{}^{226}\mathrm{Ra}</code>, <code class="language-math math-inline">{}^{238}\mathrm{U}</code>) yields two parameter-free comparisons:</p>
+<ol>
+<li><em>Self-consistent <code class="language-math math-inline">1{,}051</code>-emitter <code class="language-math math-inline">Q_\alpha^\star</code> on radial-star homogenized Hamiltonians.</em> On the discrete site-ordered three-dimensional <code class="language-math math-inline">q</code>-tetrahedral network with <code class="language-math math-inline">(28, 50, 82, 126)</code> equatorial belt folding, <code class="language-math math-inline">274 / 1{,}051</code> emitters are exothermic (<code class="language-math math-inline">189.2\%</code> median relative error, <code class="language-math math-inline">192.4\%</code> smooth, median <code class="language-math math-inline">|\delta\Delta B| = 7.88\;\mathrm{MeV}</code>). Evaluating strictly self-consistent <code class="language-math math-inline">Q_\alpha^\star(Z, N) = B^\star(Z - 2, N - 2) + B^\star(2, 2) - B^\star(Z, N)</code> on <a href="../../../../../en/quantum-observable-universe/#conj:star-homogenized-one-cell-kinetic-binding">the radial-star valence-homogenized one-cell kinetic binding functional</a> removes single-site valence step jumps:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Self-consistent <code class="language-math math-inline">3\mathrm{D}</code> <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> radial-star Hamiltonian (<code class="language-math math-inline">0</code> fitted parameters, <code class="language-math math-inline">0</code> model-mixing)</th>
+<th align="right"><code class="language-math math-inline">B^\star(2, 2)</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right">Exothermic (<code class="language-math math-inline">Q_\alpha^\star > 0</code>)</th>
+<th align="right">Median <code class="language-math math-inline">\vert \delta\Delta B\vert </code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right">Median / mean <code class="language-math math-inline">\vert Q_\alpha^\star - Q_\alpha^{\mathrm{AME}}\vert  / Q_\alpha^{\mathrm{AME}}</code></th>
+<th align="right"><code class="language-math math-inline">Q_\alpha^\star({}^{208}\mathrm{Pb})</code> / <code class="language-math math-inline">Q_\alpha^\star({}^{212}\mathrm{Po})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discrete site-ordered <code class="language-math math-inline">3\mathrm{D}</code> <code class="language-math math-inline">q</code>-tetrahedral + equatorial belt baseline</td>
+<td align="right"><code class="language-math math-inline">27.06</code></td>
+<td align="right"><code class="language-math math-inline">274 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">7.88</code></td>
+<td align="right"><code class="language-math math-inline">189.2\%</code> / <code class="language-math math-inline">283.4\%</code></td>
+<td align="right"><code class="language-math math-inline">-4.75</code> / <code class="language-math math-inline">+8.33</code></td>
+</tr>
+<tr>
+<td>Fixed-<code class="language-math math-inline">A</code> <code class="language-math math-inline">T_d</code> hole-star one-cell + <code class="language-math math-inline">a_{\mathrm{kin}}^{\mathrm{sphere}}</code> + Kramers + equatorial belt</td>
+<td align="right"><code class="language-math math-inline">24.14</code></td>
+<td align="right"><code class="language-math math-inline">314 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">5.60</code></td>
+<td align="right"><code class="language-math math-inline">171.4\%</code> / <code class="language-math math-inline">283.3\%</code></td>
+<td align="right"><code class="language-math math-inline">-11.87</code> / <code class="language-math math-inline">+2.18</code></td>
+</tr>
+<tr>
+<td>Fixed-<code class="language-math math-inline">A</code> <code class="language-math math-inline">O_h</code> vertex-star one-cell + <code class="language-math math-inline">a_{\mathrm{kin}}^{\mathrm{sphere}}</code> + Kramers + equatorial belt</td>
+<td align="right"><code class="language-math math-inline">24.14</code></td>
+<td align="right"><code class="language-math math-inline">368 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">5.89</code></td>
+<td align="right"><code class="language-math math-inline">182.4\%</code> / <code class="language-math math-inline">296.0\%</code></td>
+<td align="right"><code class="language-math math-inline">-9.85</code> / <code class="language-math math-inline">+4.24</code></td>
+</tr>
+<tr>
+<td>Closed-<code class="language-math math-inline">T_d</code>-star <code class="language-math math-inline">(A, Z)</code> one-cell + <code class="language-math math-inline">a_{\mathrm{kin}}^{\mathrm{sphere}}</code> + Kramers + equatorial belt</td>
+<td align="right"><code class="language-math math-inline">24.14</code></td>
+<td align="right"><code class="language-math math-inline">225 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">3.07</code></td>
+<td align="right"><code class="language-math math-inline">174.8\%</code> / <code class="language-math math-inline">243.7\%</code></td>
+<td align="right"><code class="language-math math-inline">-20.10</code> / <code class="language-math math-inline">+2.23</code></td>
+</tr>
+<tr>
+<td>Closed-<code class="language-math math-inline">T_d</code>-star <code class="language-math math-inline">(A, Z)</code> one-cell + <code class="language-math math-inline">a_{\mathrm{kin}}^{\mathrm{sphere}}</code> + Kramers + sharp magic hoop</td>
+<td align="right"><code class="language-math math-inline">24.14</code></td>
+<td align="right"><code class="language-math math-inline">237 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">3.69</code></td>
+<td align="right"><code class="language-math math-inline">175.4\%</code> / <code class="language-math math-inline">244.7\%</code></td>
+<td align="right"><code class="language-math math-inline">-10.62</code> / <code class="language-math math-inline">+8.70</code></td>
+</tr>
+<tr>
+<td>Closed-<code class="language-math math-inline">T_d</code>-star <code class="language-math math-inline">(A, Z)</code> three-strand port-cap + <code class="language-math math-inline">a_{\mathrm{kin}}^{\mathrm{sphere}}</code> + Kramers (no hoop)</td>
+<td align="right"><code class="language-math math-inline">29.06</code></td>
+<td align="right"><code class="language-math math-inline">1{,}051 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">6.51</code></td>
+<td align="right"><code class="language-math math-inline">151.9\%</code> / <code class="language-math math-inline">269.6\%</code></td>
+<td align="right"><code class="language-math math-inline">+13.24</code> / <code class="language-math math-inline">+13.82</code></td>
+</tr>
+<tr>
+<td>Closed-<code class="language-math math-inline">T_d</code>-star <code class="language-math math-inline">(A, Z)</code> three-strand port-cap + <code class="language-math math-inline">a_{\mathrm{kin}}^{\mathrm{sphere}}</code> + Kramers + equatorial belt</td>
+<td align="right"><code class="language-math math-inline">29.06</code></td>
+<td align="right"><code class="language-math math-inline">1{,}047 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">7.31</code></td>
+<td align="right"><code class="language-math math-inline">161.5\%</code> / <code class="language-math math-inline">276.9\%</code></td>
+<td align="right"><code class="language-math math-inline">-5.61</code> / <code class="language-math math-inline">+16.71</code></td>
+</tr>
+<tr>
+<td>Closed-<code class="language-math math-inline">T_d</code>-star <code class="language-math math-inline">(A, Z)</code> three-strand port-cap + <code class="language-math math-inline">q_0^{-4} a_{\mathrm{sym}}^{\mathrm{kin,FCC}}</code> + Kramers + equatorial belt</td>
+<td align="right"><code class="language-math math-inline">29.06</code></td>
+<td align="right"><code class="language-math math-inline">1{,}047 / 1{,}051</code></td>
+<td align="right"><code class="language-math math-inline">7.27</code></td>
+<td align="right"><code class="language-math math-inline">159.4\%</code> / <code class="language-math math-inline">274.7\%</code></td>
+<td align="right"><code class="language-math math-inline">-5.72</code> / <code class="language-math math-inline">+16.60</code></td>
+</tr>
+</tbody>
+</table>
+<p>Homogenizing both outer <code class="language-math math-inline">A</code>-stars and <code class="language-math math-inline">Z</code>-stars on the one-cell edge share functional cuts median four-nucleon slope error <code class="language-math math-inline">|\delta\Delta B|</code> from <code class="language-math math-inline">7.88\;\mathrm{MeV}</code> to <code class="language-math math-inline">3.07\;\mathrm{MeV}</code> and reproduces the post-magic <code class="language-math math-inline">{}^{212}\mathrm{Po}</code> release at <code class="language-math math-inline">+8.70\;\mathrm{MeV}</code> versus <code class="language-math math-inline">+8.95\;\mathrm{MeV}</code> (<code class="language-math math-inline">-2.84\%</code>) under the sharp closed-hoop lock, while leaving <code class="language-math math-inline">B^\star(2, 2) = 24.14\;\mathrm{MeV}</code> (<code class="language-math math-inline">-4.15\;\mathrm{MeV}</code>) because <code class="language-math math-inline">z_D = q_0^3/(q_0^2 + 1) = 0.562</code> attenuates the six degree-<code class="language-math math-inline">3</code> edges of <code class="language-math math-inline">K_4</code>. Applying uniform three-strand vertex port-capping <code class="language-math math-inline">\min(1, 3/\deg)</code> across homogenized <code class="language-math math-inline">T_d</code> radial stars restores <code class="language-math math-inline">B^\star(2, 2) = 29.06\;\mathrm{MeV}</code> (<code class="language-math math-inline">+2.72\%</code>), lifts exothermic coverage to <code class="language-math math-inline">1{,}047 / 1{,}051</code> (<code class="language-math math-inline">99.6\%</code>) while keeping doubly-magic <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code> <code class="language-math math-inline">\alpha</code>-stable (<code class="language-math math-inline">-5.61\;\mathrm{MeV}</code>), and lowers median relative error to <code class="language-math math-inline">151.9\%</code> (<code class="language-math math-inline">159.4\%</code> with equatorial belt and <code class="language-math math-inline">q_0^{-4} a_{\mathrm{sym}}^{\mathrm{kin,FCC}}</code>).</p>
+<ol start="2">
+<li><em>Zero-fit <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> polar-valence inertia quadrupole and Fr"oman prolate actinide WKB.</em> Under <a href="../../../../../en/quantum-observable-universe/#conj:prolate-fcc-quadrupole-wkb">the polar-valence <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> quadrupole WKB conjecture</a>, residual lead daughters remain nearly spherical (<code class="language-math math-inline">\beta_2^{\mathrm{FCC}}({}^{206}\mathrm{Pb}) = 0.00522</code>, <code class="language-math math-inline">\beta_2^{\mathrm{FCC}}({}^{208}\mathrm{Pb}) = 0.00525</code>), leaving <code class="language-math math-inline">{}^{210}\mathrm{Po}</code> and <code class="language-math math-inline">{}^{212}\mathrm{Po}</code> unchanged, whereas open-shell actinide daughters acquire parameter-free prolate deformations <code class="language-math math-inline">\beta_2^{\mathrm{FCC}}({}^{218}\mathrm{Po}) = 0.1602</code>, <code class="language-math math-inline">\beta_2^{\mathrm{FCC}}({}^{222}\mathrm{Rn}) = 0.2034</code>, and <code class="language-math math-inline">\beta_2^{\mathrm{FCC}}({}^{234}\mathrm{Th}) = 0.2888</code> (parent <code class="language-math math-inline">\beta_2^{\mathrm{FCC}}({}^{238}\mathrm{U}) = 0.3107</code>) [@nilsson1955]. Evaluating Fr"oman's closed-form <code class="language-math math-inline">{}_1F_1(\tfrac{1}{2}; \tfrac{3}{2}; 3 B_2)</code> spheroidal WKB barrier transmission [@rasmussen-segall1956; @froman1957; @gamow1928] lowers <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}} &#x3C; T_{1/2}^{\mathrm{exp}} &#x3C; T_{1/2}^{\mathrm{sph}}</code> on all three barrier-blocked actinides (<code class="language-math math-inline">{}^{222}\mathrm{Rn}</code>, <code class="language-math math-inline">{}^{226}\mathrm{Ra}</code>, <code class="language-math math-inline">{}^{238}\mathrm{U}</code>), bringing the required seniority factor into <code class="language-math math-inline">S_{\mathrm{req}}^{\mathrm{prol}} \in (0, 1)</code> [@mayer1949]:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Emitter</th>
+<th align="right">Daughter <code class="language-math math-inline">\beta_2^{\mathrm{FCC}}</code></th>
+<th align="right">Fr"oman factor</th>
+<th align="right">Spherical bare <code class="language-math math-inline">\mathrm{dex}</code></th>
+<th align="right">Spherical + seniority <code class="language-math math-inline">\mathrm{dex}</code></th>
+<th align="right">Prolate bare <code class="language-math math-inline">\mathrm{dex}</code></th>
+<th align="right">Prolate + seniority <code class="language-math math-inline">\mathrm{dex}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">{}^{210}\mathrm{Po}</code> (<code class="language-math math-inline">S_{\mathrm{MJ}} = 1/20</code>)</td>
+<td align="right"><code class="language-math math-inline">0.0052</code></td>
+<td align="right"><code class="language-math math-inline">1.000\times</code></td>
+<td align="right"><code class="language-math math-inline">-1.257</code></td>
+<td align="right"><code class="language-math math-inline">+0.044</code></td>
+<td align="right"><code class="language-math math-inline">-1.257</code></td>
+<td align="right"><code class="language-math math-inline">+0.044</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{212}\mathrm{Po}</code> (<code class="language-math math-inline">S_{\mathrm{mid}} = 25/81</code>)</td>
+<td align="right"><code class="language-math math-inline">0.0052</code></td>
+<td align="right"><code class="language-math math-inline">1.000\times</code></td>
+<td align="right"><code class="language-math math-inline">-0.350</code></td>
+<td align="right"><code class="language-math math-inline">+0.161</code></td>
+<td align="right"><code class="language-math math-inline">-0.350</code></td>
+<td align="right"><code class="language-math math-inline">+0.161</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{214}\mathrm{Po}</code> (<code class="language-math math-inline">S_{\mathrm{mid}} = 40/81</code>)</td>
+<td align="right"><code class="language-math math-inline">0.0399</code></td>
+<td align="right"><code class="language-math math-inline">1.023\times</code></td>
+<td align="right"><code class="language-math math-inline">-0.139</code></td>
+<td align="right"><code class="language-math math-inline">+0.168</code></td>
+<td align="right"><code class="language-math math-inline">-0.149</code></td>
+<td align="right"><code class="language-math math-inline">+0.158</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{222}\mathrm{Rn}</code> (<code class="language-math math-inline">S_{\mathrm{mid}} = 40/81</code>)</td>
+<td align="right"><code class="language-math math-inline">0.1602</code></td>
+<td align="right"><code class="language-math math-inline">1.629\times</code></td>
+<td align="right"><code class="language-math math-inline">+0.144</code></td>
+<td align="right"><code class="language-math math-inline">+0.450</code></td>
+<td align="right"><code class="language-math math-inline">-0.068</code></td>
+<td align="right"><code class="language-math math-inline">+0.239</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{226}\mathrm{Ra}</code> (<code class="language-math math-inline">S_{\mathrm{mid}} = 1/2</code>)</td>
+<td align="right"><code class="language-math math-inline">0.2034</code></td>
+<td align="right"><code class="language-math math-inline">2.335\times</code></td>
+<td align="right"><code class="language-math math-inline">+0.189</code></td>
+<td align="right"><code class="language-math math-inline">+0.490</code></td>
+<td align="right"><code class="language-math math-inline">-0.179</code></td>
+<td align="right"><code class="language-math math-inline">+0.122</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{238}\mathrm{U}</code> (<code class="language-math math-inline">S_{\mathrm{mid}} = 25/54</code>)</td>
+<td align="right"><code class="language-math math-inline">0.2888</code></td>
+<td align="right"><code class="language-math math-inline">5.828\times</code></td>
+<td align="right"><code class="language-math math-inline">+0.405</code></td>
+<td align="right"><code class="language-math math-inline">+0.739</code></td>
+<td align="right"><code class="language-math math-inline">-0.361</code></td>
+<td align="right"><code class="language-math math-inline">-0.026</code></td>
+</tr>
+</tbody>
+</table>
+<p>Across all six heavy emitters spanning <code class="language-math math-inline">24</code> orders of magnitude in half-life (<code class="language-math math-inline">2.94 \times 10^{-7}\;\mathrm{s}</code> to <code class="language-math math-inline">1.41 \times 10^{17}\;\mathrm{s}</code>), combining Fr"oman prolate barrier thinning with parameter-free Mayer--Jensen and Racah seniority reduces the mean <code class="language-math math-inline">|\mathrm{dex}|</code> residual from <code class="language-math math-inline">0.342</code> to <code class="language-math math-inline">0.125\;\mathrm{dex}</code> and the median <code class="language-math math-inline">|\mathrm{dex}|</code> residual from <code class="language-math math-inline">0.309</code> to <code class="language-math math-inline">0.140\;\mathrm{dex}</code> (<code class="language-math math-inline">-0.0261\;\mathrm{dex}</code>, <code class="language-math math-inline">6.2\%</code> on <code class="language-math math-inline">{}^{238}\mathrm{U}</code>).</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Empirical comparison of radial-star self-consistent $Q_\alpha^\star$ across $1{,}051$ emitters and Fr\&quot;oman prolate $\Lambda_{\mathrm{FCC}}$ WKB half-lives</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</li><li>papers/quantum-observable-universe/blocks/conj-star-homogenized-one-cell-kinetic-binding</li><li>papers/quantum-observable-universe/blocks/conj-prolate-fcc-quadrupole-wkb</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</dd>
+<dt>cites</dt><dd><ul><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li><li>references/gamow1928</li><li>references/mayer1949</li><li>references/nilsson1955</li><li>references/rasmussen-segall1956</li><li>references/froman1957</li></ul></dd>
+<dt>tags</dt><dd><ul><li>alpha-decay</li><li>ame2020</li><li>benchmark</li><li>radial-star</li><li>quadrupole</li><li>prolate-deformation</li><li>wkb</li><li>actinides</li></ul></dd>
+<dt>text</dt><dd>radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

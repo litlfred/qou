@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fyqh",
+  "dcterms:title": "W2: rationality — the division rings \\U0001D507 i collapse to R (absolute irreducibility of Specht modules over char-0; Mathlib gives this only over alg-closed base)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T14:41:43Z",
+  "dcterms:modified": "2026-08-15T20:58:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fyqh--w2-rationality-the-division-rings-%F0%9D%94%87-i-collapse.md"
+  },
+  "dcterms:description": "## CLOSED sorry-free — PR #5139\n\n`QOU/BraidKnot/SpechtAbsolutelyIrreducible.lean`, `#print axioms` clean on all\nfive declarations.\n\n**The rationality descent was not needed.** Both halves of the argument were\nalready in the corpus:\n\n- `SpechtIrreducible.kapL_mem_line` — `κ_t` maps all of `M^μ` into the line\n  `k·e_t` (James §4.6, the submodule-theorem core);\n- `SpechtCrossKappa.kapL_polytabloid` — `κ_t e_t = |C_t|·e_t`.\n\nEquivariance moves `θ` past `κ_t`, char-0 divides by `|C_t|`, and the single\n`S_n`-orbit of polytabloids spreads the scalar over a spanning set. No character\ntheory, no descent from ℚ.\n\n**Upgraded past Specht modules.** `simple_end_scalar` transports the result\nalong `SpechtClassification.specht_exhausts_irreducibles` (closed by a sibling\ninside the last nine days) to give: *no simple `k[S_n]`-module admits a\nnon-scalar equivariant endomorphism*. That is item (a) of the\n`SnWedderburnPartitionBridge` residual in module-theoretic form — a block's\n`𝔇 i` is the commutant of the corresponding simple.\n\n**Not claimed:** block-level `𝔇 i ≃ R` *inside a named `∏ Matrix` split*. That\nneeds the index↔partition labelling, which is W1."
+}

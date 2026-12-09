@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yz26",
+  "dcterms:title": "V11: compute audit -- scripts comparing writhe ACROSS tower levels",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T19:30:51Z",
+  "dcterms:modified": "2026-08-11T01:07:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yz26--v11-compute-audit-scripts-comparing-writhe-across.md"
+  },
+  "dcterms:description": "The dangerous pattern is comparing writhe ACROSS different strand numbers --\ne.g. leptons (T(2,n), n=2) against baryons (B_3, n=3). At fixed n, writhe use is\nCORRECT and must not be flagged. Background audit agent is enumerating\ncomputations/ and tools/ consumers; this bean receives its findings."
+}

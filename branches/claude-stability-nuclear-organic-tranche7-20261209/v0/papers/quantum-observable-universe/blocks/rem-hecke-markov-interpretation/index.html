@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:hecke-markov-interpretation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hecke-markov-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-markov-interpretation",
+  "kind": "remark",
+  "title": "Markov chain validation of the algebraic framework",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-markov-transition",
+    "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
+    "papers/quantum-observable-universe/blocks/rem-markov-trace-product-interpretation",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-markov-transition",
+  "cites": [
+    "references/diaconis-ram2000",
+    "references/bufetov2020",
+    "references/geck-lambropoulou-2004"
+  ],
+  "tags": [
+    "markov-chain",
+    "information-theory",
+    "entanglement",
+    "asep",
+    "boltzmann-weight",
+    "memoryless",
+    "syt",
+    "young-graph",
+    "amplitudes"
+  ],
+  "text": "hecke-markov-interpretation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-hecke-markov-interpretation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:hecke-markov-interpretation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-hecke-markov-interpretation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:hecke-markov-interpretation">en/quantum-observable-universe/#rem:hecke-markov-interpretation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Markov chain validation of the algebraic framework.</strong> Every algebraic construction possesses a Markov chain counterpart. The Hecke algebra <code class="language-math math-inline">H_n(R, q)</code> carries both braid-group representations and stochastic transition operators. These are different objects: the stochastic operator <code class="language-math math-inline">K_i</code> of the transition proposition does not satisfy the braid relation.</p>
+<h2>SYT paths on the Young graph</h2>
+<p>Fix an irrep <code class="language-math math-inline">\lambda \vdash n</code>. The Hoefsmit seminormal form builds <code class="language-math math-inline">\rho_\lambda</code> on standard Young tableaux of shape <code class="language-math math-inline">\lambda</code>. Each tableau is a saturated chain on the Young graph. The space of all valid SYTs serves as the discrete state space of the chain.</p>
+<p>The generator <code class="language-math math-inline">\sigma_i \in B_n</code> acts via <code class="language-math math-inline">\rho_\lambda(\sigma_i)</code>, whose non-zero matrix entries are explicit rational functions of <code class="language-math math-inline">q</code>. This is a genuine quantum deformation of the classical Young seminormal form. The matrix entries are probability amplitudes. The entries can be negative and square to weights only after a Markov trace.</p>
+<p>Two compatible pictures coexist:</p>
+<ol>
+<li><strong>Amplitude picture.</strong> Amplitudes evolve a complex state vector on the SYT path space. The Jones polynomial is the closed-path sum over all SYT paths, matching the structure of a Feynman path integral.</li>
+<li><strong>Probability picture.</strong> Summing amplitudes through spectral idempotents yields the classical stochastic operator <code class="language-math math-inline">K_i</code>. It is doubly stochastic, so it targets the uniform measure on <code class="language-math math-inline">S_n</code>, not the Mallows measure.</li>
+</ol>
+<p>The quadratic Hecke relation bridges these pictures. The amplitudes living on SYT edges square to the Boltzmann weights of the classical chain.</p>
+<h2>Jucys-Murphy cell reindexing</h2>
+<p>The Jucys-Murphy elements <code class="language-math math-inline">L_k</code> act diagonally with eigenvalue <code class="language-math math-inline">q^{2 c_T(k)}</code>. Because <code class="language-math math-inline">[L_i, L_j] = 0</code>, all SYT cells couple uniformly. This uniformity constitutes the representation-theoretic origin of the all-pairs coupling observed in the mass-tower. The transition from amplitudes to probabilities mirrors the shift from generator indexing to cell indexing.</p>
+<h2>Dictionary</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:hecke-markov-interpretation-table-data">Table</a>.</p>
+<h2>Non-local correlations</h2>
+<p>The memorylessness condition coexists with non-trivial correlations. Each step depends only on the current state. Yet the braid relations impose strict correlations between non-adjacent generators through the Yang-Baxter equation. Each crossing is a local transition determined solely by the eigenvalue structure. The non-local correlations are purely representation-theoretic constraints.</p>
+<h2>Planck steps</h2>
+<p>Each Markov step evaluates one Hecke crossing into its symmetric or antisymmetric channel. In the Reeb flow, this is one iteration on the exceptional divisor—a single Planck step. The <code class="language-math math-inline">q</code>-deformation away from the fair coin strictly bounds the Shannon entropy below <code class="language-math math-inline">\ln 2</code>, reducing the information content per crossing.</p>
+<h2>Continuous-time limit</h2>
+<p>In the continuous limit, the braiding reading <code class="language-math math-inline">\sigma_i/q</code>, not <code class="language-math math-inline">K_i</code>, becomes the asymmetric simple exclusion process (ASEP): across each bond the move that creates an inversion has rate <code class="language-math math-inline">1</code> and the reverse move has rate <code class="language-math math-inline">q^{-2}</code>. The ASEP generator sums the Hecke algebra elements. The stationary distribution is the Mallows measure, which weights each permutation by <code class="language-math math-inline">q^2</code> raised to its inversion number, that is by <code class="language-math math-inline">Q^{\mathrm{inv}}</code> with <code class="language-math math-inline">Q = q^2</code> the parameter of <code class="language-math math-inline">(T - Q)(T + 1) = 0</code>. The chain <code class="language-math math-inline">K_i</code> has the uniform measure instead.</p>
+<p>Physical observables represent expectations under this measure, computed via the Markov trace.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-markov-interpretation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-markov-interpretation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:hecke-markov-interpretation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Markov chain validation of the algebraic framework</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hecke-markov-transition</li><li>papers/quantum-observable-universe/blocks/def-information-theoretic-time</li><li>papers/quantum-observable-universe/blocks/rem-markov-trace-product-interpretation</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-markov-transition</dd>
+<dt>cites</dt><dd><ul><li>references/diaconis-ram2000</li><li>references/bufetov2020</li><li>references/geck-lambropoulou-2004</li></ul></dd>
+<dt>tags</dt><dd><ul><li>markov-chain</li><li>information-theory</li><li>entanglement</li><li>asep</li><li>boltzmann-weight</li><li>memoryless</li><li>syt</li><li>young-graph</li><li>amplitudes</li></ul></dd>
+<dt>text</dt><dd>hecke-markov-interpretation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

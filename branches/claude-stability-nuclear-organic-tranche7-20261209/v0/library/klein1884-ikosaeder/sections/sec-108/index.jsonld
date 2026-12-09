@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/klein1884-ikosaeder/sections/sec-108",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "§ 2. Substitutionen der A; invariante Formen.",
+  "pageStart": 222,
+  "pageEnd": 225,
+  "contains": [
+    "library/klein1884-ikosaeder/blocks/prose-sec-108"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/klein1884-ikosaeder",
+  "provenance": "ingested"
+}

@@ -1,0 +1,2438 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "thurston",
+  "blocks": [
+    {
+      "id": "library/thurston/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 9,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "William P. Thurston\nThe Geometry and Topology of Three-Manifolds\nElectronic version 1.1 - March 2002\nhttp://www.msri.org/publications/books/gt3m/\nThis is an electronic edition of the 1980 notes distributed by Princeton University.\nThe text was typed in TEX by Sheila Newbery, who also scanned the ﬁgures. Typos\nhave been corrected (and probably others introduced), but otherwise no attempt has\nbeen made to update the contents. Genevieve Walsh compiled the index.\nNumbers on the right margin correspond to the original edition’s page numbers.\nThurston’s Three-Dimensional Geometry and Topology, Vol.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 9)",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/sec-000-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "CHAPTER 1\nGeometry and three-manifolds\n1.1\nThe theme I intend to develop is that topology and geometry, in dimensions up\nthrough 3, are very intricately related.\nBecause of this relation, many questions\nwhich seem utterly hopeless from a purely topological point of view can be fruitfully\nstudied. It is not totally unreasonable to hope that eventually all three-manifolds\nwill be understood in a systematic way.\nIn any case, the theory of geometry in\nthree-manifolds promises to be very rich, bringing together many threads.\nBefore discussing geometry, I will indicate some topological constructions",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 10)",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-001-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "1. GEOMETRY AND THREE-MANIFOLDS\nThe complement of a knot can be very enigmatic, if you try to think about it\nfrom an intrinsic point of view. Papakyriakopoulos proved that a knot complement\nhas fundamental group Z if and only if the knot is trivial. This may seem intuitively\nclear, but justiﬁcation for this intuition is diﬃcult. It is not known whether knots\nwith homeomorphic complements are the same.\n2. Cut out a tubular neighborhood of a knot or link, and glue it back in by a\ndiﬀerent identiﬁcation. This is called Dehn surgery. There are many ways to do\nthis, because the torus has many diﬀeo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 11)",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/sec-002-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "1. GEOMETRY AND THREE-MANIFOLDS\n5.\nHeegaard decompositions.\nEvery three-manifold can be obtained from two\nhandlebodies (of some genus) by gluing their boundaries together.\n1.4\nThe set of possible gluing maps is large and complicated. It is hard to tell, given\ntwo gluing maps, whether or not they represent the same three-manifold (except\nwhen there are homological invariants to distinguish them).\n6. Identifying faces of polyhedra. Suppose P1, . . . , Pk are polyhedra such that the\nnumber of faces with K sides is even, for each K.\nChoose an arbitrary pattern of orientation-reversing identiﬁcatio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 12)",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-003-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "1. GEOMETRY AND THREE-MANIFOLDS\nsuch a phenomenon takes place among three-manifolds; but how can we tell?\nExample. Here is one of the simplest possible gluing diagrams for a three-\nmanifold. Begin with two tetrahedra with edges labeled:\nThere is a unique way to glue the faces of one tetrahedron to the other so that\narrows are matched. For instance, A is matched with A′. All the̸ −→arrows are\nidentiﬁed and all the̸̸\n−→arrows are identiﬁed, so the resulting complex has 2\ntetrahedra, 4 triangles, 2 edges and 1 vertex. Its Euler characteristic is +1, and (it\nfollows that) a neighborhood of the ver",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 13)",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/sec-004-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "1. GEOMETRY AND THREE-MANIFOLDS\n1.6\nAnother view of the ﬁgure-eight knot\nThis knot is familiar from extension cords, as the most commonly occurring knot,\nafter the trefoil knot\nIn order to see this homeomorphism we can draw a more suggestive picture of the\nﬁgure-eight knot, arranged along the one-skeleton of a tetrahedron. The knot can be\nTetrahedron with ﬁgure-eight knot, viewed from above\nThurston — The Geometry and Topology of 3-Manifolds\n5",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 14)",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/sec-005-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "1. GEOMETRY AND THREE-MANIFOLDS\nspanned by a two-complex, with two edges, shown as arrows, and four two-cells, one\nfor each face of the tetrahedron, in a more-or-less obvious way:\n1.7\nThis pictures illustrates the typical way in which a two-cell is attached. Keeping in\nmind that the knot is not there, the cells are triangles with deleted vertices. The two\ncomplementary regions of the two-complex are the tetrahedra, with deleted vertices.\nWe will return to this example later. For now, it serves to illustrate the need for\na systematic way to compare and to recognize manifolds.\nNote. Suggestive p",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 15)",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-006-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "1. GEOMETRY AND THREE-MANIFOLDS\nFrom the picture, a cell-division of the complement is produced. In this case,\nhowever, the three-cells are not tetrahedra.\nThe boundary of a three-cell, ﬂattened out on the plane.\nThurston — The Geometry and Topology of 3-Manifolds\n7",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 16)",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/sec-007-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "William P. Thurston\nThe Geometry and Topology of Three-Manifolds\nElectronic version 1.1 - March 2002\nhttp://www.msri.org/publications/books/gt3m/\nThis is an electronic edition of the 1980 notes distributed by Princeton University.\nThe text was typed in TEX by Sheila Newbery, who also scanned the ﬁgures. Typos\nhave been corrected (and probably others introduced), but otherwise no attempt has\nbeen made to update the contents. Genevieve Walsh compiled the index.\nNumbers on the right margin correspond to the original edition’s page numbers.\nThurston’s Three-Dimensional Geometry and Topology, Vol.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 17)",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/sec-008-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "_(no text on this page)_",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 18)",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/sec-009-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "CHAPTER 2\nElliptic and hyperbolic geometry\nThere are three kinds of geometry which possess a notion of distance, and which\nlook the same from any viewpoint with your head turned in any orientation: these\nare elliptic geometry (or spherical geometry), Euclidean or parabolic geometry, and\nhyperbolic or Lobachevskiian geometry. The underlying spaces of these three geome-\ntries are naturally Riemannian manifolds of constant sectional curvature +1, 0, and\n−1, respectively.\nElliptic n-space is the n-sphere, with antipodal points identiﬁed. Topologically\nit is projective n-space, with geometry inheri",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 19)",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/sec-010-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\ndistressing to live in elliptic space, since you would always be confronted with an im-\nage of yourself, turned inside out, upside down and ﬁlling out the entire background\nof your ﬁeld of view. Euclidean space is familiar to all of us, since it very closely\napproximates the geometry of the space in which we live, up to moderate distances.\nHyperbolic space is the least familiar to most people. Certain surfaces of revolution\nin R3 have constant curvature −1 and so give an idea of the local picture of the\nhyperbolic plane.\n2.3\nThe simplest of these is the pseu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 20)",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/sec-011-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.2. THE SOUTHERN HEMISPHERE.\nthe extended sense, to include the limiting case of a line or plane.\nThis model\nis conformally correct, that is, hyperbolic angles agree with Euclidean angles, but\ndistances are greatly distorted. Hyperbolic arc length\n√\nds2 is given by the formula\n2.4\nds2 =\n\n1\n1 −r2\n2\ndx2,\nwhere\n√\ndx2 is Euclidean arc length and r is distance from the origin. Thus, the\nEuclidean image of a hyperbolic object, as it moves away from the origin, shrinks in\nsize roughly in proportion to the Euclidean distance from ∂Dn (when this distance\nis small).\nThe object never actually arrives at",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 21)",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/sec-012-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\nStereographic projection (Euclidean) from the north pole of ∂Dn+1 sends the\nPoincar´e disk Dn to the southern hemisphere of Dn+1.\nThus hyperbolic lines in the Poincar´e disk go to circles on Sn orthogonal to the\nequator Sn−1.\nThere is a more natural construction for this map, using only hyperbolic geometry.\nFor each point p in Hn ⊂Hn+1, consider the hyperbolic ray perpendicular to Hn at\np, and downward normal. This ray converges to a point on the sphere at inﬁnity,\n2.6\nwhich is the same as the Euclidean stereographic image of p.\n2.3. The upper half-space mod",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 22)",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/sec-013-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.4. THE PROJECTIVE MODEL.\nstereographic projection from the top of Sn (which is now on the equator) sends the\nsouthern hemisphere to the upper half-space xn > 0 in Rn+1.\n2.7\nA hyperbolic line, in the upper half-space, is a circle perpendicular to the bounding\nplane Rn−1 ⊂Rn. The hyperbolic metric is ds2 = (1/xn)2 dx2. Thus, the Euclidean\nimage of a hyperbolic object moving toward Rn−1 has size precisely proportional to\nthe Euclidean distance from Rn−1.\n2.4. The projective model.\nThis is obtained by Euclidean orthogonal projection of the southern hemisphere\nof Sn back to the disk Dn. Hyperboli",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 23)",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/sec-014-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\nas the interior of a disk in his visual sphere. As he moves farther up, this visual disk\nshrinks; as he moves down, it expands; but (unlike in Euclidean space), the visual\nradius of this disk is always strictly less than π/2. A line on H2 appears visually\nstraight.\nIt is possible to give an intrinsic meaning within hyperbolic geometry for the\npoints outside the sphere at inﬁnity in the projective model. For instance, in the\ntwo-dimensional projective model, any two lines meet somewhere. The conventional\nsense of meeting means to meet inside the sphere at inﬁ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 24)",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "../sections/sec-015-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.4. THE PROJECTIVE MODEL.\n2.8a\nEvenly spaced lines. The region inside the circle is a plane, with a base line and a family of\nits perpendiculars, spaced at a distance of .051 fundamental units, as measured along the base\nline shown in perspective in hyperbolic 3-space (or in the projective model). The lines have been\nextended to their imaginary meeting point beyond the horizon. U, the observer, is directly above\nthe X (which is .881 fundamental units away from the base line). To see the view from diﬀerent\nheights, use the following table (which assumes that the Euclidean diameter of the circl",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 25)",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/sec-016-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\nto L, the plane determined by U and K is perpendicular to Q, hence contains M;\nhence the visual line determined by K in the visual sphere of U passes through the\nvisual point determined by K. The converse is similar.\n2.10\nThis gives a one-to-one correspondence between the set of points x outside the\nsphere at inﬁnity, and (in general) the set of hyperplanes L in Hn. L corresponds\nto the common intersection point of all its perpendiculars.\nSimilarly, there is a\ncorrespondence between points in Hn and hyperplanes outside the sphere at inﬁnity:\na point p corres",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 26)",
+      "pageStart": 26,
+      "pageEnd": 26,
+      "target": "../sections/sec-017-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.6. TRIGONOMETRY.\n2.11\nThe metric dx2 restricted to this hyperboloid is positive deﬁnite, and it is not\nhard to check that it has constant curvature −1. Any plane through the origin is dx2-\northogonal to the hyperboloid, so it follows from elementary Riemannian geometry\nthat it meets the hyperboloid in a geodesic. The projective model for hyperbolic space\nis reconstructed by projection of the hyperboloid from the origin to a hyperplane in\nRn. Conversely, the quadratic form x2\n1 + · · · + x2\nn −x2\nn+1 can be reconstructed from\nthe projective model. To do this, note that there is a unique quadr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 27)",
+      "pageStart": 27,
+      "pageEnd": 27,
+      "target": "../sections/sec-018-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\nspace as one sheet of the “sphere” of radius i with respect to the quadratic form\nQ(X) = X2\n1 + · · · + X2\nn −X2\nn+1\nin Rn+1. The set Rn+1, equipped with this quadratic form and the associated inner\nproduct\nX · Y =\nn\nX\ni=1\nX1Y1 −Xn+1Yn+1,\nis called En,1. First we will describe the geodesics on level sets Sr = {X : Q(X) = r2}\nof Q. Suppose that Xt is such a geodesic, with speed\ns =\nq\nQ( ˙Xt).\nWe may diﬀerentiate the equations\nXt · Xt = r2,\n˙Xt · ˙Xt = s2,\nto obtain\nXt · ˙Xt = 0,\n˙Xt · ¨Xt = 0,\nand\nXt · ¨Xt = −˙Xt · ˙Xt = −s2.\nSince any geodesic must lie in a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 28)",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/sec-019-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.6. TRIGONOMETRY.\nWe will use the notation Y ⊥to denote this hyperplane, with the normal orientation\ndetermined by Y . (We have seen this correspondence before, in 2.4.)\n2.6.2.\nIf X and Y ∈Hn, then c(X, Y ) = cosh d (X, Y ),\nwhere d (X, Y ) denotes the hyperbolic distance between X and Y .\nTo prove this formula, join X to Y by a geodesic Xt of unit speed. From 2.6.1 we\n2.14\nhave\n¨Xt = Xt,\nXt · ˙X0 = 0,\nso we get c( ¨Xt, Xt) = c(Xt, Xt), c( ˙X0, X0) = 0, c(X, X0) = 1; thus c(X, Xt) = cosh t.\nWhen t = d (X, Y ), then Xt = Y , giving 2.6.2.\nIf X⊥and Y ⊥are distinct hyperplanes, then\n2.6.3.\nX⊥and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 29)",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/sec-020-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\n2.6.4.\nX⊥and Y ⊥have a common perpendicular ⇐⇒Q has type (1, 1) on ⟨X, Y ⟩\n⇐⇒c(X, Y )2 > 1\n=⇒c(X, Y ) = ± cosh\nd (X⊥, Y ⊥)\n\n.\nThe sign is positive if the normal orientations of the common perpendiculars coincide,\nand negative otherwise.\n2.16\nThe proof is similar to 2.6.2. We may assume X and Y have unit length. Since\n⟨X, Y ⟩intersects Hn as the common perpendicular to X⊥and Y ⊥, Q restricted to\n⟨X, Y ⟩has type (1, 1). Replace X by −X if necessary so that X and Y lie in the\nsame component of S1∩⟨X, Y ⟩. Join X to Y by a geodesic Xt of speed i. From 2.6.1,\n¨Xt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 30)",
+      "pageStart": 30,
+      "pageEnd": 30,
+      "target": "../sections/sec-021-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.6. TRIGONOMETRY.\nThere is one more case in which to interpret c(X, Y ):\n2.6.6.\nIf X is a point in Hn and Y ⊥a hyperplane, then\nc(X, Y ) = sinh\nd (X, Y ⊥)\n\ni\n,\nwhere d (X, Y ⊥) is the oriented distance.\n2.17\nThe proof is left to the untiring reader.\nWith our dictionary now complete, it is easy to derive hyperbolic trigonometric\nformulae from linear algebra. To solve triangles, note that the edges of a triangle\nwith vertices u, v and w in H2 are U ⊥, V ⊥and W ⊥, where U is a vector orthogonal\nto v and w, etc. To ﬁnd the angles of a triangle from the lengths, one can ﬁnd\nthree vectors u, v, and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 31)",
+      "pageStart": 31,
+      "pageEnd": 31,
+      "target": "../sections/sec-022-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\n{\n√\n−det Ci},\n−adj C = (−det C) · C−1 =\n\n\n−ǫ2ǫ3(1 −c2\n23)\n−ǫ12ǫ3(c13c23 −c12)\n−ǫ13ǫ2(c12c23 −c13)\n−ǫ12ǫ3(c13c23 −c12)\n−ǫ1ǫ3(1 −c2\n13)\n−ǫ23ǫ1(c12c13 −c23)\n−ǫ13ǫ2(c12c23 −c13)\n−ǫ23ǫ1(c12c13 −c23)\n−ǫ1ǫ2(1 −c2\n12)\n\n.\nIf v1, v2, v3 is the dual basis, and cij = c(vi, vj), we can compute\n2.6.7.\nc12 = ǫ ·\nc13c23 −c12\np\n1 −c2\n23\np\n1 −c2\n13\n,\nwhere it is easy to deduce the sign\nǫ =\n−ǫ12ǫ3\n√−ǫ2ǫ3\n√−ǫ1ǫ3\ndirectly. This specializes to give a number of formulas, in geometrically distinct cases.\nIn a real triangle,\n2.6.8.\ncosh C = cos α cos β + cos γ\nsin α sin β\n,\n2.19",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 32)",
+      "pageStart": 32,
+      "pageEnd": 32,
+      "target": "../sections/sec-023-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.6. TRIGONOMETRY.\n2.6.10.\ncosh C = cosh α cosh β + cosh γ\nsinh α sinh β\n.\n(See also 2.6.18.) Such hexagons are useful in the study of hyperbolic structures on\nsurfaces. Similar formulas can be obtained for pentagons with four right angles, or\nquadrilaterals with two adjacent right angles:\n2.20\nBy taking the limit of 2.6.8 as the vertex with angle γ tends to the circle at\ninﬁnity, we obtain useful formulas:\nThurston — The Geometry and Topology of 3-Manifolds\n23",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 33)",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/sec-024-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\nγ\nα\nβ\nC\n2.6.11.\ncosh C = cos α cos β + 1\nsin α sin β\n,\nand in particular\n2.6.12.\ncosh C =\n1\nsin α.\nThese formulas for a right triangle are worth mentioning separately, since they are\nparticularly simple.\n2.21\n24\nThurston — The Geometry and Topology of 3-Manifolds",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 34)",
+      "pageStart": 34,
+      "pageEnd": 34,
+      "target": "../sections/sec-025-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2.6. TRIGONOMETRY.\nFrom the formula for cos γ we obtain the hyperbolic Pythagorean theorem:\n2.6.13.\ncosh C = cosh A cosh B.\nAlso,\n2.6.14.\ncosh A = cos α\nsin β .\n(Note that (cos α)/(sin β) = 1 in a Euclidean right triangle.) By substituting\n(cosh C)\n(cosh A)\nfor cosh B in the formula 2.6.9 for cos α, one ﬁnds:\n2.6.15.\nIn a right triangle, sin α = sinh A\nsinh C .\nThis follows from the general law of sines,\n2.6.16.\nIn any triangle, sinh A\nsin α = sinh B\nsin β = sinh C\nsin γ .\n2.22\nSimilarly, in an all right pentagon,\nThurston — The Geometry and Topology of 3-Manifolds\n25",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 35)",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/sec-026-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "2. ELLIPTIC AND HYPERBOLIC GEOMETRY\none has\n2.6.17.\nsinh A sinh B = cosh D.\nIt follows that in any all right hexagon,\nthere is a law of sines:\n2.6.18.\nsinh A\nsinh α = sinh B\nsinh β = sinh C\nsinh γ .\n26\nThurston — The Geometry and Topology of 3-Manifolds",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 36)",
+      "pageStart": 36,
+      "pageEnd": 36,
+      "target": "../sections/sec-027-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "William P. Thurston\nThe Geometry and Topology of Three-Manifolds\nElectronic version 1.1 - March 2002\nhttp://www.msri.org/publications/books/gt3m/\nThis is an electronic edition of the 1980 notes distributed by Princeton University.\nThe text was typed in TEX by Sheila Newbery, who also scanned the ﬁgures. Typos\nhave been corrected (and probably others introduced), but otherwise no attempt has\nbeen made to update the contents. Genevieve Walsh compiled the index.\nNumbers on the right margin correspond to the original edition’s page numbers.\nThurston’s Three-Dimensional Geometry and Topology, Vol.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 37)",
+      "pageStart": 37,
+      "pageEnd": 37,
+      "target": "../sections/sec-028-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "CHAPTER 3\nGeometric structures on manifolds\nA manifold is a topological space which is locally modelled on Rn. The notion of\nwhat it means to be locally modelled on Rn can be made deﬁnite in many diﬀerent\nways, yielding many diﬀerent sorts of manifolds.\nIn general, to deﬁne a kind of\nmanifold, we need to deﬁne a set G of gluing maps which are to be permitted for\npiecing the manifold together out of chunks of Rn. Such a manifold is called a G-\nmanifold. G should satisfy some obvious properties which make it a pseudogroup of\nlocal homeomorphisms between open sets of Rn:\n(i) The restriction of an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 38)",
+      "pageStart": 38,
+      "pageEnd": 38,
+      "target": "../sections/sec-029-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\n3.3\nHere is another method, due to John Smillie, for constructing aﬃne structures\non T 2 from any quadrilateral Q in the plane. Identify the opposite edges of Q by\nthe orientation-preserving similarities which carry one to the other. Since similarities\npreserve angles, the sum of the angles about the vertex in the resulting complex is\n2π, so it has an aﬃne structure. We shall see later how such structures on T 2 are\nintimately connected with questions concerning Dehn surgery in three-manifolds.\nThe literature about aﬃne manifolds is interesting. Milnor show",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 39)",
+      "pageStart": 39,
+      "pageEnd": 39,
+      "target": "../sections/sec-030-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.1. A HYPERBOLIC STRUCTURE ON THE FIGURE-EIGHT KNOT COMPLEMENT.\nThis conjecture is a stronger version of the Poincar´e conjecture; we shall see the\nlogic shortly. All known three-manifolds with ﬁnite fundamental group certainly have\nelliptic structures.\n3.4\nAs a ﬁnal example (for the present), when G is the group of isometries of hyper-\nbolic space Hn, then a (G, Hn)-manifold is a hyperbolic manifold. For instance, any\nsurface of negative Euler characteristic has a hyperbolic structure. The surface of\ngenus two is an illustrative example.\nTopologically, this surface is obtained by identifying",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 40)",
+      "pageStart": 40,
+      "pageEnd": 40,
+      "target": "../sections/sec-031-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\nA regular octagon with angles π/4,\nwhose sides can be identiﬁed to give a surface of genus 2.\nA tetrahedron inscribed in the unit sphere, top view.\nAccording to Magnus, Hyperbolic Tesselations, this manifold was constructed by\nGieseking in 1912 (but without any relation to knots). R. Riley showed that the\nﬁgure-eight knot complement has a hyperbolic structure (which agrees with this one).\nThis manifold also coincides with one of the hyperbolic manifolds obtained by an\narithmetic construction, because the fundamental group of the complement of the\n30\nThursto",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 41)",
+      "pageStart": 41,
+      "pageEnd": 41,
+      "target": "../sections/sec-032-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.2. A HYPERBOLIC MANIFOLD WITH GEODESIC BOUNDARY.\nﬁgure-eight knot is isomorphic to a subgroup of index 12 in PSL2(Z[ω]), where ω is\na primitive cube root of unity.\n3.2. A hyperbolic manifold with geodesic boundary.\nHere is another manifold which is obtained from two tetrahedra. First glue the two\ntetrahedra along one face; then glue the remaining faces according to this diagram:\n3.8\nIn the diagram, one vertex has been removed so that the polyhedron can be\nﬂattened out in the plane. The resulting complex has only one edge and one vertex.\nThe manifold M obtained by removing a neighborhood of t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 42)",
+      "pageStart": 42,
+      "pageEnd": 42,
+      "target": "../sections/sec-033-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\n3.9\nTwo copies glued together give a hyperbolic structure for M, where the boundary\nof M (which comes from the triangular faces of the stunted simplices) is totally geo-\ndesic. A closed hyperbolic three-manifold can be obtained by doubling this example,\ni.e., taking two copies of M and gluing them together by the “identity” map on the\nboundary.\n3.3. The Whitehead link complement.\nThe Whitehead link may be spanned by a two-complex which cuts the complement\ninto an octahedron, with vertices deleted:\nThe one-cells are the three arrows, and the attaching maps f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 43)",
+      "pageStart": 43,
+      "pageEnd": 43,
+      "target": "../sections/sec-034-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.4. THE BORROMEAN RINGS COMPLEMENT.\nA hyperbolic structure may be obtained from a Euclidean regular octahedron in-\nscribed in the unit sphere. Interpreted as lying in the projective model for hyperbolic\nspace, this octahedron is an ideal octahedron with all dihedral angles 90◦.\n3.11\nGluing it in the indicated pattern, again using Euclidean isometries between the\nfaces (which happen to be hyperbolic isometries as well) gives a hyperbolic structure\nfor the complement of the Whitehead link.\n3.4. The Borromean rings complement.\nThis is spanned by a two-complex which cuts the complement into two i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 44)",
+      "pageStart": 44,
+      "pageEnd": 44,
+      "target": "../sections/sec-035-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\nHere is the corresponding gluing pattern of two octahedra. Faces are glued to\ntheir corresponding faces with 120◦rotations, alternating in directions like gears.\n3.12\n3.5. The developing map.\nLet X be any real analytic manifold, and G a group of real analytic diﬀeomor-\nphisms of X. Then an element of G is completely determined by its restriction to\nany open set of X.\nSuppose that M is any (G, X)-manifold. Let U1, U2, . . . be coordinate charts for\nM, with maps φi : Ui →X and transition functions γij satisfying\nγij ◦φi = φj.\nIn general the γij’s are local G-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 45)",
+      "pageStart": 45,
+      "pageEnd": 45,
+      "target": "../sections/sec-036-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.5. THE DEVELOPING MAP.\ncontinuation of φ1 along α is of the form γ ◦φi, where γ ∈G. Hence, φ1 can be\nanalytically continued along every path in M. It follows immediately that there is\na global analytic continuation of φ1 deﬁned on the universal cover of M. (Use the\ndeﬁnition of the universal cover as a quotient space of the paths in M.) This map,\nD : ˜\nM →X,\nis called the developing map. D is a local (G, X)-homeomorphism (i.e., it is an im-\nmersion inducing the (G, X)-structure on ˜\nM.) D is clearly unique up to composition\n3.13\nwith elements of G.\nAlthough G acts transitively on X in the ca",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 46)",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../sections/sec-037-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\nTherefore, this metric pieces together to give a Riemannian metric on any (G, X)-\nmanifold, which is invariant under any (G, X)- map.\nIf M is any closed (G, X)-manifold, then there is some ǫ > 0 such that the ǫ-ball\nin the Riemannian metric on M is always convex and contractible. If x is any point\nin X, then D−1(Bǫ/2(x)) must be a union of homeomorphic copies of Bǫ/2(x) in ˜\nM.\nD evenly covers X, so it is a covering projection, and M is complete.\n□\nFor example, any closed elliptic three-manifold has universal cover S3, so any\nsimply-connected elliptic manif",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 47)",
+      "pageStart": 47,
+      "pageEnd": 47,
+      "target": "../sections/sec-038-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.5. THE DEVELOPING MAP.\n3.15\nThe developing map of an aﬃne torus constructed from a quadrilateral (see p. 3.3).\nThe torus is plainly not complete. Exercise: construct other aﬃne toruses with the\nsame holonomy as this one. (Hint: walk once or twice around this page.)\nThurston — The Geometry and Topology of 3-Manifolds\n37",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 48)",
+      "pageStart": 48,
+      "pageEnd": 48,
+      "target": "../sections/sec-039-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\n(c) For every k > 0, all closed k-balls are compact.\n(d) There is a family {St}; t ∈R, of compact sets which exhaust M, such that\nSt+a contains a neighborhood of radius a about St.\nProof. Suppose that M is metrically complete. Then ˜\nM is also metrically com-\nplete. We will show that the developing map D :\n˜\nM →X is a covering map by\nproving that any path αt in X can be lifted to ˜\nM. In fact, let T ⊂[0, 1] be a maxi-\nmal connected set for which there is a lifting. Since D is a local homeomorphism, T\nis open, and because ˜\nM is metrically complete, T is clo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 49)",
+      "pageStart": 49,
+      "pageEnd": 49,
+      "target": "../sections/sec-040-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.8. HOROSPHERES.\nConcentric horocycles and orthogonal lines.\n3.19\nTranslation along a line through X permutes the horospheres centered at X.\nThus, all horospheres are congruent. The convex region bounded by a horosphere is\na horoball. For another view of a horosphere, consider the upper half-space model. In\nthis case, hyperbolic lines through the point at inﬁnity are Euclidean lines orthogonal\nto the plane bounding upper half-space. A horosphere about this point is a horizontal\nEuclidean plane. From this picture one easily sees that a horosphere in Hn is isometric\nto Euclidean space En−1. One",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 50)",
+      "pageStart": 50,
+      "pageEnd": 50,
+      "target": "../sections/sec-041-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\nFigure 1. Horocycles and lines in the upper half-plane\nbetween l1 and l2 measured along h1 to their distance measured along h2 is exp(d).\n3.9. Hyperbolic surfaces obtained from ideal triangles.\nConsider an oriented surface S obtained by gluing ideal triangles with all vertices\nat inﬁnity, in some pattern. Exercise: all such triangles are congruent. (Hint: you\ncan derive this from the fact that a ﬁnite triangle is determined by its angles—see\n2.6.8. Let the vertices pass to inﬁnity, one at a time.)\nLet K be the complex obtained by including the ideal vertice",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 51)",
+      "pageStart": 51,
+      "pageEnd": 51,
+      "target": "../sections/sec-042-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.9. HYPERBOLIC SURFACES OBTAINED FROM IDEAL TRIANGLES.\nThe surface S is complete if and only if all invariants d(v) are 0. Suppose, for\ninstance, that some invariant d(v) < 0. Continuing h further round v; the length\nof each successive circuit around v is reduced by a constant factor < 1, so the total\nlength of h after an inﬁnite number of circuits is bounded. A sequence of points\nevenly spaced along h is a non-convergent Cauchy sequence.\nIf all invariants d(v) = 0, on the other hand, one can remove horoball neighbor-\nhoods of each vertex in K to obtain a compact subsurface S0. Let St be the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 52)",
+      "pageStart": 52,
+      "pageEnd": 52,
+      "target": "../sections/sec-043-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3. GEOMETRIC STRUCTURES ON MANIFOLDS\none boundary component of length |d(v)| for each vertex v of K such that d(v)̸ = 0.\n¯S is obtained by adjoining one limit point for each horocycle which “spirals toward” a\nvertex v in K. The most convincing way to understand ¯S is by studying the picture:\n3.10. Hyperbolic manifolds obtained by gluing ideal polyhedra.\nConsider now the more general case of a hyperbolic manifold M obtained by\ngluing together the faces of polyhedra in Hn with some vertices at inﬁnity. Let K\n3.23\nbe the complex obtained by including the ideal vertices. The link of an ideal verte",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 53)",
+      "pageStart": 53,
+      "pageEnd": 53,
+      "target": "../sections/sec-044-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "3.10. HYPERBOLIC MANIFOLDS OBTAINED BY GLUING IDEAL POLYHEDRA.\nis automatically complete (by 3.6), and it is also modelled on\n(˜C∗, ^\nC −0),\nor, by taking logs, on (C, C). Here the ﬁrst C is an additive group and the second\nC is a space.\nConversely, by taking exp, any (C, C) structure gives a similarity\nstructure. (C, C) structures on closed oriented manifolds are easy to describe, being\ndetermined by their holonomy, which is generated by an arbitrary pair (z1, z2) of\n3.24\ncomplex numbers which are linearly independent over R.\nWe shall return later to study the spaces ¯\nM in the three-dimensio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 54)",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../sections/sec-045-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "William P. Thurston\nThe Geometry and Topology of Three-Manifolds\nElectronic version 1.1 - March 2002\nhttp://www.msri.org/publications/books/gt3m/\nThis is an electronic edition of the 1980 notes distributed by Princeton University.\nThe text was typed in TEX by Sheila Newbery, who also scanned the ﬁgures. Typos\nhave been corrected (and probably others introduced), but otherwise no attempt has\nbeen made to update the contents. Genevieve Walsh compiled the index.\nNumbers on the right margin correspond to the original edition’s page numbers.\nThurston’s Three-Dimensional Geometry and Topology, Vol.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 55)",
+      "pageStart": 55,
+      "pageEnd": 55,
+      "target": "../sections/sec-046-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "_(no text on this page)_",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 56)",
+      "pageStart": 56,
+      "pageEnd": 56,
+      "target": "../sections/sec-047-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "CHAPTER 4\nHyperbolic Dehn surgery\nA hyperbolic structure for the complement of the ﬁgure-eight knot was con-\nstructed in 3.1. This structure was in fact chosen to be complete. The reader may\nwish to verify this by constructing a horospherical realization of the torus which is\nthe link of the ideal vertex. Similarly, the hyperbolic structure for the Whitehead\nlink complement and the Borromean rings complement constructed in 3.3 and 3.4 are\ncomplete.\nThere is actually a good deal of freedom in the construction of hyperbolic struc-\ntures for such manifolds, although most of the resulting structur",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 57)",
+      "pageStart": 57,
+      "pageEnd": 57,
+      "target": "../sections/sec-048-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nIt follows that T is determined by the three dihedral angles α, β and γ of edges\nincident to the ideal vertex v, and that α + β + γ = π.\nUsing similar relations\namong angles coming from the other three vertices, we can determine the other three\ndihedral angles:\n4.3\nThus, dihedral angles of opposite edges are equal, and the oriented similarity\nclass of L(v) does not depend on the choice of a vertex v! A geometric explanation of\nthis phenomenon can be given as follows. Any two non-intersecting and non-parallel\nlines in H3 admit a unique common perpendicular. Construct",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 58)",
+      "pageStart": 58,
+      "pageEnd": 58,
+      "target": "../sections/sec-049-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.1. IDEAL TETRAHEDRA IN H3.\n4.4\nIn order to parametrize Euclidean triangles up to similarity, it is convenient to\nregard E2 as C. To each vertex v of a triangle ∆(t, u, v) we associate the ratio\n(t −v)\n(u −v) = z(v)\nof the sides adjacent to v. The vertices must be labelled in a clockwise order, so that\nThurston — The Geometry and Topology of 3-Manifolds\n47",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 59)",
+      "pageStart": 59,
+      "pageEnd": 59,
+      "target": "../sections/sec-050-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nIm\nz(v)\n\n> 0. Alternatively, arrange the triangle by a similarity so that v is at 0\nand u at 1; then t is at z(v). The other two vertices have invariants\n4.1.1.\nz(t)\n= z(v)−1\nz(v)\nz(u)\n=\n1\n1−z(v).\nDenoting the three invariants z1, z2, z3 in clockwise order, with any starting point, we\nhave the identities\n4.5\n4.1.2.\nz1 z2 z3 = −1\n1 −z1 + z1z2 = 0\nWe can now translate this to a parametrization of ideal tetrahedra. Each edge\ne is labelled with a complex number z(e), opposite edges have the same label, and\nthe three distinct invariants satisfy 4.1.2 (provided the orderin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 60)",
+      "pageStart": 60,
+      "pageEnd": 60,
+      "target": "../sections/sec-051-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.2. GLUING CONSISTENCY CONDITIONS.\nThe condition for the hyperbolic structure on (M −(1 −skeleton)) to give a\nhyperbolic structure on M itself is that its developing map, in a neighborhood of each\nedge, should come from a local homeomorphism of M itself. In particular, the sum\nof the dihedral angles of the edges e1, . . . , ek must be 2π. Even when this condition\nis satisﬁed, though, the holonomy going around an edge of M might be a non-trivial\ntranslation along the edge. To pin down the precise condition, note that for each ideal\nvertex v, the hyperbolic structure on M −(1 −skeleton) gives a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-052",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 61)",
+      "pageStart": 61,
+      "pageEnd": 61,
+      "target": "../sections/sec-052-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nare ruled out. In other words, the auxiliary condition\n4.2.2.\narg z1 + · · · + arg zk = 2π\nmust also be satisﬁed, where 0 < arg zi ≤π.\n4.3. Hyperbolic structure on the ﬁgure-eight knot complement.\nConsider two hyperbolic tetrahedra to be identiﬁed to give the ﬁgure eight knot\ncomplement:\n50\nThurston — The Geometry and Topology of 3-Manifolds",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-053",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 62)",
+      "pageStart": 62,
+      "pageEnd": 62,
+      "target": "../sections/sec-053-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.3. HYPERBOLIC STRUCTURE ON THE FIGURE-EIGHT KNOT COMPLEMENT.\n4.9\nWe read oﬀthe gluing consistency conditions for the two edges:\n(̸−→)z2\n1z2w2\n1w2 = 1\n(̸̸ −→)z2\n3z2w2\n3w2 = 1.\nFrom 4.1.2, note that the product of these two equations,\n(z1z2z3)2(w1w2w3)2 = 1\nis automatically satisﬁed. Writing z = z1, and w = w1, and substituting the expres-\nsions from 4.1.1 into (̸−→), we obtain the equivalent gluing condition,\n4.3.1.\nz(z −1) w(w −1) = 1.\nThurston — The Geometry and Topology of 3-Manifolds\n51",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-054",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 63)",
+      "pageStart": 63,
+      "pageEnd": 63,
+      "target": "../sections/sec-054-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nWe may solve for z in terms of w by using the quadratic formula.\n4.3.2.\nz = 1 ±\np\n1 + 4/w(w −1)\n2\nWe are searching only for geometric solutions\nIm(z) > 0\nIm(w) > 0\nso that the two tetrahedra are non-degenerate and positively oriented.\nFor each\nvalue of w, there is at most one solution for z with Im(z) > 0. Such a solution exists\nprovided that the discriminant 1 + 4/w(w −1) is not positive real. Solutions are\ntherefore parametrized by w in this region of C:\n4.10\nNote that the original solution given in 3.1 corresponds to w = z =\n3√−1 = 1\n2 +\n√\n3\n2 i.\nThe link L of the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-055",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 64)",
+      "pageStart": 64,
+      "pageEnd": 64,
+      "target": "../sections/sec-055-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.3. HYPERBOLIC STRUCTURE ON THE FIGURE-EIGHT KNOT COMPLEMENT.\nNow let us compute the derivative of the holonomy of the similarity structure on\nL. To do this, regard directed edges of the triangulation as vectors. The ratio of any\ntwo vectors in the same triangle is known in terms of z or w. Multiplying appropriate\nratios, we obtain the derivative of the holonomy:\nThurston — The Geometry and Topology of 3-Manifolds\n53",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-056",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 65)",
+      "pageStart": 65,
+      "pageEnd": 65,
+      "target": "../sections/sec-056-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\n4.12\nH′(x)\n=\nz2\n1(w2w3)2 = ( z\nw)2\nH′(y)\n=\nw1\nz3 = w(1 −z).\nObserve that if M is to be complete, then H′(x) = H′(y) = 1, so z = w. From\n4.3.1, (z(z −1))2 = 1. Since z(z −1) < 0, this means z(z −1) = −1, so that the only\npossibility is the original solution w = z =\n3√−1.\n4.4. The completion of hyperbolic three-manifolds obtained from ideal\npolyhedra.\nLet M be any hyperbolic manifold obtained by gluing polyhedra with some ver-\ntices at inﬁnity, and let K be the complex obtained by including the ideal vertices.\nThe completion ¯\nM is obtained by completing a deleted neig",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-057",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 66)",
+      "pageStart": 66,
+      "pageEnd": 66,
+      "target": "../sections/sec-057-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.4. COMPLETION OF HYPERBOLIC THREE-MANIFOLDS\nThe completion of I is clearly the solid cone, obtained by adjoining the z-axis to\nI. It follows easily that the completion of\n]\nN(v) = ˜I\nis also obtained by adjoining a single copy of the z-axis.\nThe projection\np : ]\nN(v) →N(v)\nextends to a surjective map ¯p between the completions. [¯p exists because p does not\nincrease distances. ¯p is surjective because a Cauchy sequence can be replaced by a\nCauchy path, which lifts to\n˜\nN(v).] Every orbit of the holonomy action of π1\nN(v)\n\non the z-axis is identiﬁed to a single point. This action is given by",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-058",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 67)",
+      "pageStart": 67,
+      "pageEnd": 67,
+      "target": "../sections/sec-058-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nis topologically a manifold which is the quotient space\n¯\n˜(v)N/H, and it is obtained\nby adjoining a circle to N(v). Let α1 ∈π1(L(v)) be a generator for the kernel of\nα 7→|H′(α)| and let 1 < |H′(α2)| generate the image, so that α1 and α2 generate\nπ1(L(v)) = Z ⊕Z. Then the added circle in\nN(v)\nhas length log |H′(α2)|. A cross-section of ¯N(v) perpendicular to the added circle\nis a cone Cθ, obtained by taking a two-dimensional hyperbolic sector Sθ of angle θ,\n[0 < θ < ∞] and identifying the two bounding rays:\n4.15\nIt is easy to make sense of this even when θ > 2π. The",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-059",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 68)",
+      "pageStart": 68,
+      "pageEnd": 68,
+      "target": "../sections/sec-059-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.5. THE GENERALIZED DEHN SURGERY INVARIANT.\na longitude (it is homologous to zero in the complement of this solid torus in S3). In\nthis case we will call the generators mi and li.\nWe will use the notation M(α1,β1),...,(αk,βk) to denote the manifold obtained by\ngluing solid tori to M so that a meridian in the i-th solid torus goes to αi, ai + βibi.\nIf an ordered pair (αi, βi) is replaced by the symbol ∞, this means that nothing is\nglued in near the i-th torus. Thus, M = M∞,...,∞.\nThese notions can be reﬁned and extended in the case M has a hyperbolic struc-\n4.16\nture whose completion ¯\nM is of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-060",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 69)",
+      "pageStart": 69,
+      "pageEnd": 69,
+      "target": "../sections/sec-060-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\n4.6. Dehn surgery on the ﬁgure-eight knot.\nFor each value of w in the region R of C shown on p. 4.10, the associated hyperbolic\nstructure on S3−K, where K is the ﬁgure-eight knot, has some Dehn surgery invariant\nd(w) = ±(µ(w), λ(w)). The function d is a continuous map from R to the one-point\ncompactiﬁcation R2/ ± 1 of R2 with vectors v identiﬁed to −v.\nEvery primitive\nelement (p, q) of Z ⊕Z which lies in the image d(R) describes a closed manifold\n(S3 −K)(p,q) which possesses a hyperbolic structure.\nActually, the map d can be lifted to a map ˜d : R →ˆR2, by using the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-061",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 70)",
+      "pageStart": 70,
+      "pageEnd": 70,
+      "target": "../sections/sec-061-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.6. DEHN SURGERY ON THE FIGURE-EIGHT KNOT.\nFrom p. 4.12, we have\n4.6.1.\nH(m)\n=\nw(1 −z)\nH(l)\n=\nz2(1 −z)2\nThe behavior of the map ˜d near the boundary of R is not hard to determine.\nFor instance, when w is near the ray Im(w) = 0, Re(w) > 1, then z is near the ray\nIm(z) = 0, Re(z) < 0. The arguments of ˜H(m) and ˜H(l) are easily computed by\nanalytic continuation from the complete case w = z =\n3√−1 (when the arguments\nare 0) to be\narg ˜H(m) = 0\narg ˜H(l) ≈±2π.\nConsequently, (µ, λ) is near the line λ = +1. As w →1 we see from the equation\nz(1 −z) w(1 −w) = 1\nthat\n|z|2 · |w| →1\nso (µ, λ) must appro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-062",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 71)",
+      "pageStart": 71,
+      "pageEnd": 71,
+      "target": "../sections/sec-062-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\n(and z to 1 −z). From 4.6.1 we conclude that if ˜d(w) = (µ, λ), then ˜d(σw) = (µ, −λ).\nWith this information, we know the boundary behavior of ˜d except when w or τw is\nnear the ray r described by\nRe(w) = 1\n2,\nIm(w) ≥\n√\n15\n2 i.\nThe image of the two sides of this ray is not so neatly described, but it does not\nrepresent a true boundary for the family of hyperbolic structures on S3 −K, as w\ncrosses r from right to left, for instance, z crosses the real line in the interval (0, 1\n2).\nFor a while, a hyperbolic structure can be constructed from the positively oriented\nsim",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-063",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 72)",
+      "pageStart": 72,
+      "pageEnd": 72,
+      "target": "../sections/sec-063-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.8. DEGENERATION OF HYPERBOLIC STRUCTURES.\nSince the image of ˜d in ˆR2 does not contain the origin, and since ˜d sends a curve\nwinding once around the boundary of R to the curve abcd in ˆR2, it follows that the\nimage of ˜d(R) contains the exterior of this curve.\n4.22\nIn particular\nTheorem 4.7. Every manifold obtained by Dehn surgery along the ﬁgure-eight\nknot K has a hyperbolic structure, except the six manifolds:\n(S3 −K)(µ,λ) = (S3 −K)(±µ,±λ)\nwhere (µ, λ) is (1, 0), (0, 1), (1, 1), (2, 1), (3, 1) or (4, 1).\nThe equation\n(S3 −K)(α,β) = (S3 −K(−α,β)\nfollows from the existence of an orientatio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-064",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 73)",
+      "pageStart": 73,
+      "pageEnd": 73,
+      "target": "../sections/sec-064-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nFor any pseudogroup H of local homeomorphisms of some k-manifold N k, the\nnotion of a codimension-k foliation can be reﬁned:\nDefinition 4.8.2. An H-foliation of a manifold M n is a G-structure for M n,\nwhere G is the pseudogroup of local homeomorphisms of Rn−k × N k which have the\nlocal form\nφ(x, y) = (f(x, y), g(y))\nwith g ∈H. If H is the pseudogroup of local isometries of hyperbolic k-space, then\nan H-foliation shall, naturally, be called a codimension-k hyperbolic foliation. A\nhyperbolic foliation determines a hyperbolic structure for each k-manifold transverse\nto",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-065",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 74)",
+      "pageStart": 74,
+      "pageEnd": 74,
+      "target": "../sections/sec-065-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.8. DEGENERATION OF HYPERBOLIC STRUCTURES.\n4.25\nA and B glue together (in a unique way, given the combinatorial pattern) to\nyield a hyperbolic foliation on S3 −K. You should satisfy yourself that the gluing\nconsistency conditions for the hyperbolic foliation near an edge result as the limiting\ncase of the gluing conditions for the family of squashing hyperbolic structures.\nThe notation of the developing map extends in a straightforward way to the case\nof an H-foliation on a manifold M, when H is the set of restrictions of a group J of\nreal analytic diﬀeomorphisms of N k; it is a map\nD : ˜\nM n",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-066",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 75)",
+      "pageStart": 75,
+      "pageEnd": 75,
+      "target": "../sections/sec-066-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nProof. Choose a plane ﬁeld τ k transverse to F (so that τ is a complementary\nsubspace to the tangent space to the leaves of F, called TF, at each point). Let h\nbe an invariant Riemannian metric on N k and let g be any Riemannian metric on\nM. Note that there is an upper bound K for the diﬀerence between the g-length of\na nonzero vector in τ and the k-length of its local projection to N k.\nDeﬁne a horizontal path in ˜\nM to be any path whose tangent vector always lies\nin τ.\nLet α : [0, 1] →N be any diﬀerentiable path, and let ˜α0 be any point in\nthe preimage D−1(α0). Co",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-067",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 76)",
+      "pageStart": 76,
+      "pageEnd": 76,
+      "target": "../sections/sec-067-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.8. DEGENERATION OF HYPERBOLIC STRUCTURES.\nA meridian disk of the solid torus wraps q times around its image disk. Here p = 1\nand q = 2.\n(a) The holonomy group H(π1M) is a discrete group of isometries of H2, and\nthe developing map goes down to a Seifert ﬁbration\nD/π1M : M →H2/H(π1M),\nor\n(b) The holonomy group is not discrete, and M ﬁbers over the circle with ﬁber\na torus.\nThe structure of F and M in case (b) will develop in the course of the proof.\n4.29\nProof. (a) If H(π1M) is discrete, then H2/H(π1M) is a surface. Since M is\ncompact the ﬁbers of the ﬁbration D : ˜\nM 3 →H2 are mapped to circl",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-068",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 77)",
+      "pageStart": 77,
+      "pageEnd": 77,
+      "target": "../sections/sec-068-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nwhere d( , ) denotes the hyperbolic distance in H2. In this case, take the geodesic\nin H2 from D(g1(y)) to D(g2(y)) and look at its horizontal lift at g2(y). Suppose\nits other endpoint e where g1(y). Then the length of the lifted path would be equal\nto the length of the geodesic in H2, which is less than I. Since g1g−1\n2\ntakes g2(y) to\ng1(y), the path represents a nontrivial element of π1M and we have a contradiction.\nNow if we choose a trivialization of H2 × R, we can decide whether or not g1(x) is\ngreater than e. If it is greater than e we say that g1 is greater th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-069",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 78)",
+      "pageStart": 78,
+      "pageEnd": 78,
+      "target": "../sections/sec-069-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.8. DEGENERATION OF HYPERBOLIC STRUCTURES.\nThere are only ﬁnitely many translates of y in this region.\nby the lifts of B (using the horizontal lifts of the geodesics through x) through y and\nα(y). Since this is a compact set there are only a ﬁnite number of images of y under\nπ1M contained in it. Hence there is one β(y) whose R coordinate is the closest to\nthat of y itself. β is clearly our minimal element.\n4.32\nNow consider α > β > 1, α ∈Gǫ. By invariance under left and right multiplica-\ntion, α2 > βα > α and α > α−1βα > 1. Suppose α−1βα < β. Then β > α−1βα > 1\nso that 1 > α−1βαβ−1 > β−1. Sim",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-070",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 79)",
+      "pageStart": 79,
+      "pageEnd": 79,
+      "target": "../sections/sec-070-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nProof. This follows easily from linear algebra, but we give a geometric proof.\nPick an interior point x ∈H2 and connect x to gx by a geodesic l0.\nDraw the\ngeodesics l1, l2 at gx and g2x which bisect the angle made by l0 and gl0, gl0 and g2l0\nrespectively. There are three cases:\n4.33\n(i) l1 and l2 intersect in an interior point y\n(ii) There is a geodesic l3 perpendicular to l1, l2\n(iii) l1, l2 are parallel, i.e., they intersect at a point at inﬁnity x3.\nIn case (i) the length of the arc gx, y equals that of g2x, y since ∆(gx, g2x, y) is\nan isoceles triangle. It follow",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-071",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 80)",
+      "pageStart": 80,
+      "pageEnd": 80,
+      "target": "../sections/sec-071-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.8. DEGENERATION OF HYPERBOLIC STRUCTURES.\nﬁxed point x0, then the centralizer of g consists of elliptic elements with ﬁxed point\nx0). It follows that the centralizer of β in π1(M) is abelian; let us call this group N.\nAlthough Gǫ(x) depends on the point x, for any point x′ ∈H2, if we choose ǫ′\nsmall enough, then Gǫ′(x′) ⊂Gǫ(x). In particular if x = H(g)x, g ∈π1M, then\nall elements of Gǫ′(x′) commute with β. It follows that N is a normal subgroup of\nπ1(M).\nConsider now the possibility that β is elliptic with ﬁxed point x0 and n ∈N\nﬁxes x0 we see that all of π1M must ﬁx x0. But the function fx",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-072",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 81)",
+      "pageStart": 81,
+      "pageEnd": 81,
+      "target": "../sections/sec-072-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nthe leaves of a codimension one foliation F of M. The leaves of the corresponding\nfoliation ˜F on ˜\nM are the preimages under D of the horocycles centered at x0. The\ngroup of periods for ω must be discrete, for otherwise there would be a translate of\nthe horocycle about x0 through x close to x, hence an element of Gǫ which does not\ncommute with β. Let p0 be the smallest period. Then integration of ω deﬁnes a\nmap from M to S1 = R/⟨p0⟩, which is a ﬁbration, with ﬁbers the leaves of F. The\nfundamental group of each ﬁber is contained in N, which is abelian, so the ﬁbers",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-073",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 82)",
+      "pageStart": 82,
+      "pageEnd": 82,
+      "target": "../sections/sec-073-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.10. INCOMPRESSIBLE SURFACES IN THE FIGURE-EIGHT KNOT COMPLEMENT.\nSince they are rational homology spheres, they must be Seifert ﬁber spaces. A Seifert\nﬁber space cannot be hyperbolic, since (after passing to a cover which orients the\nﬁbers) a general ﬁber is in the center of its fundamental group. On the other hand,\nthe centralizer of an element in the fundamental group of a hyperbolic manifold is\nabelian.\n4.38\n4.10. Incompressible surfaces in the ﬁgure-eight knot complement.\nLet M 3 be a manifold and S ⊂M 3 a surface with ∂S ⊂∂M. Assume that\nS̸ = S2, IP 2, or a disk D2 which can be pushed i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-074",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 83)",
+      "pageStart": 83,
+      "pageEnd": 83,
+      "target": "../sections/sec-074-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nNote. If M is a compact oriented irreducible manifold̸ = D3, and either ∂M̸ = ∅\nor H1(M)̸ = 0, then M is suﬃciently large.\nIn fact, ∂M̸ = 0 ⇒H1(M)̸ = 0.\nThink of a non-trivial cohomology class α as dual to an embedded surface; an easy\nargument using the loop theorem shows that the simplest such surface dual to α is\nincompressible and ∂-incompressible.\nThe concept of an incompressible surface was introduced by W. Haken (Inter-\nnational Congress of Mathematicians, 1954), (Acta. Math. 105 (1961), Math A. 76\n(1961), Math Z 80 (1962)). If one splits a Haken-manifold along",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-075",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 84)",
+      "pageStart": 84,
+      "pageEnd": 84,
+      "target": "../sections/sec-075-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.10. INCOMPRESSIBLE SURFACES IN THE FIGURE-EIGHT KNOT COMPLEMENT.\nthe disks by a twist for each crossing at K to get a surface S2 with\nboundary the longitude (0, ±1). S2 is oriented and has Euler characteristic\n= −1, so it is T 2-disk.\n• S3 = (Klein bottle-disk) is the unoriented surface pictured.\n• S4 = ∂(tubular neighborhood of S3) = T 2 −2 disks.\n∂S4 = (±4, 1),\n(depending on the choice of orientation for the meridian).\n• S5 = (Klein bottle-disk) is symmetric with S3.\n• S6 = ∂(tubular neighborhood of S5 ) = T 2 −2 disks. ∂S6 = (±4, 1).\nIt remains to show that\nTheorem 4.11. Every incompressi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-076",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 85)",
+      "pageStart": 85,
+      "pageEnd": 85,
+      "target": "../sections/sec-076-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nof M. If it does intersect α we may assume each component of intersection with the\nsolid torus D2 × S1 is of the form D2 × x. If S ∩M is not incompressible, we may\ndivide S into two pieces, using a disk in S ∩M, each of which has fewer intersections\nwith α. If S does not bound a ball, one of the pieces does not bound. If S ∩M is\n∂-incompressible, we can make an isotopy of S to reduce the number of intersections\nwith α by 2. Eventually we simplify S so that if it does not bound a ball, S ∩M\n4.43\nis incompressible and ∂-incompressible. Since none of the surfaces S1, .",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-077",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 86)",
+      "pageStart": 86,
+      "pageEnd": 86,
+      "target": "../sections/sec-077-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.10. INCOMPRESSIBLE SURFACES IN THE FIGURE-EIGHT KNOT COMPLEMENT.\nThis “product” structure carries over to the union of the two tetrahedra. The\nboundary torus has the triangulation (p. 4.11)\n4.45\nT 2 × {1} has the dual subdivision, which gives T 2 as a union of four hexagons.\nThe diligent reader can use the gluing patters of the tetrahedra to check that the\nidentiﬁcations on T 2 × {1} are\nThurston — The Geometry and Topology of 3-Manifolds\n75",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-078",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 87)",
+      "pageStart": 87,
+      "pageEnd": 87,
+      "target": "../sections/sec-078-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nwhere we identify the hexagons by ﬂipping through the dotted lines.\nThe complex N = T 2 × {1}/identiﬁcations is a spine for N. It has a cell subdivi-\nsion with two vertices, four edges, and two hexagons. N is embedded in M, and its\ncomplement is T 2 × [0, 1).\nIf S is a connected, incompressible surface in M, the idea is to simplify it with\nrespect to the spine N (this approach is similar in spirit to Haken’s). First isotope S\n4.46\nso it is transverse to each cell of N. Next isotope S so that it doesn’t intersect any\nhexagon in a simple closed curve. Do this as follow",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-079",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 88)",
+      "pageStart": 88,
+      "pageEnd": 88,
+      "target": "../sections/sec-079-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.10. INCOMPRESSIBLE SURFACES IN THE FIGURE-EIGHT KNOT COMPLEMENT.\nand push S so that the corner connections are all contained in B, and so that S\nis transverse to ∂B. S intersects ∂B in a system of loops, and each component of\nintersection of S with B contains at least one corner connection, so it intersects N(1)\nat least twice. If any component of S ∩B is not a disk, there is some “innermost”\nsuch component Si; then all of its boundary components bound disks in B, hence in\nS. Since S is not a sphere, one of these disks in S contains Si. Replace it by a disk in\nB. This can be done without inc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-080",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 89)",
+      "pageStart": 89,
+      "pageEnd": 89,
+      "target": "../sections/sec-080-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\n4.49\nThis implies that II = I + III + II + I + IV, which is impossible since all four numbers\nare positive in this case. A similar argument also rules out the possibilities c-d, d-e,\na-f, b-f, and c-e in hexagon, and h-i, i-j, k-l, g-l, g-k and h-j in hexagon B.\nThe possibility a-c cannot occur since they are adjacent corners. For the same\nreason we can rule out a-e, b-d, d-f, g-i, i-k, h-l, and j-l.\nSince each hexagon has at least two corner connections, at each vertex we must\nhave connections at two opposite corners. This means that knowing any one corner\nconnectio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-081",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 90)",
+      "pageStart": 90,
+      "pageEnd": 90,
+      "target": "../sections/sec-081-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.10. INCOMPRESSIBLE SURFACES IN THE FIGURE-EIGHT KNOT COMPLEMENT.\nFirst consider the subcase I = 0 and none of II, III, and IV are zero. If hexagon\nB had only one corner connection, at h, then we would have III + IV = II + IV + III,\ncontradicting II > 0. By the same reasoning for all the other corners, we ﬁnd that\nhexagon B needs at least two corner connections. At most one corner connection can\noccur in a neighborhood of each vertex in N, since no corner connection can involve\n4.51\nthe edge I. Thus, hexagon B must have exactly two corner connections, and hexagon\nA has no corner connections.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-082",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 91)",
+      "pageStart": 91,
+      "pageEnd": 91,
+      "target": "../sections/sec-082-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\n4.52\nimplying III = IV. The picture in hexagon B is\nwith y the number of corner connections at corner l and x = IV −y. The three\nsubcases to check are x and y both nonzero, x = 0, and y = 0.\nIf both x and y are nonzero, there is a loop in S around\nedges I and II. The loop bounds a disk in S, and pushing the disk across the\nhexagons reduces the number of intersections by at least two, contradicting minimal-\nity. So x and y cannot both be nonzero.\nIf I = II = 0 and x = 0, then S ∩N(N) is y parallel copies of a punctured torus.\n4.53\n80\nThurston — The Geometry and Topolo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-083",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 92)",
+      "pageStart": 92,
+      "pageEnd": 92,
+      "target": "../sections/sec-083-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.10. INCOMPRESSIBLE SURFACES IN THE FIGURE-EIGHT KNOT COMPLEMENT.\nIf I = II = 0 and y = 0, then S ∩N(N) consists of ⌊x/2⌋copies of a twice\npunctured torus, together with one copy of a Klein bottle if x is odd.\nNow consider the subcase I = III = 0. If S intersects the spine N, then II̸ = 0\n4.54\nbecause of hexagon A and IV̸ = 0 because of hexagon B. But this means that there\nis a loop around edges I and III, and S can be simpliﬁed further, contradicting\nminimality.\nThurston — The Geometry and Topology of 3-Manifolds\n81",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-084",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 93)",
+      "pageStart": 93,
+      "pageEnd": 93,
+      "target": "../sections/sec-084-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4. HYPERBOLIC DEHN SURGERY\nThe subcase I = IV = 0 also cannot occur because of the minimality of the\nnumber of intersections of S and N(1). Here is the picture.\nBy symmetric reasoning, we ﬁnd that only one more case can occur, that III =\nIV = 0, with I = II. The pictures are symmetric with preceding ones:\n4.55\n82\nThurston — The Geometry and Topology of 3-Manifolds",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-085",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 94)",
+      "pageStart": 94,
+      "pageEnd": 94,
+      "target": "../sections/sec-085-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "4.10. INCOMPRESSIBLE SURFACES IN THE FIGURE-EIGHT KNOT COMPLEMENT.\nTo ﬁnish the proof of the theorem, it remains to understand the behavior of S\nin M −N(N) = T 2 × [0, .99]. Clearly, S ∩(T 2 × [0, .99]) must be incompressible.\n(Otherwise, for instance, the number of intersections of S with N(1) could be reduced.)\nIt is not hard to deduce that either S is parallel to the boundary, or else a union\nof annuli. If one does not wish to assume S is two-sided, this may be accomplished\nby studying the intersection of S ∩(T 2 × [0, .99]) with a non-separating annulus.\n4.56\nIf any annulus of S ∩(T 2 × [0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-086",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 95)",
+      "pageStart": 95,
+      "pageEnd": 95,
+      "target": "../sections/sec-086-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "William P. Thurston\nThe Geometry and Topology of Three-Manifolds\nElectronic version 1.1 - March 2002\nhttp://www.msri.org/publications/books/gt3m/\nThis is an electronic edition of the 1980 notes distributed by Princeton University.\nThe text was typed in TEX by Sheila Newbery, who also scanned the ﬁgures. Typos\nhave been corrected (and probably others introduced), but otherwise no attempt has\nbeen made to update the contents. Genevieve Walsh compiled the index.\nNumbers on the right margin correspond to the original edition’s page numbers.\nThurston’s Three-Dimensional Geometry and Topology, Vol.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-087",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 96)",
+      "pageStart": 96,
+      "pageEnd": 96,
+      "target": "../sections/sec-087-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "_(no text on this page)_",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-088",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 97)",
+      "pageStart": 97,
+      "pageEnd": 97,
+      "target": "../sections/sec-088-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "CHAPTER 5\nFlexibility and rigidity of geometric structures\nIn this chapter we will consider deformations of hyperbolic structures and of\ngeometric structures in general. By a geometric structure on M, we mean, as usual,\na local modelling of M on a space X acted on by a Lie group G. Suppose M is\ncompact, possibly with boundary.\nIn the case where the boundary is non-empty\nwe do not make special restrictions on the boundary behavior. If M is modelled\non (X, G) then the developing map ˜\nM\nD\n−→X deﬁnes the holonomy representation\nH : π1M −→G. In general, H does not determine the structure on M. For",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-089",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 98)",
+      "pageStart": 98,
+      "pageEnd": 98,
+      "target": "../sections/sec-089-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "5. FLEXIBILITY AND RIGIDITY OF GEOMETRIC STRUCTURES\nProof. Any manifold M can be represented as the image of a disk D with\nreasonably nice overlapping near ∂D.\nAny structure on M is obtained from the\nstructure induced on D, by gluing via the holonomy of certain elements of π1(M).\nAny representation of π1M near H0 gives a new structure, by perturbing the\nidentiﬁcations on D.\nThe new identiﬁcations are still ﬁnite-to-one giving a new\nmanifold homeomorphic to M0.\n5.3\nIf two structures near M0 have holonomy conjugate by a small element of G, one\ncan make a small change of coordinates so that the h",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-090",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 99)",
+      "pageStart": 99,
+      "pageEnd": 99,
+      "target": "../sections/sec-090-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "5.2\nExample. Let’s apply the above analysis to the case of hyperbolic structures on\nclosed, oriented two-manifolds of genus at least two. G in this case can be taken\nto be PSL(2, R) acting on the upper half-plane by linear fractional transformations.\nπ1(Mg) can be presented with 2g generators a1, b1, . . . ag, bg (see below) together with\nthe single relator Q\ni=1[ai, bi].\nSince PSL(2, R) is a real three-dimensional Lie group the expected dimension of the\ndeformation space is 3(2g −1 −1) = 6g −6. This can be made rigorous by showing\ndirectly that the derivative of the map p : GG →GR is surjecti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-091",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Thurston — The Geometry and Topology of 3-Manifolds (page 100)",
+      "pageStart": 100,
+      "pageEnd": 100,
+      "target": "../sections/sec-091-thurston-the-geometry-and-topology-of-3-manifold.md",
+      "narrative": null,
+      "content": "5. FLEXIBILITY AND RIGIDITY OF GEOMETRIC STRUCTURES\nProposition 5.2.2. If M 3 possesses a hyperbolic structure M0, then the space of\nsmall deformations of M0 has dimension at least 6 · (−χ(M)).\nProof. PSL(2, C)G is a complex algebraic variety, and the map\np : PSL(2, C)G →PSL(2, C)R\nis a polynomial map (deﬁned by matrix multiplication). Hence the dimension of the\nsubvariety p = (1, . . . , 1) is at least as great as the number of variables minus the\nnumber of deﬁning equations.\n□\nWe will later give an improved version of 5.2.2 whenever M has boundary com-\nponents which are tori.\n5.3\nIn this sec",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-092",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Flexibility and rigidity of geometric structures",
+      "pageStart": 100,
+      "pageEnd": 137,
+      "target": "../sections/sec-092-5-flexibility-and-rigidity-of-geometric-structur.md",
+      "narrative": null,
+      "content": "Proposition 5.2.2. If M 3 possesses a hyperbolic structure M0, then the space of\nsmall deformations of M0 has dimension at least 6 · (−χ(M)).\nProof. PSL(2, C)G is a complex algebraic variety, and the map\np : PSL(2, C)G →PSL(2, C)R\nis a polynomial map (deﬁned by matrix multiplication). Hence the dimension of the\nsubvariety p = (1, . . . , 1) is at least as great as the number of variables minus the\nnumber of deﬁning equations.\n□\nWe will later give an improved version of 5.2.2 whenever M has boundary com-\nponents which are tori.\n5.3\nIn this section we will derive some information about the globa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-093",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Gromov’s invariant and the volume of a hyperbolic manifold",
+      "pageStart": 137,
+      "pageEnd": 138,
+      "target": "../sections/sec-093-6-gromovs-invariant-and-the-volume-of-a-hyperbol.md",
+      "narrative": null,
+      "content": "Example. The n-sphere n ≥1 admits maps f : Sn →Sn of degree 2 (and\nhigher). As a consequence of 6.1.2 ∥[Sn] ∥= 0. More explicitly, one may picture a\nsequence {zi} representing the fundamental class of S1, where zi is ( l\ni)σi and σi wraps\na 1-simplex i times around S1. Since ∥zi∥= 1\ni , ∥[S1] ∥= 0.\nAs a trivial example, ∥[S0] ∥= 2.\nConsider now the case of a complete hyperbolic manifold M n. Any k + 1 points\nv0, . . . , vk in ˜\nM n = Hn determine a straight k-simplex σv0,...,vk : ∆k →Hn, whose\nimage is the convex hull of v0, . . . , vk. There are various ways to deﬁne canonical\nparametrization",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-094",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Gromov’s invariant",
+      "pageStart": 138,
+      "pageEnd": 144,
+      "target": "../sections/sec-094-61-gromovs-invariant.md",
+      "narrative": null,
+      "content": "Proof. It suﬃces to consider ideal simplices with all vertices on S∞, since any\nﬁnite simplex ﬁts inside one of these. For k = 2, there is only one ideal simplex up to\nisometry. We have seen that 2 copies of the ideal triangle ﬁt inside a compact surface\n(§3.9). Thus it has ﬁnite volume, which equals π by the Gauss-Bonnet theorem.\nWhen k = 3, there is an eﬃcient formula for the computation of the volume of an\nideal 3-simplex; see Milnor’s discussion of volumes in chapter 7. The volume of such\nsimplices attains its unique maximum at the regular ideal simplex, which has all\nangles equal to 60◦.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-095",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Gromov’s proof of Mostow’s Theorem",
+      "pageStart": 144,
+      "pageEnd": 148,
+      "target": "../sections/sec-095-63-gromovs-proof-of-mostows-theorem.md",
+      "narrative": null,
+      "content": "Proof. Construct copies of simplices σE centered at a point x0 ∈H3 by drawing\nthe four rays from a point x0 through the vertices of an ideal regular simplex σ∞\ncentered at x0. The simplex whose vertices are on these rays, a distance D from x0,\nis isometric to σE for some E. Let C be the distance from x0 to any face of this\nsimplex. The derivative dv(σE)/dD is less than the area of ∂σE times the maximal\nnormal velocity of a face of σE. If α is the angle between such a face and the ray\nthrough x0, we have\ndv(σE)\ndD\n< 2π sin α.\nFrom the hyperbolic law of sines (2.6.16) sin α = sinh C/ sinh D, sho",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-096",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Manifolds with Boundary",
+      "pageStart": 148,
+      "pageEnd": 153,
+      "target": "../sections/sec-096-65-manifolds-with-boundary.md",
+      "narrative": null,
+      "content": "Then ∥(M, ∂M)∥0 is the limit of a non-decreasing sequence, so to insure the existence\nof the limit we need only ﬁnd an upper bound. This involves a special property of\nthe torus.\nProposition 6.5.1. There is a constant K such that z is any homologically trivial\ncycle in C2(T 2), then z bounds a chain c with ∥c∥≤K∥z∥.\nProof. Triangulate T 2 (say, with two “triangles” and a single vertex). Partition\nT 2 into disjoint contractible neighborhoods of the vertices. Consider ﬁrst the case\nthat no simplices in the support of z have large diameter. Then there is a chain\nhomotopy of z to its simplicial ap",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-097",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Ordinals",
+      "pageStart": 153,
+      "pageEnd": 155,
+      "target": "../sections/sec-097-66-ordinals.md",
+      "narrative": null,
+      "content": "of wi’s where all terms in these expressions are non-decreasing. This proves that\n6.28\nthe set of values of v is well-ordered.\nFurthermore, our subsequence has a limit\nw = vα1 +· · ·+vαk, which is expressed as a sum of limits of non-decreasing sequences\nof volumes. Each vαj is the volume of a hyperbolic manifold Mj with at least as many\ncusps as the limiting number of cusps of the corresponding hyperbolic piece of Mi.\nTherefore, the ¯\nMj’s may be glued together to obtain a manifold M with v(M) = w.\nThis shows the set of values of v is closed. The fact that the order type is ωω can\nbe deduced e",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-098",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Commensurability",
+      "pageStart": 155,
+      "pageEnd": 158,
+      "target": "../sections/sec-098-67-commensurability.md",
+      "narrative": null,
+      "content": "cult to approach from a purely topological point of view, but there is a great deal of\ninformation about commensurability given by a hyperbolic structure. For instance,\nin the case of a complete non-compact\n6.31\nhyperbolic three-manifold M of ﬁnite volume, each cusp gives a canonical Eu-\nclidean structure on a torus, well-deﬁned up to similarity. A convenient invariant\nfor this structure is obtained by arranging M so that the cusp is the point at ∞\nin the upper half space model and one generator of the fundamental group of the\ncusp is a translation z 7→z + 1. A second generator is then z 7→z +",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-099",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Some Examples",
+      "pageStart": 158,
+      "pageEnd": 172,
+      "target": "../sections/sec-099-68-some-examples.md",
+      "narrative": null,
+      "content": "S3 −Ck is obtained from a solid torus, with the cell division below on its boundary,\nby deleting the vertices and identifying.\n6.35\nTo construct a hyperbolic structure for S3 −Ck, cut the solid torus into two drums.\nThurston — The Geometry and Topology of 3-Manifolds\n145\n6. GROMOV’S INVARIANT AND THE VOLUME OF A HYPERBOLIC MANIFOLD\nLet P be a regular k-gon in H3 with all vertices on S2\n∞. If P ′ is a copy of P obtained\nby displacing P along the perpendicular to P through its center, then P ′ and P can\nbe joined to obtain a regular hyperbolic drum. The height of P ′ must be adjusted\nso that the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-100",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Computation of volume",
+      "pageStart": 172,
+      "pageEnd": 184,
+      "target": "../sections/sec-100-7-computation-of-volume.md",
+      "narrative": null,
+      "content": "for |θ| ≤π/2. However our function π(θ) is clearly a close relative, and is more\nconvenient to work with in practice. Compare Clausen [3]).\nreferences are\nat end of chapter\nAnother close relative of l(θ) is the dilogarithm function\nψ(z) =\n∞\nX\nn=1\nzn/n2\nfor |z| ≤1,\nwhich has been studied by many authors. (See for example [1], [2], [8], [9], [12], [13].)\nWriting\nψ(z) = −\nZ z\n0\nlog(1 −w) dw/w\n(where |w| ≤1, the substitution w = e2iθ yields\n7.2\nlog(1 −w) dw/w =\nπ −2θ + 2i log(2 sin θ)\n\ndθ\nfor 0 < θ < π, hence\nψ(e2iθ) −ψ(1) = −θ(π −θ) + 2il(θ)\nfor 0 ≤θ ≤π. Taking the imaginary part of both sides, t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-101",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 184,
+      "pageEnd": 186,
+      "target": "../sections/sec-101-references.md",
+      "narrative": null,
+      "content": "[1] L. Euler, Institutiones calculi integralis, I, pp. 110-113 (1768).\n[2] C. J. Hill, Journ. reine angew. Math. (Crelle) 3 (1828), 101-139.\n[3] T. Clausen, Journ. reine angew. Math. (Crelle) 8 (1932), 298-300.\n[4] N. Lobachevsky, Imaginary Geometry and its Application to Integration (Russian) Kasan\n1836. German translation, Leipzig 1904. (For a modern presentation see B. L. Laptev, Kazan\nGos Univ. Uˇc. Zapiski 114 (1954), 53-77).\n[5] L. Bianchi, Math. Ann. 38 (1891) 313-333 and 40 (1892), 332-412.\n[6] H. Gieseking, Thesis, M¨unster 1912. (See Magnus, Noneuclidean Tesselations and their Groups",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-102",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Kleinian groups",
+      "pageStart": 186,
+      "pageEnd": 186,
+      "target": "../sections/sec-102-8-kleinian-groups.md",
+      "narrative": null,
+      "content": "8.1\nOur discussion so far has centered on hyperbolic manifolds which are closed, or\nat least complete with ﬁnite volume. The theory of complete hyperbolic manifolds\nwith inﬁnite volume takes on a somewhat diﬀerent character. Such manifolds occur\nvery naturally as covering spaces of closed manifolds. They also arise in the study\nof hyperbolic structures on compact three-manifolds whose boundary has negative\nEuler characteristic. We will study such manifolds by passing back and forth between\nthe manifold and the action of its fundamental group on the disk.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-103",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The limit set",
+      "pageStart": 186,
+      "pageEnd": 189,
+      "target": "../sections/sec-103-81-the-limit-set.md",
+      "narrative": null,
+      "content": "Let Γ be any discrete group of orientation-preserving isometries of Hn. If x ∈Hn\nis any point, the limit set LΓ ⊂Sn−1\n∞\nis deﬁned to be the set of accumulation points\nof the orbit Γx of x. One readily sees that LΓ is independent of the choice of x\nby picturing the Poincar´e disk model.\nIf y ∈Hn is any other point and if {γi}\nis a sequence of elements of Γ such that {γix} converges to a point on Sn−1\n∞, the\nhyperbolic distance d(γix, γiy) is constant so the Euclidean distance goes to 0; hence\nlim γiy = lim γix.\nThe group Γ is called elementary if the limit set consists of 0, 1 or 2 points.\nProp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-104",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The domain of discontinuity",
+      "pageStart": 189,
+      "pageEnd": 191,
+      "target": "../sections/sec-104-82-the-domain-of-discontinuity.md",
+      "narrative": null,
+      "content": "The domain of discontinuity for a discrete group Γ is deﬁned to be DΓ = Sn−1\n∞−LΓ.\nA discrete subgroup of PSL(2, C) whose domain of discontinuity is non-empty is called\na Kleinian group. (There are actually two ways in which the term Kleinian group is\ngenerally used. Some people refer to any discrete subgroup of PSL(2, C) as a Kleinian\ngroup, and then distinguish between a type I group, for which LΓ = S2\n∞, and a type II\ngroup, where DΓ̸ = ∅. As a ﬁeld of mathematics, it makes sense for Kleinian groups\nto cover both cases, but as mathematical objects it seems useful to have a word to\ndistingui",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-105",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Convex hyperbolic manifolds",
+      "pageStart": 191,
+      "pageEnd": 195,
+      "target": "../sections/sec-105-83-convex-hyperbolic-manifolds.md",
+      "narrative": null,
+      "content": "The limit set of a group action is determined by a limiting process, so that it\nis often hard to “know” the limit set directly. The condition that a given group\naction is discrete involves inﬁnitely many group elements, so it is diﬃcult to verify\ndirectly. Thus it is important to have a concrete object, satisfying concrete conditions,\ncorresponding to a discrete group action.\n176\nThurston — The Geometry and Topology of 3-Manifolds\n8.3. CONVEX HYPERBOLIC MANIFOLDS\nWe consider for the present only groups acting freely.\nDefinition 8.3.1. A complete hyperbolic manifold M with boundary is convex\nif",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-106",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Geometrically ﬁnite groups",
+      "pageStart": 195,
+      "pageEnd": 200,
+      "target": "../sections/sec-106-84-geometrically-ﬁnite-groups.md",
+      "narrative": null,
+      "content": "Definition 8.4.1. Γ is geometrically ﬁnite if Nǫ(MΓ) has ﬁnite volume.\nThe reason that Nǫ(MΓ) is required to have ﬁnite volume, and not just MΓ, is to\nrule out the case that Γ is an arbitary discrete group of isometries of Hn−1 ⊂Hn .\nWe shall soon prove that geometrically ﬁnite means geometrically ﬁnite (8.4.3).\nTheorem 8.4.2 (Ahlfors’ Theorem). If Γ is geometrically ﬁnite, then LΓ ⊂S∞\nhas full measure or 0 measure. If LΓ has full measure, the action of Γ on S∞is\nergodic.\nProof. This statement is equivalent to the assertion that every bounded mea-\nsurable function f supported on LΓ and invaria",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-107",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The geometry of the boundary of the convex hull",
+      "pageStart": 200,
+      "pageEnd": 204,
+      "target": "../sections/sec-107-85-the-geometry-of-the-boundary-of-the-convex-hu.md",
+      "narrative": null,
+      "content": "8.5. The geometry of the boundary of the convex hull\nConsider a closed curve σ in Euclidean space, and its convex hull H(σ). The\nboundary of a convex body always has non-negative Gaussian curvature. On the\nother hand, each point p in ∂H(σ) −σ lies in the interior of some line segment or\ntriangle with vertices on σ. Thus, there is some line segment on ∂H(σ) through p,\nso that ∂H(σ) has non-positive curvature at p. It follows that ∂H(σ) −σ has zero\ncurvature, i.e., it is “developable”. If you are not familiar with this idea, you can\nsee it by bending a curve out of a piece of stiﬀwire (like a co",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-108",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Measuring laminations",
+      "pageStart": 204,
+      "pageEnd": 206,
+      "target": "../sections/sec-108-86-measuring-laminations.md",
+      "narrative": null,
+      "content": "8.29\nLet S ⊂J consist of all elements g projecting to simple geodesics on S. Any\ngeodesic ⊂H2 which has a translate intersecting itself has a neighborhood with the\nsame property, hence S is closed.\nIf γ is any geodesic lamination on S, Let Sγ ⊂J be the set of lifts of leaves of\nγ to H2. Sγ is a closed invariant subset of S. A closed invariant subset of C ⊂J\ngives rise to a geodesic lamination if and only if all pairs of points of C are separated\nby an imaginary (or 0) distance. If g ∈S, then the closure of its orbit, π1(S)g is\nsuch a set, corresponding to the geodesic lamination ¯g of S. Every",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-109",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quasi-Fuchsian groups",
+      "pageStart": 206,
+      "pageEnd": 214,
+      "target": "../sections/sec-109-87-quasi-fuchsian-groups.md",
+      "narrative": null,
+      "content": "to a point on ∂˜P0. If ¯π ∈∂˜P0 is dual to a plane π touching LΓ at x, then one of\nthe line segments ¯πx is also on ∂˜P0. This line segments consists of points dual to\nplanes touching LΓ at x and contained in a half-space bounded by π. The reader\nmay check that ˜P0 is convex. The natural metric of type (2, 1) in the exterior of S∞\nis degenerate on ∂˜P0, since it vanishes on all line segments corresponding to a family\nof planes tangent at S∞. Given a path α on ∂˜\nMΓ, there is a dual path ¯α consisting\nof points dual to planes just skimming MΓ along α. The length of ¯α is the same as\nβ(α).\n8.33",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-110",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Uncrumpled surfaces",
+      "pageStart": 214,
+      "pageEnd": 219,
+      "target": "../sections/sec-110-88-uncrumpled-surfaces.md",
+      "narrative": null,
+      "content": "is deﬁned ﬁrst, to consist of ordered pairs (x, p), where p ∈Pγ and x is an element\nof the piece of H3 corresponding to p. Γ acts on this space ˜S′ in an obvious way;\nthe quotient space is deﬁned to be S′. It is not hard to ﬁnd local coordinates for S′,\nshowing that it is a (Hausdorﬀ) surface.\n8.44\nAn appeal to geometric intuition demonstrates that S′ is a hyperbolic surface,\nmapped isometrically to MΓ, straight in the complement of γ. Uniqueness is evident\nfrom consideration of the circle at ∞.\n□\nRemark. There are two approaches which a reader who prefers more formal\nproofs may wish to check.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-111",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The structure of geodesic laminations: train tracks",
+      "pageStart": 219,
+      "pageEnd": 223,
+      "target": "../sections/sec-111-89-the-structure-of-geodesic-laminations-train-t.md",
+      "narrative": null,
+      "content": "8.9. The structure of geodesic laminations: train tracks\nSince a geodesic lamination γ on a hyperbolic surface S has measure zero, one\ncan picture γ as consisting of many parallel strands in thin, branching corridors of S\nwhich have small total area.\nImagine squeezing the nearly parallel strands of γ in each corridor to a single\nstrand. One obtains a train track τ (with switches) which approximates γ. Each leaf\nof γ may be imagined as the path of a train running around along τ.\n8.52\nHere is a construction which gives a precise and nice sequence of train track\napproximations of γ. Consider a co",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-112",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Realizing laminations in three-manifolds",
+      "pageStart": 223,
+      "pageEnd": 231,
+      "target": "../sections/sec-112-810-realizing-laminations-in-three-manifolds.md",
+      "narrative": null,
+      "content": "For a quasi-Fuchsian group Γ, it was relatively easy to “realize” a geodesic lam-\nination of the corresponding surface in MΓ, by using the circle at inﬁnity. However,\nnot every complete hyperbolic three-manifold whose fundamental group is isomorphic\nto a surface group is quasi-Fuchsian, so we must make a more systematic study of\nrealizability of geodesic laminations.\nDefinition 8.10.1. Let f : S →N be a map of a hyperbolic surface to a\nhyperbolic three-manifold which sends cusps to cusps. A geodesic lamination γ on\nS is realizable in the homotopy class of f if f is homotopic (by a cusp-preserv",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-113",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The structure of cusps",
+      "pageStart": 231,
+      "pageEnd": 234,
+      "target": "../sections/sec-113-811-the-structure-of-cusps.md",
+      "narrative": null,
+      "content": "Consider a hyperbolic manifold N which admits a map f : S →N, taking cusps\nto cusps such that π1(f) is an isomorphism, where S is a hyperbolic surface. Let\nB ⊂N be the union of the components of N(0,ǫ] corresponding to cusps of S. f is\na relative homotopy equivalence from (S, S(0,ǫ)) to (N, B), so there is a homotopy\ninverse g : (N, B) →(S, S(0,ǫ)). If X ∈S(ǫ,∞) is a regular value for g, then g−1(x)\nis a one-manifold having intersection number one with f(S), so it has at least one\ncomponent homeomorphic to R, going out toward inﬁnity in N −B on opposite sides\nof f(S). Therefore there is a prop",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-114",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Harmonic functions and ergodicity",
+      "pageStart": 234,
+      "pageEnd": 241,
+      "target": "../sections/sec-114-812-harmonic-functions-and-ergodicity.md",
+      "narrative": null,
+      "content": "E is an end of N −P, with ∂E −∂P an incompressible surface S ⊂M homotopy\nequivalent to E. Then E is a geometrically tame end if either\n(a) E ∩M is compact, or\n(b) the set of uncrumpled surfaces S′ homotopic to S and with S′\n[ǫ,∞) contained\nin E is not compact.\nIf N has a compact submanifold NO of N −P homotopy equivalent to N such\nthat N −P −NO is a disjoint union of geometrically tame ends, then N and π1N are\ngeometrically tame. (These deﬁnitions will be extended in § ). We shall justify this\ndeﬁnition by showing geometric tameness implies that N is analytically, topologically\nand geometrical",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-115",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Algebraic convergence",
+      "pageStart": 241,
+      "pageEnd": 241,
+      "target": "../sections/sec-115-9-algebraic-convergence.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-116",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Limits of discrete groups",
+      "pageStart": 241,
+      "pageEnd": 249,
+      "target": "../sections/sec-116-91-limits-of-discrete-groups.md",
+      "narrative": null,
+      "content": "It is important for us to develop an understanding of the geometry of deforma-\ntions of a given discrete group. A qualitative understanding can be attained most\nconcretely by considering limits of sequences of groups. The situation is complicated\nby the fact that there is more than one reasonable sense in which a group can be the\nlimit of a sequence of discrete groups.\nDefinition 9.1.1. A sequence {Γi} of closed subgroups of a Lie group G converges\ngeometrically to a group Γ if\n(i) each γ ∈Γ is the limit of a sequence {γi}, with γi ∈Γi, and\n(ii) the limit of every convergent sequence {γij}, wi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-117",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The ending of an end",
+      "pageStart": 249,
+      "pageEnd": 256,
+      "target": "../sections/sec-117-93-the-ending-of-an-end.md",
+      "narrative": null,
+      "content": "9.14\nLet γ be any lamination realized in N, and Uj be a sequence of uncrumpled\nsurfaces realizing γ in Nj, and converging to a surface in N. There is a sequence\nSi(j),j,t(j) of uncrumpled surfaces in Nj intersecting Uj whose wrinkling loci tend\ntoward β+.\nWithout loss of generality we may pass to a geometrically convergent subsequence,\nwith geometric limit Q. Q is covered by N. It cannot have ﬁnite volume (from the\nanalysis in Chapter 5, for instance), so by 8.14.2, it has an almost geometrically tame\nthere is no 8.14.2\nend E which is the image of the −end E−of N. Each element α of π1E has a\nﬁ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-118",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Taming the topology of an end",
+      "pageStart": 256,
+      "pageEnd": 258,
+      "target": "../sections/sec-118-94-taming-the-topology-of-an-end.md",
+      "narrative": null,
+      "content": "We will develop further our image of a geometrically tame end, once again to\navoid circumlocution.\nTheorem 9.4.1. A geometrically tame end E ⊂N −P is topologically tame. In\nother words, E is homeomorphic to the product S[ǫ,∞) × [0, ∞).\nTheorem 9.4.1 will be proved in §§9.4 and 9.5.\nCorollary 9.4.2. Almost geometrically tame ends are geometrically tame.\nProof that 9.4.1 implies 9.4.2. Let E′ be an almost geometrically tame end,\nﬁnitely covered (up to compact sets) by a geometrically tame end E = S[ǫ,∞) × [0, ǫ),\n9.26\nwith projection p : E →E′. Let f : E′ →[0, ǫ) be a proper map. The ﬁrst step i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-119",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Interpolating negatively curved surfaces",
+      "pageStart": 258,
+      "pageEnd": 273,
+      "target": "../sections/sec-119-95-interpolating-negatively-curved-surfaces.md",
+      "narrative": null,
+      "content": "Now we turn to the task of constructing a continuous family of surfaces moving out\n9.29\nto a geometrically inﬁnite tame end. The existence of this family, besides completing\nthe proof of 9.4.1, will show that a geometrically tame end has uniform geometry,\nand it will lead us to a better understanding of ML0(S).\nWe will work with surfaces which are totally geodesic near their cusps, on esthetic\ngrounds.\nOur basic parameter will be a family of compactly supported geodesic\nlaminations in ML0(S). The ﬁrst step is to understand when a family of uncrumpled\nsurfaces realizing these laminations is con",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-120",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Strong convergence from algebraic convergence",
+      "pageStart": 273,
+      "pageEnd": 277,
+      "target": "../sections/sec-120-96-strong-convergence-from-algebraic-convergence.md",
+      "narrative": null,
+      "content": "Formally, the proof of continuity is a straightforward generalization of the proof\nof 9.5.7. The remark which is needed is that if S is a surface of curvature ≤−1 with\na (pathwise) isometric map to a hyperbolic surface homotopic to a homeomorphism,\nthen S is actually hyperbolic and the map is isometric—indeed, the area of S is not\ngreater than the area of the hyperbolic surface.\n□\nRemarks. 1. There is actually a canonical line of hyperbolic structures on S\njoining those of Ut+ and Ut−, but it is not so obvious how to map them into E nicely.\n9.51\n2. An alternative approach to the construction o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-121",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Realizations of geodesic laminations for surface groups with extra cusps, with a digression on stereographic coordinates",
+      "pageStart": 277,
+      "pageEnd": 293,
+      "target": "../sections/sec-121-97-realizations-of-geodesic-laminations-for-surf.md",
+      "narrative": null,
+      "content": "A cusp-preserving homeomorphism from N to some Ni, hence to N0, can be\nconstructed by using an approximate isometry of N ′ with a submanifold of Ni −Pi,\nfor high enough i. The image of N ′ is homotopy equivalent to Ni, so the fundamental\ngroup of each boundary component of N ′ must map surjectively, as well as injectively,\nto the fundamental group of the neighboring component of (Ni, Pi)−N ′. This implies\nthat the map of N ′ into Ni extends to a homeomorphism from N to Ni.\nThere is a special case remaining.\nIf any pair of the surfaces S′\ni constructed\nin N −P is homotopic, perform all such hom",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-122",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Ergodicity of the geodesic ﬂow",
+      "pageStart": 293,
+      "pageEnd": 299,
+      "target": "../sections/sec-122-99-ergodicity-of-the-geodesic-ﬂow.md",
+      "narrative": null,
+      "content": "The closures all contain the element α; hence the closure of the union is starlike:\n9.9-1\n9.9. Ergodicity of the geodesic ﬂow\nWe will prove a theorem of Sullivan (1979):\nThere is no §9.8\nTheorem 9.9.1. Let M n be a complete hyperbolic manifold (of not necessarily\nﬁnite volume). Then these four conditions are equivalent:\n(a) The series\nX\nγ∈π1Mn\nexp\n−(n −1) d(x0, γx0)\n\ndiverges. (Here, x0 ∈Hn is an arbitrary point, γx0 is the image of x0 under\na covering transformation, and d( , ) is hyperbolic distance).\n(b) The geodesic ﬂow is not dissipative. (A ﬂow φt on a measure space (X, µ)\nis dissipative",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-123",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "NOTE",
+      "pageStart": 299,
+      "pageEnd": 302,
+      "target": "../sections/sec-123-note.md",
+      "narrative": null,
+      "content": "The text was typed in TEX by Sheila Newbery, who also scanned the ﬁgures. Typos\nhave been corrected (and probably others introduced), but otherwise no attempt has\nbeen made to update the contents. Genevieve Walsh compiled the index.\nNumbers on the right margin correspond to the original edition’s page numbers.\nThurston’s Three-Dimensional Geometry and Topology, Vol. 1 (Princeton University\nPress, 1997) is a considerable expansion of the ﬁrst few chapters of these notes. Later\nchapters have not yet appeared in book form.\nPlease send corrections to Silvio Levy at levy@msri.org.\nNOTE\nSince a new",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-124",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Deforming Kleinian manifolds by homeomorphisms of the sphere at inﬁnity",
+      "pageStart": 302,
+      "pageEnd": 302,
+      "target": "../sections/sec-124-11-deforming-kleinian-manifolds-by-homeomorphism.md",
+      "narrative": null,
+      "content": "sphere at inﬁnity\nA pseudo-isometry between hyperbolic three-manifolds gives rise to a quasi-con-\nformal map between the spheres at inﬁnity in their universal covering spaces. This is\na key point in Mostow’s proof of his rigidity theorem (Chapter 5). In this chapter, we\nshall reverse this connection, and show that a k-quasi-conformal map of S2\n∞to itself\ngives rise to a k-quasi-isometry of hyperbolic space to itself. A self-map f : X →X\nof a metric space is a k-quasi-isometry if\n1\nkd(fx, fy) ≤d(x, y) ≤kd(fx, fy)\nfor all x and y. By use of a version of the Riemann mapping theorem, the space\nof",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-125",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Extensions of vector ﬁelds",
+      "pageStart": 302,
+      "pageEnd": 374,
+      "target": "../sections/sec-125-111-extensions-of-vector-ﬁelds.md",
+      "narrative": null,
+      "content": "11.1. Extensions of vector ﬁelds\nIn §§8.4 and 8.12, we made use of the harmonic extensions of measurable functions\non S∞to study the limit set of a Kleinian group. More generally, any tensor ﬁeld\non S2\n∞extends, by a visual average, over H3. To do this, ﬁrst identify S2\n∞with the\nunit sphere in Tx(H3), where x is a given point in H3. If y ∈S2\n∞, this gives an\nidentiﬁcation i : Ty(S2\n∞) →Tx(H3). There is a reverse map p : Tx(H3) →Ty(S2\n∞)\ncoming from orthogonal projection to the image of i. We can use i∗and p∗to take\ncare of covariant tensor ﬁelds, like vector ﬁelds, and contravariant tensor ﬁe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/thurston/blocks/prose-sec-126",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Index",
+      "pageStart": 374,
+      "pageEnd": 379,
+      "target": "../sections/sec-126-index.md",
+      "narrative": null,
+      "content": "Numbers on the right margin correspond to the original edition’s page numbers.\nThurston’s Three-Dimensional Geometry and Topology, Vol. 1 (Princeton University\nPress, 1997) is a considerable expansion of the ﬁrst few chapters of these notes. Later\nchapters have not yet appeared in book form.\nPlease send corrections to Silvio Levy at levy@msri.org.\nIndex\n(G, X)-manifold, 27\nMΓ, 179\nNΓ, 180\nOΓ, 180\nPΓ, 180\nPSL(2, C), 92–96\nGL(S), 209, 215\nG-manifold, 27\nML(S), 209, 210, 251\nML0(S), 209, 251\nPL(S), 209\nPL0(S), 210, 263\nH-foliation, see also foliation\nG-orbifold, 301\nN(O), 347\nTγ, 243\nN(O), 351\nac",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

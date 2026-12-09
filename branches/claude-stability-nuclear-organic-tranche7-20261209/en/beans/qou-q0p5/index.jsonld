@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q0p5",
+  "dcterms:title": "q0-anchor refill: five probes whose premise has moved — re-run as failing record, update, or retire?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-21T07:30:00Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k3er/",
+    "dcterms:identifier": "qou-k3er",
+    "dcterms:title": "Migration: computations, witnesses and Tool nodes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0p5--q0-refill-five-probes-whose-premise-moved.md"
+  },
+  "dcterms:description": "Found while draining the q0-anchor refill ratchet (PR #8751, owner request\n2026-11-21). These five witnesses have no top-level `q0Anchor`, so they stay\non the ratchet. Each producer runs, but its re-run records assertion FAILURES\nbecause what the probe measured has since changed upstream. Re-running was\ntherefore NOT committed; the decision is the owner's.\n\n| witness | what fails on re-run | why |\n|---|---|---|\n| `probes/the_character_closure_block_and_a_lean_file_publish_convention_c_probe` | 2 of 5 checks (was 1 of 5) | the block's table no longer matches the C-frame gap it was written to expose |\n| `probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe` | check 4 | the producer the table names now emits a witness: the finding was fixed |\n| `qbeta/qbeta-zd-rescore-price` | \"dashboard Q_beta row is the priced z_D figure\" (5.84e8 vs 4.3157e8 ppb) | the dashboard moved to the tower-summed E0 and the nuc11 element after the probe |\n| `probe-k3-selfnormalized-recheck` | crashes: `fr_pullback_k3_test.dim_q` no longer exists | the k3 module was rewritten (`dim_q_mp`, self-normalised denominators); the probe's monkeypatch premise is gone |\n| `qbeta/d1b-published-41-quiver-confirms-node-count` | path fixed by hand -> runs, then C5/C6 fail | library refresh #8515 re-sectioned physrevd108106023; the C61/C81 matrices are now OCR'd as bracket glyphs, so the width scan finds no rows |\n\n## Options (same for each)\n1. **Re-run and commit the failing witness** as the current record, with the\n   producer stamped. Cost: minutes. Risk: five witnesses with `allPassed:\n   false` that record \"this defect has since been fixed\"; the\n   failed-assertion audits will report them.\n2. **Update the probe to the current state** (new assertions, or read the\n   old OCR from git history for d1b-41). Cost: ~30-60 min each. Commits to\n   maintaining probes whose question is answered.\n3. **Retire the probe** (move it under `fsh-guts/deprecated/`, keep the\n   witness as a dated record). Needs an explicit retirement rule for the\n   ratchet, since a baseline must not be widened.\n\nDefault if nothing is decided: nothing changes; the ratchet keeps reporting\nthese five.\n\n## 2026-12-03 — reparented qou-c20n -> qou-k3er (Stability migration sweep)\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\nSession epic `qou-c20n` is being closed. This item is an open owner decision on five probes (options 1/2/3; the default no-op is safe), so it moves to the computations/witnesses migration epic unchanged."
+}

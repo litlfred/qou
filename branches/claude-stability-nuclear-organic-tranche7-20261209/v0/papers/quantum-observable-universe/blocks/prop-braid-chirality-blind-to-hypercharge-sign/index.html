@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:braid-chirality-blind-to-hypercharge-sign</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-chirality-blind-to-hypercharge-sign",
+  "kind": "proposition",
+  "title": "Braid chirality on the unit tangent bundle cannot fix the hypercharge sign",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_UT",
+  "text": "braid-chirality-blind-to-hypercharge-sign.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:braid-chirality-blind-to-hypercharge-sign</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-braid-chirality-blind-to-hypercharge-sign</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:braid-chirality-blind-to-hypercharge-sign">en/quantum-observable-universe/#prop:braid-chirality-blind-to-hypercharge-sign</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Braid chirality on the unit tangent bundle cannot fix the hypercharge sign.</strong> <strong>Proposition.</strong> <em>Let <code class="language-math math-inline">\varphi</code> be an isometry of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> with orientation sign <code class="language-math math-inline">\varepsilon = \det d\varphi</code>. Take as input that its lift to the unit tangent bundle <code class="language-math math-inline">UT(\Sigma_4)</code> has orientation sign <code class="language-math math-inline">\varepsilon\cdot\varepsilon</code>, the base contributing <code class="language-math math-inline">\varepsilon</code> and the fibre angle contributing <code class="language-math math-inline">\varepsilon</code>. Then the lift has orientation sign <code class="language-math math-inline">1</code>, and no rule that reads a hypercharge vector off the orientation of <code class="language-math math-inline">UT(\Sigma_4)</code> can send the two orientations of Bring's surface to <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">-Y</code>.</em></p>
+<p><em>Proof.</em> Whether <code class="language-math math-inline">\varepsilon = 1</code> or <code class="language-math math-inline">\varepsilon = -1</code>, the input sign is <code class="language-math math-inline">\varepsilon^2 = 1</code>. So the orientation reversal <code class="language-math math-inline">c</code> leaves the orientation of <code class="language-math math-inline">UT(\Sigma_4)</code> unchanged, while in the reflection-odd copy it sends <code class="language-math math-inline">Y</code> to <code class="language-math math-inline">-Y</code> (<a href="../../../../../en/quantum-observable-universe/hypercharge-sign-is-bring-orientation.md">hypercharge sign as Bring orientation</a>). A rule giving <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">-Y</code> would then force <code class="language-math math-inline">Y = -Y</code>, which is false. <code class="language-math math-inline">\square</code></p>
+<p><strong>The input.</strong> The lift acts by <code class="language-math math-inline">d\varphi</code> on the base and by the induced map on the fibre angle, whose orientation sign is again <code class="language-math math-inline">\varepsilon</code>, so its Jacobian has determinant <code class="language-math math-inline">\varepsilon\cdot\varepsilon</code>. For the reflection <code class="language-math math-inline">z\mapsto -\bar z</code> this Jacobian is <code class="language-math math-inline">\mathrm{diag}(-1,1,-1)</code>, whose determinant is <code class="language-math math-inline">+1</code>. This computation of the lift's derivative is the modelling input of the proposition; it is not derived here, and the proposition proves only what follows from it.</p>
+<p><strong>Consequence.</strong> The corpus fixes crossing signs on <code class="language-math math-inline">UT(\Sigma_4)</code> from <code class="language-math math-inline">q_0 > 1</code> and the canonical contact orientation <code class="language-math math-inline">\alpha\wedge d\alpha</code>. Every orientation-reversing isometry of Bring's surface preserves that structure, so braid chirality is blind to the orientation of Bring's surface and cannot fix the hypercharge sign. A source that sees the orientation of the base directly, such as the complex structure of Bring's curve, is not excluded. The sign stays open.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:braid-chirality-blind-to-hypercharge-sign</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Braid chirality on the unit tangent bundle cannot fix the hypercharge sign</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation</dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>brings-surface</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_UT</dd>
+<dt>text</dt><dd>braid-chirality-blind-to-hypercharge-sign.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

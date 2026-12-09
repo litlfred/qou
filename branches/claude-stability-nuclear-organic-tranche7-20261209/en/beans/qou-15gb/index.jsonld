@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-15gb",
+  "dcterms:title": "q-NS T2: reconcile critical-exponent inconsistency — α=1 (Gronwall) vs α=4/3 (cascade); state each conditional on named closure",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T18:17:28Z",
+  "dcterms:modified": "2026-07-18T20:04:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-15gb--q-ns-t2-reconcile-critical-exponent-inconsistency.md"
+  },
+  "dcterms:description": "α inconsistency recorded in regularity-breakdown.ts authorNotes + Lean enstrophy_alpha_one_of_dissipation_closure. Remaining: tier the two values in p2-critical-exponent.md prose — deferred to reviewed edit."
+}

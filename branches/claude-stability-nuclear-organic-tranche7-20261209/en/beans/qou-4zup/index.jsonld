@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4zup",
+  "dcterms:title": "Whitehead exact c_σ factor via GGMW recipe + qZeilberger on-ramp (now that ⟨W⟩_N is in hand)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T19:45:02Z",
+  "dcterms:modified": "2026-08-01T23:04:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4zup--whitehead-exact-c-%CF%83-factor-via-ggmw-recipe-qzeilb.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xq1q",
+  "dcterms:title": "Checkpoint 4: Appendix Mass-Binding Algorithms Annex Refresh & Sidecar Consolidation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T12:46:12Z",
+  "dcterms:modified": "2026-11-19T12:46:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xq1q--checkpoint-4-appendix-mass-binding-algorithms-anne.md"
+  },
+  "dcterms:description": "Refreshed `appendix-mass-binding-algorithms/` (`mba-intro`, `mba-chain-map`, `mba-step01`..`mba-step09c`, and sidecars) to pure mathematical Voice A (`0` commentary audit hits) and retired implementation-meta sidecars `mba-sidecar-lp-sdp-dual-emission` and `mba-sidecar-witness-json-pipeline`."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xeys",
+  "dcterms:title": "Wire the derived Coulomb mirror term into the light-isotope binding",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T17:11:59Z",
+  "dcterms:modified": "2026-08-10T17:21:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1nvh/",
+    "dcterms:identifier": "qou-1nvh",
+    "dcterms:title": "Session: L2 1ppq mass+binding — light-isotope error attribution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xeys--wire-the-derived-coulomb-mirror-term-into-the-ligh.md"
+  },
+  "dcterms:description": "Done in c213ef37 (PR #4939). Rewired onto canonical coulomb_energy: worst-case mirror residual 37% -> 17%, inside Nolen-Schiffer. Also found+fixed stale verdict prose asserting production over-splits 200-350% (actual now 0-53%); headline every-pair assertion left FAILING on 3H/3He rather than weakened. Follow-up opened: qou-lbdl."
+}

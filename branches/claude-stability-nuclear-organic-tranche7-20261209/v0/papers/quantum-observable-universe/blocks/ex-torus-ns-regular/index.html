@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex:torus-ns-regular</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-torus-ns-regular",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:torus-ns-regular",
+  "kind": "example",
+  "title": "The torus quantum universe: $\\chi(A) = 0$ and NS regularity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+    "papers/quantum-observable-universe/blocks/def-ns-obstruction",
+    "papers/quantum-observable-universe/blocks/thm-ns-singularity-descartes"
+  ],
+  "tags": [
+    "example",
+    "torus",
+    "euler-characteristic",
+    "ns-regular",
+    "contrast"
+  ],
+  "text": "torus-ns-regular.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-torus-ns-regular/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>ex:torus-ns-regular</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-torus-ns-regular</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:torus-ns-regular">en/quantum-observable-universe/#ex:torus-ns-regular</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example IV.1.82</span> <strong>The torus quantum universe: <code class="language-math math-inline">\chi(A) = 0</code> and NS regularity.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-universe">quantum universe</a> whose spectral surface is the two-torus <code class="language-math math-inline">\Sigma_1</code> of genus <code class="language-math math-inline">g = 1</code>. Its Euler characteristic is</p>
+<pre><code class="language-math math-display">  \chi(A) = 2 - 2g = 0.</code></pre>
+<p><strong>The global <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-ns-obstruction">NS obstruction</a> vanishes.</strong>
+Under the global surface definition (<a href="../../../../../en/quantum-observable-universe/#def:ns-regular-qou">NS-regular QOU</a>), the NS obstruction is the global Euler class of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-reeb-bundle">Reeb bundle</a> <code class="language-math math-inline">\xi</code> on <code class="language-math math-inline">\mathcal{S} = \Sigma_1</code>, whose degree is <code class="language-math math-inline">\deg e(\xi) = \mathrm{tr}(\kappa_0) = \chi(A) = 0</code>. Hence the global class vanishes in <code class="language-math math-inline">H^2(\Sigma_1, \mathbb{Z}) \cong \mathbb{Z}</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{NS}(A) = e(\xi) = 0 \in H^2(\Sigma_1, \mathbb{Z}),</code></pre>
+<p>and for every integer <code class="language-math math-inline">n \geq 1</code> its Kummer reduction <code class="language-math math-inline">\chi(A) \bmod n \in H^2(\Sigma_1, \mu_n)</code> vanishes identically (<a href="../../../../../en/quantum-observable-universe/#conj:ns-kummer-specialisation">Kummer specialisation</a>). Restricting <code class="language-math math-inline">\kappa_0</code> to a one-dimensional collision locus <code class="language-math math-inline">\Sigma</code> would give <code class="language-math math-inline">0</code> vacuously on every curve because <code class="language-math math-inline">H^2(\Sigma, \cdot) = 0</code>; defined on the global surface <code class="language-math math-inline">\mathcal{S}</code>, <code class="language-math math-inline">\mathrm{NS}(A) = 0</code> on <code class="language-math math-inline">\Sigma_1</code> contrasts non-degenerately with <code class="language-math math-inline">\mathrm{NS}(A) = -6 \neq 0</code> on <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> <code class="language-math math-inline">\Sigma_4</code>.</p>
+<p>The torus quantum universe is therefore categorically <strong>NS-regular</strong>.</p>
+<p><strong>Physical meaning and 2D vs 3D Navier--Stokes scope.</strong>
+Because <code class="language-math math-inline">e(\xi) = 0</code>, the unit tangent bundle of <code class="language-math math-inline">\Sigma_1</code> is trivial and admits a nowhere-vanishing section. For a 2D incompressible fluid directly on the surface <code class="language-math math-inline">\Sigma_1 = \mathbb{T}^2</code>, global regularity for all smooth initial data is a classical PDE theorem (Ladyzhenskaya), owing to 2D vorticity conservation rather than to a vanishing cohomology class. By contrast, the categorical label <code class="language-math math-inline">\mathrm{NS}(A) = 0</code> does not establish global regularity for classical unforced 3D Navier--Stokes (such as Fefferman's Alternative B on <code class="language-math math-inline">\mathbb{T}^3</code>): by Tao's averaged Navier--Stokes barrier (<em>J. Amer. Math. Soc.</em> <strong>29</strong> (2016), 601--674), no argument that depends only on topology and ignores the structure of the 3D advection nonlinearity <code class="language-math math-inline">B(u, u) = P[(u \cdot \nabla)u]</code> can prove 3D global regularity, and the <code class="language-math math-inline">q \to 1</code> limit at <code class="language-math math-inline">\nu_q = (q - 1)/(2q)</code> is the inviscid Euler limit unless taken along the fixed-<code class="language-math math-inline">\hbar_q</code> scaling branch. Nor does torus regularity arise from core flattening via Levi-eigenvalue degeneration: on the three-dimensional flow domain the Levi datum of the vorticity plane field reduces to a single scalar rather than an eigenvalue pair (<a href="../../../../../en/quantum-observable-universe/#prop:core-levi-form">core Levi form</a>).</p>
+<p><strong>Failure of the torus to support the observed physics.</strong>
+Because <code class="language-math math-inline">\Sigma_1</code> has genus <code class="language-math math-inline">g = 1</code>, the Seifert-genus bound <code class="language-math math-inline">g(K) \leq g(\Sigma_1)</code> admits only genus-<code class="language-math math-inline">1</code> prime torus knots (such as the trefoil <code class="language-math math-inline">T_{2,3}</code>), excluding the higher-genus carriers <code class="language-math math-inline">T_{2,5}</code> and <code class="language-math math-inline">T_{2,7}</code>. Since <code class="language-math math-inline">\pi_1(\Sigma_1) = \mathbb{Z}^2</code> is abelian, every <code class="language-math math-inline">\mathrm{SU}(2)</code> representation factors through a <code class="language-math math-inline">\mathrm{U}(1)</code> subgroup, reducing the holonomy group to an abelian torus.</p>
+<p><strong>The torus also fails observability.</strong>
+Over <code class="language-math math-inline">\Sigma_1</code>, flat <code class="language-math math-inline">\mathrm{SU}(2)</code> connections have holonomy contained in <code class="language-math math-inline">\mathrm{U}(1) \subset \mathrm{SU}(2)</code> and are therefore <strong>reducible</strong>: <code class="language-math math-inline">H^0(\Sigma_1, \mathrm{Ad}(P)) \neq 0</code>, since the Cartan subalgebra <code class="language-math math-inline">\mathfrak{u}(1) \subset \mathfrak{su}(2)</code> supplies a nonzero parallel section. Consequently <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) \neq 0</code>, so the observability axiom fails and the torus is a quantum pre-universe (QPU) rather than a QOU.</p>
+<p><strong>Contrast with the Descartes universe.</strong></p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:torus-ns-regular-table-data">Table</a>.</p>
+<p>The two-torus is the simplest spectral surface with <code class="language-math math-inline">\chi(\mathcal{S}) = 0</code> and categorical NS-regularity (<code class="language-math math-inline">\mathrm{NS}(A) = e(\xi) = 0</code>). Its abelian fundamental group simultaneously prevents it from supporting an irreducible QOU.</p>
+<p><strong>Other <code class="language-math math-inline">\chi = 0</code> examples (2D spectral surfaces vs 3-manifolds).</strong>
+Any genus-1 spectral surface <code class="language-math math-inline">\mathcal{S}</code> has <code class="language-math math-inline">\chi(\mathcal{S}) = 0</code> (such as the flat 2-torus <code class="language-math math-inline">\mathbb{R}^2/\mathbb{Z}^2</code> or a complex elliptic curve) and is categorically NS-regular in the same sense. <em>Scope note on 3-manifolds:</em> closed orientable 3-manifolds <code class="language-math math-inline">M^3</code> — such as <code class="language-math math-inline">\mathbb{T}^3</code>, the Heisenberg nilmanifold <code class="language-math math-inline">\mathrm{Heis}(\mathbb{Z}) \backslash \mathrm{Heis}(\mathbb{R})</code>, Seifert 3-manifolds, and the unit tangent bundle <code class="language-math math-inline">\mathrm{UT}(\Sigma_4)</code> of Bring's surface — satisfy <code class="language-math math-inline">\chi(M^3) = 0</code> automatically by Poincaré duality, whereas <code class="language-math math-inline">\mathrm{NS}(A) = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})</code> is defined on the 2D spectral surface <code class="language-math math-inline">\mathcal{S}</code> and does not settle 3D Navier--Stokes regularity on <code class="language-math math-inline">M^3</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/torus-ns-regular.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/torus-ns-regular.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>ex:torus-ns-regular</dd>
+<dt>kind</dt><dd>example</dd>
+<dt>title</dt><dd>The torus quantum universe: $\chi(A) = 0$ and NS regularity</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li><li>papers/quantum-observable-universe/blocks/def-ns-obstruction</li><li>papers/quantum-observable-universe/blocks/thm-ns-singularity-descartes</li></ul></dd>
+<dt>tags</dt><dd><ul><li>example</li><li>torus</li><li>euler-characteristic</li><li>ns-regular</li><li>contrast</li></ul></dd>
+<dt>text</dt><dd>torus-ns-regular.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29) (qou-aemx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aemx",
+  "dcterms:title": "The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-28T16:32:49Z",
+  "dcterms:modified": "2026-11-29T10:24:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-rgiz/",
+      "dcterms:identifier": "qou-rgiz",
+      "dcterms:title": "Arc: alpha_EM per-loop measure 1/(8pi) — non-abelian Stokes germ route (owner-gated on MOC/Phi, low program-value)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aemx--lean-and-compute-are-two-different-alpha-em-deriv.md"
+  },
+  "dcterms:description": "Found while re-examining the two open knobs on `m_K/m_pi` (the framework's\nonly scoreable L2 result). Probe:\n[`computations/alpha_em_lean_vs_compute_divergence_probe.py`](../computations/alpha_em_lean_vs_compute_divergence_probe.py).\nAudit: `docs/audits/2026-08-28-alpha-em-lean-vs-compute-divergence.md`.\n\n## The finding\n\nTwo constructions of `alpha_em^-1` live in the corpus and share **no**\ningredient:\n\n| | prefactor | kappa | value | vs CODATA |\n|---|---|---|---|---|\n| `em-coupling-chern-simons.lean` | `45*[3]_q` = 136.9668 | `8*q` = 8.8798 | 137.035999532 | **+2.59 ppb** |\n| `meson_em_sinh_closed_form.py` | `q*[9]_q*[10]_q` = 136.8232 | det ratio = 1.7216 | 137.035935094 | **-467.6 ppb** |\n\nPrefactors differ by 1049 ppm; the kappas by a factor of 5.16; the results by\n470 ppb.\n\nThree consequences:\n\n1. **The cited formalisation is not the computation.**\n   `per_observable_100x_status.py` imports `alpha_em_inv_derived`, i.e. the\n   -467.6 ppb one. So \"m_K/m_pi is conditional on the Chern-Simons conjecture\n   class in `em-coupling-chern-simons.lean`\" names a premise the number does\n   not rest on.\n2. **The empirical form fits 180x better.** The .lean's own docstring says\n   `kappa = 8q` is empirical -- *\"The '8 = dim(su(3)) = gluon octet'\n   interpretation is post-hoc; no structural derivation links su(3) gluon\n   dimension to alpha_EM.\"* The derived Gram-ratio form is the one 467 ppb out.\n   A more-empirical construction fitting better is the anti-fit signature.\n3. **The .lean docstring contradicts its own def.** It describes kappa as \"a\n   Gram-determinant ratio from the Chern-Simons ...\" while the `def` is\n   `8 * q`. The producer computes the actual determinant ratio: 1.7216.\n\n## What is NOT claimed\n\nNot that either is wrong -- that is the open question. Not that the scorecard\nmoves: it does not, this is about what the number is conditional ON.\n\n## Corrections to the red-team audit (2026-08-22) this implies\n\n- **\"imports experimental alpha_em\" is STALE.** The literal\n  `mp.mpf(\"137.035944\")` is gone; alpha_em is computed from framework objects.\n- **\"conditional on an open Lean `sorry`\" is STALE IN MECHANISM.**\n  `em-coupling-chern-simons.lean` compiles exit 0 with **zero** sorries; the\n  single `sorry` token in it is the word inside a comment describing its own\n  past. It carries two unproved conjecture *classes* with no instance.\n  **The epistemic status is UNCHANGED** -- a class-axiomatised conjecture is not\n  a proof (AGENTS.md \"Axiomatization is NOT a Proof\") -- so **0/5 unconditional\n  still stands**. Do not report the missing `sorry` as an improvement.\n\n## Next\n\nDecide which construction is canonical, or establish that they are the same\nobject under a reparametrisation (the 1049 ppm prefactor gap says they are not).\nUntil then the corpus asserts two incompatible alpha_em values.\n\n\n## 2026-08-28 — half answered: NOT one object; and my own emphasis corrected\n\n**\"Are they the same object under a reparametrisation?\" — NO, settled\nsymbolically.** Lean's prefactor is `45(q⁶−1)/(q²(q²−1))`; the compute's is a\ndegree-32 cyclotomic product over `q¹⁶`. They differ by 1.5× at q→1 and by\n~1973× at q=2, and **cross at q\\* = 1.11015574, 0.016 % from q₀**. The 1049 ppm\nagreement is where the crossing sits, not shared structure — and is expected,\nsince both target ≈137 near the same point.\n\n**Genericity test on both κ** (window giving |err| < 100 ppb):\n\n| | claimed | window | width | % of claimed | inside? |\n|---|---:|---|---:|---:|:--:|\n| Lean `8q` | 8.8798 | [8.4744, 9.2648] | 0.790 | 8.9 % | yes |\n| compute Gram | 1.7216 | [1.8739, 1.9567] | 0.083 | 4.8 % | no |\n\n- `8q` is **in range, not forced** — the window also admits the integer 9\n  (33 ppb).\n- But bare `κ = 8`, the file's own *\"dim su(3) gluon octet\"* reading, gives\n  **−220 ppb and misses**. The `q` factor does the work, not the 8.\n- The Gram κ misses a *relatively tighter* window by 10 % — behaving like a\n  prediction that is not quite right.\n\n**RETRACTING MY OWN EMPHASIS.** The original entry (and PR #5886's body) called\nthe 181× gap an *\"anti-fit signature pointing the wrong way\"*. Over-stated: a\nloosely-constrained empirical parameter beating a tightly-constrained derived\none is near what neutral assumptions predict. The measured facts stand; the\ninference from them does not. Corrected in audit §8.\n\n## Still open — the canonical question\n\nWhich construction is canonical is **not** settled. What is settled is that the\nchoice is real (they are different objects), and that the derived one is the\none making a falsifiable, currently-failing claim. Deciding it needs an owner\nor a structural argument for one prefactor over the other — `45·[3]_q` vs\n`q·[9]_q·[10]_q` — which nothing in the corpus currently supplies.\n\n\n## 2026-08-28 (later) — the `8` IS structural, and I withdraw \"nothing in the corpus argues\"\n\nI closed the previous entry with *\"nothing in the corpus argues for `45·[3]_q`\nover `q·[9]_q·[10]_q`.\"* I had not run all six grep paths. Running them:\n\n**`8 = Vol(𝓑₃)/G`, exactly.** The Borromean rings `L6a4` — this framework's\n**nucleon** knot — have `Vol = 2·V_oct = 8G` with `V_oct = 4G`, G Catalan.\nMachine-checked to 30 digits; residual exactly 0. Already live and\nload-bearing: the nucleon row of `fundamental-knots-operator-basis`, and the\nbinding scale `α = m_e·8G` in `binding-knots-visual-inventory`. And stated as\nthe κ reading outright in\n`computations/_deprecated/alpha_em_q9_q10_derivation.py`: **`κ = 8q =\nq · Vol(𝓑₃)/G`**.\n\n**The live `.lean` carried the weaker of two available readings** — `dim su(3)\n= gluon octet`, which it correctly called post-hoc — while the corpus held an\nexact one it did not cite. Docstring corrected this tranche, caveats kept.\n\n**This revises my own §7 framing.** *\"The q does the work, not the 8\"* is wrong\nunder the corpus reading: `q·Vol(𝓑₃)/G` is **one object**, so the `q` is part\nof the claimed structure. Bare `κ = 8` missing at −220 ppb is *consistent with*\nthat, not damaging to it. The measurement is unchanged.\n\n**A chronology also exists, and I missed it.** The same deprecated file shows\n`45·[3]_q` **replaced** `q·[9]_q·[10]_q` — *\"REFINED FORMULA (replaces the\ntroublesome 1.6 mystery constant)\"*, the older form's correction needing a\n`1.6` that PSLQ could not identify. So **production compute uses the superseded\nprefactor**, now with a Gram κ instead of the 1.6 — a later, different\ndevelopment.\n\n## Still open, and now sharper\n\n1. **The combination.** The identity fixes the `8`; it does not fix the power\n   of `q` multiplying it. `Vol/G` and `q²·Vol/G` are not excluded.\n2. **The cross-sector step — the load-bearing gap.** Why should a **nucleon**\n   knot's volume set a coefficient in an **electromagnetic** coupling? Nothing\n   found addresses this.\n3. **Genericity unmoved.** κ ∈ [8.474, 9.265] still admits the integer 9\n   (33 ppb): `8q` is in range, not forced.\n4. **Does the revival supersede the supersession?** `q·[9]_q·[10]_q` was\n   retired for needing an unidentifiable constant, then revived with a derived\n   Gram κ. Whether that reinstates it is the canonical question, still open.\n\n\n## 2026-08-28 (later still) — the cross-sector gap is a DILEMMA, and the corpus argues against the easy horn\n\nPursued the load-bearing open item. It does not close; it sharpens.\n\n**The identity is not generic.** Only **2 of 9** corpus/standard hyperbolic\nknots give an integer `Vol(K)/G` — Whitehead (4) and Borromean (8), both\noctahedral. So the `8` is genuinely constrained, not a re-description. But the\nconstraint is *octahedral decomposability*, which has no bearing on EM.\n\n**The corpus's own sector rule runs against the volume reading.**\n`fundamental-knots-operator-basis` states, in the same table that carries the\n`8G`: *\"Torus knots carry zero hyperbolic volume, representing the massless,\nforce-carrying sector. Hyperbolic knots carry positive volume, which translates\nto mass via Vol(K)/ℏ_q².\"* — and places the **photon**, the EM carrier, as \"not\na knot\", `J = 1 (bare)`, in the **zero-volume** sector.\n\nSo a **nucleon** volume inside the **electromagnetic** coupling crosses the\nframework's own volume↔mass / zero-volume↔carrier boundary.\n\n**The dilemma:**\n\n- If the **volume** does the work → it crosses that stated boundary.\n- If only the **integer 8** does the work → the knot reading adds nothing over\n  `κ = 8q` and the post-hoc charge returns, just aimed at a different gloss.\n\n**This is not a numerical question and no probe will settle it.** It needs\neither a structural argument for why a mass-channel invariant may enter a\nforce-carrier coupling, or an explicit statement that only the integer is\nmeant. That is an owner/structural call, which is why this bean stays open.\n\n## 2026-08-29 — RETRACTION of the cross-sector dilemma: the block's .lean is STALE vs its own .md\n\nI spent two tranches analysing `em-coupling-chern-simons.lean` without checking\nit against `em-coupling-chern-simons.md`. They state **different formulas**.\n\n| | formula | κ | value |\n|---|---|---|---|\n| **`.md`** (live) | `q·[9]_q·[10]_q·(1 + δ/(1−δκ))` | Gram ratio ≈ **1.7216** | 137.035935093976 |\n| **`.lean`** | `45·[3]_q·(1 + δ + κδ²)` | **`8q`** ≈ 8.8798 | 137.035999531717 |\n\n**470.2 ppb apart.** The `.md` reproduces the production compute *exactly*\n(137.035935093976, byte-for-byte). And the `.md` names the `.lean`'s form as\nits own **superseded** version: *\"The order-δ² form … **which this proposition\npreviously displayed** … costs 11.06 ppb.\"*\n\n**So the cross-sector dilemma is WITHDRAWN as a statement about the framework.**\nThe live formula uses **torus knots** `T_{2,9}`, `T_{3,5}`, and the `.md` says\noutright: *\"non-hyperbolic. Their τ-image geometric invariant is the\nChern–Simons functional, **not the hyperbolic volume**.\"* Zero volume, CS\ninvariant — exactly what the sector rule prescribes for a carrier. No nucleon\nvolume in the live formula at all.\n\n**What survives:** `Vol(𝓑₃)/G = 8` is still exact and non-generic; `8q` is\nforced within its ansatz family (below). Both are true statements about a\n**superseded** coefficient.\n\n**What is derivable** (measured on the superseded form; window `[8.4744, 9.2648]`):\n`κ = c·q` → **c = 8 unique**; `κ = 8·q^n` → **n = 1 unique**; both free → three\npairs land, (8,1) best by ~13×.\n\n**The lesson, and it is the corpus-grep discipline one level in:** a block's\n`.lean` is not a primary source for the block's claim — the `.md` is. AGENTS.md\nsays as much (\"the narrative/authoritative human-readable face\"); I treated the\nLean as authoritative for two tranches and built a dilemma on it.\n\n**The live block is honest about its own gap** — κ *\"unproved\"*, *\"not computed\nend-to-end\"*, fit value *\"≈ 1.8878\"*, *\"the entire ansatz uses the wrong\ndecomposition\"* — matching this arc's independent finding that the Gram κ misses\n(needs ≈ 1.9153). No over-claim there.\n\n## Now open, and it is a different item\n\nThe defect is a **stale Lean sibling** (`proof-statement-integrity`): the `.lean`\ndoes not state its `.md`'s claim. Fixing it means formalising the resummed\nGram-κ form. Not done here — it is a real content change and the target κ is\nitself an unproved conjecture class, so the shape of the fix is an author call.\n---\n\n## Follow-on 2026-08-29 — the divergence is a CLASS (bean `qou-mdlv`, PR #5936)\n\nPR #5931 retracted this bean's cross-sector dilemma on the finding that\n`em-coupling-chern-simons`'s `.lean` states a formula its own `.md` supersedes.\nThe next question was whether that is a one-off. It is not.\n\nGrepping content `.md` for blocks that announce their own supersession gives\nsix; of the four that have Lean, **two are divergent**. The second is\n`prop:centered-hecke-variance-positive`, whose `.md` moved from convention C to\nconvention D on 2026-08-09 — explicitly withdrawing `Var(σ_i) ≈ 0.855` — while\nits Lean sibling kept the C parameter, the dropped Wenzl hypothesis, and the\nwithdrawn figure, for 19 days.\n\nThat second case is worse than a stale docstring. The old encoding carried\n\n    term1_pos : 0 < (q - q⁻¹) * z\n    term2_pos : 0 < 1 - z²\n\nas §3b context-class axioms. Under D they are not jointly satisfiable on the\n`.md`'s domain: `term1_pos` forces `q > 1`, `term2_pos` forces `q < ψ` (the\nsupergolden ratio, `q³ = q²+1`, ψ ≈ 1.4655712319). So the class was inhabited\nonly on `q ∈ (1, ψ)` while the `.md` claims all `q > 0` — and `q = 1`, where the\n`.md` says the minimum 3/4 is *attained*, is excluded. Fixed in #5936 by\nderiving the closed form instead: six sorry-free, axiom-free declarations\nreplacing two class axioms.\n\n**Both cases were invisible to every existing gate**, and the reason generalises:\nthe stale files type-check, so a compile does not catch them, and nothing\ncompares an `.md`'s displayed formula against its resolved `.lean`. The grep\nabove finds only blocks whose prose *says* it was superseded, so it is a lower\nbound. Carried forward in `qou-mdlv`.\n\n\n---\n\n## CORRECTION 2026-08-29 — the 470 ppb compares the `.md` to a DIFFERENT conjecture\n\nRe-read `em-coupling-chern-simons.lean` closely while writing up why its repair\nis an author call, and found that this bean's own framing — including its title —\nwas imprecise in a way that matters.\n\n**The file carries TWO conjecture classes for `1/α_EM`, and the block's\n`lean.ref` points at only one of them:**\n\n| class in the file | formula it is built on | `.ts` `lean.ref` points here? |\n|---|---|---|\n| `AlphaEmGluonOctetConjecture` | `alphaEmInvCorrected = 45·[3]_q·(1 + δ + κδ²)`, `κ = 8q` | **no** |\n| `ChernSimonsCorrectionConjecture` | `q·[9]_q·[10]_q·(…)` | **yes** — `.ts` line 9 |\n\nSo the `45·[3]_q` / `κ = 8q` form this bean repeatedly calls *\"the Lean\"* belongs\nto the **uncited** class. The class the block actually references carries the\n**same prefactor as the `.md`** — `q·[9]_q·[10]_q` — and differed only in taking\nthe **truncated** `(1 + δ_CS + κδ_CS²)` where the `.md` gives the **resummed**\n`(1 + δ_CS/(1 − δ_CS·κ))`.\n\n**Measured cost of that real divergence: 11.07 ppb, not 470.** Re-derived at\n50 dps at the proton pin with the Witten `κ ≈ 1.722`:\n\n| form | `1/α` | vs CODATA-2022 |\n|---|---|---|\n| resummed (the `.md`) | `137.0359352` | −466.7 ppb |\n| truncated (the docstring) | `137.0359337` | −477.8 ppb |\n\ndifference **11.0676 ppb**, reproducing the `.md`'s own stated `11.06`. The\n`.md`'s other two figures check out independently too (`137.0359351`, `−468 ppb`).\n\n**What stays true.** The file does contain a construction 470 ppb from the `.md`\n— `alphaEmInvCorrected` — and the production compute does follow the `.md`. Two\nrival conjectural formulas for one observable living in one file, only one cited,\nis a real finding. What was wrong is calling the uncited one *\"the block's\nLean\"*, and therefore sizing the block's `.md`/`.lean` divergence at 470 ppb when\nit is 11.\n\n**Root cause, and it is the same one this bean already records.** I read the file\nfor *a* formula rather than for *which declaration the block cites*, exactly as I\nearlier read the `.lean` instead of the `.md`. One level further in: **within a\nfile, the `lean.ref` names the declaration — a formula that merely shares the\nfile is not the block's claim.**\n\nThe docstring is corrected in the same tranche (resummed form + the measured\n11.07 ppb). The `opaque` Prop and the absent instance are untouched: what the\nconjecture asserts, which `κ` it asserts it of, and whether the tier is algebraic\nor numerical remain author decisions.\n\n\n---\n\n## 2026-08-29 — TWO of the three stated causes of the -467 ppb are now CLOSED (PR #6000)\n\nThe block offered three explanations for its residual. It had already excluded\none itself (the truncation: the tower is geometric and resums, worth 11.07 ppb\nagainst a 468 ppb gap). The other two were the ambiguities it names in `κ`.\nBoth are now closed, and neither closes the way the block expected.\n\n**1. The basis choice is not an ambiguity at all.** The block lists *\"the\nchoice of basis for the rank-2 sublattice\"* as unfixed. A Gram matrix\ntransforms by congruence `G ↦ BᵀGB`, so `det` acquires `(det B)²` — the **same**\nfactor on the classical and the q-deformed side, where it cancels. `κ` is\nindependent of the basis for **every** invertible `B`: unimodular,\nnon-unimodular (a finite-index sublattice), or irrational.\n\nLean, sorry-free, `#print axioms` = the three standard ones:\n`QOU/Archimedean/GramDetRatioCongruence.lean` — `det_congr_eq` (any `CommRing`),\n`gramDetRatio_congr_invariant` (a `Field`), `gramDetRatio_indep_of_basis`.\nConfirmed numerically to 60 digits under all three kinds of `B`.\n\nThis is the determinant analogue of `gauge_ratio_invariant` in\n`QOU/Archimedean/GaugeGroupThreeScale.lean` — the corpus already held the\ndegree-0 ratio principle for Schur scalars and had **not** applied it here.\nNothing in the QOU tree carried a det-congruence lemma before this.\n\n**2. The q-reading family is finite, and none of it lands.** The block's other\nnamed ambiguity — *\"the explicit form of `s_i, ℓ, c_i` in the q-deformed\nsetting\"* — is enumerable: each of `s`, `ℓ`, `c` and `CS` admits two readings of\n*\"replace `m,n` with `[m]_q,[n]_q`\"* (deform the composite, or deform its\nconstituents), giving **16** combinations, of which the shipped producer is one.\n\nAt the proton pin, `κ` spans `[-10.92, 144.61]` and **none** of the 16 falls in\nthe `[1.8739, 1.9567]` window that would bring `1/α` within 100 ppb.\n\n| reading | κ | ppb |\n|---|---:|---:|\n| shipped (`s,ℓ,c` constituents, CS deformed) | 1.7216 | **−467.6** |\n| `s` composite, rest as shipped | 2.1155 | +483.6 |\n| all composite, CS classical | 3.2650 | +3266 |\n| `s,ℓ,c` constituents, CS classical | 144.61 | +442899 |\n\nProbe: `computations/alpha/alpha_em_kappa_qdeformation_family_probe.py`. Its\nshipped row reproduces `_alpha_em_inv_derived` at **rel-diff 0.0** — without\nthat cross-check the table would be about the script, not the corpus.\n\n**Do not read the bracketing as evidence.** The needed 1.9153 sits between the\nshipped 1.7216 and the next reading's 2.1155. The map `κ ↦ 1/α` is monotone and\nthe 16 values span two orders of magnitude, so *some* adjacent pair brackets\nalmost any target in range. It carries no information.\n\n**Nor is \"the shipped reading is closest of 16\" evidence for it.** That is what\nselecting for closeness produces. It is the reading someone chose, and the\nplausible reason they chose it.\n\n**Scope, per AGENTS.md.** Scope-**(a)**: the `[m]_q` substitution family,\n*alone*, does not supply the needed `κ`. **Not** scope-(b): a Gram-determinant\n`κ` is not excluded, because a **different pairing** — different matrix entries,\nrather than a different reading of these ones — is untouched by the enumeration.\n\n**What survives.** Exactly the block's own third alternative, now the only one\nleft standing: *\"the entire ansatz uses the wrong decomposition.\"* That is no\nlonger one hypothesis among three; it is the residual. Closing `κ` structurally\nstill requires deriving the pairing, which nothing in the corpus supplies.\n\n**Not changed:** no number in the block moves. The prediction, the −467 ppb\nresidual, and the required `κ ≈ 1.9153` are all as they were. The `opaque` Prop\nand its absent instance are untouched — which tier the conjecture belongs to\nremains an author call, and the 0/5-unconditional L2 count is unaffected.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-16 — On-`main` Verification of `.lean`/`.md` Alignment (`b36554ecec`, `9d726d6caa`, `114b24ba5b`) & `Q-3L2L-1 = 1` Cross-Link (`litlfred/qou#8141`)\n\n- **Verified on `main`:**\n  - `folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.lean` and `folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.md` are now aligned on `main` (landed in `9d726d6caa` and `b36554ecec`, moved to `folio/` in `114b24ba5b`, updated in `e389b33b05`, `0` `sorry`):\n    - Proves `carrierLinking_eq` ($\\ell = 17$), `gramDetRatio_congr` (basis-invariance of $\\kappa = \\det G^{\\mathrm{cl}}_{\\mathrm{CS}} / \\det G_q$ under $G \\mapsto B^T G B$, also in `QOU/Archimedean/GramDetRatioCongruence.lean`), `csTower_resums` ($\\sum_{j \\ge 1} \\delta^j \\kappa^{j-1} = \\delta / (1 - \\delta \\kappa)$ for $|\\delta \\kappa| < 1$), and `csTower_partialSum_two`.\n    - States `ChernSimonsCorrectionConjecture` with `Gq : Matrix (Fin 2) (Fin 2) ℝ` carried as an explicit parameter and **no instance** (and no CODATA literal in any statement; the superseded `alphaEmInvGluonOctet` is retained only as a plain provenance definition).\n  - Companion epic `qou-3l2l` formalization of the $(4,1)$ standard block Hoefsmit/Markov Gram and Schur reduction landed in `folio/quantum-observable-universe/lean/QOU/AlphaEM/StdBlockHoefsmitMarkovSchur.lean` (`qou-mxnu`, `qou-vbz4`, commit `593cd323f3c15de52fd2e46e8f2346c6fd815c68`, PR `https://github.com/litlfred/qou/pull/8141`).\n- Kept at `status: in-progress` per owner governance (structural derivation of the $q$-deformed CS pairing `Gq` / $\\kappa$ remains open).\n\n## 2026-11-20 (PR #8562, bean qou-q0pl)\nFour alpha functionals measured side by side at the one-term proton / two-term\n(#8554) / muon pins (docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md):\nform B -0.365/+75.970/+78.998 ppb; form A +0.994/+77.329/+80.357; CS tower\n-467.636/-390.982/-387.942; ruled-out 45[3]_q +2.588/+5.885/+6.016. Form B and\nthe CS tower are different functions of q (additive term 8/(12 pi) constant vs\npi^2(98/45)[2]_q/2 hbar_q^2), coincident only at q0 — not truncations of one\nanother. The gram_kappa_numerical_value sorry was a false statement and is\nreplaced by a sorry-free refutation; kappa = 1.7216 is det G_cl/det G_q and\nnever used gramKappa (bean qou-wkgp). Status unchanged: the CS-tower conjecture\nclass still has no instance.\n\n**2026-11-20T14:28:57Z — OWNER RULING (Carl, session 01VQDpPd): keep BOTH α_em forms, labelled; no pick by residual.**\nForm B (q[9][10] + 8/(12π) + αH(1−h²α); scorecard α_em⁻¹ row, −0.365 ppb) and the CS tower\n(meson_em_sinh_closed_form.alpha_em_inv_derived; m_K/m_π and c_em, −467.6 ppb) are structurally\ndifferent functions of q (PR #8562), so no truncation choice reconciles them. Each consumer keeps its\nown, labelled, until one is derived. Bean stays open.\n\n## 2026-11-20T14:39:28Z W13 — owner asked \"if derived+proved, update compute; if not, work on it\"\n\nForm-B status for the default question: conditional + selected. Uses only q0 and Bring data (not circular), but H=[2]_q/(8pi) is 'empirical' in its own docstring; AlphaEmFixedPointNormalization carries codata_consistent as a field, no instance; the solver keeps the form with the smallest CODATA residual (alpha_em_4pi_fixed_point_solve.py:188); residual is +76 ppb at the q_2t pin. Not switched to default. Note: that witness compares against the Cs-recoil 137.035999084 (experimental_constants.py keeps it deliberately) — PR #8574 now names this in sm-params-gauge-couplings.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-04 — α_EM chain and meson leg (thread \"Derive the α_EM chain and meson leg\", PR litlfred/qou#11619)\n\n- Canonical form: settled by owner card 2026-12-04 16:53Z (Form C is the conjecture, Form B its one-loop truncation; Seifert and Witten CS arms retired to labelled backups). The uncited `AlphaEmGluonOctetConjecture` class is gone from main. For qou-aemx: recommend completion once #11619 merges.\n- The m_K/m_π row uses the Form B cubic (not the Witten tower its text claimed); Form C would move it by −3.5e-5 ppb. Its +51.43 ppb is entirely the (3,4) pair and the EM addend (qou-mk34, qou-mkem).\n- New Lean `QOU/EightfoldWay/ParabolicPairFamily.lean`: α tree and meson core are P_N = [N]_q[N+1]_q at N = 9 and N = 3; all-N Clebsch–Gordan count and parabolic index proved over a comm ring; each selection is one integer. Audit `docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-aemx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-aemx</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-28T16:32:49Z">2026-08-28 16:32 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:33Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aemx--lean-and-compute-are-two-different-alpha-em-deriv.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-aemx--lean-and-compute-are-two-different-alpha-em-deriv.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-aemx</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-28T16:32:49Z">2026-08-28 16:32 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:33Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-rgiz/">Arc: alpha_EM per-loop measure 1/(8pi) — non-abelian Stokes germ route (owner-gated on MOC/Phi, low program-value)</a> <a href="../qou-rgiz/"><code>qou-rgiz</code></a></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found while re-examining the two open knobs on <code>m_K/m_pi</code> (the framework's
+only scoreable L2 result). Probe:
+<a href="../computations/alpha_em_lean_vs_compute_divergence_probe.py"><code>computations/alpha_em_lean_vs_compute_divergence_probe.py</code></a>.
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-28-alpha-em-lean-vs-compute-divergence.md"><code>docs/audits/2026-08-28-alpha-em-lean-vs-compute-divergence.md</code></a>.</p>
+<h2>The finding</h2>
+<p>Two constructions of <code>alpha_em^-1</code> live in the corpus and share <strong>no</strong>
+ingredient:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>prefactor</th>
+<th>kappa</th>
+<th>value</th>
+<th>vs CODATA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>em-coupling-chern-simons.lean</code></td>
+<td><code>45*[3]_q</code> = 136.9668</td>
+<td><code>8*q</code> = 8.8798</td>
+<td>137.035999532</td>
+<td><strong>+2.59 ppb</strong></td>
+</tr>
+<tr>
+<td><code>meson_em_sinh_closed_form.py</code></td>
+<td><code>q*[9]_q*[10]_q</code> = 136.8232</td>
+<td>det ratio = 1.7216</td>
+<td>137.035935094</td>
+<td><strong>-467.6 ppb</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Prefactors differ by 1049 ppm; the kappas by a factor of 5.16; the results by
+470 ppb.</p>
+<p>Three consequences:</p>
+<ol>
+<li><strong>The cited formalisation is not the computation.</strong>
+<code>per_observable_100x_status.py</code> imports <code>alpha_em_inv_derived</code>, i.e. the
+-467.6 ppb one. So "m_K/m_pi is conditional on the Chern-Simons conjecture
+class in <code>em-coupling-chern-simons.lean</code>" names a premise the number does
+not rest on.</li>
+<li><strong>The empirical form fits 180x better.</strong> The .lean's own docstring says
+<code>kappa = 8q</code> is empirical -- <em>"The '8 = dim(su(3)) = gluon octet'
+interpretation is post-hoc; no structural derivation links su(3) gluon
+dimension to alpha_EM."</em> The derived Gram-ratio form is the one 467 ppb out.
+A more-empirical construction fitting better is the anti-fit signature.</li>
+<li><strong>The .lean docstring contradicts its own def.</strong> It describes kappa as "a
+Gram-determinant ratio from the Chern-Simons ..." while the <code>def</code> is
+<code>8 * q</code>. The producer computes the actual determinant ratio: 1.7216.</li>
+</ol>
+<h2>What is NOT claimed</h2>
+<p>Not that either is wrong -- that is the open question. Not that the scorecard
+moves: it does not, this is about what the number is conditional ON.</p>
+<h2>Corrections to the red-team audit (2026-08-22) this implies</h2>
+<ul>
+<li><strong>"imports experimental alpha_em" is STALE.</strong> The literal
+<code>mp.mpf("137.035944")</code> is gone; alpha_em is computed from framework objects.</li>
+<li><strong>"conditional on an open Lean <code>sorry</code>" is STALE IN MECHANISM.</strong>
+<code>em-coupling-chern-simons.lean</code> compiles exit 0 with <strong>zero</strong> sorries; the
+single <code>sorry</code> token in it is the word inside a comment describing its own
+past. It carries two unproved conjecture <em>classes</em> with no instance.
+<strong>The epistemic status is UNCHANGED</strong> -- a class-axiomatised conjecture is not
+a proof (AGENTS.md "Axiomatization is NOT a Proof") -- so <strong>0/5 unconditional
+still stands</strong>. Do not report the missing <code>sorry</code> as an improvement.</li>
+</ul>
+<h2>Next</h2>
+<p>Decide which construction is canonical, or establish that they are the same
+object under a reparametrisation (the 1049 ppm prefactor gap says they are not).
+Until then the corpus asserts two incompatible alpha_em values.</p>
+<h2>2026-08-28 — half answered: NOT one object; and my own emphasis corrected</h2>
+<p><strong>"Are they the same object under a reparametrisation?" — NO, settled
+symbolically.</strong> Lean's prefactor is <code>45(q⁶−1)/(q²(q²−1))</code>; the compute's is a
+degree-32 cyclotomic product over <code>q¹⁶</code>. They differ by 1.5× at q→1 and by
+~1973× at q=2, and <strong>cross at q* = 1.11015574, 0.016 % from q₀</strong>. The 1049 ppm
+agreement is where the crossing sits, not shared structure — and is expected,
+since both target ≈137 near the same point.</p>
+<p><strong>Genericity test on both κ</strong> (window giving |err| &#x3C; 100 ppb):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">claimed</th>
+<th>window</th>
+<th align="right">width</th>
+<th align="right">% of claimed</th>
+<th align="center">inside?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lean <code>8q</code></td>
+<td align="right">8.8798</td>
+<td>[8.4744, 9.2648]</td>
+<td align="right">0.790</td>
+<td align="right">8.9 %</td>
+<td align="center">yes</td>
+</tr>
+<tr>
+<td>compute Gram</td>
+<td align="right">1.7216</td>
+<td>[1.8739, 1.9567]</td>
+<td align="right">0.083</td>
+<td align="right">4.8 %</td>
+<td align="center">no</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>8q</code> is <strong>in range, not forced</strong> — the window also admits the integer 9
+(33 ppb).</li>
+<li>But bare <code>κ = 8</code>, the file's own <em>"dim su(3) gluon octet"</em> reading, gives
+<strong>−220 ppb and misses</strong>. The <code>q</code> factor does the work, not the 8.</li>
+<li>The Gram κ misses a <em>relatively tighter</em> window by 10 % — behaving like a
+prediction that is not quite right.</li>
+</ul>
+<p><strong>RETRACTING MY OWN EMPHASIS.</strong> The original entry (and <a href="https://github.com/litlfred/qou/pull/5886">PR #5886</a>'s body) called
+the 181× gap an <em>"anti-fit signature pointing the wrong way"</em>. Over-stated: a
+loosely-constrained empirical parameter beating a tightly-constrained derived
+one is near what neutral assumptions predict. The measured facts stand; the
+inference from them does not. Corrected in audit §8.</p>
+<h2>Still open — the canonical question</h2>
+<p>Which construction is canonical is <strong>not</strong> settled. What is settled is that the
+choice is real (they are different objects), and that the derived one is the
+one making a falsifiable, currently-failing claim. Deciding it needs an owner
+or a structural argument for one prefactor over the other — <code>45·[3]_q</code> vs
+<code>q·[9]_q·[10]_q</code> — which nothing in the corpus currently supplies.</p>
+<h2>2026-08-28 (later) — the <code>8</code> IS structural, and I withdraw "nothing in the corpus argues"</h2>
+<p>I closed the previous entry with <em>"nothing in the corpus argues for <code>45·[3]_q</code>
+over <code>q·[9]_q·[10]_q</code>."</em> I had not run all six grep paths. Running them:</p>
+<p><strong><code>8 = Vol(𝓑₃)/G</code>, exactly.</strong> The Borromean rings <code>L6a4</code> — this framework's
+<strong>nucleon</strong> knot — have <code>Vol = 2·V_oct = 8G</code> with <code>V_oct = 4G</code>, G Catalan.
+Machine-checked to 30 digits; residual exactly 0. Already live and
+load-bearing: the nucleon row of <code>fundamental-knots-operator-basis</code>, and the
+binding scale <code>α = m_e·8G</code> in <code>binding-knots-visual-inventory</code>. And stated as
+the κ reading outright in
+<code>computations/_deprecated/alpha_em_q9_q10_derivation.py</code>: <strong><code>κ = 8q = q · Vol(𝓑₃)/G</code></strong>.</p>
+<p><strong>The live <code>.lean</code> carried the weaker of two available readings</strong> — <code>dim su(3) = gluon octet</code>, which it correctly called post-hoc — while the corpus held an
+exact one it did not cite. Docstring corrected this tranche, caveats kept.</p>
+<p><strong>This revises my own §7 framing.</strong> <em>"The q does the work, not the 8"</em> is wrong
+under the corpus reading: <code>q·Vol(𝓑₃)/G</code> is <strong>one object</strong>, so the <code>q</code> is part
+of the claimed structure. Bare <code>κ = 8</code> missing at −220 ppb is <em>consistent with</em>
+that, not damaging to it. The measurement is unchanged.</p>
+<p><strong>A chronology also exists, and I missed it.</strong> The same deprecated file shows
+<code>45·[3]_q</code> <strong>replaced</strong> <code>q·[9]_q·[10]_q</code> — <em>"REFINED FORMULA (replaces the
+troublesome 1.6 mystery constant)"</em>, the older form's correction needing a
+<code>1.6</code> that PSLQ could not identify. So <strong>production compute uses the superseded
+prefactor</strong>, now with a Gram κ instead of the 1.6 — a later, different
+development.</p>
+<h2>Still open, and now sharper</h2>
+<ol>
+<li><strong>The combination.</strong> The identity fixes the <code>8</code>; it does not fix the power
+of <code>q</code> multiplying it. <code>Vol/G</code> and <code>q²·Vol/G</code> are not excluded.</li>
+<li><strong>The cross-sector step — the load-bearing gap.</strong> Why should a <strong>nucleon</strong>
+knot's volume set a coefficient in an <strong>electromagnetic</strong> coupling? Nothing
+found addresses this.</li>
+<li><strong>Genericity unmoved.</strong> κ ∈ [8.474, 9.265] still admits the integer 9
+(33 ppb): <code>8q</code> is in range, not forced.</li>
+<li><strong>Does the revival supersede the supersession?</strong> <code>q·[9]_q·[10]_q</code> was
+retired for needing an unidentifiable constant, then revived with a derived
+Gram κ. Whether that reinstates it is the canonical question, still open.</li>
+</ol>
+<h2>2026-08-28 (later still) — the cross-sector gap is a DILEMMA, and the corpus argues against the easy horn</h2>
+<p>Pursued the load-bearing open item. It does not close; it sharpens.</p>
+<p><strong>The identity is not generic.</strong> Only <strong>2 of 9</strong> corpus/standard hyperbolic
+knots give an integer <code>Vol(K)/G</code> — Whitehead (4) and Borromean (8), both
+octahedral. So the <code>8</code> is genuinely constrained, not a re-description. But the
+constraint is <em>octahedral decomposability</em>, which has no bearing on EM.</p>
+<p><strong>The corpus's own sector rule runs against the volume reading.</strong>
+<code>fundamental-knots-operator-basis</code> states, in the same table that carries the
+<code>8G</code>: <em>"Torus knots carry zero hyperbolic volume, representing the massless,
+force-carrying sector. Hyperbolic knots carry positive volume, which translates
+to mass via Vol(K)/ℏ_q²."</em> — and places the <strong>photon</strong>, the EM carrier, as "not
+a knot", <code>J = 1 (bare)</code>, in the <strong>zero-volume</strong> sector.</p>
+<p>So a <strong>nucleon</strong> volume inside the <strong>electromagnetic</strong> coupling crosses the
+framework's own volume↔mass / zero-volume↔carrier boundary.</p>
+<p><strong>The dilemma:</strong></p>
+<ul>
+<li>If the <strong>volume</strong> does the work → it crosses that stated boundary.</li>
+<li>If only the <strong>integer 8</strong> does the work → the knot reading adds nothing over
+<code>κ = 8q</code> and the post-hoc charge returns, just aimed at a different gloss.</li>
+</ul>
+<p><strong>This is not a numerical question and no probe will settle it.</strong> It needs
+either a structural argument for why a mass-channel invariant may enter a
+force-carrier coupling, or an explicit statement that only the integer is
+meant. That is an owner/structural call, which is why this bean stays open.</p>
+<h2>2026-08-29 — RETRACTION of the cross-sector dilemma: the block's .lean is STALE vs its own .md</h2>
+<p>I spent two tranches analysing <code>em-coupling-chern-simons.lean</code> without checking
+it against <code>em-coupling-chern-simons.md</code>. They state <strong>different formulas</strong>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>formula</th>
+<th>κ</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>.md</code></strong> (live)</td>
+<td><code>q·[9]_q·[10]_q·(1 + δ/(1−δκ))</code></td>
+<td>Gram ratio ≈ <strong>1.7216</strong></td>
+<td>137.035935093976</td>
+</tr>
+<tr>
+<td><strong><code>.lean</code></strong></td>
+<td><code>45·[3]_q·(1 + δ + κδ²)</code></td>
+<td><strong><code>8q</code></strong> ≈ 8.8798</td>
+<td>137.035999531717</td>
+</tr>
+</tbody>
+</table>
+<p><strong>470.2 ppb apart.</strong> The <code>.md</code> reproduces the production compute <em>exactly</em>
+(137.035935093976, byte-for-byte). And the <code>.md</code> names the <code>.lean</code>'s form as
+its own <strong>superseded</strong> version: <em>"The order-δ² form … <strong>which this proposition
+previously displayed</strong> … costs 11.06 ppb."</em></p>
+<p><strong>So the cross-sector dilemma is WITHDRAWN as a statement about the framework.</strong>
+The live formula uses <strong>torus knots</strong> <code>T_{2,9}</code>, <code>T_{3,5}</code>, and the <code>.md</code> says
+outright: <em>"non-hyperbolic. Their τ-image geometric invariant is the
+Chern–Simons functional, <strong>not the hyperbolic volume</strong>."</em> Zero volume, CS
+invariant — exactly what the sector rule prescribes for a carrier. No nucleon
+volume in the live formula at all.</p>
+<p><strong>What survives:</strong> <code>Vol(𝓑₃)/G = 8</code> is still exact and non-generic; <code>8q</code> is
+forced within its ansatz family (below). Both are true statements about a
+<strong>superseded</strong> coefficient.</p>
+<p><strong>What is derivable</strong> (measured on the superseded form; window <code>[8.4744, 9.2648]</code>):
+<code>κ = c·q</code> → <strong>c = 8 unique</strong>; <code>κ = 8·q^n</code> → <strong>n = 1 unique</strong>; both free → three
+pairs land, (8,1) best by ~13×.</p>
+<p><strong>The lesson, and it is the corpus-grep discipline one level in:</strong> a block's
+<code>.lean</code> is not a primary source for the block's claim — the <code>.md</code> is. AGENTS.md
+says as much ("the narrative/authoritative human-readable face"); I treated the
+Lean as authoritative for two tranches and built a dilemma on it.</p>
+<p><strong>The live block is honest about its own gap</strong> — κ <em>"unproved"</em>, <em>"not computed
+end-to-end"</em>, fit value <em>"≈ 1.8878"</em>, <em>"the entire ansatz uses the wrong
+decomposition"</em> — matching this arc's independent finding that the Gram κ misses
+(needs ≈ 1.9153). No over-claim there.</p>
+<h2>Now open, and it is a different item</h2>
+<h2>The defect is a <strong>stale Lean sibling</strong> (<code>proof-statement-integrity</code>): the <code>.lean</code>
+does not state its <code>.md</code>'s claim. Fixing it means formalising the resummed
+Gram-κ form. Not done here — it is a real content change and the target κ is
+itself an unproved conjecture class, so the shape of the fix is an author call.</h2>
+<h2>Follow-on 2026-08-29 — the divergence is a CLASS (bean <a href="../qou-mdlv/"><code>qou-mdlv</code></a>, <a href="https://github.com/litlfred/qou/pull/5936">PR #5936</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5931">PR #5931</a> retracted this bean's cross-sector dilemma on the finding that
+<code>em-coupling-chern-simons</code>'s <code>.lean</code> states a formula its own <code>.md</code> supersedes.
+The next question was whether that is a one-off. It is not.</p>
+<p>Grepping content <code>.md</code> for blocks that announce their own supersession gives
+six; of the four that have Lean, <strong>two are divergent</strong>. The second is
+<code>prop:centered-hecke-variance-positive</code>, whose <code>.md</code> moved from convention C to
+convention D on 2026-08-09 — explicitly withdrawing <code>Var(σ_i) ≈ 0.855</code> — while
+its Lean sibling kept the C parameter, the dropped Wenzl hypothesis, and the
+withdrawn figure, for 19 days.</p>
+<p>That second case is worse than a stale docstring. The old encoding carried</p>
+<pre><code>term1_pos : 0 &#x3C; (q - q⁻¹) * z
+term2_pos : 0 &#x3C; 1 - z²
+</code></pre>
+<p>as §3b context-class axioms. Under D they are not jointly satisfiable on the
+<code>.md</code>'s domain: <code>term1_pos</code> forces <code>q > 1</code>, <code>term2_pos</code> forces <code>q &#x3C; ψ</code> (the
+supergolden ratio, <code>q³ = q²+1</code>, ψ ≈ 1.4655712319). So the class was inhabited
+only on <code>q ∈ (1, ψ)</code> while the <code>.md</code> claims all <code>q > 0</code> — and <code>q = 1</code>, where the
+<code>.md</code> says the minimum 3/4 is <em>attained</em>, is excluded. Fixed in <a href="https://github.com/litlfred/qou/issues/5936">#5936</a> by
+deriving the closed form instead: six sorry-free, axiom-free declarations
+replacing two class axioms.</p>
+<p><strong>Both cases were invisible to every existing gate</strong>, and the reason generalises:
+the stale files type-check, so a compile does not catch them, and nothing
+compares an <code>.md</code>'s displayed formula against its resolved <code>.lean</code>. The grep
+above finds only blocks whose prose <em>says</em> it was superseded, so it is a lower
+bound. Carried forward in <a href="../qou-mdlv/"><code>qou-mdlv</code></a>.</p>
+<hr>
+<h2>CORRECTION 2026-08-29 — the 470 ppb compares the <code>.md</code> to a DIFFERENT conjecture</h2>
+<p>Re-read <code>em-coupling-chern-simons.lean</code> closely while writing up why its repair
+is an author call, and found that this bean's own framing — including its title —
+was imprecise in a way that matters.</p>
+<p><strong>The file carries TWO conjecture classes for <code>1/α_EM</code>, and the block's
+<code>lean.ref</code> points at only one of them:</strong></p>
+<table>
+<thead>
+<tr>
+<th>class in the file</th>
+<th>formula it is built on</th>
+<th><code>.ts</code> <code>lean.ref</code> points here?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AlphaEmGluonOctetConjecture</code></td>
+<td><code>alphaEmInvCorrected = 45·[3]_q·(1 + δ + κδ²)</code>, <code>κ = 8q</code></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>ChernSimonsCorrectionConjecture</code></td>
+<td><code>q·[9]_q·[10]_q·(…)</code></td>
+<td><strong>yes</strong> — <code>.ts</code> line 9</td>
+</tr>
+</tbody>
+</table>
+<p>So the <code>45·[3]_q</code> / <code>κ = 8q</code> form this bean repeatedly calls <em>"the Lean"</em> belongs
+to the <strong>uncited</strong> class. The class the block actually references carries the
+<strong>same prefactor as the <code>.md</code></strong> — <code>q·[9]_q·[10]_q</code> — and differed only in taking
+the <strong>truncated</strong> <code>(1 + δ_CS + κδ_CS²)</code> where the <code>.md</code> gives the <strong>resummed</strong>
+<code>(1 + δ_CS/(1 − δ_CS·κ))</code>.</p>
+<p><strong>Measured cost of that real divergence: 11.07 ppb, not 470.</strong> Re-derived at
+50 dps at the proton pin with the Witten <code>κ ≈ 1.722</code>:</p>
+<table>
+<thead>
+<tr>
+<th>form</th>
+<th><code>1/α</code></th>
+<th>vs CODATA-2022</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resummed (the <code>.md</code>)</td>
+<td><code>137.0359352</code></td>
+<td>−466.7 ppb</td>
+</tr>
+<tr>
+<td>truncated (the docstring)</td>
+<td><code>137.0359337</code></td>
+<td>−477.8 ppb</td>
+</tr>
+</tbody>
+</table>
+<p>difference <strong>11.0676 ppb</strong>, reproducing the <code>.md</code>'s own stated <code>11.06</code>. The
+<code>.md</code>'s other two figures check out independently too (<code>137.0359351</code>, <code>−468 ppb</code>).</p>
+<p><strong>What stays true.</strong> The file does contain a construction 470 ppb from the <code>.md</code>
+— <code>alphaEmInvCorrected</code> — and the production compute does follow the <code>.md</code>. Two
+rival conjectural formulas for one observable living in one file, only one cited,
+is a real finding. What was wrong is calling the uncited one <em>"the block's
+Lean"</em>, and therefore sizing the block's <code>.md</code>/<code>.lean</code> divergence at 470 ppb when
+it is 11.</p>
+<p><strong>Root cause, and it is the same one this bean already records.</strong> I read the file
+for <em>a</em> formula rather than for <em>which declaration the block cites</em>, exactly as I
+earlier read the <code>.lean</code> instead of the <code>.md</code>. One level further in: <strong>within a
+file, the <code>lean.ref</code> names the declaration — a formula that merely shares the
+file is not the block's claim.</strong></p>
+<p>The docstring is corrected in the same tranche (resummed form + the measured
+11.07 ppb). The <code>opaque</code> Prop and the absent instance are untouched: what the
+conjecture asserts, which <code>κ</code> it asserts it of, and whether the tier is algebraic
+or numerical remain author decisions.</p>
+<hr>
+<h2>2026-08-29 — TWO of the three stated causes of the -467 ppb are now CLOSED (<a href="https://github.com/litlfred/qou/pull/6000">PR #6000</a>)</h2>
+<p>The block offered three explanations for its residual. It had already excluded
+one itself (the truncation: the tower is geometric and resums, worth 11.07 ppb
+against a 468 ppb gap). The other two were the ambiguities it names in <code>κ</code>.
+Both are now closed, and neither closes the way the block expected.</p>
+<p><strong>1. The basis choice is not an ambiguity at all.</strong> The block lists <em>"the
+choice of basis for the rank-2 sublattice"</em> as unfixed. A Gram matrix
+transforms by congruence <code>G ↦ BᵀGB</code>, so <code>det</code> acquires <code>(det B)²</code> — the <strong>same</strong>
+factor on the classical and the q-deformed side, where it cancels. <code>κ</code> is
+independent of the basis for <strong>every</strong> invertible <code>B</code>: unimodular,
+non-unimodular (a finite-index sublattice), or irrational.</p>
+<p>Lean, sorry-free, <code>#print axioms</code> = the three standard ones:
+<code>QOU/Archimedean/GramDetRatioCongruence.lean</code> — <code>det_congr_eq</code> (any <code>CommRing</code>),
+<code>gramDetRatio_congr_invariant</code> (a <code>Field</code>), <code>gramDetRatio_indep_of_basis</code>.
+Confirmed numerically to 60 digits under all three kinds of <code>B</code>.</p>
+<p>This is the determinant analogue of <code>gauge_ratio_invariant</code> in
+<code>QOU/Archimedean/GaugeGroupThreeScale.lean</code> — the corpus already held the
+degree-0 ratio principle for Schur scalars and had <strong>not</strong> applied it here.
+Nothing in the QOU tree carried a det-congruence lemma before this.</p>
+<p><strong>2. The q-reading family is finite, and none of it lands.</strong> The block's other
+named ambiguity — <em>"the explicit form of <code>s_i, ℓ, c_i</code> in the q-deformed
+setting"</em> — is enumerable: each of <code>s</code>, <code>ℓ</code>, <code>c</code> and <code>CS</code> admits two readings of
+<em>"replace <code>m,n</code> with <code>[m]_q,[n]_q</code>"</em> (deform the composite, or deform its
+constituents), giving <strong>16</strong> combinations, of which the shipped producer is one.</p>
+<p>At the proton pin, <code>κ</code> spans <code>[-10.92, 144.61]</code> and <strong>none</strong> of the 16 falls in
+the <code>[1.8739, 1.9567]</code> window that would bring <code>1/α</code> within 100 ppb.</p>
+<table>
+<thead>
+<tr>
+<th>reading</th>
+<th align="right">κ</th>
+<th align="right">ppb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shipped (<code>s,ℓ,c</code> constituents, CS deformed)</td>
+<td align="right">1.7216</td>
+<td align="right"><strong>−467.6</strong></td>
+</tr>
+<tr>
+<td><code>s</code> composite, rest as shipped</td>
+<td align="right">2.1155</td>
+<td align="right">+483.6</td>
+</tr>
+<tr>
+<td>all composite, CS classical</td>
+<td align="right">3.2650</td>
+<td align="right">+3266</td>
+</tr>
+<tr>
+<td><code>s,ℓ,c</code> constituents, CS classical</td>
+<td align="right">144.61</td>
+<td align="right">+442899</td>
+</tr>
+</tbody>
+</table>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/alpha_em_kappa_qdeformation_family_probe.py"><code>computations/alpha/alpha_em_kappa_qdeformation_family_probe.py</code></a>. Its
+shipped row reproduces <code>_alpha_em_inv_derived</code> at <strong>rel-diff 0.0</strong> — without
+that cross-check the table would be about the script, not the corpus.</p>
+<p><strong>Do not read the bracketing as evidence.</strong> The needed 1.9153 sits between the
+shipped 1.7216 and the next reading's 2.1155. The map <code>κ ↦ 1/α</code> is monotone and
+the 16 values span two orders of magnitude, so <em>some</em> adjacent pair brackets
+almost any target in range. It carries no information.</p>
+<p><strong>Nor is "the shipped reading is closest of 16" evidence for it.</strong> That is what
+selecting for closeness produces. It is the reading someone chose, and the
+plausible reason they chose it.</p>
+<p><strong>Scope, per AGENTS.md.</strong> Scope-<strong>(a)</strong>: the <code>[m]_q</code> substitution family,
+<em>alone</em>, does not supply the needed <code>κ</code>. <strong>Not</strong> scope-(b): a Gram-determinant
+<code>κ</code> is not excluded, because a <strong>different pairing</strong> — different matrix entries,
+rather than a different reading of these ones — is untouched by the enumeration.</p>
+<p><strong>What survives.</strong> Exactly the block's own third alternative, now the only one
+left standing: <em>"the entire ansatz uses the wrong decomposition."</em> That is no
+longer one hypothesis among three; it is the residual. Closing <code>κ</code> structurally
+still requires deriving the pairing, which nothing in the corpus supplies.</p>
+<p><strong>Not changed:</strong> no number in the block moves. The prediction, the −467 ppb
+residual, and the required <code>κ ≈ 1.9153</code> are all as they were. The <code>opaque</code> Prop
+and its absent instance are untouched — which tier the conjecture belongs to
+remains an author call, and the 0/5-unconditional L2 count is unaffected.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-16 — On-<code>main</code> Verification of <code>.lean</code>/<code>.md</code> Alignment (<a href="https://github.com/litlfred/qou/commit/b36554ecec"><code>b36554ecec</code></a>, <a href="https://github.com/litlfred/qou/commit/9d726d6caa"><code>9d726d6caa</code></a>, <a href="https://github.com/litlfred/qou/commit/114b24ba5b"><code>114b24ba5b</code></a>) &#x26; <code>Q-3L2L-1 = 1</code> Cross-Link (<a href="https://github.com/litlfred/qou/issues/8141"><code>litlfred/qou#8141</code></a>)</h2>
+<ul>
+<li><strong>Verified on <code>main</code>:</strong>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.lean"><code>folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.lean</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.md"><code>folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.md</code></a> are now aligned on <code>main</code> (landed in <a href="https://github.com/litlfred/qou/commit/9d726d6caa"><code>9d726d6caa</code></a> and <a href="https://github.com/litlfred/qou/commit/b36554ecec"><code>b36554ecec</code></a>, moved to <code>folio/</code> in <a href="https://github.com/litlfred/qou/commit/114b24ba5b"><code>114b24ba5b</code></a>, updated in <a href="https://github.com/litlfred/qou/commit/e389b33b05"><code>e389b33b05</code></a>, <code>0</code> <code>sorry</code>):
+<ul>
+<li>Proves <code>carrierLinking_eq</code> ($\ell = 17$), <code>gramDetRatio_congr</code> (basis-invariance of $\kappa = \det G^{\mathrm{cl}}<em>{\mathrm{CS}} / \det G_q$ under $G \mapsto B^T G B$, also in <code>QOU/Archimedean/GramDetRatioCongruence.lean</code>), <code>csTower_resums</code> ($\sum</em>{j \ge 1} \delta^j \kappa^{j-1} = \delta / (1 - \delta \kappa)$ for $|\delta \kappa| &#x3C; 1$), and <code>csTower_partialSum_two</code>.</li>
+<li>States <code>ChernSimonsCorrectionConjecture</code> with <code>Gq : Matrix (Fin 2) (Fin 2) ℝ</code> carried as an explicit parameter and <strong>no instance</strong> (and no CODATA literal in any statement; the superseded <code>alphaEmInvGluonOctet</code> is retained only as a plain provenance definition).</li>
+</ul>
+</li>
+<li>Companion epic <a href="../qou-3l2l/"><code>qou-3l2l</code></a> formalization of the $(4,1)$ standard block Hoefsmit/Markov Gram and Schur reduction landed in <code>folio/quantum-observable-universe/lean/QOU/AlphaEM/StdBlockHoefsmitMarkovSchur.lean</code> (<a href="../qou-mxnu/"><code>qou-mxnu</code></a>, <a href="../qou-vbz4/"><code>qou-vbz4</code></a>, commit <a href="https://github.com/litlfred/qou/commit/593cd323f3c15de52fd2e46e8f2346c6fd815c68"><code>593cd323f3c15de52fd2e46e8f2346c6fd815c68</code></a>, PR <code>https://github.com/litlfred/qou/pull/8141</code>).</li>
+</ul>
+</li>
+<li>Kept at <code>status: in-progress</code> per owner governance (structural derivation of the $q$-deformed CS pairing <code>Gq</code> / $\kappa$ remains open).</li>
+</ul>
+<h2>2026-11-20 (<a href="https://github.com/litlfred/qou/pull/8562">PR #8562</a>, bean <a href="../qou-q0pl/">qou-q0pl</a>)</h2>
+<p>Four alpha functionals measured side by side at the one-term proton / two-term
+(<a href="https://github.com/litlfred/qou/issues/8554">#8554</a>) / muon pins (docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md):
+form B -0.365/+75.970/+78.998 ppb; form A +0.994/+77.329/+80.357; CS tower
+-467.636/-390.982/-387.942; ruled-out 45[3]_q +2.588/+5.885/+6.016. Form B and
+the CS tower are different functions of q (additive term 8/(12 pi) constant vs
+pi^2(98/45)[2]_q/2 hbar_q^2), coincident only at q0 — not truncations of one
+another. The gram_kappa_numerical_value sorry was a false statement and is
+replaced by a sorry-free refutation; kappa = 1.7216 is det G_cl/det G_q and
+never used gramKappa (bean <a href="../qou-wkgp/">qou-wkgp</a>). Status unchanged: the CS-tower conjecture
+class still has no instance.</p>
+<p><strong>2026-11-20T14:28:57Z — OWNER RULING (Carl, session 01VQDpPd): keep BOTH α_em forms, labelled; no pick by residual.</strong>
+Form B (q[9][10] + 8/(12π) + αH(1−h²α); scorecard α_em⁻¹ row, −0.365 ppb) and the CS tower
+(meson_em_sinh_closed_form.alpha_em_inv_derived; m_K/m_π and c_em, −467.6 ppb) are structurally
+different functions of q (<a href="https://github.com/litlfred/qou/pull/8562">PR #8562</a>), so no truncation choice reconciles them. Each consumer keeps its
+own, labelled, until one is derived. Bean stays open.</p>
+<h2>2026-11-20T14:39:28Z W13 — owner asked "if derived+proved, update compute; if not, work on it"</h2>
+<p>Form-B status for the default question: conditional + selected. Uses only q0 and Bring data (not circular), but H=[2]_q/(8pi) is 'empirical' in its own docstring; AlphaEmFixedPointNormalization carries codata_consistent as a field, no instance; the solver keeps the form with the smallest CODATA residual (alpha_em_4pi_fixed_point_solve.py:188); residual is +76 ppb at the q_2t pin. Not switched to default. Note: that witness compares against the Cs-recoil 137.035999084 (experimental_constants.py keeps it deliberately) — <a href="https://github.com/litlfred/qou/pull/8574">PR #8574</a> now names this in sm-params-gauge-couplings.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-04 — α_EM chain and meson leg (thread "Derive the α_EM chain and meson leg", PR <a href="https://github.com/litlfred/qou/issues/11619">litlfred/qou#11619</a>)</h2>
+<ul>
+<li>Canonical form: settled by owner card 2026-12-04 16:53Z (Form C is the conjecture, Form B its one-loop truncation; Seifert and Witten CS arms retired to labelled backups). The uncited <code>AlphaEmGluonOctetConjecture</code> class is gone from main. For <a href="./">qou-aemx</a>: recommend completion once <a href="https://github.com/litlfred/qou/issues/11619">#11619</a> merges.</li>
+<li>The m_K/m_π row uses the Form B cubic (not the Witten tower its text claimed); Form C would move it by −3.5e-5 ppb. Its +51.43 ppb is entirely the (3,4) pair and the EM addend (<a href="../qou-mk34/">qou-mk34</a>, <a href="../qou-mkem/">qou-mkem</a>).</li>
+<li>New Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/EightfoldWay/ParabolicPairFamily.lean"><code>QOU/EightfoldWay/ParabolicPairFamily.lean</code></a>: α tree and meson core are P_N = [N]_q[N+1]_q at N = 9 and N = 3; all-N Clebsch–Gordan count and parabolic index proved over a comm ring; each selection is one integer. Audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md"><code>docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md</code></a>.</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec:qou-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-qou-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:qou-intro",
+  "kind": "prose",
+  "text": "quantum-universes-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/sec-qou-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>sec:qou-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/sec-qou-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:qou-intro">en/quantum-observable-universe/#sec:qou-intro</a>.</p>
+<section class="fa-node-text">
+<p>A <strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-universe">quantum universe</a></strong> is the purely categorical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> from which
+the framework later reads off physics: its axioms are chosen so that,
+once observability and a volume constraint are imposed, they <em>force</em>
+<code class="language-math math-inline">\mathrm{SU}_2(R)</code> as the physical gauge group rather than assuming it.
+Before the axioms, it helps to have one instance in hand:
+<code class="language-math math-inline">\mathbf{Rep}(\mathrm{SU}(2))</code>, the category of representations of
+<code class="language-math math-inline">\mathrm{SU}(2)</code>, is a rigid <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a>
+carrying a Frobenius--Hopf object, and it is the guiding example
+throughout this chapter. Its braiding is symmetric, which is the
+classical case; the one-parameter deformation that breaks the symmetry
+is extracted from the braiding in <a href="../../../../../en/quantum-observable-universe/#chap:qou">Quantum Observable Universes</a>.</p>
+<p>This chapter introduces the <strong>quantum universe</strong> (QU) and its transcribed module models. A quantum universe is a ring-free pair <code class="language-math math-inline">(\mathbf{C}, A)</code> consisting of a balanced <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code> and a <a href="../../../../../en/quantum-observable-universe/#def:frobenius-hopf-aether">Frobenius--Hopf aether</a> object <code class="language-math math-inline">A</code> equipped with a natural frame coaction <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code>. Equipping <code class="language-math math-inline">(\mathbf{C}, A)</code> with a faithful strong monoidal transcription functor <code class="language-math math-inline">\tau</code> over a commutative counting ring <code class="language-math math-inline">R</code> yields a <strong>model</strong> <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> in which unit simplicity and universal first-order differentials reside on the transcribed image. Duals for general objects are not part of this definition. They are imposed in <a href="../../../../../en/quantum-observable-universe/#chap:qou">Quantum Observable Universes</a>, on models of a quantum observable universe, where they carry antiparticles; the constructions later in this chapter that do use duals — the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-involutive-structure">involutive structure</a>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-hodge-star">categorical Hodge star</a>, the internal <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-poisson-object">Poisson object</a> — say so in their own hypotheses. The chapter opens with categorical preliminaries (<a href="../../../../../en/quantum-observable-universe/#sec:rigid-monoidal">§ Rigid monoidal categories</a>), states the core axioms (<a href="../../../../../en/quantum-observable-universe/#sec:quantum-universe">§ The Quantum Universe</a>), and derives their first consequences — the Frobenius relation, involutive structure, Tannaka--Krein reconstruction, and <a href="../../../../../en/quantum-observable-universe/#prop:transcription-naturality-tannakian-comparison">transcription naturality</a> (<a href="../../../../../en/quantum-observable-universe/#sec:qu-consequences">§ Consequences</a>).</p>
+<p>The QU axioms also support differential-geometric structures:
+categorical connections, jet objects, and the Hodge star
+(<a href="../../../../../en/quantum-observable-universe/#sec:qu-structures">§ Structures</a>).  The passage from a quantum
+universe to a <em><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a></em> — adding observability,
+measurability, and the volume constraint that forces
+<code class="language-math math-inline">\mathrm{SU}_2(R)</code> as the gauge group — is the subject of
+<a href="../../../../../en/quantum-observable-universe/#chap:qou">Quantum Observable Universes</a>.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/quantum-universes-intro.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/quantum-universes-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>sec:qou-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>text</dt><dd>quantum-universes-intro.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

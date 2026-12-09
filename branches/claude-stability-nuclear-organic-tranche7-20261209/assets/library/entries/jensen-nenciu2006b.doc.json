@@ -1,0 +1,751 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "jensen-nenciu2006b",
+  "title": "jensen-nenciu2006b",
+  "variant": "pdf",
+  "pages": 14,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 361,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fermi golden",
+          "heading": false
+        },
+        {
+          "term": "golden rule",
+          "heading": false
+        },
+        {
+          "term": "eigenvalue",
+          "heading": false
+        },
+        {
+          "term": "degenerate",
+          "heading": false
+        },
+        {
+          "term": "threshold",
+          "heading": false
+        },
+        {
+          "term": "embedded",
+          "heading": false
+        },
+        {
+          "term": "continuum",
+          "heading": false
+        }
+      ],
+      "extract": "ON THE FERMI GOLDEN RULE: DEGENERATE EIGENVALUES ARNE JENSEN AND GHEORGHE NENCIU Abstract. We review and further develop the framework in [10] of the sta- tionary theory of resonances, arising by perturbation of either threshold, or embedded in the continuum, eigenvalues. While in [10] only non-degenerate eigenvalues were considered, here we add some results for the degenerate case. 1. Introduction In this paper we",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 356,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "p0e ith",
+          "heading": false
+        },
+        {
+          "term": "q0h",
+          "heading": false
+        },
+        {
+          "term": "reﬀ",
+          "heading": false
+        },
+        {
+          "term": "p0wq0r",
+          "heading": false
+        },
+        {
+          "term": "q0wp0reﬀ",
+          "heading": false
+        },
+        {
+          "term": "p0h",
+          "heading": false
+        },
+        {
+          "term": "characteristic function",
+          "heading": false
+        }
+      ],
+      "extract": "2 ARNE JENSEN AND GHEORGHE NENCIU characteristic function instead. With such a choice one can obtain a reﬁnement of (1.1) in the form P0e−itH(ε)P0 = (I + A(ε))e−ith(ε)(I + A(ε)) + δ(ε, t), where A(ε) = O(εp) for some p > 0, and δ(ε, t) now exhibits decay in t for t large. However, our concern in this paper is with error estimates uniform in time, so we take just the characteristic function as our cut-oﬀfunction. A",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 461,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "e0p εp0wp",
+          "heading": false
+        },
+        {
+          "term": "fermi golden",
+          "heading": false
+        },
+        {
+          "term": "schr odinger",
+          "heading": false
+        },
+        {
+          "term": "channel schr",
+          "heading": false
+        },
+        {
+          "term": "golden rule",
+          "heading": false
+        },
+        {
+          "term": "oﬀ-diagonal perturbations",
+          "heading": false
+        },
+        {
+          "term": "odinger operators",
+          "heading": false
+        },
+        {
+          "term": "error estimate",
+          "heading": false
+        }
+      ],
+      "extract": "THE FERMI GOLDEN RULE 3 Then, using the factored version of the second resolvent equation, one can rewrite F(z, ε) as follows: F(z, ε) = P0H(ε)P0 −ε2P0WQ0R0,ε(z)Q0WP0 −zP0 = E0P0 + εP0WP0 −ε2P0A∗DG(z)DAP0 −ε3P0A∗DG(z) \u0002 D + εG(z) \u0003−1G(z)DAP0 −zP0 ≡E0P0 + εP0WP0 −ε2S(z, ε) −zP0. (1.11) The localized part of Stone’s formula then takes the form P0e−itH(ε)gε(H(ε))P0 = lim η→0 1 π Z Iε dx e−itx Im P0F(x + iη, ε)−1P0.",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 432,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "references therein",
+          "heading": false
+        },
+        {
+          "term": "smoothness",
+          "heading": false
+        },
+        {
+          "term": "threshold",
+          "heading": false
+        },
+        {
+          "term": "ith",
+          "heading": false
+        },
+        {
+          "term": "non-degenerate",
+          "heading": false
+        },
+        {
+          "term": "eigenvalue",
+          "heading": false
+        },
+        {
+          "term": "assume",
+          "heading": false
+        }
+      ],
+      "extract": "4 ARNE JENSEN AND GHEORGHE NENCIU of e−itH(ε) is not studied in [14], whereas here it is our main concern. See also Remark 6. 2. The results First we recall the main results in [10]. We start with a non-degenerate eigen- value E0 embedded in the continuum. For a > 0 we deﬁne Da(E0) = {z ∈C | |z −E0| < a, Im z > 0}. (2.1) We denote by Cn,θ(Da(E0)) the functions in Da(E0) that are n times continuously",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 265,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "schr odinger",
+          "heading": false
+        },
+        {
+          "term": "egn",
+          "heading": false
+        },
+        {
+          "term": "egj",
+          "heading": false
+        },
+        {
+          "term": "daψ",
+          "heading": false
+        }
+      ],
+      "extract": "THE FERMI GOLDEN RULE 5 thresholds are not universal; e.g. in the Schr¨odinger case the type of expansion depends on dimension and on the threshold spectral properties of the Hamiltonian. The asymptotic expansion in the assumption below (see [10, Section 3]) is modeled after Schr¨odinger and Dirac operators in odd dimensions. Assumption 2. (A1) There exists a > 0, such that (−a, 0) ⊂ρ(H) and [0, a] ⊂ σess(H). (A2)",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 336,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fermi golden",
+          "heading": false
+        },
+        {
+          "term": "golden rule",
+          "heading": false
+        },
+        {
+          "term": "q0wp",
+          "heading": false
+        },
+        {
+          "term": "rule condition",
+          "heading": false
+        },
+        {
+          "term": "p0h",
+          "heading": false
+        },
+        {
+          "term": "ith",
+          "heading": false
+        },
+        {
+          "term": "hold true",
+          "heading": false
+        }
+      ],
+      "extract": "6 ARNE JENSEN AND GHEORGHE NENCIU Theorem 3 ([10, Theorem 3.7]). Suppose (A1)–(A5) in Assumption 2 hold true. Then for suﬃciently small ε > 0 we have |⟨Ψ0, e−itH(ε)Ψ0⟩−e−it(x0(ε)−iΓ(ε))| ≤Cεp(ν). (2.18) Here p(ν) = min{2, (2 + ν)/2}, and Γ(ε) = −iν−1gνbν/2ε2+ν/2(1 + O(ε)), (2.19) x0(ε) = bε(1 + O(ε)). (2.20) We send the reader to [10] for application of the above theorem to odd dimen- sional Schr¨odinger operators.",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 343,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "closed channel",
+          "heading": false
+        },
+        {
+          "term": "p0wp",
+          "heading": false
+        },
+        {
+          "term": "schr odinger",
+          "heading": false
+        },
+        {
+          "term": "ε2s",
+          "heading": false
+        },
+        {
+          "term": "non degenerate",
+          "heading": false
+        },
+        {
+          "term": "threshold",
+          "heading": false
+        }
+      ],
+      "extract": "THE FERMI GOLDEN RULE 7 case at threshold. However even in this case one can obtain partial results under additional conditions on the spectrum of P0WP0. Suppose that P0WP0 (as an operator in P0H) has a non-degenerate eigenvalue b1 with eigenfunction Ψ1, σ(P0WP0) = {b1} ∪σ2, dist(b1, σ2) = d > 0 (2.26) and consider ⟨Ψ1, e−itH(ε)Ψ1⟩. The idea is to reduce the problem to the non- degenerate case already studied. For,",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 298,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "p0wp",
+          "heading": false
+        },
+        {
+          "term": "threshold",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansion",
+          "heading": false
+        },
+        {
+          "term": "self-adjoint",
+          "heading": false
+        }
+      ],
+      "extract": "8 ARNE JENSEN AND GHEORGHE NENCIU We use the following factorization of W. To simplify the notation below we introduce the weight function ργ = ⟨·⟩−γ/2. (2.33) Let B = \u0014ρ−γ 0 0 1 \u0015 , (2.34) and C = BWB = |C|1/2D|C|1/2, (2.35) where D is deﬁned to be the identity on Ker C, such that D is self-adjoint with D2 = I. The operator C is bounded and self-adjoint, and we take A = |C|1/2B−1, (2.36) i.e. W =",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 266,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "coupling constant",
+          "heading": false
+        },
+        {
+          "term": "constant dependence",
+          "heading": false
+        },
+        {
+          "term": "xjdx",
+          "heading": false
+        },
+        {
+          "term": "contrasting",
+          "heading": false
+        },
+        {
+          "term": "ith",
+          "heading": false
+        }
+      ],
+      "extract": "THE FERMI GOLDEN RULE 9 Under the above conditions the following holds true. Note that we do not need any condition on b except that it is real. This is in contrast to the case considered in [10], see also (2.7). Theorem 5. For suﬃciently small ε > 0 we have the following results: (i) For t > 0 we have |⟨Ψ+, e−itH(ε)Ψ+⟩−e−it(x+(ε)−iΓ(ε))| ≤Cε1/2. (2.45) Here Γ(ε) = g−1 λ1/2 + ε3/2, (2.46) x+(ε) = ελ+, (2.47) with",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 292,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ε2s",
+          "heading": false
+        },
+        {
+          "term": "εp0wp",
+          "heading": false
+        },
+        {
+          "term": "p0h",
+          "heading": false
+        },
+        {
+          "term": "estimate",
+          "heading": false
+        }
+      ],
+      "extract": "10 ARNE JENSEN AND GHEORGHE NENCIU 3.1. Proof of Theorem 4. From (1.11) and the smoothness assumption on G(z) it follows that S(z, ε) has an extension as a C2 function to the closure Da(E0). With a slight abuse of notation we write S(x, ε) instead of S(x + i0, ε) for x ∈ (E0 −a, E0 + a). We write out the Taylor expansion with remainder as follows S(x, ε) = S(E0, ε) + S′(E0, ε)(x −E0) + 1 2S′′(˜x, ε)(x −E0)2. (3.1)",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "11",
+      "labelEnd": "11",
+      "words": 280,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ε2s",
+          "heading": false
+        },
+        {
+          "term": "εp0wp",
+          "heading": false
+        },
+        {
+          "term": "itxdx",
+          "heading": false
+        }
+      ],
+      "extract": "THE FERMI GOLDEN RULE 11 Proof. Note that F ′′(x, ε) = −ε2S′′(x, ε) = O(ε2). This result, and the deﬁnition of ˜L(x, ε), yield ∥F(x, ε) −˜L(x, ε)∥≤Cε2|x −E0|2. (3.12) and thus ∥˜L(x, ε)∥≥1 2∥F(x, ε)∥. (3.13) Using the estimate (3.5) we then get Z E0+a E0−a ∥F(x, ε)−1 −˜L(x, ε)−1∥dx ≤C Z E0+a E0−a ε2|x −E0|2 [max{d(x, ε), ε2}]2 dx ≤Cε2 Z E0+a E0−a |x −E0|2 d(x, ε)2 + ε4 dx. (3.14) It remains to estimate the integral",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 337,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ite",
+          "heading": false
+        },
+        {
+          "term": "half plane",
+          "heading": false
+        },
+        {
+          "term": "lower half",
+          "heading": false
+        },
+        {
+          "term": "semi-circle",
+          "heading": false
+        },
+        {
+          "term": "error term",
+          "heading": false
+        }
+      ],
+      "extract": "12 ARNE JENSEN AND GHEORGHE NENCIU It follows that (˜L(x, ε)∗)−1 has an analytic continuation across the real axis into the lower half plane, denoted by ˜L−(x, ε)−1. The meromorphic continuation of ˜L(x, ε)−1 into the lower half plane is denoted by ˜L+(x, ε)−1. Due to (3.17) the poles of this continuation lie in an ε-neighborhood of E0. We now connect the points −a and a by a semi-circle in the lower half plane,",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": "13",
+      "labelEnd": "13",
+      "words": 335,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "daψ",
+          "heading": false
+        },
+        {
+          "term": "dxf",
+          "heading": false
+        },
+        {
+          "term": "ith",
+          "heading": false
+        },
+        {
+          "term": "complex neighborhood",
+          "heading": false
+        },
+        {
+          "term": "obtains",
+          "heading": false
+        },
+        {
+          "term": "applying",
+          "heading": false
+        }
+      ],
+      "extract": "THE FERMI GOLDEN RULE 13 3.2. Proof of Theorem 5. We choose I+,ε = [ε λ+ 2 , 3ε λ+ 2 ] and I−,ε = [3ε λ− 2 , ε λ− 2 ], respectively. Applying twice the SLFG formula (see the argument leading to (2.28) above) one obtains ⟨Ψ±, e−itH(ε)g±,ε(H(ε))Ψ±⟩= lim η→0 1 π Z I±,ε dx e−itx Im F±(x + iη, ε)−1. (3.21) where (see (2.28), (1.11) and take into account that Q0WQ0 = 0 giving S(z, ε) = P0A∗DG(z)DAP0): F±(z, ε) = −z +",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 446,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "schr odinger",
+          "heading": false
+        },
+        {
+          "term": "aalborg university",
+          "heading": false
+        },
+        {
+          "term": "odinger operators",
+          "heading": false
+        },
+        {
+          "term": "mourre inequality",
+          "heading": false
+        },
+        {
+          "term": "bucharest",
+          "heading": false
+        },
+        {
+          "term": "nenciu",
+          "heading": false
+        },
+        {
+          "term": "romania",
+          "heading": false
+        },
+        {
+          "term": "resolvent expansions",
+          "heading": false
+        }
+      ],
+      "extract": "14 ARNE JENSEN AND GHEORGHE NENCIU Acknowledgments Some of the results in this paper were presented by AJ at the 6th Operator Algebras International Conference, Operator Algebras and Mathematical Physics, held in Bucharest, Romania, in August 2005. G. Nenciu was partially supported by Aalborg University. Both this support, and the hospitality of the Department of Mathematical Sciences, Aalborg University, are",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "gheorghe nenciu",
+      "heading": false
+    },
+    {
+      "term": "fermi golden",
+      "heading": false
+    },
+    {
+      "term": "schr odinger",
+      "heading": false
+    },
+    {
+      "term": "p0e ith",
+      "heading": false
+    },
+    {
+      "term": "threshold eigenvalue",
+      "heading": false
+    },
+    {
+      "term": "golden rule",
+      "heading": false
+    },
+    {
+      "term": "arne jensen",
+      "heading": false
+    },
+    {
+      "term": "εp0wp ε2s",
+      "heading": false
+    },
+    {
+      "term": "e0p εp0wp",
+      "heading": false
+    },
+    {
+      "term": "threshold resonance",
+      "heading": false
+    },
+    {
+      "term": "degenerate threshold",
+      "heading": false
+    },
+    {
+      "term": "channel schr",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 14,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p14); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 14 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/jensen-nenciu2006b"
+  }
+}

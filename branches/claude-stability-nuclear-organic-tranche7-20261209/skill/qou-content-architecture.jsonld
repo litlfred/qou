@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-content-architecture.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/stability-nuclear-organic-tranche7-20261209",
+    "sha": "415bf2ffde8e8bc95ae219de006a08ff19159c24",
+    "pr": "claude/stability-nuclear-organic-tranche7-20261209",
+    "run": "48383479157"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-content-architecture",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-content-architecture",
+      "title": "QOU content-object architecture",
+      "description": "\"How qou's content is laid out: content-object triples, type system, pipeline, key files, bibliography, dependency graph, cross-paper references, markdown and TeX authoring patterns, formalization status and to-dos, authorNotes, and the project structure.\"",
+      "instructionsPath": "skills/local/qou-content-architecture.md",
+      "instructionLines": 675,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,1615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT: compute_tr_m_via_branching is BAR-INVARIANT -- returns identical values at q and 1/q, disagreeing with the transfer by 387x at 1/q0 (qou-8chw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8chw",
+  "dcterms:title": "DEFECT: compute_tr_m_via_branching is BAR-INVARIANT -- returns identical values at q and 1/q, disagreeing with the transfer by 387x at 1/q0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T17:42:01Z",
+  "dcterms:modified": "2026-08-24T12:26:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8chw--defect-compute-tr-m-via-branching-is-bar-invariant.md"
+  },
+  "dcterms:description": "MEASURED 2026-08-19. computations/canonical_tr_m_via_branching.compute_tr_m_via_branching(Z, N, q_val) returns IDENTICAL values at q and 1/q:\n\n    q_val=None   -> 0.5750908722902753612501\n    q_val=q0     -> 0.575090872290275362348\n    q_val=1/q0   -> 0.575090872290275362348    <- IDENTICAL to q0\n    q_val=1.5    -> 0.6872499967008388608549\n    q_val=2.0    -> 0.879272760520779915328\n    q_val=0.5    -> 0.879272760520779915328    <- IDENTICAL to 2.0\n\nSo q_val IS honoured in magnitude (1.5 and 2.0 differ) but the function is BAR-INVARIANT. The transfer path gives tr_M_atom(D) at 1/q0 = -0.001480853171161937, so the two disagree by 387x at the bar image while agreeing to 1.4e-4 at q0.\n\nWHY THIS MATTERS BEYOND ITS OWN CORRECTNESS: I reached for this function as an INDEPENDENT ARBITER for the transfer value at 1/q0 (qou-r9dv) and it cannot serve -- a bar-invariant function corroborates nothing about bar. Worse, it agrees with the transfer AT q0, so a check run only at the anchor would look like confirmation.\n\nWHICH IS RIGHT IS NOT DECIDED HERE. Evidence that the TRANSFER is right away from q0: the word demonstrably re-lifts at 1/q0 (12 of 23 deuteron letters change; flavor_split_leading is exactly bar-odd, f(1/q) = -q^2 f(q)), and the bond-product formula tr_free/tr_atom = PROD 1/(z + d_b) holds at 4.45e-31 over 16 nuclei A=2..10 using the bar image throughout. Evidence for BRANCHING at 1/q0: none found. But that is not a proof, and the branching path may be computing a deliberately bar-even object (its docstring says it returns |tr_M|, though abs alone does not explain it).\n\nFIRST STEP: read what the function actually varies with q_val. If it is bar-even BY DESIGN, the q_val parameter should REJECT q < 1 or document the symmetry -- silently returning the q image value is the trap. If it is not by design, it is a bug in the q-threading.\n\nFound while arbitrating qou-r9dv.\n\n\nRETRACTED 2026-08-23 -- THE BAR-INVARIANCE DOES NOT REPRODUCE.\n\nRe-measured on current main after rebasing this branch:\n\n    q0     0.5751722439177720556      (bean recorded 0.5750908722902754)\n    1/q0   0.03320366093055433826     (bean recorded the SAME as q0)\n    |gap across the bar| = 0.541969\n\nSo the claim in this bean's headline is FALSE as of now. The measurement was\ntaken on a branch that predated main's qou-zck8 / qou-cds4, which ported the\nH_6 pn A-operator extract off float64, regenerated it, and fixed its consumers\nto parse the extract's decimal strings. Do not plan around the invariance.\n\nAND THE RETRACTION IS GOOD NEWS. The value moved ONTO the transfer value:\n\n    branching (now)  0.5751722439177720556\n    transfer         0.5751722439177718708\n    relative         3.2e-16\n\nA sibling working the mass table, from the other side and knowing nothing about\nthis branch, landed on the same number the transfer path and the Hoefsmit /\nmarkov-peel arbiter give. That is a FOURTH agreement on tr_M^atom(D) and it\nstrengthens the qou-r9dv refresh. Stated at the right precision: the branching\npath's rho factor is NumPy complex, so this is agreement AT THE FLOAT64 FLOOR of\nthe arithmetic it uses -- not a 16-digit corroboration, and two consecutive runs\ndiffer in the last few digits. Do not quote it as exact.\n\nWHAT SURVIVES, and it is the part that mattered for qou-r9dv: THE COMBINER STILL\nCANNOT ARBITRATE AWAY FROM q0. Three inputs carry q into the A=2 path; only two\nreceive q_val:\n\n    y_lambda_at(6, q_val)                      <- q_val, and BAR-EVEN (0.0\n                                                  departure at 50 dps, 11 parts)\n    evaluate_word_matrix_np(mu, intra, q_val)  <- q_val\n    A^lambda_{xi nu}(I)                        <- JSON LOADED FROM DISK, frozen\n                                                  at the q it was generated at\n\nFor q_val != q0 the return is a HYBRID: a frozen operator at q0 contracted\nagainst weights and blocks at q_val. Neither tr_M at q_val nor at q0. Same class\nas the AGENTS.md layer-straddle rule, with q-values in place of anchors. At 1/q0\nit returns +0.0332 against the transfer's -0.00148 -- it does not agree in SIGN.\n\nThe trap this bean named is therefore intact: at q_val = q0 the hybrid\ndegenerates to the correct value, so the function is right exactly where it is\nusually tested, and it fails toward AGREEMENT with an independent path at the\nanchor.\n\nSECOND FINDING, unrelated to the bar. Of the two extracts on disk, the H_9 nn\none carries NO q0Value stamp at all -- a frozen operator that does not record\nwhich q it was frozen at is invisible to every q0-drift check. Ten of the twelve\n(n, interface) extracts are absent entirely, so the A=2 pn deuteron is the only\npath this defect can currently reach; A >= 3 goes through the transfer.\n\nTHE FIX IS NOT A DOCSTRING. This bean's FIRST STEP allowed for \"bar-even by\ndesign, so document the symmetry\". It is not by design and, post-qou-zck8, not\neven bar-even: the operator is frozen. Honest minimum is to REJECT q_val != q0\nwith a clear error rather than return a number; regenerating A^lambda at\narbitrary q is the real fix and is separate, larger work. NOT done here -- I am\nnot touching a producer a sibling is actively regenerating without coordinating\nfirst.\n\nProbe: computations/branching_q_threading_probe.py -- ASSERTIONS PASS, exit 0.\nConclusions rest only on exact quantities (JSON fields, source facts) and\nmpmath at 60 dps; the one float64 number is labelled as such.\n\nSTATUS: the original claim is retracted; the underlying defect is confirmed and\nstays open, re-scoped to \"q_val is not threaded into the A^lambda extract\".\n\n\nLIVE HALF CLOSED 2026-08-24 -- PR #5619, branch claude/alambda-q-threading-2026-08-24.\n\ncompute_tr_m_via_branching now REFUSES q_val off the extract's stamped anchor\ninstead of returning a hybrid. It compares q_val to the extract's own q0Value\nand returns a clean error naming the cause and the alternative\n(tr_m_atom_via_transfer.tr_m_atom_zn).\n\nMY FIRST GATE WAS WRONG AND TESTING CAUGHT IT. Tolerance 1e-30 REFUSED\nPRODUCTION'S OWN DEFAULT: the default sets q_val = float(Q_FLOAT), a float64\ntruncation ~1e-16 from the 50-digit stamp. 1e-12 separates cleanly (truncation\n~1e-16 vs bar image ~2e-1). Verified on five values: production default OK,\n50-digit q0 OK, bar image / q=1.5 / q0+1e-9 all REFUSED. Both live consumers\npass float(Q_FLOAT) and are unaffected.\n\nTHE \"REAL FIX\" DOES NOT EXIST, AND THE CORPUS SAID IT DID. I went looking to\nbuild A^lambda at arbitrary q rather than merely guard, because\nA_operator_extract_at_level's header says the correct non-fitted replacement is\nthe closed form A^lambda_{xi nu}(I) = Pi rho_lambda(I) Pi in\na_operator_categorical, \"verified exact at 1e-49\". BOTH HALVES OVER-READ:\n\n  * categorical_A_interface is a `raise NotImplementedError` STUB with ZERO\n    callers (only its own def and a TODO line reference it). Its docstring\n    calls step 4 \"the crux ~500 LOC\".\n  * the 1e-49 belongs to a DIFFERENT result -- the combiner identity at\n    lambda |- 12 / A=4 in a_operator_recursive.py. What passes on the\n    categorical route is the I = IDENTITY preflight, not the I != 1 interface\n    case actually needed.\n\nAn agent reading the old wording concludes the replacement exists and needs\nonly wiring. It does not. Corrected in that header, and recorded in the probe\nverdict so the next reader hits it before attempting to lift the refusal.\n\nSTILL OPEN in this bean: (1) implementing categorical_A_interface -- the ~500\nLOC crux -- which is what would actually let A^lambda be built at arbitrary q;\n(2) the H_9 nn extract carrying NO q0Value stamp at all, so no drift check can\nclassify it. Neither is touched here.\n\nNOT CLAIMED: this does not adjudicate tr_M^atom(1/q0). That still rests on a\nsingle method. The fix makes the combiner's unusability LOUD, not fixed.\n\n\nRETRACTION 2026-08-24, SAME DAY: \"the replacement does not exist\" WAS WRONG.\n\nI wrote, in PR #5619 and in two source comments, that A^lambda cannot currently\nbe built at arbitrary q because the closed-form construction\n`a_operator_categorical.categorical_A_interface` is a `raise\nNotImplementedError` stub with zero callers. The stub part is TRUE. The\nconclusion is FALSE.\n\nThe working construction exists under a DIFFERENT NAME:\n\n    a_operator_gauge_align.gauge_aligned_A_combiner_general(\n        lam, n_inner, n_block, q_str, dps)\n\nIt takes q_str and builds the exact seminormal matrices, the class-sum isotypic\nprojectors, and the interface I_pn = sigma_{n_inner-1} - (h/2)*1 all AT THE\nREQUESTED q. Verified by running it: 4 (xi,nu) blocks for lam=(4,2) at q_0, at\nthe bar image 1/q_0, and at q = 1.5 -- all fine. The closure-b design doc\n(docs/audits/2026-06-16-categorical-interface-operator-closure-b-design.md)\nrecords the deuteron categorical A as DONE, exact, 891/891 PASS at 1e-25.\n\nHOW I GOT IT WRONG. I read the stub, saw zero callers, grepped for the 1e-49\nfigure, found it belonged to a different result, and concluded the replacement\nwas vapour. Every one of those observations was correct; the INFERENCE from\nthem was not. I never opened the design doc's verification plan, which says in\nplain text that step 2 is done -- and the working function is two files away\nunder a name my greps for \"categorical_A_interface\" and \"def categorical_A\"\ncould not hit. A stale stub is not evidence of absence.\n\nWHAT CHANGES:\n  * The refusal guard in compute_tr_m_via_branching is now INTERIM, not\n    permanent. It is still the right thing to have RIGHT NOW -- a loud refusal\n    beats a silent hybrid -- but it should be lifted, not defended.\n  * The remaining work is a WIRING job, not the ~500 LOC crux I claimed. Step 6\n    (the operator-level V_xi (x) V_nu embedding) is what\n    gauge_aligned_A_combiner_general already solved.\n  * Both source comments and the PR body are corrected. A_operator_extract_at_level's\n    header now carries a NAVIGATION WARNING pointing at the real function and\n    away from the stale stub, since that stub is what misled me.\n\nNEXT, CONCRETELY: replace `load_A_extract` in the A=2 path with a call to\ngauge_aligned_A_combiner_general at q_val; regression-check tr_M^atom(D) at q_0\nagainst 0.5751722439177718708 (four methods agree there); then cross-check the\nbar-image value against the fine-Bratteli transfer's -0.0014808531711619370338.\nIf those agree, the guard comes out and qou-8chw's main finding closes -- AND\ntr_M^atom(1/q_0) gains the SECOND independent method it has been missing.\n\nThe stale stub should also be deleted or made to delegate.\n\n\nWIRING SCOPED 2026-08-24 (after the retraction above). Feasibility established,\nintegration specified, NOT implemented -- the remaining risk is gauge, and a\nhalf-done adapter that silently moves tr_M would be worse than none.\n\nCONVENTIONS MATCH -- checked before anything else, because a mismatch here\nwould make the regression test meaningless:\n\n    builder  a_operator_gauge_align._d_pn(h) = -h(1 - avg_color_delta/2)/2\n             i.e. the COLOUR-WEIGHTED p-n bridge (qou-gdtb, 3dcf933c5d)\n    extract  sublemma-2-1-A-operator-extract.witness.json records\n             \"interface\": \"I = sigma_2 - h(1/2 - delta/4)\"\n             \"interface_ctype\": \"averaged_weighted\"\n             \"interface_d\": -0.104458247769726289017834066290005644128\n\nSo the frozen extract was regenerated AFTER the colour-weighting change and the\ntwo agree. Wiring the builder in is convention-consistent; it does not silently\nswap a colour-blind interface for a weighted one. (Relevant because\n3dcf933c5d missed two consumer sites -- one a real bug fixed on main, one filed\ninert as qou-tqfm. This is not a third.)\n\nBUILDER VERIFIED OFF-ANCHOR: gauge_aligned_A_combiner_general((4,2), 3, 3,\nq_str, 50) returns 4 (xi,nu) blocks at q_0, at 1/q_0, and at q = 1.5.\n\nINTEGRATION SPEC (the actual remaining work):\n\n  consumer  compute_chi_lambda_via_branching reads\n              extract_cache[(n, iface)][\"results_per_lambda\"][key]\n            with key = str(list(lam)) or str(tuple(lam)) -- both conventions\n            are already tried at canonical_tr_m_via_branching.py:286.\n  builder   gauge_aligned_A_combiner_general(lam, 3, 3, q_str, dps) returns\n            {(xi, nu): dict} for ONE lam -- so the adapter loops lam |- 6 and\n            reshapes into results_per_lambda.\n\n  THE RISK IS GAUGE, NOT PLUMBING. The closure-b design doc's own verification\n  criterion says the categorical A must match the full-rank H_6 extract\n  \"modulo the V_xi (x) V_nu BASIS GAUGE\". The builder is named\n  gauge_ALIGNED_..., which suggests it already fixes a gauge -- but whether it\n  is the SAME gauge the frozen extract used is unverified, and a mismatch would\n  change tr_M silently while every shape check passes.\n\n  So the first step is NOT to swap the call. It is: build A^lambda both ways at\n  q_0 and compare entrywise. Only if they agree (or differ by a verified gauge\n  transform) does the swap preserve meaning.\n\nREGRESSION TARGETS for whoever does it:\n    tr_M^atom(D) at q_0    0.5751722439177718708265353439861808891524943528928\n                           (four independent methods agree at this value)\n    tr_M^atom(D) at 1/q_0  -0.0014808531711619370338  (fine-Bratteli transfer;\n                           currently SINGLE-METHOD -- this wiring is what would\n                           give it a second)\n\nNot started. The guard stays until this lands.\n\n\n## 2026-08-24 — wiring landed, and it found a SECOND, larger freeze\n\nBoth q-freezes on the A=2 branching path are now fixed (`64867e938f`).\n\n**1. A^λ (the one this branch set out to fix).** `build_A_extract_at_q`\nconstructs the extract at `q_val` from\n`a_operator_gauge_align.gauge_aligned_A_combiner_general`. Gauge precondition\nMEASURED before the swap, as I said I would: both constructions at q_0 over all\n11 λ ⊢ 6 and all 35 (ξ,ν) pairs, 0 missing, worst entrywise diff **7.05e-51**.\nSame gauge, no transform.\n\n**2. h — found while checking why the fix did not close the gap.**\n`per_nucleon_intra_word` built the per-nucleon word from `hecke_core.h`, a\nfloat64 `q_0 - 1/q_0` MODULE CONSTANT, ignoring `q_val`. At the bar image the\ntrue h is SIGN-FLIPPED, so the neutron's Hecke-negative letters `(1, -h, g)`\ncarried the wrong sign outright.\n\nAgainst the transfer's `-0.0014808531711619370338`:\n\n| A^λ | h | tr_M^atom(D) at 1/q_0 |\n|---|---|---|\n| frozen | frozen | `+0.0332037`  (21x off, wrong sign) |\n| built | frozen | `+0.0331943`  (A^λ freeze is only ~3e-4) |\n| built | threaded | `-0.00148039` (3.2e-4, sign agrees) |\n\n**The freeze I chased was the small one.** A^λ moved the answer by 3e-4; h is\nwhat inverted the sign. Both were invisible at q_0 because each degenerates to\nthe correct value there — the path failed TOWARD agreement with an independent\nmethod exactly where it is tested.\n\n## The regression target is NOT met — scope-(a), not closed\n\nI scoped this bean as \"the wiring is what would give the transfer's bar value a\nsecond method\". It gives it one **at ~3 significant figures, not 16**, and I am\nrecording that as a miss rather than a win.\n\n3.2e-4 is **~10 orders above this computation's float64 floor**, so it is a real\ndiscrepancy, not arithmetic: the `Σ_λ y_λ χ^λ` cancellation is only 2.06 orders\n(max |term| 0.170 against a sum of 0.00148), putting the f64 floor on the result\nat ~2.5e-14. Measured, not estimated.\n\n**Still open:** a third q-carrying input is frozen, or the two constructions\ngenuinely differ off-anchor. `gauge_aligned_A_combiner_general` computes its own\n`h = q - 1/q` from `q_str`, so it is not that one. Next candidates: `y_lambda_at`\nat the bar image, and `_avg_color_delta()` (a module-level constant used by the\ncolour-weighted interface `_d_pn`).\n\nRegressions clean: q_0 = 8.7e-17 vs the four-method target; default float64-Q\npath = 3.8e-15. Precision gates: one RED (`q0-anchor flip`, 3 qbeta witnesses)\nis pre-existing — identical on the stashed clean tree, none of the three touched.\n\nThe q guard survives as fallback-only, for (n_outer, interface) pairs the\nbuilder does not cover (e.g. the still-unstamped H_9 nn extract).\n\n\n## CLOSED — 2026-08-24, later the same day. Three freezes, not one.\n\nThe 3.2e-4 residual I reported above is closed. The third frozen input was\n**δ, the flavour split** — one of the two candidates I named.\n\n`_d_pn(h)` built the p-n interface shift from `_avg_color_delta()`, a LAZILY\nCACHED MODULE GLOBAL evaluated once at q_0 and taking no q argument. So\n`gauge_aligned_A_combiner_general(..., q_str, ...)` baked a q_0-pinned constant\ninto an interface it was otherwise building entirely at `q_str`.\n\nδ **sign-flips** under q -> 1/q: `+0.0013757108070270960086` at q_0,\n`-0.0016949478760214730243` at 1/q_0 — a 1.5e-3 relative move in the shift.\n\n### The full ladder, against the transfer's `-0.0014808531711619370338`\n\n| A^λ | h | δ | tr_M^atom(D) at 1/q_0 | rel |\n|---|---|---|---|---|\n| frozen | frozen | frozen | `+0.0332037` | 21x, wrong sign |\n| built | frozen | frozen | `+0.0331943` | 21x |\n| built | threaded | frozen | `-0.00148039` | 3.2e-4 |\n| built | threaded | threaded | `-0.001480853171161933678` | **2.27e-15** |\n\n### The bean's target is now genuinely met\n\n`tr_M^atom(D)` at `1/q_0` has a **second independent method** at 2.27e-15 — not\nthe ~3 significant figures I recorded an hour ago, and not the miss I logged.\nThe fine-Bratteli transfer's bar value is no longer single-method.\n\n### What the defect actually was, for the next reader\n\nNot one bug — a **class**. Three separate q-carrying inputs on one path were\neach pinned at the anchor by a different mechanism: a frozen JSON, a module\nfloat64 constant, and a lazily-cached global. Each was individually invisible at\nq_0, because each degenerates to the correct value there. The path therefore\nfailed TOWARD agreement with an independent method exactly where it is normally\ntested. Finding one did not predict the others: I fixed A^λ expecting closure\nand got 21x; fixed h expecting closure and got 3.2e-4.\n\n`d_for_ctype`'s `delta=` docstring already described this straddle **precisely**,\nfor q-symbolic callers. It was reached by a numeric off-anchor caller instead —\nthe warning was right and the guard was simply never wired to this path.\n\n### Scope respected\n\nThe owner-gated `_avg_color_delta()` default is UNTOUCHED (AGENTS.md §\"q₀ anchor\nconvention\"; its own \"Do NOT change this default\"). The fix adds an optional `q`\nargument. Threading is a **provable no-op at the anchor** —\n`flavor_split_leading(q_0)` and `_avg_color_delta()` measured EXACTLY equal\n(diff 0.0 at 60 dps) — which is why all six call sites in the module could be\nthreaded without re-verifying each.\n\nVerification: `verify_combiner_identity(dps=50)` 891/891, 0 failures, max\nresidual 3.07e-49 vs a 1e-25 tolerance. q_0 = 8.7e-17 vs the four-method target;\ndefault float64-Q path 3.8e-15. Both unchanged.\n\n**Still open (separate, unchanged):** the H_9 nn A-operator extract carries no\n`q0Value` stamp, and the stale `a_operator_categorical.categorical_A_interface`\nstub should be deleted or made to delegate.\n\n\n## Correction to my own entry above (same day) — the H_9 stamp item was mis-scoped\n\nI recorded \"the H_9 nn A-operator extract carries no `q0Value` stamp\" as an open\nitem under this consumer. **It is not a live risk in this consumer**, and I\nshould have checked the reachability before writing it down.\n\n`compute_tr_m_via_branching` returns via the fine-Bratteli transfer for `A >= 3`\n**before** the extract load, so `n` at that point is ALWAYS 6 — no H_9 entry is\nreachable from that function at all. Of the 13 registered extracts, 11 are absent\nfrom disk (they fail loudly), the H_6 pn deuteron is stamped, and only `(9,\"nn\")`\nis unstamped and it cannot be reached.\n\n**Re-scoped, still open:** the unstamped file IS consumed by\n`sublemma_2_1_h9_tritium_verify.py` and `sublemma_2_1_h12_helium_4_framework.py`.\nWhether either threads q or is anchor-only is unexamined — that is the surviving\nitem, against those two files.\n\nThe guard was still made fail-closed on an unstamped frozen extract (`9cec747d2e`),\nnow correctly labelled forward-looking hardening: it catches an n = 6 entry added\nwithout a stamp, or the deuteron extract losing its stamp in a regeneration. A\nbuilt extract carries `built_at_q` instead and stays inert.\n\n## Also closed: the stale stub (`8723bb4967`)\n\n`a_operator_categorical.categorical_A_interface` no longer raises — it delegates\nto `gauge_aligned_A_combiner_general` (verified: max entrywise difference **0.0**\nagainst the combiner for λ=(4,2), (ξ,ν)=((2,1),(2,1))). Deleting it would have\nleft the same trap for anyone grepping the design doc's function name, so it\ndelegates and carries the history in its docstring. p-n at n_block=3 only;\nanything else raises with a message naming the design doc.\n\n\n## The last item closes as a FALSE ALARM, not as work (same day)\n\nI wrote \"the H_9 nn extract carries no `q0Value` stamp\" as an open item, twice.\n**It is stamped.** It records `data.q_0 = 1.1099785827513808` next to\n`h = 0.20906029879563937`; the H_6 deuteron records the same fact as a top-level\n50-digit `q0Value`. Two spellings of one stamp — different key, different\nnesting, different precision — and I was reading \"key absent\" as \"provenance\nabsent\".\n\n`_extract_anchor_q` now accepts `q0Value`, `data.q0Value` and `data.q_0`\n(`ad4...`, this branch). Verified: 1.10997858275138081 from H_6, 1.1099785827513808\nfrom H_9, `None` on a dict with no stamp.\n\nThe other half is clean too: `sublemma_2_1_h9_tritium_verify` and\n`sublemma_2_1_h12_helium_4_framework` take **no q parameter at all** — they are\nanchor-only verification scripts, for which a frozen extract is correct.\n\nSo this bean's entire remaining backlog dissolves under measurement. Worth\nrecording *why*, because it is the mirror of the defect the bean is about: the\nthree real freezes were invisible because they agreed at the anchor, and this\nfalse alarm was visible because a key name disagreed. **Both were failures to\ncheck the thing rather than its label** — I called a stub \"not implemented\"\nbecause it raised, and a witness \"unstamped\" because one key was missing. In\nboth cases the fact was there under a different name.\n\n## Bean status: closable\n\n- ✅ A^λ frozen at q_0 — built at q_val (gauge measured 7.05e-51 before the swap)\n- ✅ h frozen — threaded\n- ✅ δ frozen — threaded, owner-gated default untouched\n- ✅ tr_M^atom(D) at 1/q_0 = **2.27e-15** vs the transfer: second independent method\n- ✅ stale `categorical_A_interface` stub — delegates (0.0 entrywise)\n- ✅ guard fail-closed, correctly labelled hardening\n- ✅ \"unstamped H_9 extract\" — false alarm, reader fixed"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-8chw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-8chw</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>DEFECT: compute_tr_m_via_branching is BAR-INVARIANT -- returns identical values at q and 1/q, disagreeing with the transfer by 387x at 1/q0</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-23T17:42:01Z">2026-08-23 17:42 UTC</time></span>
+      <span>Updated <time datetime="2026-08-24T12:26:29Z">2026-08-24 12:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8chw--defect-compute-tr-m-via-branching-is-bar-invariant.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-8chw--defect-compute-tr-m-via-branching-is-bar-invariant.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-8chw</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-23T17:42:01Z">2026-08-23 17:42 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-24T12:26:29Z">2026-08-24 12:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>MEASURED 2026-08-19. computations/canonical_tr_m_via_branching.compute_tr_m_via_branching(Z, N, q_val) returns IDENTICAL values at q and 1/q:</p>
+<pre><code>q_val=None   -> 0.5750908722902753612501
+q_val=q0     -> 0.575090872290275362348
+q_val=1/q0   -> 0.575090872290275362348    &#x3C;- IDENTICAL to q0
+q_val=1.5    -> 0.6872499967008388608549
+q_val=2.0    -> 0.879272760520779915328
+q_val=0.5    -> 0.879272760520779915328    &#x3C;- IDENTICAL to 2.0
+</code></pre>
+<p>So q_val IS honoured in magnitude (1.5 and 2.0 differ) but the function is BAR-INVARIANT. The transfer path gives tr_M_atom(D) at 1/q0 = -0.001480853171161937, so the two disagree by 387x at the bar image while agreeing to 1.4e-4 at q0.</p>
+<p>WHY THIS MATTERS BEYOND ITS OWN CORRECTNESS: I reached for this function as an INDEPENDENT ARBITER for the transfer value at 1/q0 (<a href="../qou-r9dv/">qou-r9dv</a>) and it cannot serve -- a bar-invariant function corroborates nothing about bar. Worse, it agrees with the transfer AT q0, so a check run only at the anchor would look like confirmation.</p>
+<p>WHICH IS RIGHT IS NOT DECIDED HERE. Evidence that the TRANSFER is right away from q0: the word demonstrably re-lifts at 1/q0 (12 of 23 deuteron letters change; flavor_split_leading is exactly bar-odd, f(1/q) = -q^2 f(q)), and the bond-product formula tr_free/tr_atom = PROD 1/(z + d_b) holds at 4.45e-31 over 16 nuclei A=2..10 using the bar image throughout. Evidence for BRANCHING at 1/q0: none found. But that is not a proof, and the branching path may be computing a deliberately bar-even object (its docstring says it returns |tr_M|, though abs alone does not explain it).</p>
+<p>FIRST STEP: read what the function actually varies with q_val. If it is bar-even BY DESIGN, the q_val parameter should REJECT q &#x3C; 1 or document the symmetry -- silently returning the q image value is the trap. If it is not by design, it is a bug in the q-threading.</p>
+<p>Found while arbitrating <a href="../qou-r9dv/">qou-r9dv</a>.</p>
+<p>RETRACTED 2026-08-23 -- THE BAR-INVARIANCE DOES NOT REPRODUCE.</p>
+<p>Re-measured on current main after rebasing this branch:</p>
+<pre><code>q0     0.5751722439177720556      (bean recorded 0.5750908722902754)
+1/q0   0.03320366093055433826     (bean recorded the SAME as q0)
+|gap across the bar| = 0.541969
+</code></pre>
+<p>So the claim in this bean's headline is FALSE as of now. The measurement was
+taken on a branch that predated main's <a href="../qou-zck8/">qou-zck8</a> / <a href="../qou-cds4/">qou-cds4</a>, which ported the
+H_6 pn A-operator extract off float64, regenerated it, and fixed its consumers
+to parse the extract's decimal strings. Do not plan around the invariance.</p>
+<p>AND THE RETRACTION IS GOOD NEWS. The value moved ONTO the transfer value:</p>
+<pre><code>branching (now)  0.5751722439177720556
+transfer         0.5751722439177718708
+relative         3.2e-16
+</code></pre>
+<p>A sibling working the mass table, from the other side and knowing nothing about
+this branch, landed on the same number the transfer path and the Hoefsmit /
+markov-peel arbiter give. That is a FOURTH agreement on tr_M^atom(D) and it
+strengthens the <a href="../qou-r9dv/">qou-r9dv</a> refresh. Stated at the right precision: the branching
+path's rho factor is NumPy complex, so this is agreement AT THE FLOAT64 FLOOR of
+the arithmetic it uses -- not a 16-digit corroboration, and two consecutive runs
+differ in the last few digits. Do not quote it as exact.</p>
+<p>WHAT SURVIVES, and it is the part that mattered for <a href="../qou-r9dv/">qou-r9dv</a>: THE COMBINER STILL
+CANNOT ARBITRATE AWAY FROM q0. Three inputs carry q into the A=2 path; only two
+receive q_val:</p>
+<pre><code>y_lambda_at(6, q_val)                      &#x3C;- q_val, and BAR-EVEN (0.0
+                                              departure at 50 dps, 11 parts)
+evaluate_word_matrix_np(mu, intra, q_val)  &#x3C;- q_val
+A^lambda_{xi nu}(I)                        &#x3C;- JSON LOADED FROM DISK, frozen
+                                              at the q it was generated at
+</code></pre>
+<p>For q_val != q0 the return is a HYBRID: a frozen operator at q0 contracted
+against weights and blocks at q_val. Neither tr_M at q_val nor at q0. Same class
+as the AGENTS.md layer-straddle rule, with q-values in place of anchors. At 1/q0
+it returns +0.0332 against the transfer's -0.00148 -- it does not agree in SIGN.</p>
+<p>The trap this bean named is therefore intact: at q_val = q0 the hybrid
+degenerates to the correct value, so the function is right exactly where it is
+usually tested, and it fails toward AGREEMENT with an independent path at the
+anchor.</p>
+<p>SECOND FINDING, unrelated to the bar. Of the two extracts on disk, the H_9 nn
+one carries NO q0Value stamp at all -- a frozen operator that does not record
+which q it was frozen at is invisible to every q0-drift check. Ten of the twelve
+(n, interface) extracts are absent entirely, so the A=2 pn deuteron is the only
+path this defect can currently reach; A >= 3 goes through the transfer.</p>
+<p>THE FIX IS NOT A DOCSTRING. This bean's FIRST STEP allowed for "bar-even by
+design, so document the symmetry". It is not by design and, post-qou-zck8, not
+even bar-even: the operator is frozen. Honest minimum is to REJECT q_val != q0
+with a clear error rather than return a number; regenerating A^lambda at
+arbitrary q is the real fix and is separate, larger work. NOT done here -- I am
+not touching a producer a sibling is actively regenerating without coordinating
+first.</p>
+<p>Probe: computations/branching_q_threading_probe.py -- ASSERTIONS PASS, exit 0.
+Conclusions rest only on exact quantities (JSON fields, source facts) and
+mpmath at 60 dps; the one float64 number is labelled as such.</p>
+<p>STATUS: the original claim is retracted; the underlying defect is confirmed and
+stays open, re-scoped to "q_val is not threaded into the A^lambda extract".</p>
+<p>LIVE HALF CLOSED 2026-08-24 -- <a href="https://github.com/litlfred/qou/pull/5619">PR #5619</a>, branch claude/alambda-q-threading-2026-08-24.</p>
+<p>compute_tr_m_via_branching now REFUSES q_val off the extract's stamped anchor
+instead of returning a hybrid. It compares q_val to the extract's own q0Value
+and returns a clean error naming the cause and the alternative
+(tr_m_atom_via_transfer.tr_m_atom_zn).</p>
+<p>MY FIRST GATE WAS WRONG AND TESTING CAUGHT IT. Tolerance 1e-30 REFUSED
+PRODUCTION'S OWN DEFAULT: the default sets q_val = float(Q_FLOAT), a float64
+truncation ~1e-16 from the 50-digit stamp. 1e-12 separates cleanly (truncation
+~1e-16 vs bar image ~2e-1). Verified on five values: production default OK,
+50-digit q0 OK, bar image / q=1.5 / q0+1e-9 all REFUSED. Both live consumers
+pass float(Q_FLOAT) and are unaffected.</p>
+<p>THE "REAL FIX" DOES NOT EXIST, AND THE CORPUS SAID IT DID. I went looking to
+build A^lambda at arbitrary q rather than merely guard, because
+A_operator_extract_at_level's header says the correct non-fitted replacement is
+the closed form A^lambda_{xi nu}(I) = Pi rho_lambda(I) Pi in
+a_operator_categorical, "verified exact at 1e-49". BOTH HALVES OVER-READ:</p>
+<ul>
+<li>categorical_A_interface is a <code>raise NotImplementedError</code> STUB with ZERO
+callers (only its own def and a TODO line reference it). Its docstring
+calls step 4 "the crux ~500 LOC".</li>
+<li>the 1e-49 belongs to a DIFFERENT result -- the combiner identity at
+lambda |- 12 / A=4 in a_operator_recursive.py. What passes on the
+categorical route is the I = IDENTITY preflight, not the I != 1 interface
+case actually needed.</li>
+</ul>
+<p>An agent reading the old wording concludes the replacement exists and needs
+only wiring. It does not. Corrected in that header, and recorded in the probe
+verdict so the next reader hits it before attempting to lift the refusal.</p>
+<p>STILL OPEN in this bean: (1) implementing categorical_A_interface -- the ~500
+LOC crux -- which is what would actually let A^lambda be built at arbitrary q;
+(2) the H_9 nn extract carrying NO q0Value stamp at all, so no drift check can
+classify it. Neither is touched here.</p>
+<p>NOT CLAIMED: this does not adjudicate tr_M^atom(1/q0). That still rests on a
+single method. The fix makes the combiner's unusability LOUD, not fixed.</p>
+<p>RETRACTION 2026-08-24, SAME DAY: "the replacement does not exist" WAS WRONG.</p>
+<p>I wrote, in <a href="https://github.com/litlfred/qou/pull/5619">PR #5619</a> and in two source comments, that A^lambda cannot currently
+be built at arbitrary q because the closed-form construction
+<code>a_operator_categorical.categorical_A_interface</code> is a <code>raise NotImplementedError</code> stub with zero callers. The stub part is TRUE. The
+conclusion is FALSE.</p>
+<p>The working construction exists under a DIFFERENT NAME:</p>
+<pre><code>a_operator_gauge_align.gauge_aligned_A_combiner_general(
+    lam, n_inner, n_block, q_str, dps)
+</code></pre>
+<p>It takes q_str and builds the exact seminormal matrices, the class-sum isotypic
+projectors, and the interface I_pn = sigma_{n_inner-1} - (h/2)*1 all AT THE
+REQUESTED q. Verified by running it: 4 (xi,nu) blocks for lam=(4,2) at q_0, at
+the bar image 1/q_0, and at q = 1.5 -- all fine. The closure-b design doc
+(docs/audits/2026-06-16-categorical-interface-operator-closure-b-design.md)
+records the deuteron categorical A as DONE, exact, 891/891 PASS at 1e-25.</p>
+<p>HOW I GOT IT WRONG. I read the stub, saw zero callers, grepped for the 1e-49
+figure, found it belonged to a different result, and concluded the replacement
+was vapour. Every one of those observations was correct; the INFERENCE from
+them was not. I never opened the design doc's verification plan, which says in
+plain text that step 2 is done -- and the working function is two files away
+under a name my greps for "categorical_A_interface" and "def categorical_A"
+could not hit. A stale stub is not evidence of absence.</p>
+<p>WHAT CHANGES:</p>
+<ul>
+<li>The refusal guard in compute_tr_m_via_branching is now INTERIM, not
+permanent. It is still the right thing to have RIGHT NOW -- a loud refusal
+beats a silent hybrid -- but it should be lifted, not defended.</li>
+<li>The remaining work is a WIRING job, not the ~500 LOC crux I claimed. Step 6
+(the operator-level V_xi (x) V_nu embedding) is what
+gauge_aligned_A_combiner_general already solved.</li>
+<li>Both source comments and the PR body are corrected. A_operator_extract_at_level's
+header now carries a NAVIGATION WARNING pointing at the real function and
+away from the stale stub, since that stub is what misled me.</li>
+</ul>
+<p>NEXT, CONCRETELY: replace <code>load_A_extract</code> in the A=2 path with a call to
+gauge_aligned_A_combiner_general at q_val; regression-check tr_M^atom(D) at q_0
+against 0.5751722439177718708 (four methods agree there); then cross-check the
+bar-image value against the fine-Bratteli transfer's -0.0014808531711619370338.
+If those agree, the guard comes out and <a href="./">qou-8chw</a>'s main finding closes -- AND
+tr_M^atom(1/q_0) gains the SECOND independent method it has been missing.</p>
+<p>The stale stub should also be deleted or made to delegate.</p>
+<p>WIRING SCOPED 2026-08-24 (after the retraction above). Feasibility established,
+integration specified, NOT implemented -- the remaining risk is gauge, and a
+half-done adapter that silently moves tr_M would be worse than none.</p>
+<p>CONVENTIONS MATCH -- checked before anything else, because a mismatch here
+would make the regression test meaningless:</p>
+<pre><code>builder  a_operator_gauge_align._d_pn(h) = -h(1 - avg_color_delta/2)/2
+         i.e. the COLOUR-WEIGHTED p-n bridge (qou-gdtb, 3dcf933c5d)
+extract  sublemma-2-1-A-operator-extract.witness.json records
+         "interface": "I = sigma_2 - h(1/2 - delta/4)"
+         "interface_ctype": "averaged_weighted"
+         "interface_d": -0.104458247769726289017834066290005644128
+</code></pre>
+<p>So the frozen extract was regenerated AFTER the colour-weighting change and the
+two agree. Wiring the builder in is convention-consistent; it does not silently
+swap a colour-blind interface for a weighted one. (Relevant because
+3dcf933c5d missed two consumer sites -- one a real bug fixed on main, one filed
+inert as <a href="../qou-tqfm/">qou-tqfm</a>. This is not a third.)</p>
+<p>BUILDER VERIFIED OFF-ANCHOR: gauge_aligned_A_combiner_general((4,2), 3, 3,
+q_str, 50) returns 4 (xi,nu) blocks at q_0, at 1/q_0, and at q = 1.5.</p>
+<p>INTEGRATION SPEC (the actual remaining work):</p>
+<p>consumer  compute_chi_lambda_via_branching reads
+extract_cache[(n, iface)]["results_per_lambda"][key]
+with key = str(list(lam)) or str(tuple(lam)) -- both conventions
+are already tried at canonical_tr_m_via_branching.py:286.
+builder   gauge_aligned_A_combiner_general(lam, 3, 3, q_str, dps) returns
+{(xi, nu): dict} for ONE lam -- so the adapter loops lam |- 6 and
+reshapes into results_per_lambda.</p>
+<p>THE RISK IS GAUGE, NOT PLUMBING. The closure-b design doc's own verification
+criterion says the categorical A must match the full-rank H_6 extract
+"modulo the V_xi (x) V_nu BASIS GAUGE". The builder is named
+gauge_ALIGNED_..., which suggests it already fixes a gauge -- but whether it
+is the SAME gauge the frozen extract used is unverified, and a mismatch would
+change tr_M silently while every shape check passes.</p>
+<p>So the first step is NOT to swap the call. It is: build A^lambda both ways at
+q_0 and compare entrywise. Only if they agree (or differ by a verified gauge
+transform) does the swap preserve meaning.</p>
+<p>REGRESSION TARGETS for whoever does it:
+tr_M^atom(D) at q_0    0.5751722439177718708265353439861808891524943528928
+(four independent methods agree at this value)
+tr_M^atom(D) at 1/q_0  -0.0014808531711619370338  (fine-Bratteli transfer;
+currently SINGLE-METHOD -- this wiring is what would
+give it a second)</p>
+<p>Not started. The guard stays until this lands.</p>
+<h2>2026-08-24 — wiring landed, and it found a SECOND, larger freeze</h2>
+<p>Both q-freezes on the A=2 branching path are now fixed (<a href="https://github.com/litlfred/qou/commit/64867e938f"><code>64867e938f</code></a>).</p>
+<p><strong>1. A^λ (the one this branch set out to fix).</strong> <code>build_A_extract_at_q</code>
+constructs the extract at <code>q_val</code> from
+<code>a_operator_gauge_align.gauge_aligned_A_combiner_general</code>. Gauge precondition
+MEASURED before the swap, as I said I would: both constructions at q_0 over all
+11 λ ⊢ 6 and all 35 (ξ,ν) pairs, 0 missing, worst entrywise diff <strong>7.05e-51</strong>.
+Same gauge, no transform.</p>
+<p><strong>2. h — found while checking why the fix did not close the gap.</strong>
+<code>per_nucleon_intra_word</code> built the per-nucleon word from <code>hecke_core.h</code>, a
+float64 <code>q_0 - 1/q_0</code> MODULE CONSTANT, ignoring <code>q_val</code>. At the bar image the
+true h is SIGN-FLIPPED, so the neutron's Hecke-negative letters <code>(1, -h, g)</code>
+carried the wrong sign outright.</p>
+<p>Against the transfer's <code>-0.0014808531711619370338</code>:</p>
+<table>
+<thead>
+<tr>
+<th>A^λ</th>
+<th>h</th>
+<th>tr_M^atom(D) at 1/q_0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frozen</td>
+<td>frozen</td>
+<td><code>+0.0332037</code>  (21x off, wrong sign)</td>
+</tr>
+<tr>
+<td>built</td>
+<td>frozen</td>
+<td><code>+0.0331943</code>  (A^λ freeze is only ~3e-4)</td>
+</tr>
+<tr>
+<td>built</td>
+<td>threaded</td>
+<td><code>-0.00148039</code> (3.2e-4, sign agrees)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The freeze I chased was the small one.</strong> A^λ moved the answer by 3e-4; h is
+what inverted the sign. Both were invisible at q_0 because each degenerates to
+the correct value there — the path failed TOWARD agreement with an independent
+method exactly where it is tested.</p>
+<h2>The regression target is NOT met — scope-(a), not closed</h2>
+<p>I scoped this bean as "the wiring is what would give the transfer's bar value a
+second method". It gives it one <strong>at ~3 significant figures, not 16</strong>, and I am
+recording that as a miss rather than a win.</p>
+<p>3.2e-4 is <strong>~10 orders above this computation's float64 floor</strong>, so it is a real
+discrepancy, not arithmetic: the <code>Σ_λ y_λ χ^λ</code> cancellation is only 2.06 orders
+(max |term| 0.170 against a sum of 0.00148), putting the f64 floor on the result
+at ~2.5e-14. Measured, not estimated.</p>
+<p><strong>Still open:</strong> a third q-carrying input is frozen, or the two constructions
+genuinely differ off-anchor. <code>gauge_aligned_A_combiner_general</code> computes its own
+<code>h = q - 1/q</code> from <code>q_str</code>, so it is not that one. Next candidates: <code>y_lambda_at</code>
+at the bar image, and <code>_avg_color_delta()</code> (a module-level constant used by the
+colour-weighted interface <code>_d_pn</code>).</p>
+<p>Regressions clean: q_0 = 8.7e-17 vs the four-method target; default float64-Q
+path = 3.8e-15. Precision gates: one RED (<code>q0-anchor flip</code>, 3 qbeta witnesses)
+is pre-existing — identical on the stashed clean tree, none of the three touched.</p>
+<p>The q guard survives as fallback-only, for (n_outer, interface) pairs the
+builder does not cover (e.g. the still-unstamped H_9 nn extract).</p>
+<h2>CLOSED — 2026-08-24, later the same day. Three freezes, not one.</h2>
+<p>The 3.2e-4 residual I reported above is closed. The third frozen input was
+<strong>δ, the flavour split</strong> — one of the two candidates I named.</p>
+<p><code>_d_pn(h)</code> built the p-n interface shift from <code>_avg_color_delta()</code>, a LAZILY
+CACHED MODULE GLOBAL evaluated once at q_0 and taking no q argument. So
+<code>gauge_aligned_A_combiner_general(..., q_str, ...)</code> baked a q_0-pinned constant
+into an interface it was otherwise building entirely at <code>q_str</code>.</p>
+<p>δ <strong>sign-flips</strong> under q -> 1/q: <code>+0.0013757108070270960086</code> at q_0,
+<code>-0.0016949478760214730243</code> at 1/q_0 — a 1.5e-3 relative move in the shift.</p>
+<h3>The full ladder, against the transfer's <code>-0.0014808531711619370338</code></h3>
+<table>
+<thead>
+<tr>
+<th>A^λ</th>
+<th>h</th>
+<th>δ</th>
+<th>tr_M^atom(D) at 1/q_0</th>
+<th>rel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frozen</td>
+<td>frozen</td>
+<td>frozen</td>
+<td><code>+0.0332037</code></td>
+<td>21x, wrong sign</td>
+</tr>
+<tr>
+<td>built</td>
+<td>frozen</td>
+<td>frozen</td>
+<td><code>+0.0331943</code></td>
+<td>21x</td>
+</tr>
+<tr>
+<td>built</td>
+<td>threaded</td>
+<td>frozen</td>
+<td><code>-0.00148039</code></td>
+<td>3.2e-4</td>
+</tr>
+<tr>
+<td>built</td>
+<td>threaded</td>
+<td>threaded</td>
+<td><code>-0.001480853171161933678</code></td>
+<td><strong>2.27e-15</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>The bean's target is now genuinely met</h3>
+<p><code>tr_M^atom(D)</code> at <code>1/q_0</code> has a <strong>second independent method</strong> at 2.27e-15 — not
+the ~3 significant figures I recorded an hour ago, and not the miss I logged.
+The fine-Bratteli transfer's bar value is no longer single-method.</p>
+<h3>What the defect actually was, for the next reader</h3>
+<p>Not one bug — a <strong>class</strong>. Three separate q-carrying inputs on one path were
+each pinned at the anchor by a different mechanism: a frozen JSON, a module
+float64 constant, and a lazily-cached global. Each was individually invisible at
+q_0, because each degenerates to the correct value there. The path therefore
+failed TOWARD agreement with an independent method exactly where it is normally
+tested. Finding one did not predict the others: I fixed A^λ expecting closure
+and got 21x; fixed h expecting closure and got 3.2e-4.</p>
+<p><code>d_for_ctype</code>'s <code>delta=</code> docstring already described this straddle <strong>precisely</strong>,
+for q-symbolic callers. It was reached by a numeric off-anchor caller instead —
+the warning was right and the guard was simply never wired to this path.</p>
+<h3>Scope respected</h3>
+<p>The owner-gated <code>_avg_color_delta()</code> default is UNTOUCHED (AGENTS.md §"q₀ anchor
+convention"; its own "Do NOT change this default"). The fix adds an optional <code>q</code>
+argument. Threading is a <strong>provable no-op at the anchor</strong> —
+<code>flavor_split_leading(q_0)</code> and <code>_avg_color_delta()</code> measured EXACTLY equal
+(diff 0.0 at 60 dps) — which is why all six call sites in the module could be
+threaded without re-verifying each.</p>
+<p>Verification: <code>verify_combiner_identity(dps=50)</code> 891/891, 0 failures, max
+residual 3.07e-49 vs a 1e-25 tolerance. q_0 = 8.7e-17 vs the four-method target;
+default float64-Q path 3.8e-15. Both unchanged.</p>
+<p><strong>Still open (separate, unchanged):</strong> the H_9 nn A-operator extract carries no
+<code>q0Value</code> stamp, and the stale <code>a_operator_categorical.categorical_A_interface</code>
+stub should be deleted or made to delegate.</p>
+<h2>Correction to my own entry above (same day) — the H_9 stamp item was mis-scoped</h2>
+<p>I recorded "the H_9 nn A-operator extract carries no <code>q0Value</code> stamp" as an open
+item under this consumer. <strong>It is not a live risk in this consumer</strong>, and I
+should have checked the reachability before writing it down.</p>
+<p><code>compute_tr_m_via_branching</code> returns via the fine-Bratteli transfer for <code>A >= 3</code>
+<strong>before</strong> the extract load, so <code>n</code> at that point is ALWAYS 6 — no H_9 entry is
+reachable from that function at all. Of the 13 registered extracts, 11 are absent
+from disk (they fail loudly), the H_6 pn deuteron is stamped, and only <code>(9,"nn")</code>
+is unstamped and it cannot be reached.</p>
+<p><strong>Re-scoped, still open:</strong> the unstamped file IS consumed by
+<code>sublemma_2_1_h9_tritium_verify.py</code> and <code>sublemma_2_1_h12_helium_4_framework.py</code>.
+Whether either threads q or is anchor-only is unexamined — that is the surviving
+item, against those two files.</p>
+<p>The guard was still made fail-closed on an unstamped frozen extract (<a href="https://github.com/litlfred/qou/commit/9cec747d2e"><code>9cec747d2e</code></a>),
+now correctly labelled forward-looking hardening: it catches an n = 6 entry added
+without a stamp, or the deuteron extract losing its stamp in a regeneration. A
+built extract carries <code>built_at_q</code> instead and stays inert.</p>
+<h2>Also closed: the stale stub (<a href="https://github.com/litlfred/qou/commit/8723bb4967"><code>8723bb4967</code></a>)</h2>
+<p><code>a_operator_categorical.categorical_A_interface</code> no longer raises — it delegates
+to <code>gauge_aligned_A_combiner_general</code> (verified: max entrywise difference <strong>0.0</strong>
+against the combiner for λ=(4,2), (ξ,ν)=((2,1),(2,1))). Deleting it would have
+left the same trap for anyone grepping the design doc's function name, so it
+delegates and carries the history in its docstring. p-n at n_block=3 only;
+anything else raises with a message naming the design doc.</p>
+<h2>The last item closes as a FALSE ALARM, not as work (same day)</h2>
+<p>I wrote "the H_9 nn extract carries no <code>q0Value</code> stamp" as an open item, twice.
+<strong>It is stamped.</strong> It records <code>data.q_0 = 1.1099785827513808</code> next to
+<code>h = 0.20906029879563937</code>; the H_6 deuteron records the same fact as a top-level
+50-digit <code>q0Value</code>. Two spellings of one stamp — different key, different
+nesting, different precision — and I was reading "key absent" as "provenance
+absent".</p>
+<p><code>_extract_anchor_q</code> now accepts <code>q0Value</code>, <code>data.q0Value</code> and <code>data.q_0</code>
+(<code>ad4...</code>, this branch). Verified: 1.10997858275138081 from H_6, 1.1099785827513808
+from H_9, <code>None</code> on a dict with no stamp.</p>
+<p>The other half is clean too: <code>sublemma_2_1_h9_tritium_verify</code> and
+<code>sublemma_2_1_h12_helium_4_framework</code> take <strong>no q parameter at all</strong> — they are
+anchor-only verification scripts, for which a frozen extract is correct.</p>
+<p>So this bean's entire remaining backlog dissolves under measurement. Worth
+recording <em>why</em>, because it is the mirror of the defect the bean is about: the
+three real freezes were invisible because they agreed at the anchor, and this
+false alarm was visible because a key name disagreed. <strong>Both were failures to
+check the thing rather than its label</strong> — I called a stub "not implemented"
+because it raised, and a witness "unstamped" because one key was missing. In
+both cases the fact was there under a different name.</p>
+<h2>Bean status: closable</h2>
+<ul>
+<li>✅ A^λ frozen at q_0 — built at q_val (gauge measured 7.05e-51 before the swap)</li>
+<li>✅ h frozen — threaded</li>
+<li>✅ δ frozen — threaded, owner-gated default untouched</li>
+<li>✅ tr_M^atom(D) at 1/q_0 = <strong>2.27e-15</strong> vs the transfer: second independent method</li>
+<li>✅ stale <code>categorical_A_interface</code> stub — delegates (0.0 entrywise)</li>
+<li>✅ guard fail-closed, correctly labelled hardening</li>
+<li>✅ "unstamped H_9 extract" — false alarm, reader fixed</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

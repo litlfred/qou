@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/translationSource/fr/mass-endomorphism.po.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/stability-nuclear-organic-tranche7-20261209",
+    "sha": "415bf2ffde8e8bc95ae219de006a08ff19159c24",
+    "pr": "claude/stability-nuclear-organic-tranche7-20261209",
+    "run": "48383479157"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/mass-endomorphism.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-endomorphism (fr)",
+      "description": "The fr gettext catalogue of the strings mass-endomorphism holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/mass-endomorphism.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    }
+  ]
+}

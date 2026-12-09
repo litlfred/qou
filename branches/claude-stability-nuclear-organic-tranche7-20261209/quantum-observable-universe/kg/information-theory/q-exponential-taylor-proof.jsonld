@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-exponential-taylor",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-exponential-taylor",
+  "kind": "proof",
+  "title": "Proof of Taylor series of $\\exp_q$ (archimedean)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor"
+  ],
+  "text": "q-exponential-taylor-proof.md",
+  "provenance": "authored"
+}

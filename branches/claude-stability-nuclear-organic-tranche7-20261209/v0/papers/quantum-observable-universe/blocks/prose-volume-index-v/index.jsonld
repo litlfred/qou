@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-volume-index-v",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:volume-index-v",
+  "kind": "prose",
+  "title": "Volume V: Nuclei, Atoms and Molecules",
+  "tags": [
+    "notation",
+    "index",
+    "generated",
+    "meqou-volume"
+  ],
+  "text": "volume-index-v.md",
+  "meta": {
+    "indexType": "volume",
+    "volume": "V"
+  },
+  "provenance": "authored"
+}

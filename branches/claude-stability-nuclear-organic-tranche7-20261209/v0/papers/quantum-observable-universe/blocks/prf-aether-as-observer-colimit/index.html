@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:aether-as-observer-colimit</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-aether-as-observer-colimit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:aether-as-observer-colimit",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-aether-as-observer-colimit",
+    "papers/quantum-observable-universe/blocks/def-filtered-dynamical-slice"
+  ],
+  "leanRef": "qou:QOU.Core.ObserverCoendColimit.aether_as_observer_colimit",
+  "text": "aether-as-observer-colimit-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-aether-as-observer-colimit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:aether-as-observer-colimit</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-aether-as-observer-colimit</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:aether-as-observer-colimit">en/quantum-observable-universe/#prf:aether-as-observer-colimit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> For clause <span class="fa-cite" id="cite-64">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>, let <code class="language-math math-inline">s_{a,X} \colon \tau_a(X) \to R_N^m</code> and <code class="language-math math-inline">p_{a,X} \colon R_N^m \to \tau_a(X)</code> satisfy <code class="language-math math-inline">p_{a,X} \circ s_{a,X} = \mathrm{id}</code>. Expanding <code class="language-math math-inline">s_{a,X}(x) = \sum_{i=1}^m (s_{a,X}(x))_i \delta_i</code> in <code class="language-math math-inline">R_N^m</code> and applying <code class="language-math math-inline">p_{a,X}</code> gives the right snake identity <code class="language-math math-inline">\sum_{i=1}^m e_i^\vee(x)\,e_i = p_{a,X}(s_{a,X}(x)) = x</code> for every <code class="language-math math-inline">x \in \tau_a(X)</code>. Applying any <code class="language-math math-inline">\varphi \in \tau_a(X)^\vee</code> by <code class="language-math math-inline">R_N</code>-linearity yields <code class="language-math math-inline">\sum_{i=1}^m \varphi(e_i)\,e_i^\vee(x) = \varphi\bigl(\sum_{i=1}^m e_i^\vee(x) e_i\bigr) = \varphi(x)</code>, establishing the left snake identity <code class="language-math math-inline">\sum_{i=1}^m \varphi(e_i)\,e_i^\vee = \varphi</code>.</p>
+<p>For any morphism <code class="language-math math-inline">f \colon X \to Y</code>, <code class="language-math math-inline">\varepsilon_a</code> vanishes on <code class="language-math math-inline">\mathcal{R}_a</code> because <code class="language-math math-inline">(\varphi \circ \tau_a(f))(x) = \varphi(\tau_a(f)(x))</code>. To verify that <code class="language-math math-inline">\Delta_a</code> vanishes on <code class="language-math math-inline">\mathcal{R}_a</code> (and is independent of the chosen retracts <code class="language-math math-inline">(e_i^X, e_{X,i}^\vee)</code> and <code class="language-math math-inline">(e_j^Y, e_{Y,j}^\vee)</code>), compute in <code class="language-math math-inline">C_{a,\le J} \otimes_{R_N} C_{a,\le J}</code>:</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  \sum_{i} \bigl[(\varphi \circ \tau_a(f)) \otimes e_i^X\bigr]_X \otimes \bigl[e_{X,i}^\vee \otimes x\bigr]_X
+  &#x26;= \sum_{i} \bigl[\varphi \otimes \tau_a(f)(e_i^X)\bigr]_Y \otimes \bigl[e_{X,i}^\vee \otimes x\bigr]_X \\
+  &#x26;= \sum_{i} \sum_{j} \bigl[\varphi \otimes e_j^Y\bigr]_Y \otimes \Bigl(e_{Y,j}^\vee\bigl(\tau_a(f)(e_i^X)\bigr)\,\bigl[e_{X,i}^\vee \otimes x\bigr]_X\Bigr) \\
+  &#x26;= \sum_{j} \bigl[\varphi \otimes e_j^Y\bigr]_Y \otimes \Bigl[\Bigl(\sum_{i} (e_{Y,j}^\vee \circ \tau_a(f))(e_i^X)\,e_{X,i}^\vee\Bigr) \otimes x\Bigr]_X \\
+  &#x26;= \sum_{j} \bigl[\varphi \otimes e_j^Y\bigr]_Y \otimes \bigl[(e_{Y,j}^\vee \circ \tau_a(f)) \otimes x\bigr]_X
+   = \sum_{j} \bigl[\varphi \otimes e_j^Y\bigr]_Y \otimes \bigl[e_{Y,j}^\vee \otimes \tau_a(f)(x)\bigr]_Y,
+\end{aligned}</code></pre>
+<p>using dinaturality on the left factor, the right snake identity on <code class="language-math math-inline">\tau_a(Y)</code>, the left snake identity on <code class="language-math math-inline">\tau_a(X)</code> applied to <code class="language-math math-inline">e_{Y,j}^\vee \circ \tau_a(f)</code>, and dinaturality on the right factor. Specializing to <code class="language-math math-inline">f = \mathrm{id}_X</code> between two retracts on <code class="language-math math-inline">\tau_a(X)</code> shows that <code class="language-math math-inline">\Delta_a</code> is independent of the retract choice. Coassociativity follows because both <code class="language-math math-inline">(\Delta_a \otimes \mathrm{id})\Delta_a([\varphi \otimes x]_X)</code> and <code class="language-math math-inline">(\mathrm{id} \otimes \Delta_a)\Delta_a([\varphi \otimes x]_X)</code> expand to <code class="language-math math-inline">\sum_i \sum_j [\varphi \otimes e_i]_X \otimes [e_i^\vee \otimes e_j]_X \otimes [e_j^\vee \otimes x]_X</code>. Left and right counitality follow directly from the two snake identities: <code class="language-math math-inline">\sum_i \varphi(e_i)\,[e_i^\vee \otimes x]_X = [\varphi \otimes x]_X</code> and <code class="language-math math-inline">\sum_i e_i^\vee(x)\,[\varphi \otimes e_i]_X = [\varphi \otimes x]_X</code>. Bilinear descent in each factor constructs <code class="language-math math-inline">\mu_{J_1, J_2}</code> whenever the pairing is natural in both slots and multiplicative on trace evaluation.</p>
+<p>For clause <span class="fa-cite" id="cite-65">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>, naturality <code class="language-math math-inline">\eta_{ab,Y} \circ \tau_a(f) = \tau_b(f) \circ \eta_{ab,X}</code> implies <code class="language-math math-inline">(\varphi \circ \tau_a(f)) \circ \eta_{ab,X}^{-1} = (\varphi \circ \eta_{ab,Y}^{-1}) \circ \tau_b(f)</code>, so <code class="language-math math-inline">\Phi_{ab}</code> maps <code class="language-math math-inline">\mathcal{R}_a</code> into <code class="language-math math-inline">\mathcal{R}_b</code> and descends to <code class="language-math math-inline">C_{a,\le J} \to C_{b,\le J}</code> with inverse induced by <code class="language-math math-inline">\eta_{ab}^{-1}</code>. Functoriality <code class="language-math math-inline">\Phi_{\mathrm{id}} = \mathrm{id}</code> and <code class="language-math math-inline">\Phi_{bc} \circ \Phi_{ab} = \Phi_{ac}</code> holds on generators, <code class="language-math math-inline">\varepsilon_b(\Phi_{ab}([\varphi \otimes x]_X)) = \varphi(\eta_{ab,X}^{-1}(\eta_{ab,X}(x))) = \varphi(x)</code>, and pushing the retract on <code class="language-math math-inline">\tau_a(X)</code> forward along <code class="language-math math-inline">\eta_{ab,X}</code> gives <code class="language-math math-inline">(\Phi_{ab} \otimes \Phi_{ab})(\Delta_a(c)) = \Delta_b(\Phi_{ab}(c))</code> by the retract-independence of <code class="language-math math-inline">\Delta_b</code>.</p>
+<p>For clause <span class="fa-cite" id="cite-66">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>)</span>, because <code class="language-math math-inline">\varepsilon_b \circ \Phi_{ab} = \varepsilon_a</code> and <code class="language-math math-inline">(\iota_b \otimes \iota_b) \circ \Delta_b \circ \Phi_{ab} = (\iota_b \circ \Phi_{ab} \otimes \iota_b \circ \Phi_{ab}) \circ \Delta_a = (\iota_a \otimes \iota_a) \circ \Delta_a</code>, both the counit family <code class="language-math math-inline">\{\varepsilon_a\}</code> and the comultiplication family <code class="language-math math-inline">\{(\iota_a \otimes \iota_a) \circ \Delta_a\}</code> vanish on the colimit gluing submodule <code class="language-math math-inline">\langle a(c) - b(\Phi_{ab}(c)) \rangle</code> and endow <code class="language-math math-inline">\mathcal{A}_{\mathcal{N},\le J}</code> with a basepoint-free <code class="language-math math-inline">R_N</code>-coalgebra structure intertwined by every leg <code class="language-math math-inline">\iota_a</code>. For any chosen observer <code class="language-math math-inline">a_0 \in \mathcal{N}</code>, cocycle coherence <code class="language-math math-inline">\Phi_{b' a_0} \circ \Phi_{b b'} = \Phi_{b a_0}</code> ensures that the family <code class="language-math math-inline">\{b \mapsto \Phi_{b a_0}\}</code> descends uniquely to <code class="language-math math-inline">\pi_{a_0} \colon \mathcal{A}_{\mathcal{N},\le J} \to C_{a_0,\le J}</code>. On <code class="language-math math-inline">c \in C_{a_0,\le J}</code>, <code class="language-math math-inline">\pi_{a_0}(\iota_{a_0}(c)) = \Phi_{a_0 a_0}(c) = c</code> since <code class="language-math math-inline">\eta_{a_0 a_0} = \mathrm{id}</code>; on any colimit generator <code class="language-math math-inline">\iota_b(c)</code>, <code class="language-math math-inline">\iota_{a_0}(\pi_{a_0}(\iota_b(c))) = \iota_{a_0}(\Phi_{b a_0}(c)) = \iota_b(c)</code> by the colimit gluing relation. Thus <code class="language-math math-inline">\iota_{a_0}</code> is an <code class="language-math math-inline">R_N</code>-coalgebra isomorphism with inverse <code class="language-math math-inline">\pi_{a_0}</code>, and <code class="language-math math-inline">(\iota_b)^{-1}(\iota_a(c)) = \pi_b(\iota_a(c)) = \Phi_{ab}(c)</code>.</p>
+<p>For clause <span class="fa-cite" id="cite-67">(<a href="../../../../../en/quantum-observable-universe/#ref-4">4</a>)</span>, naturality of the fiber and dual reductions along <code class="language-math math-inline">\pi_N \colon R_{N+1} \to R_N</code> maps <code class="language-math math-inline">\mathcal{R}_a^{(N+1)}</code> into <code class="language-math math-inline">\mathcal{R}_a^{(N)}</code>, descending to <code class="language-math math-inline">\pi_{N,*}</code> and preserving trace evaluation on every generator <code class="language-math math-inline">[\varphi \otimes x]_X</code>.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:aether-as-observer-colimit</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-aether-as-observer-colimit</li><li>papers/quantum-observable-universe/blocks/def-filtered-dynamical-slice</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.ObserverCoendColimit.aether_as_observer_colimit</dd>
+<dt>text</dt><dd>aether-as-observer-colimit-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

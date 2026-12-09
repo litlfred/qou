@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ag2h",
+  "dcterms:title": "Lane 2 SCOPE: survey corpus knot operators (5₂/non-amphichiral, recurrence kernel, θ eigenvalues)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T08:21:44Z",
+  "dcterms:modified": "2026-07-18T08:38:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xhjl/",
+    "dcterms:identifier": "qou-xhjl",
+    "dcterms:title": "Session: 1ppq path reevaluation post-week (faddeev branch)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ag2h--lane-2-scope-survey-corpus-knot-operators-5non-amp.md"
+  },
+  "dcterms:description": ""
+}

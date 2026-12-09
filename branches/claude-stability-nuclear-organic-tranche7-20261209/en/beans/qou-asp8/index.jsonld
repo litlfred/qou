@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-asp8",
+  "dcterms:title": "Write HeckeASEP Lean up as KG paper content (owner ruling 2026-11-28), after qou-asp1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-30T13:20:00Z",
+  "dcterms:modified": "2026-11-30T13:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-asep/",
+    "dcterms:identifier": "qou-asep",
+    "dcterms:title": "EPIC: ASEP reading of the corpus Hecke algebra (exclusion process, hop ratio q^2)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-asp8--write-heckeasep-lean-up-as-kg-paper-content-own.md"
+  },
+  "dcterms:description": "Owner ruling 2026-11-28: new Lean is also written up as a paper under the KG conventions. Blocked on the qou-asp1 owner card (content change)."
+}

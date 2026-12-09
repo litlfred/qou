@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tcnr",
+  "dcterms:title": "Settle conj:decay-energy-scale: C3: the nucleon mass-split scale",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:34:39Z",
+  "dcterms:modified": "2026-12-07T23:34:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dtrs/",
+    "dcterms:identifier": "qou-dtrs",
+    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tcnr--settle-conjdecay-energy-scale-c3-the-nucleon-mass.md"
+  },
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/decay-energy-scale.ts` (conj:decay-energy-scale, \"C3: the nucleon mass-split scale\"). Lean carrier: `QOU.Nuclear.SplitScale.NucleonSplitScale`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+}

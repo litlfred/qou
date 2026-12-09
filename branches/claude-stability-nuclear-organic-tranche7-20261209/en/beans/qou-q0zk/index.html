@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAIN: 99 witnesses may be convention-C-frame under D producers (#4899 sweep tail) (qou-q0zk)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q0zk",
+  "dcterms:title": "DRAIN: 99 witnesses may be convention-C-frame under D producers (#4899 sweep tail)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T20:13:39Z",
+  "dcterms:modified": "2026-10-04T15:18:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0zk--drain-99-witnesses-may-be-convention-c-frame-under.md"
+  },
+  "dcterms:description": "PR #4899 excised convention C from the producer layer (\"178 sites -> 0\") and\nreported \"witnesses regenerated across 68 producers\". **Two witnesses it missed\nwere found independently, by two sessions, from different directions:**\n\n* `qou-580o` — a `qbeta` witness, found auditing the c_3 ladder (PR #5265).\n* `qou-h4ab` — `wedderburn-lp-ew-wiring`, found porting that producer off\n  float64; `t_legacy_matrix_entries` moved 13-21%.\n\nTwo independent hand-finds of one class is the signal the class is not two\nitems long. New scanner: [`computations/convention_frame_staleness_audit.py`].\n\n## Measured\n\n    producers with a D-form bound to a Markov-named variable : 137\n    their witnesses                                          : 138\n    witness predates the 2026-08-10 migration                : 101\n    ... and producer changed since (SUSPECT)                 :  99\n    ... dropped, producer unchanged (same D code wrote it)   :   2\n\n## Confirmed by the decisive test, 2 of 2 attempted\n\nThe test is: swap the producer's `z` back to the C form and check the\n**committed** value reappears.\n\n| witness | committed | conv D | conv C |\n|---|---|---|---|\n| `wedderburn-lp-ew-wiring` (proton) | 0.6003377241833765 | 0.68036969746 | **2.1e-16** |\n| `wedderburn-lp-ew-wiring` (neutron) | 0.3727036271108378 | 0.44938418327 | **5.7e-16** |\n| `fr-pullback-cosh-h` `best_variance_finite` | 1.537500801376956 | 1.488319082475366 | **1.537500801376956 exact** |\n\n`fr-pullback-cosh-h` was found BY the scan and then confirmed, which is what\nmakes the scan worth trusting rather than a grep someone ran once. Its\nproducer + witness were restored after the test; nothing committed from it.\n\n## What the 99 is NOT\n\nA count of confirmed-stale witnesses. It is a **high-recall candidate list**,\nsame standing as the lean-vacuity candidates and the raw-float64 ratchet — the\nverdict is an agent call, per candidate. Specifically:\n\n* `q**3/(q**2+1)` is a shape, not a meaning. The scan requires it bound to a\n  Markov-NAMED variable (`z`, `z_mark`, `z_D`, `z_electron`, ...). A producer\n  computing the Markov parameter under another name is **missed** — so 99 is\n  also not an upper bound.\n* \"witness predates the migration\" does not prove its values are C-frame; the\n  producer may not use `z` in anything serialized.\n* `scriptHash` matching means the producer is unchanged, so that same D code\n  wrote the witness. Those 2 are dropped, not counted.\n\n## Do NOT bulk-regenerate\n\nRe-running `fr_pullback_cosh_h_test.py` alone dirtied its witness with **40\nraw float64 fields** and dropped `clarabel` from the environment block (main's\nnew `_check_environment_regression` caught it). A 99-file sweep in this\ncontainer would import that damage wholesale. Each item needs: decisive test\n-> confirm -> regenerate in an environment that matches the recorded one ->\ncheck the raw-float64 ratchet did not grow.\n\nRelated: `qou-1c4y` (the muon->proton witness migration) has the same\n\"large tracked sweep, needs scoped sign-off\" shape.\n\n\n## 2026-08-23 — re-measured after merging main, and RANKED\n\n**73, down from 99.** Main drained 26 of the candidates during the four days\nthis branch was open — independent corroboration that the detector tracks a\nreal class rather than a grep artifact.\n\n**Every one of the 73 is CONSUMED.** Ranked by in-corpus references\n(`_deprecated/` consumers excluded, since those do not matter):\n\n| refs | witness | reached by |\n|---|---|---|\n| content 2 | `alpha-k-jones-markov-h3` | `explicit-alpha-k-h3-proof.md`, `categorical-mass-markov-proof.ts`, `codata_reconciliation.py` |\n| content 2 | `wedderburn-pair-volumes` | `knot-operator-lp-selection.ts` + `.qa.json` |\n| content 2 | `probes/gauge-coupling-uniqueness-probe` | `gauge-coupling-uniqueness.ts` + proof `.qa.json` |\n| content 1, code 22 | `free-neutron-decay` | `energy-scale-planck.qa.json`, `beta-decay-energy-scale.py` |\n| content 1, code 7 | `binding-depth-stratified` | `depth-stratified-frobenius-reciprocity.ts`, `low_isotope_binding_model_comparison.py` |\n| content 1, code 2 | `demazure-markov-trace` | `demazure-fiber-markov-trace.ts`, **`onepb_status_dashboard.py`** |\n| content 1, code 2 | `qbeta/qbeta-c3even-exact-sseries` | `binding-qbeta-complex-volume.md` |\n\n**0 of 73 are terminal probes.** So this is not a backwater: the class reaches\ncontent blocks (the paper itself), the **L1 status dashboard**, and the CODATA\nreconciliation.\n\n### What this ranking does and does not establish\n\nIt says **which to check first**, not that any of them is stale. Consumption\nis a priority signal, not evidence. The confirmed count is still **2 of 2\nattempted** (`wedderburn-lp-ew-wiring`, `fr-pullback-cosh-h`) — every other\nrow needs its own decisive test (swap `z` to the C form, check the committed\nvalue reappears) before being called anything.\n\nSuggested order for a drainer: the three content-cited rows first, since a\nstale frame there propagates into the paper rather than into another probe.\n\n\n## CONFIRMED #3 — `wedderburn-pair-volumes`, and it is cited by a content block\n\nThe top-ranked content-cited candidate, tested decisively:\n\n    committed (2026-06-12)   full = 0.6003376915089118\n    convention C, proton pin        0.60033769150891203   rel 3.70e-16\n    convention D (current code)     0.68036965422380191   rel 0.1333\n\nC-frame, confirmed to machine zero. Cited by\n`content/quantum-observable-universe/mass-theory/knot-operator-lp-selection.ts`\nand its `.qa.json`.\n\n**Confirmed count is now 3 of 3 attempted** — the detector has not produced a\nfalse positive yet, though three is a small sample and the list is still\nCANDIDATES, not findings.\n\nTwo things I had wrong going in, worth recording:\n\n* I expected the residual 8th-digit gap from my earlier C value to be a muon\n  pin, since 2026-06-12 predates the proton migration. It is not — the\n  witness is already proton-pinned (module `q0 = 1.1099785827513808`), and\n  C+proton reproduces it exactly. The gap was between two different C\n  evaluations, not two pins.\n* The frame was decidable by INSPECTION before running anything: 0.60 against\n  D's 0.68 is a 13% gap. The run only settled the pin question.\n\n### NOT regenerated, deliberately\n\nRegenerating this one moves a **content-cited** number by 13%, which stales\nthe block's `.qa.json` sidecar and may contradict figures quoted in the `.md`.\nThat is the drain itself, not a ride-along fix, and it needs a scope decision\nbefore it runs — same standing as `qou-1c4y`.\n\n\n## 2026-08-24 — 63 now; CONFIRMED #4, and its mechanism is NOT the producer\n\nRe-ran the detector on current `main`: **63**, down from 73 (2026-08-23) and 99\n(2026-08-19). Main keeps draining; the trend is the third independent sign the\nclass is real rather than a grep artifact.\n\n### Confirmed #4: `alpha-k-jones-markov-h3` — decidable by inspection, no swap needed\n\nThe other three confirmations needed the decisive test (swap `z` back to C,\ncheck the committed value reappears). This one does not: the witness\n**serialises `z` itself**.\n\n    computations/alpha-k-jones-markov-h3.witness.json        z = 0.4993203341836944   <- C\n    computations/alpha/alpha-k-jones-markov-h3.witness.json  z = 0.6126880371464652   <- D\n\nBoth files exist, same basename, different directories, identical key\nstructure. **Confirmed count 4 of 4 attempted.**\n\n### The mechanism is different from #1-#3, and that matters\n\nFor the first three the producer emitted C. Here the producer emits **D** —\n`computations/alpha/alpha_k_jones_markov_h3.py` is proton-pinned, current\n`scriptHash`, and writes *next to itself* under `alpha/`. The C values live in\na 2026-05-30 orphan at the top level that **no producer writes any more**, and\nthat orphan is the copy consumers read.\n\nThis is a candidate answer to this bean's own open question — *\"11/41 producers\nre-run, not one witness moved C->D\"*. A producer whose output path differs from\nthe consumed path cannot move the consumed witness however many times it is\nre-run.\n\n**But it explains 1 of 63, not the class.** Tested corpus-wide: exactly one\ncandidate has a live (non-`_deprecated`) same-basename twin. That makes this\nthe fourth consecutive time in this arc that a plausible shared mechanism\nturned out to have single-file scope — the same pattern `qou-pvem` records for\nthe DEAD_TOL sub-class.\n\n### REDISCOVERY, not a find — `qou-kcii` already owns this\n\n`qou-kcii` measured **25 duplicated witness stems** in `computations/`, all 25\nwith differing payloads, and lists `alpha-k-jones-markov-h3  None vs proton`\nexplicitly. I ran the corpus-grep after finding this rather than before, which\nis the wrong order and exactly the mistake `qou-nr8y` records one bean over.\n\nWhat is **new** on top of `qou-kcii`, and worth carrying back to it:\n\n1. For this stem the payload difference **is a convention frame** (C vs D), not\n   just the anchor label `qou-kcii` records. For the h4 twin it is *both*: C\n   **and** the muon pin (`q_0 = 1.10997859555418` vs proton\n   `1.10997858275138`), with nonzero 3+-row weights `(1,1,1,1) = -8.4e-4`,\n   `(2,1,1) = 2.4e-2` against D's ~1e-17.\n2. **A confirmed live instance.** `qou-kcii` scopes its consumer finding\n   carefully — *\"this is the capability to pick wrong; I have NOT established\n   that any of the six currently resolves one of the 25 ambiguous stems\"*.\n   `computations/codata_reconciliation.py` did, and it is a **seventh**\n   mechanism its list does not cover: not `rglob`, a **hardcoded path**.\n\n### What was actually fixed here, stated precisely\n\nThe `alpha_2 = z^2` row in `codata_reconciliation` is **convention-invariant** —\nit compares a witness against *its own* `z` — so it passed on either copy and\nthe residual only moves `2.78e-17 -> 5.55e-17`, both machine zero. **No number\nwas wrong.** What was wrong is *provenance*: the row named a muon-pinned,\nC-frame, no-longer-written file as its `predicted_source`, so an auditor\nfollowing that citation lands on the wrong frame. That is what the repoint\nfixes, and it should not be described as a numerical correction.\n\nThe content block `explicit-alpha-k-h3-proof.md` quotes **no numerals** — its\nclaims are the symbolic `alpha_2 = z^2`, `alpha_3 = h z^2 + z`, which hold for\nany `z` by the Markov axioms. Repointing its link costs nothing downstream.\n\n### NOT changed, and this is the important half\n\n`computations/h4_markov_weights_closed_form.py` reads the **top-level (C-frame,\nmuon)** h4 witness and looks like the identical defect. It is not. It hardcodes\n`XCHECK_Z = \"0.49932033403359827\"` and `XCHECK_WEIGHTS` transcribed from that\nwitness, and evaluates its symbolic closed forms at *that* `(q_0, z)` to show\nthey reproduce the published record — then evaluates at the proton anchor\nseparately. It is a **reproduction cross-check**: it uses C deliberately.\nRepointing it would have broken a working control.\n\nThat is precisely the hazard `qou-a6yh` names, and I walked up to it one file\nafter concluding the control-arm caution did not apply here. **My intersection\ntest was at the wrong layer**: I compared the 63 candidate *witnesses* against\nthe fingerprint detector's control arms (intersection empty, correctly) and\nconcluded there were none. The control arm here is a **consumer**, not a\nwitness. A drain that classifies witnesses and repoints consumers mechanically\nwill break controls that no witness-level test can see.\n\n### Still not drained, deliberately\n\n`wedderburn-pair-volumes` (confirmed #3) still moves a content-cited number by\n13% and still needs the scope decision. Unchanged from 2026-08-23.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-eea0` (work-plan reorganisation 2026-10-04). Evidence: same task at different counts (14 / 99 / 84 C-frame witnesses); eea0 is the newest campaign; 6 main commits\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-q0zk/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-q0zk</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-scrapped">scrapped</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>DRAIN: 99 witnesses may be convention-C-frame under D producers (#4899 sweep tail)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-19T20:13:39Z">2026-08-19 20:13 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:18:56Z">2026-10-04 15:18 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0zk--drain-99-witnesses-may-be-convention-c-frame-under.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q0zk--drain-99-witnesses-may-be-convention-c-frame-under.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-q0zk</code></td></tr>
+      <tr><th scope="row">Status</th><td>scrapped</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-19T20:13:39Z">2026-08-19 20:13 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:18:56Z">2026-10-04 15:18 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p><a href="https://github.com/litlfred/qou/pull/4899">PR #4899</a> excised convention C from the producer layer ("178 sites -> 0") and
+reported "witnesses regenerated across 68 producers". <strong>Two witnesses it missed
+were found independently, by two sessions, from different directions:</strong></p>
+<ul>
+<li><a href="../qou-580o/"><code>qou-580o</code></a> — a <code>qbeta</code> witness, found auditing the c_3 ladder (<a href="https://github.com/litlfred/qou/pull/5265">PR #5265</a>).</li>
+<li><a href="../qou-h4ab/"><code>qou-h4ab</code></a> — <code>wedderburn-lp-ew-wiring</code>, found porting that producer off
+float64; <code>t_legacy_matrix_entries</code> moved 13-21%.</li>
+</ul>
+<p>Two independent hand-finds of one class is the signal the class is not two
+items long. New scanner: [<a href="https://github.com/litlfred/qou/blob/HEAD/computations/convention_frame_staleness_audit.py"><code>computations/convention_frame_staleness_audit.py</code></a>].</p>
+<h2>Measured</h2>
+<pre><code>producers with a D-form bound to a Markov-named variable : 137
+their witnesses                                          : 138
+witness predates the 2026-08-10 migration                : 101
+... and producer changed since (SUSPECT)                 :  99
+... dropped, producer unchanged (same D code wrote it)   :   2
+</code></pre>
+<h2>Confirmed by the decisive test, 2 of 2 attempted</h2>
+<p>The test is: swap the producer's <code>z</code> back to the C form and check the
+<strong>committed</strong> value reappears.</p>
+<table>
+<thead>
+<tr>
+<th>witness</th>
+<th>committed</th>
+<th>conv D</th>
+<th>conv C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wedderburn-lp-ew-wiring</code> (proton)</td>
+<td>0.6003377241833765</td>
+<td>0.68036969746</td>
+<td><strong>2.1e-16</strong></td>
+</tr>
+<tr>
+<td><code>wedderburn-lp-ew-wiring</code> (neutron)</td>
+<td>0.3727036271108378</td>
+<td>0.44938418327</td>
+<td><strong>5.7e-16</strong></td>
+</tr>
+<tr>
+<td><code>fr-pullback-cosh-h</code> <code>best_variance_finite</code></td>
+<td>1.537500801376956</td>
+<td>1.488319082475366</td>
+<td><strong>1.537500801376956 exact</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>fr-pullback-cosh-h</code> was found BY the scan and then confirmed, which is what
+makes the scan worth trusting rather than a grep someone ran once. Its
+producer + witness were restored after the test; nothing committed from it.</p>
+<h2>What the 99 is NOT</h2>
+<p>A count of confirmed-stale witnesses. It is a <strong>high-recall candidate list</strong>,
+same standing as the lean-vacuity candidates and the raw-float64 ratchet — the
+verdict is an agent call, per candidate. Specifically:</p>
+<ul>
+<li><code>q**3/(q**2+1)</code> is a shape, not a meaning. The scan requires it bound to a
+Markov-NAMED variable (<code>z</code>, <code>z_mark</code>, <code>z_D</code>, <code>z_electron</code>, ...). A producer
+computing the Markov parameter under another name is <strong>missed</strong> — so 99 is
+also not an upper bound.</li>
+<li>"witness predates the migration" does not prove its values are C-frame; the
+producer may not use <code>z</code> in anything serialized.</li>
+<li><code>scriptHash</code> matching means the producer is unchanged, so that same D code
+wrote the witness. Those 2 are dropped, not counted.</li>
+</ul>
+<h2>Do NOT bulk-regenerate</h2>
+<p>Re-running <code>fr_pullback_cosh_h_test.py</code> alone dirtied its witness with <strong>40
+raw float64 fields</strong> and dropped <code>clarabel</code> from the environment block (main's
+new <code>_check_environment_regression</code> caught it). A 99-file sweep in this
+container would import that damage wholesale. Each item needs: decisive test
+-> confirm -> regenerate in an environment that matches the recorded one ->
+check the raw-float64 ratchet did not grow.</p>
+<p>Related: <a href="../qou-1c4y/"><code>qou-1c4y</code></a> (the muon->proton witness migration) has the same
+"large tracked sweep, needs scoped sign-off" shape.</p>
+<h2>2026-08-23 — re-measured after merging main, and RANKED</h2>
+<p><strong>73, down from 99.</strong> Main drained 26 of the candidates during the four days
+this branch was open — independent corroboration that the detector tracks a
+real class rather than a grep artifact.</p>
+<p><strong>Every one of the 73 is CONSUMED.</strong> Ranked by in-corpus references
+(<code>_deprecated/</code> consumers excluded, since those do not matter):</p>
+<table>
+<thead>
+<tr>
+<th>refs</th>
+<th>witness</th>
+<th>reached by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>content 2</td>
+<td><code>alpha-k-jones-markov-h3</code></td>
+<td><code>explicit-alpha-k-h3-proof.md</code>, <code>categorical-mass-markov-proof.ts</code>, <code>codata_reconciliation.py</code></td>
+</tr>
+<tr>
+<td>content 2</td>
+<td><code>wedderburn-pair-volumes</code></td>
+<td><code>knot-operator-lp-selection.ts</code> + <code>.qa.json</code></td>
+</tr>
+<tr>
+<td>content 2</td>
+<td><code>probes/gauge-coupling-uniqueness-probe</code></td>
+<td><code>gauge-coupling-uniqueness.ts</code> + proof <code>.qa.json</code></td>
+</tr>
+<tr>
+<td>content 1, code 22</td>
+<td><code>free-neutron-decay</code></td>
+<td><code>energy-scale-planck.qa.json</code>, <code>beta-decay-energy-scale.py</code></td>
+</tr>
+<tr>
+<td>content 1, code 7</td>
+<td><code>binding-depth-stratified</code></td>
+<td><code>depth-stratified-frobenius-reciprocity.ts</code>, <code>low_isotope_binding_model_comparison.py</code></td>
+</tr>
+<tr>
+<td>content 1, code 2</td>
+<td><code>demazure-markov-trace</code></td>
+<td><code>demazure-fiber-markov-trace.ts</code>, <strong><code>onepb_status_dashboard.py</code></strong></td>
+</tr>
+<tr>
+<td>content 1, code 2</td>
+<td><code>qbeta/qbeta-c3even-exact-sseries</code></td>
+<td><code>binding-qbeta-complex-volume.md</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>0 of 73 are terminal probes.</strong> So this is not a backwater: the class reaches
+content blocks (the paper itself), the <strong>L1 status dashboard</strong>, and the CODATA
+reconciliation.</p>
+<h3>What this ranking does and does not establish</h3>
+<p>It says <strong>which to check first</strong>, not that any of them is stale. Consumption
+is a priority signal, not evidence. The confirmed count is still <strong>2 of 2
+attempted</strong> (<code>wedderburn-lp-ew-wiring</code>, <code>fr-pullback-cosh-h</code>) — every other
+row needs its own decisive test (swap <code>z</code> to the C form, check the committed
+value reappears) before being called anything.</p>
+<p>Suggested order for a drainer: the three content-cited rows first, since a
+stale frame there propagates into the paper rather than into another probe.</p>
+<h2>CONFIRMED #3 — <code>wedderburn-pair-volumes</code>, and it is cited by a content block</h2>
+<p>The top-ranked content-cited candidate, tested decisively:</p>
+<pre><code>committed (2026-06-12)   full = 0.6003376915089118
+convention C, proton pin        0.60033769150891203   rel 3.70e-16
+convention D (current code)     0.68036965422380191   rel 0.1333
+</code></pre>
+<p>C-frame, confirmed to machine zero. Cited by
+<code>content/quantum-observable-universe/mass-theory/knot-operator-lp-selection.ts</code>
+and its <code>.qa.json</code>.</p>
+<p><strong>Confirmed count is now 3 of 3 attempted</strong> — the detector has not produced a
+false positive yet, though three is a small sample and the list is still
+CANDIDATES, not findings.</p>
+<p>Two things I had wrong going in, worth recording:</p>
+<ul>
+<li>I expected the residual 8th-digit gap from my earlier C value to be a muon
+pin, since 2026-06-12 predates the proton migration. It is not — the
+witness is already proton-pinned (module <code>q0 = 1.1099785827513808</code>), and
+C+proton reproduces it exactly. The gap was between two different C
+evaluations, not two pins.</li>
+<li>The frame was decidable by INSPECTION before running anything: 0.60 against
+D's 0.68 is a 13% gap. The run only settled the pin question.</li>
+</ul>
+<h3>NOT regenerated, deliberately</h3>
+<p>Regenerating this one moves a <strong>content-cited</strong> number by 13%, which stales
+the block's <code>.qa.json</code> sidecar and may contradict figures quoted in the <code>.md</code>.
+That is the drain itself, not a ride-along fix, and it needs a scope decision
+before it runs — same standing as <a href="../qou-1c4y/"><code>qou-1c4y</code></a>.</p>
+<h2>2026-08-24 — 63 now; CONFIRMED #4, and its mechanism is NOT the producer</h2>
+<p>Re-ran the detector on current <code>main</code>: <strong>63</strong>, down from 73 (2026-08-23) and 99
+(2026-08-19). Main keeps draining; the trend is the third independent sign the
+class is real rather than a grep artifact.</p>
+<h3>Confirmed #4: <code>alpha-k-jones-markov-h3</code> — decidable by inspection, no swap needed</h3>
+<p>The other three confirmations needed the decisive test (swap <code>z</code> back to C,
+check the committed value reappears). This one does not: the witness
+<strong>serialises <code>z</code> itself</strong>.</p>
+<pre><code>computations/alpha-k-jones-markov-h3.witness.json        z = 0.4993203341836944   &#x3C;- C
+computations/alpha/alpha-k-jones-markov-h3.witness.json  z = 0.6126880371464652   &#x3C;- D
+</code></pre>
+<p>Both files exist, same basename, different directories, identical key
+structure. <strong>Confirmed count 4 of 4 attempted.</strong></p>
+<h3>The mechanism is different from #1-#3, and that matters</h3>
+<p>For the first three the producer emitted C. Here the producer emits <strong>D</strong> —
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/alpha_k_jones_markov_h3.py"><code>computations/alpha/alpha_k_jones_markov_h3.py</code></a> is proton-pinned, current
+<code>scriptHash</code>, and writes <em>next to itself</em> under <code>alpha/</code>. The C values live in
+a 2026-05-30 orphan at the top level that <strong>no producer writes any more</strong>, and
+that orphan is the copy consumers read.</p>
+<p>This is a candidate answer to this bean's own open question — <em>"11/41 producers
+re-run, not one witness moved C->D"</em>. A producer whose output path differs from
+the consumed path cannot move the consumed witness however many times it is
+re-run.</p>
+<p><strong>But it explains 1 of 63, not the class.</strong> Tested corpus-wide: exactly one
+candidate has a live (non-<code>_deprecated</code>) same-basename twin. That makes this
+the fourth consecutive time in this arc that a plausible shared mechanism
+turned out to have single-file scope — the same pattern <a href="../qou-pvem/"><code>qou-pvem</code></a> records for
+the DEAD_TOL sub-class.</p>
+<h3>REDISCOVERY, not a find — <a href="../qou-kcii/"><code>qou-kcii</code></a> already owns this</h3>
+<p><a href="../qou-kcii/"><code>qou-kcii</code></a> measured <strong>25 duplicated witness stems</strong> in <code>computations/</code>, all 25
+with differing payloads, and lists <code>alpha-k-jones-markov-h3  None vs proton</code>
+explicitly. I ran the corpus-grep after finding this rather than before, which
+is the wrong order and exactly the mistake <a href="../qou-nr8y/"><code>qou-nr8y</code></a> records one bean over.</p>
+<p>What is <strong>new</strong> on top of <a href="../qou-kcii/"><code>qou-kcii</code></a>, and worth carrying back to it:</p>
+<ol>
+<li>For this stem the payload difference <strong>is a convention frame</strong> (C vs D), not
+just the anchor label <a href="../qou-kcii/"><code>qou-kcii</code></a> records. For the h4 twin it is <em>both</em>: C
+<strong>and</strong> the muon pin (<code>q_0 = 1.10997859555418</code> vs proton
+<code>1.10997858275138</code>), with nonzero 3+-row weights <code>(1,1,1,1) = -8.4e-4</code>,
+<code>(2,1,1) = 2.4e-2</code> against D's ~1e-17.</li>
+<li><strong>A confirmed live instance.</strong> <a href="../qou-kcii/"><code>qou-kcii</code></a> scopes its consumer finding
+carefully — <em>"this is the capability to pick wrong; I have NOT established
+that any of the six currently resolves one of the 25 ambiguous stems"</em>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/codata_reconciliation.py"><code>computations/codata_reconciliation.py</code></a> did, and it is a <strong>seventh</strong>
+mechanism its list does not cover: not <code>rglob</code>, a <strong>hardcoded path</strong>.</li>
+</ol>
+<h3>What was actually fixed here, stated precisely</h3>
+<p>The <code>alpha_2 = z^2</code> row in <code>codata_reconciliation</code> is <strong>convention-invariant</strong> —
+it compares a witness against <em>its own</em> <code>z</code> — so it passed on either copy and
+the residual only moves <code>2.78e-17 -> 5.55e-17</code>, both machine zero. <strong>No number
+was wrong.</strong> What was wrong is <em>provenance</em>: the row named a muon-pinned,
+C-frame, no-longer-written file as its <code>predicted_source</code>, so an auditor
+following that citation lands on the wrong frame. That is what the repoint
+fixes, and it should not be described as a numerical correction.</p>
+<p>The content block <code>explicit-alpha-k-h3-proof.md</code> quotes <strong>no numerals</strong> — its
+claims are the symbolic <code>alpha_2 = z^2</code>, <code>alpha_3 = h z^2 + z</code>, which hold for
+any <code>z</code> by the Markov axioms. Repointing its link costs nothing downstream.</p>
+<h3>NOT changed, and this is the important half</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4_markov_weights_closed_form.py"><code>computations/h4_markov_weights_closed_form.py</code></a> reads the <strong>top-level (C-frame,
+muon)</strong> h4 witness and looks like the identical defect. It is not. It hardcodes
+<code>XCHECK_Z = "0.49932033403359827"</code> and <code>XCHECK_WEIGHTS</code> transcribed from that
+witness, and evaluates its symbolic closed forms at <em>that</em> <code>(q_0, z)</code> to show
+they reproduce the published record — then evaluates at the proton anchor
+separately. It is a <strong>reproduction cross-check</strong>: it uses C deliberately.
+Repointing it would have broken a working control.</p>
+<p>That is precisely the hazard <a href="../qou-a6yh/"><code>qou-a6yh</code></a> names, and I walked up to it one file
+after concluding the control-arm caution did not apply here. <strong>My intersection
+test was at the wrong layer</strong>: I compared the 63 candidate <em>witnesses</em> against
+the fingerprint detector's control arms (intersection empty, correctly) and
+concluded there were none. The control arm here is a <strong>consumer</strong>, not a
+witness. A drain that classifies witnesses and repoints consumers mechanically
+will break controls that no witness-level test can see.</p>
+<h3>Still not drained, deliberately</h3>
+<p><code>wedderburn-pair-volumes</code> (confirmed #3) still moves a content-cited number by
+13% and still needs the scope decision. Unchanged from 2026-08-23.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <a href="../qou-eea0/"><code>qou-eea0</code></a> (work-plan reorganisation 2026-10-04). Evidence: same task at different counts (14 / 99 / 84 C-frame witnesses); eea0 is the newest campaign; 6 main commits
+Content is untouched; only this work item is closed.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

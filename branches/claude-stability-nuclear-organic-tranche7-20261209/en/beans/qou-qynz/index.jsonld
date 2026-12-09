@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qynz",
+  "dcterms:title": "Result-completeness drain: nuclear-interactions (50 items)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-07T23:42:31Z",
+  "dcterms:modified": "2026-12-07T23:42:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qynz--result-completeness-drain-nuclear-interactions-50.md"
+  },
+  "dcterms:description": "Claimed by project thread 'Drain nuclear-interactions proofs' (session https://claude.ai/code/session_01Qmmkt99uyZ4GXthU1zXxRk), 2026-12-07, branch claude/project-thread-vtvew1. Items from scripts/result-completeness-ratchet.py on main b9a1a627b (50 open; 4 drained since the baseline):\n\n- [ ] agreement nuclear-interactions/atomic-lp-stability\n- [ ] agreement nuclear-interactions/beta-stability\n- [ ] agreement nuclear-interactions/binding-functional-is-the-log\n- [ ] agreement nuclear-interactions/box-braid-irreducibility\n- [ ] structural nuclear-interactions/branching-identity-isospin-weights\n- [ ] agreement nuclear-interactions/cauchy-log-uniqueness\n- [ ] agreement nuclear-interactions/chiral-holonomy-charge-symmetry\n- [ ] agreement nuclear-interactions/ckm-web-port-cap-and-mode-sum\n- [ ] agreement nuclear-interactions/confinement-lp\n- [ ] agreement nuclear-interactions/confinement-operator-selection\n- [ ] structural nuclear-interactions/confinement-phase-boundaries\n- [ ] agreement nuclear-interactions/confinement-phase-stratification\n- [ ] agreement nuclear-interactions/confinement-topological\n- [ ] agreement nuclear-interactions/content-keyed-interface-refuted\n- [ ] agreement nuclear-interactions/demand-stability\n- [ ] agreement nuclear-interactions/framing-spin-orbit-belt-scale\n- [ ] agreement nuclear-interactions/frobenius-positivity-filter\n- [ ] agreement nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex\n- [ ] agreement nuclear-interactions/generator-volume-decomposition\n- [ ] agreement nuclear-interactions/gram-matrix-h3-symbolic\n- [ ] agreement nuclear-interactions/groebner-shirshov-energy\n- [ ] agreement nuclear-interactions/hyperelliptic-z5-classification\n- [ ] agreement nuclear-interactions/inductive-gb-reduction\n- [ ] agreement nuclear-interactions/interface-band-between-isospin-weights\n- [ ] structural nuclear-interactions/interface-never-realises-isospin-weight\n- [ ] agreement nuclear-interactions/isovector-chiral-residue\n- [ ] agreement nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb\n- [ ] agreement nuclear-interactions/kirchhoff-tellegen-ckm-light-binding\n- [ ] agreement nuclear-interactions/light-nuclei-v3-bond-deficit\n- [ ] agreement nuclear-interactions/lp-dual-stability\n- [ ] agreement nuclear-interactions/markov-stabilisation-needs-a-fresh-generator\n- [ ] agreement nuclear-interactions/mirror-baseline-cancellation\n- [ ] agreement nuclear-interactions/n-equals-1-vacuous-magic\n- [ ] agreement nuclear-interactions/neutron-proton-isospin-two-row-em-bridge\n- [ ] agreement nuclear-interactions/neutron-qvalue-symbolic\n- [ ] agreement nuclear-interactions/nine-strand-conditional-discharge\n- [ ] agreement nuclear-interactions/nuclear-chamber-groebner-basis\n- [ ] agreement nuclear-interactions/nuclear-groebner-reduction\n- [ ] agreement nuclear-interactions/nucleon-ordering-factorization\n- [ ] agreement nuclear-interactions/q-beta-cos-resummation\n- [ ] agreement nuclear-interactions/qbeta-convention-d-bar-parity\n- [ ] agreement nuclear-interactions/qbeta-counit-closed-form\n- [ ] structural nuclear-interactions/qbeta-trace-counit-convergence\n- [ ] agreement nuclear-interactions/seniority-alpha-preformation-and-qalpha-split\n- [ ] agreement nuclear-interactions/shell-closure-stability\n- [ ] agreement nuclear-interactions/silver-ratio-beta-decay-null\n- [ ] structural nuclear-interactions/t-from-trace-cyclicity\n- [ ] agreement nuclear-interactions/tetrahedron-edge-q-weyl-bridge\n- [ ] agreement nuclear-interactions/tetrahedron-mirror-invariance\n- [ ] agreement nuclear-interactions/tritium-qvalue-symbolic\n\nAgreement verdicts come from independent reviewer agents, never from the agent that writes or changes the proof. Any math change goes to the owner on a decision card before a PR."
+}

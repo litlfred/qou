@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:generator-volume-decomposition</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-generator-volume-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generator-volume-decomposition",
+  "kind": "proof",
+  "title": "Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+  ],
+  "text": "generator-volume-decomposition-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-generator-volume-decomposition/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:generator-volume-decomposition</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-generator-volume-decomposition</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:generator-volume-decomposition">en/quantum-observable-universe/#prf:generator-volume-decomposition</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence.</strong> The decomposition has two ingredients of different strength. The first is local and exact: everything that happens at one generator <code class="language-math math-inline">\sigma_i</code> collapses, by the Hecke relation, to a linear expression <code class="language-math math-inline">a_i\sigma_i + b_i</code>, whose coefficients a <code class="language-math math-inline">2\times 2</code> transfer matrix computes. The second is global: the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a> of the whole word has to split into one factor per generator, so that its logarithm becomes a sum of generator volumes. The Markov property delivers that splitting for words in which the generators appear in increasing order, each in one contiguous block. The proof derives the local step in full, derives the splitting for words of that ordered form, and names the ordering as the hypothesis on which the decomposition of the nuclear word rests.</p>
+<p><strong>1. Exact reduction at each generator.</strong> At <code class="language-math math-inline">\sigma_i</code>, nucleon <code class="language-math math-inline">i</code> crosses each later nucleon <code class="language-math math-inline">j</code>, contributing a factor <code class="language-math math-inline">C_{ij}(\sigma_i) = c_j\sigma_i + d_j</code>. Multiply these in turn, starting from <code class="language-math math-inline">1 = 0\cdot\sigma_i + 1</code>. If the running product is <code class="language-math math-inline">a\sigma_i + b</code>, the next factor gives</p>
+<pre><code class="language-math math-display">  (a\sigma_i + b)(c_j\sigma_i + d_j)
+  = a c_j\,\sigma_i^2 + (a d_j + b c_j)\,\sigma_i + b d_j
+  = \bigl(a c_j (q - q^{-1}) + a d_j + b c_j\bigr)\sigma_i + (a c_j + b d_j),</code></pre>
+<p>using the Hecke relation <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code>. The new pair of coefficients is a linear function of the old pair, which is the <code class="language-math math-inline">2\times 2</code> transfer step <code class="language-math math-inline">T_j</code>. After the <code class="language-math math-inline">k_i = A - i - 1</code> crossings at <code class="language-math math-inline">\sigma_i</code> the product is <code class="language-math math-inline">a_i\sigma_i + b_i</code> with <code class="language-math math-inline">(a_i, b_i)</code> the image of <code class="language-math math-inline">(0, 1)</code> under <code class="language-math math-inline">T_{A-1}\cdots T_{i+1}</code>. The reduction is exact: the Hecke relation keeps every product inside the span of <code class="language-math math-inline">1</code> and <code class="language-math math-inline">\sigma_i</code>, so no higher power of <code class="language-math math-inline">\sigma_i</code> survives and nothing is truncated.</p>
+<p><strong>2. Splitting the trace across generators.</strong> The Markov property says that for <code class="language-math math-inline">x</code> in the subalgebra generated by the generators below <code class="language-math math-inline">\sigma_n</code>, <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_n) = z\,\mathrm{tr}_M(x)</code>, while <code class="language-math math-inline">\mathrm{tr}_M(x \cdot 1) = \mathrm{tr}_M(x)</code>. By linearity,</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\bigl(x\,(a_n\sigma_n + b_n)\bigr) = (z\,a_n + b_n)\,\mathrm{tr}_M(x).</code></pre>
+<p>For a word of the ordered form <code class="language-math math-inline">\prod_{i} (a_i\sigma_i + b_i)</code>, with the factors in increasing order of <code class="language-math math-inline">i</code>, we peel off the top factor, then the next, down to <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, and obtain</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\Bigl(\prod_i (a_i\sigma_i + b_i)\Bigr) = \prod_i \hat V_i,
+  \qquad \hat V_i = z\,a_i + b_i .</code></pre>
+<p>Taking <code class="language-math math-inline">\tfrac12\ln</code> of the trace times its conjugate turns the product into the sum <code class="language-math math-inline">\tfrac12\sum_i \ln\bigl(\hat V_i\,\overline{\hat V_i}\bigr)</code>, which is the generator-volume decomposition.</p>
+<p>The ordered form is essential. When a generator returns after a higher one, the Markov property no longer peels it off, and the trace does not factor: by cyclicity and the Markov property, <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = \mathrm{tr}_M(\sigma_0^2\sigma_1) = z\,\mathrm{tr}_M\bigl((q - q^{-1})\sigma_0 + 1\bigr) = (q - q^{-1})z^2 + z</code>, which is not <code class="language-math math-inline">z^3</code>. The nuclear word interleaves its crossings, and far commutativity moves a generator only past generators at distance at least two, so it does not by itself gather all crossings at <code class="language-math math-inline">\sigma_i</code> into one block. The decomposition of the canonical trace of the <a href="../../../../../en/quantum-observable-universe/#prop:nuclear-groebner-reduction">reduced nuclear word</a> therefore holds under the hypothesis that its normal form is of the ordered form above; this is the step the argument does not supply.</p>
+<p><strong>3. Step count and locality.</strong> The work at generator <code class="language-math math-inline">\sigma_i</code> is one transfer step per crossing, <code class="language-math math-inline">k_i = A - i - 1</code> of them, so the total is <code class="language-math math-inline">\sum_{i=0}^{A-2}(A - i - 1) = (A-1) + (A-2) + \cdots + 1 = \binom{A}{2}</code>, one step per pair of nucleons. A change of type at nucleon <code class="language-math math-inline">p</code> changes the crossing factors <code class="language-math math-inline">C_{ip}</code> with <code class="language-math math-inline">i &#x3C; p</code> and the factors <code class="language-math math-inline">C_{pj}</code> at <code class="language-math math-inline">\sigma_p</code>; it leaves every generator <code class="language-math math-inline">i > p</code> untouched. Those volumes are the same for parent and daughter, so they cancel in the energy difference, and the difference is carried by the generators <code class="language-math math-inline">i \le p</code>. <code class="language-math math-inline">\square</code></p>
+<p>Steps 1 and 3 hold unconditionally. The identification of the canonical trace with the sum of generator volumes in step 2 is proved for words in ordered form and is conditional, for the nuclear word, on its normal form having that form.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/generator-volume-decomposition-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/generator-volume-decomposition-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:generator-volume-decomposition</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li></ul></dd>
+<dt>text</dt><dd>generator-volume-decomposition-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

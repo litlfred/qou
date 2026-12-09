@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-math-0502018v2/blocks/prop-sec-001-04",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "kind": "proposition",
+  "pageStart": 5,
+  "pageEnd": 7,
+  "text": "prop-sec-001-04.md",
+  "derivedFrom": "library/arxiv-math-0502018v2/sections/sec-001",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0502018v2",
+  "provenance": "ingested",
+  "meta": {
+    "source_number": "2.10",
+    "source_kind": "proposition"
+  }
+}

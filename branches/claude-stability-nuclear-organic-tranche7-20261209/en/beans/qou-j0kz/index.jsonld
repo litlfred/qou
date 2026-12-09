@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j0kz",
+  "dcterms:title": "OPEN PATH (P-vs-NP faithfulness leg): the chi(A) residue = the wall. PNeqNpEquivalence still sorry (faithfulness leg); separation_of_residue_nonzero is the modus-tollens skeleton needing (hequiv faithfulness) + (hres residue nonzero). Gated by algebrization (Aaronson-Wigderson): residue must be a genuinely non-algebraic cohomological invariant, not polynomial data. THE Millennium wall -- do not fabricate the instance.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T20:37:26Z",
+  "dcterms:modified": "2026-11-29T10:24:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j0kz--open-path-p-vs-np-faithfulness-leg-the-chia-residu.md"
+  },
+  "dcterms:description": "## Round 73 Progress (PR #8503)\n- De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8503` (C1 `7012166c0cf66b2883aa7183a77bd000b539ef13`, C2 `d9fae15d67f0d833c14c2b32b05fb5476e3d714f`, 80-dps mpmath witness verified, 0 static audit findings).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "iw8o",
+  "dcterms:title": "z-ck-fmap: coordinate — intent on overlapping Q_β siblings (#3273/#3294 lineage), PR hygiene",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T22:42:13Z",
+  "dcterms:modified": "2026-07-06T22:50:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../uz9i/",
+    "dcterms:identifier": "uz9i",
+    "dcterms:title": "Session: z→c_k f-map keystone (claude/z-c-k-f-map-keystone-ub5yix)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/iw8o--z-ck-fmap-coordinate-intent-on-overlapping-q-%CE%B2-si.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:aether-self-duality</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-aether-self-duality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:aether-self-duality",
+  "kind": "proof",
+  "title": "Proof of self-duality of the algebraic layer",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-aether-self-duality",
+    "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+  ],
+  "text": "substrate-self-duality-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-aether-self-duality/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:aether-self-duality</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-aether-self-duality</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:aether-self-duality">en/quantum-observable-universe/#prf:aether-self-duality</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of self-duality of the algebraic layer.</strong> <strong>Proof.</strong> The map <code class="language-math math-inline">\varphi</code> turns an element into the functional "pair with it". Non-degeneracy makes that assignment injective, finite dimension makes it onto, and the bimodule property comes down to one move: symmetry of <code class="language-math math-inline">\lambda</code> lets the factor on the far left of a product be carried round to the far right.</p>
+<p><em>Linear isomorphism.</em> The pairing <code class="language-math math-inline">\langle a, b \rangle_F = \lambda(ab)</code> is <code class="language-math math-inline">k</code>-bilinear, so <code class="language-math math-inline">\varphi(a) = \lambda(a\,\cdot\,)</code> is a linear map <code class="language-math math-inline">A \to A^*</code>. Non-degeneracy says that <code class="language-math math-inline">\lambda(ab) = 0</code> for all <code class="language-math math-inline">b</code> only when <code class="language-math math-inline">a = 0</code>, which is injectivity of <code class="language-math math-inline">\varphi</code>. Since <code class="language-math math-inline">A</code> is finite-dimensional, <code class="language-math math-inline">\dim_k A^* = \dim_k A</code>, and an injective linear map between spaces of the same finite dimension is an isomorphism.</p>
+<p><em>Bimodule map.</em> Fix <code class="language-math math-inline">x, a, y \in A</code> and test both sides on <code class="language-math math-inline">b \in A</code>. By definition of <code class="language-math math-inline">\varphi</code> and of the bimodule structure on <code class="language-math math-inline">A^*</code>,</p>
+<pre><code class="language-math math-display">\varphi(x\,a\,y)(b) = \lambda(x\,a\,y\,b), \qquad \bigl(x \cdot \varphi(a) \cdot y\bigr)(b) = \varphi(a)(y\,b\,x) = \lambda(a\,y\,b\,x).</code></pre>
+<p>The two products differ only in where <code class="language-math math-inline">x</code> sits. Grouping <code class="language-math math-inline">x\,a\,y\,b = x \cdot (a\,y\,b)</code> and applying symmetry <code class="language-math math-inline">\lambda(uv) = \lambda(vu)</code> with <code class="language-math math-inline">u = x</code>, <code class="language-math math-inline">v = a\,y\,b</code> moves <code class="language-math math-inline">x</code> to the end, giving <code class="language-math math-inline">\lambda(a\,y\,b\,x)</code>. So the two functionals agree on every <code class="language-math math-inline">b</code>, and <code class="language-math math-inline">\varphi(x\,a\,y) = x \cdot \varphi(a) \cdot y</code>.</p>
+<p>This is the only place symmetry is used. Without it, <code class="language-math math-inline">\lambda(ab) = \lambda(b\,\nu(a))</code> for the Nakayama automorphism <code class="language-math math-inline">\nu</code>, and the same computation moves <code class="language-math math-inline">x</code> to the end only at the cost of replacing it by <code class="language-math math-inline">\nu(x)</code>: <code class="language-math math-inline">\varphi(x\,a)(b) = \varphi(a)(b\,\nu(x))</code>, so <code class="language-math math-inline">\varphi</code> intertwines the left action on <code class="language-math math-inline">A</code> with a twisted action on <code class="language-math math-inline">A^*</code>.</p>
+<p>In Lean, the linear isomorphism is <code>selfDual</code> (Mathlib's passage from a non-degenerate bilinear form on a finite-dimensional space to its dual), the bimodule identity is <code>selfDual_bimodule</code>, proved by the reassociation and the single use of symmetry above, and the twisted form is <code>selfDual_nakayama</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:aether-self-duality</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of self-duality of the algebraic layer</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-aether-self-duality</li><li>papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex</li><li>papers/quantum-observable-universe/blocks/def-frobenius-pairing</li></ul></dd>
+<dt>text</dt><dd>substrate-self-duality-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

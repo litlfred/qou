@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-torus-embeddable-complete",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-embeddable-complete",
+  "kind": "proof",
+  "title": "Proof of Completeness of torus knots embeddable in the Bring's surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete"
+  ],
+  "text": "torus-embeddable-complete-proof.md",
+  "provenance": "authored"
+}

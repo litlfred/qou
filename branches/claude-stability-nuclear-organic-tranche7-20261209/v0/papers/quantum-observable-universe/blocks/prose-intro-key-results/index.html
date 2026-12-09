@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:intro-key-results</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-key-results",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-key-results",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-accuracy-dashboard",
+    "papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices",
+    "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "tags": [
+    "introduction",
+    "plain-voice"
+  ],
+  "text": "intro-key-results.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-intro-key-results/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:intro-key-results</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-intro-key-results</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:intro-key-results">en/quantum-observable-universe/#prose:intro-key-results</a>.</p>
+<section class="fa-node-text">
+<p>Each result below says plainly what is proved from the axioms, what rests on a named hypothesis or modelling choice, and what is still open. The <a href="../../../../../en/quantum-observable-universe/#prose:accuracy-dashboard">accuracy dashboard</a> records every numerical comparison with experiment.</p>
+<ol>
+<li>
+<p><em>Spin, charge, and circuits come out of the rules.</em> Start with very little. There are processes that can be chained one after another. There is a non-degenerate trace (a way to close a process into a loop and read off a number). And there is a way to observe the result as vectors (modules over a commutative ring). Ask two more things: volumes behave the classical way, and probabilities add up (unitarity, which here emerges rather than being put in). Then the smallest interesting space of states is forced to be two-dimensional, like the two faces of a coin. That one fact gives spin-<code class="language-math math-inline">1/2</code> with its quantum symmetry <code class="language-math math-inline">\mathrm{SU}_q(2)</code>; electric charge in exact whole units, counted by how much a braid twists (its writhe); Kirchhoff's laws for currents meeting where strands join; the cross product of three-dimensional space; and a discrete form of Maxwell's equations on a mesh of cells. All of these are proved from the axioms.</p>
+</li>
+<li>
+<p><em>Particles are braids, and confinement is a knot that cannot come apart.</em> In this model each particle is a braid, strands winding around each other, and it changes only by local moves of those strands. A proton or neutron is three strands woven in the Borromean pattern: three rings locked together although no two of them are linked. Its stability signature (the trace characters of its irreducible pieces stay positive) holds across a whole algebraic window of values around <code class="language-math math-inline">q_0</code>. The electron is also a three-strand braid, and it never comes apart at any <code class="language-math math-inline">q > 0</code>. Multiplying pairs of photons together produces every basic way three strands can interact. Asking for the simplest option fixes the Borromean core, in its electrically neutral channel. The rest is not derived: <code class="language-math math-inline">27</code> specific choices of braid words and states are modelling choices, each listed by name in <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">Named choices</a>.</p>
+</li>
+<li>
+<p><em>Mass ratios from three calibrations and zero fits.</em> Three measured inputs calibrate the model, and nothing else is tuned. The key one is a single number, <code class="language-math math-inline">q_0 \approx 1.10998</code>, which says how far the algebra is bent away from the ordinary case <code class="language-math math-inline">q = 1</code>; it is set by the proton-to-electron mass ratio. With that fixed, take the only cyclic trace (one that does not care where the loop starts) on the two-dimensional space carrying the three particle generations (<a href="../../../../../en/quantum-observable-universe/#prop:koide-fibre-generation-weight">post-transcription generation weight</a>). It gives a derived tau-to-electron mass ratio of about <code class="language-math math-inline">3477.44</code>. The measured value is <code class="language-math math-inline">3477.23 \pm 0.23</code>, so the two are <code class="language-math math-inline">0.006\%</code> apart (<code class="language-math math-inline">61</code> parts per million), inside one standard deviation, the measurement's own error bar. Two more matches carry a caveat. The muon mass comes out right to <code class="language-math math-inline">0.000021\%</code> (<code class="language-math math-inline">211</code> parts per billion) from the figure-eight connector relation evaluated at <code class="language-math math-inline">q_0</code>, but this is conditional on two structural integers in the proton relation. The charged kaon-to-pion mass ratio agrees to <code class="language-math math-inline">0.000005\%</code> (<code class="language-math math-inline">51</code> parts per billion), but its fusion channel was selected from a finite scan rather than derived as the only option. Not everything works: the single-nucleon neutron–proton mass difference comes out <code class="language-math math-inline">1.3\%</code> too small (<code class="language-math math-inline">18.4</code> parts per million on the neutron rest mass), and why is still open. A separate nine-strand amplitude for neutron <code class="language-math math-inline">\beta^-</code> decay (a neutron turning into a proton and giving off an electron) gives a released energy <code class="language-math math-inline">Q_{\beta^-}(n) \approx 0.28869\;\mathrm{MeV}</code> against the measured <code class="language-math math-inline">0.782334\;\mathrm{MeV}</code> (within <code class="language-math math-inline">63\%</code>). That value is Conditional: it rests on three named conjectures (C9-F, C9-H and C9-Λ) and on an energy scale selected among the corpus scales, so it is not a prediction.</p>
+</li>
+<li>
+<p><em>The strength of electromagnetism.</em> The fine-structure constant <code class="language-math math-inline">\alpha</code> measures how strongly light and electric charge interact, and <code class="language-math math-inline">1/\alpha</code> is close to <code class="language-math math-inline">137</code>. At <code class="language-math math-inline">q_0</code>, adding up corrections loop by loop on the four-handled (genus-four) surface gives <code class="language-math math-inline">1/\alpha \approx 137.03599913</code> after one loop and <code class="language-math math-inline">137.035999174</code> after two, against the measured <code class="language-math math-inline">137.035999177</code>. That is within <code class="language-math math-inline">0.37</code> and <code class="language-math math-inline">0.024</code> parts per billion, or <code class="language-math math-inline">2.4</code> and <code class="language-math math-inline">0.16</code> standard deviations. A companion fixed-point equation (an equation whose answer feeds back into itself) gives the electroweak scale to <code class="language-math math-inline">29</code> parts per billion (<code class="language-math math-inline">0.11</code> standard deviations). Both results are conditional: they rest on named premises about how the loops assemble, or about the fixed point, and those proofs are still open. Neither yet meets the monograph's own target, an error of one hundredth of the experimental uncertainty.</p>
+</li>
+<li>
+<p><em>Nuclei, loops in the network, and where fusion stalls.</em> Picture a nucleus as a network of strands, a little like a circuit of resistors. Take the smallest nuclei, with four nucleons or fewer (<code class="language-math math-inline">A \le 4</code>). There a classical network of pairwise links provably cannot bind helium-4 tightly enough: a passive resistor network is concave (adding links gives diminishing returns), and that forbids it. Loops whose order matters (non-abelian loops) can reroute current and lift four-body loop weights above <code class="language-math math-inline">8</code>. Now add the cubic factor <code class="language-math math-inline">(1 - q^{-1})^{-3}</code> from <a href="../../../../../en/quantum-observable-universe/#prop:spectral-loop-current-scale-bridge">holonomy loop currents</a>, currents that circulate around closed loops. Then three-dimensional cells shaped like tetrahedra match helium-4 binding within <code class="language-math math-inline">3.7\%</code>, starting from a deuteron scale selected in a finite channel scan. Across <code class="language-math math-inline">2542</code> measured nuclides, the three-dimensional <code class="language-math math-inline">q</code>-tetrahedral network has no fitted parameter, but it is conditional on its three-strand port cap and its linear spectral measure. It gives nuclear binding energies with <code class="language-math math-inline">5.7\%</code> median error (<code class="language-math math-inline">7.6\%</code> mean). It reproduces the gaps at mass <code class="language-math math-inline">5</code> (<code class="language-math math-inline">{}^5\mathrm{He}, {}^5\mathrm{Li}</code>) and mass <code class="language-math math-inline">8</code> (<code class="language-math math-inline">{}^8\mathrm{Be}</code>), where no bound nucleus exists: the gaps that nucleosynthesis (the building of heavier elements) has to jump. It predicts <code class="language-math math-inline">11</code> of <code class="language-math math-inline">12</code> light-ion fusion fuels release energy. Closing an equatorial belt of strands at the magic numbers <code class="language-math math-inline">(82, 126)</code>, counts where nuclei are extra stable, gives the <code class="language-math math-inline">{}^{212}\mathrm{Po}</code> <code class="language-math math-inline">\alpha</code>-decay energy within <code class="language-math math-inline">9.3\%</code>. Still open: composite <code class="language-math math-inline">\beta^-</code>-decay energies (<code class="language-math math-inline">130\%</code> median error across <code class="language-math math-inline">1009</code> transitions) and the full pattern of <code class="language-math math-inline">\alpha</code> emitters across <code class="language-math math-inline">1051</code> heavy nuclides.</p>
+</li>
+<li>
+<p><em>Collisions, fluids, and random motion.</em> Two nucleons graze each other with too little energy to rewrite bonds. The resistance of the strand network (convex in shape) then gives a gentle pull, and then a hard core that bounces them back and stiffens. That matches the opposite signs of the triplet and singlet nucleon–nucleon scattering lengths (the low-energy measure of how two nucleons scatter), though converting them into femtometres is still open. Zoom out to a continuum, and braided vortices carried along together give a <code class="language-math math-inline">q</code>-deformed Navier–Stokes equation, the equation of fluid flow; the value of its kinematic viscosity (how runny the fluid is) is still open. Finally, the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a> induces a discrete quantum diffusion process: a random walk at the quantum level.</p>
+</li>
+</ol>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-key-results.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-key-results.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:intro-key-results</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prose-accuracy-dashboard</li><li>papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li><li>papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>tags</dt><dd><ul><li>introduction</li><li>plain-voice</li></ul></dd>
+<dt>text</dt><dd>intro-key-results.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

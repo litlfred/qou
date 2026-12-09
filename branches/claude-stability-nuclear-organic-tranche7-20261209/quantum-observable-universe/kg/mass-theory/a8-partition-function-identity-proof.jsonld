@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-a8-partition-function-identity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:a8-partition-function-identity",
+  "kind": "proof",
+  "title": "Proof of Habiro coefficient $a_8(X)$ partition-function identity: $a_8(X) = \\sum_{n=1}^{5} p(n)\\,X^{5-n}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-a-8-partition-function-identity"
+  ],
+  "text": "a8-partition-function-identity-proof.md",
+  "provenance": "authored"
+}

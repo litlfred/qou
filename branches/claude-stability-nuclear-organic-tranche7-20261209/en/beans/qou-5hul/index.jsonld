@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5hul",
+  "dcterms:title": "Wenzl stage 2 (qou-vndn): genericity⇒semisimple = Hecke radical theory, deep Mathlib gap — assess closeable vs honest wall",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:00:13Z",
+  "dcterms:modified": "2026-07-31T20:31:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5hul--wenzl-stage-2-qou-vndn-genericitysemisimple-hecke.md"
+  },
+  "dcterms:description": ""
+}

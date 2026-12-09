@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:knot-centric-table</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-knot-centric-table",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:knot-centric-table",
+  "kind": "remark",
+  "title": "Knot-centric periodic table: reorganization by nuclear and electronic knot structure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
+    "papers/quantum-observable-universe/blocks/thm-generation-completeness",
+    "papers/quantum-observable-universe/blocks/rem-knot-exhaustiveness",
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-shell-transition-knot",
+  "tags": [
+    "periodic-table",
+    "knot-centric",
+    "visualization",
+    "nuclear-shell",
+    "borromean",
+    "magic-receptive",
+    "transfer-matrix",
+    "skein-polynomial"
+  ],
+  "text": "knot-centric-table.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-knot-centric-table/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:knot-centric-table</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-knot-centric-table</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:knot-centric-table">en/quantum-observable-universe/#rem:knot-centric-table</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Knot-centric periodic table: reorganization by nuclear and electronic knot structure.</strong> The standard periodic table organizes elements by <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a>
+configuration (rows = periods, columns = groups).  A
+<strong>knot-centric periodic table</strong> reorganizes by the underlying
+knot topology: nuclear Borromean shell structure and the electron
+level words <code class="language-math math-inline">e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n</code>.  Under this reorganization shell
+structure and magic numbers become <em>emergent</em>: they
+follow from the Borromean crossing count rather than being read
+off an empirical table.</p>
+<p><strong>Organizing principles.</strong></p>
+<ol>
+<li>
+<p><strong>Rows</strong>: nuclear HO level <code class="language-math math-inline">N</code> with magic splits
+(<a href="../../../../../en/quantum-observable-universe/#conj:shell-transition-knot">shell-transition knot</a>).
+Each row boundary is a magic number (stability pair).</p>
+</li>
+<li>
+<p><strong>Columns</strong>: <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> sub-shell filling order
+(Mayer--Jensen), left to right, with sub-shells
+separated by gaps and elements filling sequentially
+by <code class="language-math math-inline">Z</code> within each sub-shell (the left-to-right
+magic-receptive-to-magic pattern is detailed under
+<em>Column structure</em> below).</p>
+<p>The sub-shell capacities follow the spin-orbit
+splitting of the harmonic oscillator levels
+(<a href="../../../../../en/quantum-observable-universe/#conj:shell-transition-knot">shell-transition knot</a>):
+each sub-level <code class="language-math math-inline">nl_j</code> accommodates <code class="language-math math-inline">2j + 1</code> protons.
+The electron shell structure is determined by the
+eigenvalues of the photon-electron transfer matrix
+<code class="language-math math-inline">T_{\gamma e}(q)</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:shell-structure-eigenvalues">shell structure eigenvalues</a>):
+at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>, the larger eigenvalue
+<code class="language-math math-inline">\lambda_+ \approx 1.1073</code> governs shell energy scaling via a
+Chebyshev recurrence.</p>
+</li>
+<li>
+<p><strong>Color coding</strong>: <code class="language-math math-inline">k_\alpha</code> (number of <code class="language-math math-inline">\alpha</code> sub-links
+in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a>), magic-receptive status (whether the element
+is in a spin-orbit magic shell).</p>
+</li>
+</ol>
+<p><strong>Row structure (nuclear side).</strong></p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:knot-centric-table-table1-data">Table 1</a>.</p>
+<p>Rows 1--3 close at pure HO shell boundaries.  Rows 4--7
+are magic shells created by spin-orbit coupling
+(<code class="language-math math-inline">\mathcal{B}_3</code> crossing number <code class="language-math math-inline">= 3</code>): the highest-<code class="language-math math-inline">j</code>
+sub-level drops into the previous HO shell, creating a
+new stability pair.  Elements in these rows are
+<strong>magic-receptive</strong> — they fill the spin-orbit-split
+sub-shell that leads to the next magic number.</p>
+<p><strong>Column structure (proton sub-shell filling).</strong></p>
+<p>Within each row, elements fill left to right through the
+Mayer--Jensen sub-shells.  The sub-shell sequence for
+each row is:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:knot-centric-table-table2-data">Table 2</a>.</p>
+<p>Each sub-shell group is separated by a gap in the grid.
+The first element in a row (far left) is the
+magic-receptive element — the first proton past the
+previous stability pair.  The last element (far right) is
+the magic number that closes the shell.</p>
+<p><strong>Transfer matrix backbone.</strong></p>
+<p>The computational backbone of the table is the transfer matrix
+product (<a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">transfer matrix operator</a>).
+Each nucleon pair contributes a <code class="language-math math-inline">2 \times 2</code> matrix <code class="language-math math-inline">T_{ij}(q)</code>
+with three crossing types:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:knot-centric-table-table3-data">Table 3</a>.</p>
+<p>The nuclear Skein polynomial
+<code class="language-math math-inline">P_{\mathcal{N}}(q) = \prod_i \hat{V}_i(q)</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">Skein polynomial</a>)
+is computed in factored form by <code class="language-math math-inline">\binom{A}{2}</code> matrix
+multiplications.  <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-beta-decay-skein">Beta decay</a> shifts each crossing by the
+universal matrix <code class="language-math math-inline">\Delta_\beta(q)</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:beta-decay-transfer-matrix">beta decay matrix</a>),
+independent of partner nucleon type.</p>
+<p><strong>Knot coverage.</strong></p>
+<p>The generation completeness theorem
+(<a href="../../../../../en/quantum-observable-universe/#thm:generation-completeness">generation completeness</a>)
+guarantees that every knot with Seifert genus <code class="language-math math-inline">\leq 4</code> is
+reachable from the seven torus generators via Skein crossing
+changes.  Detection is complete via Alexander surjectivity and
+Markov non-degeneracy
+(<a href="../../../../../en/quantum-observable-universe/#rem:knot-exhaustiveness">knot exhaustiveness</a>).</p>
+<p><strong>Element card.</strong></p>
+<p>Each element displays:</p>
+<ul>
+<li><strong>Symbol</strong> and atomic number</li>
+<li><strong>Nuclear knot</strong>: <code class="language-math math-inline">Z\mathcal{B}_3 \oplus N\mathcal{B}_3</code>
+with <code class="language-math math-inline">k_\alpha</code> sub-links highlighted</li>
+<li><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">Electron knot</a></strong>: the level word <code class="language-math math-inline">e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n</code>
+of the outermost occupied shell, whose writhe <code class="language-math math-inline">n + 2</code> gives the shell <code class="language-math math-inline">n</code></li>
+<li><strong>Transfer matrix data</strong>: <code class="language-math math-inline">\binom{A}{2}</code> steps,
+<code class="language-math math-inline">\deg P_{\mathcal{N}} \leq A^2 - 1</code></li>
+<li><strong>Shell eigenvalues</strong>: dominant <code class="language-math math-inline">\lambda_+^n</code> and Chebyshev
+index at the element's outermost shell</li>
+<li><strong><code class="language-math math-inline">N_{\mathrm{pred}}</code> vs <code class="language-math math-inline">N_{\mathrm{obs}}</code></strong>: predicted
+and observed <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> number</li>
+<li><strong>Magic-receptive indicator</strong>: a row labelled
+<em>(magic-receptive)</em> indicates the element is in a
+spin-orbit magic shell</li>
+</ul>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-periodic-table/knot-centric-table.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-periodic-table/knot-centric-table.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:knot-centric-table</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Knot-centric periodic table: reorganization by nuclear and electronic knot structure</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues</li><li>papers/quantum-observable-universe/blocks/thm-generation-completeness</li><li>papers/quantum-observable-universe/blocks/rem-knot-exhaustiveness</li><li>papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-shell-transition-knot</dd>
+<dt>tags</dt><dd><ul><li>periodic-table</li><li>knot-centric</li><li>visualization</li><li>nuclear-shell</li><li>borromean</li><li>magic-receptive</li><li>transfer-matrix</li><li>skein-polynomial</li></ul></dd>
+<dt>text</dt><dd>knot-centric-table.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

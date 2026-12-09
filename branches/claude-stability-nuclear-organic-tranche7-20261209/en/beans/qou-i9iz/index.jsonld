@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i9iz",
+  "dcterms:title": "Coordinate Δ_λ binding front — triage 9 open PRs, map converge/conflict, post intent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:43:42Z",
+  "dcterms:modified": "2026-07-24T15:55:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i9iz--coordinate-%CE%B4-%CE%BB-binding-front-triage-9-open-prs-m.md"
+  },
+  "dcterms:description": ""
+}

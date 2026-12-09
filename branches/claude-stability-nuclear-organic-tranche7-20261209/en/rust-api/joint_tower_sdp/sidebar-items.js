@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["BraidRep"],"fn":["main","registry","solve_per_atom","tower_edges"],"struct":["Args","RegistryEntry"]};

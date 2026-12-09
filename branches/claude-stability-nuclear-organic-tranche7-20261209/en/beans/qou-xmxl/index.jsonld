@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xmxl",
+  "dcterms:title": "PROVE(lean): q_gl_obstruction_calc.lean — 2 cited sorries [cited manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:09Z",
+  "dcterms:modified": "2026-10-04T15:22:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xmxl--provelean-q-gl-obstruction-calclean-2-cited-sorrie.md"
+  },
+  "dcterms:description": "**File:** `QOU/q_gl_obstruction_calc.lean` (QOU)  ·  2 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/q_gl_obstruction_calc.lean\n\n### `q_gl_obstruction_calc`  —  line 111  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem q_gl_obstruction_calc (ctx : QGlObstructionCalcContext) : (¬ ctx.kappa_zero → ctx.F_intr ≠ 0) ∧ (ctx.q_flat ↔ ctx.R_connection = 0) ∧ (∀ n : ℕ, 1 ≤ n → (ctx.kappa_vanishes n ↔ (n : ℤ) ∣ ctx.chi_A)) ∧ (∀ N : ℕ, ∃ n : ℕ, N < n ∧ ¬ ((n : ℤ) ∣ ctx.chi_A) ∧ ¬ ctx.kappa_vanishes n) `\n- **Cited:** `[manuscript]`, `[manuscript]`\n  - [manuscript] quantum-observable-universe/q-geometric-langlands/q-gl-obstruction-calc.ts\n  - [manuscript] prop:q-gl-obstruction-calc\n- **Tractability:** Obstruction calculus: curvature/flatness/divisibility/period equivalences over context; repo categorical infra.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n### `q_gl_obstruction_calc`  —  line 116  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem q_gl_obstruction_calc (ctx : QGlObstructionCalcContext) : (¬ ctx.kappa_zero → ctx.F_intr ≠ 0) ∧ (ctx.q_flat ↔ ctx.R_connection = 0) ∧ (∀ n : ℕ, 1 ≤ n → (ctx.kappa_vanishes n ↔ (n : ℤ) ∣ ctx.chi_A)) ∧ (∀ N : ℕ, ∃ n : ℕ, N < n ∧ ¬ ((n : ℤ) ∣ ctx.chi_A) ∧ ¬ ctx.kappa_vanishes n) `\n- **Cited:** `[manuscript]`, `[manuscript]`, `[manuscript]`\n  - [manuscript] quantum-observable-universe/q-geometric-langlands/q-gl-obstruction-calc.ts\n  - [manuscript] prop:q-gl-obstruction-calc\n- **Tractability:** Second conjunct of the q-GL obstruction calculation (same context theorem, distinct goal); repo categorical infra.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] k1mq child: no real sorry left in target file. q_gl_obstruction_calc theorem uncond, 0 sorry"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hee2",
+  "dcterms:title": "Issue #7425: χ(A) = −6 is one component of a graded object — locate the implicit scalar assumption, and add the HH / HKR / Chern / trace exposition the chain needs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T15:51:31Z",
+  "dcterms:modified": "2026-12-04T18:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hee2--issue-7425-a-6-is-one-component-of-a-graded-object-locat.md"
+  },
+  "dcterms:description": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/7425 (no bean was named in it).\nMerged PRs that reference it: #7426, #7429, #7430.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\nOwner ask, 2026-09-15, picking up the stalled χ / tr(id_A) session (#7414, #7421, #7422, #7423) and the antipode session (#7420, #7424).\n\n## The mathematical question\n\n`χ(A) = −6` is derived from the axioms as a **scalar** (#7414 records the chain: observability kills `HH⁰`, Frobenius–Hopf self-duality + Van den Bergh/Yekutieli + Drinfeld rigidity give `HH² ≅ k`, then Riemann–Roch). The owner's concern is that the scalar is probably **one component of a larger graded object** — the Chern character `ch(A) ∈ HH_0(X) ≅ ⊕_i H^i(X, Ω^i)` (HKR), or the class `[A] ∈ K_0` with `χ: K_0 → ℤ` as its descent — whose other components may or may not vanish, and that the corpus may have assumed the vanishing implicitly or explicitly.\n\nThe only two consequences of `−6` the framework actually needs are (i) the **genus** `g = 4` (to reach Bring's surface) and (ii) **dimension counts** such as the knot-operator space. So the question is whether either of those can be read off the larger object without first collapsing it to a number.\n\n## Scope of this tranche\n\n1. Survey where the corpus defines / assumes / uses: Hochschild homology and cohomology, HKR, distinguished triangles, Chern character (explicit `\\mathrm{ch}` notation) and its relation to χ, the categorical trace into `HH_0` as a generalised trace, χ as an alternating sum vs χ as the functional `K_0(X) → ℤ`, `HH_n(X) ≅ ⊕_i H^i(X, Ω^{i+n})`, the non-abelian Stokes / Yekutieli setting (DG categories, non-abelian Čech–de Rham), Fourier–Muka\n\n[... truncated; see the issue]\n\n2026-12-04 triage (thread \"Fix repo hygiene beans from watch batch 1\"): Settled: the chi(A) = -6 graded-object exposition and the implicit scalar assumption landed in #7426, with follow-ups #7429, #7430."
+}

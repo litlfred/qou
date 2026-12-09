@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0r4e",
+  "dcterms:title": "Verify #5761's 18 axiom-guard entries by proof term — build the 30-module cone",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T19:03:35Z",
+  "dcterms:modified": "2026-08-25T19:19:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0r4e--verify-5761s-18-axiom-guard-entries-by-proof-term.md"
+  },
+  "dcterms:description": "## RESULT 2026-08-25 — all 27 entries verified clean; one real guard bug found\n\n**Verdict: main's #5761 entries were accurate.** One batch run over exactly\nthose entries (`--registry`, so `missing` detection is live): **27/27 `clean`,\nrc=0, zero regressions, zero promotions.** Build cost was 30 modules / 260 s,\nall exit 0 — far cheaper than the \"16 further modules\" I had guessed.\n\n**Two of my own figures were wrong:**\n- \"16 further modules\" — it is 33 in the cone, 30 needing a build, and #5761\n  added FIVE module groups (Rivin, KummerRadial, IdealTriangulation,\n  HyperrealLimitTransfer, FiveTwoComplexPentagon), not just IdealTriangulation.\n- \"8/11 registry modules verifiable\" — wrong, that counted only ABSENT oleans.\n  With staleness it is **6/11**; the backlog is 70 builds (21 absent + 49\n  present-but-stale), not 21.\n\n## The real find: a primed declaration was UNVERIFIABLE by this gate\n\n`#print axioms` wraps names in single quotes and does not escape a prime, so\n`tendstoReal_le_of_eventuallyLE'` prints with TWO closing quotes:\n\n    'QOU...tendstoReal_le_of_eventuallyLE'' depends on axioms: [...]\n\nThe parser's `'([^']+)'` stopped at the prime and matched nothing. That\ndeclaration could not be verified at all — the one thing a sorryAx gate must\nnever do. It also fails *quietly* on a single-entry filter: `found` is empty\nand the exit-2 \"no output parsed\" path reads as an environment problem rather\nthan a declaration the gate cannot see. (In a mixed batch `missing` would have\ncaught it, so the blast radius was narrow — but nonzero.)\n\nFixed by confining the name to one line (`^'([^\\n]+)'`, `re.M`) so it\nbacktracks to the quote actually followed by \" depends on axioms:\". Added\n`--selftest` over five output shapes; **verified it FAILS on the old regex**,\nso it is a regression test rather than a tautology."
+}

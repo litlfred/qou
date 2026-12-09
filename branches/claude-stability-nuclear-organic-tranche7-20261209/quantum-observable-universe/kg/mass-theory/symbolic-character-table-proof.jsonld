@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-symbolic-character-table",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:symbolic-character-table",
+  "kind": "proof",
+  "title": "Proof of the symbolic single-generator and pair character table",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-symbolic-character-table"
+  ],
+  "cites": [
+    "references/hoefsmit1974",
+    "references/sagan2001",
+    "references/geckpfeiffer2000"
+  ],
+  "text": "symbolic-character-table-proof.md",
+  "provenance": "authored"
+}

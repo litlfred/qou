@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "dgap",
+  "dcterms:title": "Drain the derivation-chain gap (tiered, 1299 actionable)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-18T21:00:00Z",
+  "dcterms:modified": "2026-10-04T15:46:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/dgap--epic-drain-the-derivation-chain-gap.md"
+  },
+  "dcterms:description": "Program: docs/coordination/derivation-chain-drain-program.md\nTool:    computations/audits/derivation_gap_categorize.py  (re-run; do not quote stale numbers)\n\nThe validator reported ONE number (~2.6k after the #5269 recursive-scan fix). True but not\nworkable: it mixed QA-tool outputs, exploratory probes and production compute, which need\ncompletely different work. Tiered by the work each witness actually needs:\n\n  A audit-only  737  EXEMPT (landed) — declares auditOnly; chaining a sorry-counter's output\n                     is a category error. Reported as its own `audit-only-exempt` bucket in\n                     the summary line, never dropped (hiding a gap inside the measurement is\n                     the exact defect #5269 fixed).\n  B probe       287  exploratory scope-(a), low priority\n  C family       66  ONE chain drains the whole family (audit matches producers by basename)\n  D singleton  1233  per-compute authoring — the irreducible bulk\n  E orphan      186  no producer on disk; provenance triage before any chain\n\nACTIONABLE = C + D = 1299.\n\nLanded this pass: canonical_isotope_witness family chain -> 122 witnesses drained\n(2630 -> 1746 computational-only, of which 762 moved to the exempt bucket).\n\nChildren: dgpc (tier C families), dgpd (tier D singletons), dgpe (tier E orphans).\nDISCIPLINE: a chain that CITES is not a chain that DERIVES. A composition chain records\nassembly + provenance; it does not make its inputs derived, and must never be described as\nif it did. Authoring a chain for compute you do not understand is laundering.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-18 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: drain the derivation-chain gap (tiered, 1299 actionable)"
+}

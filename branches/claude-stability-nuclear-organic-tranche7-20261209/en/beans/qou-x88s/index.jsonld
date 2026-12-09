@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x88s",
+  "dcterms:title": "Lean: formalize a4 = i*sqrt(3)/24 — imV41 order-u4 extension (V = V0 + i*sqrt(3)*(u^2/4 + u^4/24 + ...)); from the E1 witness observation, needs exact derivation from the NZ longitude not just the numerical match (parent qou-vfn2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T04:29:22Z",
+  "dcterms:modified": "2026-08-15T10:30:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x88s--lean-formalize-a4-isqrt324-imv41-order-u4-extensio.md"
+  },
+  "dcterms:description": ""
+}

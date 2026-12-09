@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAZARD: tr_m_atom_zn is silently wrong below eta ~ 1e-10 -- flavour degeneracy (qou-v1cp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v1cp",
+  "dcterms:title": "HAZARD: tr_m_atom_zn is silently wrong below eta ~ 1e-10 -- flavour degeneracy",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-31T16:52:45Z",
+  "dcterms:modified": "2026-09-04T07:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v1cp--hazard-tr-m-atom-zn-is-silently-wrong-below-eta-1e.md"
+  },
+  "dcterms:description": "## The hazard\n\n`tr_m_atom_via_transfer.tr_m_atom_zn(Z, N, q=exp(η))` returns **silently wrong**\nvalues for `η ≲ 1e-10`. It does not raise, does not warn, and returns\nplausible-looking numbers.\n\nMeasured — `(Δtr − c₀(A))/ℏ_q` for the three 2-nucleon bond types, `dps = 90`:\n\n    eta      pp                  pn                  nn\n    1e-3     2.38616994236196    2.32513115457367    2.26361229176631\n    1e-5     2.37511156385174    2.31262594121742    2.25013562995339\n    1e-7     2.37500111562514    2.31250125937537    2.25000135625050\n    1e-9     2.37500001115625    2.31250001259375    2.25000001356250\n    ───────────────────────────── discontinuity ─────────────────────────────\n    1e-11    3.75000000041063    3.75000000041063    3.75000000041063\n    1e-13    3.75000000000411    3.75000000000411    3.75000000000411\n    1e-15    3.75000000000004    3.75000000000004    3.75000000000004\n\nTwo independent tells that the lower block is the broken one:\n\n1. **A limit does not jump.** The upper block converges cleanly at `O(η)` —\n   errors `1.1e-4 → 1.1e-6 → 1.1e-8` for a `100×` cut in `η` each time — to\n   `19/8`, `37/16`, `9/4`. Then the value discontinuously changes.\n2. **The three flavours become identical.** `pp`, `pn` and `nn` return the *same*\n   number below the threshold. The flavour distinction lives entirely in the `d`\n   coefficients of the braid word (`d ∈ {0, −h, −h/2}`, `h = q − 1/q`), so its\n   disappearance means those coefficients have stopped contributing.\n\n**It is not an mpmath precision problem.** `dtr` at `η = 1e-13` is bit-identical\nat `dps = 60` and `dps = 90`:\n\n    dps=60  0.125000000000375000000000391875\n    dps=90  0.125000000000375000000000391875\n\nso raising working precision does not help and does not signal anything. The\nloss is upstream of the trace evaluation — in the word construction or the\ntransfer kernel, where something is comparing against a fixed tolerance rather\nthan scaling with `h`.\n\n## Why it matters\n\nEvery `ℏ_q`-order measurement in this session's binding work\n(`hbar_q_order_of_binding_observables_probe`,\n`classical_floor_derivation_probe`, `binding_chain_floor_corrected_probe`) is a\n`q → 1` extrapolation. **The natural instinct — \"push `η` smaller for a better\nlimit\" — silently corrupts the answer**, and the corrupted answer looks *more*\nconverged, not less, because it is stable to 12 digits across three decades.\n\nThis nearly landed a wrong result: a re-check at `η = 1e-12/1e-13` reported `c₁`\nvalues 58–72 % away from the committed ones and, taken at face value, would have\nfalsified `QOU/MassTheory/PairwiseChainLeadingOrder.lean`. The committed values\nare the correct ones; the \"higher precision\" run was the artefact.\n\n## Safe practice, until this is fixed\n\n* **Stay in `η ∈ [1e-3, 1e-9]`.** Every result in the beans above was taken at\n  `1e-3 … 1e-6`, inside the good range.\n* **Always scan several decades and look for a monotone `O(η^k)` trend.** A value\n  that is suddenly stable to 12 digits after being stable to 6 is a warning, not\n  a success.\n* **Cross-check flavour non-degeneracy.** `pp`, `pn`, `nn` must differ. If they\n  coincide, the deformation has been lost.\n\n## Not diagnosed here\n\nWhere exactly the threshold comes from. Candidates, in order of suspicion:\n\n1. a fixed absolute tolerance in `reduced_block_kernel` / `chi_free_via_lr`\n   comparing Hecke coefficients against something like `1e-9` or `1e-12`;\n2. `y_lambda_at` / `y_lambda_su_n`, where `q_int(m,q) = (q^m − q^{−m})/(q − 1/q)`\n   is `0/0`-shaped as `q → 1` and may be guarded by a tolerance;\n3. `atom_braid_word_3A` dropping letters whose `d` falls below a cutoff.\n\n(2) is the most likely — that expression already raised `ZeroDivisionError` at\nexactly `q = 1` earlier in this work, so it is known to be the fragile point.\n\n**Fixing it is worth doing**: a guard that raises instead of returning degenerate\nvalues would have turned a near-miss into an error message.\n\n## Narrowed 2026-09-04 — 3 of the 4 candidate sites EXCLUDED by measurement\n\nThe bean says the loss is \"in the word construction or the transfer kernel\".\nMeasured at `dps = 90`, sweeping eta across the threshold, it is **not the word\nconstruction** — that half can be dropped.\n\n**1. `flavor_split_leading(q)` is clean.** Smooth through the threshold, no\ndiscontinuity, delta ~ (4/3)*eta^3 all the way down:\n\n    eta      delta\n    1e-9     1.3333333320000000017e-27\n    1e-10    1.3333333332e-30\n    1e-11    1.33333333332e-33      <- threshold is here; nothing happens\n    1e-13    1.3333333333332e-39\n\nIts body is two lines of exact mpf arithmetic with no tolerance and no float64.\n\n**2. The BRAID WORDS still differ by flavour BELOW the threshold.** This is the\ndecisive exclusion. At eta = 1e-13, well inside the broken regime:\n\n    flavour   word length   distinct d values\n    pp        22            4\n    pn        23            5\n    nn        22            4\n\nIdentical structure at 1e-9 (correct regime) and 1e-13 (broken regime). So the\n`d in {0, -h, -h/2}` coefficients that carry the flavour distinction are still\npresent and still distinct when the answer has already collapsed. **The flavour\ninformation reaches the trace and is destroyed there.**\n\n**3. The `y_lambda` weights are not it either.** `y_lambda_at(6, q)` returns 11\nnon-zero weights with identical values (to 8 digits) at eta = 1e-7, 1e-9, 1e-11\nand 1e-13 — the same above and below the threshold, so they cannot produce a\ndiscontinuity that appears only below it.\n\n**Remaining suspect: `chi_all_lambda_reduced_block`** — the reduced-block\ncharacter kernel, the one factor in `_trM = sum y[lam] * chi[lam]` not yet\ncleared. That is the \"transfer kernel\" half of the original hypothesis, now\nisolated.\n\n## A SEPARATE defect found while reading, not the same bug\n\n`tr_m_atom_via_transfer.py:194` computes\n\n    dtr = abs(tF) - abs(tA)\n\nwhich is **not** `abs(tF - tA)`. If either trace crosses zero the difference is\nwrong in a way no tolerance would reveal. This is in `main()`, which runs at the\nproduction q0 (~1.11) rather than on the eta-sweep path, so it is NOT the cause\nof the threshold collapse — recorded so it is not conflated with it, and so it\ngets its own look.\n\n## What was ruled out and should not be re-tried\n\nThe `1e-12` cache tolerance at lines 54-61 is **not** the culprit, despite\nmatching the cached-accessor shape AGENTS.md warns about. At eta ~ 1e-11 the\ncaller's q is ~1 + 2e-11, which is ~0.11 away from the witness's recorded q0 —\neight orders of magnitude outside the gate. The cache is missed, not hit.\n\n\n## CAUSE FOUND AND FIXED — 2026-09-04\n\n**The classifier in `chi_monotone_transfer.word_to_mpfr` used an ABSOLUTE\ntolerance on a quantity whose own scale goes to zero.**\n\n`word_to_mpfr` re-lifts each crossing's float `d` to full dps by matching it\nagainst the four recognised templates\n\n    0                       sigma\n    -h                      sigma inverse\n    -h/2                    averaged\n    -h*(1/2 - delta/4)      color-weighted p-n, one per live delta convention\n\nwith `h = q - 1/q = 2*sinh(eta)`. Every template but the first is proportional\nto `h`. The classifier tested them **in a fixed order against `_TOL = 1e-9`,\nabsolute**, so once `|h| < _TOL` every template lay within `_TOL` of every\ncrossing and the FIRST test won for the whole word:\n\n    if abs(df) < _TOL:            # <-- always true once |h| < _TOL\n        d_mp = mp.mpf(0)\n\nEvery `d` in the word was lifted to exactly 0, so the pp / pn / nn words became\nnumerically identical after lifting. No raise, no warning — exactly the\nsignature this bean recorded.\n\n### The failure is STAGED, which is why the threshold looked like one number\n\nThe two nonzero templates cross `_TOL` at different eta, so the corruption\narrives in two steps. Measured at 90 dps, distinct lifted `d` for the pp word:\n\n    eta       h = 2 sinh(eta)   #distinct d   tr_M(pp) - tr_M(nn)\n    2e-9      4.0e-9                 3         2.25e-9\n    1.2e-9    2.4e-9                 3         1.35e-9\n    9e-10     1.8e-9                 2         6.75e-10     <- -h/2 lost\n    5.1e-10   1.02e-9                2         3.825e-10\n    4.9e-10   9.8e-10                1         0.0          <- -h lost too\n    1e-10     2.0e-10                1         0.0\n\nThe 3 -> 2 transition lands where `h/2` crosses 1e-9 and the 2 -> 1 transition\nwhere `h` does. The intermediate stage is worse than the total one: the answer\nis wrong but still flavour-dependent, so it does not announce itself.\n\n### Fix\n\n`word_to_mpfr` now picks the **nearest** template rather than the first one\nwithin `_TOL`, via a new `_d_templates(q, h)` helper. Nearest-match is\nscale-free. The accept/reject set is unchanged — it still raises exactly when\nno template lies within `_TOL` — so genuine convention drift still fails loudly\n(the documented purpose of `_TOL`, bean `qou-j320`).\n\n### Verification\n\n- **Production is byte-identical.** D / T / 3He / 4He `tr_M_atom` and\n  `tr_M_free` at the default pin, 30 significant digits, diffed pre- and\n  post-fix: empty. Expected — at q0 the templates are separated by ~7.5e-5,\n  four orders above `_TOL`, so nearest-match and first-within-tolerance agree.\n- **The flavour split is now linear over ten decades**, `tr_M(pp) - tr_M(nn) =\n  1.125*eta` from eta = 1e-9 down to eta = 1e-20, where it was exactly 0 below\n  the threshold before.\n- **Regression guard:**\n  `computations/audits/word_to_mpfr_template_scale_audit.py`. Verified it\n  FAILS on the pre-fix classifier (exit 1, 11 findings, catching the partial\n  stage at 5e-10 as well as the total collapse) and passes after. A guard that\n  was never shown to fail is not a guard.\n\n### What this does NOT cover\n\n- The **color-weighted** template sits only `h*delta/4 ~ (2/3)*eta^4` from\n  `-h/2`, so those two are still merged by an absolute `_TOL = 1e-9` for\n  `eta < ~3.5e-3`. Production q0 has `eta ~ 0.104` and a separation of\n  ~7.5e-5, so it is unaffected, but any small-eta study of the color split\n  specifically needs a tighter `_TOL`. Not fixed here; separate concern.\n- `qou-h3qk` — the q-blind `_H3_TRANSITION_CACHE` — is a real, separate defect\n  and was **tested for a causal link to this one and cleared**: with the cache\n  explicitly emptied between the pp and nn calls the collapse reproduces\n  identically. Still open on its own bean.\n- ~~`tr_m_atom_via_transfer.py:194` computes `abs(tF) - abs(tA)` rather than\n  `abs(tF - tA)`.~~ **RETRACTED 2026-09-04 — this was never a defect. See the\n  section below.**\n\n\n## RETRACTION — the `abs(tF) - abs(tA)` \"sign bug\" is not a defect\n\nEarlier in this session I flagged `tr_m_atom_via_transfer.py:194`\n\n    dtr = abs(tF) - abs(tA)\n\nas a defect, on the grounds that it is not `abs(tF - tA)` and would be wrong if\neither trace crossed zero. **That claim was wrong and is retracted.** It was\nwritten into this bean, into PR #6586's body, into the commit message of\n`21b3fc5ac0f`, and stated twice in chat.\n\nFour things establish it, none of which I had checked before asserting it:\n\n1. **The field it feeds is named `delta_tr_M_abs`** — \"difference of absolute\n   values\". The name and the code agree exactly. The `_abs` suffix IS the\n   author's disambiguator, and I read past it.\n2. **Zero downstream consumers.** `grep -rn delta_tr_M_abs` over `.py`,\n   `.json`, `.md`, `.ts` and `.lean` returns only the producer's own write and\n   its own witness. Nothing reads it, so nothing can be misled by it.\n3. **The corpus's `Delta tr_M` is a DIFFERENT quantity.**\n   `QOU/BraidKnot/QBetaCategoricalPrecisionLadder.lean:402` defines it as\n   `tr_M(beta_n) - tr_M(beta_p)` -- a different pair (neutron vs proton braid,\n   not atom vs free) and signed. So there was never a corpus convention for\n   this expression to violate.\n4. **The two readings are numerically identical on every recorded row.** All\n   six atoms in `tr-m-atom-via-transfer.witness.json` have `tr_M_atom > 0` and\n   `tr_M_free > 0`, so `|F| - |A| == F - A` exactly (checked at 60-digit\n   Decimal precision). The failure scenario I named -- \"if either trace crosses\n   zero\" -- does not occur on this path.\n\n**What went wrong in the reasoning.** I inferred a defect from the SHAPE of the\nexpression without reading the field name it feeds or grepping its consumers --\nthe corpus-grep failure AGENTS.md exists to prevent, committed in a PR body\nwhile writing about being careful. Two of the four checks above are one grep\neach and would have stopped it.\n\nA caution for whoever reads the numbers above: the first pass of check 4\nreported \"not identical\" for D, T and 3He. That was a harness artifact --\nPython's `Decimal.__abs__` applies context rounding, and the default 28-digit\ncontext was below the 30 recorded digits. At `prec = 60` all six are identical.\nA rounding context is not a finding.\n\nNothing here is a live item. There is no work outstanding on line 194."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-v1cp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-v1cp</span>
+    <span class="bb-pill is-type is-bug">bug</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>HAZARD: tr_m_atom_zn is silently wrong below eta ~ 1e-10 -- flavour degeneracy</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-31T16:52:45Z">2026-08-31 16:52 UTC</time></span>
+      <span>Updated <time datetime="2026-09-04T07:20:00Z">2026-09-04 07:20 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v1cp--hazard-tr-m-atom-zn-is-silently-wrong-below-eta-1e.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v1cp--hazard-tr-m-atom-zn-is-silently-wrong-below-eta-1e.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-v1cp</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>bug</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-31T16:52:45Z">2026-08-31 16:52 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-09-04T07:20:00Z">2026-09-04 07:20 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The hazard</h2>
+<p><code>tr_m_atom_via_transfer.tr_m_atom_zn(Z, N, q=exp(η))</code> returns <strong>silently wrong</strong>
+values for <code>η ≲ 1e-10</code>. It does not raise, does not warn, and returns
+plausible-looking numbers.</p>
+<p>Measured — <code>(Δtr − c₀(A))/ℏ_q</code> for the three 2-nucleon bond types, <code>dps = 90</code>:</p>
+<pre><code>eta      pp                  pn                  nn
+1e-3     2.38616994236196    2.32513115457367    2.26361229176631
+1e-5     2.37511156385174    2.31262594121742    2.25013562995339
+1e-7     2.37500111562514    2.31250125937537    2.25000135625050
+1e-9     2.37500001115625    2.31250001259375    2.25000001356250
+───────────────────────────── discontinuity ─────────────────────────────
+1e-11    3.75000000041063    3.75000000041063    3.75000000041063
+1e-13    3.75000000000411    3.75000000000411    3.75000000000411
+1e-15    3.75000000000004    3.75000000000004    3.75000000000004
+</code></pre>
+<p>Two independent tells that the lower block is the broken one:</p>
+<ol>
+<li><strong>A limit does not jump.</strong> The upper block converges cleanly at <code>O(η)</code> —
+errors <code>1.1e-4 → 1.1e-6 → 1.1e-8</code> for a <code>100×</code> cut in <code>η</code> each time — to
+<code>19/8</code>, <code>37/16</code>, <code>9/4</code>. Then the value discontinuously changes.</li>
+<li><strong>The three flavours become identical.</strong> <code>pp</code>, <code>pn</code> and <code>nn</code> return the <em>same</em>
+number below the threshold. The flavour distinction lives entirely in the <code>d</code>
+coefficients of the braid word (<code>d ∈ {0, −h, −h/2}</code>, <code>h = q − 1/q</code>), so its
+disappearance means those coefficients have stopped contributing.</li>
+</ol>
+<p><strong>It is not an mpmath precision problem.</strong> <code>dtr</code> at <code>η = 1e-13</code> is bit-identical
+at <code>dps = 60</code> and <code>dps = 90</code>:</p>
+<pre><code>dps=60  0.125000000000375000000000391875
+dps=90  0.125000000000375000000000391875
+</code></pre>
+<p>so raising working precision does not help and does not signal anything. The
+loss is upstream of the trace evaluation — in the word construction or the
+transfer kernel, where something is comparing against a fixed tolerance rather
+than scaling with <code>h</code>.</p>
+<h2>Why it matters</h2>
+<p>Every <code>ℏ_q</code>-order measurement in this session's binding work
+(<code>hbar_q_order_of_binding_observables_probe</code>,
+<code>classical_floor_derivation_probe</code>, <code>binding_chain_floor_corrected_probe</code>) is a
+<code>q → 1</code> extrapolation. <strong>The natural instinct — "push <code>η</code> smaller for a better
+limit" — silently corrupts the answer</strong>, and the corrupted answer looks <em>more</em>
+converged, not less, because it is stable to 12 digits across three decades.</p>
+<p>This nearly landed a wrong result: a re-check at <code>η = 1e-12/1e-13</code> reported <code>c₁</code>
+values 58–72 % away from the committed ones and, taken at face value, would have
+falsified <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean"><code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code></a>. The committed values
+are the correct ones; the "higher precision" run was the artefact.</p>
+<h2>Safe practice, until this is fixed</h2>
+<ul>
+<li><strong>Stay in <code>η ∈ [1e-3, 1e-9]</code>.</strong> Every result in the beans above was taken at
+<code>1e-3 … 1e-6</code>, inside the good range.</li>
+<li><strong>Always scan several decades and look for a monotone <code>O(η^k)</code> trend.</strong> A value
+that is suddenly stable to 12 digits after being stable to 6 is a warning, not
+a success.</li>
+<li><strong>Cross-check flavour non-degeneracy.</strong> <code>pp</code>, <code>pn</code>, <code>nn</code> must differ. If they
+coincide, the deformation has been lost.</li>
+</ul>
+<h2>Not diagnosed here</h2>
+<p>Where exactly the threshold comes from. Candidates, in order of suspicion:</p>
+<ol>
+<li>a fixed absolute tolerance in <code>reduced_block_kernel</code> / <code>chi_free_via_lr</code>
+comparing Hecke coefficients against something like <code>1e-9</code> or <code>1e-12</code>;</li>
+<li><code>y_lambda_at</code> / <code>y_lambda_su_n</code>, where <code>q_int(m,q) = (q^m − q^{−m})/(q − 1/q)</code>
+is <code>0/0</code>-shaped as <code>q → 1</code> and may be guarded by a tolerance;</li>
+<li><code>atom_braid_word_3A</code> dropping letters whose <code>d</code> falls below a cutoff.</li>
+</ol>
+<p>(2) is the most likely — that expression already raised <code>ZeroDivisionError</code> at
+exactly <code>q = 1</code> earlier in this work, so it is known to be the fragile point.</p>
+<p><strong>Fixing it is worth doing</strong>: a guard that raises instead of returning degenerate
+values would have turned a near-miss into an error message.</p>
+<h2>Narrowed 2026-09-04 — 3 of the 4 candidate sites EXCLUDED by measurement</h2>
+<p>The bean says the loss is "in the word construction or the transfer kernel".
+Measured at <code>dps = 90</code>, sweeping eta across the threshold, it is <strong>not the word
+construction</strong> — that half can be dropped.</p>
+<p><strong>1. <code>flavor_split_leading(q)</code> is clean.</strong> Smooth through the threshold, no
+discontinuity, delta ~ (4/3)*eta^3 all the way down:</p>
+<pre><code>eta      delta
+1e-9     1.3333333320000000017e-27
+1e-10    1.3333333332e-30
+1e-11    1.33333333332e-33      &#x3C;- threshold is here; nothing happens
+1e-13    1.3333333333332e-39
+</code></pre>
+<p>Its body is two lines of exact mpf arithmetic with no tolerance and no float64.</p>
+<p><strong>2. The BRAID WORDS still differ by flavour BELOW the threshold.</strong> This is the
+decisive exclusion. At eta = 1e-13, well inside the broken regime:</p>
+<pre><code>flavour   word length   distinct d values
+pp        22            4
+pn        23            5
+nn        22            4
+</code></pre>
+<p>Identical structure at 1e-9 (correct regime) and 1e-13 (broken regime). So the
+<code>d in {0, -h, -h/2}</code> coefficients that carry the flavour distinction are still
+present and still distinct when the answer has already collapsed. <strong>The flavour
+information reaches the trace and is destroyed there.</strong></p>
+<p><strong>3. The <code>y_lambda</code> weights are not it either.</strong> <code>y_lambda_at(6, q)</code> returns 11
+non-zero weights with identical values (to 8 digits) at eta = 1e-7, 1e-9, 1e-11
+and 1e-13 — the same above and below the threshold, so they cannot produce a
+discontinuity that appears only below it.</p>
+<p><strong>Remaining suspect: <code>chi_all_lambda_reduced_block</code></strong> — the reduced-block
+character kernel, the one factor in <code>_trM = sum y[lam] * chi[lam]</code> not yet
+cleared. That is the "transfer kernel" half of the original hypothesis, now
+isolated.</p>
+<h2>A SEPARATE defect found while reading, not the same bug</h2>
+<p><code>tr_m_atom_via_transfer.py:194</code> computes</p>
+<pre><code>dtr = abs(tF) - abs(tA)
+</code></pre>
+<p>which is <strong>not</strong> <code>abs(tF - tA)</code>. If either trace crosses zero the difference is
+wrong in a way no tolerance would reveal. This is in <code>main()</code>, which runs at the
+production q0 (~1.11) rather than on the eta-sweep path, so it is NOT the cause
+of the threshold collapse — recorded so it is not conflated with it, and so it
+gets its own look.</p>
+<h2>What was ruled out and should not be re-tried</h2>
+<p>The <code>1e-12</code> cache tolerance at lines 54-61 is <strong>not</strong> the culprit, despite
+matching the cached-accessor shape AGENTS.md warns about. At eta ~ 1e-11 the
+caller's q is ~1 + 2e-11, which is ~0.11 away from the witness's recorded q0 —
+eight orders of magnitude outside the gate. The cache is missed, not hit.</p>
+<h2>CAUSE FOUND AND FIXED — 2026-09-04</h2>
+<p><strong>The classifier in <code>chi_monotone_transfer.word_to_mpfr</code> used an ABSOLUTE
+tolerance on a quantity whose own scale goes to zero.</strong></p>
+<p><code>word_to_mpfr</code> re-lifts each crossing's float <code>d</code> to full dps by matching it
+against the four recognised templates</p>
+<pre><code>0                       sigma
+-h                      sigma inverse
+-h/2                    averaged
+-h*(1/2 - delta/4)      color-weighted p-n, one per live delta convention
+</code></pre>
+<p>with <code>h = q - 1/q = 2*sinh(eta)</code>. Every template but the first is proportional
+to <code>h</code>. The classifier tested them <strong>in a fixed order against <code>_TOL = 1e-9</code>,
+absolute</strong>, so once <code>|h| &#x3C; _TOL</code> every template lay within <code>_TOL</code> of every
+crossing and the FIRST test won for the whole word:</p>
+<pre><code>if abs(df) &#x3C; _TOL:            # &#x3C;-- always true once |h| &#x3C; _TOL
+    d_mp = mp.mpf(0)
+</code></pre>
+<p>Every <code>d</code> in the word was lifted to exactly 0, so the pp / pn / nn words became
+numerically identical after lifting. No raise, no warning — exactly the
+signature this bean recorded.</p>
+<h3>The failure is STAGED, which is why the threshold looked like one number</h3>
+<p>The two nonzero templates cross <code>_TOL</code> at different eta, so the corruption
+arrives in two steps. Measured at 90 dps, distinct lifted <code>d</code> for the pp word:</p>
+<pre><code>eta       h = 2 sinh(eta)   #distinct d   tr_M(pp) - tr_M(nn)
+2e-9      4.0e-9                 3         2.25e-9
+1.2e-9    2.4e-9                 3         1.35e-9
+9e-10     1.8e-9                 2         6.75e-10     &#x3C;- -h/2 lost
+5.1e-10   1.02e-9                2         3.825e-10
+4.9e-10   9.8e-10                1         0.0          &#x3C;- -h lost too
+1e-10     2.0e-10                1         0.0
+</code></pre>
+<p>The 3 -> 2 transition lands where <code>h/2</code> crosses 1e-9 and the 2 -> 1 transition
+where <code>h</code> does. The intermediate stage is worse than the total one: the answer
+is wrong but still flavour-dependent, so it does not announce itself.</p>
+<h3>Fix</h3>
+<p><code>word_to_mpfr</code> now picks the <strong>nearest</strong> template rather than the first one
+within <code>_TOL</code>, via a new <code>_d_templates(q, h)</code> helper. Nearest-match is
+scale-free. The accept/reject set is unchanged — it still raises exactly when
+no template lies within <code>_TOL</code> — so genuine convention drift still fails loudly
+(the documented purpose of <code>_TOL</code>, bean <a href="../qou-j320/"><code>qou-j320</code></a>).</p>
+<h3>Verification</h3>
+<ul>
+<li><strong>Production is byte-identical.</strong> D / T / 3He / 4He <code>tr_M_atom</code> and
+<code>tr_M_free</code> at the default pin, 30 significant digits, diffed pre- and
+post-fix: empty. Expected — at q0 the templates are separated by ~7.5e-5,
+four orders above <code>_TOL</code>, so nearest-match and first-within-tolerance agree.</li>
+<li><strong>The flavour split is now linear over ten decades</strong>, <code>tr_M(pp) - tr_M(nn) = 1.125*eta</code> from eta = 1e-9 down to eta = 1e-20, where it was exactly 0 below
+the threshold before.</li>
+<li><strong>Regression guard:</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/word_to_mpfr_template_scale_audit.py"><code>computations/audits/word_to_mpfr_template_scale_audit.py</code></a>. Verified it
+FAILS on the pre-fix classifier (exit 1, 11 findings, catching the partial
+stage at 5e-10 as well as the total collapse) and passes after. A guard that
+was never shown to fail is not a guard.</li>
+</ul>
+<h3>What this does NOT cover</h3>
+<ul>
+<li>The <strong>color-weighted</strong> template sits only <code>h*delta/4 ~ (2/3)*eta^4</code> from
+<code>-h/2</code>, so those two are still merged by an absolute <code>_TOL = 1e-9</code> for
+<code>eta &#x3C; ~3.5e-3</code>. Production q0 has <code>eta ~ 0.104</code> and a separation of
+~7.5e-5, so it is unaffected, but any small-eta study of the color split
+specifically needs a tighter <code>_TOL</code>. Not fixed here; separate concern.</li>
+<li><a href="../qou-h3qk/"><code>qou-h3qk</code></a> — the q-blind <code>_H3_TRANSITION_CACHE</code> — is a real, separate defect
+and was <strong>tested for a causal link to this one and cleared</strong>: with the cache
+explicitly emptied between the pp and nn calls the collapse reproduces
+identically. Still open on its own bean.</li>
+<li><del><code>tr_m_atom_via_transfer.py:194</code> computes <code>abs(tF) - abs(tA)</code> rather than
+<code>abs(tF - tA)</code>.</del> <strong>RETRACTED 2026-09-04 — this was never a defect. See the
+section below.</strong></li>
+</ul>
+<h2>RETRACTION — the <code>abs(tF) - abs(tA)</code> "sign bug" is not a defect</h2>
+<p>Earlier in this session I flagged <code>tr_m_atom_via_transfer.py:194</code></p>
+<pre><code>dtr = abs(tF) - abs(tA)
+</code></pre>
+<p>as a defect, on the grounds that it is not <code>abs(tF - tA)</code> and would be wrong if
+either trace crossed zero. <strong>That claim was wrong and is retracted.</strong> It was
+written into this bean, into <a href="https://github.com/litlfred/qou/pull/6586">PR #6586</a>'s body, into the commit message of
+<a href="https://github.com/litlfred/qou/commit/21b3fc5ac0f"><code>21b3fc5ac0f</code></a>, and stated twice in chat.</p>
+<p>Four things establish it, none of which I had checked before asserting it:</p>
+<ol>
+<li><strong>The field it feeds is named <code>delta_tr_M_abs</code></strong> — "difference of absolute
+values". The name and the code agree exactly. The <code>_abs</code> suffix IS the
+author's disambiguator, and I read past it.</li>
+<li><strong>Zero downstream consumers.</strong> <code>grep -rn delta_tr_M_abs</code> over <code>.py</code>,
+<code>.json</code>, <code>.md</code>, <code>.ts</code> and <code>.lean</code> returns only the producer's own write and
+its own witness. Nothing reads it, so nothing can be misled by it.</li>
+<li><strong>The corpus's <code>Delta tr_M</code> is a DIFFERENT quantity.</strong>
+<code>QOU/BraidKnot/QBetaCategoricalPrecisionLadder.lean:402</code> defines it as
+<code>tr_M(beta_n) - tr_M(beta_p)</code> -- a different pair (neutron vs proton braid,
+not atom vs free) and signed. So there was never a corpus convention for
+this expression to violate.</li>
+<li><strong>The two readings are numerically identical on every recorded row.</strong> All
+six atoms in <code>tr-m-atom-via-transfer.witness.json</code> have <code>tr_M_atom > 0</code> and
+<code>tr_M_free > 0</code>, so <code>|F| - |A| == F - A</code> exactly (checked at 60-digit
+Decimal precision). The failure scenario I named -- "if either trace crosses
+zero" -- does not occur on this path.</li>
+</ol>
+<p><strong>What went wrong in the reasoning.</strong> I inferred a defect from the SHAPE of the
+expression without reading the field name it feeds or grepping its consumers --
+the corpus-grep failure AGENTS.md exists to prevent, committed in a PR body
+while writing about being careful. Two of the four checks above are one grep
+each and would have stopped it.</p>
+<p>A caution for whoever reads the numbers above: the first pass of check 4
+reported "not identical" for D, T and 3He. That was a harness artifact --
+Python's <code>Decimal.__abs__</code> applies context rounding, and the default 28-digit
+context was below the 30 recorded digits. At <code>prec = 60</code> all six are identical.
+A rounding context is not a finding.</p>
+<p>Nothing here is a live item. There is no work outstanding on line 194.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

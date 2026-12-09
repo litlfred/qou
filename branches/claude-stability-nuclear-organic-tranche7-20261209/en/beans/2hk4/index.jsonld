@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2hk4",
+  "dcterms:title": "Modify heisenberg_commutator.lean imports",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T13:56:56Z",
+  "dcterms:modified": "2026-06-24T13:57:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../090o/",
+    "dcterms:identifier": "090o",
+    "dcterms:title": "Session: Verify Heisenberg Commutator lean proof"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2hk4--modify-heisenberg-commutatorlean-imports.md"
+  },
+  "dcterms:description": ""
+}

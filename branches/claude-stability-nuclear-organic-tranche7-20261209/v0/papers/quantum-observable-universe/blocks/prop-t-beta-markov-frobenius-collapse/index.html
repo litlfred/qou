@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:t-beta-markov-frobenius-collapse</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:t-beta-markov-frobenius-collapse",
+  "kind": "proposition",
+  "title": "Minimum-Frobenius-norm collapse $T_\\beta = S \\cdot 1$ on $H_n(R, q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "markov-trace",
+    "frobenius",
+    "q-beta",
+    "min-norm",
+    "categorical-collapse"
+  ],
+  "leanRef": "qou:QOU.QBeta.MarkovFrobeniusCollapse.t_beta_collapse",
+  "text": "t-beta-markov-frobenius-collapse.md",
+  "leanSource": "t-beta-markov-frobenius-collapse.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:t-beta-markov-frobenius-collapse</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:t-beta-markov-frobenius-collapse">en/quantum-observable-universe/#prop:t-beta-markov-frobenius-collapse</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Minimum-Frobenius-norm collapse <code class="language-math math-inline">T_\beta = S \cdot 1</code> on <code class="language-math math-inline">H_n(R, q)</code>.</strong> <em>Let <code class="language-math math-inline">H = H_n(R, q)</code> be the Iwahori–Hecke algebra over a field <code class="language-math math-inline">R</code>, equipped with the unique Jones–Markov trace <code class="language-math math-inline">\mathrm{tr}_M : H \to R</code> (<a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-frobenius-selection">Wenzl–Jones uniqueness theorem</a>). Let <code class="language-math math-inline">R</code> be ordered, <code class="language-math math-inline">q > 0</code>, and let <code class="language-math math-inline">X \mapsto X^\dagger</code> be the <code class="language-math math-inline">R</code>-linear anti-involution fixing each <code class="language-math math-inline">\sigma_i</code>. Equip <code class="language-math math-inline">H</code> with the Frobenius form <code class="language-math math-inline">\langle X, Y \rangle_\tau := \mathrm{tr}_M(X \cdot Y^\dagger)</code>. An element of minimum Frobenius norm satisfying the linear constraint <code class="language-math math-inline">\mathrm{tr}_M(T_\beta) = S</code> for a scalar <code class="language-math math-inline">S \in R</code> is:</em></p>
+<pre><code class="language-math math-display">\boxed{\; T_\beta = S \cdot 1_H \;}</code></pre>
+<p><em>with <code class="language-math math-inline">\| T_\beta \|^2_\tau = S^2</code>. The minimiser is unique up to the radical of <code class="language-math math-inline">\langle\,\cdot\,,\cdot\,\rangle_\tau</code>, which at <code class="language-math math-inline">z = q^3/(q^2+1)</code> is the sum of the Wedderburn blocks of shapes with three or more rows.</em></p>
+<h2>Why the twist <code class="language-math math-inline">Y^\dagger</code> is needed</h2>
+<p>The untwisted form <code class="language-math math-inline">\mathrm{tr}_M(X \cdot Y)</code> is not positive on <code class="language-math math-inline">H_n</code> for <code class="language-math math-inline">n \ge 3</code>. In <code class="language-math math-inline">H_3</code> take <code class="language-math math-inline">X = \sigma_1\sigma_2 - \sigma_2\sigma_1</code>. Then <code class="language-math math-inline">\mathrm{tr}_M(X) = 0</code> and</p>
+<pre><code class="language-math math-display">\mathrm{tr}_M(X \cdot X) \;=\; -\,\frac{2\,(q^4 + q^2 + 1)}{(q^2+1)^2} \;&#x3C;\; 0
+\qquad (q > 0),</code></pre>
+<p>so <code class="language-math math-inline">\mathrm{tr}_M\bigl((S\cdot 1 + tX)^2\bigr) = S^2 + t^2\,\mathrm{tr}_M(X^2)</code> is unbounded below in <code class="language-math math-inline">t</code> and has no minimum. In the orthogonal seminormal form every <code class="language-math math-inline">\sigma_i</code> is a real symmetric matrix, so <code class="language-math math-inline">\dagger</code> is the blockwise transpose and <code class="language-math math-inline">\mathrm{tr}_M(X X^\dagger) = \sum_\lambda y_\lambda \,\| X_\lambda \|_F^2 \ge 0</code> because every Markov weight <code class="language-math math-inline">y_\lambda</code> is non-negative.</p>
+<h2>Corollary — observable c_k invariance</h2>
+<p>The <code class="language-math math-inline">\mathfrak{Q}_\beta</code> production rule extracts the Taylor coefficients <code class="language-math math-inline">c_k</code> from <code class="language-math math-inline">\mathrm{tr}_M(T_\beta)(q)</code>. The constraint <code class="language-math math-inline">\mathrm{tr}_M(T_\beta) = S = \mathfrak{Q}_\beta / E_0</code> is satisfied identically under both the Euclidean <code class="language-math math-inline">L^2</code> coordinate norm and the canonical Markov–Frobenius norm. Then <code class="language-math math-inline">\mathrm{tr}_M(T_\beta)(q) \equiv S(q)</code>. The coefficients <code class="language-math math-inline">c_k</code> are invariant:</p>
+<pre><code class="language-math math-display">c_k^{\,L^2} = c_k^{\,\mathrm{Markov}} = c_k\!\!\left(S(q)\right)
+\quad\text{for all } k.</code></pre>
+<p>The observables are extracted from the constraint, not from the operator expansion. The norms only differ in selecting the primal-feasible operator <code class="language-math math-inline">T_\beta \in H_n(R, q)</code>.</p>
+<h2>Categorical reading</h2>
+<p>Under the Markov–Frobenius norm, <code class="language-math math-inline">T_\beta = S \cdot 1_H</code> is a scalar multiple of the identity. The <code class="language-math math-inline">q</code>-dependence flows entirely through <code class="language-math math-inline">S(q)</code>. There is no multi-channel SHAPE distributed across the normal-form basis. The Euclidean norm's six-channel spread is an artifact of the coordinate basis. The Markov–Frobenius minimum-norm solution is the canonical choice.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:t-beta-markov-frobenius-collapse</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Minimum-Frobenius-norm collapse $T_\beta = S \cdot 1$ on $H_n(R, q)$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection</dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988</li></ul></dd>
+<dt>tags</dt><dd><ul><li>markov-trace</li><li>frobenius</li><li>q-beta</li><li>min-norm</li><li>categorical-collapse</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.MarkovFrobeniusCollapse.t_beta_collapse</dd>
+<dt>text</dt><dd>t-beta-markov-frobenius-collapse.md</dd>
+<dt>leanSource</dt><dd>t-beta-markov-frobenius-collapse.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
