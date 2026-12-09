@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-hoefsmit-binding-genfun-closure-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:hoefsmit-binding-genfun-closure-intro",
+  "kind": "prose",
+  "text": "hoefsmit-binding-genfun-closure-intro.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-jonquiere-tate-rationality-all-depth-orbits-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:jonquiere-tate-rationality-all-depth-orbits-intro",
+  "kind": "prose",
+  "text": "jonquiere-tate-rationality-all-depth-orbits-intro.md",
+  "provenance": "authored"
+}
