@@ -1804,7 +1804,8 @@
     "pachner_2_3_regge_cocycle_probe",
     "row2_coulson_bent_probe",
     "thomas_profile_probe",
-    "nilsson_oddodd_qbeta_and_translead_qalpha_probe"
+    "nilsson_oddodd_qbeta_and_translead_qalpha_probe",
+    "triton_axial_mec_and_zerofit_h2o_lvap_probe"
   ],
   "ambiguous": [
     "cal4_disguise_hunt",
