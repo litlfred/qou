@@ -4087,6 +4087,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "behrens-buhring1971" },
   { id: "rose1936" },
   // 2026-12-08: 1-loop electroweak Weinberg-angle renormalization-group running (qou-ac0w).
+  // 2026-12-09: Strong CP radiative stability, Vafa-Witten parity conservation, & Jarlskog CKM CP invariant (qou-w6s1).
+  { id: "ellis-gaillard1979" },
+  { id: "vafa-witten1984" },
+  { id: "jarlskog1985" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
