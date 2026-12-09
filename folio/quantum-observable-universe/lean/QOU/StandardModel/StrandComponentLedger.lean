@@ -194,4 +194,29 @@ theorem sigmaPow_ladder :
       (k % 2 = 0 → lk2 2 (sigmaPow k) 0 1 = k) := by
   decide
 
+/-! ## Minimal chiral one-component two-strand closure (N8 → N26 + N37) -/
+
+/-- Crossing-sign mirror (time/chirality reversal `σ_i^ε ↦ σ_i^{-ε}`) of a braid word. -/
+def mirrorWord (w : Word) : Word :=
+  w.map (fun (i, s) => (i, !s))
+
+/-- Among all two-strand words of length `≤ 2`, the one-component closures with non-zero
+blackboard self-writhe (required for Weyl chiral separation from the mirror word) are uniquely
+the single-crossing framed unknots `nu = σ₁ ∈ B₂` (framing `+1`) and `nuBar = σ₁⁻¹ ∈ B₂`
+(framing `−1`), exchanged by `mirrorWord`. Which of the two signs is named matter is the
+global orientation/matter convention N37. -/
+theorem minimal_chiral_two_strand_closure :
+    twoStrandShort.filter (fun w => numComponents 2 w == 1 && selfWrithe 2 w 0 != 0) =
+      [nu, nuBar] := by
+  decide
+
+/-- Equivalent membership characterisation of `minimal_chiral_two_strand_closure` (`N8 → N26 + N37`). -/
+theorem minimal_chiral_two_strand_closure_iff (w : Word) (hw : w ∈ twoStrandShort) :
+    (numComponents 2 w = 1 ∧ selfWrithe 2 w 0 ≠ 0) ↔ (w = nu ∨ w = nuBar) := by
+   revert w hw
+   decide
+
+theorem mirrorWord_nu_eq_nuBar : mirrorWord nu = nuBar ∧ mirrorWord nuBar = nu := by
+  decide
+
 end QOU.StandardModel.StrandComponentLedger

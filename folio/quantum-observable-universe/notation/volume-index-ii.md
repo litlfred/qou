@@ -37,8 +37,8 @@ This volume covers [Braids and Knots](#chap:path-integrals-braiding), [Quantum N
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | Braids and Knots |
 | Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | [def:bar-involution](#def:bar-involution) | Braids and Knots |
-| Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | Braids and Knots |
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | Braids and Knots |
+| Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | Braids and Knots |
+| Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | Braids and Knots |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | The Mass Endomorphism |
