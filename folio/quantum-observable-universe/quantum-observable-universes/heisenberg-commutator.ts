@@ -7,6 +7,8 @@ export default remark({
   tags: ["heisenberg", "uncertainty", "reeb", "fibre-coordinate"],
   uses: ["prop:heisenberg-commutator", "def:q-deformed-commutator"],
   cites: [
+    "doplicher-fredenhagen-roberts1995",
     "heisenberg1958",
+    "regge1961",
   ],
 });
