@@ -132,9 +132,9 @@ end QOU.QBeta.FiveTwoComplexPentagon
 
 At `(y₃, y₁)` — the saddle cubic's real root against a complex one, the one pair
 `pentagonSum_eq_pi_sq_div_two` covers — the five arguments are not generic. Every
-statement below is an **exact** algebraic identity, verified symbolically before
-being written down and recorded numerically to 60 dps in
-`computations/probes/qbeta_5two_route55_saddle_is_plastic_probe.py`.
+statement below is an **exact** algebraic identity over `ℚ(y)/(y³ − 2y² + 3y − 1)`
+(with companion symbolic check in
+`computations/probes/qbeta_5two_route55_saddle_is_plastic_probe.py`).
 
 The first is the one that matters, and it is not about the pentagon at all:
 
@@ -161,15 +161,15 @@ section SaddleStructure
 namespace SaddleRoots
 variable (S : SaddleRoots)
 
-/-- **The branch integer at the upper root is `+1`** — the value the corpus
-records as `ε₁`, now proved rather than measured. -/
+/-- **The branch integer at the upper root is `+1`** — the exact branch value
+`ε₁ = +1` at the `Im > 0` root of `y³ − 2y² + 3y − 1 = 0`. -/
 theorem branch_upper :
     2 * Complex.log S.a - 3 * Complex.log (1 - S.a) = 2 * (Real.pi : ℂ) * Complex.I :=
   saddle_branch_eq_upper S.ne_zero S.one_sub_ne_zero S.cubic_a S.him S.re_le_one
 
 /-- **The branch integer at the lower root is `−1`.** With `branch_upper` and
-`branch_real` this is the full branch datum `ε = (+1, −1, 0)` the corpus records
-for the 5₂ saddle — **proved**, where it had been measured. -/
+`branch_real` this is the full exact branch datum `ε = (+1, −1, 0)` on the three
+roots of `y³ − 2y² + 3y − 1 = 0`. -/
 theorem branch_lower :
     2 * Complex.log ((starRingEnd ℂ) S.a) - 3 * Complex.log (1 - (starRingEnd ℂ) S.a)
       = -(2 * (Real.pi : ℂ) * Complex.I) := by
@@ -581,15 +581,14 @@ theorem fiveTwo_saddle_sum_rule :
     linear_combination h / 2
 /-- **The corpus's own conjecture, proved.**
 
-`FiveTwo.FiveTwoSaddleSumRule` is stated there as a class with no
-instance — "numerically verified, not proved". With `Vⱼ = 3·Li₂(yⱼ) +
-(log yⱼ + bⱼπi)²` and `b = (−1, +1, +1)` on `(y₁, y₂, y₃)`,
+`FiveTwo.FiveTwoSaddleSumRule` was stated there as a class without an instance.
+With `Vⱼ = 3·Li₂(yⱼ) + (log yⱼ + bⱼπi)²` and `b = (−1, +1, +1)` on the three
+roots `(y₁, y₂, y₃)` of `y³ − 2y² + 3y − 1 = 0`,
 
     Σⱼ Vⱼ = −3π²/2 + 2π·log(y₃)·i
 
-so `Σⱼ Re Vⱼ = −3π²/2`, which is the class's field. Both halves are elementary,
-as the lane's probes measured — the real part is the conjecture, the imaginary
-part `2π·log y₃`. -/
+so `Σⱼ Re Vⱼ = −3π²/2` (discharging the class's field) and
+`Σⱼ Im Vⱼ = 2π·log y₃`, both proved directly below. -/
 theorem fiveTwo_sum_V :
     ∃ (t : ℝ) (a : ℂ), 0 < t ∧ t < 1 ∧ 0 < a.im
       ∧ (t : ℂ) ^ 3 - 2 * (t : ℂ) ^ 2 + 3 * (t : ℂ) - 1 = 0

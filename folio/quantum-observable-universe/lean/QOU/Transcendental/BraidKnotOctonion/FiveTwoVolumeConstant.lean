@@ -237,9 +237,8 @@ Reducing each `∏ z^a (z′)^b (z″)^c − 1` over `ℚ(y)`:
 * edge **1** is `(z·z′·z″)² = (−1)² = 1`, identically, needing no cubic at all.
 
 So the geometric gluing condition and the algebraic branch equation
-`y² = (1−y)³` that this entire lane is built on are **the same equation**.  That
-is not a coincidence noticed numerically — it is what the reduction below
-proves. -/
+`y² = (1−y)³` that this entire lane is built on are **the same equation** in
+`ℚ(y)`, proved directly by the exact rational-function reduction below. -/
 
 /-- SnapPy's three 5₂ edge-gluing equations, as exponent data. -/
 def fiveTwoGluing : QOU.MathlibExt.GluingData 3 3 :=

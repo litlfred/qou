@@ -42,7 +42,7 @@ up to the sign `ε`: Suslin's symbol of the class is `(−1) ∧ Y` for every `p
 `t³ − t² + 2t − 1 = 0` (`fiveTwo_saddle_of_cubic`). With `y = 1 − t` this cubic is
 `y³ − 2y² + 3y − 1 = 0`, the 5₂ saddle cubic already in the corpus
 (`MathlibExt/FiveTwoSaddleSumRule.lean`). Its field has discriminant `−23`, the
-trace field of `5₂`. Nothing here uses a measured value or a volume.
+trace field of `5₂`. Nothing here uses an empirical input or an archimedean volume.
 
 **For `5₂` the sign costs nothing: the class itself is in `B(F)`, over every field
 with `5 ≠ 0`** (`fiveTwo_mem_blochGroup`). The leftover `(−1) ∧ t` vanishes

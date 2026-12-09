@@ -10,7 +10,7 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume.VOL41EqVolFigure8
     * ⟨4_1⟩_N ≥ 1 for N ≥ 1 (the k=0 empty product contributes 1) — the
       base fact that it does not vanish (a torus knot's Kashaev sum would not
       grow; this is the Lean-checkable floor of the "exponential growth → Vol"
-      verification done numerically in figure_eight_kashaev_volume.py).
+      check in figure_eight_kashaev_volume.py).
 
   CARRIED AS A CONDITIONAL CLASS (and, since 2026-07-26, DISCHARGED):
     * the asymptotic limit  lim_N (2π/N)·log⟨4_1⟩_N = Vol(4_1) = 2·Cl₂(π/3)
@@ -30,7 +30,7 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume.VOL41EqVolFigure8
   archimedean reading of the single Habiro element
   `QCalculus.HabiroSeries.figureEight ∈ ℤ̂[q]` (= Σ_n (q;q)_n (q⁻¹;q⁻¹)_n),
   evaluated by the ring map `evalRoot` at `ζ_N = exp(2πi/N)`. Everything that
-  does not need the embedding into ℂ (truncation, bar invariance, the
+  does not need the embedding into ℂ (finite cyclotomic quotient reduction, bar invariance, the
   per-N polynomial of TarskiSignKashaev, the q = 1 + h expansion) is proved
   about the Habiro element. The only transcendental input here is
   `ζ^j + ζ^{-j} = 2 cos(2πj/N)` (`kashaev_factor_eq`), which gives the

@@ -3,8 +3,8 @@ import QOU.Transcendental.Nuclear.OhtsukiKappaVsCkSign.C2NeKappa1
 /-!
 # The Ohtsuki κ-tower cannot be the Q_β `c_k` ladder — the sign invariant
 
-The "prize" question of the S-channel saddle-point tranche: is the Q_β truncation
-ladder `c_k` the figure-eight (4₁) Chern–Simons perturbative (Ohtsuki) series
+The "prize" question of the S-channel saddle-point tranche: is the Q_β formal
+jet ladder `c_k` the figure-eight (4₁) Chern–Simons perturbative (Ohtsuki) series
 `κ_n`? The probe
 `computations/qbeta/qbeta_ohtsuki_kappa_vs_ck_direct_comparison.py` answers **no**,
 with four independent obstructions. This file formalizes the crispest of them —

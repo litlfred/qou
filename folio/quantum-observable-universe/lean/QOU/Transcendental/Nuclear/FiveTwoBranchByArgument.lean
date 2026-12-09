@@ -113,12 +113,10 @@ theorem branchInt_eq_zero_of_arg_structure {a₁ a₂ a₃ φ : ℝ} {k : ℤ}
 /-! ### Non-vacuity -/
 
 /-- **Non-vacuity.** The hypotheses of `branchInt_eq_zero_of_arg_structure` are
-satisfiable, with the measured arc values: taking `a₁ = 1.4`, `a₂ = a₃ = 0`
-and `φ = 1.4` gives a genuine instance, so the theorem is not about an empty set.
-
-The check with real content is Route 27, which measures the three structural
-facts along the arc and finds the margins `−1.4077` vs `−π/2` and `1.3099` vs
-`π/2`. -/
+satisfiable: taking `(a₁, a₂, a₃, φ) = (1, 0, 0, 1)` gives a concrete instance,
+so the theorem is not about an empty set. Along the deformed `5₂` saddle arc,
+the concrete argument bounds discharging `k = 0` across all four regimes are
+proved in `FiveTwoEnvelopeInstance`. -/
 theorem branchInt_hypotheses_satisfiable :
     ∃ (a₁ a₂ a₃ φ : ℝ) (_ : -(π / 2) < a₁) (_ : a₁ < π),
       a₁ + a₂ + a₃ = φ + 2 * π * (0 : ℤ) := by

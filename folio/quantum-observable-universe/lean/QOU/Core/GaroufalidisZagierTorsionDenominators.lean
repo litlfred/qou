@@ -44,7 +44,7 @@ carry opaque composite denominators `108, 27, 21870, 729, 688905, 295245, 265720
    - Passing from the logged saddle cumulants `z_k` to the unlogged formal exponential series
      `exp(∑_{k=1}^9 z_k (24 v)^k) = ∑_{k=0}^9 (A_k / B_k) · v^k / k!` via the exact Faà di Bruno /
      differential-equation cumulant recurrence `garoufalidisExpCoeff` (and cross-checked directly
-     against the truncated Taylor exponential `truncExpSeries4` through `k = 4`) produces in
+     against the degree-4 formal jet exponential `truncExpSeries4` in `ℚ[v]/(v⁵)` through `k = 4`) produces in
      lowest terms:
      * **OEIS `A301732` (`oeisA301732`):**
        `1, 11, 697, 724351, 278392949, 244284791741, 1140363907117019, 212114205337147471,
