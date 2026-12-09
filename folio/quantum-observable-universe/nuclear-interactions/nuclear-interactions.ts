@@ -346,6 +346,9 @@ export default chapter({
         "alpha-cluster-dumbbell-and-halo-geometry",
         "alpha-cluster-dumbbell-and-halo-geometry-proof",
         "alpha-cluster-dumbbell-and-halo-geometry-comparison",
+        "simplicial-jm4-topological-regime-boundary",
+        "simplicial-jm4-topological-regime-boundary-proof",
+        "simplicial-jm4-topological-regime-splice-comparison",
       ],
     }),
 
