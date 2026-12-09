@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T06:50:30Z
+updated_at: 2026-12-09T07:17:06Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -75,7 +75,7 @@ Owner-approved Next-Wave Accuracy packages (2026-12-08, `parent: qou-10v9`):
 Owner-approved Wave-3 Accuracy checklist (2026-12-09, `parent: qou-10v9`):
 - [ ] `qou-ac5a`: Wave-3 Accuracy 1 — Self-consistent `1,051`-emitter heavy $\alpha$-decay $Q_\alpha$ on `#13272` radial-star $B^\star(Z,N)$ & Fröman quadrupole-deformed prolate actinide WKB barrier thinning (${}^{222}\mathrm{Rn}, {}^{226}\mathrm{Ra}, {}^{238}\mathrm{U}$; `ACCURACY.md` Table 3.5a–b, assigned to `Slot 04` `ws17`);
 - [x] `qou-ac6s` (completed in `#13280` @ `349705d66fe9`): Wave-3 Accuracy 2 — Strand-framing Mayer–Jensen spin–orbit magic-shell closures (`0.58 MeV/step` kink), `A10` `StrongChargeSymmetric` mirror placement, and Yukawa surface-diffuseness `36`-mirror-pair Coulomb (`23.2% -> 1.78%` median; `ACCURACY.md` Priority #3 & Table 3.3a);
-- [ ] `qou-ac7c`: Wave-3 Accuracy 3 — Cabibbo $|V_{us}|$ (`-9.24%` / `-24.4σ`) $SU(3)_F$ Ademollo–Gatto flavor-breaking Cayley dressing & $\mu_p/\mu_n$ (`-2.26%`) vs. $g_A^{(0)}$ (`-0.67%`) two-body pion-exchange magnetic-current split (`ACCURACY.md` Priority #5 & Table 3.4a notes `[16]–[17]`, respecting `both_close_iff`);
+- [x] `qou-ac7c` (completed in `#13282` @ `7b98abec736f`): Wave-3 Accuracy 3 — Cabibbo $|V_{us}|$ (`-9.24%` / `-24.4σ`) $SU(3)_F$ Ademollo–Gatto flavor-breaking Cayley dressing & $\mu_p/\mu_n$ (`-2.26%`) vs. $g_A^{(0)}$ (`-0.67%`) two-body pion-exchange magnetic-current split (`ACCURACY.md` Priority #5 & Table 3.4a notes `[16]–[17]`, respecting `both_close_iff`);
 - [ ] `qou-ac8h`: Wave-3 Accuracy 4 — Composite nuclear $\beta$-decay half-lives $t_{1/2}$ (${}^3\mathrm{H}$ `-3.0%`, ${}^{137}\mathrm{Cs}$ `+9.5%`) with inner radiative box $\Delta_R^V$ & finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 `[Unclassified]` Table 3.4a $Q_{\beta^-}$ rows (`71.7%` median; `ACCURACY.md` §1c & Table 3.4a);
 - [ ] `qou-ac9f`: Wave-3 Accuracy 5 — Few-body light cluster binding ($A=2..12$: ${}^2\mathrm{H}, {}^3\mathrm{H}, {}^6\mathrm{Li}$ halo, ${}^{12}\mathrm{C}$ $3\alpha$) & touching-dumb-bell $2\alpha$ ${}^8\mathrm{Be} \to 2\alpha$ Gamow resonance width $\Gamma({}^8\mathrm{Be})$ (`-87.0%`; `ACCURACY.md` Priority #7, Table 3.2a & Table 3.7b);
 - [ ] `qou-ac0w`: Wave-3 Accuracy 6 — De-select scan-chosen kaon-to-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ (`[Selected] -> [Conditional]/[Derived]`) & zero-fit 1-loop electroweak RG running $\sin^2\theta_W(0) = 3/8 \to \sin^2\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c).
