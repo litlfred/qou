@@ -1576,6 +1576,7 @@
     "sigma_shell_from_beta_chain",
     "signed_crossing_feasibility_probe",
     "simplicial_hodge_binding_and_composite_qbeta_probe",
+    "simplicial_regime_topological_splice_probe",
     "single_level_binding_gg_probe",
     "sinh_bar_antisymmetric_partner",
     "six_fifths_categorical_proof_attempt",
