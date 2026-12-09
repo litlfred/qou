@@ -4,10 +4,10 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "64df63ef1b2a",
+          "md": "e061deb50559",
           "ts": "44871564b7fe",
-          "lean": "02efb5c691ad",
-          "lean_statement": "1f3832c659e6"
+          "lean": "c38781c53af8",
+          "lean_statement": "bc6a368c2900"
         },
         "result": "pass",
         "reviewer": {
@@ -15,28 +15,11 @@
           "id": "agent:sibling4-w8a4",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T21:53:22.592Z",
-        "reviewed_sha": "0d5ffa200783f14e49793d013abe40b6abcc2621",
-        "evidence": "Verified exact 1-to-1 correspondence between Items 1-2 of prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27 (and prf:qou-full-tower-uv-and-curved-incompleteness-of-sm27) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms)."
-      },
-      {
-        "field_hash": {
-          "md": "bb0c3851fdb0",
-          "ts": "44871564b7fe",
-          "lean": "02efb5c691ad",
-          "lean_statement": "1f3832c659e6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sibling4-w8a4",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-09T21:57:25.228Z",
-        "reviewed_sha": "0d5ffa200783f14e49793d013abe40b6abcc2621",
-        "evidence": "Verified exact 1-to-1 correspondence between Items 1-2 of prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27 (and prf:qou-full-tower-uv-and-curved-incompleteness-of-sm27) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms)."
+        "reviewed_at": "2026-12-09T22:19:15.771Z",
+        "reviewed_sha": "0246b2acfcef29dac86eeb45e130881153efa137",
+        "evidence": "Verified exact 1-to-1 correspondence between all eight active beyond-SM operator laws (Rows 28-35) and both algebraic exclusions (N_g >= 4 winding-9 fission and tree-level theta_QCD = 0) of prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27 and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (0 sorry, 0 axioms)."
       }
     ]
   },
-  "updated_at": "2026-12-09T21:57:25.228Z"
+  "updated_at": "2026-12-09T22:19:15.771Z"
 }

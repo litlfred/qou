@@ -4,10 +4,10 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "5d76066e1cf8",
+          "md": "21ec85fe27af",
           "ts": "8ac77bbdb904",
-          "lean": "8b39bea1a6f2",
-          "lean_statement": "c6ec50f76534"
+          "lean": "031e6fa7f2de",
+          "lean_statement": "bbd2937c4e6c"
         },
         "result": "pass",
         "reviewer": {
@@ -15,11 +15,11 @@
           "id": "agent:sibling4-w8a4",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T21:53:22.559Z",
-        "reviewed_sha": "0d5ffa200783f14e49793d013abe40b6abcc2621",
-        "evidence": "Verified exact 1-to-1 correspondence between Items 1-3 of prop:qou-flat-d4-operator-exhaustion (and prf:qou-flat-d4-operator-exhaustion) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison (0 sorry, 0 axioms, decidable kernel reduction)."
+        "reviewed_at": "2026-12-09T22:19:15.731Z",
+        "reviewed_sha": "0246b2acfcef29dac86eeb45e130881153efa137",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-3 of prop:qou-flat-d4-operator-exhaustion (16-state even exterior K^5 anomaly cancellation, 35-class active catalog with 27=27 flat d<=4 match, 2-operator incompleteness of 25-term SM, 8-operator Rows 28-35 complement, and d=5 Weinberg uniqueness) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison (0 sorry, 0 axioms, decidable kernel reduction)."
       }
     ]
   },
-  "updated_at": "2026-12-09T21:53:22.559Z"
+  "updated_at": "2026-12-09T22:19:15.731Z"
 }
