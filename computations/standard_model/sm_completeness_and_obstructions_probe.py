@@ -788,7 +788,7 @@ def _evaluate_all_non_sm_qou_operators_85dps(
             "multi_index": "K[3; A_3]",
             "class_name": "brunnianThreeBodyMilnorAndMiyazawaContact",
             "math_classification": "Arity-3 Mobius/Milnor mu_bar_123 K_4 cumulant & G-even 2pi projector",
-            "physics_classification": "q-tetrahedral star-mesh coupling (3-nucleon Borromean force & Miyazawa 2pi magnetic exchange)",
+            "physics_classification": "Quantum star-mesh coupling (3-nucleon Borromean force & Miyazawa 2pi magnetic exchange)",
             "lagrangian_form": "Irreducible 3-body Brunnian K_4 cumulant & 2-pion G-parity Miyazawa isovector MEC",
             "lean_theorem": "row32_brunnian_cumulant_and_miyazawa_isovector",
             "two_pion_G_parity": 1,
