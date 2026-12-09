@@ -2928,6 +2928,13 @@ const ORDER: Array<FileSlot | Reference> = [
   // Report numbers and venue lines are quoted from page 1 in each `note`.
 
   { id: "gasser-leutwyler-1985" },
+  // 2026-12-09: Dimension-5 Weinberg neutrino-operator RGE & Weinberg/Gasser-Leutwyler/Kaplan-Manohar/Dashen chiral quark-mass ratios (qou-w7a3).
+  { id: "babu-leung-pantaleone1993" },
+  { id: "antusch-drees-kersten-lindner-ratz2001" },
+  { id: "weinberg1977-quark-masses" },
+  { id: "gasser-leutwyler1982" },
+  { id: "kaplan-manohar1986" },
+  { id: "dashen1969" },
 
   { id: "prades-1993" },
 

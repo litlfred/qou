@@ -596,6 +596,7 @@ import QOU.StandardModel.LeptonNumberCarrierChirality
 import QOU.StandardModel.LeptonNumberBraidLevel
 import QOU.StandardModel.TwistChargeAnomalyReduction
 import QOU.StandardModel.TypeBMuonEquipartitionDischarge
+import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
 import QOU.StandardModel.ColourContentMesonProbe
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsS5EquivarianceTest
