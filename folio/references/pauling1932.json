@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pauling1932",
+  "type": "article-journal",
+  "title": "The Nature of the Chemical Bond. IV. The Energy of Single Bonds and the Relative Electronegativity of Atoms",
+  "author": [
+    {
+      "family": "Pauling",
+      "given": "Linus"
+    }
+  ],
+  "container-title": "Journal of the American Chemical Society",
+  "volume": "54",
+  "issue": "9",
+  "page": "3570-3582",
+  "issued": {
+    "date-parts": [
+      [
+        1932
+      ]
+    ]
+  },
+  "DOI": "10.1021/ja01348a011",
+  "URL": "https://doi.org/10.1021/ja01348a011",
+  "note": "CrossRef-verified DOI 10.1021/ja01348a011. Formulates the two-center geometric-mean covalent bond energy baseline across heteronuclear single bonds."
+}

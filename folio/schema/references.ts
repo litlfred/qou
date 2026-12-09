@@ -4057,6 +4057,11 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-08: Sirlin outer & current-algebra inner electroweak radiative corrections to beta decay (qou-ac1r).
   { id: "sirlin1967" },
   { id: "sirlin1978" },
+  // 2026-12-08: Kutzelnigg-Pauling main-group hybridization switch & Goncharov weight-3 Bloch B_3 trilogarithm jet (qou-ac4d).
+  { id: "kutzelnigg1984" },
+  { id: "pauling1931" },
+  { id: "pauling1932" },
+  { id: "goncharov1995" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
