@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/7558df31cd8c98a95b1537e493e7e8907d9adacf}{\texttt{7558df31c}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/0d70ca3aa651d3c648b0412b58e7b1037a534d4d}{\texttt{0d70ca3aa}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/7558df31cd8c98a95b1537e493e7e8907d9adacf}{\texttt{7558df31c}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/0d70ca3aa651d3c648b0412b58e7b1037a534d4d}{\texttt{0d70ca3aa}})}
 \end{center}
 
 \vspace{0.8em}
@@ -73933,7 +73933,77 @@ On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial c
 whose self-consistent isobaric difference $Q_{\beta^-}(Z, N_n) =\allowbreak{} Q_{\beta^-}(n) +\allowbreak{} B^{\star}(Z +\allowbreak{} 1, N_n -\allowbreak{} 1) -\allowbreak{} B^{\star}(Z, N_n)$ governs composite $\beta^-$ decay without single-site placement step discontinuities or fitted parameters.
 \end{conjecture}
 
-\phantomsection\label{rem:equatorial-polar-kinetic-and-simplicial-hodge-benchmark}\begin{proposition}[{On a fusion graph the shunt to ground is forced: $m^2 = d_X - \deg$}]
+\phantomsection\label{rem:equatorial-polar-kinetic-and-simplicial-hodge-benchmark}\begin{theorem}[{Closed-dihedral spin-$\tfrac{1}{2}$ half-twist skein framing, five-class honeycomb boundary excess, and three-scale pion-sphere Pauli-ladder unification}]
+  \label{thm:half-twist-dihedral-framing-and-pion-sphere-ladder}
+  \blockannot[compiled]{thm:half-twist-dihedral-framing-and-pion-sphere-ladder}{QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.halfTwist_dihedral_framing_and_pionSphere_ladder_package}{quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder.md}
+  \uses{thm:equatorial-polar-kinetic-and-simplicial-hodge, prop:level-3a-two-row-isobaric-parabola, conj:pauli-ladder-fermi-spacing, conj:one-nuclear-density}
+Let $R$ be a commutative ring equipped with a spin-$\tfrac{1}{2}$ ribbon half-twist datum $(q, q^{-1}, q_{\mathrm{half}}, q_{\mathrm{half}}^{-1}, [2]_q, z, \bar z)$ [@jones1987; @turaev-viro1992] satisfying $q_{\mathrm{half}}^2 = q$, $q_{\mathrm{half}}^{-2} = q^{-1}$, $q_{\mathrm{half}} q_{\mathrm{half}}^{-1} =\allowbreak{} 1$, $[2]_q = q + q^{-1}$, $[2]_q z = q^2$, and $[2]_q \bar z = q^{-2}$, and define for each edge-link cell count $k \in \mathbb{N}$ the half-twist edge share $s_k = z\,(q_{\mathrm{half}}^{-1})^k$. Let $S$ be a characteristic-zero integral domain.
+
+\begin{enumerate}
+  \item (Polynomial-denominator half-twist skein framing and closed-link mirror square.) \emph{For every $k \in \{0, 1, 2, 3, 4\}$,}
+\[
+  [2]_q\,s_k = q_{\mathrm{half}}^{4 - k},
+\]
+\emph{and for every $k \in \{0, 1, 2, 3, 4, 5, 6\}$,}
+\[
+  (q^2 + 1)\,s_k = q_{\mathrm{half}}^{6 - k},
+\]
+\emph{lying in $R$ with polynomial denominator $q^2 + 1$ and no fractional power of $q^2 + 1$. At the closed four-cell dihedral link $k = 4$ of the $\Lambda_{\mathrm{FCC}}$ tetrahedral-octahedral honeycomb ($t_e = 2$ tetrahedra and $o_e = 2$ octahedra around an interior edge), $[2]_q\,s_4 = 1$ and $([2]_q\,s_4)^2 =\allowbreak{} ([2]_q\,z)([2]_q\,\bar z)$; whenever $q_{\mathrm{half}} = 1$, $2 s_k = 1$ for every $k \in \mathbb{N}$.}
+  \item (Five-class dihedral boundary excess across $k = t_e + o_e \in \{0, 1, 2, 3, 4\}$.) \emph{For any edge-weight decomposition $(W_0, W_1, W_2, W_3, W_4) \in R^5$ graded by the total number $k = t_e + o_e \le 4$ of completed tetrahedral and octahedral $3$-cells in the edge link $\operatorname{Lk}(e)$,}
+\[
+  [2]_q\,\sum_{k=0}^{4} s_k W_k - \sum_{k=0}^{4} W_k
+  = (q_{\mathrm{half}}^4 - 1) W_0
+    + (q_{\mathrm{half}}^3 - 1) W_1
+    + (q_{\mathrm{half}}^2 - 1) W_2
+    + (q_{\mathrm{half}} - 1) W_3,
+\]
+\emph{so completed four-cell interior edges ($W_4$) carry zero framing excess above $[2]_q^{-1}$.}
+  \item (Three-scale pion-sphere and $\Lambda_{\mathrm{FCC}}$ Fermi kinetic unification.) \emph{For any nonzero $m_N, m_\pi, \pi_{\mathrm{sq}}, c_{\mathrm{K1}} \in S$ and $\pi_{\mathrm{val}}, s_2, u_s, \varepsilon_{\mathrm{K2}}, a_{\mathrm{K2}}, a_{\mathrm{K1}}, a_{\mathrm{fcc}} \in S$ satisfying $\pi_{\mathrm{val}}^2 =\allowbreak{} \pi_{\mathrm{sq}}$, $s_2^2 = 2$, the pion-Compton sphere Fermi relations $8 u_s^3 = 9 \pi_{\mathrm{val}}$, $2 m_N \varepsilon_{\mathrm{K2}} =\allowbreak{} (u_s m_\pi)^2$, and $3 a_{\mathrm{K2}} =\allowbreak{} \varepsilon_{\mathrm{K2}}$ [@danielewicz-lee2009], the $\tfrac{3}{2}\bar\lambda_\pi$-spaced $\Lambda_{\mathrm{FCC}}$ Wigner--Seitz conversion $32 \pi_{\mathrm{val}} s_2 c_{\mathrm{K1}}^3 =\allowbreak{} 81$ with $a_{\mathrm{K1}} c_{\mathrm{K1}}^2 =\allowbreak{} a_{\mathrm{K2}}$, and the \hyperref[prop:level-3a-two-row-isobaric-parabola]{$\bar\lambda_\pi$-grid $\Lambda_{\mathrm{FCC}}$ Weyl cube identity} $384(a_{\mathrm{fcc}} m_N)^3 =\allowbreak{} \pi_{\mathrm{sq}}^2 m_\pi^6$,}
+\[
+  512(a_{\mathrm{K2}} m_N)^3 = 3 \pi_{\mathrm{sq}} m_\pi^6, \qquad
+  2048 \pi_{\mathrm{sq}} c_{\mathrm{K1}}^6 = 6561, \qquad
+  2048 \pi_{\mathrm{sq}} a_{\mathrm{K2}}^3 = 6561 a_{\mathrm{K1}}^3,
+\]
+\[
+  6561(a_{\mathrm{K1}} m_N)^3 = 12 \pi_{\mathrm{sq}}^2 m_\pi^6, \qquad
+  (9 a_{\mathrm{K1}})^3 = (8 a_{\mathrm{fcc}})^3, \qquad
+  9 a_{\mathrm{fcc}}^3 = 4 \pi_{\mathrm{sq}} a_{\mathrm{K2}}^3.
+\]
+  \item (Two-species Pauli-ladder parity steps and isobaric octahedral cancellation.) \emph{For the two-species Kramers-pair ladder $E_d(2m) = d\,m(m - 1)$, $E_d(2m + 1) = d\,m^2$ [@wigner1937] over $R$ with symmetric reference $R_8(A) = d\,A(A - 4)$, every $a, b \in \mathbb{N}$ satisfies}
+\[
+  8\bigl(E_d(2a) + E_d(2b)\bigr) - R_8(2a + 2b) = d(2a - 2b)^2,
+\]
+\[
+  8\bigl(E_d(2a + 1) + E_d(2b)\bigr) - R_8(2a + 2b + 1) = d(2a + 1 - 2b)^2 + 2d,
+\]
+\[
+  8\bigl(E_d(2a + 1) + E_d(2b + 1)\bigr) - R_8(2a + 2b + 2) = d(2a - 2b)^2 + 4d.
+\]
+\emph{Whenever $2 \in S^\times$ and $(3 a_{\mathrm{K2}}, d_A, \Delta_{\mathrm{asym}})$ satisfies \hyperref[conj:pauli-ladder-fermi-spacing]{the Pauli-ladder Fermi-spacing law} over $S$, every even-even mass number $A = 2a + 2b > 0$ obeys $A\,d_A = 8 a_{\mathrm{K2}}$ and $\Delta_{\mathrm{asym}}(2a, 2b)\,A =\allowbreak{} a_{\mathrm{K2}}(2a -\allowbreak{} 2b)^2$ \hyperref[conj:one-nuclear-density]{matching one nuclear density}. Moreover, for any base binding functional $B_0 : \mathbb{N} \times \mathbb{N} \to\allowbreak{} R$ and any $A$-only octahedral cell energy $E_{\mathrm{oct}}(Z + N_n)$, setting $B(Z, N_n) =\allowbreak{} B_0(Z, N_n) +\allowbreak{} E_{\mathrm{oct}}(Z +\allowbreak{} N_n)$ leaves every self-consistent isobaric $\beta^-$ difference invariant: $Q_n +\allowbreak{} B(Z +\allowbreak{} 1, N_n) -\allowbreak{} B(Z, N_n +\allowbreak{} 1) =\allowbreak{} Q_n +\allowbreak{} B_0(Z +\allowbreak{} 1, N_n) -\allowbreak{} B_0(Z, N_n +\allowbreak{} 1)$.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Half-twist ribbon exponent cancellation, five-class boundary telescoping, three-scale Fermi cube elimination, and Kramers parity polynomial expansion}]
+  \label{prf:half-twist-dihedral-framing-and-pion-sphere-ladder}
+  \blockannot[compiled]{prf:half-twist-dihedral-framing-and-pion-sphere-ladder}{QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.halfTwist_dihedral_framing_and_pionSphere_ladder_package}{quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder-proof.md}
+  \uses{thm:half-twist-dihedral-framing-and-pion-sphere-ladder, conj:pauli-ladder-fermi-spacing}
+For Item 1, substituting $q = q_{\mathrm{half}}^2$ into $[2]_q z = q^2$ gives $[2]_q z = q_{\mathrm{half}}^4$. For $0 \le k \le 4$, writing $4 = (4 - k) + k$ splits $q_{\mathrm{half}}^4 =\allowbreak{} q_{\mathrm{half}}^{4 - k} q_{\mathrm{half}}^k$, so $[2]_q s_k =\allowbreak{} ([2]_q z)(q_{\mathrm{half}}^{-1})^k =\allowbreak{} q_{\mathrm{half}}^{4 - k}(q_{\mathrm{half}} q_{\mathrm{half}}^{-1})^k =\allowbreak{} q_{\mathrm{half}}^{4 - k}$. Multiplying $q[2]_q =\allowbreak{} q(q +\allowbreak{} q^{-1}) =\allowbreak{} q^2 +\allowbreak{} q q^{-1} =\allowbreak{} q^2 +\allowbreak{} 1$ by $z$ yields $(q^2 +\allowbreak{} 1)z =\allowbreak{} q([2]_q z) =\allowbreak{} q_{\mathrm{half}}^2 q_{\mathrm{half}}^4 =\allowbreak{} q_{\mathrm{half}}^6$, whence for $0 \le k \le 6$ splitting $6 = (6 - k) + k$ gives $(q^2 +\allowbreak{} 1)s_k =\allowbreak{} q_{\mathrm{half}}^{6 - k}(q_{\mathrm{half}} q_{\mathrm{half}}^{-1})^k =\allowbreak{} q_{\mathrm{half}}^{6 - k}$. At $k = 4$, $[2]_q s_4 = q_{\mathrm{half}}^0 = 1$, while $([2]_q z)([2]_q \bar z) =\allowbreak{} q^2 q^{-2} =\allowbreak{} (q q^{-1})^2 =\allowbreak{} 1 =\allowbreak{} ([2]_q s_4)^2$. When $q_{\mathrm{half}} = 1$, $q_{\mathrm{half}}^{-1} =\allowbreak{} 1 \cdot q_{\mathrm{half}}^{-1} =\allowbreak{} q_{\mathrm{half}} q_{\mathrm{half}}^{-1} =\allowbreak{} 1$, $q = 1$, $q^{-1} = 1$, $[2]_q = 2$, and $2 z = [2]_q z = 1$, so $2 s_k = (2 z)\cdot 1^k = 1$ for all $k \in \mathbb{N}$.
+
+For Item 2, distributing $[2]_q$ across $\sum_{k=0}^{4} s_k W_k$ and substituting $[2]_q s_k =\allowbreak{} q_{\mathrm{half}}^{4 - k}$ for $k = 0, 1, 2, 3, 4$ yields $q_{\mathrm{half}}^4 W_0 +\allowbreak{} q_{\mathrm{half}}^3 W_1 +\allowbreak{} q_{\mathrm{half}}^2 W_2 +\allowbreak{} q_{\mathrm{half}} W_3 +\allowbreak{} 1 \cdot W_4$; subtracting $W_0 + W_1 + W_2 + W_3 + W_4$ cancels $W_4$ identically and leaves $\sum_{k=0}^{3} (q_{\mathrm{half}}^{4 - k} -\allowbreak{} 1) W_k$.
+
+For Item 3, combining $6 a_{\mathrm{K2}} m_N =\allowbreak{} 2 m_N(3 a_{\mathrm{K2}}) =\allowbreak{} 2 m_N \varepsilon_{\mathrm{K2}} =\allowbreak{} u_s^2 m_\pi^2$ with $8 u_s^3 = 9\pi_{\mathrm{val}}$ and $\pi_{\mathrm{val}}^2 =\allowbreak{} \pi_{\mathrm{sq}}$ gives $27\bigl(512(a_{\mathrm{K2}} m_N)^3 -\allowbreak{} 3\pi_{\mathrm{sq}} m_\pi^6\bigr) =\allowbreak{} 64(6 a_{\mathrm{K2}} m_N)^3 -\allowbreak{} 81\pi_{\mathrm{sq}} m_\pi^6 =\allowbreak{} (8 u_s^3)^2 m_\pi^6 -\allowbreak{} 81\pi_{\mathrm{sq}} m_\pi^6 =\allowbreak{} 81(\pi_{\mathrm{val}}^2 -\allowbreak{} \pi_{\mathrm{sq}}) m_\pi^6 =\allowbreak{} 0$, and cancelling $27 \neq 0$ in the characteristic-zero domain $S$ proves $512(a_{\mathrm{K2}} m_N)^3 =\allowbreak{} 3\pi_{\mathrm{sq}} m_\pi^6$. Squaring $32 \pi_{\mathrm{val}} s_2 c_{\mathrm{K1}}^3 =\allowbreak{} 81$ with $\pi_{\mathrm{val}}^2 =\allowbreak{} \pi_{\mathrm{sq}}$ and $s_2^2 = 2$ gives $2048 \pi_{\mathrm{sq}} c_{\mathrm{K1}}^6 =\allowbreak{} 6561$, and substituting $a_{\mathrm{K2}} =\allowbreak{} a_{\mathrm{K1}} c_{\mathrm{K1}}^2$ yields $2048 \pi_{\mathrm{sq}} a_{\mathrm{K2}}^3 =\allowbreak{} (2048 \pi_{\mathrm{sq}} c_{\mathrm{K1}}^6) a_{\mathrm{K1}}^3 =\allowbreak{} 6561 a_{\mathrm{K1}}^3$. Multiplying $6561(a_{\mathrm{K1}} m_N)^3 -\allowbreak{} 12 \pi_{\mathrm{sq}}^2 m_\pi^6$ by $c_{\mathrm{K1}}^6 \neq 0$ rewrites $6561(a_{\mathrm{K1}} c_{\mathrm{K1}}^2 m_N)^3 =\allowbreak{} 6561(a_{\mathrm{K2}} m_N)^3$ and $12 \pi_{\mathrm{sq}}^2 m_\pi^6 c_{\mathrm{K1}}^6 =\allowbreak{} 4 \pi_{\mathrm{sq}}(512(a_{\mathrm{K2}} m_N)^3) c_{\mathrm{K1}}^6 =\allowbreak{} (2048 \pi_{\mathrm{sq}} c_{\mathrm{K1}}^6)(a_{\mathrm{K2}} m_N)^3 =\allowbreak{} 6561(a_{\mathrm{K2}} m_N)^3$, proving $6561(a_{\mathrm{K1}} m_N)^3 =\allowbreak{} 12 \pi_{\mathrm{sq}}^2 m_\pi^6$. From this and $384(a_{\mathrm{fcc}} m_N)^3 =\allowbreak{} \pi_{\mathrm{sq}}^2 m_\pi^6$, $(9 m_N^3)\bigl((9 a_{\mathrm{K1}})^3 -\allowbreak{} (8 a_{\mathrm{fcc}})^3\bigr) =\allowbreak{} 6561(a_{\mathrm{K1}} m_N)^3 -\allowbreak{} 12\cdot 384(a_{\mathrm{fcc}} m_N)^3 =\allowbreak{} 0$ and $(128 m_N^3 m_\pi^6 \pi_{\mathrm{sq}})(9 a_{\mathrm{fcc}}^3 -\allowbreak{} 4 \pi_{\mathrm{sq}} a_{\mathrm{K2}}^3) =\allowbreak{} 3\cdot 384(a_{\mathrm{fcc}} m_N)^3 m_\pi^6 \pi_{\mathrm{sq}} -\allowbreak{} \pi_{\mathrm{sq}}^2 \cdot 512(a_{\mathrm{K2}} m_N)^3 m_\pi^6 =\allowbreak{} 0$; cancelling the nonzero factors $9 m_N^3$ and $128 m_N^3 m_\pi^6 \pi_{\mathrm{sq}}$ yields $(9 a_{\mathrm{K1}})^3 =\allowbreak{} (8 a_{\mathrm{fcc}})^3$ and $9 a_{\mathrm{fcc}}^3 =\allowbreak{} 4 \pi_{\mathrm{sq}} a_{\mathrm{K2}}^3$.
+
+For Item 4, substituting $E_d(2a) = d a(a - 1)$ and $E_d(2b) = d b(b - 1)$ gives $8\bigl(d a(a -\allowbreak{} 1) +\allowbreak{} d b(b -\allowbreak{} 1)\bigr) -\allowbreak{} d(2a +\allowbreak{} 2b)(2a +\allowbreak{} 2b -\allowbreak{} 4) =\allowbreak{} d\bigl(8a^2 -\allowbreak{} 8a +\allowbreak{} 8b^2 -\allowbreak{} 8b -\allowbreak{} 4(a +\allowbreak{} b)^2 +\allowbreak{} 8(a +\allowbreak{} b)\bigr) =\allowbreak{} d(4a^2 -\allowbreak{} 8ab +\allowbreak{} 4b^2) =\allowbreak{} d(2a -\allowbreak{} 2b)^2$; substituting $E_d(2a + 1) = d a^2$ and $E_d(2b) = d b(b - 1)$ gives $8(d a^2 +\allowbreak{} d b^2 -\allowbreak{} d b) -\allowbreak{} d(2a +\allowbreak{} 2b +\allowbreak{} 1)(2a +\allowbreak{} 2b -\allowbreak{} 3) =\allowbreak{} d\bigl((2a +\allowbreak{} 1 -\allowbreak{} 2b)^2 +\allowbreak{} 2\bigr)$; and substituting $E_d(2a + 1) = d a^2$ and $E_d(2b + 1) = d b^2$ gives $8 d(a^2 +\allowbreak{} b^2) -\allowbreak{} d(2a +\allowbreak{} 2b +\allowbreak{} 2)(2a +\allowbreak{} 2b -\allowbreak{} 2) =\allowbreak{} d\bigl((2a -\allowbreak{} 2b)^2 +\allowbreak{} 4\bigr)$. Under the Fermi-spacing law at $\varepsilon_F = 3 a_{\mathrm{K2}}$, $3 A d_A =\allowbreak{} 8(3 a_{\mathrm{K2}}) =\allowbreak{} 24 a_{\mathrm{K2}}$ and $3 \Delta_{\mathrm{asym}}(2a, 2b) A =\allowbreak{} (3 a_{\mathrm{K2}})(2a -\allowbreak{} 2b)^2$, and cancelling $3 \neq 0$ in $S$ leaves $A d_A = 8 a_{\mathrm{K2}}$ and $\Delta_{\mathrm{asym}}(2a, 2b) A =\allowbreak{} a_{\mathrm{K2}}(2a -\allowbreak{} 2b)^2$. Finally, $(Z + 1) + N_n = Z + (N_n + 1)$ implies $E_{\mathrm{oct}}((Z +\allowbreak{} 1) +\allowbreak{} N_n) -\allowbreak{} E_{\mathrm{oct}}(Z +\allowbreak{} (N_n +\allowbreak{} 1)) =\allowbreak{} 0$, so $E_{\mathrm{oct}}$ cancels identically in $Q_n + B(Z + 1, N_n) - B(Z, N_n + 1)$.
+\end{proof}
+
+\begin{conjecture}[{Closed-dihedral spin-$\tfrac{1}{2}$ half-twist edge-share framing and pion-Compton sphere Pauli-ladder Fermi unification on the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex}]
+  \label{conj:tfcg-half-twist-k2-pion-sphere-unification}
+  \blockannot[spec]{conj:tfcg-half-twist-k2-pion-sphere-unification}{QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.HalfTwistDihedralPionSphereUnificationClass}{quantum-observable-universe/fluid-dynamics/tfcg-half-twist-k2-pion-sphere-unification.md}
+  \uses{thm:half-twist-dihedral-framing-and-pion-sphere-ladder, conj:star-homogenized-one-cell-kinetic-binding, conj:pauli-ladder-fermi-spacing, conj:one-nuclear-density, conj:t1-interface-pairing, conj:three-strand-port-cap, conj:linear-spectral-measure}
+On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial complex $K_{3\mathrm{D}}(A)$ of mass number $A = Z + N_n$ [@wigner1937], every $1$-edge $e$ has an alternating four-cell dihedral link $\operatorname{Lk}(e)$ containing $t_e \in \{0, 1, 2\}$ completed regular tetrahedra and $o_e \in \{0, 1, 2\}$ completed regular octahedra ($k(e) =\allowbreak{} t_e +\allowbreak{} o_e \in \{0, 1, 2, 3, 4\}$). Assigning each completed $3$-cell in $\operatorname{Lk}(e)$ one spin-$\tfrac{1}{2}$ ribbon half-twist $q_0^{-1/2}$ [@jones1987; @turaev-viro1992] fixes the parameter-free edge share $s_{k(e)} =\allowbreak{} q_0^{2 - k(e)/2} / [2]_{q_0}$ of \hyperref[thm:half-twist-dihedral-framing-and-pion-sphere-ladder]{the closed-dihedral half-twist framing theorem}, interpolating in $\mathbb{Q}(q_0^{1/2})$ from the isolated-edge Markov weight $s_0 = q_0^3 / (q_0^2 + 1)$ to the closed four-cell honeycomb weight $s_4 = 1 / [2]_{q_0}$. Unifying \hyperref[conj:pauli-ladder-fermi-spacing]{the Pauli-ladder Fermi-spacing law} with \hyperref[conj:one-nuclear-density]{one nuclear density} at the pion-Compton sphere radius $r_0 =\allowbreak{} \bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$ [@danielewicz-lee2009] sets the Fermi energy $\varepsilon_F^{\mathrm{K2}} =\allowbreak{} 3 a_{\mathrm{kin}}^{\mathrm{K2}}$ and spacing $d_A =\allowbreak{} 8 a_{\mathrm{kin}}^{\mathrm{K2}} / A$ with $a_{\mathrm{kin}}^{\mathrm{K2}} =\allowbreak{} \tfrac{1}{6}(9\pi/8)^{2/3} m_{\pi^\pm}^2 / m_N$, and combining \hyperref[conj:star-homogenized-one-cell-kinetic-binding]{radial-star valence homogenization} of the $s_{k(e)}$-weighted \hyperref[conj:three-strand-port-cap]{three-strand port-capped} complex under \hyperref[conj:linear-spectral-measure]{the linear spectral measure} (with optional complete-octahedron cell weight $b_{\mathrm{pair}}\rho(q_0)^4$) with the two-species Pauli ladder, \hyperref[conj:t1-interface-pairing]{isospin-triplet interface pairing} (or tetrahedral Kramers pairing), and electrostatic Coulomb repulsion defines a single parameter-free nuclear binding and composite $\beta^-$ decay functional.
+\end{conjecture}
+
+\phantomsection\label{rem:half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark}\begin{proposition}[{On a fusion graph the shunt to ground is forced: $m^2 = d_X - \deg$}]
   \label{prop:aether-shunt-forced}
   \blockannot[compiled]{prop:aether-shunt-forced}{QOU.FluidDynamics.AetherNetworkShunt.shunt_unique}{quantum-observable-universe/fluid-dynamics/aether-shunt-forced.md}
   \uses{prop:discrete-quantum-pressure, prop:colour-ladder-massive-kenyon-chain}
