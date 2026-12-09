@@ -564,9 +564,6 @@
    "field-class": 11,
    "field-tactic": 1
   },
-  "BraidKnotOctonion/QSchurUpperBound.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/QuantumGLCartanProj.lean": {
    "field-class": 2
   },
@@ -2085,9 +2082,6 @@
   "QOU/BraidsAndKnots/QuantumTorusAJ.lean": {
    "field-class": 1
   },
-  "QOU/BraidsAndKnots/QuarkStrandConsequences.lean": {
-   "field-class": 2
-  },
   "QOU/BraidsAndKnots/RationalAssociator/Descent.lean": {
    "field-class": 1
   },
@@ -2543,10 +2537,6 @@
   "QOU/Core/observation_energy.lean": {
    "field-tactic": 1
   },
-  "QOU/EightfoldWay/BaryonOctetDiquarkGmoDerivation.lean": {
-   "field-class": 12,
-   "field-tactic": 13
-  },
   "QOU/EightfoldWay/FlavorMassSplittingBound.lean": {
    "field-class": 1,
    "field-tactic": 4
@@ -2557,10 +2547,6 @@
   },
   "QOU/EightfoldWay/GellMannOkuboSecondOrder.lean": {
    "field-class": 5
-  },
-  "QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean": {
-   "field-class": 13,
-   "field-tactic": 25
   },
   "QOU/EightfoldWay/MesonLabelEmbeddings.lean": {
    "field-class": 1
@@ -2589,10 +2575,6 @@
    "field-class": 2,
    "field-tactic": 1
   },
-  "QOU/EightfoldWay/USpinColemanGlashowLambdaSigma.lean": {
-   "field-class": 4,
-   "field-tactic": 13
-  },
   "QOU/FluidDynamics/DECNavierStokes.lean": {
    "field-class": 8,
    "field-tactic": 3
@@ -2601,9 +2583,6 @@
    "field-class": 20
   },
   "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
-   "field-class": 1
-  },
-  "QOU/FluidDynamics/ViscosityRegularityRoutes.lean": {
    "field-class": 1
   },
   "QOU/FluidDynamics/low_mode_block_global.lean": {
@@ -3551,12 +3530,6 @@
    "field-class": 4,
    "field-tactic": 1
   },
-  "QOU/Nuclear/BarOddAntisymOffDiagonal.lean": {
-   "field-class": 1
-  },
-  "QOU/Nuclear/BarOddLadderEdgeSuppression.lean": {
-   "field-class": 1
-  },
   "QOU/Nuclear/BetaRoutesTwoTerm.lean": {
    "field-class": 1,
    "field-tactic": 14
@@ -3568,9 +3541,6 @@
   "QOU/Nuclear/BirkhoffAmplitudeWellPosed.lean": {
    "field-class": 8,
    "field-tactic": 1
-  },
-  "QOU/Nuclear/BirkhoffBarOddPythagorasBridge.lean": {
-   "field-class": 1
   },
   "QOU/Nuclear/BlochFiveTerm.lean": {
    "field-class": 3,
@@ -3661,9 +3631,6 @@
   "QOU/Nuclear/DFrameRungOnePhase.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/Nuclear/DLadderAccelerationComposition.lean": {
-   "field-class": 1
   },
   "QOU/Nuclear/DTIndexAmplitudeE.lean": {
    "field-class": 5
@@ -3759,10 +3726,6 @@
    "field-class": 4,
    "field-tactic": 4
   },
-  "QOU/Nuclear/FlavourSplitWordShare.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "QOU/Nuclear/FlavourWeightSplit.lean": {
    "field-class": 1,
    "field-tactic": 10
@@ -3797,9 +3760,6 @@
   },
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
    "field-class": 1
-  },
-  "QOU/Nuclear/HeckeSeriesCollapse.lean": {
-   "field-tactic": 1
   },
   "QOU/Nuclear/HolonomySpectrumSignObstruction.lean": {
    "field-class": 1,
@@ -3839,9 +3799,6 @@
   "QOU/Nuclear/LadderRungAmplification.lean": {
    "field-class": 1,
    "field-tactic": 2
-  },
-  "QOU/Nuclear/LeptonStrandNormalisation.lean": {
-   "field-class": 1
   },
   "QOU/Nuclear/LeptonTwoTermStokesCovariance.lean": {
    "field-class": 1,
@@ -3955,7 +3912,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/PhotonVertexEigenphase.lean": {
-   "field-class": 6
+   "field-class": 5
   },
   "QOU/Nuclear/QBesselBarCovariance.lean": {
    "field-class": 1,
@@ -3969,15 +3926,9 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/Nuclear/QCasoratianBarParity.lean": {
-   "field-class": 1
-  },
   "QOU/Nuclear/QDimNormalisation.lean": {
    "field-class": 3,
    "field-tactic": 2
-  },
-  "QOU/Nuclear/QLommelOrderRecurrence.lean": {
-   "field-class": 1
   },
   "QOU/Nuclear/QPochhammerPoles.lean": {
    "field-class": 6
@@ -3986,16 +3937,9 @@
    "field-class": 1,
    "field-tactic": 7
   },
-  "QOU/Nuclear/QuantumTwoIdentity.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/QuarkWeightTrace.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/Nuclear/RadicalPairingIsSignRep.lean": {
-   "field-class": 1
   },
   "QOU/Nuclear/RationalCoeffRecurrence.lean": {
    "field-class": 3,
@@ -4014,9 +3958,6 @@
   },
   "QOU/Nuclear/SeparableInterfaceHypothesesHaveContentReal.lean": {
    "field-tactic": 1
-  },
-  "QOU/Nuclear/SilverAnchorGrounding.lean": {
-   "field-class": 1
   },
   "QOU/Nuclear/SilverRatioCounitExclusion.lean": {
    "field-class": 1,
@@ -4079,10 +4020,6 @@
   "QOU/Nuclear/TwoRowNormalisation.lean": {
    "field-class": 1
   },
-  "QOU/Nuclear/UniversalScaleMinimax.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
   "QOU/Nuclear/WeakVertexTwoTerm.lean": {
    "field-class": 1,
    "field-tactic": 11
@@ -4098,9 +4035,6 @@
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/Nuclear/WritheNormalisation.lean": {
-   "field-class": 1
   },
   "QOU/Observations/BarParityRankOne.lean": {
    "field-class": 1
@@ -4177,9 +4111,6 @@
    "field-class": 7,
    "field-tactic": 1
   },
-  "QOU/StandardModel/BringZeroModeClassicalCriterion.lean": {
-   "field-class": 1
-  },
   "QOU/StandardModel/ChargeConjugationTrace.lean": {
    "field-class": 2,
    "field-tactic": 1
@@ -4217,9 +4148,6 @@
   "QOU/StandardModel/FeynmanPathIntegrals.lean": {
    "field-tactic": 1
   },
-  "QOU/StandardModel/GaugeHeckeCanonicalFaithfulness.lean": {
-   "field-class": 1
-  },
   "QOU/StandardModel/HopfFramingAndHirzebruchDefect.lean": {
    "field-class": 1
   },
@@ -4249,9 +4177,6 @@
   "QOU/StandardModel/PhotonAudibility.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/StandardModel/PhotonBlockCharacters.lean": {
-   "field-class": 1
   },
   "QOU/StandardModel/PhotonElectronTrace.lean": {
    "field-class": 1,
@@ -4292,13 +4217,6 @@
    "field-class": 1,
    "field-tactic": 8
   },
-  "QOU/StandardModel/TLRegime.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "QOU/StandardModel/TauExponentSum.lean": {
-   "field-class": 1
-  },
   "QOU/StandardModel/ThetaQcdFramingCp.lean": {
    "field-class": 1
   },
@@ -4308,10 +4226,6 @@
   "QOU/StandardModel/TorusLinkElectroweakSchurRatio.lean": {
    "field-class": 1,
    "field-tactic": 22
-  },
-  "QOU/StandardModel/YoungTraceNoSuperDimension.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "ToricConicOpt/ConfinementLayerTower.lean": {
    "field-class": 3,
