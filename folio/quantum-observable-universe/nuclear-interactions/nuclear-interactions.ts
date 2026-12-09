@@ -157,6 +157,9 @@ export default chapter({
         "kirchhoff-tellegen-port-reduction-hypothesis",
         "kirchhoff-tellegen-ckm-light-binding",
         "kirchhoff-tellegen-ckm-light-binding-proof",
+        "deuteron-and-hall-post-three-body",
+        "deuteron-and-hall-post-three-body-proof",
+        "few-body-tensor-hall-post-comparison",
       ],
     }),
 
