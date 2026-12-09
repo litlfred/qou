@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5cfe27e53e6a",
+          "ts": "ca3ce45cccd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stability-mass-theory-tranche1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T17:41:58.672Z",
+        "reviewed_sha": "33db3176054ede02ae7273bd327608b3abf1236b",
+        "notes": "Verified clause-by-clause equivalence between thm:gabriels-horn-differential-redshift (+ prf:gabriels-horn-differential-redshift-proof) and QOU.Observations.GabrielsHornDifferentialRedshift: Clause 1 <-> hypAdd_comm, hypAdd_assoc, hypAdd_zero_right, q_spiral_cayley_product, hypAdd_subluminal_saturation; Clause 2 <-> eulerLog_skein_duality, ribbon_twist_spin_orbit_elasticity, hecke_lever_arm_gt_nine_iff, hecke_lever_arm_gt_nine; Clause 3 <-> conformal_lapse_cancels_on_ratios_not_q, conformal_lapse_differential_wronskian_pos; Clause 4 <-> gabriels_horn_finite_volume_unbounded_depth, three_phase_balmer_flux_conservation, gabriels_horn_differential_redshift_package (0 sorry, 0 axiom)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T17:41:58.672Z"
+}
