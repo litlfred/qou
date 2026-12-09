@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/1f3ecd7ee32fe748a685c5e5818c899498a91cee}{\texttt{1f3ecd7ee}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/d8f6fb01fe2b9060c4bc13db6c2f0b8f2dd9d6a8}{\texttt{d8f6fb01f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/1f3ecd7ee32fe748a685c5e5818c899498a91cee}{\texttt{1f3ecd7ee}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/d8f6fb01fe2b9060c4bc13db6c2f0b8f2dd9d6a8}{\texttt{d8f6fb01f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -59431,7 +59431,82 @@ Evaluating the port matrices at 85 decimal places at the proton-anchored \hyperr
 \emph{Item 4.} Under \hyperref[conj:kirchhoff-tellegen-port-reduction-hypothesis]{the port-reduction conjecture}, strict monotonicity of $L$ on $(0, \infty)$ with $L(1) = 0$ and $E_{\mathrm{port}} > 0$ maps $\chi_{nn}(q) \in (0, 1)$ to $B({}^2n) < 0$, $1 + g_{np}^2 > 1$ to $B({}^2\mathrm{H}) > 0$, the open-chain determinant ratio $< 1$ to $b_3(P_3) < 0$, and the quadrature closed-triangle determinant ratio $> 1$ to $b_3(K_3) > 0$.
 \end{proof}
 
-\section{Nuclear Binding Regimes and Magic Numbers}
+\begin{proposition}[{Radical-free $G = \mathrm{diag}(8, 1)$ coupled ${}^3S_1\text{--}{}^3D_1$ tensor self-adjointness, dipole-regularized one-pion-exchange origin pole cancellation, discrete Reeb $q$-grid Sturm--Liouville symmetry, and Hall--Post $K_3$ three-body kinetic decomposition}]
+  \label{prop:deuteron-and-hall-post-three-body}
+  \blockannot[compiled]{prop:deuteron-and-hall-post-three-body}{QOU.Nuclear.DeuteronAndHallPostThreeBody.deuteron_and_hall_post_three_body_package}{quantum-observable-universe/nuclear-interactions/deuteron-and-hall-post-three-body.md}
+  \uses{def:quantum-observable-universe, def:aether-parameter, prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb, prop:jucys-murphy-four-row-wigner-cusp}
+Let $R$ be a commutative ring. In the unsaturated pre-$\alpha$ few-body regime ($A \in \{2, 3\}$), define on $R \times R$ the diagonal rational Gram bilinear form $\langle (u_1, \tilde w_1), (u_2, \tilde w_2)\rangle_G :=\allowbreak{} 8 u_1 u_2 +\allowbreak{} \tilde w_1 \tilde w_2$ and the radical-free ${}^3S_1\text{--}{}^3D_1$ integer tensor endomorphism $T(u, \tilde w) :=\allowbreak{} (\tilde w, 8 u -\allowbreak{} 2\tilde w)$ [@ericson-weise1988]:
+
+\begin{enumerate}
+  \item \emph{Radical-free $G = \mathrm{diag}(8, 1)$ tensor self-adjointness, spectral decomposition, and quadrupole clearing.} For all $u_1, \tilde w_1, u_2, \tilde w_2 \in R$ and local central, centrifugal, and tensor coefficients $v_C, v_{\mathrm{cent}}, v_T \in R$, the tensor endomorphism $T$ and the coupled local action $L_{\mathrm{loc}}(u, \tilde w) :=\allowbreak{} \bigl(v_C u +\allowbreak{} v_T \tilde w,\, 8 v_T u +\allowbreak{} (v_{\mathrm{cent}} +\allowbreak{} v_C -\allowbreak{} 2 v_T)\tilde w\bigr)$ are symmetric with respect to $\langle \cdot, \cdot \rangle_G$:
+\end{enumerate}
+
+\[
+\bigl\langle (u_1, \tilde w_1),\, T(u_2, \tilde w_2)\bigr\rangle_G = \bigl\langle T(u_1, \tilde w_1),\, (u_2, \tilde w_2)\bigr\rangle_G, \qquad
+\bigl\langle (u_1, \tilde w_1),\, L_{\mathrm{loc}}(u_2, \tilde w_2)\bigr\rangle_G = \bigl\langle L_{\mathrm{loc}}(u_1, \tilde w_1),\, (u_2, \tilde w_2)\bigr\rangle_G.
+\]
+
+Moreover, $T$ satisfies the factored Cayley--Hamilton identity $(T -\allowbreak{} 2I)(T +\allowbreak{} 4I)(u, \tilde w) =\allowbreak{} (0, 0)$, admits $\langle \cdot, \cdot \rangle_G$-orthogonal eigenmodes $(1, 2)$ and $(1, -4)$ with eigenvalues $+2$ and $-4$ ($\langle (1, 2), (1, -4)\rangle_G =\allowbreak{} 0$) spanning $6(u, \tilde w) =\allowbreak{} (4u +\allowbreak{} \tilde w)(1, 2) +\allowbreak{} (2u -\allowbreak{} \tilde w)(1, -4)$, and clears every square root from the impulse-approximation electric quadrupole integrand via $r^2(8 u \tilde w - \tilde w^2)$ (which vanishes identically whenever $\tilde w = 0$), while $0 \le\allowbreak{} \tilde w^2 \le\allowbreak{} \langle (u, \tilde w), (u, \tilde w)\rangle_G$ holds whenever $R$ is a strict linearly ordered commutative ring.
+
+\begin{enumerate}
+  \item \emph{Dipole-regularized one-pion-exchange partial-fraction and four-order origin pole cancellation.} For all $q^2, m_\pi^2, \Lambda^2 \in R$, the cleared two-vertex monopole form-factor numerator obeys [@machleidt-holinde-elster1987]
+\end{enumerate}
+
+\[
+(q^2 + \Lambda^2)^2 - (q^2 + m_\pi^2)(q^2 + \Lambda^2) - (\Lambda^2 - m_\pi^2)(q^2 + m_\pi^2) = (\Lambda^2 - m_\pi^2)^2.
+\]
+
+Substituting the cleared degree-$4$ exponential jet $E_4(z) :=\allowbreak{} 24 -\allowbreak{} 24z +\allowbreak{} 12z^2 -\allowbreak{} 4z^3 +\allowbreak{} z^4 \in R[z]$ into the cleared tensor and scalar combinations for $x, \eta \in R$ cancels all four low-order powers $x^0, x^1, x^2, x^3$ in the tensor numerator and both $x^0$ and $x^2$ in the scalar numerator:
+
+\[
+2(x^2 + 3x + 3)E_4(x) - 2(\eta^2 x^2 + 3\eta x + 3)E_4(\eta x) - (\eta^2 - 1)(\eta x^3 + x^2)E_4(\eta x) = 6(\eta^2 - 1)^2 x^4 + (-6\eta^5 + 8\eta^3 - 2)x^5 + (\eta^6 - 3\eta^4 + 2)x^6 - (\eta^2 - 1)\eta^5 x^7,
+\]
+
+\[
+2\eta\bigl(E_4(x) - E_4(\eta x)\bigr) - (\eta^2 - 1)x\,E_4(\eta x) = 24(\eta - 1)^2 x - 4\eta(\eta - 1)^2(\eta + 2)x^3 + 2\eta(\eta^2 - 1)^2 x^4 - (\eta^2 - 1)\eta^4 x^5.
+\]
+
+Over a strict linearly ordered commutative ring with $\bar\lambda_p > 0$, $r_{\mathrm{core}} = 2\bar\lambda_p$, $r_p = 4\bar\lambda_p$, $\bar\lambda_p m_p = \hbar c$, and $r_p^2 \Lambda_D^2 = 12(\hbar c)^2$, one has $2 r_{\mathrm{core}} = r_p$, $r_{\mathrm{core}} < r_p$, and $r_p^2(4\Lambda_D^2 - 3 m_p^2) = 0$.
+
+\begin{enumerate}
+  \item \emph{Manifestly symmetric discrete Sturm--Liouville and geometric Reeb $q$-grid coupled operator.} For any $M \in \mathbb{N}$, interval-conductance sequence $c \colon \mathbb{N} \to R$, and grid sequences $u, v \colon \mathbb{N} \to R$, the divergence-form second difference $(\mathcal{L}_c v)_{k+1} :=\allowbreak{} c_k(v_{k+1} -\allowbreak{} v_k) -\allowbreak{} c_{k+1}(v_{k+2} -\allowbreak{} v_{k+1})$ satisfies the discrete Green identity
+\end{enumerate}
+
+\[
+\sum_{k=0}^{M-1} u_{k+1}(\mathcal{L}_c v)_{k+1} + u_{M+1} c_M (v_{M+1} - v_M) - u_0 c_0 (v_1 - v_0) = \sum_{k=0}^{M} c_k (u_{k+1} - u_k)(v_{k+1} - v_k).
+\]
+
+When $u_0 = u_{M+1} = v_0 = v_{M+1} = 0$, $\mathcal{L}_c$ is symmetric ($\sum_{k=0}^{M-1} u_{k+1}(\mathcal{L}_c v)_{k+1} =\allowbreak{} \sum_{k=0}^{M-1} (\mathcal{L}_c u)_{k+1} v_{k+1}$), nonnegative whenever $c_k \ge 0$ in a strict ordered ring, clears geometric Reeb step lengths $(h_0 q^k)(c_0 q_{\mathrm{inv}}^k) =\allowbreak{} h_0 c_0$ whenever $q \cdot q_{\mathrm{inv}} = 1$ (whereas an unweighted two-node non-uniform difference carries skew-symmetric defect $(c_0 - c_1)(u_1 v_2 - u_2 v_1)$), and induces an identically symmetric coupled $G = \mathrm{diag}(8, 1)$ bilinear form across any dual-cell weight sequence $w_{\mathrm{cell}} \colon \mathbb{N} \to\allowbreak{} R$ and site potentials $(v_{C,k}, v_{\mathrm{cent},k}, v_{T,k})$.
+
+\begin{enumerate}
+  \item \emph{Hall--Post $K_3$ three-body translation-invariant kinetic decomposition and $\mathrm{SU}(4)$ channel bounds.} For all three-dimensional momentum vectors $\mathbf{p}_a =\allowbreak{} (p_{a,x}, p_{a,y}, p_{a,z}) \in R^3$ ($a \in \{1, 2, 3\}$), subtracting the total momentum norm squared leaves the symmetric sum of pairwise relative squares [@hall-post1967]:
+\end{enumerate}
+
+\[
+3\bigl(\lVert\mathbf{p}_1\rVert^2 + \lVert\mathbf{p}_2\rVert^2 + \lVert\mathbf{p}_3\rVert^2\bigr) - \lVert\mathbf{p}_1 + \mathbf{p}_2 + \mathbf{p}_3\rVert^2 = \lVert\mathbf{p}_1 - \mathbf{p}_2\rVert^2 + \lVert\mathbf{p}_2 - \mathbf{p}_3\rVert^2 + \lVert\mathbf{p}_3 - \mathbf{p}_1\rVert^2,
+\]
+with orthogonal Jacobi identity $6(p_1^2 +\allowbreak{} p_2^2 +\allowbreak{} p_3^2) =\allowbreak{} 2(p_1 +\allowbreak{} p_2 +\allowbreak{} p_3)^2 +\allowbreak{} 3(p_1 -\allowbreak{} p_2)^2 +\allowbreak{} (2p_3 -\allowbreak{} p_1 -\allowbreak{} p_2)^2$. Over a strict linearly ordered commutative ring, whenever $3 E_3 =\allowbreak{} 2(t_{12} +\allowbreak{} t_{23} +\allowbreak{} t_{31}) +\allowbreak{} 3(v_{12} +\allowbreak{} v_{23} +\allowbreak{} v_{31})$ and $E_{\mathrm{pair}}^{\min} \le\allowbreak{} 2 t_{ij} +\allowbreak{} 3 v_{ij}$ for each pair $(ij) \in \{(12), (23), (31)\}$, one has $E_{\mathrm{pair}}^{\min} \le E_3$; under equal $(1 : 1)$ spin-triplet and spin-singlet pair decomposition $2 E_3 =\allowbreak{} \sum_{i < j}(h_{ij}^{\mathrm{trip}} +\allowbreak{} h_{ij}^{\mathrm{sing}})$ with $E_{\mathrm{trip}}^{\min} \le\allowbreak{} h_{ij}^{\mathrm{trip}}$ and $E_{\mathrm{sing}}^{\min} \le\allowbreak{} h_{ij}^{\mathrm{sing}}$, one has $3(E_{\mathrm{trip}}^{\min} +\allowbreak{} E_{\mathrm{sing}}^{\min}) \le\allowbreak{} 2 E_3$; and whenever strong three-body binding is charge-symmetric ($B_{\mathrm{strong}}({}^3\mathrm{He}) =\allowbreak{} B_{\mathrm{strong}}({}^3\mathrm{H})$), $B({}^3\mathrm{H}) -\allowbreak{} \bigl(B_{\mathrm{strong}}({}^3\mathrm{He}) -\allowbreak{} E_C({}^3\mathrm{He})\bigr) =\allowbreak{} E_C({}^3\mathrm{He})$.
+\end{proposition}
+
+\begin{proof}
+  \label{prf:deuteron-and-hall-post-three-body}
+  \blockannot[drafted]{prf:deuteron-and-hall-post-three-body}{}{quantum-observable-universe/nuclear-interactions/deuteron-and-hall-post-three-body-proof.md}
+For Item 1, expanding $\langle (u_1, \tilde w_1), T(u_2, \tilde w_2)\rangle_G$ in the commutative ring $R$ gives $8 u_1 \tilde w_2 +\allowbreak{} \tilde w_1(8 u_2 -\allowbreak{} 2\tilde w_2) =\allowbreak{} 8 \tilde w_1 u_2 +\allowbreak{} (8 u_1 -\allowbreak{} 2\tilde w_1)\tilde w_2 =\allowbreak{} \langle T(u_1, \tilde w_1), (u_2, \tilde w_2)\rangle_G$. Because diagonal multiplication $(u, \tilde w) \mapsto\allowbreak{} \bigl(v_C u, (v_{\mathrm{cent}} +\allowbreak{} v_C)\tilde w\bigr)$ satisfies $8 u_1 (v_C u_2) +\allowbreak{} \tilde w_1 (v_{\mathrm{cent}} +\allowbreak{} v_C)\tilde w_2 =\allowbreak{} 8 (v_C u_1) u_2 +\allowbreak{} (v_{\mathrm{cent}} +\allowbreak{} v_C)\tilde w_1 \tilde w_2$, adding $v_T T$ preserves $\langle \cdot, \cdot \rangle_G$-symmetry. Writing $(u_1, \tilde w_1) :=\allowbreak{} T(u, \tilde w) =\allowbreak{} (\tilde w, 8u -\allowbreak{} 2\tilde w)$, one has $(T +\allowbreak{} 4I)(u, \tilde w) =\allowbreak{} (\tilde w +\allowbreak{} 4u, 8u +\allowbreak{} 2\tilde w)$, and applying $T - 2I$ yields
+
+\[
+\bigl((8u + 2\tilde w) - 2(\tilde w + 4u),\, 8(\tilde w + 4u) - 4(8u + 2\tilde w)\bigr) = (0, 0).
+\]
+
+Direct evaluation gives $T(1, 2) = (2, 4) = 2(1, 2)$, $T(1, -4) = (-4, 16) = -4(1, -4)$, $\langle (1, 2), (1, -4)\rangle_G =\allowbreak{} 8(1)(1) +\allowbreak{} 2(-4) =\allowbreak{} 0$, $(4u +\allowbreak{} \tilde w) +\allowbreak{} (2u -\allowbreak{} \tilde w) =\allowbreak{} 6u$, and $2(4u +\allowbreak{} \tilde w) -\allowbreak{} 4(2u -\allowbreak{} \tilde w) =\allowbreak{} 6\tilde w$. At $\tilde w = 0$, $r^2(8 u \cdot 0 - 0^2) = 0$; over a strict linearly ordered commutative ring, $u^2 \ge 0$ and $\tilde w^2 \ge 0$ imply $8 u^2 \ge 0$ and $0 \le\allowbreak{} \tilde w^2 \le\allowbreak{} 8 u^2 +\allowbreak{} \tilde w^2$.
+
+For Item 2, expanding $(q^2 +\allowbreak{} \Lambda^2)^2 -\allowbreak{} (q^2 +\allowbreak{} m_\pi^2)(q^2 +\allowbreak{} \Lambda^2) -\allowbreak{} (\Lambda^2 -\allowbreak{} m_\pi^2)(q^2 +\allowbreak{} m_\pi^2)$ in $R$ factors as $(q^2 +\allowbreak{} \Lambda^2)(\Lambda^2 -\allowbreak{} m_\pi^2) -\allowbreak{} (\Lambda^2 -\allowbreak{} m_\pi^2)(q^2 +\allowbreak{} m_\pi^2) =\allowbreak{} (\Lambda^2 -\allowbreak{} m_\pi^2)^2$. Substituting $E_4(z) =\allowbreak{} 24 -\allowbreak{} 24z +\allowbreak{} 12z^2 -\allowbreak{} 4z^3 +\allowbreak{} z^4$ into $2(x^2 +\allowbreak{} 3x +\allowbreak{} 3)E_4(x) -\allowbreak{} 2(\eta^2 x^2 +\allowbreak{} 3\eta x +\allowbreak{} 3)E_4(\eta x) -\allowbreak{} (\eta^2 -\allowbreak{} 1)(\eta x^3 +\allowbreak{} x^2)E_4(\eta x)$ cancels the coefficients of $1$ ($144 - 144 = 0$), $x$ ($0 - 0 = 0$), $x^2$ ($-24 + 24\eta^2 - 24(\eta^2 - 1) = 0$), and $x^3$ ($0 -\allowbreak{} 0 +\allowbreak{} (24\eta -\allowbreak{} 24\eta)(\eta^2 -\allowbreak{} 1) =\allowbreak{} 0$), leaving the polynomial in $x^4, x^5, x^6, x^7$. Similarly, in $2\eta\bigl(E_4(x) -\allowbreak{} E_4(\eta x)\bigr) -\allowbreak{} (\eta^2 -\allowbreak{} 1)x\,E_4(\eta x)$, the constant term $2\eta(24 - 24) = 0$ and the $x^2$ coefficient $2\eta(12 -\allowbreak{} 12\eta^2) +\allowbreak{} 24\eta(\eta^2 -\allowbreak{} 1) =\allowbreak{} 0$ vanish identically, while the linear coefficient is $2\eta(-24 +\allowbreak{} 24\eta) -\allowbreak{} 24(\eta^2 -\allowbreak{} 1) =\allowbreak{} 24(\eta -\allowbreak{} 1)^2$. Over a strict ordered ring with $\bar\lambda_p > 0$, $r_{\mathrm{core}} = 2\bar\lambda_p$ and $r_p = 4\bar\lambda_p$ yield $2 r_{\mathrm{core}} = r_p$ and $r_p -\allowbreak{} r_{\mathrm{core}} =\allowbreak{} 2\bar\lambda_p >\allowbreak{} 0$, while $r_p m_p =\allowbreak{} 4\bar\lambda_p m_p =\allowbreak{} 4\hbar c$ gives $r_p^2(4\Lambda_D^2 -\allowbreak{} 3 m_p^2) =\allowbreak{} 4(r_p^2 \Lambda_D^2) -\allowbreak{} 3(r_p m_p)^2 =\allowbreak{} 48(\hbar c)^2 -\allowbreak{} 48(\hbar c)^2 =\allowbreak{} 0$.
+
+For Item 3, induction on $M \in \mathbb{N}$ establishes the discrete Green identity: at $M = 0$, the empty interior sum vanishes and $u_1 c_0 (v_1 -\allowbreak{} v_0) -\allowbreak{} u_0 c_0 (v_1 -\allowbreak{} v_0) =\allowbreak{} c_0(u_1 -\allowbreak{} u_0)(v_1 -\allowbreak{} v_0)$; advancing from $M$ to $M + 1$ adds $u_{M+1}\bigl(c_M(v_{M+1} -\allowbreak{} v_M) -\allowbreak{} c_{M+1}(v_{M+2} -\allowbreak{} v_{M+1})\bigr) +\allowbreak{} u_{M+2} c_{M+1}(v_{M+2} -\allowbreak{} v_{M+1}) -\allowbreak{} u_{M+1} c_M(v_{M+1} -\allowbreak{} v_M) =\allowbreak{} c_{M+1}(u_{M+2} -\allowbreak{} u_{M+1})(v_{M+2} -\allowbreak{} v_{M+1})$. Setting $u_0 = u_{M+1} = v_0 = v_{M+1} = 0$ equates both $\sum_{k=0}^{M-1} u_{k+1}(\mathcal{L}_c v)_{k+1}$ and $\sum_{k=0}^{M-1} (\mathcal{L}_c u)_{k+1} v_{k+1}$ to the symmetric Dirichlet form $\sum_{k=0}^{M} c_k (u_{k+1} -\allowbreak{} u_k)(v_{k+1} -\allowbreak{} v_k)$, which is a sum of nonnegative squares $c_k (u_{k+1} - u_k)^2 \ge 0$ when $c_k \ge 0$. When $q \cdot q_{\mathrm{inv}} = 1$, $(q \cdot q_{\mathrm{inv}})^k = 1$ gives $(h_0 q^k)(c_0 q_{\mathrm{inv}}^k) =\allowbreak{} h_0 c_0$, whereas expanding the two-node unweighted difference gives $(c_0 - c_1)(u_1 v_2 - u_2 v_1)$. Combining the symmetric kinetic pairings $8\sum u_{1,k+1}(\mathcal{L}_c u_2)_{k+1} +\allowbreak{} \sum \tilde w_{1,k+1}(\mathcal{L}_c \tilde w_2)_{k+1}$ with the pointwise $\langle \cdot, \cdot \rangle_G$-symmetric local blocks $w_{\mathrm{cell},k}\langle (u_{1,k+1}, \tilde w_{1,k+1}), L_{\mathrm{loc},k}(u_{2,k+1}, \tilde w_{2,k+1})\rangle_G$ yields symmetry of the coupled grid bilinear form.
+
+For Item 4, in each Cartesian component $c \in \{x, y, z\}$, expanding $3(p_{1,c}^2 +\allowbreak{} p_{2,c}^2 +\allowbreak{} p_{3,c}^2) -\allowbreak{} (p_{1,c} +\allowbreak{} p_{2,c} +\allowbreak{} p_{3,c})^2$ and $(p_{1,c} -\allowbreak{} p_{2,c})^2 +\allowbreak{} (p_{2,c} -\allowbreak{} p_{3,c})^2 +\allowbreak{} (p_{3,c} -\allowbreak{} p_{1,c})^2$ gives $2(p_{1,c}^2 +\allowbreak{} p_{2,c}^2 +\allowbreak{} p_{3,c}^2 -\allowbreak{} p_{1,c} p_{2,c} -\allowbreak{} p_{2,c} p_{3,c} -\allowbreak{} p_{3,c} p_{1,c})$, and summing over $c \in \{x, y, z\}$ yields the three-dimensional identity; likewise $2(p_1 +\allowbreak{} p_2 +\allowbreak{} p_3)^2 +\allowbreak{} 3(p_1 -\allowbreak{} p_2)^2 +\allowbreak{} (2p_3 -\allowbreak{} p_1 -\allowbreak{} p_2)^2 =\allowbreak{} 6(p_1^2 +\allowbreak{} p_2^2 +\allowbreak{} p_3^2)$. Summing $E_{\mathrm{pair}}^{\min} \le\allowbreak{} 2 t_{ij} +\allowbreak{} 3 v_{ij}$ across the three pairs gives $3 E_{\mathrm{pair}}^{\min} \le\allowbreak{} 3 E_3$, so $E_{\mathrm{pair}}^{\min} \le E_3$ in any strict ordered ring; summing $E_{\mathrm{trip}}^{\min} +\allowbreak{} E_{\mathrm{sing}}^{\min} \le\allowbreak{} h_{ij}^{\mathrm{trip}} +\allowbreak{} h_{ij}^{\mathrm{sing}}$ across the three pairs gives $3(E_{\mathrm{trip}}^{\min} +\allowbreak{} E_{\mathrm{sing}}^{\min}) \le\allowbreak{} 2 E_3$; and substituting $B_{\mathrm{strong}}({}^3\mathrm{He}) =\allowbreak{} B_{\mathrm{strong}}({}^3\mathrm{H})$ gives $B_{\mathrm{strong}}({}^3\mathrm{H}) -\allowbreak{} \bigl(B_{\mathrm{strong}}({}^3\mathrm{He}) -\allowbreak{} E_C({}^3\mathrm{He})\bigr) =\allowbreak{} E_C({}^3\mathrm{He})$.
+\end{proof}
+
+\phantomsection\label{rem:few-body-tensor-hall-post-comparison}\section{Nuclear Binding Regimes and Magic Numbers}
 \label{sec:nuclear-binding}
 \sectionannot{sec:nuclear-binding}
 \phantomsection\label{sec:nuclear-binding-intro}
@@ -60959,7 +61034,100 @@ For Item 3, expanding $(1 +\allowbreak{} g_{PP})(1 -\allowbreak{} g_{NN}) +\allo
 For a composite $\beta^-$ transition $(Z, N) \to (Z + 1, N - 1)$ evaluated at the proton-calibrated modulus $q_0$ with zero fitted nuclear radii or quenching factors, solving the radial Dirac equation inside a uniformly charged $\Lambda_{\\mathrm{FCC}}$ nuclear sphere of radius $R_{\\mathrm{FCC}}(A) =\allowbreak{} r_0^{\\mathrm{FCC}} A^{1/3}$ dresses the Behrens--B"uhring first-forbidden unique ($1\mathrm{u}$) centrifugal ratio by $\lambda_2^{\\mathrm{FNS}} / \lambda_2^{\\mathrm{pt}} =\allowbreak{} \bigl(1 -\allowbreak{} \tfrac{3}{280}(\alpha_{\\mathrm{EM}} Z')^2\bigr) / \bigl(1 -\allowbreak{} \tfrac{1}{10}(\alpha_{\\mathrm{EM}} Z')^2\bigr) =\allowbreak{} 1 +\allowbreak{} \tfrac{5}{56}(\alpha_{\\mathrm{EM}} Z')^2 +\allowbreak{} O\bigl((\alpha_{\\mathrm{EM}} Z')^4\bigr)$ (and volume-convolved radial overlaps $1 +\allowbreak{} \tfrac{61}{630}(\alpha_{\\mathrm{EM}} Z')^2$ at $k = 1$ and $1 +\allowbreak{} \tfrac{207}{3080}(\alpha_{\\mathrm{EM}} Z')^2$ at $k = 2$) [@behrens-buhring1971; @behrens-buhring1982] multiplicatively with Sirlin's universal outer QED function $g(W, W_0)$ [@sirlin1967] and the short-distance electroweak box $\Delta_{\\mathrm{in}}^{\\mathrm{EW}}(q_0) =\allowbreak{} \tfrac{\alpha_{\\mathrm{EM}}(q_0)}{2\pi}\cdot 4\ln\bigl(M_Z(q_0)/\mathfrak{m}_p\bigr)$, while the composite energy release $Q_{\beta^-}^{3\\mathrm{D}}(Z, N)$ combines the pre-fibre Borromean diquark--quadrupole free-neutron baseline $Q_{\beta^-}(n)$ of \hyperref[prop:borromean-diquark-quadrupole-split]{the Borromean diquark--quadrupole proposition} with three-dimensional $\Lambda_{\\mathrm{FCC}}$ radial-star / Sylvester rank-$2$ Fermi-hop strong--kinetic symmetry, Wigner $\mathrm{SU}(4)$ $6 = (1, 0, 0)$ deuteron-pair conservation [@wigner1937], and discrete-Poisson Wigner--Seitz Coulomb repulsion as structured by \hyperref[thm:composite-beta-shape-and-benchmark-upgrade]{the Behrens--B"uhring shape-factor and benchmark upgrade theorem}.
 \end{conjecture}
 
-\phantomsection\label{rem:composite-beta-shape-and-benchmark-upgrade-comparison}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
+\phantomsection\label{rem:composite-beta-shape-and-benchmark-upgrade-comparison}\begin{proposition}[{Diquark squared-charge quadrupole $S_3$ cancellation, $\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting}]
+  \label{prop:cottingham-np-split}
+  \blockannot[compiled]{prop:cottingham-np-split}{QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package}{quantum-observable-universe/nuclear-interactions/cottingham-np-split.md}
+  \uses{def:quantum-observable-universe, def:aether-parameter, prop:type-b-higgs-pole-split, prop:borromean-diquark-quadrupole-split}
+Let $R$ be a strictly ordered commutative ring in a \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[def:quantum-observable-universe]{Quantum Observable Universe}), let $u_1, u_2, u_3, \tau, t, r, s, G_E, G_M, Q, \Lambda_D \in R$ satisfy the Pell-hyperbola relation $s^2 - r^2 = 1$ together with $0 < r < s$, $0 < Q$, and $0 < \Lambda_D$, and define the cleared diquark squared-charge quadrupole $Q_{\mathrm{iso}}^{\mathrm{cl}}(u_1, u_2, u_3) :=\allowbreak{} u_1^2 +\allowbreak{} u_2^2 -\allowbreak{} 2u_3^2 \in R$:
+
+\begin{enumerate}
+  \item \emph{Full $S_3$ symmetric-trace cancellation.} Over $R$, the sum of $Q_{\mathrm{iso}}^{\mathrm{cl}}$ across all six permutations of $(u_1, u_2, u_3)$ vanishes identically:
+\end{enumerate}
+
+\[
+Q_{\mathrm{iso}}^{\mathrm{cl}}(u_1, u_2, u_3) + Q_{\mathrm{iso}}^{\mathrm{cl}}(u_1, u_3, u_2) + Q_{\mathrm{iso}}^{\mathrm{cl}}(u_2, u_1, u_3) + Q_{\mathrm{iso}}^{\mathrm{cl}}(u_2, u_3, u_1) + Q_{\mathrm{iso}}^{\mathrm{cl}}(u_3, u_1, u_2) + Q_{\mathrm{iso}}^{\mathrm{cl}}(u_3, u_2, u_1) = 0.
+\]
+
+\begin{enumerate}
+  \item \emph{$\mathrm{SU}(6)$ spin--flavour polarization contrast and unpolarized cancellation.} Evaluating $Q_{\mathrm{iso}}^{\mathrm{cl}}$ on the cleared constituent quark charges $(u_u, u_d) = (2, -1) \in R^2$, the axial-vector ($S = 1$) and scalar ($S = 0$) neutron-minus-proton spin--flavour contrasts
+\end{enumerate}
+
+\[
+C_{S=1} := 2\bigl(Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, -1, 2) - Q_{\mathrm{iso}}^{\mathrm{cl}}(2, 2, -1)\bigr) + \bigl(Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, 2, -1) - Q_{\mathrm{iso}}^{\mathrm{cl}}(2, -1, 2)\bigr), \qquad C_{S=0} := 3\bigl(Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, 2, -1) - Q_{\mathrm{iso}}^{\mathrm{cl}}(2, -1, 2)\bigr)
+\]
+satisfy
+
+\[
+C_{S=1} = -18, \qquad C_{S=0} = 18, \qquad C_{S=1} - C_{S=0} = -36, \qquad C_{S=1} + C_{S=0} = 0.
+\]
+
+\begin{enumerate}
+  \item \emph{Euclidean Cottingham partial-fraction, Pell-hyperbola, and Pauli-$F_2^2$ Born subtraction identities.} Over $R$, the angular partial-fraction numerator satisfies $(\tau +\allowbreak{} 1)(1 +\allowbreak{} t^2) -\allowbreak{} (\tau +\allowbreak{} (\tau +\allowbreak{} 1)t^2) =\allowbreak{} 1$, and on the Pell hyperbola $s^2 - r^2 = 1$ the cleared angular moments and elastic Born kernels \cite{cottingham1963,gasser-leutwyler1975,walker-loud-carlson-miller2012,gasser-hoferichter-leutwyler-rusetsky-2020} satisfy
+\end{enumerate}
+
+\[
+(s + r)(s - r) = 1, \qquad 1 - 2r(s - r) = (s - r)^2, \qquad 2(s + r)^2(s^3 - r^3) - 3r(s + r)^2 = 2s + r,
+\]
+together with the exact Pauli-form-factor subtraction bridge
+
+\[
+s^2\Bigl(2(3r^2 s + 3r^3 + s + 2r)G_E^2 - 2r^2(2s + r)G_M^2\Bigr) - \Bigl(s^2\bigl((2s + r)G_E^2 + r(2s^2 + (s + r)^2)G_M^2\bigr) - 3r(s + r)^2\bigl(s^4 G_M^2 - (G_E + r^2 G_M)^2\bigr)\Bigr) = 3r^3(s + r)^2(G_E - G_M)^2.
+\]
+
+\begin{enumerate}
+  \item \emph{Cleared $O(Q^{-11})$ electric and $O(\tau^{-9/2})$ magnetic ultraviolet bounds.} Under $0 < r < s$, $0 < Q$, and $0 < \Lambda_D$, the cleared Euclidean Born weights and dipole factor $(\Lambda_D^2 + Q^2)^4$ satisfy the strict inequalities
+\end{enumerate}
+
+\[
+4r^3(2s + r) < 3s^2(s + r)^2, \qquad 2r^2\bigl(2s^2 + (s + r)^2\bigr) < 3s^2(s + r)^2, \qquad 4r^3(2s + r)Q^8 < 3s^2(s + r)^2(\Lambda_D^2 + Q^2)^4.
+\]
+\end{proposition}
+
+\begin{proof}[{Proof of the diquark squared-charge quadrupole $S_3$ cancellation, $\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting}]
+  \label{prf:cottingham-np-split}
+  \blockannot[compiled]{prf:cottingham-np-split}{QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package}{quantum-observable-universe/nuclear-interactions/cottingham-np-split-proof.md}
+  \uses{prop:cottingham-np-split, def:quantum-observable-universe, def:aether-parameter, prop:type-b-higgs-pole-split, prop:borromean-diquark-quadrupole-split}
+\emph{Item 1.} Expanding $Q_{\mathrm{iso}}^{\mathrm{cl}}(u_a, u_b, u_c) =\allowbreak{} u_a^2 +\allowbreak{} u_b^2 -\allowbreak{} 2u_c^2$ over all six permutations of $(u_1, u_2, u_3)$ places each $u_i^2$ four times with coefficient $+1$ (in the first two slots) and twice with coefficient $-2$ (in the third slot). Collecting like squares over $R$ yields $(4 - 4)(u_1^2 + u_2^2 + u_3^2) = 0$.
+
+\emph{Item 2.} Evaluating $Q_{\mathrm{iso}}^{\mathrm{cl}}$ on $(u_u, u_d) = (2, -1) \in R^2$ gives
+
+\[
+Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, -1, 2) = 1 + 1 - 8 = -6, \qquad Q_{\mathrm{iso}}^{\mathrm{cl}}(2, 2, -1) = 4 + 4 - 2 = 6,
+\]
+
+\[
+Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, 2, -1) = 1 + 4 - 2 = 3, \qquad Q_{\mathrm{iso}}^{\mathrm{cl}}(2, -1, 2) = 4 + 1 - 8 = -3.
+\]
+
+Substituting these four evaluations into $C_{S=1}$ and $C_{S=0}$ gives $C_{S=1} =\allowbreak{} 2(-6 -\allowbreak{} 6) +\allowbreak{} (3 -\allowbreak{} (-3)) =\allowbreak{} -24 +\allowbreak{} 6 =\allowbreak{} -18$ and $C_{S=0} = 3(3 - (-3)) = 18$, whence $C_{S=1} - C_{S=0} = -36$ and $C_{S=1} + C_{S=0} = 0$. Moreover, whenever $(u_i - 2)(u_i + 1) = 0$ in $R$, $u_i^2 = u_i + 2$, so $Q_{\mathrm{iso}}^{\mathrm{cl}}(u_1, u_2, u_3) =\allowbreak{} (u_1 +\allowbreak{} 2) +\allowbreak{} (u_2 +\allowbreak{} 2) -\allowbreak{} 2(u_3 +\allowbreak{} 2) =\allowbreak{} (u_1 +\allowbreak{} u_2) -\allowbreak{} 2u_3$ coincides identically with the linear trace-free charge quadrupole.
+
+\emph{Item 3.} Expanding $(\tau +\allowbreak{} 1)(1 +\allowbreak{} t^2) -\allowbreak{} (\tau +\allowbreak{} (\tau +\allowbreak{} 1)t^2) =\allowbreak{} \tau +\allowbreak{} 1 +\allowbreak{} (\tau +\allowbreak{} 1)t^2 -\allowbreak{} \tau -\allowbreak{} (\tau +\allowbreak{} 1)t^2 =\allowbreak{} 1$ establishes the cleared angular partial-fraction identity. On the Pell hyperbola $s^2 - r^2 = 1$, factoring $(s + r)(s - r) = s^2 - r^2 = 1$ gives the first identity, and $1 -\allowbreak{} 2r(s -\allowbreak{} r) =\allowbreak{} (s^2 -\allowbreak{} r^2) -\allowbreak{} (2rs -\allowbreak{} 2r^2) +\allowbreak{} (1 -\allowbreak{} (s^2 -\allowbreak{} r^2)) =\allowbreak{} s^2 -\allowbreak{} 2rs +\allowbreak{} r^2 =\allowbreak{} (s -\allowbreak{} r)^2$ gives the second. For the electric numerator, polynomial division by $s^2 - r^2 - 1$ over $R$ gives
+
+\[
+2(s + r)^2(s^3 - r^3) - 3r(s + r)^2 - (2s + r) = (2s^3 + 4rs^2 + 4r^2 s + 2r^3 + 2s + r)(s^2 - r^2 - 1) = 0.
+\]
+
+Similarly, subtracting the cleared once-subtracted Born expression from the cleared causal Born expression leaves
+
+\[
+\bigl(3G_E^2(r^3 + 2r^2 s) + 3G_M^2 r(s^4 + 2rs^3 + 2r^2 s^2 + 2r^3 s + r^4)\bigr)(s^2 - r^2 - 1) + 3r^3(s + r)^2(G_E - G_M)^2 = 3r^3(s + r)^2(G_E - G_M)^2,
+\]
+with all $G_E G_M$ cross-terms coming exclusively from expanding $(G_E + r^2 G_M)^2$ in the subtraction piece to form $(G_E - G_M)^2$.
+
+\emph{Item 4.} Let $d := s - r > 0$. Substituting $s = d + r$ over $R$ factors both ultraviolet differences into homogeneous polynomials in $(d, r)$ with strictly positive integer coefficients:
+
+\[
+3s^2(s + r)^2 - 4r^3(2s + r) = d(3d^3 + 18d^2 r + 39dr^2 + 28r^3) > 0,
+\]
+
+\[
+3s^2(s + r)^2 - 2r^2\bigl(2s^2 + (s + r)^2\bigr) = d(3d^3 + 18d^2 r + 33dr^2 + 20r^3) > 0.
+\]
+
+Likewise, $(\Lambda_D^2 +\allowbreak{} Q^2)^4 -\allowbreak{} Q^8 =\allowbreak{} \Lambda_D^8 +\allowbreak{} 4\Lambda_D^6 Q^2 +\allowbreak{} 6\Lambda_D^4 Q^4 +\allowbreak{} 4\Lambda_D^2 Q^6 >\allowbreak{} 0$ for $0 < Q$ and $0 < \Lambda_D$. Multiplying $4r^3(2s + r) < 3s^2(s + r)^2$ by $Q^8 > 0$ and applying $Q^8 < (\Lambda_D^2 + Q^2)^4$ multiplied by $3s^2(s + r)^2 > 0$ yields $4r^3(2s +\allowbreak{} r)Q^8 <\allowbreak{} 3s^2(s +\allowbreak{} r)^2(\Lambda_D^2 +\allowbreak{} Q^2)^4$ by transitivity.
+\end{proof}
+
+\phantomsection\label{rem:cottingham-np-split-comparison}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
   \label{sim:beta-decay-braid}
   \blockannot{sim:beta-decay-braid}{}{quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.md}
   \uses{def:categorical-neutron, def:transfer-matrix-operator}
@@ -69756,6 +69924,20 @@ At the \hyperref[conj:proton-borromean-assembly]{proton Borromean modulus} $q_0 
 \end{enumerate}
 
 At the \hyperref[conj:proton-borromean-assembly]{proton Borromean modulus} $q_0 \approx 1.109978583$, clause 1 gives $g_A^{(0)}(q_0) \approx 1.25450$ ($-0.673\%$ against FLAG 2024 \cite{flag2024}), clause 2 gives $\vert V_{us}^{\mathrm{AG}}(q_0)\vert \approx\allowbreak{} 0.222246$ ($-0.920\%$) and $\vert V_{ud}^{\mathrm{AG}}(q_0)\vert \approx\allowbreak{} 0.974991$ ($+0.129\%$) against PDG 2024 \cite{pdg2024}, and clause 3 gives $\mu_p / \mu_n \approx -1.461265$ ($-0.0937\%$) against CODATA 2022 \cite{codata2022}. Because the $q$-octet impedance equipartition and static pion-range coupling are physical bridge identifications rather than theorems of the categorical action alone, they are recorded as a zero-instance conditional hypothesis.
+\end{conjecture}
+
+\begin{conjecture}[{Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference}]
+  \label{conj:cottingham-np-split}
+  \blockannot[spec]{conj:cottingham-np-split}{QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass}{quantum-observable-universe/observations/cottingham-np-split-conjecture.md}
+  \uses{prop:cottingham-np-split, prop:type-b-higgs-pole-split, prop:borromean-diquark-quadrupole-split, conj:proton-borromean-assembly}
+\textbf{Conjecture.} On the four-strand Type-B boundary pole element $P_1 = (V^3 - 1)(D_1 - 1) \in H_4(q)$ of \hyperref[prop:type-b-higgs-pole-split]{the Type-B Hecke boundary pole proposition} and the Euclidean Cottingham dispersive self-energy of \hyperref[prop:cottingham-np-split]{the diquark quadrupole and Pell-hyperbola Cottingham proposition}:
+
+\begin{enumerate}
+  \item The strong isospin-breaking nucleon split equals $\Delta\mathfrak{m}_{\mathrm{strong}} =\allowbreak{} -\chi_{(3,1)}(P_1)\,\mathfrak{m}_p =\allowbreak{} (q^2 -\allowbreak{} 1)^4\,\mathfrak{m}_p >\allowbreak{} 0$, while the dispersive electromagnetic Cottingham self-energy $\Delta\mathfrak{m}_{\mathrm{EM}} =\allowbreak{} \Delta\mathfrak{m}_{np}^{\mathrm{Born}} +\allowbreak{} \Delta\mathfrak{m}_{np}^{\mathrm{sub}} +\allowbreak{} \Delta\mathfrak{m}_{np}^{\mathrm{ct}} <\allowbreak{} 0$ is fixed at the Reeb dipole scale $\Lambda_D^{\mathrm{Reeb}}(q) =\allowbreak{} \mathfrak{m}_p / q$ by the two-loop electromagnetic coupling $\alpha_{\mathrm{EM}}(q)$ and chiral isovector magnetic polarizability $\beta_M^{n - p}(q)$.
+  \item Their additive sum defines the two-scale nucleon mass difference $\Delta\mathfrak{m}_{np} =\allowbreak{} \Delta\mathfrak{m}_{\mathrm{strong}} +\allowbreak{} \Delta\mathfrak{m}_{\mathrm{EM}} <\allowbreak{} \Delta\mathfrak{m}_{\mathrm{strong}}$, yielding the neutron rest mass $\mathfrak{m}_n =\allowbreak{} \mathfrak{m}_p +\allowbreak{} \Delta\mathfrak{m}_{np}$ and the free-neutron $\beta^-$ decay endpoint $Q_{\beta^-}(n) =\allowbreak{} \Delta\mathfrak{m}_{np} -\allowbreak{} m_e$.
+\end{enumerate}
+
+At the \hyperref[conj:proton-borromean-assembly]{proton Borromean modulus} $q_0 \approx 1.10997858$, clause 1 gives $\Delta\mathfrak{m}_{\mathrm{strong}} \approx\allowbreak{} +2.72065\;\text{MeV}$ against the negative Cottingham shift $-1.41626\;\text{MeV}$ (one-body Reeb-$\mathrm{SU}(6)$ once-subtracted elastic pole), $-1.39446\;\text{MeV}$ (Miyazawa--Reeb once-subtracted elastic pole), and $-1.38313\;\text{MeV}$ (full Born plus chiral magnetic-polarizability subtraction at $\Lambda_0 = 2m_\rho$) \cite{cottingham1963,gasser-leutwyler1975,walker-loud-carlson-miller2012,borsanyi-et-al-2015}, and clause 2 gives $\Delta\mathfrak{m}_{np} \approx\allowbreak{} 1.30440\;\text{MeV}$ ($+0.855\%$) to $1.33753\;\text{MeV}$ ($+3.42\%$), $\mathfrak{m}_n \approx\allowbreak{} 939.576\;\text{MeV}$ ($+12\;\mathrm{ppm}$) to $939.610\;\text{MeV}$ ($+47\;\mathrm{ppm}$), and $Q_{\beta^-}(n) \approx\allowbreak{} 0.793397\;\text{MeV}$ ($+1.41\%$) to $0.826527\;\text{MeV}$ ($+5.65\%$) against CODATA 2022 \cite{codata2022} without fitted parameters. Because the dipole Sachs form-factor profile and dispersive subtraction matching scale enter as posited hadronic identifications, this two-scale decomposition is recorded as a conditional hypothesis rather than a theorem.
 \end{conjecture}
 
 \begin{conjecture}[{Baryon number modulo three and the proton ground state}]
@@ -85118,6 +85300,69 @@ What these derivations give is, first of all, the removal of false successes. Ag
 
 What remains testable is how far each relation fails: about $6\%$, $9.2\%$ and $0.8\%$ respectively. The framework derives no second-order term, so it predicts zero for all three.
 
+\begin{theorem}[{Pre-fibre Standard Model hypothesis reductions: rank-two Koide equipartition, reduced-Burau hook and Wigner SU(4) Casimir bridges, baryon-number modulo three proton stability, Type-B boundary counterterm signs, and generic-parameter exclusions}]
+  \label{thm:post-landing-sm-class-discharges}
+  \blockannot[compiled]{thm:post-landing-sm-class-discharges}{QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package}{quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.md}
+  \uses{def:quantum-observable-universe, def:aether-parameter, def:hecke-normal-form, conj:borromean-diquark-quadrupole-split}
+\textbf{Theorem (conditional on \hyperref[conj:borromean-diquark-quadrupole-split]{the Borromean diquark--quadrupole split conjecture} for item 3; unconditional for items 1, 2, 4, and 5).} Let $R$ be a strictly linearly ordered integral domain equipped with invertible \refterm{aether-parameter}{aether parameter} (\hyperref[def:aether-parameter]{Aether Parameter}) units $q, q_{1/2} \in R^\times$ satisfying $q_{1/2}^2 = q$ and $1 < q_{1/2}$, and write $h := q - q^{-1} \in R$. The Standard Model sector of a \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[def:quantum-observable-universe]{Quantum Observable Universe}) satisfies five algebraic reductions and exclusions:
+
+\begin{enumerate}
+  \item \textbf{Rank-two open-strand Koide sector equipartition and quartic mass polynomial.} For every natural number $n_{\mathrm{rank}}$ satisfying the exterior-square condition $\binom{n_{\mathrm{rank}}}{2} = 1$, every positive trace scale $c > 0$ in $R$, and every charged-lepton root-mass triple $u = (u_0, u_1, u_2) \in R^3$ whose $S_3$-doublet vector $3 P_{\mathrm{std}} u =\allowbreak{} (2u_0 -\allowbreak{} u_1 -\allowbreak{} u_2,\; 2u_1 -\allowbreak{} u_0 -\allowbreak{} u_2,\; 2u_2 -\allowbreak{} u_0 -\allowbreak{} u_1)$ and $S_3$-singlet vector $3 P_{\mathbf{1}} u =\allowbreak{} (u_0 +\allowbreak{} u_1 +\allowbreak{} u_2)(1, 1, 1)$ satisfy the three-strand Schur--Weyl dimension balance \cite{koide1983prd}
+\[
+\|3 P_{\mathrm{std}} u\|_3^2 \cdot c(n_{\mathrm{rank}}^3 - 2 n_{\mathrm{rank}}) = \|3 P_{\mathbf{1}} u\|_3^2 \cdot c(2 n_{\mathrm{rank}}),
+\]
+the fibre rank is $n_{\mathrm{rank}} = 2$, the root-mass triple satisfies $3(u_0^2 +\allowbreak{} u_1^2 +\allowbreak{} u_2^2) =\allowbreak{} 2(u_0 +\allowbreak{} u_1 +\allowbreak{} u_2)^2$, the homogeneous quadratic resolvent $u_2^2 -\allowbreak{} 4(u_0 +\allowbreak{} u_1)u_2 +\allowbreak{} (u_0^2 +\allowbreak{} u_1^2 -\allowbreak{} 4u_0 u_1)$ vanishes, and the squared masses $(m_0, m_1, m_2) =\allowbreak{} (u_0^2, u_1^2, u_2^2)$ annihilate the radical-free quartic polynomial $\bigl((m_0 +\allowbreak{} m_1 +\allowbreak{} m_2)^2 -\allowbreak{} 4(m_0^2 +\allowbreak{} m_1^2 +\allowbreak{} m_2^2)\bigr)^2 -\allowbreak{} 64\,m_0 m_1 m_2(m_0 +\allowbreak{} m_1 +\allowbreak{} m_2)$.
+  \item \textbf{Coordinate-free reduced-Burau Hecke relations and Wigner $\mathrm{SU}(4)$ Casimir extension.} For every dimension $m \in \mathbb{N}$, deformation element $t \in R$, adjacent index $r + 1 < m$, and vector $v \colon \{0, \dots, m - 1\} \to R$, define the coordinate-free reduced-Burau operator $B_r(v)_k := v_k$ for $k \neq r$ and $B_r(v)_r :=\allowbreak{} -t v_r +\allowbreak{} [1 \le\allowbreak{} r]\,t v_{r-1} +\allowbreak{} [r +\allowbreak{} 1 <\allowbreak{} m]\,v_{r+1}$ \cite{jones1987,bigelow2001}. Then $B_r$ satisfies both the Iwahori--Hecke quadratic relation and the adjacent Artin braid relation identically on every coordinate $k$,
+\[
+B_r(B_r v)_k = (1 - t) B_r(v)_k + t v_k, \qquad B_r\bigl(B_{r+1}(B_r v)\bigr)_k = B_{r+1}\bigl(B_r(B_{r+1} v)\bigr)_k,
+\]
+while for every coupling $\kappa \in \mathbb{Z}$, doubled spin $s = 2S \in \mathbb{N}$, and doubled isospin $t_{\mathrm{iso}} =\allowbreak{} 2T \in \mathbb{N}$, the supermultiplet Casimir energy $E_\kappa(s, t_{\mathrm{iso}}) :=\allowbreak{} \kappa\bigl(\max(s, t_{\mathrm{iso}})^2 +\allowbreak{} \min(s, t_{\mathrm{iso}})^2 +\allowbreak{} 8\max(s, t_{\mathrm{iso}}) +\allowbreak{} 4\min(s, t_{\mathrm{iso}})\bigr)$ of Wigner \cite{wigner1937} restricts at $s = 0$ to the linear-cusp isospin energy $E_\kappa(0, t_{\mathrm{iso}}) =\allowbreak{} \kappa(t_{\mathrm{iso}}^2 +\allowbreak{} 8 t_{\mathrm{iso}})$.
+  \item \textbf{Baryon-number modulo three superselection and vanishing proton open-channel decay width.} Assume \hyperref[conj:borromean-diquark-quadrupole-split]{the Borromean diquark--quadrupole split conjecture} holds for $(q, q_{1/2}, m_p, m_n, m_e, \Delta m_{\mathrm{strong}}, \Delta m_{\mathrm{quad}}, \Delta m_{np}, Q_\beta)$ in $R$ with $0 < m_p$. On any finite channel set $\mathcal{I}$ carrying integer baryon numbers $B \colon \mathcal{I} \to \mathbb{Z}$ from $\mathfrak{sl}_3$ colour-singlet triality \cite{kashiwara1990}, energies $E \colon \mathcal{I} \to R$, proton and neutron states $p, n \in \mathcal{I}$ with $B(p) = 1$, $E(p) = m_p$, and $E(n) = m_n$, three-generation electroweak transition selection $B(i) - B(p) \in 3\mathbb{Z}$ on allowed channels, single-baryon floor $B(i) =\allowbreak{} 1 \implies (i =\allowbreak{} p \lor i =\allowbreak{} n \lor m_p \le\allowbreak{} E(i))$, and multi-baryon threshold $\vert B(i)\vert m_p -\allowbreak{} B_{\max} \le\allowbreak{} E(i)$ whenever $2 \le \vert B(i)\vert $ with $B_{\max} \le m_p$, the proton is a ground state of the residue class $B \equiv 1 \pmod 3$ \cite{pusz-woronowicz1978}, and for every partial-width assignment $\gamma \colon \mathcal{I} \to M$ into an additive commutative monoid $M$, the open-channel proton decay width vanishes:
+\[
+\sum_{\substack{i \in \mathcal{I},\; \mathrm{allowed}(i) \\ E(i) < E(p)}} \gamma(i) = 0.
+\]
+  \item \textbf{Joint Type-B four-strand boundary equipartition and proton-calibrated muon counterterm signs.} Let $z \in R$ satisfy the canonical \refterm{hecke-normal-form}{Hecke normal form} (\hyperref[def:hecke-normal-form]{Hecke normal form in $H_n(q)$}) weight equation $z(q^2 + 1) = q^3$ \cite{rozansky1995,kashaev1997}, define the four-strand boundary Markov polynomial $\mathrm{tr}_{M,4}(P_1) :=\allowbreak{} h^5 z(z^2 -\allowbreak{} h z -\allowbreak{} 1)$, and let $\delta k =\allowbreak{} (\delta k_0, \delta k_1, \delta k_2) \in R^3$ satisfy three-quark cyclic boundary equipartition $\delta k_0 =\allowbreak{} \delta k_1 =\allowbreak{} \delta k_2$ with $\delta k_0 +\allowbreak{} \delta k_1 +\allowbreak{} \delta k_2 =\allowbreak{} -\mathrm{tr}_{M,4}(P_1)\,\Lambda_{\mathrm{Bor}}$, strong isospin split $\Delta m_{np}^{\mathrm{strong}} =\allowbreak{} (q^2 -\allowbreak{} 1)^4 m_p$, and Fréchet sensitivity $D_\eta\,dM_\mu = -2\,\delta k_0$. Whenever $0 < m_p$, $0 < \Lambda_{\mathrm{Bor}}$, and $0 < D_\eta$, one has
+\[
+3\,\delta k_0 = -\mathrm{tr}_{M,4}(P_1)\,\Lambda_{\mathrm{Bor}}, \qquad \mathrm{tr}_{M,4}(P_1) < 0, \qquad 0 < \delta k_0, \qquad dM_\mu < 0, \qquad 0 < \Delta m_{np}^{\mathrm{strong}}.
+\]
+  \item \textbf{Generic-parameter exclusions of Müger de-equivariantisation, scaled-flip Hecke matching, and subadditive three-knot fission.} First, for any braided monoidal category $\mathcal{C}$ whose reconstructed Müger-centre group is trivial \cite{deligne1990} and any non-trivial observable gauge group $G_{\mathrm{obs}}$ ($\exists g \in G_{\mathrm{obs}},\; g \neq\allowbreak{} 1$), no group isomorphism $G_{\mathrm{obs}} \simeq\allowbreak{} G(Z_2(\mathcal{C}))$ exists. Second, for every unit $s \in R^\times$ with $s^4 \neq 1$ and every non-zero $x \in R$, the pair $(x s,\; -x s^{-3})$ cannot coincide with either $(y, -y)$ or $(-y, y)$ for any $y \in R$. Third, any single-braid energy functional $E_{\mathrm{tow}} \colon \mathbb{N} \to\allowbreak{} R$ satisfying subadditivity $E_{\mathrm{tow}}(9) \le\allowbreak{} 3 E_{\mathrm{tow}}(3)$ excludes the three-body fission threshold $3 E_{\mathrm{tow}}(3) <\allowbreak{} E_{\mathrm{tow}}(9)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof of the pre-fibre Standard Model hypothesis reductions and generic-parameter exclusions}]
+  \label{prf:post-landing-sm-class-discharges}
+  \blockannot[compiled]{prf:post-landing-sm-class-discharges}{QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package}{quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges-proof.md}
+  \uses{thm:post-landing-sm-class-discharges, def:quantum-observable-universe, def:aether-parameter, def:hecke-normal-form, conj:borromean-diquark-quadrupole-split}
+The five statements combine combinatorial identities over $\mathbb{N}$ and $\mathbb{Z}$ with ordered-ring inequalities derived from $1 < q_{1/2}$ and $q_{1/2}^2 = q$, which imply $1 < q$.
+
+For item (1), direct evaluation gives $\binom{0}{2} = \binom{1}{2} = 0$ and $\binom{2}{2} = 1$, while for $n_{\mathrm{rank}} = m + 3$ Pascal's recurrence gives $\binom{m + 3}{2} =\allowbreak{} \binom{m + 2}{2} +\allowbreak{} (m +\allowbreak{} 2) \ge\allowbreak{} 2$, so $\binom{n_{\mathrm{rank}}}{2} = 1$ forces $n_{\mathrm{rank}} = 2$. Substituting $n_{\mathrm{rank}} = 2$ into the symmetric and mixed Schur--Weyl dimension weights yields $c(2^3 - 2 \cdot 2) = 4c$ and $c(2 \cdot 2) = 4c$. Because $0 < c$ in the strictly ordered domain $R$, the common factor $4c > 0$ cancels from the sector-balance equation to give $\|3 P_{\mathrm{std}} u\|_3^2 =\allowbreak{} \|3 P_{\mathbf{1}} u\|_3^2$. Expanding both Euclidean norms over $R$ yields
+
+\[
+(2u_0 - u_1 - u_2)^2 + (2u_1 - u_0 - u_2)^2 + (2u_2 - u_0 - u_1)^2 = 3(u_0 + u_1 + u_2)^2,
+\]
+which simplifies to $9(u_0^2 +\allowbreak{} u_1^2 +\allowbreak{} u_2^2) -\allowbreak{} 3(u_0 +\allowbreak{} u_1 +\allowbreak{} u_2)^2 =\allowbreak{} 3(u_0 +\allowbreak{} u_1 +\allowbreak{} u_2)^2$; cancelling $3 \neq 0$ gives $3(u_0^2 +\allowbreak{} u_1^2 +\allowbreak{} u_2^2) =\allowbreak{} 2(u_0 +\allowbreak{} u_1 +\allowbreak{} u_2)^2$. Rearranging $3(u_0^2 +\allowbreak{} u_1^2 +\allowbreak{} u_2^2) -\allowbreak{} 2(u_0 +\allowbreak{} u_1 +\allowbreak{} u_2)^2 =\allowbreak{} 0$ isolates the monic quadratic $u_2^2 -\allowbreak{} 4(u_0 +\allowbreak{} u_1)u_2 +\allowbreak{} (u_0^2 +\allowbreak{} u_1^2 -\allowbreak{} 4u_0 u_1) =\allowbreak{} 0$, and squaring twice to eliminate the cross-products $u_i u_j$ produces the quartic identity in $(u_0^2, u_1^2, u_2^2)$.
+
+For item (2), when $k \neq r$, $B_r(v)_k = v_k$, so $B_r(B_r v)_k =\allowbreak{} v_k =\allowbreak{} (1 -\allowbreak{} t)v_k +\allowbreak{} t v_k$. When $k = r$, substituting $B_r(v)_{r-1} = v_{r-1}$ and $B_r(v)_{r+1} = v_{r+1}$ into $B_r(B_r v)_r$ gives
+
+\[
+B_r(B_r v)_r = -t\bigl(-t v_r + [1 \le r]\,t v_{r-1} + [r + 1 < m]\,v_{r+1}\bigr) + [1 \le r]\,t v_{r-1} + [r + 1 < m]\,v_{r+1} = (1 - t)B_r(v)_r + t v_r.
+\]
+
+For the adjacent braid identity at $r + 1 < m$, every coordinate $k \notin \{r, r + 1\}$ is fixed by both $B_r$ and $B_{r+1}$. On $k = r$, expanding the three successive updates shows that both $B_r(B_{r+1}(B_r v))_r$ and $B_{r+1}(B_r(B_{r+1} v))_r$ simplify to $-t v_{r+1} +\allowbreak{} [1 \le\allowbreak{} r]\,t v_{r-1} +\allowbreak{} [r +\allowbreak{} 2 <\allowbreak{} m]\,v_{r+2}$; on $k = r + 1$, both sides simplify to $-t^2 v_r +\allowbreak{} [1 \le\allowbreak{} r]\,t^2 v_{r-1} +\allowbreak{} [r +\allowbreak{} 2 <\allowbreak{} m]\,v_{r+2}$. For Wigner's Casimir functional $E_\kappa(s, t_{\mathrm{iso}})$, setting $s = 0$ yields $\max(0, t_{\mathrm{iso}}) =\allowbreak{} t_{\mathrm{iso}}$ and $\min(0, t_{\mathrm{iso}}) = 0$, whence $E_\kappa(0, t_{\mathrm{iso}}) =\allowbreak{} \kappa(t_{\mathrm{iso}}^2 +\allowbreak{} 8 t_{\mathrm{iso}})$.
+
+For item (3), under \hyperref[conj:borromean-diquark-quadrupole-split]{the Borromean diquark--quadrupole split conjecture}, $(q +\allowbreak{} q^{-1})^3 \Delta m_{np} =\allowbreak{} q_{1/2}^{-1}\bigl(h^4(h^2 +\allowbreak{} 2)(h^2 +\allowbreak{} 3)\bigr)m_p$ and $m_n = m_p + \Delta m_{np}$. Since $1 < q_{1/2}$ implies $1 < q$, $0 < h$, $0 < q_{1/2}^{-1}$, and $0 < (q + q^{-1})^3$, cancelling $(q + q^{-1})^3$ yields $0 < \Delta m_{np}$ and therefore $m_p < m_n$. Next, every allowed channel $i$ satisfies $B(i) = B(p) + 3k$ for some $k \in \mathbb{Z}$, so $B(i) \equiv B(p) \equiv 1 \pmod 3$. For any $i \in \mathcal{I}$ with $B(i) \equiv 1 \pmod 3$, either $B(i) = 1$ — in which case $E(i) \in \{m_p, m_n\}$ or $m_p \le E(i)$, all satisfying $E(p) = m_p \le E(i)$ since $m_p < m_n$ — or $B(i) = 1 - 3m$ with $m \neq 0$, which forces $\vert B(i)\vert  \ge 2$ and hence $E(i) \ge\allowbreak{} \vert B(i)\vert m_p -\allowbreak{} B_{\max} \ge\allowbreak{} 2 m_p -\allowbreak{} m_p =\allowbreak{} m_p =\allowbreak{} E(p)$. Thus no allowed channel satisfies $E(i) < E(p)$; the filtered index set is empty, and the open-channel decay-width sum is $0$.
+
+For item (4), cyclic equality $\delta k_0 =\allowbreak{} \delta k_1 =\allowbreak{} \delta k_2$ turns $\delta k_0 +\allowbreak{} \delta k_1 +\allowbreak{} \delta k_2 =\allowbreak{} -\mathrm{tr}_{M,4}(P_1)\,\Lambda_{\mathrm{Bor}}$ directly into $3\,\delta k_0 =\allowbreak{} -\mathrm{tr}_{M,4}(P_1)\,\Lambda_{\mathrm{Bor}}$, and the canonical Markov relation $z(q^2 + 1) = q^3$ clears $\mathrm{tr}_{M,4}(P_1) =\allowbreak{} h^5 z(z^2 -\allowbreak{} h z -\allowbreak{} 1)$ to
+
+\[
+q^2(q^2 + 1)^3\,\mathrm{tr}_{M,4}(P_1) = -(q^2 - 1)^5(q^4 + q^2 + 1).
+\]
+
+Because $1 < q$ implies $0 < q^2 - 1$, $0 < q^2(q^2 + 1)^3$, and $0 < q^4 + q^2 + 1$, it follows that $\mathrm{tr}_{M,4}(P_1) < 0$ and $\Delta m_{np}^{\mathrm{strong}} =\allowbreak{} (q^2 -\allowbreak{} 1)^4 m_p >\allowbreak{} 0$. With $0 < \Lambda_{\mathrm{Bor}}$, $3\,\delta k_0 =\allowbreak{} (-\mathrm{tr}_{M,4}(P_1))\Lambda_{\mathrm{Bor}} >\allowbreak{} 0$ gives $0 < \delta k_0$; since $0 < D_\eta$ and $D_\eta\,dM_\mu = -2\,\delta k_0 < 0$, cancelling $D_\eta$ yields $dM_\mu < 0$.
+
+For item (5), if $\psi \colon G_{\mathrm{obs}} \xrightarrow{\sim} G(Z_2(\mathcal{C}))$ were a group isomorphism into a trivial group, then $\psi(g) = 1 = \psi(1)$ and injectivity would force $g = 1$ for every $g \in G_{\mathrm{obs}}$, contradicting $g \neq 1$. Next, if $x s = \pm y$ and $-x s^{-3} = \mp y$, adding the two equalities eliminates $y$ to give $x s^{-3} = x s$; multiplying by $s^3$ gives $x(s^4 - 1) = 0$, contradicting $x \neq 0$ and $s^4 \neq 1$ in the integral domain $R$. Finally, $E_{\mathrm{tow}}(9) \le\allowbreak{} 3 E_{\mathrm{tow}}(3)$ directly contradicts $3 E_{\mathrm{tow}}(3) <\allowbreak{} E_{\mathrm{tow}}(9)$ in the linear order on $R$.
+\end{proof}
+
 \phantomsection\label{prose:sm-gating-objects}
 The Standard Model's open parameters are not independent problems. Tracing each
 blocker backwards, they funnel into \textbf{three} missing objects. Closing any one
@@ -94626,6 +94871,16 @@ George Gasper and Mizan Rahman.
 \newblock Number~96 in Encyclopedia of Mathematics and its Applications.
   Cambridge University Press, 2nd edition, 2004.
 
+\bibitem{gasser-hoferichter-leutwyler-rusetsky-2020}
+J.~Gasser, M.~Hoferichter, H.~Leutwyler, and A.~Rusetsky.
+\newblock {Cottingham formula and nucleon polarizabilities}.
+\newblock 2020.
+
+\bibitem{gasser-leutwyler1975}
+J.~Gasser and H.~Leutwyler.
+\newblock {Implications of scaling for the proton-neutron mass difference}.
+\newblock {\em Nuclear Physics B}, 94(2):269--310, 1975.
+
 \bibitem{gatermann-parrilo2004}
 Karin Gatermann and Pablo~A. Parrilo.
 \newblock {Symmetry groups, semidefinite programs, and sums of squares}.
@@ -95109,6 +95364,11 @@ Rinat~M. Kashaev.
 \newblock {Quantization of Teichm{\"u}ller spaces and the quantum dilogarithm}.
 \newblock {\em Letters in Mathematical Physics}, 43(2):105--115, 1998.
 
+\bibitem{kashiwara1990}
+Masaki Kashiwara.
+\newblock {Crystalizing the q-analogue of universal enveloping algebras}.
+\newblock {\em Communications in Mathematical Physics}, 133:249--260, 1990.
+
 \bibitem{kashiwara1991}
 Masaki Kashiwara.
 \newblock {On crystal bases of the $Q$-analogue of universal enveloping
@@ -95280,6 +95540,11 @@ Toshitake Kohno.
 \newblock {Monodromy representations of braid groups and Yang-Baxter
   equations}.
 \newblock {\em Annales de l'Institut Fourier}, 37(4):139--160, 1987.
+
+\bibitem{koide1983prd}
+Yoshio Koide.
+\newblock {New view of quark and lepton mass hierarchy}.
+\newblock {\em Physical Review D}, 28(1):252--254, 1983.
 
 \bibitem{komendarczyk2008}
 Rafal Komendarczyk.
@@ -96470,6 +96735,12 @@ Erik Verlinde.
 \newblock {Fusion rules and modular transformations in 2D conformal field
   theory}.
 \newblock {\em Nuclear Physics B}, 300:360--376, 1988.
+
+\bibitem{walker-loud-carlson-miller2012}
+Andr{\'{e}} Walker-Loud, Carl~E. Carlson, and Gerald~A. Miller.
+\newblock {Electromagnetic Self-Energy Contribution to $M_p - M_n$ and the
+  Isovector Nucleon Magnetic Polarizability}.
+\newblock {\em Physical Review Letters}, 108(23):232301, 2012.
 
 \bibitem{walton-wang2016}
 Chelsea Walton and Xingting Wang.
