@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2247,
+      "count": 2249,
       "unit": "open beans"
     }
   },
@@ -10868,7 +10868,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:54Z",
-      "updatedAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T04:57:20Z",
       "preview": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding t",
       "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
       "page": "qou-10v9/"
@@ -33627,34 +33627,34 @@
       "page": "qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit/"
     },
     {
-      "id": "qou-ac1r--inner-gamma-w-radiative-box-axial-dressing-and-atomic-elec",
-      "title": "Inner \\u03b3W radiative box \\u0394_R^V(\\u03b1(q_0), v_weak), axial dressing \\u03b4_RC^\\u03bb, and atomic electron-binding boundary shift \\u0394B_e(Z) for free-neutron lifetime \\u03c4_n (+4.29% -> <1%) and superallowed Ft (+1.34% -> <0.5%; closes qou-serz)",
-      "status": "todo",
+      "id": "qou-ac1r",
+      "title": "Inner γW radiative box Δ_R^V(α(q_0), v_weak), axial dressing δ_RC^λ, and atomic electron-binding boundary shift ΔB_e(Z) for free-neutron lifetime τ_n (+4.29% -> <1%) and superallowed Ft (+1.34% -> <0.5%; closes qou-serz)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T23:08:55Z",
-      "updatedAt": "2026-12-08T23:08:55Z",
+      "updatedAt": "2026-12-09T05:28:00Z",
       "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (closes `qou-serz`): derive and formalize the inner $\\gamma W$ radiative box $\\Delta_R^V(\\alpha(q_0), v_{\\mathrm{weak}})$, axial dressing $\\delta_{\\mathrm{RC}}^\\lambda$, and atomic electron-binding boundary shift $\\Delta B_e(Z)$ for free-neutron lifetime $\\tau_n$ (`+4.29% -> <1%`) and superallowed $0^+ \\to 0^+$ $\\mathcal{F}t$ (`+1.34% -> <",
       "file": "beans/defs/qou-ac1r--inner-gamma-w-radiative-box-axial-dressing-and-atomic-elec.md",
-      "page": "qou-ac1r--inner-gamma-w-radiative-box-axial-dressing-and-atomic-elec/"
+      "page": "qou-ac1r/"
     },
     {
-      "id": "qou-ac2t--tf-cg-half-twist-skein-framing-proof-and-k2-sphere-density",
-      "title": "TF-CG half-twist skein framing proof (s = q^(2-k/2)/[2]_q, 3.79% mean / 2.26% weighted binding) + K2 sphere-density (r_0 = \\u03bb\\u0304_\\u03c0, a_kin = 8.0224 MeV) Pauli-ladder scale unification across 2,542 nuclides and 1,009 Q_{\\u03b2\\u207b} transitions (qou-8d6i)",
-      "status": "todo",
+      "id": "qou-ac2t",
+      "title": "TF-CG half-twist skein framing proof (s = q^(2-k/2)/[2]_q, 3.79% mean / 2.26% weighted binding) + K2 sphere-density (r_0 = λ̄_π, a_kin = 8.0224 MeV) Pauli-ladder scale unification across 2,542 nuclides and 1,009 Q_{β⁻} transitions (qou-8d6i)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T23:08:55Z",
-      "updatedAt": "2026-12-08T23:08:55Z",
+      "updatedAt": "2026-12-09T05:50:13Z",
       "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (`qou-8d6i`): formalize the `TF-CG` half-twist skein framing proof ($s = q^{2 - k/2}/[2]_q$, `3.79%` mean / `2.26%` weighted binding) and `K2` sphere-density ($r_0 = \\bar{\\lambda}_\\pi$, $a_{\\mathrm{kin}} = 8.0224\\,\\mathrm{MeV}$) Pauli-ladder scale unification across all `2,542` nuclides and `1,009` $Q_{\\beta^-}$ transitions (`0` fitted par",
       "file": "beans/defs/qou-ac2t--tf-cg-half-twist-skein-framing-proof-and-k2-sphere-density.md",
-      "page": "qou-ac2t--tf-cg-half-twist-skein-framing-proof-and-k2-sphere-density/"
+      "page": "qou-ac2t/"
     },
     {
       "id": "qou-ac3b--inter-nucleon-color-tube-extensive-channel-and-3a-strand-s",
@@ -33747,19 +33747,19 @@
       "page": "qou-ac8h--wave-3-accuracy-4-composite-nuclear-beta-decay-half-lives/"
     },
     {
-      "id": "qou-ac9f--wave-3-accuracy-5-few-body-light-cluster-binding-a2-12-and",
-      "title": "Wave-3 Accuracy 5 \\u2014 Few-body light cluster binding (A=2..12: 2H, 3H, 6Li halo, 12C 3\\u03b1) & touching-dumb-bell 2\\u03b1 8Be -> 2\\u03b1 Gamow resonance width \\u0393(8Be) (-87.0%)",
-      "status": "todo",
+      "id": "qou-ac9f",
+      "title": "Wave-3 Accuracy 5 — Few-body light cluster binding (A=2..12: 2H, 3H, 6Li halo, 12C 3α) & touching-dumb-bell 2α 8Be -> 2α Gamow resonance width Γ(8Be) (-87.0%)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T00:40:04Z",
-      "updatedAt": "2026-12-09T00:40:04Z",
-      "preview": "Owner-approved Wave-3 Accuracy 5 under `qou-10v9`: derive and formalize few-body light cluster binding ($A=2..12$: ${}^2\\mathrm{H}, {}^3\\mathrm{H}, {}^6\\mathrm{Li}$ halo, ${}^{12}\\mathrm{C}$ $3\\alpha$) and the touching-dumb-bell $2\\alpha$ ${}^8\\mathrm{Be} \\to 2\\alpha$ Gamow resonance width $\\Gamma({}^8\\mathrm{Be})$ (`-87.0%`; `ACCURACY.md` Priority #7, Table 3.2a & Table 3.7b), strictly zero-fit.",
+      "updatedAt": "2026-12-09T05:12:49Z",
+      "preview": "Owner-approved Wave-3 Accuracy 5 under `qou-10v9`: derive and formalize few-body light cluster binding ($A=2..12$: ${}^2\\mathrm{H}, {}^3\\mathrm{H}, {}^6\\mathrm{Li}$ halo, ${}^{12}\\mathrm{C}$ $3\\alpha$) and the touching-dumb-bell $2\\alpha$ ${}^8\\mathrm{Be} \\to 2\\alpha$ Gamow resonance width $\\Gamma({}^8\\mathrm{Be})$ (`-87.0%`; `ACCURACY.md` Priority #7, Table 3.2a & Table 3.7b), strictly zero-fit.\n",
       "file": "beans/defs/qou-ac9f--wave-3-accuracy-5-few-body-light-cluster-binding-a2-12-and.md",
-      "page": "qou-ac9f--wave-3-accuracy-5-few-body-light-cluster-binding-a2-12-and/"
+      "page": "qou-ac9f/"
     },
     {
       "id": "qou-acfc",
@@ -94256,6 +94256,36 @@
       "page": "qou-w49j/"
     },
     {
+      "id": "qou-w4d5--wave-4-phase-2b-unsaturated-pre-alpha-a2-3-dipole-regulari",
+      "title": "Wave-4 Phase 2B \\u2014 Unsaturated Pre-\\u03b1 (A = 2, 3) Dipole-Regularized Coupled \\u00b3S\\u2081\\u2013\\u00b3D\\u2081 Deuteron System (G = diag(8,1) Self-Adjoint) & Hall\\u2013Post K_3 Triton Identity (RT-08, RT-09, RT-10)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T04:57:20Z",
+      "preview": "Owner-approved Wave-4 Phase 2B specification (v2.0 Post-Red-Team Scrub; enforces `RT-08`, `RT-09`, `RT-10`, and `REQ-GLOBAL-01..06`).\n\n# **6\\. Strategy 5 (qou-w4d5): Unsaturated Pre-α (A \\= 2, 3\\) Coupled ³S\\_1–³D\\_1 System & Hall–Post K\\_3 Identity**\n\n## **6.1 Resolving the Short-Range Core Trap (RT-08), Self-Adjoint Grid (RT-09), and A \\= 3 Hall–Post Law (RT-10)**\n\n1. **Zero-Fit Dipole-Regulariz",
+      "file": "beans/defs/qou-w4d5--wave-4-phase-2b-unsaturated-pre-alpha-a2-3-dipole-regulari.md",
+      "page": "qou-w4d5--wave-4-phase-2b-unsaturated-pre-alpha-a2-3-dipole-regulari/"
+    },
+    {
+      "id": "qou-w4e2--wave-4-phase-1a-full-3x3-skew-cayley-electroweak-unitarity",
+      "title": "Wave-4 Phase 1A \\u2014 Full 3\\u00d73 Skew-Cayley Electroweak Unitarity, Correlated (V_ud^\\u2605, g_A^\\u2605, \\u0394_R^V) (Ft, \\u03c4_n) Evaluation, & Two-Coupling Projective GQW Weinberg Running (RT-02, RT-03)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T04:57:20Z",
+      "preview": "Owner-approved Wave-4 Phase 1A specification (v2.0 Post-Red-Team Scrub; enforces `RT-02`, `RT-03`, and `REQ-GLOBAL-01..06`).\n\n# **3\\. Strategy 2 (qou-w4e2): Full 3 × 3 Cayley Electroweak Unitarity & Coupled Two-Coupling Weinberg Running**\n\n## **3.1 Full 3 × 3 Division-Free Skew-Cayley Unitarity & Coupled (ℱt, τ\\_n) Evaluation (RT-03 Fix)**\n\nIn `#13277` (`qou-ac1r`), evaluating superallowed 0⁺ → 0⁺",
+      "file": "beans/defs/qou-w4e2--wave-4-phase-1a-full-3x3-skew-cayley-electroweak-unitarity.md",
+      "page": "qou-w4e2--wave-4-phase-1a-full-3x3-skew-cayley-electroweak-unitarity/"
+    },
+    {
       "id": "qou-w4gn",
       "title": "GAP: eps_m per-ELEMENT representative at m>=3 — residue-level lattice model shown insufficient (Addendum 25)",
       "status": "completed",
@@ -94299,6 +94329,51 @@
       "preview": "## Round 57 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8254 (`e9795825b5e02ba1c5315e9cbd5d10db4bc08957`)\n- **Module:** `QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan` (`folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean`), wired into `QOU.lean`.\n- **Theorem:** `balanced_gen_two_sided_inverse_and_eigen_factor`",
       "file": "beans/defs/qou-w4la--push-qou-lean-decls-to-generic-r-7c-base-ring.md",
       "page": "qou-w4la/"
+    },
+    {
+      "id": "qou-w4m3--wave-4-phase-2a-first-principles-delta-m-np-closure-correc",
+      "title": "Wave-4 Phase 2A \\u2014 First-Principles \\u0394m_np Closure: Corrected Relativistic Elastic Born Cottingham (I_0, I_2) + SU(6) Diquark Q_iso + #13260 Type-B Strong Split (RT-04, RT-05)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T04:57:20Z",
+      "preview": "Owner-approved Wave-4 Phase 2A specification (v2.0 Post-Red-Team Scrub; enforces `RT-04`, `RT-05`, and `REQ-GLOBAL-01..06`).\n\n# **4\\. Strategy 3 (qou-w4m3): First-Principles Δm\\_np Closure (Corrected Cottingham \\+ Type-B Strong Split)**\n\n## **4.1 Exact Corrected Relativistic Elastic Born Cottingham Integral (RT-05 Fix)**\n\nTo combine `#13260`'s Stage-T2 H\\_4(q\\_0) Type-B strong split (Δm\\_np^strong",
+      "file": "beans/defs/qou-w4m3--wave-4-phase-2a-first-principles-delta-m-np-closure-correc.md",
+      "page": "qou-w4m3--wave-4-phase-2a-first-principles-delta-m-np-closure-correc/"
+    },
+    {
+      "id": "qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star",
+      "title": "Wave-4 Phase 1B \\u2014 Unified Zero-Fit Nuclear Functional B\\u2605\\u2605(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T04:57:20Z",
+      "preview": "Owner-approved Wave-4 Phase 1B specification (v2.0 Post-Red-Team Scrub; enforces `RT-01`, 0 bulk double-count, and `REQ-GLOBAL-01..06`).\n\n# **2\\. Strategy 1 (qou-w4n1): Unified Zero-Fit Nuclear Functional B★★(Z, N)**\n\n## **2.1 Functional Specification & Anti-Double-Counting Architecture**\n\n### **Requirement REQ-S1-01 (Single Canonical Bulk Base & Five Orthogonal Terms)**\n\nDefine the unified zero-f",
+      "file": "beans/defs/qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star.md",
+      "page": "qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star/"
+    },
+    {
+      "id": "qou-w4s4--wave-4-phase-1c-closing-spacetime-open-interfaces-tl3-h3-a",
+      "title": "Wave-4 Phase 1C \\u2014 Closing Spacetime [OPEN] Interfaces: TL_3/H_3 (2,1) AW(3) q-Heun Accessory Map, Unimodular T_d Cometric O(h) Viscosity Cancellation, & 2 \\u2194 3 Pachner Regge Cocycle (RT-06, RT-07)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T04:57:20Z",
+      "preview": "Owner-approved Wave-4 Phase 1C specification (v2.0 Post-Red-Team Scrub; enforces `RT-06`, `RT-07`, and `REQ-GLOBAL-01..06`).\n\n# **5\\. Strategy 4 (qou-w4s4): Closing Spacetime Spec \\[OPEN\\] Interfaces (AW(3), Unimodular T\\_d Viscosity & 2 ↔ 3 Pachner)**\n\n## **5.1 Genuine TL\\_3(R, q) (2, 1\\) AW(3) Proof of open:q-heun-accessory-holonomy-map (RT-06 Fix)**\n\nWe formalize the actual 2 × 2 (2, 1\\) repres",
+      "file": "beans/defs/qou-w4s4--wave-4-phase-1c-closing-spacetime-open-interfaces-tl3-h3-a.md",
+      "page": "qou-w4s4--wave-4-phase-1c-closing-spacetime-open-interfaces-tl3-h3-a/"
     },
     {
       "id": "qou-w5av",
@@ -109814,14 +109889,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 926,
-        "closed": 334,
-        "open": 592,
+        "total": 931,
+        "closed": 337,
+        "open": 594,
         "inProgress": 27,
-        "todo": 565,
+        "todo": 567,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.36069114470842334,
+        "share": 0.3619763694951665,
         "page": "qou-10v9/"
       },
       {
@@ -110050,8 +110125,8 @@
       }
     ],
     "orphanOpen": 422,
-    "openTotal": 2247,
-    "coveredOpen": 1811,
+    "openTotal": 2249,
+    "coveredOpen": 1813,
     "duplicateIds": 0
   }
 }

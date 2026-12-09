@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-prolate-fcc-quadrupole-wkb",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:prolate-fcc-quadrupole-wkb",
+  "kind": "conjecture",
+  "title": "Polar-valence $\\Lambda_{\\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\\\"oman prolate spheroidal WKB $\\alpha$-tunneling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split"
+  ],
+  "cites": [
+    "references/nilsson1955",
+    "references/rasmussen-segall1956",
+    "references/froman1957",
+    "references/gamow1928"
+  ],
+  "tags": [
+    "alpha-decay",
+    "quadrupole",
+    "prolate-deformation",
+    "wkb",
+    "actinides",
+    "fcc-lattice"
+  ],
+  "text": "prolate-fcc-quadrupole-wkb.md",
+  "provenance": "authored"
+}

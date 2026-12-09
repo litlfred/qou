@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/few-body-alpha-clusters-and-be8-dumbbell-width-20261208",
-    "sha": "2488a436cb87433153a87c65e0f0e7508090017c",
+    "sha": "f1752b3da0f7c7fafd44804f3bb9875378f1d457",
     "pr": "claude/few-body-alpha-clusters-and-be8-dumbbell-width-20261208",
-    "run": "48204519214"
+    "run": "48233984021"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2095,
+      "fileCount": 2097,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     }
   ]

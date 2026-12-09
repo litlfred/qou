@@ -42141,8 +42141,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 184522,
-          "size": "180.2 KB"
+          "bytes": 184585,
+          "size": "180.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -57258,6 +57258,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QuiverMirrorAutomorphismExcluded.lean",
           "bytes": 4874,
           "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/RadialStarSelfConsistentQAlphaAndProlateWkb.lean",
+          "bytes": 30851,
+          "size": "30.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/RadicalPairingIsSignRep.lean",
@@ -112341,8 +112346,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 14768,
-          "size": "14.4 KB"
+          "bytes": 15008,
+          "size": "14.7 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -112770,6 +112775,21 @@
           "size": "2.6 KB"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/prolate-fcc-quadrupole-wkb.jsonld",
+          "bytes": 1106,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/prolate-fcc-quadrupole-wkb.md",
+          "bytes": 1165,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/prolate-fcc-quadrupole-wkb.ts",
+          "bytes": 1627,
+          "size": "1.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation-comparison.jsonld",
           "bytes": 828,
           "size": "828 B"
@@ -113098,6 +113118,61 @@
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-trace-counit-convergence.ts",
           "bytes": 1040,
           "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.jsonld",
+          "bytes": 1542,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.md",
+          "bytes": 6933,
+          "size": "6.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts",
+          "bytes": 1540,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-proof.jsonld",
+          "bytes": 931,
+          "size": "931 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-proof.md",
+          "bytes": 5401,
+          "size": "5.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-proof.ts",
+          "bytes": 1662,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.jsonld",
+          "bytes": 1671,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.lean",
+          "bytes": 1347,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.md",
+          "bytes": 6271,
+          "size": "6.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.qa.json",
+          "bytes": 1663,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.ts",
+          "bytes": 2255,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/root-of-unity-mtc-truncation.jsonld",
@@ -143895,6 +143970,11 @@
           "size": "536 B"
         },
         {
+          "path": "references/froman1957.json",
+          "bytes": 685,
+          "size": "685 B"
+        },
+        {
           "path": "references/ft-dpm-quaternion-kernel-ieee-tit-2014.json",
           "bytes": 1026,
           "size": "1.0 KB"
@@ -148500,6 +148580,11 @@
           "size": "3.0 KB"
         },
         {
+          "path": "references/rasmussen-segall1956.json",
+          "bytes": 558,
+          "size": "558 B"
+        },
+        {
           "path": "references/ratcliffe.json",
           "bytes": 901,
           "size": "901 B"
@@ -150556,8 +150641,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 157602,
-          "size": "153.9 KB"
+          "bytes": 157763,
+          "size": "154.1 KB"
         },
         {
           "path": "schema/subject-audiences.ts",
