@@ -4050,6 +4050,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-08: Prolate spheroidal / deformed-nucleus alpha-decay WKB barrier penetration (qou-ac5a).
   { id: "rasmussen-segall1956" },
   { id: "froman1957" },
+  // 2026-12-08: Ikeda alpha-cluster threshold diagram & Teichmann-Wigner / Lane-Thomas R-matrix resonance width (qou-ac9f).
+  { id: "ikeda-takigawa-horiuchi1968" },
+  { id: "teichmann-wigner1952" },
+  { id: "lane-thomas1958" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

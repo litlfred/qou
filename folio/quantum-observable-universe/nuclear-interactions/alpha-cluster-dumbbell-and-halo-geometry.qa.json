@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f10bee2cb73b",
+          "ts": "5eb498bf3ba0",
+          "lean": "fb296d105f4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot11-ac9f",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:08:24.899Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of prop:alpha-cluster-dumbbell-and-halo-geometry / prf:alpha-cluster-dumbbell-and-halo-geometry and Stage-T2 package alpha_cluster_dumbbell_and_halo_geometry_package in QOU/Nuclear/AlphaClusterDumbBellAndHaloGeometry.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T01:08:24.899Z"
+}

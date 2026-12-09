@@ -317,6 +317,9 @@ export default chapter({
         "radial-star-self-consistent-qalpha-and-prolate-wkb-proof",
         "prolate-fcc-quadrupole-wkb",
         "radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark",
+        "alpha-cluster-dumbbell-and-halo-geometry",
+        "alpha-cluster-dumbbell-and-halo-geometry-proof",
+        "alpha-cluster-dumbbell-and-halo-geometry-comparison",
       ],
     }),
 
