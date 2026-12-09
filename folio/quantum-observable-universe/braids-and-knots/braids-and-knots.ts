@@ -278,6 +278,8 @@ export default chapter({
         "bring-frobenius-traces",
         "bring-frobenius-traces-proof",
         "braid-prime-tests-are-frobenius-tests",
+        "bar-involution-cosymmetry-folding",
+        "bar-involution-cosymmetry-folding-proof",
       ],
     }),
 
@@ -321,6 +323,7 @@ export default chapter({
         "h3-hecke-idempotents",
         "braid-link-types",
         "complements-folded-alcove-walks-weyl-chambers",
+        "bar-involution-cosymmetry-folding-rostov-remark",
       ],
     }),
 

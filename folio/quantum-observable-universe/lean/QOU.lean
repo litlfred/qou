@@ -3377,3 +3377,4 @@ import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.PreTranscription.FoldedWalkJetCutoff
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
+import QOU.PreTranscription.BarInvolutionCosymmetryFolding

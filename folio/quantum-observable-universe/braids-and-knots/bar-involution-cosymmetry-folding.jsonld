@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-bar-involution-cosymmetry-folding",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:bar-involution-cosymmetry-folding",
+  "kind": "theorem",
+  "title": "Involutive Block-Folding, Eightfold Cubic Complexity Reduction, and Cosymmetry Kernel-Face Certificates",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "tags": [
+    "bar-invariance",
+    "involutive-operators",
+    "cosymmetry",
+    "conic-duality",
+    "complexity"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_cosymmetry_folding_package",
+  "text": "bar-involution-cosymmetry-folding.md",
+  "leanSource": "bar-involution-cosymmetry-folding.lean",
+  "provenance": "authored"
+}
