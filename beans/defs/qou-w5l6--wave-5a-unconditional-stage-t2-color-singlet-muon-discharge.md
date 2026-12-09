@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w5l6
-title: "Wave-5A Gap-Closure 6 \u2014 Unconditional Stage-T2 [CommRing R] N_c = 3 Z/3Z Color-Singlet Equipartition Discharge of TypeBMuonCountertermClass (+211.21 ppb -> -1.025 ppb [Derived], TypeBMuonEquipartitionDischarge.lean)"
-status: in-progress
+# qou-w5l6
+title: Wave-5A Gap-Closure 6 — Unconditional Stage-T2 [CommRing R] N_c = 3 Z/3Z Color-Singlet Equipartition Discharge of TypeBMuonCountertermClass (+211.21 ppb -> -1.025 ppb [Derived], TypeBMuonEquipartitionDischarge.lean)
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T10:43:35Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -124,3 +123,5 @@ Execute strictly under the serialized Lean lock (/tmp/qou-lean-gate.lock, ≤ 3�
 * **Row-2 Lack of 1p Core & Coulson–Bent Hybridization (qou-w5c7):**  
   * H. A. Bent, *An appraisal of valence-bond structures and hybridization in compounds of the first-row elements*, *Chem. Rev.* **61** (1961), 275–311.  
   * W. Kutzelnigg, *Chemical bonding in higher main group elements*, *Angew. Chem. Int. Ed.* **23** (1984), 272–295.
+
+- 2026-12-09T10:43Z (merge-steward): Completed Wave-5A Gap-Closure 6 (`QOU.StandardModel.TypeBMuonEquipartitionDischarge` Stage-`T2` `0 sorry` + 85-dps witness: `N_c = 3` `Z/3Z` color-singlet equipartition unconditionally discharging `TypeBMuonCountertermClass`, promoting `-1.0250 ppb` `-0.0471σ` proton-pinned `m_μ` to `[Derived]` and collapsing Koide `m_τ/m_e` offset to `-0.898 ppb`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13299 (`446e9609038633569835f06febb2267309e43a6a` -> `e4c27f22c5fcd6984341efbc998448fc686472c6`).
