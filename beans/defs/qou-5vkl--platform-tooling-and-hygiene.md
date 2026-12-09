@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:56Z
-updated_at: 2026-12-09T13:05:09Z
+updated_at: 2026-12-09T13:49:27Z
 ---
 
 qou-side platform work, witness integrity, bean hygiene, and the migration onto current folio-assistant.
@@ -49,3 +49,5 @@ Owner-approved Wave-6 Standard Model Full 27-Monomial `L_SM` Closure Rollout (20
 - [x] `qou-w6s4` (completed in `#13306` @ `471e3815215a`): Sector V Ops `#25–#26A` — Heavy quark masses `(m_t, m_b, m_c)` via `Λ^{even} K⁵` gauge–Yukawa Pendleton–Ross IR focusing (`y_t = g_U`), `5̄` `y_b = y_τ` lock, & trace-free `B - L` Georgi–Jarlskog Clebsch `3(+1) + 1(-3) = 0` (`QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean`);
 - [x] `qou-w6s5` (completed in `#13303` @ `ad3e4736f652`): Sector V Ops `#25–#26B` — Heavy CKM `(|V_cb|, |V_ub|)`, `δ_CKM`, & Jarlskog `J_CP ≠ 0` from common-scale complex nearest-neighbor skew-Cayley `U_u† U_d ∈ SU(3)` with `θ̄_QCD = 0` (`QOU/StandardModel/ComplexSkewCayleyJarlskog.lean`);
 - [x] `qou-w6s6` (completed in `#13305` @ `092a8a177b3f`): Sector V Op `#27` — Sub-eV neutrino splittings `(Δm²₃₁, Δm²₂₁)` & `U_PMNS` (`θ₁₂, θ₂₃, θ₁₃, δ_CP`) locking Majorana `M_R` strictly to `qou-w5e5`'s Weinberg `B - L` scale `M_R(q₀)` + `A₄ ⊂ Aut(Σ₄)` TBM frame dressed by `U_e†` (`QOU/StandardModel/BringA4SeesawPMNS.lean`).
+
+- 2026-12-09T13:49Z (merge-steward): Landed Batch 1 leaf uplift (`22` modules `Stage T4 -> Stage T2`, `pre-transcription-baseline.json` `1,559 -> 1,532` [`-27`], `base-ring-baseline.json` `1,264 -> 1,238` [`-26`]) and landed on `origin/main` via PR #13311 (`95b3d446bb59b1b5e82941ca73a23250f0376ca4` -> `d3815e3b75a2f3f5dec1d6329349155dfcee4aa8`).
