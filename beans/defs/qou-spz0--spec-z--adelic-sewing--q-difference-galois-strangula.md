@@ -6,7 +6,7 @@ status: in-progress
 type: milestone
 priority: high
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-09T11:30:20Z
+updated_at: 2026-12-09T11:43:23Z
 ---
 
 Parent milestone tracking the eight owner-approved work packages (2026-12-08):
@@ -45,7 +45,7 @@ Owner-approved Next-Wave Accuracy packages (2026-12-08, `parent: qou-10v9`):
 
 Owner-approved Wave-5 Post-Wave-4 Gap-Closure Rollout (2026-12-09, `/tmp/qou6.md`, linked under `qou-spz0` / `qou-5vkl` / `qou-10v9`):
 - [ ] `qou-w5n1` (`in-progress`): Davies–Nix Yukawa-folded `1/r` Maxwell Coulomb + FCC droplet surface-symmetry stiffening + Nilsson–Strutinsky prolate `ΔB_def(β₂)` (`QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean`);
-- [ ] `qou-w5n2` (`todo`): Proved topological simplicial + 4-row Jucys–Murphy `[k⁴]` `2k(k-4)` zero-crossing (`A = 16`) regime splice for `A = 2..16` (`QOU/Nuclear/SimplicialRegimeBoundary.lean`);
+- [x] `qou-w5n2` (completed in `#13304` @ `520360756dc6`): Proved topological simplicial + 4-row Jucys–Murphy `[k⁴]` `2k(k-4)` zero-crossing (`A = 16`) regime splice for `A = 2..16` (`QOU/Nuclear/SimplicialRegimeBoundary.lean`);
 - [x] `qou-w5n3` (completed in `#13300` @ `7c2432fb9bf1`): Zero-fit Otsuka monopole tensor (`1f_{7/2}` iron-peak) spin-saturation law + `T = 0` `N ≈ Z` deuteron condensate (`QOU/Nuclear/OtsukaMonopoleTensor.lean`);
 - [x] `qou-w5m4` (completed in `#13302` @ `438997c4c352`): Dispersive inelastic `T₁(0, Q²)` magnetic-polarizability subtraction & Breit–Darwin recoil closing `Δm_np < 2.5 keV` (`< 0.20%`) and `Q_{β⁻}(n) < 0.30%`;
 - [x] `qou-w5e5` (completed in `#13291` @ `bb585ff3c4a0`): Two-stage projective GQW electroweak threshold RG (`N_H = 2` Type-B Higgs & bar-chiral `M_R(q₀)`) + bottle-vs-beam `τ_n(q₀)` discriminator (`QOU/StandardModel/TwoStageWeinbergThresholdRG.lean`);

@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w5n2
-title: "Wave-5A Gap-Closure 2 \u2014 Proved Topological Simplicial + 4-Row Jucys\u2013Murphy [k\u2074] 2k(k-4) Zero-Crossing (A = 16) Regime Splice for A = 2..16 (SimplicialRegimeBoundary.lean, 11.19% -> < 2.0%)"
-status: todo
+# qou-w5n2
+title: Wave-5A Gap-Closure 2 — Proved Topological Simplicial + 4-Row Jucys–Murphy [k⁴] 2k(k-4) Zero-Crossing (A = 16) Regime Splice for A = 2..16 (SimplicialRegimeBoundary.lean, 11.19% -> < 2.0%)
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T11:43:23Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -127,3 +126,5 @@ Execute strictly under the serialized Lean lock (/tmp/qou-lean-gate.lock, ≤ 3�
 * **Row-2 Lack of 1p Core & Coulson–Bent Hybridization (qou-w5c7):**  
   * H. A. Bent, *An appraisal of valence-bond structures and hybridization in compounds of the first-row elements*, *Chem. Rev.* **61** (1961), 275–311.  
   * W. Kutzelnigg, *Chemical bonding in higher main group elements*, *Angew. Chem. Int. Ed.* **23** (1984), 272–295.
+
+- 2026-12-09T11:43Z (merge-steward): Completed Wave-5A Gap-Closure 2 (`QOU.Nuclear.SimplicialRegimeBoundary` Stage-`T2` `0 sorry` + 85-dps witness: proved `A = 2..16` topological simplicial + 4-row Jucys-Murphy `[k^4]` `2k(k-4)` zero-crossing `k = 4` regime splice cutting light-regime median error `9.41% -> 1.88%` and global `2,542` binding median to `0.745% / 1.254%`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13304 (`420ea6184e88d7e23186ec2b0c7c334eac099454` -> `520360756dc6c9b403860e4e2106835bb31c97a8`).
