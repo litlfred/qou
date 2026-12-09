@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:wedderburn-weight-canonical</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-wedderburn-weight-canonical",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wedderburn-weight-canonical",
+  "kind": "proof",
+  "title": "Proof of the canonical Wedderburn-block weight and its BW and LP scalings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness",
+    "papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation"
+  ],
+  "cites": [
+    "references/wenzl1988"
+  ],
+  "text": "wedderburn-weight-canonical-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-wedderburn-weight-canonical/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:wedderburn-weight-canonical</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-wedderburn-weight-canonical</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:wedderburn-weight-canonical">en/quantum-observable-universe/#prf:wedderburn-weight-canonical</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the canonical Wedderburn-block weight and its BW and LP scalings.</strong> The proposition has two halves. The positive half says that the Bethe–Weizsäcker coefficient and the LP shadow price are not two independent families of numbers but two rescalings of one weight <code class="language-math math-inline">\tilde w_\lambda</code>, so that each determines the other through the Hecke parameter alone. The negative half says that this weight is not the Markov weight <code class="language-math math-inline">y_\lambda</code>. The first half follows from the definitions once the weight is known to be a well-defined element of the coefficient ring; the second follows by comparing signs on partitions with more than two rows.</p>
+<p>Work over a commutative ring <code class="language-math math-inline">R</code> in which <code class="language-math math-inline">2</code> is invertible, for instance <code class="language-math math-inline">\mathbb{Q}(q)</code> or <code class="language-math math-inline">\mathbb{Z}[\tfrac12][q^{\pm1}]</code>, and write <code class="language-math math-inline">h = q - q^{-1}</code>.</p>
+<p><strong>Step 1: the weight is a well-defined Laurent-rational function of <code class="language-math math-inline">q</code>.</strong> The <code class="language-math math-inline">q</code>-deformed Frame–Robinson–Thrall formula gives</p>
+<pre><code class="language-math math-display">\dim_q(\lambda) = \frac{[n]_q!}{\prod_{x \in \lambda} [h(x)]_q},
+\qquad\text{so}\qquad
+\tilde w_\lambda(q) = \frac{\dim_q(\lambda)^2}{[n]_q!} = \frac{[n]_q!}{\prod_{x\in\lambda}[h(x)]_q^{\,2}},</code></pre>
+<p>where <code class="language-math math-inline">h(x)</code> is the hook length of the cell <code class="language-math math-inline">x</code>. Thus <code class="language-math math-inline">\tilde w_\lambda</code> depends only on the shape of <code class="language-math math-inline">\lambda</code>, through its hook lengths, and lies in <code class="language-math math-inline">\mathbb{Q}(q)</code>. At <code class="language-math math-inline">q = 1</code> every <code class="language-math math-inline">[k]_q</code> becomes <code class="language-math math-inline">k</code>, and <code class="language-math math-inline">\tilde w_\lambda(1) = (\dim V_\lambda)^2/n!</code> is the classical Plancherel weight, which is the coefficient of the block <code class="language-math math-inline">\lambda</code> in the inverse non-commutative Fourier transform on <code class="language-math math-inline">H_n</code> (<a href="../../../../../en/quantum-observable-universe/#prop:wedderburn-as-noncomm-fourier">non-commutative Fourier reading</a>) and forms a probability distribution on the partitions of <code class="language-math math-inline">n</code> (<a href="../../../../../en/quantum-observable-universe/#prop:plancherel-weight-boundedness">Plancherel weights</a>). So <code class="language-math math-inline">\tilde w_\lambda</code> is the <code class="language-math math-inline">q</code>-analogue of the one weight that the Wedderburn decomposition attaches to each block; this is the sense in which it is canonical.</p>
+<p><strong>Step 2: the two scalings and their cross-relation.</strong> The BW mass coefficient and the LP shadow price are defined for every <code class="language-math math-inline">\lambda</code> by</p>
+<pre><code class="language-math math-display">\beta_\lambda = -\tfrac12\,\tilde w_\lambda,
+\qquad
+C_\lambda = \tilde w_\lambda\cdot \tfrac{h}{2}.</code></pre>
+<p>Both are multiples of the same <code class="language-math math-inline">\tilde w_\lambda</code>, and the multipliers <code class="language-math math-inline">-\tfrac12</code> and <code class="language-math math-inline">\tfrac h2</code> do not depend on <code class="language-math math-inline">\lambda</code>. Eliminating <code class="language-math math-inline">\tilde w_\lambda</code> gives</p>
+<pre><code class="language-math math-display">\beta_\lambda\, h = -\tfrac12\,\tilde w_\lambda\, h = -C_\lambda</code></pre>
+<p>for every <code class="language-math math-inline">\lambda</code>. This relation needs no inverse beyond <code class="language-math math-inline">\tfrac12</code> and no hypothesis that <code class="language-math math-inline">h</code> or <code class="language-math math-inline">C_\lambda</code> is non-zero, so it holds in <code class="language-math math-inline">R</code> itself. Where <code class="language-math math-inline">h \neq 0</code> and <code class="language-math math-inline">C_\lambda \ne 0</code>, as at any real <code class="language-math math-inline">q > 0</code> with <code class="language-math math-inline">q \neq 1</code> (see Step 3), dividing gives the ratio form <code class="language-math math-inline">\beta_\lambda / C_\lambda = -1/h</code>, the same for every block. The ratio is the whole content of the claim that the BW coefficient and the shadow price "scale the identical weight": once one of them is known, the other is fixed by <code class="language-math math-inline">q</code>, with no further information about <code class="language-math math-inline">\lambda</code>.</p>
+<p><strong>Step 3: positivity.</strong> For real <code class="language-math math-inline">q > 0</code> every quantum integer is positive. In the balanced convention <code class="language-math math-inline">[k]_q = (q^k - q^{-k})/(q - q^{-1})</code>, numerator and denominator have the same sign (and <code class="language-math math-inline">[k]_1 = k</code>). In the unbalanced convention <code class="language-math math-inline">[k]_q = 1 + q + \dots + q^{k-1}</code>, every term is positive. By the formula in Step 1, <code class="language-math math-inline">\tilde w_\lambda(q)</code> is a ratio of products of positive numbers, so <code class="language-math math-inline">\tilde w_\lambda(q) > 0</code> for every <code class="language-math math-inline">\lambda</code> and every <code class="language-math math-inline">q > 0</code>. Consequently <code class="language-math math-inline">\beta_\lambda &#x3C; 0</code> for all <code class="language-math math-inline">q > 0</code>, and <code class="language-math math-inline">C_\lambda</code> has the sign of <code class="language-math math-inline">h</code>.</p>
+<p><strong>Step 4: <code class="language-math math-inline">\tilde w_\lambda</code> and <code class="language-math math-inline">y_\lambda</code> are distinct families.</strong> The Markov weight <code class="language-math math-inline">y_\lambda = \mathrm{tr}_M(p_\lambda)</code> at the stabilisation parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> is given by the Ocneanu–Wenzl product over the cells of <code class="language-math math-inline">\lambda</code>, whose numerator factor at a cell of content <code class="language-math math-inline">c</code> is <code class="language-math math-inline">z\,q^{c} - z_-\,q^{-c}</code> with <code class="language-math math-inline">z_- = z - h</code>. This closed form is cited from <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span> and is not proved here. As shown in <a href="../../../../../en/quantum-observable-universe/#rem:markov-z-reconciliation">the reconciliation of the Markov parameter</a>, this <code class="language-math math-inline">z</code> satisfies <code class="language-math math-inline">z = q^{4} z_-</code>, so the factor equals <code class="language-math math-inline">z_- q^{2}(q^{2+c} - q^{-(2+c)})</code>, which vanishes at <code class="language-math math-inline">c = -2</code>. Every partition with at least three rows has a cell of content <code class="language-math math-inline">-2</code>, namely the first cell of its third row. Hence <code class="language-math math-inline">y_\lambda = 0</code> whenever <code class="language-math math-inline">\ell(\lambda) \ge 3</code>, while <code class="language-math math-inline">\tilde w_\lambda > 0</code> by Step 3. On every such <code class="language-math math-inline">\lambda</code> the two weights therefore differ at every <code class="language-math math-inline">q > 0</code>. This includes the self-conjugate partitions <code class="language-math math-inline">(3,1,1)</code> and <code class="language-math math-inline">(3,2,1)</code>, which have content sum <code class="language-math math-inline">\kappa_\lambda = 0</code>. So no identity <code class="language-math math-inline">y_\lambda = \tilde w_\lambda</code> holds on the stratum <code class="language-math math-inline">\kappa_\lambda = 0</code>, and none is used: Steps 1–3 never refer to <code class="language-math math-inline">y_\lambda</code>. The two families agree at <code class="language-math math-inline">\lambda = (1)</code>, where both equal <code class="language-math math-inline">1</code>. ∎</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:wedderburn-weight-canonical</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the canonical Wedderburn-block weight and its BW and LP scalings</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier</li><li>papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness</li><li>papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation</li></ul></dd>
+<dt>cites</dt><dd>references/wenzl1988</dd>
+<dt>text</dt><dd>wedderburn-weight-canonical-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

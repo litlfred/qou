@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kinematic-inertia-dispersion-equivalence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kinematic-inertia-dispersion-equivalence",
+  "kind": "proposition",
+  "title": "Algebraic kinematic inertia from the second velocity jet and equivalence criteria for holonomy mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-hamiltonian",
+    "papers/quantum-observable-universe/blocks/def-q-momentum",
+    "papers/quantum-observable-universe/blocks/def-q-energy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kinematic-inertia-dispersion-equivalence"
+  ],
+  "cites": [
+    "references/connes1994"
+  ],
+  "tags": [
+    "kinematic",
+    "mass-energy",
+    "q-deformed",
+    "categorical-action",
+    "momentum",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.kinematic_inertia_dispersion_equivalence",
+  "text": "kinematic-inertia-dispersion-equivalence.md",
+  "leanSource": "kinematic-inertia-dispersion-equivalence.lean",
+  "provenance": "authored"
+}

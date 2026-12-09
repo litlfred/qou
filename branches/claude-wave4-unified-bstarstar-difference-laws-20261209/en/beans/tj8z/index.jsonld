@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "tj8z",
+  "dcterms:title": "Categorical-R channel recurrences + iota rotation theorem in binding-qbeta-complex-volume.lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T15:32:09Z",
+  "dcterms:modified": "2026-07-02T16:47:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../0e63/",
+    "dcterms:identifier": "0e63",
+    "dcterms:title": "Session: askey channel-rotation — categorical-R recurrences, Leonard pair, 1jrh probe, lit-tie"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/tj8z--categorical-r-channel-recurrences-iota-rotation-th.md"
+  },
+  "dcterms:description": ""
+}

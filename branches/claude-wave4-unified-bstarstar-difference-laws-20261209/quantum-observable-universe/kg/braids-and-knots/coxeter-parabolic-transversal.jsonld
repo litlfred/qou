@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coxeter-parabolic-transversal",
+  "kind": "proposition",
+  "title": "Parabolic transversals and the Hecke presentation laws at every rank",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coxeter-strong-exchange",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-coxeter-parabolic-transversal"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "coxeter",
+    "hecke-algebra",
+    "parabolic-subgroup",
+    "braid-relation",
+    "coset-decomposition"
+  ],
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.coxeter_parabolic_transversal",
+  "text": "coxeter-parabolic-transversal.md",
+  "provenance": "authored"
+}

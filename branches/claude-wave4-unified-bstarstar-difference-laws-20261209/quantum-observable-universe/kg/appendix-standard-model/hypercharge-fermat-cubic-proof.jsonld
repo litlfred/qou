@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hypercharge-fermat-cubic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hypercharge-fermat-cubic",
+  "kind": "proof",
+  "title": "Proof that the gauge anomalies give Fermat's cubic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic"
+  ],
+  "text": "hypercharge-fermat-cubic-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ymox",
+  "dcterms:title": "RC drain: discrete-vortex-spectrum (structural no-narrative-proof)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:43:34Z",
+  "dcterms:modified": "2026-12-08T01:23:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hdub/",
+    "dcterms:identifier": "qou-hdub",
+    "dcterms:title": "Drain fluid-dynamics + quantum-networks result-completeness"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ymox--rc-drain-discrete-vortex-spectrum-structural-no-na.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/fluid-dynamics/discrete-vortex-spectrum.ts: result-completeness finding `structural|no-narrative-proof` on main dff81ab26. Claimed by thread \"Drain fluid-dynamics and quantum-networks proofs\" (https://claude.ai/code/session_01Qmmkt6usaV2qRSarLvW9rh).\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement."
+}

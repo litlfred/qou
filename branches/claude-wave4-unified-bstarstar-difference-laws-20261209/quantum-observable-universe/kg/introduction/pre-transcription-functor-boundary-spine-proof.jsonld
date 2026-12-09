@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-pre-transcription-functor-boundary-spine",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pre-transcription-functor-boundary-spine",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-pre-transcription-functor-boundary-spine"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2BraidedPreFibre.pre_transcription_functor_boundary_spine",
+  "text": "pre-transcription-functor-boundary-spine-proof.md",
+  "provenance": "authored"
+}

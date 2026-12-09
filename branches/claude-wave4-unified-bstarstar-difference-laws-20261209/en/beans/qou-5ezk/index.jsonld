@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5ezk",
+  "dcterms:title": "5₂ part 2c: wall-crossing to deformed x — port sandwich onto #3951 Theorem-22 blocks; sharpen φ_odd",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-18T23:14:41Z",
+  "dcterms:modified": "2026-07-19T03:06:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w1z0/",
+    "dcterms:identifier": "qou-w1z0",
+    "dcterms:title": "Session: stalled-PR triage (4012/4009/4010/4006/3948/3683/3671) + follow-up work beans"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5ezk--5-part-2c-wall-crossing-to-deformed-x-port-sandwic.md"
+  },
+  "dcterms:description": "Structural motif: antidiag(1,−2,1) pairing form appears identically in (92),(82),(95) — the quadratic form of the whole 5₂ dictionary. Remaining ledger step (part 2c): wall-cross to deformed x — port the now-derived sandwich structure onto the certified #3951 deformed Theorem-22 blocks, certify the off-ray strip, sharpen φ_odd (−0.004145 preliminary #3987) to derived precision. Owner said \"go\"."
+}

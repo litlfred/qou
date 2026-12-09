@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "7vfu",
+  "dcterms:title": "z-ck-fmap: bar-pair symmetrized evaluation of α₁ on the golden locus (T1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T23:40:24Z",
+  "dcterms:modified": "2026-07-06T23:46:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../uz9i/",
+    "dcterms:identifier": "uz9i",
+    "dcterms:title": "Session: z→c_k f-map keystone (claude/z-c-k-f-map-keystone-ub5yix)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/7vfu--z-ck-fmap-bar-pair-symmetrized-evaluation-of-%CE%B1-on.md"
+  },
+  "dcterms:description": ""
+}

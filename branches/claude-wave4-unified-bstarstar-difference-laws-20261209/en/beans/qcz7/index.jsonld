@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qcz7",
+  "dcterms:title": "Attack A: reaches_cycle — convergence over the domain-stable cone",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-07-24T16:46:17Z",
+  "dcterms:modified": "2026-11-29T10:26:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz14/",
+    "dcterms:identifier": "qcz14",
+    "dcterms:title": "TIER B: achievable q-Collatz-on-QOU Lean formalization gaps"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz7--attack-convergence-domain-stable-cone.md"
+  },
+  "dcterms:description": "Goal: every domain-stable positive Skein element reaches {q^-1,1+q^-1}.\n\nRoutes (try in order; each is a chip, may partially close):\nA1. CHARACTERIZE the domain-stable cone D∞ = {P : ∀k, C^[k]P in domain}.\n    Conjecture from the probe: D∞ = backward-orbit tree ⋃_k C^{-k}(cycle).\n    If proved, convergence is immediate (tautological). Lean: define\n    inDomain, D∞ predicate; prove cycle ⊆ D∞ (have the 2-cycle lemmas);\n    prove each branch-inverse lands back in D∞.\nA2. DESCENT MEASURE (q-analog of Collatz stopping time). Define the\n    [2]_q-adic valuation v_[2](P) (already def:collatz-contact-boundary).\n    Prove per-cycle contraction [3]_q/[2]_q^3 < 1 (have the archimedean\n    identities in QOU/QCollatz.lean: qInt_gap, contraction_ratio_lt_one).\n    Build a well-founded descent function on D∞ minus the cycle ⇒\n    convergence by well-founded recursion. This is the paper's contact\n    condition ⟨v_[2]⟩>=2 made into a Lean measure.\nA3. If A1/A2 stall: prove the WEAKER conditional \"if v_[2] descent holds\n    then reaches_cycle\" (a §3b-cond theorem taking the descent as a class\n    hypothesis) — honest partial, wires nothing to production.\n\nDeliverable per route: a sorry-free Lean lemma OR an honest documented\nwall. Preflight: lean_leansearch for well-founded-recursion / valuation\ndescent lemmas before hand-rolling.\n\nPROGRESS (A2/A3): reaches_cycle_of_descent PROVED sorry-free (QCollatz.lean) — convergence follows from ANY strictly-descending measure mu + forward-invariance. Factors the open conjecture into (proved reduction) + (open: existence of mu, the q-analog stopping-time / <v_[2]>>=2 contact bound). Still open: construct mu (A1 D-infinity characterization + A2 [2]_q-adic descent).\n\nWALL (honest): reaches_cycle_of_descent + qcollatz_attractor_orbit_bounded PROVED. Remaining hard core = construct the descent measure mu (q-analog Collatz stopping-time). Needs a Lean [2]_q-adic valuation over LaurentPolynomial Z + global-descent proof. No elementary construction known — documented in the 2026-07-18 audit.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-11-18 — Round 67 PR #8429 (`claude/round67-devacuify-6qbv-b9cj`)\n\n- PR: https://github.com/litlfred/qou/pull/8429 (`309fbd8f12dcf4d789f3437e4bedf0425965e331`, C1 `202ce0a6f5124bc5df548850fb8706709c33eae1`)\n- Probe: `computations/probes/round67_devacuify_6qbv_b9cj_probe.py` (`scriptHash = scriptSha256 = 33016f917e977bd9e4a22e14e192b44ea617b7cd335221741598e8aee1a1a640`, `dps = 80`, `allPassed = true`)\n- Directory-mode static audits: `0 CRITICAL, 0 major, 0 advisory` across all 6 scripts; `0` `sorry` and `0` `axiom`.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Convergence over the domain-stable cone is open and is the live half of q-Collatz.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

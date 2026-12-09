@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-prolonged-periods-fixed-depth",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:prolonged-periods-fixed-depth",
+  "kind": "proposition",
+  "title": "A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-prolonged-periods-fixed-depth"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth.prolonged_periods_fixed_depth",
+  "text": "prolonged-periods-fixed-depth.md",
+  "leanSource": "prolonged-periods-fixed-depth.lean",
+  "provenance": "authored"
+}

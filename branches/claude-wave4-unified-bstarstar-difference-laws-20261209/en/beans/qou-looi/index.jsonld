@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-looi",
+  "dcterms:title": "compound_shift_nf carried the 2026-05-19 TR_M[5] bug for 3 months after gram.py was fixed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T03:02:22Z",
+  "dcterms:modified": "2026-08-30T03:03:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-looi--compound-shift-nf-carried-the-2026-05-19-tr-m5-bug.md"
+  },
+  "dcterms:description": "## The bug\n\n`computations/compound_shift_nf.py::tr_m_weights_mp` returned\n\n    TR_M = [1, z, z, z^2, z^2, z^3]\n\nThe last entry is for `NF_BASIS[5] = (0,1,0) = sigma_0 sigma_1 sigma_0` (`e^-`).\nThe Markov recursion gives **h*z^2 + z**, not z^3. This is the 2026-05-19\nTR_M[5] bug (`docs/audits/2026-05-19-trm5-markov-bug.md`) — the same defect,\nin a second file, **three months after the fix landed in\n`tools/pyhecke/python/pyhecke/gram.py`**.\n\nThe file's own comment at NF_BASIS says it \"matches pyhecke.gram &\nhecke_core_symbolic conventions\". It did not.\n\n## Why the gate never caught it\n\nThe registry validator's R11 rule exists for exactly this (\"It has a track\nrecord. TR_M[5] was z^3 rather than h*z^2+z until…\"), but R11 is\n**registry-driven**: it checks derived quantities that are registered in\n`docs/coordination/trace-convention-registry.json`. `compound_shift_nf` is not\nregistered, so the gate could not see it. A detector that only inspects what\nis declared to it cannot find an undeclared instance — the same shape as the\nconvention-C detector-blindness taxonomy.\n\n## Magnitude — not a rounding-scale defect\n\nAt the substrate the two values differ by **4.4x**:\n\n    z^3        = 0.124490943242\n    h*z^2 + z  = 0.551443414318\n\n## Blast radius, measured\n\n`tr_m_weights_mp` is called at three sites inside its own file (the Gram\nbuild, the LP `n_target`, and `cat_mass = sum(nf_mp[i] * tr_w[i])`), and by\none external consumer, `computations/probes/ground_state_ordering_a3_probe.py`.\n\nRe-running the producer after the fix moved **114 fields** of the committed\n`compound-shift-nf.witness.json`:\n\n    categorical_mass   0.2902825133592566 -> 0.2533772638013514   (-12.7 %)\n    y0_star           -0.798459866213944  -> -10.07772160280673   (LP dual)\n    y_star[0]          0.167807744674391  ->   6.16059988673509\n    x_star[0]          0.196554823401574  -> -15.25883677278375\n\nThe LP duals move by more than an order of magnitude. Per the LP/SDP-duals\nrule in AGENTS.md these shadow prices are the binding-energy structure, so\nthis is not a cosmetic delta.\n\n## Verification\n\n1. **Baseline established first**: re-running the producer BEFORE the fix\n   reproduced the committed witness with **0** differing fields (modulo\n   volatile keys), so the deltas above are the fix and nothing else.\n2. **The corrected form matches the canonical source**: `pyhecke/gram.py:220`\n   is `TR_M = np.array([1.0, z, z, z**2, z**2, h * z**2 + z])` — identical\n   shape. This is the check that settles it; the audit doc alone would have\n   been a secondary source.\n3. The correction is **convention-independent** — the Markov recursion gives\n   h*z^2 + z for any z. This file is separately convention C, which is a\n   different question and stays open (bean `qou-t9r1`).\n\n## Caveat on the witness diff\n\nOne moved field, `/environment/pyhecke_native_build`, is an environment stamp\nfrom the re-run rather than an effect of the fix."
+}

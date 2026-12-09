@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-block-multiplicativity-v-free",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:block-multiplicativity-v-free",
+  "kind": "proof",
+  "title": "Proof of block-multiplicativity of per-generator $\\hat{V}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity"
+  ],
+  "text": "block-multiplicativity-v-free-proof.md",
+  "provenance": "authored"
+}

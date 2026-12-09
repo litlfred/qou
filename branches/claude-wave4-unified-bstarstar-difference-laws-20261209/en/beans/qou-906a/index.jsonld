@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-906a",
+  "dcterms:title": "Remark interpreting [diaconis-ram2000] at folio/quantum-observable-universe/mass-theory/hecke-m…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:54Z",
+  "dcterms:modified": "2026-11-29T10:26:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aqfj/",
+    "dcterms:identifier": "qou-aqfj",
+    "dcterms:title": "Remark-interpreting queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-906a--remark-interpreting-diaconis-ram2000-at-contentqua.md"
+  },
+  "dcterms:description": "A proof step discharged purely by citation should point at a venue the corpus agrees on. Record and resolve the contradiction between the registered entry and the seven Lean Ref strings.\n\nSource: `diaconis-ram2000` (bib key; PDF not committed to this repo)\nRelevance: **undetermined** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

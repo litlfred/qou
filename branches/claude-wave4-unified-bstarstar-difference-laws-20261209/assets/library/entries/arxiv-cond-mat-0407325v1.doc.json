@@ -1,0 +1,611 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-cond-mat-0407325v1",
+  "title": "arxiv-cond-mat-0407325v1",
+  "variant": "pdf",
+  "pages": 8,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 890,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "on-chip cavity",
+          "heading": false
+        },
+        {
+          "term": "cavity qed",
+          "heading": false
+        },
+        {
+          "term": "coupling cavity",
+          "heading": false
+        },
+        {
+          "term": "cavity quantum",
+          "heading": false
+        },
+        {
+          "term": "superconducting two-level",
+          "heading": false
+        },
+        {
+          "term": "artiﬁcial atom",
+          "heading": false
+        },
+        {
+          "term": "electric dipole",
+          "heading": false
+        },
+        {
+          "term": "single photon",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:cond-mat/0407325v1 [cond-mat.mes-hall] 13 Jul 2004 Circuit Quantum Electrodynamics: Coherent Coupling of a Single Photon to a Cooper Pair Box A. Wallraﬀ, D. Schuster, A. Blais, L. Frunzio, R.-S. Huang,∗J. Majer, S. Kumar, S. M. Girvin, and R. J. Schoelkopf Departments of Applied Physics and Physics, Yale University, New Haven, CT 06520 (Dated: December 2, 2024, accepted for publication in Nature (London))",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 644,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "supercon ducting",
+          "heading": false
+        },
+        {
+          "term": "center conductor",
+          "heading": false
+        },
+        {
+          "term": "coplanar waveguide",
+          "heading": false
+        },
+        {
+          "term": "josephson tunnel",
+          "heading": false
+        },
+        {
+          "term": "cavity qed",
+          "heading": false
+        },
+        {
+          "term": "tunnel junctions",
+          "heading": false
+        },
+        {
+          "term": "resonator",
+          "heading": false
+        },
+        {
+          "term": "ground plane",
+          "heading": false
+        }
+      ],
+      "extract": "FIG. 1: Integrated circuit for cavity QED. a The superconducting niobium coplanar waveguide resonator is fabricated on an oxidized 10 × 3 mm2 silicon chip using optical lithography. The width of the center conductor is w = 10 µm separated from the lateral ground planes extending to the edges of the chip by a gap of width d = 5 µm resulting in a wave impedance of the structure of Z = 50 Ωbeing optimally matched to",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 1021,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cooper pair",
+          "heading": false
+        },
+        {
+          "term": "coupled circuit",
+          "heading": false
+        },
+        {
+          "term": "pair box",
+          "heading": false
+        },
+        {
+          "term": "circuit qed",
+          "heading": false
+        },
+        {
+          "term": "qubit state",
+          "heading": false
+        },
+        {
+          "term": "cavity qed",
+          "heading": false
+        },
+        {
+          "term": "resonator",
+          "heading": false
+        },
+        {
+          "term": "mea suring",
+          "heading": false
+        }
+      ],
+      "extract": "port of the resonator and C⋆ g the eﬀective dc-capacitance between the input port of the resonator and the island of the Cooper pair box. The Josephson energy EJ = EJ,max cos (πΦb) is proportional to EJ,max = h∆/8e2RJ, where ∆is the superconducting gap and RJ is the tun- nel junction resistance. Using an external coil, EJ can be tuned by applying a ﬂux bias Φb = Φ/Φ0 to the loop formed by the two tunnel junctions,",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 669,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "measured transmission",
+          "heading": false
+        },
+        {
+          "term": "josephson energy",
+          "heading": false
+        },
+        {
+          "term": "transmission phase",
+          "heading": false
+        },
+        {
+          "term": "ﬂux bias",
+          "heading": false
+        },
+        {
+          "term": "resonance frequency",
+          "heading": false
+        },
+        {
+          "term": "tunnel junctions",
+          "heading": false
+        },
+        {
+          "term": "line width",
+          "heading": false
+        },
+        {
+          "term": "resonator",
+          "heading": false
+        }
+      ],
+      "extract": "FIG. 2: Measurement scheme, resonator and Cooper pair box. a The resonator with eﬀective inductance L and capacitance C coupled through the capacitor Cg to the Cooper pair box with junction capacitance CJ and Josephson energy EJ forms the circuit QED system which is coupled through Cin/out to the input/ouput ports. The value of EJ is controllable by the magnetic ﬂux Φ. The input microwaves at frequencies ω and ωRF",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 428,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resonator frequency",
+          "heading": false
+        },
+        {
+          "term": "qubit level",
+          "heading": false
+        },
+        {
+          "term": "qubit goes",
+          "heading": false
+        },
+        {
+          "term": "red arrows",
+          "heading": false
+        },
+        {
+          "term": "green line",
+          "heading": false
+        },
+        {
+          "term": "red curve",
+          "heading": false
+        },
+        {
+          "term": "bias parameters",
+          "heading": false
+        },
+        {
+          "term": "phase shift",
+          "heading": false
+        }
+      ],
+      "extract": "FIG. 3: Strong coupling circuit QED in the dispersive regime. a Calculated level separation νa = ωa/2π = Ea/h between ground |↓⟩and excited state |↑⟩of qubit for two values of ﬂux bias Φb = 0.8 (orange line) and Φb = 0.35 (green line). The resonator frequency νr = ωr/2π is shown by a blue line. Resonance occurs at νa = νr symmetrically around degeneracy ng = 1, see red arrows. The detuning ∆/2π = δ = νa −νr is",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 998,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "qubit decay",
+          "heading": false
+        },
+        {
+          "term": "thermal photon",
+          "heading": false
+        },
+        {
+          "term": "transmission spectrum",
+          "heading": false
+        },
+        {
+          "term": "probe beam",
+          "heading": false
+        },
+        {
+          "term": "qubit state",
+          "heading": false
+        },
+        {
+          "term": "transmission spec",
+          "heading": false
+        },
+        {
+          "term": "rabi peaks",
+          "heading": false
+        },
+        {
+          "term": "ﬂux bias",
+          "heading": false
+        }
+      ],
+      "extract": "one quadrant of the plot. The measured phase shift φ is plotted versus both ng and Φb in Fig. 3d. We observe the expected periodicity in ﬂux bias Φb with one ﬂux quantum Φ0. The set of parameters [ng, Φb] for which the resonance condition is met is marked by a sudden sign change in φ. From this set, the Josephson energy EJ,max and the charging energy EC of the qubit can be determined in a ﬁt to the resonance",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 574,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "measured transmission",
+          "heading": false
+        },
+        {
+          "term": "transmission amplitude",
+          "heading": false
+        },
+        {
+          "term": "calculated transmission",
+          "heading": false
+        },
+        {
+          "term": "rabi mode",
+          "heading": false
+        },
+        {
+          "term": "probe frequency",
+          "heading": false
+        },
+        {
+          "term": "blue line",
+          "heading": false
+        },
+        {
+          "term": "vacuum rabi",
+          "heading": false
+        },
+        {
+          "term": "quantum optics",
+          "heading": false
+        }
+      ],
+      "extract": "FIG. 4: Vacuum Rabi mode splitting. a Measured transmission T 2 (blue line) versus microwave probe frequency νRF for large detuning (g2/∆κ ≪1) and ﬁt to Lorentzian (dashed red line). The peak transmission amplitude is normalized to unity. The inset shows the dispersive dressed states level diagram. b Measured transmission spectrum for the resonant case ∆= 0 at ng = 1 (blue line) showing the Vacuum Rabi mode",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 853,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "superconducting qubits",
+          "heading": false
+        },
+        {
+          "term": "cooper-pair box",
+          "heading": false
+        },
+        {
+          "term": "cavity quantum",
+          "heading": false
+        },
+        {
+          "term": "cavity qed",
+          "heading": false
+        },
+        {
+          "term": "quantum electrodynamics",
+          "heading": false
+        },
+        {
+          "term": "macroscopic quantum",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "quantum noise",
+          "heading": false
+        }
+      ],
+      "extract": "M. H. Quantum coherence with a single Cooper pair. Phys- ica Scripta T76, 165 (1998). 7 Nakamura, Y., Pashkin, Y. A., & Tsai, J. S. Coherent control of macroscopic quantum states in a single-cooper- pair box. Nature 398, 786–788 (1999). 8 Vion, D., Aassime, A., Cottet, A., Joyez, P., Pothier, H., Urbina, C., Esteve, D., & Devoret, M. H. Manipulating the quantum state of an electrical circuit. Science 296, 886",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "resonator frequency",
+      "heading": true
+    },
+    {
+      "term": "resonator photon",
+      "heading": false
+    },
+    {
+      "term": "line resonator",
+      "heading": true
+    },
+    {
+      "term": "waveguide resonator",
+      "heading": true
+    },
+    {
+      "term": "intra resonator",
+      "heading": false
+    },
+    {
+      "term": "cavity qed",
+      "heading": true
+    },
+    {
+      "term": "microwave transmission",
+      "heading": true
+    },
+    {
+      "term": "coupling cavity",
+      "heading": false
+    },
+    {
+      "term": "cavity quantum",
+      "heading": false
+    },
+    {
+      "term": "qubit state",
+      "heading": true
+    },
+    {
+      "term": "circuit qed",
+      "heading": true
+    },
+    {
+      "term": "resonance frequency",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Integrated circuit for cavity QED. a The superconducting niobium coplanar waveguide resonator is fabricated on an",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Measurement scheme, resonator and Cooper pair box. a The resonator with eﬀective inductance L and capacitance C coupled through the capacitor Cg to the Cooper pair box with junction capacitance CJ and Josephson energy EJ forms the circuit QED system which is coupled through Cin/out to the input/oupu",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3a",
+      "title": "As a result, the measured phase shift φ is maximum for the smallest detuning ∆at ng = 1 and gets",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Strong coupling circuit QED in the dispersive regime. a Calculated level separation νa = ωa/2π = Ea/h between ground |↓⟩and excited state |↑⟩of qubit for two values of ﬂux bias Φb = 0.8 (orange line) and Φb = 0.35 (green line). The resonator frequency νr = ωr/2π is shown by a blue line. Resonance oc",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "Vacuum Rabi mode splitting. a Measured transmission T 2 (blue line) versus microwave probe frequency νRF for large",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 8,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 8 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-cond-mat-0407325v1"
+  }
+}

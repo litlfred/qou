@@ -1,0 +1,329 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-0911.3693v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:0911.3693v1  [math-ph]  19 Nov 2009\nQUANTUM GEOMETRY OF 3-DIMENSIONAL LATTICES\nAND TETRAHEDRON EQUATION †\nVladimir V. Bazhanov ∗ and Vladimir V. Mangazeev\nDepartment of Theoretical Physics,\nResearch School of Physical Sciences and Engineering,\nAustralian National University, Canberra, ACT 0200, Austral ia.\n∗E-mail: Vladimir.Bazhanov@anu.edu.au\nSergey M. Sergeev\nFaculty of Information Sciences and Engineering,\nUniversity of Canberra, Bruce ACT 2601, Australia.\nE-mail: Sergey.Sergeev@canberra.edu.au\nAbstract\nWe study geometric consistency relations between angles of 3-dime nsional (3D) cir",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "Quantum integrability is traditionally understood as a purely algebraic phenomenon. It stems\nfrom the Yang-Baxter equation [1, 2] and other algebraic str uctures such as the aﬃne quantum\ngroups [3, 4] (also called the quantized Kac-Moody algebras ), the Virasoro algebra [5] and their\nrepresentation theory. It is, therefore, quite interestin g to learn that these algebraic structures\nalso have remarkable geometric origins [6], which will be re viewed here.\nOur approach [6] is based on connections between integrable three-dimensional (3D) quantum\nsystems and integrable models of 3D discrete diﬀe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discrete differential geometry: ``Existence as integrability''",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-001-discrete-differential-geometry-existence-as-inte.md",
+      "narrative": null,
+      "content": "In this section we consider classical discrete integrable s ystems associated with the quadrilateral\nlattices. There are several ways to extract algebraic integ rable systems from the geometry\nof these lattices. One approach, developed in [25, 27, 35–37 ], leads to discrete analogs of the\nKadomtsev-Petviashvili integrable hierarchy. Here we pre sent a diﬀerent approach exploiting",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quadrilateral lattices",
+      "pageStart": 3,
+      "pageEnd": 6,
+      "target": "../sections/sec-002-quadrilateral-lattices.md",
+      "narrative": null,
+      "content": "2.1 Quadrilateral lattices\nConsider three-dimensional lattices, obtained by embeddi ngs of the integer cubic lattice Z3 into\nthe N -dimensional Euclidean space RN , with N ≥ 3. Let x(m) ∈ RN , denote coordinates of the\nlattice vertices, labeled by the 3-dimensional integer vec tor m = m1e1 +m2e2 +m3e3 ∈ Z3, where\ne1 = (1 , 0, 0), e2 = (0 , 1, 0) and e3 = (0 , 0, 1). Further, for any given lattice vertex x0 = x(m),\nthe symbols xi = x(m + ei), xij = x(m + ei + ej), etc., will denote neighboring lattice vertices.\nThe lattice is called quadrilateral if all its faces ( x0, xi, xj, xij) are planar q",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discrete evolution systems: ``Existence as integrability''",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-003-discrete-evolution-systems-existence-as-integrab.md",
+      "narrative": null,
+      "content": "Consider a sub-lattice L of the 3D quadrilateral lattice, which only includes points x(m) with\nm1, m2, m3 ≥ 0. The boundary of this sub-lattice is a 2D discrete surface f ormed by quadrilat-\nerals with the vertices x(m) having at least one of their integer coordinates m1, m2, m3 equal to\nzero and the other two non-negative. Assume that all quadril ateral angles on this surface are\n6\nknown, and consider them as initial data. Then repeatedly ap plying the map (2) one can calcu-\nlate angles on all faces of the sub-lattice L, deﬁned above (one has to start from the corner x(0)).\nThe process can be",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quantization of the 3D circular lattices",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-004-quantization-of-the-3d-circular-lattices.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Poisson structure of circular lattices",
+      "pageStart": 8,
+      "pageEnd": 10,
+      "target": "../sections/sec-005-poisson-structure-of-circular-lattices.md",
+      "narrative": null,
+      "content": "The 3D circular lattice [19,28,29] is a special 3D quadrilateral lattice where all f aces are circular\nquadrilaterals (i.e., quadrilaterals which can be inscrib ed into a circle). The existence of these\nlattices is established by the following beautiful geometr y theorem due to Miquel [38] (see Fig. 7)\nFigure 7: Miquel conﬁguration of circles in 3D space, an elementary h exahedron and its circumsphere.\n8\nMiquel theorem. Consider four points x0, x1, x2, x3 in general position in RN ,\nN ≥ 3. On each of the three circles c(x0, xi, xj), 1 ≤ i < j ≤ 3 choose an additional\nnew point xij. Then there",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quantization and the tetrahedron equation",
+      "pageStart": 10,
+      "pageEnd": 12,
+      "target": "../sections/sec-006-quantization-and-the-tetrahedron-equation.md",
+      "narrative": null,
+      "content": "In the next section we consider diﬀerent quantizations of the map (18) and obtain several\nsolutions of the full quantum tetrahedron equation (see Eq. (33) below). In all cases we start\nwith the canonical quantization of the Poisson algebra (21) ,\n[αi, βj] = ξ ℏ δij , [αi, αj] = 0 , [βi, βj] = 0 , (26)\nwhere ℏ is the quantum parameter (the Planck constant) and ξ is a numerical coeﬃcient, in-\ntroduced for a further convenience. The indices i, j label the faces of the “surface of initial\ndata” discussed above. Since the commutation relations (26 ) are ultra-local (in the sense that\nthe angle vari",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Solutions of the tetrahedron equation",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-007-solutions-of-the-tetrahedron-equation.md",
+      "narrative": null,
+      "content": "Here we show that all known solutions of the tetrahedron equa tion can be obtained by solving\n(32) for the linear operator R123 with diﬀerent irreducible representations of the q-oscillator\nalgebra (30).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Fock representation solution",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-008-fock-representation-solution.md",
+      "narrative": null,
+      "content": "In this subsection we set ξ = 1 in (26) and q = e−ℏ. Deﬁne the Fock representation of a single\nq-oscillator algebra (30),\na |0⟩ = 0, a |n + 1⟩ = |n⟩, a ∗ |n⟩ = (1 − q2+2n) |n + 1⟩, k |n⟩ = qn+1/2 |n⟩, (34)\nspanned by the vectors |n⟩, n = 0, 1, . . . ,∞. Then using (18), (30), (31) and (32) one can show\nthat\n⟨n1, n2, n3|R |n′\n1, n ′\n2, n3⟩ = δn1+n2,n′\n1+n′\n2\nδn2+n3,n′\n2+n′\n3\n(−1)n2 q(n′\n1−n2)(n′\n3−n2)\n×\n( n3\nn′\n2\n)\nq2\n2φ1(q−2n′\n2, q2(1+n′\n3), q2(1−n′\n2+n3); q2, q2(1+n1)) ,\n(35)\nwhere\n(x; q2)n =\nn−1∏\nj=0\n(1 − q2jx) ,\n( n\nk\n)\nq2\n= (q2; q2)n\n(q2; q2)k(q2; q2)n−k\n, (36)\nand\n2φ1(a, b, c; q2, z) =\n∞∑",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Modular double solution",
+      "pageStart": 12,
+      "pageEnd": 14,
+      "target": "../sections/sec-009-modular-double-solution.md",
+      "narrative": null,
+      "content": "In this subsection we set in (26)\nξ = −i, ℏ = π b2, q = eiπb2\n(40)\n12\nwhere b is a free parameter, Re b ⁄= 0. Here it will be more convenient to work with a slightly\nmodiﬁed version 5 of the map (18), with the value ε = −1.\nConsider a non-compact representation [40] of the q-oscillator algebra (30) in the space of\nfunctions f (σ) ∈ L2(R) on the real line admitting an analytical continuation into an appropriate\nhorizontal strip, containing the real axis in the complex σ-plane (see [40] for further details).\nSuch representation essentially reduces to that of the Weyl algebra\nWq : k w = q w k, q",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The ``interaction-round-a-cube'' formulation of the modular double solution",
+      "pageStart": 14,
+      "pageEnd": 16,
+      "target": "../sections/sec-010-the-interaction-round-a-cube-formulation-of-the.md",
+      "narrative": null,
+      "content": "Note that due to the presence of two delta-functions in (51) t he edge spins are constrained by\ntwo relations σ1 + σ3 = σ′\n1 + σ3 and σ2 + σ3 = σ′\n2 + σ′\n3 at each vertex of the lattice. Here we\nre-formulate this solution in terms of unconstrained corner spins, which also take continuous\nvalues on the real line. Figure 8 shows an elementary cube of t he lattice with the corner spins\n“a, b, c, d, e, f, g, h” arranged in the same way as in [10]. The corresponding Boltz mann weight\nreads [6]\na\ne\nc\nd\ng\nf\nb\nh\nFigure 8: The arrangement of corner spins around a cube.\nW (a|e, f, g|b, c, d|h; T1, T2, T",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Cyclic representation solution",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/sec-011-cyclic-representation-solution.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generalized form of the q-oscillator map",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/sec-012-generalized-form-of-the-q-oscillator-map.md",
+      "narrative": null,
+      "content": "Here, we will solve equation (32) with a more general form of t he map (18), considered in [16].\nLet\nL(Hj) =\n\n\n1 0 0 0\n0 λjkj a+\nj 0\n0 λjµja−\nj −µjkj 0\n0 0 0 λjµj\n\n j = 1, 2, 3, (58)\nbe an operator-valued matrix acting in the direct product of two vector spaces C2 ⊗ C2, whose\nelements depends on a set of generators Hj = {kj, aj, a∗\nj } of the q-oscillator algebra (30) and\ncontinuous parameters λj, and µj, where j = 1, 2, 3. The RHS of (58) is understood as a block\nmatrix with two-dimensional blocks where matrix indices of the second space C2 numerate the\nblocks, while those for ﬁrst sp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Cyclic representations of the q-oscillator algebra",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-013-cyclic-representations-of-the-q-oscillator-algeb.md",
+      "narrative": null,
+      "content": "Let N ≥ 3 be an odd integer,\nq = −eiπ/N , q N = 1, N = odd , N ≥ 3. (60)\nand V N be an N -dimensional vector space, spanned by the vectors |n⟩, n ∈ ZN = {0, 1, . . . , N−\n1}. Deﬁne N by N matrices (the index n is treated modulo N )\nX |n⟩ = qn |n⟩, Z |n⟩ = |n + 1⟩, X N = Z N = 1, (61)\nand their embedding into a direct product V N ⊗ V N ⊗ V N ,\nXj = 1 ⊗ · · · ⊗ X\nj-th\n⊗ · · · ⊗ 1, Z j = 1 ⊗ · · · ⊗ Z\nj-th\n⊗ · · · ⊗ 1, j = 1, 2, 3. (62)\nEquation (59) involves the direct product of three copies of the q-oscillator algebra (30), labeled\nby the subscript j = 1, 2, 3. The most general cyclic represen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Solution of the tetrahedron equation",
+      "pageStart": 17,
+      "pageEnd": 18,
+      "target": "../sections/sec-014-solution-of-the-tetrahedron-equation.md",
+      "narrative": null,
+      "content": "Let p denote a point on Fermat curve\np def= ( x, y | xN + yN = 1). (68)\nIntroduce a function ϕp(n), n ∈ ZN , (cyclic analog of the quantum dilogarithm) [11]\nϕp(0) = 1 , ϕp(n − 1)\nϕp(n) = 1 − xq2n\ny , ϕ p(n + N ) = ϕp(n) (69)\nThe R-matrix solving (59) for the cyclic representation (63) is g iven by\n⟨n|R|n′⟩ = δn1+n2,n′\n1+n′\n2\nδn2+n3,n′\n2+n′\n3\n×\nqn1n3−n′\n2(n1+n3) ∑\nn∈ZN\nq−2nn′\n2\nϕp1(n + n1 + n′\n3)ϕp2(n)\nϕp3(n + n1)ϕp4(n + n3) , (70)\nwhere the points pj on the curve (68) are deﬁned by\nx1 = e−ia2/N N\n√\nsin β2/sin β0 , y 1 = eiβ2/N N\n√\nsin a2/sin β0 ,\nx2 = e−ia2/N N\n√\nsin β0/sin β2 , y 2 = eiβ0/N N",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0911.3693v1/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion",
+      "pageStart": 18,
+      "pageEnd": 22,
+      "target": "../sections/sec-015-conclusion.md",
+      "narrative": null,
+      "content": "In this paper we have exposed various connections between di screte diﬀerential geometry and\nstatistical mechanics, displaying geometric origins of al gebraic structures underlying integrability\nof quantum systems.\nWe have shown that the 3D circular lattices are associated wi th an integrable discrete Hamil-\ntonian system and constructed three diﬀerent quantizations of this system. In this way in Sect. 4\nwe have obtained all previously known solutions of the tetra hedron equation. They are given by\nEqs. (35), (51), (52), (70). The resulting 3D integrable mod els can be thought of as describing",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kron-groebner-elimination",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kron-groebner-elimination",
+  "kind": "proposition",
+  "title": "Kron reduction as commutative Buchberger elimination, and the Gröbner–Shirshov circuit dictionary",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kron-groebner-elimination"
+  ],
+  "cites": [
+    "references/buchberger2006",
+    "references/dorfler-bullo2013",
+    "references/kennelly1899",
+    "references/lam-pylyavskyy2015",
+    "references/shirshov1962",
+    "references/bokut2001"
+  ],
+  "tags": [
+    "electrical-network",
+    "kron-reduction",
+    "groebner-basis",
+    "groebner-shirshov",
+    "kennelly",
+    "schur-complement"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.KronGroebnerElimination.kron_groebner_elimination_full",
+  "text": "kron-groebner-elimination.md",
+  "provenance": "authored"
+}

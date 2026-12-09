@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3aii",
+  "dcterms:title": "EPIC: Size of theta_QCD: exactly zero or bounded",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T15:55:00Z",
+  "dcterms:modified": "2026-12-04T15:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3aii--epic-size-of-theta-qcd-exactly-zero-or-bounded.md"
+  },
+  "dcterms:description": "Open item from the SM / eightfold-way hub thread \"Run the stability epic on SM and 8-fold gaps\" (Carl, 2026-12-04: \"make sure each is epic under milestone and siblings attacking\").\n\n**Owner thread:** S3 Derive colour SU(3) and strong CP.\n\nPR #11305: θ = 0, never π, conditional on Λ³W ≅ 𝟙. Show θ = 0 exactly or bound it, with no empirical input.\n\n**Related beans:** qou-tcpx, tqcp.\n\nRules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md."
+}

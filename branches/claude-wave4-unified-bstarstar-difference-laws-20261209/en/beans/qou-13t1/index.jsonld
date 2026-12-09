@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-13t1",
+  "dcterms:title": "T7: q-hyperbolic structure deforming under Reeb flow / bowtie_K",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-03T23:27:17Z",
+  "dcterms:modified": "2026-08-04T10:27:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-13t1--t7-q-hyperbolic-structure-deforming-under-reeb-flo.md"
+  },
+  "dcterms:description": "2 of 3 pieces exist: cusp-shape-bar-parity (Neumann-Zagier) + phi-q-aj-machinery-identification (quantum A-polynomial). Missing bridge: knot contact homology augmentation polynomial (Reeb-orbit theory of unit conormal torus) -- uncited in corpus, checked. Obstruction: connected sums are never hyperbolic."
+}

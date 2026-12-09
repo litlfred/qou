@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3kkz",
+  "dcterms:title": "Gap 1 Backup (Option 1B): 4-body tetrahedral K_4 colour-flux ring exchange in ConfinementLayerTower",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-24T01:19:57Z",
+  "dcterms:modified": "2026-11-24T09:03:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3kkz--gap-1-backup-option-1b-4-body-tetrahedral-k-4-colo.md"
+  },
+  "dcterms:description": "Owner selected Option 1B as backup behind Option 1A for 4He: cyclic 3-body and 4-body colour-flux plaquette traces on K_4 inside ConfinementLayerTower.\n\nActivated into ws12-pr9180 (Worker 45) after Option 1A single-bag [12] projection showed short-range quark-Pauli core quenching (6.65 MeV)."
+}

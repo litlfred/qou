@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-unit-modulus-eigenvalue",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:unit-modulus-eigenvalue",
+  "kind": "proof",
+  "title": "Proof of Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-unit-modulus-eigenvalue"
+  ],
+  "text": "unit-modulus-eigenvalue-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u5xq",
+  "dcterms:title": "A1: chirality-difference state integral Z_52 - Z_52* at real hbar0 (Faddeev Phi_b quadrature)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:22:55Z",
+  "dcterms:modified": "2026-07-18T17:08:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u5xq--a1-chirality-difference-state-integral-z-52-z-52-a.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-folded-walk-jet-cutoff-and-interval-pruner",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:folded-walk-jet-cutoff-and-interval-pruner",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.FoldedWalkJetCutoff.folded_walk_jet_cutoff_and_interval_pruner",
+  "text": "folded-walk-jet-cutoff-and-interval-pruner-proof.md",
+  "provenance": "authored"
+}

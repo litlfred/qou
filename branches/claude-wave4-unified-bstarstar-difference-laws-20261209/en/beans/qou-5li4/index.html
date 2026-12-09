@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIT: six scanners match prose ABOUT q0/CODATA rather than code USING it — 3 are gates, 1 under-reports this epic's own counts (qou-5li4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5li4",
+  "dcterms:title": "AUDIT: six scanners match prose ABOUT q0/CODATA rather than code USING it — 3 are gates, 1 under-reports this epic's own counts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T03:58:32Z",
+  "dcterms:modified": "2026-11-23T20:54:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5li4--audit-six-scanners-match-prose-about-q0codata-rath.md"
+  },
+  "dcterms:description": "Split out of `qou-1c4y`, which records six instances of this defect found the\nhard way while building the q₀ independence checker. A dispatched audit swept\nthe rest of the corpus for peers. Every accusation below was verified by running\nthe scanner in-process or re-tokenizing the accused file — not by reading code.\n\n## The class\n\n**A scanner matches text that DESCRIBES the thing rather than text that DOES\nit.** This corpus is full of careful prose about q₀, CODATA literals and\nanchors *precisely where the code is careful not to use them*, so a raw-text\nscanner systematically convicts the files that are most correct. Four\nsub-classes: (1) docstring/comment, (2) a self-describing declaration or note\nfield, (3) module-name vs imported symbol, (4) cone traversal into a provider.\nA fifth is recorded on `qou-1c4y`: a function PARAMETERISED on q is not a\nfunction that READS q₀.\n\n## Six vulnerable scanners, ranked\n\n**1. `hardcoded_literal_audit.py` — sub-class 2, confirmed IN THE COMMITTED\nWITNESS, `--strict` gate.** Strips triple-quoted blocks but not ordinary string\nliterals. `canonical_tower.py:647` carries a witness note reading *\"this module\ndoes NOT use the β-decay Q-value 0.78233341 MeV as E_0\"* — filed as an\n`i9_violation` with `rel_err: 0.0`. The module's own denial is the evidence\nagainst it. `codata_2022_source.py`, the CODATA source of truth, is convicted on\nits own docstrings. **Bonus:** the docstring strip deletes newlines instead of\nblanking them, so every line number after the first docstring is wrong — the\nwitness says 476, the string is at 647. Measured: ≥31 prose-only hits / 20 files\nof 700 hits / 248 files.\n\n**2. `canonical_script_input_audit.py` — sub-classes 3 AND 1.** `from\nq_parameter import` sets `uses_canonical_q0_source: true` on module name alone;\n11 of 770 true rows import only non-q₀ symbols, including `knot-volumes.py` with\n`MASS_RATIO_MU_E` — the exact file `qou-1c4y` names. The audit already has a\nseparate `MASS_RATIO_MU_E` marker and still credits the module. Separately, 28\nmarkers fire from prose only, and **24 rows carry scheme `Q_β-only-hadronic`** —\na calibration-discipline claim — where `Q_beta` appears in no code token.\n\n**3. `q0_consistency_audit.py` — sub-class 2, `--strict`, 187\n`production-hardcode`.** Verified prose rows include another detector's `PINS`\nreference table, an English sentence in a probe, and — the sharpest — pin\n**recognizers** (`PROTON_PREFIX`, `_PROTON_SIG`) and an anti-straddle **guard**\n(`if not q.startswith(\"1.10997858275\")`). Text that *identifies or defends* a\npin, convicted as text that *hardcodes* one.\n\n**4. `scripts/convention-c-taint.py` — sub-class 1 inside a FIXPOINT.** 231 of\n3661 read-edges (6.3 %) exist only in comments, and one phantom edge taints a\nsubtree. Measured: of the live taint set, **2 of 5 exist only because of a prose\nedge**. The verified instance is a comment written to say the producer does NOT\ntouch that witness.\n\n**5. `derived_alpha_em_usage_audit.py` — gate exit code.** `CONSUMED` is\n`r\"=\\s*[^=]|return\\s|[*/+-]\"`, so **a hyphen in an English sentence counts as\nconsumption**. 5 of 50 blocking `INPUT` rows are prose, the best self-refuting:\na string reading *\"alpha_EM DERIVED from q0 (was CODATA 1.43996)\"* — the audit\nflags the sentence announcing the derivation it wants.\n\n**6. `q0_muon_population_partition.py` — SAME DEFECT, OPPOSITE SIGN: a false\nNEGATIVE, and it feeds this epic's headline counts.** `ROUTES_ANCHOR` is matched\nagainst raw text and used as an EXEMPTION. `derived_masses.py` binds q₀ straight\nout of the pinning witness and is silently exempted because its docstring\nexplains *\"this module computes at the muon pin regardless of what\n`q_parameter` would…\"*. The sentence denying that it routes through\n`q_parameter` is read as proof that it does. **2 producers under-reported**, so\nthe `qou-1c4y` direct-pin counts are a floor, not a total.\n\n## Audited and found SOUND — do not re-check\n\nThe Python half of `precision-gates.sh` (all `ast.parse`-based, so **no blocking\nprecision gate is exposed**), `float64_leak_audit.py` (tokenize, preserves\nline/col), `q0_hardcoded_pin_audit.py`, `scripts/real-sorry-scan.py` (exists to\nfix this class on the Lean side), `legacy_formula_audit.py` (vulnerable in\nprinciple, 0 hits today), `guarded_off_audit.py`, `fitted_labelled_canonical_audit.py`,\n`e0_calibration_audit.py`, `content/pipeline/trace-convention-audit.ts` (scans\n`.md`, where prose IS the artifact — different failure mode).\n\nNot looked at, so do not infer clean: `lean-vacuity-axiom-audit.ts`, the ~35\n`computations/audits/` scanners over `.json`/`.md`/`.lean`, `scripts/lean-*.py`,\nthe rest of `content/pipeline/*.ts`.\n\n## The fix worth doing once\n\nThe corpus already contains **four independent correct implementations** —\n`float64_leak_audit._blank_triple_quoted`, `q0_hardcoded_pin_audit`'s tokenize\npass, `real-sorry-scan.py`'s Lean stripper, and\n`q0_independence_checker._blank_declaration_prose` — **and none is shared**.\nEvery vulnerable scanner re-derives it privately or fails to.\n\nOne module, `computations/audits/_source_normalise.py`, exporting\n`code_only(src)` (tokenize; blank `COMMENT` + triple-quoted `STRING`; preserve\nline and column) and `blank_declaration_prose(tree, keys)`, fixes all six by\nimport — and fixes #1's line-number corruption for free.\n\n## Ordering note\n\n#1, #3 and #5 gate on exit code, so their false positives are enforced. #6 is\nthe one that has already corrupted a number I published. #4 is triage noise by\nits own docstring (\"a review queue … not a verdict\") and can wait.\n\n\n## 2026-08-26 — one more AUDITED AND SOUND: `convention_frame_staleness_audit.py`\n\nChecked because sibling PR #5815 leans on its 47-candidate list to confirm a\n471× Q_β regression, and the file reads raw text (`text = py.read_text()`, line\n100) with no AST or tokenize pass — the shape this bean is about.\n\n**It is clean, and the suspicion did not survive measurement.** Its `D_BOUND`\nregex is `^`-anchored and ASSIGNMENT-shaped:\n\n    ^\\s*{_Z_NAME}\\s*=\\s*[^=\\n]*\\*\\*\\s*3\\s*/\\s*\\(\\s*\\w+\\s*\\*\\*\\s*2\\s*\\+\\s*1\\s*\\)\n\nA `#` comment cannot match (the `#` precedes the name), and docstring prose\nalmost never presents as a bare left-anchored assignment. Measured over all live\n`computations/**/*.py`: **212 raw-text matches, 212 code-only matches, 0\nprose-only.** Re-tokenized with COMMENT and triple-quoted STRING blanked while\npreserving line and column.\n\nThe author had already reasoned about the failure mode from the other side — the\nconstant carries a note explaining why it is a NAME list rather than \"any\nassignment\", *\"the shape alone over-matches badly (121 candidates unfiltered vs\n137 producers here)\"*.\n\n**Generalisable:** raw-text matching is not itself the defect. An\n`^`-anchored, assignment-shaped pattern is structurally immune to both prose\nsub-classes without needing a tokenizer. The six vulnerable scanners above are\nvulnerable because their patterns are *bare-token* (a literal, a module name, a\nsymbol) and so match anywhere — including inside the sentence explaining why the\nfile does not do the thing. **Pattern shape, not input normalisation, is the\ncheaper fix where the target is an assignment.**\n\n\n## 2026-08-26 — `_source_normalise.py` landed; consumer wiring deliberately NOT\n\nAdded [`computations/audits/_source_normalise.py`](computations/audits/_source_normalise.py):\n`code_only()` (tokenize; blank COMMENT + triple-quoted STRING; **preserve line\nand column**), `blank_declaration_prose()`, `code_only_ast()`. Runs its own\n`--selftest`, which fails loudly if a future narrowing breaks line preservation\nor lets a reason string indict its own claim.\n\n### The finding that came out of building it is bigger than the one that prompted it\n\nThis bean recorded that `hardcoded_literal_audit`'s docstring strip corrupts\nline numbers (476 reported for a string at 647). Measured across 400 live\nproducers, the same `re.sub(r'\\\"\\\"\\\".*?\\\"\\\"\\\"', \"\")` does something worse:\n\n    files where the old strip DELETES lines : 397 of 400\n    total lines removed from the scan       : 18942\n    worst single file                       : 482  (_li_2_q_util.py)\n    code_only line-count preserved          : 400/400, asserted\n\nThose lines are not merely **mis-numbered**, they are **never scanned**. A\n`--strict` gate has been silently blind to ~19k lines of the corpus it audits.\n\n### Why the wiring is not in this change\n\nI wired `hardcoded_literal_audit` to `code_only` and its `i9_violation` count\nmoved **248 → 332 scripts**. That is consistent with recovering unscanned lines\n— but I could not *characterise* the +84, and I should say why rather than\nimply the check was skipped: my diff of old-vs-new flagged lists compared two\n**truncated** displays (the audit prints 24 rows then \"… and 320 more\"), so it\nreported 24 = 24 and no delta. A vacuous check, of the same family this bean is\nabout.\n\n**A +84 on a strict gate that I cannot explain is not shippable**, so it was\nreverted. It needs the full list (not the display), a sample of the newly-hit\nlines, and its own review.\n\n### Two scope corrections to this bean's own text\n\n- **The evidence case is not reachable by `code_only`.** `canonical_tower.py`'s\n  note is **implicitly-concatenated single-quoted** strings, not a docstring.\n  `code_only` deliberately leaves single-quoted strings intact — they carry\n  real declared values (`VAR = \"1.1099785827...\"\") the audit must still see. So\n  wiring this module fixes the POSITIONS and the COVERAGE, **not** that false\n  positive. Separating a sentence from a declared constant is the pattern-shape\n  question, not a normalisation one.\n- Consequently \"fixes all six by import\" is **too strong**. It gives all six a\n  correct, shared, line-preserving normaliser; each still needs its own pattern\n  reviewed.\n\n\n## 2026-08-26 — `blank_message_strings` folded in from PR #5810; and my ratchet worry was unfounded\n\n### Capability added, contributed by a sibling\n\n#5810 offered a pass `code_only` deliberately lacks, and it is worth having.\n`code_only` leaves single-quoted strings intact — correct, they carry declared\nvalues — which also leaves **message** strings matchable. Their measured case:\n\n    raise SystemExit(f\"ANCHOR STRADDLE in q-pinning-50-digit.witness.json: ...\")\n\nA guard whose whole purpose is to PREVENT reading the muon pin, read by a\nclassifier as evidence that it does. The canonical shape of this defect class.\n\n`blank_message_strings(tree)` blanks str constants inside an **f-string**, a\n**`raise`**, or a **`print`/`warn`/`log`**-family call — **except** when the\nstring is an argument to an `OPERATIVE_CALL` (`open`, `Path`, `read_text`,\n`mpf`, `Decimal`, `json.load`, `witness_path`, …), because those *act on* it.\n**That carve-out is the load-bearing half**; without it the pass blanks genuine\nreads. Orthogonal to `blank_declaration_prose`, which keys on dict keys rather\nthan call context.\n\nVerified on the real file rather than the synthetic case:\n`qbeta_habiro_residual_probe` goes **2 → 1** occurrences — the guard message\nblanked, the genuine `record_upstream(COMP / 'q-pinning-50-digit.witness.json')`\nread untouched. The selftest now covers both halves and fails if either breaks.\n\n### A fifth private implementation exists and should be retired\n\n#5810 landed `_code_only_text()` in `q0_producer_pin_classifier.py` an hour\nbefore this module, and flagged it themselves: it **joins tokens with a space**,\nso it does not preserve line numbers — the exact 476-vs-647 defect. It currently\ngates only a boolean, so no position is reported off it, but it should become\n`from _source_normalise import code_only`. Recorded so it does not quietly\nbecome the fifth unshared copy this module exists to end.\n\n### My precision-gates worry, checked and unfounded\n\n#5805 warns that `precision-gates.sh` on a branch **behind** main walks ratchets\n**backwards** — it regenerates tree-measuring audits and says \"commit the\nregenerated one\", and `git log` on the new entries finds main commits, which\nreads as \"main's, so commit it\". They measured `drained_files 913 → 888` at 46\nbehind while both HEAD and origin/main carried 913.\n\n**I saw that same 913 → 888** and reverted it — but attributed it to this\ncontainer missing `sympy`/`numpy`/`scipy`/`clarabel`. Their diagnosis is the\nbetter one for that number. Both were true of my situation; only theirs explains\nthe ratchet direction.\n\n**Checked whether I committed anything backwards: I did not.** The two audit\nwitnesses I committed in the #5797 arc match `origin/main` exactly today —\n`Q0_OK 972`, `Q0_ANCHOR_MISSING 1649`, `proton-pin 1682`. The revert was right\neven though half my reasoning for it was wrong.\n\n\n## 2026-11-16 — all six scanners wired to `_source_normalise` with self-tests (PR #8146)\n\nExtended `computations/audits/_source_normalise.py` with two line/column-preserving passes (`code_and_numeric_strings_only(src)`, which blanks comments, docstrings, and non-numeric prose strings / `FSTRING_MIDDLE` tokens while keeping numeric string constants like `mp.mpf(\"0.78233341\")` intact, and `identifiers_only(src)`, which blanks all comments and string literals) and wired all six scanners:\n\n1. **`computations/audits/hardcoded_literal_audit.py`**: Replaced `re.sub(r'\\\"\\\"\\\".*?\\\"\\\"\\\"', \"\", text, flags=re.DOTALL)` with `code_and_numeric_strings_only(text)`, fixed `has_banner` to use `ast.get_docstring` (so shebang-prefixed files like `canonical_tower.py` have their `CLASS-A` banner recognised), and skipped `codata_2022_source.py`. Live `i9_violation` count drops `338 → 293` (`349 → 325` scripts, removing 24 prose-only false-positive files including `canonical_tower.py`). Added `--self-test`.\n2. **`computations/audits/canonical_script_input_audit.py`**: Matched identifier markers against `identifiers_only(text)` (removing 208 prose-only `Q_β-only-hadronic` false positives) and added AST import inspection (`_imports_q0_from_q_parameter`) so importing only non-`q₀` symbols (`MASS_RATIO_MU_E` in `knot-volumes.py`, `vol_4_1_at` in `hyperbolic_volumes.py`, etc.) does not set `uses_canonical_q0_source: True`. Added `--self-test`.\n3. **`computations/audits/q0_consistency_audit.py`**: Wired `code_and_numeric_strings_only` so prose-string mentions (`q0AnchorReason`) classify as `stale-docstring` and separated pin recognizers (`PROTON_PREFIX`, `_PROTON_SIG`) and anti-straddle guards (`if not q.startswith(\"1.10997858275\")`) into `pin-recognizer-or-guard` instead of `production-hardcode`. Added `--self-test`.\n4. **`scripts/convention-c-taint.py`**: Applied `code_only` in `_read_source`, `_module_sources`, and `_read_context_refs`, removing 282 phantom comment/docstring read-edges (`2496 → 2214` edges) and adding an 8th self-test case (`selftest: 8/8`).\n5. **`computations/audits/derived_alpha_em_usage_audit.py`**: Wired `code_and_numeric_strings_only` into `classify()` and `scan()`, removing 11 prose-only false-positive `INPUT` flags (`64 → 53`, including `coulomb_mirror_killswitch_probe.py:195` and f-string prose in `wlambda_binding_a3_mirror_selection.py:129`). Extended `--self-test` (`12/12 PASS`).\n6. **`computations/audits/q0_muon_population_partition.py`**: Evaluated `direct_pinners()` against `code_only(text)`, recovering `derived_masses.py` (previously exempted by its own docstring mentioning `q_parameter`) and dropping 2 audit scripts (`mech5_pin_bind_taint_audit.py`, `proton_pin_assertion_check.py`) that quoted `d[\"derived_50_digit\"][\"q\"]` in comments/docstrings. Added `--self-test`.\n- Note on `q0_producer_pin_classifier.py`: measured replacing `_code_only_text` (which strips all `STRING` tokens) with `code_only` (which keeps single-quoted strings); keeping single-quoted strings caused 23 false `BOTH` flips where `\"ANCHOR\"` appeared in a string literal alongside `\"ideal\"`/`\"muon\"`, so `_code_only_text`'s all-string strip in `q0_producer_pin_classifier.py` is intentionally retained (`--selftest` passes).\n- Kept at `status: in-progress` for owner review. PR #8146 (`5c6c5fb610a38f0405e9d280b16b0999a8124c8f`).\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via commit `ca352051402` (port #8146): `_source_normalise` (`code_and_numeric_strings_only` / `identifiers_only`) wired into all 6 scanners with `--self-test` on `origin/main`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-5li4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-5li4</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>AUDIT: six scanners match prose ABOUT q0/CODATA rather than code USING it — 3 are gates, 1 under-reports this epic's own counts</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-26T03:58:32Z">2026-08-26 03:58 UTC</time></span>
+      <span>Updated <time datetime="2026-11-23T20:54:20Z">2026-11-23 20:54 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5li4--audit-six-scanners-match-prose-about-q0codata-rath.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5li4--audit-six-scanners-match-prose-about-q0codata-rath.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-5li4</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-26T03:58:32Z">2026-08-26 03:58 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:20Z">2026-11-23 20:54 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Split out of <a href="../qou-1c4y/"><code>qou-1c4y</code></a>, which records six instances of this defect found the
+hard way while building the q₀ independence checker. A dispatched audit swept
+the rest of the corpus for peers. Every accusation below was verified by running
+the scanner in-process or re-tokenizing the accused file — not by reading code.</p>
+<h2>The class</h2>
+<p><strong>A scanner matches text that DESCRIBES the thing rather than text that DOES
+it.</strong> This corpus is full of careful prose about q₀, CODATA literals and
+anchors <em>precisely where the code is careful not to use them</em>, so a raw-text
+scanner systematically convicts the files that are most correct. Four
+sub-classes: (1) docstring/comment, (2) a self-describing declaration or note
+field, (3) module-name vs imported symbol, (4) cone traversal into a provider.
+A fifth is recorded on <a href="../qou-1c4y/"><code>qou-1c4y</code></a>: a function PARAMETERISED on q is not a
+function that READS q₀.</p>
+<h2>Six vulnerable scanners, ranked</h2>
+<p><strong>1. <code>hardcoded_literal_audit.py</code> — sub-class 2, confirmed IN THE COMMITTED
+WITNESS, <code>--strict</code> gate.</strong> Strips triple-quoted blocks but not ordinary string
+literals. <code>canonical_tower.py:647</code> carries a witness note reading <em>"this module
+does NOT use the β-decay Q-value 0.78233341 MeV as E_0"</em> — filed as an
+<code>i9_violation</code> with <code>rel_err: 0.0</code>. The module's own denial is the evidence
+against it. <code>codata_2022_source.py</code>, the CODATA source of truth, is convicted on
+its own docstrings. <strong>Bonus:</strong> the docstring strip deletes newlines instead of
+blanking them, so every line number after the first docstring is wrong — the
+witness says 476, the string is at 647. Measured: ≥31 prose-only hits / 20 files
+of 700 hits / 248 files.</p>
+<p><strong>2. <code>canonical_script_input_audit.py</code> — sub-classes 3 AND 1.</strong> <code>from q_parameter import</code> sets <code>uses_canonical_q0_source: true</code> on module name alone;
+11 of 770 true rows import only non-q₀ symbols, including <code>knot-volumes.py</code> with
+<code>MASS_RATIO_MU_E</code> — the exact file <a href="../qou-1c4y/"><code>qou-1c4y</code></a> names. The audit already has a
+separate <code>MASS_RATIO_MU_E</code> marker and still credits the module. Separately, 28
+markers fire from prose only, and <strong>24 rows carry scheme <code>Q_β-only-hadronic</code></strong> —
+a calibration-discipline claim — where <code>Q_beta</code> appears in no code token.</p>
+<p><strong>3. <code>q0_consistency_audit.py</code> — sub-class 2, <code>--strict</code>, 187
+<code>production-hardcode</code>.</strong> Verified prose rows include another detector's <code>PINS</code>
+reference table, an English sentence in a probe, and — the sharpest — pin
+<strong>recognizers</strong> (<code>PROTON_PREFIX</code>, <code>_PROTON_SIG</code>) and an anti-straddle <strong>guard</strong>
+(<code>if not q.startswith("1.10997858275")</code>). Text that <em>identifies or defends</em> a
+pin, convicted as text that <em>hardcodes</em> one.</p>
+<p><strong>4. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-taint.py"><code>scripts/convention-c-taint.py</code></a> — sub-class 1 inside a FIXPOINT.</strong> 231 of
+3661 read-edges (6.3 %) exist only in comments, and one phantom edge taints a
+subtree. Measured: of the live taint set, <strong>2 of 5 exist only because of a prose
+edge</strong>. The verified instance is a comment written to say the producer does NOT
+touch that witness.</p>
+<p><strong>5. <code>derived_alpha_em_usage_audit.py</code> — gate exit code.</strong> <code>CONSUMED</code> is
+<code>r"=\s*[^=]|return\s|[*/+-]"</code>, so <strong>a hyphen in an English sentence counts as
+consumption</strong>. 5 of 50 blocking <code>INPUT</code> rows are prose, the best self-refuting:
+a string reading <em>"alpha_EM DERIVED from q0 (was CODATA 1.43996)"</em> — the audit
+flags the sentence announcing the derivation it wants.</p>
+<p><strong>6. <code>q0_muon_population_partition.py</code> — SAME DEFECT, OPPOSITE SIGN: a false
+NEGATIVE, and it feeds this epic's headline counts.</strong> <code>ROUTES_ANCHOR</code> is matched
+against raw text and used as an EXEMPTION. <code>derived_masses.py</code> binds q₀ straight
+out of the pinning witness and is silently exempted because its docstring
+explains <em>"this module computes at the muon pin regardless of what
+<code>q_parameter</code> would…"</em>. The sentence denying that it routes through
+<code>q_parameter</code> is read as proof that it does. <strong>2 producers under-reported</strong>, so
+the <a href="../qou-1c4y/"><code>qou-1c4y</code></a> direct-pin counts are a floor, not a total.</p>
+<h2>Audited and found SOUND — do not re-check</h2>
+<p>The Python half of <code>precision-gates.sh</code> (all <code>ast.parse</code>-based, so <strong>no blocking
+precision gate is exposed</strong>), <code>float64_leak_audit.py</code> (tokenize, preserves
+line/col), <code>q0_hardcoded_pin_audit.py</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/real-sorry-scan.py"><code>scripts/real-sorry-scan.py</code></a> (exists to
+fix this class on the Lean side), <code>legacy_formula_audit.py</code> (vulnerable in
+principle, 0 hits today), <code>guarded_off_audit.py</code>, <code>fitted_labelled_canonical_audit.py</code>,
+<code>e0_calibration_audit.py</code>, <code>content/pipeline/trace-convention-audit.ts</code> (scans
+<code>.md</code>, where prose IS the artifact — different failure mode).</p>
+<p>Not looked at, so do not infer clean: <code>lean-vacuity-axiom-audit.ts</code>, the ~35
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a> scanners over <code>.json</code>/<code>.md</code>/<code>.lean</code>, <code>scripts/lean-*.py</code>,
+the rest of <code>content/pipeline/*.ts</code>.</p>
+<h2>The fix worth doing once</h2>
+<p>The corpus already contains <strong>four independent correct implementations</strong> —
+<code>float64_leak_audit._blank_triple_quoted</code>, <code>q0_hardcoded_pin_audit</code>'s tokenize
+pass, <code>real-sorry-scan.py</code>'s Lean stripper, and
+<code>q0_independence_checker._blank_declaration_prose</code> — <strong>and none is shared</strong>.
+Every vulnerable scanner re-derives it privately or fails to.</p>
+<p>One module, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/_source_normalise.py"><code>computations/audits/_source_normalise.py</code></a>, exporting
+<code>code_only(src)</code> (tokenize; blank <code>COMMENT</code> + triple-quoted <code>STRING</code>; preserve
+line and column) and <code>blank_declaration_prose(tree, keys)</code>, fixes all six by
+import — and fixes #1's line-number corruption for free.</p>
+<h2>Ordering note</h2>
+<p>#1, #3 and #5 gate on exit code, so their false positives are enforced. #6 is
+the one that has already corrupted a number I published. #4 is triage noise by
+its own docstring ("a review queue … not a verdict") and can wait.</p>
+<h2>2026-08-26 — one more AUDITED AND SOUND: <code>convention_frame_staleness_audit.py</code></h2>
+<p>Checked because sibling <a href="https://github.com/litlfred/qou/pull/5815">PR #5815</a> leans on its 47-candidate list to confirm a
+471× Q_β regression, and the file reads raw text (<code>text = py.read_text()</code>, line
+100) with no AST or tokenize pass — the shape this bean is about.</p>
+<p><strong>It is clean, and the suspicion did not survive measurement.</strong> Its <code>D_BOUND</code>
+regex is <code>^</code>-anchored and ASSIGNMENT-shaped:</p>
+<pre><code>^\s*{_Z_NAME}\s*=\s*[^=\n]*\*\*\s*3\s*/\s*\(\s*\w+\s*\*\*\s*2\s*\+\s*1\s*\)
+</code></pre>
+<p>A <code>#</code> comment cannot match (the <code>#</code> precedes the name), and docstring prose
+almost never presents as a bare left-anchored assignment. Measured over all live
+<code>computations/**/*.py</code>: <strong>212 raw-text matches, 212 code-only matches, 0
+prose-only.</strong> Re-tokenized with COMMENT and triple-quoted STRING blanked while
+preserving line and column.</p>
+<p>The author had already reasoned about the failure mode from the other side — the
+constant carries a note explaining why it is a NAME list rather than "any
+assignment", <em>"the shape alone over-matches badly (121 candidates unfiltered vs
+137 producers here)"</em>.</p>
+<p><strong>Generalisable:</strong> raw-text matching is not itself the defect. An
+<code>^</code>-anchored, assignment-shaped pattern is structurally immune to both prose
+sub-classes without needing a tokenizer. The six vulnerable scanners above are
+vulnerable because their patterns are <em>bare-token</em> (a literal, a module name, a
+symbol) and so match anywhere — including inside the sentence explaining why the
+file does not do the thing. <strong>Pattern shape, not input normalisation, is the
+cheaper fix where the target is an assignment.</strong></p>
+<h2>2026-08-26 — <code>_source_normalise.py</code> landed; consumer wiring deliberately NOT</h2>
+<p>Added <a href="computations/audits/_source_normalise.py"><code>computations/audits/_source_normalise.py</code></a>:
+<code>code_only()</code> (tokenize; blank COMMENT + triple-quoted STRING; <strong>preserve line
+and column</strong>), <code>blank_declaration_prose()</code>, <code>code_only_ast()</code>. Runs its own
+<code>--selftest</code>, which fails loudly if a future narrowing breaks line preservation
+or lets a reason string indict its own claim.</p>
+<h3>The finding that came out of building it is bigger than the one that prompted it</h3>
+<p>This bean recorded that <code>hardcoded_literal_audit</code>'s docstring strip corrupts
+line numbers (476 reported for a string at 647). Measured across 400 live
+producers, the same <code>re.sub(r'\"\"\".*?\"\"\"', "")</code> does something worse:</p>
+<pre><code>files where the old strip DELETES lines : 397 of 400
+total lines removed from the scan       : 18942
+worst single file                       : 482  (_li_2_q_util.py)
+code_only line-count preserved          : 400/400, asserted
+</code></pre>
+<p>Those lines are not merely <strong>mis-numbered</strong>, they are <strong>never scanned</strong>. A
+<code>--strict</code> gate has been silently blind to ~19k lines of the corpus it audits.</p>
+<h3>Why the wiring is not in this change</h3>
+<p>I wired <code>hardcoded_literal_audit</code> to <code>code_only</code> and its <code>i9_violation</code> count
+moved <strong>248 → 332 scripts</strong>. That is consistent with recovering unscanned lines
+— but I could not <em>characterise</em> the +84, and I should say why rather than
+imply the check was skipped: my diff of old-vs-new flagged lists compared two
+<strong>truncated</strong> displays (the audit prints 24 rows then "… and 320 more"), so it
+reported 24 = 24 and no delta. A vacuous check, of the same family this bean is
+about.</p>
+<p><strong>A +84 on a strict gate that I cannot explain is not shippable</strong>, so it was
+reverted. It needs the full list (not the display), a sample of the newly-hit
+lines, and its own review.</p>
+<h3>Two scope corrections to this bean's own text</h3>
+<ul>
+<li><strong>The evidence case is not reachable by <code>code_only</code>.</strong> <code>canonical_tower.py</code>'s
+note is <strong>implicitly-concatenated single-quoted</strong> strings, not a docstring.
+<code>code_only</code> deliberately leaves single-quoted strings intact — they carry
+real declared values (`VAR = "1.1099785827..."") the audit must still see. So
+wiring this module fixes the POSITIONS and the COVERAGE, <strong>not</strong> that false
+positive. Separating a sentence from a declared constant is the pattern-shape
+question, not a normalisation one.</li>
+<li>Consequently "fixes all six by import" is <strong>too strong</strong>. It gives all six a
+correct, shared, line-preserving normaliser; each still needs its own pattern
+reviewed.</li>
+</ul>
+<h2>2026-08-26 — <code>blank_message_strings</code> folded in from <a href="https://github.com/litlfred/qou/pull/5810">PR #5810</a>; and my ratchet worry was unfounded</h2>
+<h3>Capability added, contributed by a sibling</h3>
+<p><a href="https://github.com/litlfred/qou/issues/5810">#5810</a> offered a pass <code>code_only</code> deliberately lacks, and it is worth having.
+<code>code_only</code> leaves single-quoted strings intact — correct, they carry declared
+values — which also leaves <strong>message</strong> strings matchable. Their measured case:</p>
+<pre><code>raise SystemExit(f"ANCHOR STRADDLE in q-pinning-50-digit.witness.json: ...")
+</code></pre>
+<p>A guard whose whole purpose is to PREVENT reading the muon pin, read by a
+classifier as evidence that it does. The canonical shape of this defect class.</p>
+<p><code>blank_message_strings(tree)</code> blanks str constants inside an <strong>f-string</strong>, a
+<strong><code>raise</code></strong>, or a <strong><code>print</code>/<code>warn</code>/<code>log</code></strong>-family call — <strong>except</strong> when the
+string is an argument to an <code>OPERATIVE_CALL</code> (<code>open</code>, <code>Path</code>, <code>read_text</code>,
+<code>mpf</code>, <code>Decimal</code>, <code>json.load</code>, <code>witness_path</code>, …), because those <em>act on</em> it.
+<strong>That carve-out is the load-bearing half</strong>; without it the pass blanks genuine
+reads. Orthogonal to <code>blank_declaration_prose</code>, which keys on dict keys rather
+than call context.</p>
+<p>Verified on the real file rather than the synthetic case:
+<code>qbeta_habiro_residual_probe</code> goes <strong>2 → 1</strong> occurrences — the guard message
+blanked, the genuine <code>record_upstream(COMP / 'q-pinning-50-digit.witness.json')</code>
+read untouched. The selftest now covers both halves and fails if either breaks.</p>
+<h3>A fifth private implementation exists and should be retired</h3>
+<p><a href="https://github.com/litlfred/qou/issues/5810">#5810</a> landed <code>_code_only_text()</code> in <code>q0_producer_pin_classifier.py</code> an hour
+before this module, and flagged it themselves: it <strong>joins tokens with a space</strong>,
+so it does not preserve line numbers — the exact 476-vs-647 defect. It currently
+gates only a boolean, so no position is reported off it, but it should become
+<code>from _source_normalise import code_only</code>. Recorded so it does not quietly
+become the fifth unshared copy this module exists to end.</p>
+<h3>My precision-gates worry, checked and unfounded</h3>
+<p><a href="https://github.com/litlfred/qou/issues/5805">#5805</a> warns that <code>precision-gates.sh</code> on a branch <strong>behind</strong> main walks ratchets
+<strong>backwards</strong> — it regenerates tree-measuring audits and says "commit the
+regenerated one", and <code>git log</code> on the new entries finds main commits, which
+reads as "main's, so commit it". They measured <code>drained_files 913 → 888</code> at 46
+behind while both HEAD and origin/main carried 913.</p>
+<p><strong>I saw that same 913 → 888</strong> and reverted it — but attributed it to this
+container missing <code>sympy</code>/<code>numpy</code>/<code>scipy</code>/<code>clarabel</code>. Their diagnosis is the
+better one for that number. Both were true of my situation; only theirs explains
+the ratchet direction.</p>
+<p><strong>Checked whether I committed anything backwards: I did not.</strong> The two audit
+witnesses I committed in the <a href="https://github.com/litlfred/qou/issues/5797">#5797</a> arc match <code>origin/main</code> exactly today —
+<code>Q0_OK 972</code>, <code>Q0_ANCHOR_MISSING 1649</code>, <code>proton-pin 1682</code>. The revert was right
+even though half my reasoning for it was wrong.</p>
+<h2>2026-11-16 — all six scanners wired to <code>_source_normalise</code> with self-tests (<a href="https://github.com/litlfred/qou/pull/8146">PR #8146</a>)</h2>
+<p>Extended <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/_source_normalise.py"><code>computations/audits/_source_normalise.py</code></a> with two line/column-preserving passes (<code>code_and_numeric_strings_only(src)</code>, which blanks comments, docstrings, and non-numeric prose strings / <code>FSTRING_MIDDLE</code> tokens while keeping numeric string constants like <code>mp.mpf("0.78233341")</code> intact, and <code>identifiers_only(src)</code>, which blanks all comments and string literals) and wired all six scanners:</p>
+<ol>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/hardcoded_literal_audit.py"><code>computations/audits/hardcoded_literal_audit.py</code></a></strong>: Replaced <code>re.sub(r'\"\"\".*?\"\"\"', "", text, flags=re.DOTALL)</code> with <code>code_and_numeric_strings_only(text)</code>, fixed <code>has_banner</code> to use <code>ast.get_docstring</code> (so shebang-prefixed files like <code>canonical_tower.py</code> have their <code>CLASS-A</code> banner recognised), and skipped <code>codata_2022_source.py</code>. Live <code>i9_violation</code> count drops <code>338 → 293</code> (<code>349 → 325</code> scripts, removing 24 prose-only false-positive files including <code>canonical_tower.py</code>). Added <code>--self-test</code>.</li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/canonical_script_input_audit.py"><code>computations/audits/canonical_script_input_audit.py</code></a></strong>: Matched identifier markers against <code>identifiers_only(text)</code> (removing 208 prose-only <code>Q_β-only-hadronic</code> false positives) and added AST import inspection (<code>_imports_q0_from_q_parameter</code>) so importing only non-<code>q₀</code> symbols (<code>MASS_RATIO_MU_E</code> in <code>knot-volumes.py</code>, <code>vol_4_1_at</code> in <code>hyperbolic_volumes.py</code>, etc.) does not set <code>uses_canonical_q0_source: True</code>. Added <code>--self-test</code>.</li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_consistency_audit.py"><code>computations/audits/q0_consistency_audit.py</code></a></strong>: Wired <code>code_and_numeric_strings_only</code> so prose-string mentions (<code>q0AnchorReason</code>) classify as <code>stale-docstring</code> and separated pin recognizers (<code>PROTON_PREFIX</code>, <code>_PROTON_SIG</code>) and anti-straddle guards (<code>if not q.startswith("1.10997858275")</code>) into <code>pin-recognizer-or-guard</code> instead of <code>production-hardcode</code>. Added <code>--self-test</code>.</li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-taint.py"><code>scripts/convention-c-taint.py</code></a></strong>: Applied <code>code_only</code> in <code>_read_source</code>, <code>_module_sources</code>, and <code>_read_context_refs</code>, removing 282 phantom comment/docstring read-edges (<code>2496 → 2214</code> edges) and adding an 8th self-test case (<code>selftest: 8/8</code>).</li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/derived_alpha_em_usage_audit.py"><code>computations/audits/derived_alpha_em_usage_audit.py</code></a></strong>: Wired <code>code_and_numeric_strings_only</code> into <code>classify()</code> and <code>scan()</code>, removing 11 prose-only false-positive <code>INPUT</code> flags (<code>64 → 53</code>, including <code>coulomb_mirror_killswitch_probe.py:195</code> and f-string prose in <code>wlambda_binding_a3_mirror_selection.py:129</code>). Extended <code>--self-test</code> (<code>12/12 PASS</code>).</li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_muon_population_partition.py"><code>computations/audits/q0_muon_population_partition.py</code></a></strong>: Evaluated <code>direct_pinners()</code> against <code>code_only(text)</code>, recovering <code>derived_masses.py</code> (previously exempted by its own docstring mentioning <code>q_parameter</code>) and dropping 2 audit scripts (<code>mech5_pin_bind_taint_audit.py</code>, <code>proton_pin_assertion_check.py</code>) that quoted <code>d["derived_50_digit"]["q"]</code> in comments/docstrings. Added <code>--self-test</code>.</li>
+</ol>
+<ul>
+<li>Note on <code>q0_producer_pin_classifier.py</code>: measured replacing <code>_code_only_text</code> (which strips all <code>STRING</code> tokens) with <code>code_only</code> (which keeps single-quoted strings); keeping single-quoted strings caused 23 false <code>BOTH</code> flips where <code>"ANCHOR"</code> appeared in a string literal alongside <code>"ideal"</code>/<code>"muon"</code>, so <code>_code_only_text</code>'s all-string strip in <code>q0_producer_pin_classifier.py</code> is intentionally retained (<code>--selftest</code> passes).</li>
+<li>Kept at <code>status: in-progress</code> for owner review. <a href="https://github.com/litlfred/qou/pull/8146">PR #8146</a> (<a href="https://github.com/litlfred/qou/commit/5c6c5fb610a38f0405e9d280b16b0999a8124c8f"><code>5c6c5fb610a38f0405e9d280b16b0999a8124c8f</code></a>).</li>
+</ul>
+<h2>Resolution Verified on origin/main (2026-11-23)</h2>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/ca352051402"><code>ca352051402</code></a> (port <a href="https://github.com/litlfred/qou/issues/8146">#8146</a>): <code>_source_normalise</code> (<code>code_and_numeric_strings_only</code> / <code>identifiers_only</code>) wired into all 6 scanners with <code>--self-test</code> on <code>origin/main</code>.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

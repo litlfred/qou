@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coxeter-geometric-representation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coxeter-geometric-representation",
+  "kind": "proof",
+  "title": "Proof of the geometric representation and simple-reflection distinctness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation"
+  ],
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.simple_injective",
+  "text": "coxeter-geometric-representation-proof.md",
+  "provenance": "authored"
+}

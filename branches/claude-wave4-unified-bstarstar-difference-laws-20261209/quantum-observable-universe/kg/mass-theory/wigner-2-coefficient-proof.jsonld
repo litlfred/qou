@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-wigner-2-coefficient",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wigner-2-coefficient",
+  "kind": "proof",
+  "title": "Proof of Wigner-2 coefficient $C_{[3,2,1]} = w_{[3,2,1]} \\cdot h/2$ from self-conjugate trace pairing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wigner-2-coefficient"
+  ],
+  "text": "wigner-2-coefficient-proof.md",
+  "provenance": "authored"
+}

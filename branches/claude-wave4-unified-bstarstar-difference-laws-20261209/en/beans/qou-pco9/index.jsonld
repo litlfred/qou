@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pco9",
+  "dcterms:title": "Demote withdrawn prop:torus-knot-shell-binding to an archival remark",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T16:33:53Z",
+  "dcterms:modified": "2026-11-29T16:52:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pco9--demote-withdrawn-proptorus-knot-shell-binding-to-a.md"
+  },
+  "dcterms:description": "prop:torus-knot-shell-binding is withdrawn (owner ruling 2026-11-21) but is still a proposition containing experimental magic numbers and the 1.409/0.095 ratio. Demote it to rem:torus-knot-shell-binding (remark builder). Retarget the uses and links in observations/double-magic-delta-i-bound and predicted-spectra/hopf-link-non-magic. Re-home or retire its proof, three table-data blocks and Lean sibling (torus_knot_shell_binding is rfl/decide over a hard-coded table).\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\nDone in #10374 (owner ruling 2026-11-29)."
+}

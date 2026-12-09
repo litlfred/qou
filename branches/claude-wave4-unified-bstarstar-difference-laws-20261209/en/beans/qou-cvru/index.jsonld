@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cvru",
+  "dcterms:title": "C-5a: does the R-matrix obstruction share the Kummer zero set? (open)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T17:35:00Z",
+  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vo9t/",
+    "dcterms:identifier": "qou-vo9t",
+    "dcterms:title": "Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cvru--c5a-r-matrix-obstruction-vs-kummer-class-open.md"
+  },
+  "dcterms:description": "Open conjecture-level question (keep open per AGENTS §13a). The owner chose\n\"keep open, scope it\" on 2026-11-15. Issue litlfred/qou#7935, PR #7936.\n\n**Question.** C-5 defines κ_n = tr_M(Ř_(n+1) − L₋₁Ř_(n)). Does it vanish\nexactly for n | 6, the zero set of the Kummer obstruction χ mod n with χ = −6?\n\n**Proved (PR #7936, `QOU/MathlibExt/KummerObstruction.lean`, sorry-free):**\n- `bring_kummerObstruction_eq_zero_iff`: χ mod n = 0 iff n ∣ 6.\n- `addMonoidHom_zmod_eq_zero`: every additive map ℤ/n → torsion-free group is 0.\n  So the trace (in ℚ(q)) can share the zero set at most. It cannot be the\n  class. This is a scope-(b) exclusion for \"image under a homomorphism\";\n  the invariant is torsion-freeness.\n- `kappa_eq_sub`: by J-3, κ_n = tr⁽ⁿ⁺¹⁾(Ř') − tr⁽ⁿ⁾(Ř).\n- `kappa_eq_zero_of_descended`: κ_n = 0 if Ř' = ℓ_n Ř (e.g. Ř = σᵢ).\n- `transient_eq_zero_of_surjective`: the JC-4 (1 − τ̂) form is 0 for every Ř'\n  when ℓ_n is onto. Under J-1, ℓ_n is onto at fixed strand count.\n- `kummerObstruction_eq_trace_id_mod` (route R1): the Kummer class equals\n  tr_M(id) mod n, with C-4b as a hypothesis.\n\n**Blocker.** Ř⁽ⁿ⁾ is defined nowhere, and the brane tower is a jet tower, not a\nstrand tower. With the relations as written, κ_n ≡ 0.\n\n**Routes** (doc: /mnt/project-files/qou-leftovers/c5a-gap-routes.md):\n- R1: done on #7936.\n- R2: define a non-jet-image Ř⁽ⁿ⁾, fixed BEFORE computing (anti-fit).\n- R3: the gerbe layer, qou-skn4 G1–G2, plus Ȟ²(S, μ_n) ≅ ℤ/n.\n\n## 2026-11-15 (session 01Qmmkt7): G1 started, R3 scoped\n- PR #7945 (issue #7944): `QOU/MathlibExt/CechColimit.lean`, sorry-free. Refinement map on Čech H², a colimit `CechH2` over admissible covers, and the T2b lifting obstruction as a cover-independent class (`cechObstruction`, `_indep_lift`, `_pull`, `_eq_one_of_lift`).\n- Still open: the converse (trivial in colimit ⇒ lift on a refinement) needs filtered covers (G1b). The scope note's degree-2 injectivity claim was not claimed.\n- R3 plan: /mnt/project-files/qou-leftovers/r3-cohomology-route.md. The Kummer class is δ(T_S) for 1→μ_n→𝒪*→𝒪*→1, and δ(L) = deg L mod n. Missing pieces: H²(S,μ_n)≅ℤ/n (no Čech–singular comparison in Mathlib) and the Kummer sequence on a Riemann surface.\n\n## 2026-11-15 R3 conditional theorem (PR #7945)\n\nThe Kummer class of C-5a is now a defined colimit class. `cechKummer_eq_map_chern` (sorry-free) proves it is the Chern class reduced mod n. Conditional on `KummerSurfaceData` and deg c₁(T_S) = χ, it is trivial iff n ∣ χ, which for Bring's curve is n ∣ 6. The link to an R-matrix trace is NOT made; that is still R2. This bean stays open.\n\n## 2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)\n\nSuperseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.\nNo change: R2 (a non-jet Ř⁽ⁿ⁾ fixed before computing) has no derivation in the corpus. R3 side advanced for g = 0 only (PR #7969). Stays open (rule 13a).\n\n## 2026-11-21 R2 candidates A and B excluded in Lean (PR #8865)\n\n`QOU/SchurWeyl/R2TwistTower.lean` (sorry-free). Candidate A (strand tower, full twist, convention D): κ₁ = (q²−1)(q⁸+q⁶+q⁴+1)/(q²+1)² ≠ 0 for real q ≠ 0, q² ≠ 1, so its zero set is not {n ∣ 6}. Scope (a): this tower with this element only. Candidate B (jet in q): a level-independent κ cannot vanish exactly at n ∣ 6. Scope (b), invariant = level-independence. Candidate C (roots of unity) has the target built in and was not adopted. No candidate realises C-5a, so this bean stays open.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-vo9t`: old parent `qou-lx8f` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status."
+}

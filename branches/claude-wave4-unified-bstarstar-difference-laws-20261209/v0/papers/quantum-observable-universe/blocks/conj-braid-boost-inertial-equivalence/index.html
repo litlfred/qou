@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:braid-boost-inertial-equivalence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-braid-boost-inertial-equivalence",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:braid-boost-inertial-equivalence",
+  "kind": "conjecture",
+  "title": "Braid-boost inertial equivalence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-hamiltonian",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
+    "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl"
+  ],
+  "tags": [
+    "mass-energy",
+    "legendre-transform",
+    "inertial-mass",
+    "conditional-class"
+  ],
+  "leanRef": "qou:QOU.Core.CategoricalHamiltonianLegendre.BraidBoostInertialEquivalence",
+  "text": "braid-boost-inertial-equivalence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-braid-boost-inertial-equivalence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:braid-boost-inertial-equivalence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-braid-boost-inertial-equivalence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:braid-boost-inertial-equivalence">en/quantum-observable-universe/#conj:braid-boost-inertial-equivalence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Braid-boost inertial equivalence.</strong> <em>Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be an archimedean <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> over <code class="language-math math-inline">\mathbb{R}</code> with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q > 1</code> and causal-cone speed <code class="language-math math-inline">c_q = 1/(q-1)</code> (<a href="../../../../../en/quantum-observable-universe/#def:information-speed-of-light">speed of light</a>). For every braid class <code class="language-math math-inline">\beta</code>, the kinematic inertia <code class="language-math math-inline">m_{\mathrm{in}}(\beta)</code> that <code class="language-math math-inline">\beta</code> carries as a worldline under a boost along the causal cone equals its Frobenius--Hopf holonomy mass (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>):</em></p>
+<pre><code class="language-math math-display">  m_{\mathrm{in}}(\beta) = \mathfrak{m}(\beta).</code></pre>
+<p>The statement has content only once <code class="language-math math-inline">m_{\mathrm{in}}(\beta)</code> is defined without reference to <code class="language-math math-inline">\mathfrak{m}(\beta)</code>, through an action of boosts on braid classes. No such action is defined in this work. Two routes are recorded.</p>
+<ol>
+<li><strong>Reeb-clock kinetic coefficient.</strong> Write <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> and <code class="language-math math-inline">\iota_\xi\nabla</code> for the Reeb contraction of the connection in the <a href="../../../../../en/quantum-observable-universe/#def:categorical-dirac-operator">categorical Dirac operator</a>. Scaling the Reeb contraction by a clock rate <code class="language-math math-inline">\omega</code> turns the traced <a href="../../../../../en/quantum-observable-universe/#def:categorical-hamiltonian">categorical Hamiltonian</a> Lagrangian into <code class="language-math math-inline">a_2\,\omega^2 + a_1\,\omega + a_0</code>, and <code class="language-math math-inline">m_{\mathrm{in}} = 2a_2 = 2\hbar_q^2\,\tau(\iota_\xi\nabla \circ \iota_\xi\nabla)</code> is the natural kinetic coefficient. Under non-abelian Stokes descent the trace <code class="language-math math-inline">\tau(\iota_\xi\nabla \circ \iota_\xi\nabla)</code> is the Casimir-weighted, regular trace of the Hecke algebra, not the Markov trace. This candidate fails. In <code class="language-math math-inline">H_2(q)</code> and <code class="language-math math-inline">H_3(q)</code> the ratio <code class="language-math math-inline">m_{\mathrm{in}}/\mathfrak{m}</code> is a non-constant rational function that depends on <code class="language-math math-inline">\beta</code>, and at <code class="language-math math-inline">q = 1</code> one has <code class="language-math math-inline">m_{\mathrm{in}} = 0</code> while <code class="language-math math-inline">\mathfrak{m} = 2^{c(\beta)}</code>, with <code class="language-math math-inline">c(\beta)</code> the number of components of the closure. Any candidate of the form <code class="language-math math-inline">\hbar_q^2</code> times a trace that is finite at <code class="language-math math-inline">q = 1</code> fails for the same reason.</li>
+<li><strong>Boost action on the affine causality cone.</strong> On the <a href="../../../../../en/quantum-observable-universe/#def:contact-affine-chart">contact affine chart</a> with homogeneous coordinates <code class="language-math math-inline">[\omega : u]</code> (Reeb and horizontal components), the affine coordinate is <code class="language-math math-inline">Z = u/\omega</code> and the causality cone is <code class="language-math math-inline">|Z| &#x3C; c_q</code> with null points <code class="language-math math-inline">Z = \pm c_q</code>. A binary quadratic form vanishing at both null points is a multiple of <code class="language-math math-inline">c_q^2\omega^2 - u^2</code>, so the cone alone fixes a Lorentzian form. The projective maps fixing both null points act on <code class="language-math math-inline">Z</code> as boosts <code class="language-math math-inline">Z \mapsto (Z + v)/(1 + vZ/c_q^2)</code>. They compose by relativistic velocity addition and preserve the cone <code class="language-math math-inline">|Z| &#x3C; c_q</code>. Eliminating an einbein from the cone form gives the worldline Lagrangian <code class="language-math math-inline">-m\,c_q\sqrt{c_q^2 - v^2}</code> used in the <a href="../../../../../en/quantum-observable-universe/#prop:mass-energy">mass--energy equivalence</a>. So the boost group and the worldline are derived from the cone rather than postulated. The parameter <code class="language-math math-inline">m</code> stays free: the conjecture now says that a braid class's traced Lagrangian along a worldline is boost-covariant in this sense, with coefficient <code class="language-math math-inline">m = \mathfrak{m}(\beta)</code>. That remains open.</li>
+</ol>
+<p><strong>What a proof needs.</strong> Write the traced square of the Dirac operator <code class="language-math math-inline">D = \Omega_H\,\nabla + \Omega_R\,\iota_\xi\nabla</code> as <code class="language-math math-inline">A\,\Omega_R^2 + B\,\Omega_R\Omega_H + C\,\Omega_H^2</code>, with <code class="language-math math-inline">A = \tau\bigl((\iota_\xi\nabla)^2\bigr)</code>, <code class="language-math math-inline">B = \tau(\nabla\,\iota_\xi\nabla + \iota_\xi\nabla\,\nabla)</code> and <code class="language-math math-inline">C = \tau(\nabla^2)</code>. This form is boost-covariant, that is, proportional to <code class="language-math math-inline">c_q^2\Omega_R^2 - \Omega_H^2</code>, exactly when <code class="language-math math-inline">B = 0</code> and <code class="language-math math-inline">A = -c_q^2\,C</code>. If <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code> and <code class="language-math math-inline">C</code> do not depend on <code class="language-math math-inline">q</code>, covariance can hold at only one value of <code class="language-math math-inline">q</code> unless <code class="language-math math-inline">A = C = 0</code>, since distinct <code class="language-math math-inline">q > 1</code> give distinct <code class="language-math math-inline">c_q</code>. The concrete Dirac operator of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> (connection <code class="language-math math-inline">\mathrm{ad}_\Omega</code> with a <code class="language-math math-inline">q</code>-independent Reeb map) has non-zero <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code> and <code class="language-math math-inline">C</code>, with <code class="language-math math-inline">C</code> twice the discriminant of <code class="language-math math-inline">\Omega</code>. For it, covariance would single out one value of <code class="language-math math-inline">q</code> from the aether data. A proof of the conjecture therefore needs two steps, neither of which is constructed in this work:</p>
+<ol>
+<li>a Dirac datum attached to each braid class <code class="language-math math-inline">\beta</code> whose traces scale as <code class="language-math math-inline">A/C = -1/(q-1)^2</code> for every <code class="language-math math-inline">q > 1</code>, with <code class="language-math math-inline">B = 0</code>;</li>
+<li>the identification of the resulting boost-covariant coefficient with <code class="language-math math-inline">\mathfrak{m}(\beta)</code>.</li>
+</ol>
+<p>A natural candidate for the first step takes <code class="language-math math-inline">\nabla</code> and <code class="language-math math-inline">\iota_\xi\nabla</code> from the <code class="language-math math-inline">q</code>-dependent Hecke representation of <code class="language-math math-inline">\beta</code>, where the traces vary with <code class="language-math math-inline">q</code>. Three such data built from definitions in this work are not covariant. First, the Jucys--Murphy Reeb Laplacian of the <a href="../../../../../en/quantum-observable-universe/#prop:q-heat-kernel-peter-weyl"><code class="language-math math-inline">q</code>-heat kernel</a> as <code class="language-math math-inline">(\iota_\xi\nabla)^2</code>, with <code class="language-math math-inline">\nabla</code> the commutator with <code class="language-math math-inline">\rho(\beta)</code>. Second, the Stokes-descent square <code class="language-math math-inline">(\iota_\xi\nabla)^2 = \rho(\beta)</code>. Every connection satisfying the Leibniz rule kills the unit, so under the evaluation trace of the <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a> its horizontal trace <code class="language-math math-inline">C</code> vanishes and covariance would force the Markov trace of <code class="language-math math-inline">\beta</code> to vanish. Under the regular trace the one available horizontal part does not have the required trace <code class="language-math math-inline">C = -(q-1)^2 A</code>. Third, the Knizhnik--Zamolodchikov connection with the Euler field as Reeb field. It fails already at the trivial braid: on two strands it has no horizontal direction, and on three strands <code class="language-math math-inline">B = 0</code> forces a symmetric configuration at which <code class="language-math math-inline">A</code> and <code class="language-math math-inline">C</code> are both non-negative. Two facts hold for every datum. Covariance forces <code class="language-math math-inline">\tau(\mathcal{D}_\nabla^2) = 0</code>, because the weights <code class="language-math math-inline">(1 - q^{-1}, q^{-1})</code> of the Dirac operator lie on the cone. A datum whose <code class="language-math math-inline">q</code>-dependence sits in one coupling is covariant at no more than one <code class="language-math math-inline">q</code>. Two further facts close this route for data acting on <code class="language-math math-inline">A</code> itself. A map satisfying the Leibniz rule kills the unit. So under any evaluation trace <code class="language-math math-inline">f \mapsto \varphi(f(1))</code>, which includes the trace of the <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>, the horizontal trace <code class="language-math math-inline">C</code> vanishes, and every covariant traced square is identically zero, whatever the Reeb part. Under any trace, a horizontal part <code class="language-math math-inline">\mathrm{ad}_X</code> with <code class="language-math math-inline">X</code> built from <code class="language-math math-inline">\rho(\beta)</code> alone vanishes at the trivial braid, where <code class="language-math math-inline">\rho(\beta) = 1</code>. A datum that can satisfy the scaling must therefore act on a module rather than on <code class="language-math math-inline">A</code>, and needs a skew-adjoint Reeb part, because positive traces of squares of self-adjoint operators are non-negative. Whether such a datum exists for every <code class="language-math math-inline">q</code>, without selecting the operators to fit it, is open.</p>
+<p>If the conjecture holds, the rest energy of a braid class is <code class="language-math math-inline">\mathfrak{E}(\beta) = \mathfrak{m}(\beta)\,c_q^2</code> (<a href="../../../../../en/quantum-observable-universe/#prop:mass-energy">mass--energy equivalence</a>).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/braid-boost-inertial-equivalence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/braid-boost-inertial-equivalence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:braid-boost-inertial-equivalence</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Braid-boost inertial equivalence</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-hamiltonian</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/def-information-speed-of-light</li><li>papers/quantum-observable-universe/blocks/def-categorical-dirac-operator</li><li>papers/quantum-observable-universe/blocks/def-contact-affine-chart</li><li>papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mass-energy</li><li>legendre-transform</li><li>inertial-mass</li><li>conditional-class</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.CategoricalHamiltonianLegendre.BraidBoostInertialEquivalence</dd>
+<dt>text</dt><dd>braid-boost-inertial-equivalence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

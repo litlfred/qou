@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kcm3",
+  "dcterms:title": "Library claims: Drinfeld 1991 Thm A'', Le-Murakami rationality, Bar-Natan rational associator",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T11:27:42Z",
+  "dcterms:modified": "2026-11-29T11:29:08Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tbd6/",
+    "dcterms:identifier": "qou-tbd6",
+    "dcterms:title": "Session: MZV and Drinfeld associator Lean infrastructure (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kcm3--library-claims-drinfeld-1991-thm-a-le-murakami-rat.md"
+  },
+  "dcterms:description": "Extract to library/<doc>/candidates.json with locators; FormalBridgeA.DrinfeldJimboConj cites Thm A'' p.3.\n\nDone 2026-11-29: 4 claims added (Drinfeld A''; Le-Murakami Thm 8, rationality corollary, Phi_KZ MZV proposition). Findings: (1) FormalBridgeA.DrinfeldJimboConj is not Thm A'' nor a special case: needs Drinfeld 1990 Quasi-Hopf (Drinfeld-Kohno twist equivalence, not held), Thm B over Q, Thm A uniqueness; lacks an 'Phi is an associator' hypothesis; weight-preserving F is not in the source. (2) folio-assistant-sci scripts/cited-result-audit.py regexes RE_CITED_LINK/RE_CLAIM_ID/RE_LOCATOR accept only numeric theorem numbers, so theorem:A / theorem:A'' / unnumbered claim ids can never register as stated. (3) Le-Murakami Phi_KZ coefficient formula needs the PDF (Compositio 102 (1996) 41-64), not held."
+}

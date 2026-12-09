@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1hlh",
+  "dcterms:title": "U2: GSWZ module-membership rigidity tests for the Q_beta Habiro element / c_k candidates (integrality + Frobenius gluing + eps_m units; coord #1713)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T21:53:06Z",
+  "dcterms:modified": "2026-07-27T00:23:45Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1hlh--u2-gswz-module-membership-rigidity-tests-for-the-q.md"
+  },
+  "dcterms:description": ""
+}
