@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4zu7",
+  "dcterms:title": "Sorry: single_calibration_framework needs struct constraint",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:39:43Z",
+  "dcterms:modified": "2026-11-29T10:25:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4zu7--sorry-single-calibration-framework-needs-struct-co.md"
+  },
+  "dcterms:description": "compound-beta-shell-calibration.lean: single_calibration_framework claims chain.reference_E_0_MeV = 0.782 for arbitrary chain. Needs hypothesis added to CompoundBetaChain struct.\n\n## 2026-11-17 — Pinned Compound Beta-Shell Calibration (`QOU.Foundations.CalibrationJMGibbsBarPoincare`, PR #8223)\n- Formalized `CalibratedBetaChain`, `calibratedShellEnergy`, and `single_calibration_framework_pinned` in `folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean` (pure Lean 4 core, generic `CommRingOps R` per §7c, `0` `sorry`, `0` warnings, `0` vacuity audit hits; wired into `QOU.lean`).\n- Commit: `71263060fde5e0d5c09fecd66cf05ada5b6cd208` | PR: `https://github.com/litlfred/qou/pull/8223`\n- Kept at `status: in-progress` per merge-manager protocol.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5bu4",
+  "dcterms:title": "Strengthen Lean: categorical-laplace-transform-exists — any R-linear Markov trace on End_C(A)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-08T00:26:43Z",
+  "dcterms:modified": "2026-12-08T00:26:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5bu4--strengthen-lean-categorical-laplace-transform-exis.md"
+  },
+  "dcterms:description": "Block categorical-laplace-transform-exists. The statement is narrowed to the module model (LinearMap.trace on End_R(M)). Strengthen QOU.CategoricalLaplaceExists.categorical_laplace_exists to an R-linear category C, an object A, any R-linear tr_M : (A ⟶ A) →ₗ[R] (𝟙_ C ⟶ 𝟙_ C) and E : A ⟶ A, proving f ↦ tr_M (f ≫ E) is R-linear via Linear.comp_smul / Preadditive.comp_add; then widen the block statement back to End_C(A) with the Markov trace."
+}

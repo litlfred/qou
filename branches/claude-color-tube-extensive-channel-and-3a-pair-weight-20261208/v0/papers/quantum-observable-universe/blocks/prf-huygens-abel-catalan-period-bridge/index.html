@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:huygens-abel-catalan-period-bridge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-huygens-abel-catalan-period-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:huygens-abel-catalan-period-bridge",
+  "kind": "proof",
+  "title": "Proof of the Huygens–Abel–Catalan period bridge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge",
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+  ],
+  "cites": [
+    "references/huygens1673",
+    "references/abel1823",
+    "references/thurston1978",
+    "references/milnor1982"
+  ],
+  "text": "huygens-abel-catalan-period-bridge-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-huygens-abel-catalan-period-bridge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:huygens-abel-catalan-period-bridge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-huygens-abel-catalan-period-bridge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:huygens-abel-catalan-period-bridge">en/quantum-observable-universe/#prf:huygens-abel-catalan-period-bridge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Huygens–Abel–Catalan period bridge.</strong> One recursion drives the whole theorem: the Segner–Catalan recursion <code class="language-math math-inline">C = 1 + XC^2</code>, which says that a ballot walk, or a Temperley–Lieb diagram, splits at its first return into two smaller ones. Squaring <code class="language-math math-inline">1 - 2XC</code> and using the recursion gives <code class="language-math math-inline">1 - 4X</code>. That one line makes <code class="language-math math-inline">1 - 2XC</code> a square root of <code class="language-math math-inline">1 - 4X</code> in every commutative ring, so the central-binomial series <code class="language-math math-inline">B = (1 - 4X)^{-1/2}</code> has a two-sided inverse with no denominators. The cycloid statements are polynomial identities in <code class="language-math math-inline">(c, s)</code> modulo <code class="language-math math-inline">c^2 + s^2 = 1</code>. The two period series are what is left of <code class="language-math math-inline">B</code> at <code class="language-math math-inline">X = u^2/4</code> after one and after two integrations in <code class="language-math math-inline">u</code>.</p>
+<p><strong>Part 1: constant terms.</strong> For <code class="language-math math-inline">f = \sum_k a_k z^k</code>, the Euler derivative is <code class="language-math math-inline">\vartheta_z f = \sum_k k\,a_k z^k</code>. Its <code class="language-math math-inline">z^0</code> coefficient is <code class="language-math math-inline">0 \cdot a_0 = 0</code>, so <code class="language-math math-inline">\mathrm{CT}_z \circ \vartheta_z = 0</code>. The constant term of <code class="language-math math-inline">z^{-n}(1+z)^{2n}</code> is the <code class="language-math math-inline">z^n</code> coefficient of <code class="language-math math-inline">(1+z)^{2n}</code>, which is <code class="language-math math-inline">\binom{2n}{n}</code>. Multiplying by <code class="language-math math-inline">(1 - z)</code> subtracts the <code class="language-math math-inline">z^{n-1}</code> coefficient, so</p>
+<pre><code class="language-math math-display">  \mathrm{CT}_z\bigl(z^{-n}(1-z)(1+z)^{2n}\bigr) = \binom{2n}{n} - \binom{2n}{n-1} = \frac{1}{n+1}\binom{2n}{n} = C_n .</code></pre>
+<p>This is the ballot reflection count: balanced walks minus those that cross the axis. The identity <code class="language-math math-inline">(n+1)C_n = \binom{2n}{n}</code> is the same computation. For the step relation, <code class="language-math math-inline">\binom{2n+2}{n+1} = \binom{2n}{n}\cdot\frac{2(2n+1)}{n+1}</code>, so</p>
+<pre><code class="language-math math-display">  \binom{2n+2}{n+1} + 2C_n = \binom{2n}{n}\,\frac{4n + 2 + 2}{n+1} = 4\binom{2n}{n}.</code></pre>
+<p>Both sides are integers, so the identity holds in <code class="language-math math-inline">\mathbb{Z}</code> and hence in every ring <code class="language-math math-inline">R</code>.</p>
+<p><strong>Part 2: inversion without division.</strong> In <code class="language-math math-inline">(1 - 4X)B</code>, the coefficient of <code class="language-math math-inline">X^{n+1}</code> is <code class="language-math math-inline">\binom{2n+2}{n+1} - 4\binom{2n}{n} = -2C_n</code> by the step relation, and the constant term is <code class="language-math math-inline">1</code>. So <code class="language-math math-inline">(1 - 4X)B = 1 - 2XC</code>. The recursion <code class="language-math math-inline">C - XC^2 = 1</code> gives</p>
+<pre><code class="language-math math-display">  (1 - 2XC)^2 = 1 - 4X\bigl(C - XC^2\bigr) = 1 - 4X .</code></pre>
+<p>Hence <code class="language-math math-inline">(1 - 4X)\,B(1 - 2XC) = (1 - 2XC)^2 = 1 - 4X</code>. Since <code class="language-math math-inline">1 - 4X</code> has constant term <code class="language-math math-inline">1</code>, it is a unit of <code class="language-math math-inline">R[[X]]</code>, with inverse <code class="language-math math-inline">\sum 4^n X^n</code>. Cancelling it gives <code class="language-math math-inline">B(1 - 2XC) = 1</code>. Multiplying the first identity by <code class="language-math math-inline">B</code> gives <code class="language-math math-inline">(1 - 4X)B^2 = B(1 - 2XC) = 1</code>. No coefficient was ever divided, so all of this holds over any <code class="language-math math-inline">R</code>, including characteristic <code class="language-math math-inline">2</code>.</p>
+<p>The consequences for <code class="language-math math-inline">\mathcal{A}_{1/2}(f) = Bf</code> follow at once. Since <code class="language-math math-inline">B</code> is a unit, <code class="language-math math-inline">\mathcal{A}_{1/2}</code> is an <code class="language-math math-inline">R</code>-linear automorphism with inverse multiplication by <code class="language-math math-inline">1 - 2XC</code>. The relation <code class="language-math math-inline">(1 - 4X)\mathcal{A}_{1/2}^2 f = (1 - 4X)B^2 f = f</code> holds. Finally, if <code class="language-math math-inline">(1 - 4X)Bf = T_0</code>, multiplying by <code class="language-math math-inline">B</code> and using <code class="language-math math-inline">(1 - 4X)B^2 = 1</code> gives <code class="language-math math-inline">f = T_0 B</code>. Conversely, <code class="language-math math-inline">(1 - 4X)B \cdot T_0 B = T_0</code>. This last statement is Abel's uniqueness of the tautochrone <span class="cite" data-keys="abel1823">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/abel1823/">Abel 1823</a>]</span>, read on jets: only one density jet gives a period independent of amplitude.</p>
+<p><strong>Part 3: the cycloid.</strong> Let <code class="language-math math-inline">P(\theta) = (R_0(\theta - s), R_0(1 - c))</code>, and differentiate formally with <code class="language-math math-inline">\theta' = 1</code>, <code class="language-math math-inline">c' = -s</code>, <code class="language-math math-inline">s' = c</code>. Then <code class="language-math math-inline">P' = (R_0(1 - c), R_0 s)</code> and <code class="language-math math-inline">P'' = (R_0 s, R_0 c)</code>. Using <code class="language-math math-inline">c^2 + s^2 = 1</code>, the squared speed is <code class="language-math math-inline">\lvert P'\rvert^2 = 2R_0^2(1 - c)</code>, and the Wronskian is <code class="language-math math-inline">W = x'y'' - y'x'' = R_0^2(c - 1)</code>. Introduce half-angle variables with <code class="language-math math-inline">c = c_h^2 - s_h^2</code> and <code class="language-math math-inline">c_h^2 + s_h^2 = 1</code>, so that <code class="language-math math-inline">1 - c = 2s_h^2</code> and <code class="language-math math-inline">1 + c = 2c_h^2</code>. Then <code class="language-math math-inline">\lvert P'\rvert = 2R_0 s_h</code>, and the arc length measured from the vertex <code class="language-math math-inline">\theta = \pi</code> of the inverted bowl is <code class="language-math math-inline">s_{\mathrm{bot}} = 4R_0 c_h</code>, up to sign. The height above that vertex is <code class="language-math math-inline">h = 2R_0 - y = R_0(1 + c)</code>. Then</p>
+<pre><code class="language-math math-display">  s_{\mathrm{bot}}^2 = 16R_0^2 c_h^2 = 8R_0^2(1 + c) = 8R_0\,h .</code></pre>
+<p>This quadratic law is Huygens's isochrony <span class="cite" data-keys="huygens1673">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/huygens1673/">Huygens 1673</a>]</span>. The potential energy <code class="language-math math-inline">gh = g\,s_{\mathrm{bot}}^2/(8R_0)</code> is harmonic in arc length, so the motion along the arc is simple harmonic with period <code class="language-math math-inline">4\pi\sqrt{R_0/g}</code>, whatever the amplitude. The radius of curvature satisfies <code class="language-math math-inline">\rho^2 = \lvert P'\rvert^6/W^2 = 8R_0^2(1 - c) = 16R_0^2 s_h^2</code>. So in terms of the tangent angle <code class="language-math math-inline">\psi</code> with <code class="language-math math-inline">(\cos\psi, \sin\psi) = (s_h, c_h)</code>, one has <code class="language-math math-inline">s_{\mathrm{bot}} = 4R_0\sin\psi</code> and <code class="language-math math-inline">\rho = 4R_0\cos\psi</code>, and <code class="language-math math-inline">s^2 + \rho^2 = 16R_0^2</code>. The centre of curvature is <code class="language-math math-inline">E = P + \frac{\lvert P'\rvert^2}{W}(-y', x')</code>. Substituting gives <code class="language-math math-inline">E - P = (2R_0 s,\, -2R_0(1 - c))</code>, so <code class="language-math math-inline">E = (R_0(\theta + s), -R_0(1 - c))</code>. In cleared form, <code class="language-math math-inline">W(E - P) = \lvert P'\rvert^2(-y', x')</code>, the identity holds without division, even at the cusps. Finally, with <code class="language-math math-inline">\theta \mapsto \theta - \pi</code> and <code class="language-math math-inline">(c, s) \mapsto (-c, -s)</code>,</p>
+<pre><code class="language-math math-display">  P(\theta - \pi) + (\pi R_0, -2R_0) = (R_0(\theta + s),\, R_0(1 + c) - 2R_0) = E ,</code></pre>
+<p>so the evolute is the same cycloid translated by <code class="language-math math-inline">(\pi R_0, -2R_0)</code>.</p>
+<p><strong>The two series at <code class="language-math math-inline">X = 1/16</code>.</strong> These are analytic statements and are proved here, not formally. Put <code class="language-math math-inline">X = u^2/4</code>, so that <code class="language-math math-inline">B(u^2/4) = (1 - u^2)^{-1/2}</code> for <code class="language-math math-inline">\lvert u\rvert &#x3C; 1</code>. The operator <code class="language-math math-inline">(2\vartheta_X + 1)^{-1}</code> divides the coefficient of <code class="language-math math-inline">X^n = u^{2n}/4^n</code> by <code class="language-math math-inline">2n + 1</code>. That is the effect of <code class="language-math math-inline">u^{-1}\int_0^u \cdots\, dt</code> on <code class="language-math math-inline">t^{2n}</code>. Hence</p>
+<pre><code class="language-math math-display">  \sum_n \frac{\binom{2n}{n} X^n}{2n + 1} = \frac{\arcsin u}{u},
+  \qquad
+  \sum_n \frac{\binom{2n}{n} X^n}{(2n + 1)^2} = \frac{1}{u}\int_0^u \frac{\arcsin t}{t}\,dt ,</code></pre>
+<p>where termwise integration is justified because the series converge uniformly on <code class="language-math math-inline">[0, u]</code>. At <code class="language-math math-inline">u = 1/2</code>, the first sum is <code class="language-math math-inline">2\arcsin\tfrac12 = \pi/3</code>, which gives <code class="language-math math-inline">\pi = 3\sum (n+1)C_n/(16^n(2n+1))</code> by Part 1.</p>
+<p>For the second sum, substitute <code class="language-math math-inline">t = \sin\theta</code> and integrate by parts:</p>
+<pre><code class="language-math math-display">  \int_0^{1/2} \frac{\arcsin t}{t}\,dt = \int_0^{\pi/6} \theta\cot\theta\,d\theta = \bigl[\theta\log(2\sin\theta)\bigr]_0^{\pi/6} + \Lambda(\pi/6) = \Lambda(\pi/6).</code></pre>
+<p>The boundary term vanishes because <code class="language-math math-inline">2\sin(\pi/6) = 1</code>, which is why <code class="language-math math-inline">u = 1/2</code> is the right point. So the second sum equals <code class="language-math math-inline">2\Lambda(\pi/6)</code>. From <code class="language-math math-inline">2\sin 2\theta = (2\sin\theta)(2\cos\theta)</code>, integrating <code class="language-math math-inline">-\log\lvert\cdot\rvert</code> gives the duplication law <code class="language-math math-inline">\Lambda(2\theta) = 2\Lambda(\theta) + 2\Lambda(\theta + \pi/2)</code> <span class="cite" data-keys="milnor1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/milnor1982/">Milnor 1982</a>]</span>. At <code class="language-math math-inline">\theta = \pi/6</code>, with <code class="language-math math-inline">\Lambda</code> odd and of period <code class="language-math math-inline">\pi</code>, this reads <code class="language-math math-inline">\Lambda(\pi/3) = 2\Lambda(\pi/6) - 2\Lambda(\pi/3)</code>, so <code class="language-math math-inline">4\Lambda(\pi/6) = 6\Lambda(\pi/3)</code>. The figure-eight complement consists of two regular ideal tetrahedra, each of volume <code class="language-math math-inline">3\Lambda(\pi/3)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:thurston-volume-additivity">Thurston additivity</a>, <span class="cite" data-keys="thurston1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>). So <code class="language-math math-inline">\mathrm{Vol}(4_1) = 6\Lambda(\pi/3) = 4\Lambda(\pi/6) = 2\sum (n+1)C_n/(16^n(2n+1)^2)</code>. Since <code class="language-math math-inline">\mathrm{Cl}_2(2\theta) = 2\Lambda(\theta)</code>, this value is also <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3) = 3\,\mathrm{Cl}_2(2\pi/3)</code>. The terms are bounded by <code class="language-math math-inline">\binom{2n}{n}/16^n \le 4^{-n}</code>, which is the stated geometric convergence.</p>
+<p>The figure-eight decomposition is cited. Parts 1–3 and the two evaluations are proved above. ∎</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/huygens-abel-catalan-period-bridge-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/huygens-abel-catalan-period-bridge-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:huygens-abel-catalan-period-bridge</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Huygens–Abel–Catalan period bridge</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge</li><li>papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/huygens1673</li><li>references/abel1823</li><li>references/thurston1978</li><li>references/milnor1982</li></ul></dd>
+<dt>text</dt><dd>huygens-abel-catalan-period-bridge-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

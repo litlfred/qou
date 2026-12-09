@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lem:figure-eight-kashaev-riemann-squeeze</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-figure-eight-kashaev-riemann-squeeze",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:figure-eight-kashaev-riemann-squeeze",
+  "kind": "lemma",
+  "title": "A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\\frac{2\\pi}{N}\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-figure-eight-kashaev-saddle",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading"
+  ],
+  "cites": [
+    "references/kashaev1997",
+    "references/murakami-murakami2001",
+    "references/andersen-hansen2006"
+  ],
+  "tags": [
+    "kashaev",
+    "volume-conjecture",
+    "riemann-sum",
+    "clausen",
+    "figure-eight"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr",
+  "text": "figure-eight-kashaev-riemann-squeeze.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/lem-figure-eight-kashaev-riemann-squeeze/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>lem:figure-eight-kashaev-riemann-squeeze</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-figure-eight-kashaev-riemann-squeeze</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:figure-eight-kashaev-riemann-squeeze">en/quantum-observable-universe/#lem:figure-eight-kashaev-riemann-squeeze</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Lemma</span> <strong>A uniform Riemann-sum bound for the log-sine sums, and the squeeze <code class="language-math math-inline">\frac{2\pi}{N}\log\langle 4_1\rangle_N \to 2\,\mathrm{Cl}_2(\pi/3)</code>.</strong> <em>For <code class="language-math math-inline">N \ge 2</code> put <code class="language-math math-inline">h = \pi/N</code> and</em></p>
+<pre><code class="language-math math-display">E(N) \;=\; \Bigl|\tfrac{1}{2}\mathrm{Cl}_2(2h)\Bigr| \;+\; h\,\bigl|\log(2\sin h)\bigr|
+\;+\; 7h\bigl(\bigl|\log(2\sin h)\bigr| + \log 2\bigr).</code></pre>
+<p><em>Then <code class="language-math math-inline">E(N) \ge 0</code>, <code class="language-math math-inline">E(N) \to 0</code> as <code class="language-math math-inline">N \to \infty</code>, and for <code class="language-math math-inline">N \ge 4</code> and every
+<code class="language-math math-inline">1 \le k \le N-1</code>,</em></p>
+<pre><code class="language-math math-display">\Bigl|\, h \sum_{j=1}^{k} \log\bigl(2\sin(jh)\bigr) \;+\; \tfrac{1}{2}\,\mathrm{Cl}_2(2kh) \Bigr| \;\le\; E(N).</code></pre>
+<p><em>Moreover <code class="language-math math-inline">-\tfrac12 \mathrm{Cl}_2(2kh) \le \tfrac12 \mathrm{Cl}_2(\pi/3)</code> at every interior grid
+point, and</em></p>
+<pre><code class="language-math math-display">\frac{2\pi}{N}\,\log \langle 4_1 \rangle_N \;\longrightarrow\; 2\,\mathrm{Cl}_2(\pi/3) \qquad (N \to \infty).</code></pre>
+<p><em>Proof.</em> The bound compares each log-sine Riemann sum with the integral
+<code class="language-math math-inline">-\tfrac12\mathrm{Cl}_2(2kh) = \int_0^{kh} \log(2\sin t)\,dt</code>; the error term <code class="language-math math-inline">E(N)</code> does not
+depend on <code class="language-math math-inline">k</code>, which is the point. The grid bound is item 4 of the
+<a href="../../../../../en/quantum-observable-universe/#lem:figure-eight-kashaev-saddle">saddle lemma</a>. For the limit, the upper envelope uses
+<code class="language-math math-inline">\log\langle 4_1 \rangle_N \le \log N + \log \max_k P_N(k)</code> and
+<code class="language-math math-inline">\log P_N(k) = 2\sum_{j \le k} \log(2\sin jh)</code>, so that</p>
+<pre><code class="language-math math-display">\frac{2\pi}{N}\log\langle 4_1 \rangle_N \;\le\; \frac{2\pi}{N}\log N + 2\,\mathrm{Cl}_2(\pi/3) + 4E(N).</code></pre>
+<p>The lower envelope keeps the single term at <code class="language-math math-inline">k^{*} = \lfloor 5N/6 \rfloor</code>, the saddle <code class="language-math math-inline">x = 5/6</code>:
+<code class="language-math math-inline">\frac{2\pi}{N}\log\langle 4_1 \rangle_N \ge -2\,\mathrm{Cl}_2(2k^{*}h) - 4E(N)</code>, and continuity of
+<code class="language-math math-inline">\mathrm{Cl}_2</code> at <code class="language-math math-inline">5\pi/3</code> with <code class="language-math math-inline">\mathrm{Cl}_2(5\pi/3) = -\mathrm{Cl}_2(\pi/3)</code> sends the right
+side to <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3)</code>. Both envelopes tend to the same value. <code class="language-math math-inline">\square</code></p>
+<p>This is the analytic half of
+<a href="../../../../../en/quantum-observable-universe/#thm:volume-conjecture-figure-eight-borromean">the volume conjecture for the figure-eight knot</a>,
+proved by elementary means: a uniform Riemann-sum estimate and the location of the minimum of
+<code class="language-math math-inline">\mathrm{Cl}_2</code>, with no saddle-point theorem for contour integrals. The limit itself is due to
+Andersen and Hansen <span class="cite" data-keys="andersen-hansen2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/andersen-hansen2006/">Andersen and Hansen 2006</a>]</span>; the conjecture is Kashaev's
+<span class="cite" data-keys="kashaev1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>]</span> in the form of Murakami–Murakami <span class="cite" data-keys="murakami-murakami2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/figure-eight-kashaev-riemann-squeeze.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/figure-eight-kashaev-riemann-squeeze.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Lemma</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>lem:figure-eight-kashaev-riemann-squeeze</dd>
+<dt>kind</dt><dd>lemma</dd>
+<dt>title</dt><dd>A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\frac{2\pi}{N}\log\langle 4_1\rangle_N \to 2\,\mathrm{Cl}_2(\pi/3)$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-figure-eight-kashaev-saddle</li><li>papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kashaev1997</li><li>references/murakami-murakami2001</li><li>references/andersen-hansen2006</li></ul></dd>
+<dt>tags</dt><dd><ul><li>kashaev</li><li>volume-conjecture</li><li>riemann-sum</li><li>clausen</li><li>figure-eight</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr</dd>
+<dt>text</dt><dd>figure-eight-kashaev-riemann-squeeze.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

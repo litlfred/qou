@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:canonical-closure-torus-chain</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:canonical-closure-torus-chain",
+  "kind": "proposition",
+  "title": "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition",
+    "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum",
+    "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-canonical-closure-torus-chain"
+  ],
+  "cites": [
+    "references/milnor1950",
+    "references/birman1974"
+  ],
+  "tags": [
+    "mass-theory",
+    "knot-theory",
+    "torus-knots",
+    "bridge-number",
+    "total-curvature",
+    "fary-milnor",
+    "lean-formalised",
+    "draft"
+  ],
+  "leanRef": "qou:QOU.Mass.TorusKnotPages.curvature_floor",
+  "sorryFree": true,
+  "text": "canonical-closure-torus-chain.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:canonical-closure-torus-chain</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:canonical-closure-torus-chain">en/quantum-observable-universe/#prop:canonical-closure-torus-chain</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The canonical closure is a chain of <code class="language-math math-inline">(2,\mathrm{odd})</code>-torus knots: bridge number <code class="language-math math-inline">2A+1</code> and total curvature <code class="language-math math-inline">2\pi(2A+1)</code>.</strong> <em>Resolve each averaged letter of the canonical word of the
+<a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">atomic braid</a> to a crossing sign (either branch) and
+freely reduce. The result is a</em> <strong>chain form</strong></p>
+<pre><code class="language-math math-display">  W_A \;=\; \prod_{k=0}^{A-1} \sigma_{3k}^{\,a_k}\,\sigma_{3k+1}^{\,b_k}\,\sigma_{3k+2}^{\,\varepsilon_k}
+  \qquad(\text{no } \varepsilon \text{ on the last block}),</code></pre>
+<p><em>each generator appearing exactly once, in order, as a single power, with
+<code class="language-math math-inline">a_k</code> odd, <code class="language-math math-inline">b_k</code> even and non-zero, and <code class="language-math math-inline">\varepsilon_k = \pm 1</code>. Consequently
+its closure is the linear connected sum of the torus links <code class="language-math math-inline">T(2, e_i)</code> along
+shared strands: <code class="language-math math-inline">A</code> knots <code class="language-math math-inline">T(2, a_k)</code> and one unknot, consecutive components
+linked with <code class="language-math math-inline">\mathrm{lk} = b_k/2</code>; the <code class="language-math math-inline">A-1</code> interface generators are
+connected-sum bands with the unknot and drop out, leaving the <code class="language-math math-inline">(2A+1)</code>-strand
+chain <code class="language-math math-inline">W'_A = \prod_k \sigma_{2k}^{a_k}\sigma_{2k+1}^{b_k}</code> with the same
+closure. Hence</em></p>
+<pre><code class="language-math math-display">  \mu = A+1,\qquad \#\{\text{knotted components}\} = A,\qquad b(L) = 2A+1,
+  \qquad \inf_{\text{isotopy class}} \int \kappa\, ds \;=\; 2\pi\,(2A+1).</code></pre>
+<h2>The exponents</h2>
+<p>Read off the <a href="../../../../../en/quantum-observable-universe/#def:canonical-braid-interface-composition">canonical interface composition</a>
+block by block (verified for every isotope through <code class="language-math math-inline">A = 12</code> on both branches):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code class="language-math math-inline">a_k</code> (generator <code class="language-math math-inline">3k</code>)</th>
+<th><code class="language-math math-inline">b_k</code> (generator <code class="language-math math-inline">3k+1</code>)</th>
+<th><code class="language-math math-inline">\varepsilon_k</code> (interface <code class="language-math math-inline">3k+2</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>averaged <code class="language-math math-inline">\to \sigma</code></td>
+<td><code class="language-math math-inline">7</code> for every nucleon</td>
+<td><code class="language-math math-inline">-2</code> (proton), <code class="language-math math-inline">-4</code> (neutron)</td>
+<td><code class="language-math math-inline">+1</code> (<code class="language-math math-inline">pp</code>), <code class="language-math math-inline">-1</code> (<code class="language-math math-inline">nn</code>), <code class="language-math math-inline">+1</code> (<code class="language-math math-inline">pn</code>)</td>
+</tr>
+<tr>
+<td>averaged <code class="language-math math-inline">\to \sigma^{-1}</code></td>
+<td><code class="language-math math-inline">5</code> (proton), <code class="language-math math-inline">3</code> (neutron)</td>
+<td><code class="language-math math-inline">-4</code> for every nucleon</td>
+<td><code class="language-math math-inline">+1</code> (<code class="language-math math-inline">pp</code>), <code class="language-math math-inline">-1</code> (<code class="language-math math-inline">nn</code>), <code class="language-math math-inline">-1</code> (<code class="language-math math-inline">pn</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>So on the <code class="language-math math-inline">\sigma</code> branch every knotted component is <code class="language-math math-inline">T(2,7)</code>; on the
+<code class="language-math math-inline">\sigma^{-1}</code> branch protons give <code class="language-math math-inline">T(2,5)</code> and neutrons <code class="language-math math-inline">T(2,3)</code>. The linking
+graph is the path with <code class="language-math math-inline">\mathrm{lk}(k, k+1) = b_k/2 \in \{-1, -2\}</code>, the
+sublinks of consecutive pairs are <em>not</em> <code class="language-math math-inline">(2, 2\,\mathrm{lk})</code>-torus links, and
+the components are not unknots -- which is a second, independent reason the
+Borromean (Brunnian) picture does not describe this closure.</p>
+<h2>Proof</h2>
+<p><em>Chain form.</em> Each nucleon block uses generator <code class="language-math math-inline">3k</code> seven times and generator
+<code class="language-math math-inline">3k+1</code> four times, in that order, and the interface to the next block is the
+single generator <code class="language-math math-inline">3k+2</code>; resolving and freely reducing gives the table.</p>
+<p><em>Connected sum.</em> The blocks of the word act on strand sets overlapping in
+exactly one strand, so by the
+<a href="../../../../../en/quantum-observable-universe/#prop:closed-braid-connected-sum">shared-strand decomposition</a> the closure is
+the connected sum of the closures of the blocks; iterating gives the linear
+chain of <code class="language-math math-inline">T(2, e_i)</code>. Since <code class="language-math math-inline">T(2, \pm 1)</code> is the unknot and a connected sum
+with the unknot is the identity (by the same proposition), each <code class="language-math math-inline">\sigma_{3k+2}^{\pm 1}</code> can be deleted
+and the indices closed up: <code class="language-math math-inline">W'_A</code> has the same closure.</p>
+<p><em>Bridge number.</em> A closed <code class="language-math math-inline">n</code>-braid is an <code class="language-math math-inline">n</code>-bridge presentation, so
+<code class="language-math math-inline">b(L) \le 2A+1</code>. Each <code class="language-math math-inline">T(2, a_k)</code> with <code class="language-math math-inline">a_k \ge 3</code> odd has bridge number <code class="language-math math-inline">2</code>
+and the unknot has <code class="language-math math-inline">1</code>; bridge number is at least the sum over components, so
+<code class="language-math math-inline">b(L) \ge 2A + 1</code>.</p>
+<p><em>Curvature.</em> By <a href="../../../../../en/quantum-observable-universe/#prop:milnor-total-curvature-bridge">Milnor's theorem</a> the
+infimum of total curvature over the isotopy class is <code class="language-math math-inline">2\pi\, b(L) = 2\pi(2A+1)</code>. (Under Crofton, total
+curvature is <code class="language-math math-inline">\pi</code> times the average number of critical points of the height
+functions -- the oscillation count, integrated -- which is where the
+serpenoid picture that prompted this result becomes exact.)</p>
+<h2>What is proved, what is checked, what is cited</h2>
+<p>The algebra is proved: the Seifert form
+of <code class="language-math math-inline">T(2,n)</code> is unimodular for every odd <code class="language-math math-inline">n</code>; the continuant of <code class="language-math math-inline">V - X V^{\mathsf T}</code>
+satisfies <code class="language-math math-inline">(X+1) D_{2g} = X^{2g+1} + 1</code>, so the Alexander polynomial is
+<code class="language-math math-inline">(X^n+1)/(X+1)</code> and divides <code class="language-math math-inline">X^{2n}-1</code>; the floor <code class="language-math math-inline">2A+1 \le b \le 3A</code> is
+bookkeeping from <code class="language-math math-inline">\mu = A+1</code> and <code class="language-math math-inline">A</code> knotted components.
+The chain form and its exponents are verified exactly for <code class="language-math math-inline">A \le 12</code>, and the
+symbolic predictions -- components, knot types, linking, and that <code class="language-math math-inline">W'_A</code> closes
+to the same link (Jones polynomial and per-component Jones) -- for <code class="language-math math-inline">A \le 4</code>,
+by symbolic computation; a computational instance at <code class="language-math math-inline">A \le 6</code> is obtained
+via Reidemeister simplification and Vogel's algorithm. The two topological
+facts above are the
+<a href="../../../../../en/quantum-observable-universe/#prop:closed-braid-connected-sum">shared-strand decomposition</a>, the curvature
+value is <a href="../../../../../en/quantum-observable-universe/#prop:milnor-total-curvature-bridge">Milnor's theorem</a>, and the
+identification of the components from their Jones polynomials is
+computational.</p>
+<h2>Scope</h2>
+<p>Everything here is per classical branch: the canonical Hecke element is not a
+link, its <code class="language-math math-inline">2A+1</code> averaged letters have no crossing sign, and a statement about
+the un-resolved object does not exist. Nothing here connects curvature to
+binding, and nothing supplies the twist: the osculating circle sees <code class="language-math math-inline">\kappa</code>
+and is blind to <code class="language-math math-inline">\tau</code>, and the framing datum the binding gap needs lives in
+the torsion.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/canonical-closure-torus-chain.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/canonical-closure-torus-chain.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:canonical-closure-torus-chain</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The canonical closure is a chain of $(2,\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\pi(2A+1)$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atomic-braid</li><li>papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition</li><li>papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum</li><li>papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-canonical-closure-torus-chain</dd>
+<dt>cites</dt><dd><ul><li>references/milnor1950</li><li>references/birman1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mass-theory</li><li>knot-theory</li><li>torus-knots</li><li>bridge-number</li><li>total-curvature</li><li>fary-milnor</li><li>lean-formalised</li><li>draft</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.TorusKnotPages.curvature_floor</dd>
+<dt>sorryFree</dt><dd>true</dd>
+<dt>text</dt><dd>canonical-closure-torus-chain.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

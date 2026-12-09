@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "r9hy",
+  "dcterms:title": "Session: resolve qbeta trace post-hoc issue",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-28T23:04:44Z",
+  "dcterms:modified": "2026-06-28T23:06:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/r9hy--session-resolve-qbeta-trace-post-hoc-issue.md"
+  },
+  "dcterms:description": ""
+}

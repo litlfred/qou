@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-voice remediation: 386 blocks fail voice-branch-jargon (qou-vbjg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vbjg",
+  "dcterms:title": "One-voice remediation: 386 blocks fail voice-branch-jargon",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T12:00:00Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vbjg--one-voice-remediation-386-blocks-fail-voice-branch-j.md"
+  },
+  "dcterms:description": "Owner: *\"` the binding module C1` is audit/agent-author-dicussion language...\nwhat is C1???? use one voice pls / milnor\"*, then *\"dispatch agent to add agent\nqa sidecar for all .md, titles for review of agentic-author discussion and audit\njargon\"*.\n\nThe sweep is **done** and committed (`6f8932a0`): axis `voice-branch-jargon` on\n**3362** blocks, **2976 pass / 386 fail**. Four subagents over nine directories\nplus a concurrent sibling session over the rest; clean partition, one criterion\nkey. No prose was touched by the sweep — verdicts only, so the findings are\nreviewable before editing.\n\n**This bean is the remediation**, not the sweep.\n\n## The rule the axis encodes\n\n`.md` is the manuscript and `title` is published. Neither may carry a label that\nnames a *branch artifact* rather than a *mathematical object*: AGENTS.md section\nids, bean ids, PR numbers, tracker letters, pipeline slot names, `docs/audits/*`\npaths, or instructions to a future agent. `authorNotes` is the working channel\nand takes all of it.\n\nThe failure mode is not \"informal prose\". It is prose a reader **cannot\nresolve** — `C1`, `D6`, `§3b-cond`, `Piece A`, `Avenue B` name nothing that the\npaper defines.\n\n## Buckets, largest first (a block can be in several)\n\n| # | bucket | what the fix is |\n|---|---|---|\n| 143 | **A** — `**Archimedean specialisation (§7c).**` and `per AGENTS.md §7c` | drop the citation, keep the sentence. The base-ring statement is real mathematics; only the pointer to agent instructions is the defect |\n| 118 | **B** — `§3b` / `§3b-cond` naming the conditional-class convention | say it in words: \"conditional on a class hypothesis for which no instance is supplied\" |\n| 115 | **Z** — mixed: the word \"audit\" for a verification, `Piece A`, `Avenue A/B`, `B1` keystone shorthand | per file |\n| 65 | **F** — `docs/audits/*` cited as if published | drop or replace with the block/witness the audit was about |\n| 43 | **I** — Phase / Workplan / Track / Path / Piece narration | delete; it describes the branch's history, not the mathematics |\n| 31 | **D** — `— section lead` suffix on published prose titles | strip the suffix; it is the pipeline slot name |\n| 26 | **H** — tracker/lattice labels `D6 D7 D8 D22`, `C1–C4`, `L3` | name the object, or define the label in place where it is genuinely a lattice node |\n| 16 | **E** — PR links | drop |\n| 9 | **G** — bean ids in published tables | drop |\n| 8 | **C** — `§7a §7b §2e §2f §2h` | as bucket A |\n| 8 | **J** — instructions to a future agent, `WIP`, \"deferred to follow-up PR\" | delete |\n\n## Guarded against (checked, deliberately NOT flagged)\n\n`R1/R2/R3` (Reidemeister, and separately the Hecke defining relations);\n`CAL-1/2/3` (the manuscript's own calibration anchors); bare `§7`, `§8` (the\npaper's own chapters); \"the arc\" (arc space $\\mathcal{L}(X)$); \"branch\"\n(branch point/cut/divisor); `D_2`/`D_8` as dihedral groups; \"Step 1..N\" in\nproofs (86 hits); \"open\"/\"remains open\"; `*.witness.json` citations, which are\ndata-availability references and stay.\n\n`substrate wall` is used 108× and defined nowhere, but it is the manuscript's\nown metaphor in the manuscript's own voice — underdefined, not branch jargon.\nSeparate issue; not part of this bean.\n\n## Worst individual offenders (from the sweeps)\n\n1. `brings-surface/c-from-color-flavor-swap.md` — the block **is** a work plan.\n   Conjecture titled by tracker id; a `## Diagnostics` stanza addressed to a\n   skill file; orders to a future agent (\"Close D7 and D8 — author …\").\n2. `knots-particles-confinement/electroweak-higgs-torus-link-triplet.md` —\n   `C1`/`C2` as conjecture-lattice nodes. **Genuinely not mathematics**: no\n   $C^1$ smoothness class, no chain group. Defined only here, used bare in three\n   siblings.\n3. `mass-endomorphism/b1-current-status-table3-data.md` — the table is a git\n   history of the branch: columns `| Round | Commit | Key contribution |`.\n4. `mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md` —\n   *\"Subsection content pending restoration (prior text was AI-generated filler\n   removed under bean 6fib)\"* is published prose.\n5. `braids-and-knots/braid-link-types.ts` — title begins \"Track C Step A:\".\n6. `nuclear-interactions/cpt-d6-d7-d8-closure.*` — ids frozen into the filename,\n   the title and the class name, though the block defines $C$, $P$, $T$ itself.\n7. `mass-endomorphism/{hecke-algebra-type-scaffold,markov-trace-operator-construction}.ts`\n   — titles end \"(forward-reference to WIP-scaffolding audit)\".\n8. `eightfold-way/eightfold-open-problems.md` — bean ids in a published table.\n9. `mass-endomorphism/b1-{figure-8-row-theorem,soft-sharpness-theorem}.ts` —\n   `B1` in published titles; it is branch shorthand for\n   `conj:gb-depth-period-collapse`.\n\n## Order of work\n\nMechanical bulk first (A, C, D), then the semi-mechanical phrase substitution\n(B), then per-file (F, I, H, E, G, J, Z).\n\n## Progress\n\n**Done (`379b45db`, pushed).** Buckets A, C, D and the title half of H:\n\n* 150 `.md` files — every AGENTS.md section id out of published prose, the\n  attached sentence kept. The `mba-*` chapter's quoted-rule citations restated\n  as what they assert; one instruction to a future agent rewritten as an\n  argument.\n* 35 prose blocks — `title` field dropped entirely (287 of 388 prose blocks\n  already carry none, and the section above each one has the same title).\n* 26 published titles — `B1` → \"the depth correspondence\", `Track C Step A/B`,\n  `Path A`, `Atom 1`, `(forward-reference to WIP-scaffolding audit)`,\n  `(L2 precision-goal)`, `(L3)`, `PR #1253`, an inline audit link.\n* `D6 + D7 + D8` → the three symmetries by name; Lean class `CPTD6D7D8Closure`\n  → `CPTClosure` (self-contained rename).\n* Four sections titled `Reconnected orphan blocks (Phase 7)` retitled by\n  contents; two of their lead paragraphs rewritten from branch narration.\n\nValidation held at `✓ Valid — 10 issue(s)` throughout — the same 10 as before.\n\n**Two chapters are now clear of every detector** — `mass-theory` and\n`mass-endomorphism`, the two largest, together 199 of the 386 failures.\n\nSubagents did bucket F there (46 sites / 31 files and 22 sites / 17 files\nrespectively, all three outcomes used). I then took the rest by hand:\n\n* **A second standing boilerplate** turned up that the first pass missed —\n  `> **SUPERSEDED-$\\rho_q$ note .**` in 12 blocks. Rewritten as\n  `> **Superseded.**`, which also **fixed a broken link**: it pointed at\n  `../braids-and-knots/mass-endomorphism-tower.md` (the file is in\n  `mass-theory/`) with a `§SUPERSEDED` anchor that does not exist.\n* **The duality tracker.** `docs/duality-tracker.md` calls itself \"coord doc\"\n  in its own first line and cites a PR for its rationale, so it is the same\n  class as `docs/audits/*`. Its D-numbers had propagated into conjecture\n  *titles* — `**Conjecture (D7 parity closure).**`, `(D16 …)`, `(D15 …)`,\n  `(D21 …)`, `(D17 …)` — and through the bodies. Each D-number names a\n  conjecture that already has a name, so each was replaced by it.\n* **A `## Diagnostics` stanza addressed to an agent skill file** —\n  `Per [.claude/skills/local/canonical-watcher.md](…) §Slot J:` — in 5 blocks.\n  The three bullets under it (GB filtration level, jet order, bar-symmetry\n  status) are real structural data and stay; the heading became\n  `## Structural invariants` and the skill-file line is gone. `## Open R&D`\n  became `## What remains open`.\n* `B1` throughout the bodies, `L2`/`L3` roadmap tiers, `Phase 3`/`Phase 5g`/\n  `Track C`/`Path A`, remaining PR links, one bean id, `§3b-cond` in two\n  published `.ts` titles, and the 33 non-boilerplate `this block` uses.\n* In the keystone `conj:qdifference-kernel-prolongation-symbol` itself: the\n  bare labels `(B)`, `(C)`, `(D)`, `(L3)`, none defined in the block, and a\n  garbled tail (\"not searched canonical\" → \"not fitted numerically\").\n\n**False positives correctly left alone.** `c_k^{L2}` in\n`t-beta-markov-frobenius-collapse.md` is the Euclidean $L^2$ norm, named in the\nsentence above it — the notation was tightened to `c_k^{\\,L^2}` so it stops\nreading as the roadmap tier. `Markov-trace audit on ${}^3$He` in\n`mass-endomorphism-conjecture.md` is \"audit\" in the ordinary sense.\n`BindingPerRepReebPhase` is a Lean class name.\n\n**One subagent flag was wrong, checked and dismissed:** it reported\n`witness qbeta-ck-sseries-operator-match` as dangling and now the sole support\nfor a sentence. The witness exists —\n`computations/qbeta/qbeta-ck-sseries-operator-match.witness.json`; the search\nmissed the subdirectory.\n\n**Still in flight.** One subagent on bucket F (`docs/audits/*` and\n`docs/coordination/*` cited as published sources): 137 sites across 73 files,\npartitioned `mass-theory` / `mass-endomorphism` / the other fourteen chapters.\nThey also carry the worst individual offenders in their patches\n(`c-from-color-flavor-swap.md`, `b1-current-status-table3-data.md`,\n`tau-M-asymptotic-rep-theory-interpretation.md`).\n\n## Do NOT flip the verdicts mechanically\n\nTried and rejected. The plan was to mark a sidecar `pass` once the defect span\nits note quoted no longer appeared in the file. Measured against the *pre-fix*\ntext at `6f8932a0`, only **19%** of quoted spans matched — the notes elide with\n`…` and paraphrase, so \"span absent\" mostly means \"never was a literal quote\",\nnot \"fixed\". Flipping on that test would have marked ~267 blocks `pass` on no\nevidence.\n\nThe verdicts came from agents reading the files; only re-reading can honestly\nchange them. **Re-review is a separate pass**, to be run after the prose work\nlands, using the same `voice-branch-jargon` key.\n\nWhere things actually stand, measured on the *published surface only* (`.md`\nbodies in full, `.ts` `title:` fields; `authorNotes` and `//` comments are the\nworking channel and are exempt by the rule):\n\n| detector | blocks still matching |\n|---|---|\n| `docs/audits`, `docs/coordination` | 73 |\n| Phase / Workplan / Track / Piece / Avenue / Path / Round | 24 |\n| PR links | 14 |\n| `D6 D7 D8 D22`, duality tracker, conjecture lattice | 8 |\n| bean ids | 6 |\n| AGENTS.md ids | 4 |\n| `WIP`, \"pending restoration\", \"AI-generated filler\" | 2 |\n\n105 distinct blocks. The other 281 of the 386 no longer trip any detector, but\nthat is not the same as being clean — their notes flagged things no regex\ncatches (the word \"audit\" for a verification, `Piece A`, `Avenue B`, work-plan\nnarration). Those need the re-review pass, not a flip.\n\n**Also done, uncommitted while the subagents run.**\n\n* `This block …` → `What follows …` in the standing archimedean note, **101\n  sites**. \"Block\" is the authoring pipeline's unit of content; a paper does\n  not say \"this block\". That template was 102 of the 134 uses in the corpus —\n  the other 33 vary and need individual reading, so they go to the re-review.\n* `PieceASpechtCharacter.md`, `PieceACornerInduction.md` — titled `Piece A: …`\n  and opening \"This file provides the narrative counterpart to the … route for\n  Piece A\". Retitled by their mathematics (the central Jucys–Murphy element on\n  Specht modules; corner-removal induction for hook lengths) with real lead\n  paragraphs.\n* `eightfold-open-problems.md` — bean ids out of the published evidence column.\n* `definition-index.md` — `(L3)` out of the Wigner-SU(4) row, matching the\n  title fix.\n* `intro-ns-obstruction-tower-mtc.md` — `(Track B)` → \"the second track\", which\n  the same sentence had already defined.\n* `cpt-d6-d7-d8-closure.lean` — docstrings finished to match the `CPTClosure`\n  rename (they still named D6/D7/D8 and cited §3b-cond).\n\n**Correctly NOT flagged** (checked, left alone): `fluid-dynamics/p5-counterexample.md`\nuses \"**Phase 1:** $q$-deformed evolution\" / \"**Phase 2:** the $q \\to 1$ limit\"\n— phases of a physical argument, not branch phases.\n\n## OWNER DECISION NEEDED — 18 blocks carry an opt-out from this very rule\n\n`tags: [\"non-scholarly-voice-exception\"]` is, per\n`.claude/skills/local/one-voice-audit.md`, an **explicit author marker** that\nexempts a block from the scholarly-voice default. Eighteen blocks carry it:\n\n`brings-surface/{inter-nucleon-channel-color-tube,c-from-color-flavor-swap}`,\n`stochastic-mechanics/lusztig-canonical-basis-q-eq-1`,\n`mass-theory/{pachner-pentagon-borromean,p-from-braid-mirror,\nborromean-bloch-group-element,kashaev-density-equals-sdp-multiplicity,\npoincare-lefschetz-borromean,stokes-dt-bps-bridge,isospin-from-canonical-bowtie,\ndim-master-pentagon}`,\n`q-geometric-langlands/{quantum-langlands-dual,modular-s-transform-q-q-tilde,\nmirror-3d-3d-correspondence}`,\n`nuclear-interactions/{wigner-su4-from-spin-isospin,spin-from-so3-fiber,\nt-from-trace-cyclicity,type-b-folding-cpt}`.\n\n**Fourteen of them are blocks this bean has now cleaned.** They satisfy the\nrule they are exempted from, so the tag is stale — and worse, it is load-bearing\nin the wrong direction: a future sweep honouring the opt-out will skip them, and\nthey can drift straight back to where they started.\n\nNot removed. The tag is an author marker and taking it off is the owner's call,\nnot a remediation agent's. But it should be taken off these fourteen, and the\nremaining four (`isospin-from-canonical-bowtie`, `quantum-langlands-dual`,\n`spin-from-so3-fiber`, `t-from-trace-cyclicity`) should be checked to see\nwhether they still need it.\n\n## The class the detectors could not see\n\nRe-review of every flagged block (3313 pass / 48 fail, from 2976 / 386) turned\nup a defect class no regex in this bean would have caught, and that the original\nsweep's buckets did not isolate: **the manuscript describing its own repository\ninstead of its mathematics.**\n\n| what | example |\n|---|---|\n| \"the corpus\" as the paper's name for itself | \"nothing in the corpus addresses the heavy flavour masses\"; \"open — no corpus content\" |\n| \"block\" as the pipeline's unit of content | \"**The block** therefore qualifies as…\"; a table column headed \"consumer block\" |\n| owner governance as warrant | `**(owner ruling 2026-06-24)**`, three times in one block; \"owner authorised\" |\n| the build system addressed directly | a `### CI enforcement` heading; \"gates this on every continuous integration run\" |\n| work-status banners | \"**Outline (future work).** We will investigate…\"; \"deferred to a follow-up paper\" |\n| dated rename history inside symbol definitions | \"**Canonized 2026-07-12** from the former $\\beta_K$…\" in the notation register |\n| effort estimates and workstream labels | \"~1-2 weeks\" in a published table; `Story B`, `R2-c`, `w3-w4` |\n| editing to-dos | \"several existing blocks should be refactored…\", keyed to source paths |\n\nThis is a **different failure from the one the bean opened on**. `C1`, `D6`,\n`§3b-cond` were labels a reader could not resolve. These are sentences a reader\n*can* parse and that are simply not about the paper — the difference between\n\"open\" and \"open — no corpus content\" is that the second tells the reader about\na repository they cannot see.\n\nWorth keeping as the axis's definition going forward: the test is not \"is this\njargon\" but **\"is the referent something the paper contains\".**\n\nTwo findings from the reviewers were checked and are correctly *not* defects:\n`analytic-obstructions.md`'s \"we audit which analytic structures lift\" is\nordinary English for a systematic verification, and\n`electroweak-higgs-torus-link-triplet`'s `C1`/`C2` now read as hypothesis\nlabels because the block defines them in its own table.\n\n## Owner ruling, 2026-08-08 — goal language is also out\n\nOwner confirmed the repository-description class, and **added one I had\nexplicitly decided to keep**: *\"Canonized, keystone, capstone, and other\naudit/discussion goal like language.\"*\n\nI had reasoned that \"keystone\" reads as ordinary scholarly English for a\nload-bearing conjecture and left it in. That was wrong, and the reason is worth\nrecording: 57 uses, and essentially every one ranks a result against the\n*project's programme* rather than stating a mathematical dependency. \"The\nkeystone's discharge targets\" is a plan. \"The depth correspondence, on which the\nfour bounds below depend\" is mathematics. The words differ; the fact does not.\n\nOut, in published prose and titles:\n\n* **keystone** (57), **capstone** (1) — name the conjecture, or say what rests\n  on it.\n* **canonized / canonised with a date** (4) — dated rename history inside the\n  notation register's symbol definitions.\n* **unblock, roadmap, closure path, discharge plan, workstream, deliverable,\n  milestone** where they describe the plan rather than a dependency.\n* **owner rulings as warrant** — `**(owner ruling 2026-06-24)**`.\n* **the build system addressed directly** — `### CI enforcement`, \"gates this on\n  every continuous integration run\".\n* **effort estimates in published tables** — \"~1-2 weeks\".\n\n**Two words split, and the split is the whole job:**\n\n`gate` — 145 hits. **Mathematics, keep:** `Toffoli gate`, `q-AND gate`, `CCNOT`,\nquantum-circuit gates, \"this algebraic gate\". **Workplan, remove:** \"the\n$\\Delta_\\lambda$ gate remains open\", \"owner-gated\", \"wire/un-wire gate\",\n\"inclusion/exclusion gate\", \"the six-ansatz gate\", \"gated on the order-by-order\nexpansion\". In every workplan case the content is a dependency or an open\nquestion and survives as one — \"six ansätze have failed\" keeps its count.\n\n`lands` / `landed` — 24 hits, and mostly the *other* way. **Keep** the ordinary\nmathematical sense: \"lands on Wedderburn channel $\\lambda$\", \"lands away from\n$t^{-1}$\", \"lands in $\\mathbb{Z}[q^{\\pm 1}]$\", \"lands non-by definition at its\ndepth\", \"the exact $c_4$ that lands $m_p$ on CODATA\". **Remove** only the merge\nsense: \"once `conj:s5-so3-fiber-action` lands\".\n\nThe lesson for the axis: a word is not the unit. `gate` is a defect 40 times and\na theorem 100 times in the same corpus, and only reading the sentence tells them\napart. Any future sweep that greps a word list will get this wrong in both\ndirections.\n\n## Out of scope, noted here so it is not lost\n\n`content/schema/references.ts` carries the project's own pull requests as\nbibliography entries (`type: \"webpage\"`, `URL: …/pull/1889`), with branch jargon\nin their titles — e.g. *\"Q_β bar-even kernel §4 formalize-first gate (Track A/B;\nbundled into the BarEvenKernel typeclass)\"*. Whether a paper may cite its own\nPRs as references is an editorial question above this bean, and the bibliography\nis a different surface from prose and titles. Not touched.\n\n**461 `.lean` files reference `AGENTS.md`.** Lean source is nearer the working\nchannel than the manuscript is, and 461 files is a decision, not a cleanup. Left\nalone deliberately — do not chip at it file by file. If it is ever done it\nshould be one pass with one rule, the way §7c was.\n\n**A claim that lost its only support.** `proton-mass-substrate-identity-derivation.md`\nasserted the universal $-1/12$ leading-pole coefficient on the strength of an\naudit document and nothing else. Substituting the obvious witness was checked\nand rejected — `ocneanu-cancellation-derivation.witness.json` is a *failing*\nsymbolic scaffold (`allPassed: false`) whose own description names the audit as\nthe verification path. The prose now says plainly that the coefficient rests on\n200-dps numerical pole detection and is not symbolically derived. That is honest\nbut the block wants a real witness.\n\n**A stale Lean sketch**, `c-from-color-flavor-swap.md`: it lists a\n`cpt_factorisation` field that `CFromColorFlavorSwap.lean` says is deliberately\nomitted because the parity and time-reversal carriers do not exist. They now do.\nLeft verbatim — reconciling it is a mathematics change, not a voice change.\n\n**The validator does not check relative links.** Three dead relative paths were\nfound by hand in the course of this work (`bar-involution.md` and two table\nrefs from `brings-surface/`, plus the `SUPERSEDED` notice's wrong directory in\n12 blocks). `run-validate.ts` checks `#label` cross-references only, so a\n`[text](../wrong/path.md)` passes silently. Worth a checker.\n\n`substrate wall` — 108 uses, defined nowhere. Manuscript voice, so not branch\njargon, but underdefined. Separate.\n\nRelates: `qou-kyst` (the F1/F3 statements this started from).\n\n## CLOSED 2026-08-08 — merged as #4672 (`4f2f03cc`)\n\nThe axis reads **3367 pass, 0 fail** on `main`, from 2976 / 386 when the sweep\nlanded. Every verdict that moved was re-read by an agent against the current\ntext; the shortcut of flipping on \"the quoted span is gone\" was tried and thrown\nout, because measured against the pre-remediation text only 19% of those spans\nmatched literally.\n\nWhat the exercise was actually about, in one line: the test is not *is this\njargon* but **is the referent something the paper contains**. Both failure modes\nreduce to it — `C1` and `D6` name nothing a reader can look up, and \"open — no\ncorpus content\" describes a repository the reader cannot see.\n\nFollow-ups that outlived this bean, all recorded and none silently dropped:\n\n* the `-1/12` coefficient in `proton-mass-substrate-identity-derivation` wants a\n  real witness — the obvious substitute is a *failing* scaffold, so the prose\n  states what the number rests on instead;\n* `run-validate.ts` checks `#label` cross-references only, so a wrong relative\n  path passes silently — several dead links surfaced by hand during this work;\n* `substrate wall`, 108 uses and defined nowhere. Manuscript voice, not branch\n  jargon, so out of scope here — but underdefined.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PRs #10202 (`f48c14debca4`), #10216 (`83e921758426`), #10219 (`37ccea5c443b`), and #10222 (`13167720879c`) — closed repo-wide across all 3,907 monograph blocks (0 commentary, 0 L1-L5 leaks, 0 raw labels, `link-defined-terms` 138 -> 6) (`13167720879c99b89b5d1c8358ce11cdbb70d163`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-vbjg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-vbjg</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>One-voice remediation: 386 blocks fail voice-branch-jargon</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T12:00:00Z">2026-08-08 12:00 UTC</time></span>
+      <span>Updated <time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vbjg--one-voice-remediation-386-blocks-fail-voice-branch-j.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vbjg--one-voice-remediation-386-blocks-fail-voice-branch-j.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-vbjg</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T12:00:00Z">2026-08-08 12:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Owner: <em>"<code> the binding module C1</code> is audit/agent-author-dicussion language...
+what is C1???? use one voice pls / milnor"</em>, then <em>"dispatch agent to add agent
+qa sidecar for all .md, titles for review of agentic-author discussion and audit
+jargon"</em>.</p>
+<p>The sweep is <strong>done</strong> and committed (<a href="https://github.com/litlfred/qou/commit/6f8932a0"><code>6f8932a0</code></a>): axis <code>voice-branch-jargon</code> on
+<strong>3362</strong> blocks, <strong>2976 pass / 386 fail</strong>. Four subagents over nine directories
+plus a concurrent sibling session over the rest; clean partition, one criterion
+key. No prose was touched by the sweep — verdicts only, so the findings are
+reviewable before editing.</p>
+<p><strong>This bean is the remediation</strong>, not the sweep.</p>
+<h2>The rule the axis encodes</h2>
+<p><code>.md</code> is the manuscript and <code>title</code> is published. Neither may carry a label that
+names a <em>branch artifact</em> rather than a <em>mathematical object</em>: AGENTS.md section
+ids, bean ids, PR numbers, tracker letters, pipeline slot names, <code>docs/audits/*</code>
+paths, or instructions to a future agent. <code>authorNotes</code> is the working channel
+and takes all of it.</p>
+<p>The failure mode is not "informal prose". It is prose a reader <strong>cannot
+resolve</strong> — <code>C1</code>, <code>D6</code>, <code>§3b-cond</code>, <code>Piece A</code>, <code>Avenue B</code> name nothing that the
+paper defines.</p>
+<h2>Buckets, largest first (a block can be in several)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>bucket</th>
+<th>what the fix is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>143</td>
+<td><strong>A</strong> — <code>**Archimedean specialisation (§7c).**</code> and <code>per AGENTS.md §7c</code></td>
+<td>drop the citation, keep the sentence. The base-ring statement is real mathematics; only the pointer to agent instructions is the defect</td>
+</tr>
+<tr>
+<td>118</td>
+<td><strong>B</strong> — <code>§3b</code> / <code>§3b-cond</code> naming the conditional-class convention</td>
+<td>say it in words: "conditional on a class hypothesis for which no instance is supplied"</td>
+</tr>
+<tr>
+<td>115</td>
+<td><strong>Z</strong> — mixed: the word "audit" for a verification, <code>Piece A</code>, <code>Avenue A/B</code>, <code>B1</code> keystone shorthand</td>
+<td>per file</td>
+</tr>
+<tr>
+<td>65</td>
+<td><strong>F</strong> — <code>docs/audits/*</code> cited as if published</td>
+<td>drop or replace with the block/witness the audit was about</td>
+</tr>
+<tr>
+<td>43</td>
+<td><strong>I</strong> — Phase / Workplan / Track / Path / Piece narration</td>
+<td>delete; it describes the branch's history, not the mathematics</td>
+</tr>
+<tr>
+<td>31</td>
+<td><strong>D</strong> — <code>— section lead</code> suffix on published prose titles</td>
+<td>strip the suffix; it is the pipeline slot name</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>H</strong> — tracker/lattice labels <code>D6 D7 D8 D22</code>, <code>C1–C4</code>, <code>L3</code></td>
+<td>name the object, or define the label in place where it is genuinely a lattice node</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>E</strong> — PR links</td>
+<td>drop</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>G</strong> — bean ids in published tables</td>
+<td>drop</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>C</strong> — <code>§7a §7b §2e §2f §2h</code></td>
+<td>as bucket A</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>J</strong> — instructions to a future agent, <code>WIP</code>, "deferred to follow-up PR"</td>
+<td>delete</td>
+</tr>
+</tbody>
+</table>
+<h2>Guarded against (checked, deliberately NOT flagged)</h2>
+<p><code>R1/R2/R3</code> (Reidemeister, and separately the Hecke defining relations);
+<code>CAL-1/2/3</code> (the manuscript's own calibration anchors); bare <code>§7</code>, <code>§8</code> (the
+paper's own chapters); "the arc" (arc space $\mathcal{L}(X)$); "branch"
+(branch point/cut/divisor); <code>D_2</code>/<code>D_8</code> as dihedral groups; "Step 1..N" in
+proofs (86 hits); "open"/"remains open"; <code>*.witness.json</code> citations, which are
+data-availability references and stay.</p>
+<p><code>substrate wall</code> is used 108× and defined nowhere, but it is the manuscript's
+own metaphor in the manuscript's own voice — underdefined, not branch jargon.
+Separate issue; not part of this bean.</p>
+<h2>Worst individual offenders (from the sweeps)</h2>
+<ol>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/c-from-color-flavor-swap.md"><code>brings-surface/c-from-color-flavor-swap.md</code></a> — the block <strong>is</strong> a work plan.
+Conjecture titled by tracker id; a <code>## Diagnostics</code> stanza addressed to a
+skill file; orders to a future agent ("Close D7 and D8 — author …").</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md"><code>knots-particles-confinement/electroweak-higgs-torus-link-triplet.md</code></a> —
+<code>C1</code>/<code>C2</code> as conjecture-lattice nodes. <strong>Genuinely not mathematics</strong>: no
+$C^1$ smoothness class, no chain group. Defined only here, used bare in three
+siblings.</li>
+<li><code>mass-endomorphism/b1-current-status-table3-data.md</code> — the table is a git
+history of the branch: columns <code>| Round | Commit | Key contribution |</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md"><code>mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md</code></a> —
+<em>"Subsection content pending restoration (prior text was AI-generated filler
+removed under bean 6fib)"</em> is published prose.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/braid-link-types.ts"><code>braids-and-knots/braid-link-types.ts</code></a> — title begins "Track C Step A:".</li>
+<li><code>nuclear-interactions/cpt-d6-d7-d8-closure.*</code> — ids frozen into the filename,
+the title and the class name, though the block defines $C$, $P$, $T$ itself.</li>
+<li><code>mass-endomorphism/{hecke-algebra-type-scaffold,markov-trace-operator-construction}.ts</code>
+— titles end "(forward-reference to WIP-scaffolding audit)".</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md"><code>eightfold-way/eightfold-open-problems.md</code></a> — bean ids in a published table.</li>
+<li><code>mass-endomorphism/b1-{figure-8-row-theorem,soft-sharpness-theorem}.ts</code> —
+<code>B1</code> in published titles; it is branch shorthand for
+<code>conj:gb-depth-period-collapse</code>.</li>
+</ol>
+<h2>Order of work</h2>
+<p>Mechanical bulk first (A, C, D), then the semi-mechanical phrase substitution
+(B), then per-file (F, I, H, E, G, J, Z).</p>
+<h2>Progress</h2>
+<p><strong>Done (<a href="https://github.com/litlfred/qou/commit/379b45db"><code>379b45db</code></a>, pushed).</strong> Buckets A, C, D and the title half of H:</p>
+<ul>
+<li>150 <code>.md</code> files — every AGENTS.md section id out of published prose, the
+attached sentence kept. The <code>mba-*</code> chapter's quoted-rule citations restated
+as what they assert; one instruction to a future agent rewritten as an
+argument.</li>
+<li>35 prose blocks — <code>title</code> field dropped entirely (287 of 388 prose blocks
+already carry none, and the section above each one has the same title).</li>
+<li>26 published titles — <code>B1</code> → "the depth correspondence", <code>Track C Step A/B</code>,
+<code>Path A</code>, <code>Atom 1</code>, <code>(forward-reference to WIP-scaffolding audit)</code>,
+<code>(L2 precision-goal)</code>, <code>(L3)</code>, <a href="https://github.com/litlfred/qou/pull/1253"><code>PR #1253</code></a>, an inline audit link.</li>
+<li><code>D6 + D7 + D8</code> → the three symmetries by name; Lean class <code>CPTD6D7D8Closure</code>
+→ <code>CPTClosure</code> (self-contained rename).</li>
+<li>Four sections titled <code>Reconnected orphan blocks (Phase 7)</code> retitled by
+contents; two of their lead paragraphs rewritten from branch narration.</li>
+</ul>
+<p>Validation held at <code>✓ Valid — 10 issue(s)</code> throughout — the same 10 as before.</p>
+<p><strong>Two chapters are now clear of every detector</strong> — <code>mass-theory</code> and
+<code>mass-endomorphism</code>, the two largest, together 199 of the 386 failures.</p>
+<p>Subagents did bucket F there (46 sites / 31 files and 22 sites / 17 files
+respectively, all three outcomes used). I then took the rest by hand:</p>
+<ul>
+<li><strong>A second standing boilerplate</strong> turned up that the first pass missed —
+<code>> **SUPERSEDED-$\rho_q$ note .**</code> in 12 blocks. Rewritten as
+<code>> **Superseded.**</code>, which also <strong>fixed a broken link</strong>: it pointed at
+<code>../braids-and-knots/mass-endomorphism-tower.md</code> (the file is in
+<code>mass-theory/</code>) with a <code>§SUPERSEDED</code> anchor that does not exist.</li>
+<li><strong>The duality tracker.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/duality-tracker.md"><code>docs/duality-tracker.md</code></a> calls itself "coord doc"
+in its own first line and cites a PR for its rationale, so it is the same
+class as <code>docs/audits/*</code>. Its D-numbers had propagated into conjecture
+<em>titles</em> — <code>**Conjecture (D7 parity closure).**</code>, <code>(D16 …)</code>, <code>(D15 …)</code>,
+<code>(D21 …)</code>, <code>(D17 …)</code> — and through the bodies. Each D-number names a
+conjecture that already has a name, so each was replaced by it.</li>
+<li><strong>A <code>## Diagnostics</code> stanza addressed to an agent skill file</strong> —
+<code>Per [.claude/skills/local/canonical-watcher.md](…) §Slot J:</code> — in 5 blocks.
+The three bullets under it (GB filtration level, jet order, bar-symmetry
+status) are real structural data and stay; the heading became
+<code>## Structural invariants</code> and the skill-file line is gone. <code>## Open R&#x26;D</code>
+became <code>## What remains open</code>.</li>
+<li><code>B1</code> throughout the bodies, <code>L2</code>/<code>L3</code> roadmap tiers, <code>Phase 3</code>/<code>Phase 5g</code>/
+<code>Track C</code>/<code>Path A</code>, remaining PR links, one bean id, <code>§3b-cond</code> in two
+published <code>.ts</code> titles, and the 33 non-boilerplate <code>this block</code> uses.</li>
+<li>In the keystone <code>conj:qdifference-kernel-prolongation-symbol</code> itself: the
+bare labels <code>(B)</code>, <code>(C)</code>, <code>(D)</code>, <code>(L3)</code>, none defined in the block, and a
+garbled tail ("not searched canonical" → "not fitted numerically").</li>
+</ul>
+<p><strong>False positives correctly left alone.</strong> <code>c_k^{L2}</code> in
+<code>t-beta-markov-frobenius-collapse.md</code> is the Euclidean $L^2$ norm, named in the
+sentence above it — the notation was tightened to <code>c_k^{\,L^2}</code> so it stops
+reading as the roadmap tier. <code>Markov-trace audit on ${}^3$He</code> in
+<code>mass-endomorphism-conjecture.md</code> is "audit" in the ordinary sense.
+<code>BindingPerRepReebPhase</code> is a Lean class name.</p>
+<p><strong>One subagent flag was wrong, checked and dismissed:</strong> it reported
+<code>witness qbeta-ck-sseries-operator-match</code> as dangling and now the sole support
+for a sentence. The witness exists —
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-ck-sseries-operator-match.witness.json"><code>computations/qbeta/qbeta-ck-sseries-operator-match.witness.json</code></a>; the search
+missed the subdirectory.</p>
+<p><strong>Still in flight.</strong> One subagent on bucket F (<code>docs/audits/*</code> and
+<code>docs/coordination/*</code> cited as published sources): 137 sites across 73 files,
+partitioned <code>mass-theory</code> / <code>mass-endomorphism</code> / the other fourteen chapters.
+They also carry the worst individual offenders in their patches
+(<code>c-from-color-flavor-swap.md</code>, <code>b1-current-status-table3-data.md</code>,
+<code>tau-M-asymptotic-rep-theory-interpretation.md</code>).</p>
+<h2>Do NOT flip the verdicts mechanically</h2>
+<p>Tried and rejected. The plan was to mark a sidecar <code>pass</code> once the defect span
+its note quoted no longer appeared in the file. Measured against the <em>pre-fix</em>
+text at <a href="https://github.com/litlfred/qou/commit/6f8932a0"><code>6f8932a0</code></a>, only <strong>19%</strong> of quoted spans matched — the notes elide with
+<code>…</code> and paraphrase, so "span absent" mostly means "never was a literal quote",
+not "fixed". Flipping on that test would have marked ~267 blocks <code>pass</code> on no
+evidence.</p>
+<p>The verdicts came from agents reading the files; only re-reading can honestly
+change them. <strong>Re-review is a separate pass</strong>, to be run after the prose work
+lands, using the same <code>voice-branch-jargon</code> key.</p>
+<p>Where things actually stand, measured on the <em>published surface only</em> (<code>.md</code>
+bodies in full, <code>.ts</code> <code>title:</code> fields; <code>authorNotes</code> and <code>//</code> comments are the
+working channel and are exempt by the rule):</p>
+<table>
+<thead>
+<tr>
+<th>detector</th>
+<th>blocks still matching</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/docs/coordination"><code>docs/coordination</code></a></td>
+<td>73</td>
+</tr>
+<tr>
+<td>Phase / Workplan / Track / Piece / Avenue / Path / Round</td>
+<td>24</td>
+</tr>
+<tr>
+<td>PR links</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>D6 D7 D8 D22</code>, duality tracker, conjecture lattice</td>
+<td>8</td>
+</tr>
+<tr>
+<td>bean ids</td>
+<td>6</td>
+</tr>
+<tr>
+<td>AGENTS.md ids</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>WIP</code>, "pending restoration", "AI-generated filler"</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>105 distinct blocks. The other 281 of the 386 no longer trip any detector, but
+that is not the same as being clean — their notes flagged things no regex
+catches (the word "audit" for a verification, <code>Piece A</code>, <code>Avenue B</code>, work-plan
+narration). Those need the re-review pass, not a flip.</p>
+<p><strong>Also done, uncommitted while the subagents run.</strong></p>
+<ul>
+<li><code>This block …</code> → <code>What follows …</code> in the standing archimedean note, <strong>101
+sites</strong>. "Block" is the authoring pipeline's unit of content; a paper does
+not say "this block". That template was 102 of the 134 uses in the corpus —
+the other 33 vary and need individual reading, so they go to the re-review.</li>
+<li><code>PieceASpechtCharacter.md</code>, <code>PieceACornerInduction.md</code> — titled <code>Piece A: …</code>
+and opening "This file provides the narrative counterpart to the … route for
+Piece A". Retitled by their mathematics (the central Jucys–Murphy element on
+Specht modules; corner-removal induction for hook lengths) with real lead
+paragraphs.</li>
+<li><code>eightfold-open-problems.md</code> — bean ids out of the published evidence column.</li>
+<li><code>definition-index.md</code> — <code>(L3)</code> out of the Wigner-SU(4) row, matching the
+title fix.</li>
+<li><code>intro-ns-obstruction-tower-mtc.md</code> — <code>(Track B)</code> → "the second track", which
+the same sentence had already defined.</li>
+<li><code>cpt-d6-d7-d8-closure.lean</code> — docstrings finished to match the <code>CPTClosure</code>
+rename (they still named D6/D7/D8 and cited §3b-cond).</li>
+</ul>
+<p><strong>Correctly NOT flagged</strong> (checked, left alone): <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/p5-counterexample.md"><code>fluid-dynamics/p5-counterexample.md</code></a>
+uses "<strong>Phase 1:</strong> $q$-deformed evolution" / "<strong>Phase 2:</strong> the $q \to 1$ limit"
+— phases of a physical argument, not branch phases.</p>
+<h2>OWNER DECISION NEEDED — 18 blocks carry an opt-out from this very rule</h2>
+<p><code>tags: ["non-scholarly-voice-exception"]</code> is, per
+<code>.claude/skills/local/one-voice-audit.md</code>, an <strong>explicit author marker</strong> that
+exempts a block from the scholarly-voice default. Eighteen blocks carry it:</p>
+<p><code>brings-surface/{inter-nucleon-channel-color-tube,c-from-color-flavor-swap}</code>,
+<code>stochastic-mechanics/lusztig-canonical-basis-q-eq-1</code>,
+<code>mass-theory/{pachner-pentagon-borromean,p-from-braid-mirror, borromean-bloch-group-element,kashaev-density-equals-sdp-multiplicity, poincare-lefschetz-borromean,stokes-dt-bps-bridge,isospin-from-canonical-bowtie, dim-master-pentagon}</code>,
+<code>q-geometric-langlands/{quantum-langlands-dual,modular-s-transform-q-q-tilde, mirror-3d-3d-correspondence}</code>,
+<code>nuclear-interactions/{wigner-su4-from-spin-isospin,spin-from-so3-fiber, t-from-trace-cyclicity,type-b-folding-cpt}</code>.</p>
+<p><strong>Fourteen of them are blocks this bean has now cleaned.</strong> They satisfy the
+rule they are exempted from, so the tag is stale — and worse, it is load-bearing
+in the wrong direction: a future sweep honouring the opt-out will skip them, and
+they can drift straight back to where they started.</p>
+<p>Not removed. The tag is an author marker and taking it off is the owner's call,
+not a remediation agent's. But it should be taken off these fourteen, and the
+remaining four (<code>isospin-from-canonical-bowtie</code>, <code>quantum-langlands-dual</code>,
+<code>spin-from-so3-fiber</code>, <code>t-from-trace-cyclicity</code>) should be checked to see
+whether they still need it.</p>
+<h2>The class the detectors could not see</h2>
+<p>Re-review of every flagged block (3313 pass / 48 fail, from 2976 / 386) turned
+up a defect class no regex in this bean would have caught, and that the original
+sweep's buckets did not isolate: <strong>the manuscript describing its own repository
+instead of its mathematics.</strong></p>
+<table>
+<thead>
+<tr>
+<th>what</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"the corpus" as the paper's name for itself</td>
+<td>"nothing in the corpus addresses the heavy flavour masses"; "open — no corpus content"</td>
+</tr>
+<tr>
+<td>"block" as the pipeline's unit of content</td>
+<td>"<strong>The block</strong> therefore qualifies as…"; a table column headed "consumer block"</td>
+</tr>
+<tr>
+<td>owner governance as warrant</td>
+<td><code>**(owner ruling 2026-06-24)**</code>, three times in one block; "owner authorised"</td>
+</tr>
+<tr>
+<td>the build system addressed directly</td>
+<td>a <code>### CI enforcement</code> heading; "gates this on every continuous integration run"</td>
+</tr>
+<tr>
+<td>work-status banners</td>
+<td>"<strong>Outline (future work).</strong> We will investigate…"; "deferred to a follow-up paper"</td>
+</tr>
+<tr>
+<td>dated rename history inside symbol definitions</td>
+<td>"<strong>Canonized 2026-07-12</strong> from the former $\beta_K$…" in the notation register</td>
+</tr>
+<tr>
+<td>effort estimates and workstream labels</td>
+<td>"~1-2 weeks" in a published table; <code>Story B</code>, <code>R2-c</code>, <code>w3-w4</code></td>
+</tr>
+<tr>
+<td>editing to-dos</td>
+<td>"several existing blocks should be refactored…", keyed to source paths</td>
+</tr>
+</tbody>
+</table>
+<p>This is a <strong>different failure from the one the bean opened on</strong>. <code>C1</code>, <code>D6</code>,
+<code>§3b-cond</code> were labels a reader could not resolve. These are sentences a reader
+<em>can</em> parse and that are simply not about the paper — the difference between
+"open" and "open — no corpus content" is that the second tells the reader about
+a repository they cannot see.</p>
+<p>Worth keeping as the axis's definition going forward: the test is not "is this
+jargon" but <strong>"is the referent something the paper contains".</strong></p>
+<p>Two findings from the reviewers were checked and are correctly <em>not</em> defects:
+<code>analytic-obstructions.md</code>'s "we audit which analytic structures lift" is
+ordinary English for a systematic verification, and
+<code>electroweak-higgs-torus-link-triplet</code>'s <code>C1</code>/<code>C2</code> now read as hypothesis
+labels because the block defines them in its own table.</p>
+<h2>Owner ruling, 2026-08-08 — goal language is also out</h2>
+<p>Owner confirmed the repository-description class, and <strong>added one I had
+explicitly decided to keep</strong>: <em>"Canonized, keystone, capstone, and other
+audit/discussion goal like language."</em></p>
+<p>I had reasoned that "keystone" reads as ordinary scholarly English for a
+load-bearing conjecture and left it in. That was wrong, and the reason is worth
+recording: 57 uses, and essentially every one ranks a result against the
+<em>project's programme</em> rather than stating a mathematical dependency. "The
+keystone's discharge targets" is a plan. "The depth correspondence, on which the
+four bounds below depend" is mathematics. The words differ; the fact does not.</p>
+<p>Out, in published prose and titles:</p>
+<ul>
+<li><strong>keystone</strong> (57), <strong>capstone</strong> (1) — name the conjecture, or say what rests
+on it.</li>
+<li><strong>canonized / canonised with a date</strong> (4) — dated rename history inside the
+notation register's symbol definitions.</li>
+<li><strong>unblock, roadmap, closure path, discharge plan, workstream, deliverable,
+milestone</strong> where they describe the plan rather than a dependency.</li>
+<li><strong>owner rulings as warrant</strong> — <code>**(owner ruling 2026-06-24)**</code>.</li>
+<li><strong>the build system addressed directly</strong> — <code>### CI enforcement</code>, "gates this on
+every continuous integration run".</li>
+<li><strong>effort estimates in published tables</strong> — "~1-2 weeks".</li>
+</ul>
+<p><strong>Two words split, and the split is the whole job:</strong></p>
+<p><code>gate</code> — 145 hits. <strong>Mathematics, keep:</strong> <code>Toffoli gate</code>, <code>q-AND gate</code>, <code>CCNOT</code>,
+quantum-circuit gates, "this algebraic gate". <strong>Workplan, remove:</strong> "the
+$\Delta_\lambda$ gate remains open", "owner-gated", "wire/un-wire gate",
+"inclusion/exclusion gate", "the six-ansatz gate", "gated on the order-by-order
+expansion". In every workplan case the content is a dependency or an open
+question and survives as one — "six ansätze have failed" keeps its count.</p>
+<p><code>lands</code> / <code>landed</code> — 24 hits, and mostly the <em>other</em> way. <strong>Keep</strong> the ordinary
+mathematical sense: "lands on Wedderburn channel $\lambda$", "lands away from
+$t^{-1}$", "lands in $\mathbb{Z}[q^{\pm 1}]$", "lands non-by definition at its
+depth", "the exact $c_4$ that lands $m_p$ on CODATA". <strong>Remove</strong> only the merge
+sense: "once <code>conj:s5-so3-fiber-action</code> lands".</p>
+<p>The lesson for the axis: a word is not the unit. <code>gate</code> is a defect 40 times and
+a theorem 100 times in the same corpus, and only reading the sentence tells them
+apart. Any future sweep that greps a word list will get this wrong in both
+directions.</p>
+<h2>Out of scope, noted here so it is not lost</h2>
+<p><code>content/schema/references.ts</code> carries the project's own pull requests as
+bibliography entries (<code>type: "webpage"</code>, <code>URL: …/pull/1889</code>), with branch jargon
+in their titles — e.g. <em>"Q_β bar-even kernel §4 formalize-first gate (Track A/B;
+bundled into the BarEvenKernel typeclass)"</em>. Whether a paper may cite its own
+PRs as references is an editorial question above this bean, and the bibliography
+is a different surface from prose and titles. Not touched.</p>
+<p><strong>461 <code>.lean</code> files reference <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a>.</strong> Lean source is nearer the working
+channel than the manuscript is, and 461 files is a decision, not a cleanup. Left
+alone deliberately — do not chip at it file by file. If it is ever done it
+should be one pass with one rule, the way §7c was.</p>
+<p><strong>A claim that lost its only support.</strong> <code>proton-mass-substrate-identity-derivation.md</code>
+asserted the universal $-1/12$ leading-pole coefficient on the strength of an
+audit document and nothing else. Substituting the obvious witness was checked
+and rejected — <code>ocneanu-cancellation-derivation.witness.json</code> is a <em>failing</em>
+symbolic scaffold (<code>allPassed: false</code>) whose own description names the audit as
+the verification path. The prose now says plainly that the coefficient rests on
+200-dps numerical pole detection and is not symbolically derived. That is honest
+but the block wants a real witness.</p>
+<p><strong>A stale Lean sketch</strong>, <code>c-from-color-flavor-swap.md</code>: it lists a
+<code>cpt_factorisation</code> field that <code>CFromColorFlavorSwap.lean</code> says is deliberately
+omitted because the parity and time-reversal carriers do not exist. They now do.
+Left verbatim — reconciling it is a mathematics change, not a voice change.</p>
+<p><strong>The validator does not check relative links.</strong> Three dead relative paths were
+found by hand in the course of this work (<code>bar-involution.md</code> and two table
+refs from <code>brings-surface/</code>, plus the <code>SUPERSEDED</code> notice's wrong directory in
+12 blocks). <code>run-validate.ts</code> checks <code>#label</code> cross-references only, so a
+<code>[text](../wrong/path.md)</code> passes silently. Worth a checker.</p>
+<p><code>substrate wall</code> — 108 uses, defined nowhere. Manuscript voice, so not branch
+jargon, but underdefined. Separate.</p>
+<p>Relates: <a href="../qou-kyst/"><code>qou-kyst</code></a> (the F1/F3 statements this started from).</p>
+<h2>CLOSED 2026-08-08 — merged as <a href="https://github.com/litlfred/qou/issues/4672">#4672</a> (<a href="https://github.com/litlfred/qou/commit/4f2f03cc"><code>4f2f03cc</code></a>)</h2>
+<p>The axis reads <strong>3367 pass, 0 fail</strong> on <code>main</code>, from 2976 / 386 when the sweep
+landed. Every verdict that moved was re-read by an agent against the current
+text; the shortcut of flipping on "the quoted span is gone" was tried and thrown
+out, because measured against the pre-remediation text only 19% of those spans
+matched literally.</p>
+<p>What the exercise was actually about, in one line: the test is not <em>is this
+jargon</em> but <strong>is the referent something the paper contains</strong>. Both failure modes
+reduce to it — <code>C1</code> and <code>D6</code> name nothing a reader can look up, and "open — no
+corpus content" describes a repository the reader cannot see.</p>
+<p>Follow-ups that outlived this bean, all recorded and none silently dropped:</p>
+<ul>
+<li>the <code>-1/12</code> coefficient in <code>proton-mass-substrate-identity-derivation</code> wants a
+real witness — the obvious substitute is a <em>failing</em> scaffold, so the prose
+states what the number rests on instead;</li>
+<li><code>run-validate.ts</code> checks <code>#label</code> cross-references only, so a wrong relative
+path passes silently — several dead links surfaced by hand during this work;</li>
+<li><code>substrate wall</code>, 108 uses and defined nowhere. Manuscript voice, not branch
+jargon, so out of scope here — but underdefined.</li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10202">PRs #10202</a> (<a href="https://github.com/litlfred/qou/commit/f48c14debca4"><code>f48c14debca4</code></a>), <a href="https://github.com/litlfred/qou/issues/10216">#10216</a> (<a href="https://github.com/litlfred/qou/commit/83e921758426"><code>83e921758426</code></a>), <a href="https://github.com/litlfred/qou/issues/10219">#10219</a> (<a href="https://github.com/litlfred/qou/commit/37ccea5c443b"><code>37ccea5c443b</code></a>), and <a href="https://github.com/litlfred/qou/issues/10222">#10222</a> (<a href="https://github.com/litlfred/qou/commit/13167720879c"><code>13167720879c</code></a>) — closed repo-wide across all 3,907 monograph blocks (0 commentary, 0 L1-L5 leaks, 0 raw labels, <code>link-defined-terms</code> 138 -> 6) (<a href="https://github.com/litlfred/qou/commit/13167720879c99b89b5d1c8358ce11cdbb70d163"><code>13167720879c99b89b5d1c8358ce11cdbb70d163</code></a>).</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

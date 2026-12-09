@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rc4t",
+  "dcterms:title": "Constructive: real-closed (Tarski) route for finite-N comparisons",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-27T17:25:00Z",
+  "dcterms:modified": "2026-11-29T10:24:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dk7p/",
+    "dcterms:identifier": "qou-dk7p",
+    "dcterms:title": "Analytic / transcendental stratification"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rc4t--constructive-real-closed-tarski-route-finite-n.md"
+  },
+  "dcterms:description": "Owner standing pick (recommended option) 2026-11-27, alternative raised\nalongside the Lawvere cut.\n\nGoal: state every finite-N comparison (per-N certificate values, which are\nalgebraic over Q(zeta_N)+) inside the real algebraic numbers, a real-closed\nfield where order is decidable, so finite-N positivity claims need no axiom.\nMechanism: Sturm-sequence / sign-determination checks on the minimal\npolynomial; Mathlib real-closed support is thin, so expect finite checks.\n\nScope: finite N only. The N -> infinity limit stays on [Coev E]\n(QOU/Core/LawvereCut.lean, PR #9487). Pairs with qou-pc7n (certificates).\n\nNot adopted, recorded as options: topos-internal Dedekind reals (moves the\naxiom, large); order-only MacNeille cut (special case of the Lawvere cut).\n\n## 2026-11-27 progress (PR #9527, head 7092958ad66)\n- QOU/Core/TarskiSign.lean: Bernstein / Taylor-shift positivity certificates over any ordered field; root exclusion (bisection without IVT); Gonshor windows `follow`/`signPrefix` (first sign + iff 0 < alpha); `pos_of_window` (decision depth = birthday of deciding window); `gonshorCut` located in Archimedean K with no Coev.\n- QOU/Core/TarskiSignKashaev.lean: <4_1>_N over any comm ring (Dickson identity proved); <4_1>_5 = 48+4c mod Psi_5, <4_1>_7 = 103+25c+11c^2 mod Psi_7; embedding = sign \"+\"; prefixes + - + - and + + - -; 50 < <4_1>_5 <= 51, 139 < <4_1>_7, <4_1>_5 < <4_1>_7; c_5 located without Coev.\n- Birthday caveat recorded: irrational algebraics are born on day omega; birthdays grade the windows, not the numbers.\nStill open: Bernstein completeness (degree elevation); locatedness without the bounds hypothesis (integer phase); certificate generator for general N; appendix-surreals exposition block.\n\n## 2026-11-27 follow-up (PR #9561, head 50b67ccd84e)\n#9527 merged as 356f1fcc71. Follow-up adds computations/knots/tarski_sign_certificates.py (exact generator), QOU/Core/TarskiSignKashaevGen.lean (floors of <4_1>_N, N = 3..16: 13, 27, 50, 89, 151, 250, 407, 651, 1030, 1610, 2495, 3835, 5855, 8883; increasing chain), and appendix-surreals prop:tarski-sign-decision-depth. Embedding depths 0-4, decision depths up to 18.\nStill open: Bernstein completeness proof; locatedness without the bounds hypothesis; N > 16 (elaboration time grows, ~1m45 at N <= 16).\n\n\n## 2026-11-27 follow-ups (PR #9603)\n- gonshorCut_located' : the Gonshor cut of every α is located in any Archimedean ordered field; the integer phase (exists_follow_bounded) discharges the bounds hypothesis. Sorry-free.\n- exists_bernstein_certificate : f ≥ δ > 0 on [0,1] gives some degree-N Bernstein certificate, so the generator's search always terminates. Uniform δ is needed (over Q a polynomial positive at rationals can vanish at an irrational). Sorry-free.\n- Floors of <4_1>_N for N = 17..24 (TarskiSignKashaevGen2, stepwise value proofs): 13404, 20128, 30092, 44814, 66501, 98361, 145056, 213336.\n- Still open: the N → ∞ limit (stays on [Coev E]); N > 24 (compile time is about 3 min per 8 levels, so this is mechanical).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

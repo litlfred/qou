@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec:surreal-appendix-conclusion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-surreal-appendix-conclusion",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:surreal-appendix-conclusion",
+  "kind": "prose",
+  "title": "Open questions and outlook",
+  "tags": [
+    "surreal-numbers",
+    "appendix",
+    "open-problem",
+    "outlook"
+  ],
+  "text": "surreal-appendix-conclusion.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/sec-surreal-appendix-conclusion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>sec:surreal-appendix-conclusion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/sec-surreal-appendix-conclusion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:surreal-appendix-conclusion">en/quantum-observable-universe/#sec:surreal-appendix-conclusion</a>.</p>
+<section class="fa-node-text">
+<p><strong>Open questions and outlook.</strong></p>
+<p>The surreal-number lift of QOU raises several questions:</p>
+<ol>
+<li><strong>Surreal measure?</strong> The category <code class="language-math math-inline">\mathbf{No}</code> carries no canonical Lebesgue measure. Loeb-type constructions on hyperfinite subsets of <code class="language-math math-inline">\mathbf{No}</code> yield finitely additive measures that pull back to <code class="language-math math-inline">\mathbb{R}</code> under the standard part. Whether such a construction recovers the Frobenius integral <code class="language-math math-inline">\int_A</code> up to an infinitesimal is left open.</li>
+<li><strong>Surreal Hilbert-like object.</strong> The scattering pipeline's Hilbert space <code class="language-math math-inline">\mathcal{H}_{\mathrm{phys}}</code> lacks a surreal analogue with a canonical inner product. Whether a birthday-bounded completion yields a weaker surrogate—sufficient for the mass formula but lacking spectral theory—remains to be investigated.</li>
+<li><strong>Categorical size.</strong> Since <code class="language-math math-inline">\mathbf{No}</code> is a proper class, defining <code class="language-math math-inline">\mathbf{Mod}_{\mathbf{No}}</code> or <code class="language-math math-inline">\mathbf{Rep}_{\mathbf{No}}(\mathrm{SU}_q(2))</code> requires universe-polymorphic foundations or restriction to a set-sized Hahn-series sub-field. This is sidestepped by stating axioms over a fixed real-closed field <code class="language-math math-inline">K</code> extending <code class="language-math math-inline">\mathbb{R}</code>.</li>
+<li><strong>Genuine generalisations.</strong> The strict QOU axioms (<code class="language-math math-inline">\int \circ \eta = \mathrm{id}</code>, <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>) might force the <code class="language-math math-inline">\varepsilon</code>-relaxed versions to coincide with the strict ones in any rigid <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-category">monoidal category</a>. If so, the <code class="language-math math-inline">\varepsilon</code>-flexibility is illusory.</li>
+<li><strong>Kashaev as a surreal statement.</strong> The reformulation <code class="language-math math-inline">\mathrm{st}\bigl(2 \pi \log |J_K(q_\omega, \omega)|/\omega\bigr) = \mathrm{Vol}(S^3 \setminus K)</code> (<a href="../../../../../en/quantum-observable-universe/#conj:kashaev-surreal">Kashaev surreal</a>) is equivalent to the classical conjecture, modulo the meaning of <code class="language-math math-inline">q_\omega</code>. It separates the algebraic (Hecke/Markov) content from the transcendental (dilogarithm, hyperbolic volume) content.</li>
+</ol>
+<p><strong>Accomplishments of this appendix:</strong></p>
+<ul>
+<li>An explicit ambient for the <code class="language-math math-inline">q \to 1</code> limit and renormalisation blow-ups, avoiding informal <code class="language-math math-inline">\infty</code> notation.</li>
+<li>An isomorphism between the Hoefsmit seminormal form (central to the mass formula) and Conway's <code class="language-math math-inline">\{L \mid R\}</code> construction.</li>
+<li>A disciplined framework for <code class="language-math math-inline">\varepsilon</code>-relaxed axioms.</li>
+<li>A catalogue of which QOU constructions are purely algebraic (hence field-polymorphic) versus genuinely analytic.</li>
+</ul>
+<p>This appendix serves as raw material for future work rather than a completed extension of the theory.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/surreal-appendix-conclusion.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/surreal-appendix-conclusion.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>sec:surreal-appendix-conclusion</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Open questions and outlook</dd>
+<dt>tags</dt><dd><ul><li>surreal-numbers</li><li>appendix</li><li>open-problem</li><li>outlook</li></ul></dd>
+<dt>text</dt><dd>surreal-appendix-conclusion.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

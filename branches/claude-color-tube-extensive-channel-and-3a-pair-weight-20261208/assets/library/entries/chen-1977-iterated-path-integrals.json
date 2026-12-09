@@ -1,0 +1,177 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "chen-1977-iterated-path-integrals",
+  "blocks": [
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 6,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "BULLETIN OF THF. \nAMERICAN MATHEMATICAL SOCIETY \nVolume 83, Number 5, September 1977 \nITERATED PATH INTEGRALS1 \nBY KUO-TSAI CHEN \nThe classical calculus of variation is a critical point theory of certain \ndifferentiable functions (or functional) on a smooth or piecewise smooth \npath space, whose differentiable structure is defined implicitly. Because of the \nimportance of path spaces to analysis, geometry and other fields, it is \ndesirable to develop a geometric integration theory or a de Rham theory for \npath spaces. Having in mind this general goal, we are going to consider a \nlarge class of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Integration and chain complexes.",
+      "pageStart": 6,
+      "pageEnd": 12,
+      "target": "../sections/sec-000-13-integration-and-chain-complexes.md",
+      "narrative": null,
+      "content": "DEFINITION 1.3.1. A plot <j>: £/-» M of a differentiable space M is compact \nif U is compact. \nIf w is a p-fovm on M and if <j> is compact, define f^w = /j/W^ when \ndim U = p and j^w = 0 otherwise. We shall often write <w, </>> = J^w. \nDEFINITION 1.3.2. Let ^: I/-» M, / == 1 , . . . , /, be plots on a common \nconvex set U. A linear combination \nwill be called a plot chain of M on [/. \nIf w is a differential form on M, define wc « Styw^. If t/ is compact, \ndefine <w, c> = j^w,. \nAn «-simplex of M is a plot of the type a: A\" -* M, where A\" is the \nstandard «-simplex. Define the boundary 3a in th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "(K'-w'HK'-4",
+      "pageStart": 12,
+      "pageEnd": 15,
+      "target": "../sections/sec-001-k-whk-4.md",
+      "narrative": null,
+      "content": "/or ##>> /ömw wx, . . . , wr on Af, r > 0. \nPROOF. Let f: ƒ X {ƒ-» / X £/ be given by (/,£) H> (T(/,£),9. Write a form \nÜ on / X (/ as Ü = A A v' + t;\" with c' = (3/9/) J t). Then \nT*V = (3T(/,€)/3/)rf/ A T*ü' + T*ü\" \nwhere f*ü and f*ü\" are also A(t/)-valued functions on I. If w is a form on \nA/, then \n(1.5.5) \n(^fH') 1 | X / S- (9r(a)/a0f*(FVfw)1/Xa. \nBy using (1.5.4) together with (1.5.5) and observing that the iterated integral \n(1.1.1) does not depend on the parametrization of the interval [a9b], we \nconclude the proof of this proposition. \nREMARK. This proposition will also hold when Defi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The differential graded map A ~-> A' given by w p$w is a chain equivalence.",
+      "pageStart": 15,
+      "pageEnd": 33,
+      "target": "../sections/sec-002-211-the-differential-graded-map-a---a-given-by-w.md",
+      "narrative": null,
+      "content": "The differential graded map A ~-> A' given by w \np$w is a chain equivalence. \nPROOF. If r\\\\ M -» P(M) is the constant path map, consider the differential \ngraded map A' ~> A given by u h> T/*M. Since T/*/?O W = w, it remains to show \nthat the differential graded map A' ~> A' given by u h>/?o^?*w is chain \nhomotopic to \\A>. Hence this theorem is a consequence of Lemma 1.4.1 and \nthe definition of the Poincaré operator ƒ'. \nFor x0,xx G M, denote by P(M;x0,xx) the differentiable subspace of P(M) \nconsisting of all paths from x0 to xx. If a is a plot of P(M;x0,xx), then both \np0 ° a and/?, ° a are",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "W),c(3r r-Vi'",
+      "pageStart": 33,
+      "pageEnd": 37,
+      "target": "../sections/sec-003-wc3r-r-vi.md",
+      "narrative": null,
+      "content": "*'<* \nso that \n&_„+4, \n©i-,u9, = csvsr •),, \n?' < q \nand \n©L,,1+, \n'©!-,:,+,-(3/3S 2),. \nSince Hq,(M) is Z-free for q' < #, so is El_ss+q>. A refinement of the \nargument at the beginning of this section leads to \nEx \n* • • \n^ -s,s + q' \nand \nIn the commutative diagram \nE\nrZ \nE\nrZ \n-1 \nl,l+<7 \ncf-1 \n-1 \nr,f+<7-l \n• = EL^+f, \nq' < q, \n— \n— \n£L_ll+q. \nv njr-\n^ \nV&_ -i!i +,*<3/3 2), \nb'-\n1 \nv / ç r - 1 \n^ /c\\r/<rvr+l\\ \n^(S.^+c.-l ~(v$ /J \n)<,_!, \nthe image of the upper horizontal arrow is spanned by all Xk + $P with \ndeg Xk = q, and the image of the lower horizontal arrow is spanned by all \nXix •",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Then there is an isomorphism of cochain complexes",
+      "pageStart": 37,
+      "pageEnd": 41,
+      "target": "../sections/sec-004-0-then-there-is-an-isomorphism-of-cochain-comple.md",
+      "narrative": null,
+      "content": "(4.2.3) \nA(N)® \nB(A)^Aj \ngiven by v ® [w,| • • • \\wr] (-> 7jy*i; A / * / W I • • • wr \nPROOF. The formula (4.2.2) is designed so that the map (4.2.3) commutes \nwith the differential. If A{N) ® B(A) is equipped with the filtration {A(N) \n® FsB(k,A,k)}, then the map (4.2.3) also respects the filtration. It suffices to \nshow that the associated graded map is an isomorphism, or, equivalently, \nthat, for s > 1, the map \n(4.2.4) \nA(N)® Bs(k,A,k)-±A}(-s)/A}(-s \n+ 1) \ngiven by v ® [w,| • • • \\ws] |-* rfv A ƒ*ƒH'i • • • w* + A'f( — s + 1) is an \nisomorphism. \nSince the map (4.2.4) is evidently surjecti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "<K0 = (l - x(ö*KÖ + x(£)*o",
+      "pageStart": 41,
+      "pageEnd": 42,
+      "target": "../sections/sec-005-k0-l---xökö-xo.md",
+      "narrative": null,
+      "content": "where x: / w + 1 - ^ / i s a C00 function such that x(0 = 1 about in+l. This \nproves the lemma. \nLet fn, If: A' -* A\" be respectively the first and the last /-face injections and \nlet 9,-: A\"\"1 -* A\" be the #th face injection. Let \\ e: I\"~2 -* Z\"\"1, 1 < i < /? -\n1, e = 0,1, be the Zth front- and aft-face injections given by \n(€',..., I', ...,€\"\"') K (€',..., €'-1,e^'+I, . . . , * \" - ' ) . \nDenote by a„: i>(A'!) -> i? the energy function given by \nan{y)= \nj^[dx'(y{t))/dt)]2dt. \nWe embed P(ùs?) in JP(A\") by identifying the path y and the Moore path \n(y,an(y)). In this sense, the multiplication",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "J-\"1) - W - i G 1 , • • -> & • • -«\"\"'KO)",
+      "pageStart": 42,
+      "pageEnd": 44,
+      "target": "../sections/sec-006-j-1---w---i-g-1----ko.md",
+      "narrative": null,
+      "content": "and \n* I ! |(^ ,,...,€'- |,U' +^...,€ I ,- I) \n- (Pttf'MG1,..., €'-f ) * *(/;., )*,-,(€'+l>..., «- 1 ))(/). \nVerify that these requirements are consistent on the (n — 2)-faces and that \nthe restriction of <f>0 to each (n — l)-face is constant along normals to its \nboundary. Hence we may apply Lemma A 1.1 to complete the proof. \nObserve that /„*_ x = 30 and/„^, = 9„ so that, for n > 2, \nw»-2(-i)W,-W \n,A1<n \n- \n2 \n(-iyi,(3<)^-1-Jp(/;_IR_1-(-i)V(/;_1)ön-, \n(Al .2) \no</<» \n0<i<n \nLEMMA A 1.3. For every n-form w on A\", \nƒ w = / w. \n^ \n'A\" \nPROOF. Write w — du, u being an (« - l)-form on A\". Observe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/chen-1977-iterated-path-integrals/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "F{C)®ZC-*C*{PM)",
+      "pageStart": 44,
+      "pageEnd": 49,
+      "target": "../sections/sec-007-h-fczc-cpm.md",
+      "narrative": null,
+      "content": "where PM = P ( M ; J C 0 , - ) . \nLet (7,(7,, . . ., or be simplices of C, where a,, . . ., ar are of positive degree. \nThen F{C)®ZC \nhas, as a basis, all elements of the type \nwhose degree is equal to deg[aj • • -|ar] + deg a. \nDefine the differential dL so that \ndL(u ®z a) - (dFu) ®z o + ( - l)degtWL([ ]a), \nand, when n = deg a > 0, \n4[]a=[]9a- S \n( - l ) W K - o . \n0 < / < « \nWhen n = 0, we have a = (x0) and dL[ ](x0) = 0. Define the graded map of \ndegree 1 \nsL'F{C)®zC^F{C)®zC \nsuch that sL([a{\\ • • • |ar]a) = 0 or [aj • • • |ar-1]ar according as n > 0 or = 0. \nVerify that dxsL + sLdL= \\ —",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

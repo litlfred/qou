@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>migrate-uploads-to-library keys on filename while pdf-structure keys on the arXiv stamp — divergence silently creates orphan doc dirs (qou-cvx9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cvx9",
+  "dcterms:title": "migrate-uploads-to-library keys on filename while pdf-structure keys on the arXiv stamp — divergence silently creates orphan doc dirs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-06T13:48:45Z",
+  "dcterms:modified": "2026-11-29T10:14:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cvx9--migrate-uploads-to-library-keys-on-filename-while.md"
+  },
+  "dcterms:description": "Found pre-merge on #6955 while probing its merge ordering against #6942. **A defect\nin the branch, not a merge artifact** — it lands orphan documents on `main` whether\nor not #6942 exists.\n\n## The two scripts disagree on what a document's identity is\n\n| script | derives doc-id from |\n|---|---|\n| `scripts/pdf-structure.py` | the **page-1 arXiv stamp** — `arxiv-1808.02836v2` |\n| `scripts/migrate-uploads-to-library.py` | the **filename** — `1808.02836v2` |\n\nFor every PDF whose filename lacks the `arxiv-` prefix these disagree. `migrate`\ndoes not detect that: it creates `library/<basename>/` and moves the PDF in,\nproducing a directory holding **one file** — no `structure.json`, no `sections/`,\nno `INDEX.md` row.\n\n## Measured\n\n`git ls-tree -r --name-only` on `origin/claude/uploads-library-ingest-2026-09-06`:\n\n| orphan created | files | the real doc dir | files | sections |\n|---|---|---|---|---|\n| `library/1808.02836v2/` | **1** | `library/arxiv-1808.02836v2/` | 24 | 22 |\n| `library/2108.09349v2/` | **1** | `library/arxiv-2108.09349v2/` | 22 | 20 |\n\n`git merge-tree` surfaces them as `CONFLICT (rename/rename)`, which is how they\nwere caught — a merge probe, not a check anything runs on purpose.\n\nA third skipped doc, `0406242v4`, does **not** trigger it: its old-style arXiv id\nproduces no `arxiv-` prefix, so both scripts agree on the path and the PDF lands\ncorrectly beside the full ingest.\n\n## Why it is worse than a cosmetic duplicate\n\nThe orphan is **invisible to corpus-grep path 5** at every tier — no `INDEX.md`\nrow (tier 1), no `summary.json` (tier 2), no `sections/` (tier 3), no `ocr/`\n(tier 4). So the corpus holds the document twice and a `has the corpus got this?`\ncheck finds it once at best. That is the precise failure mode the `uploads/` →\n`library/` pipeline exists to close, reintroduced by the last step of the pipeline\nitself.\n\n## The trigger is the SKIP path, which is the part worth remembering\n\n`pdf-structure.py` correctly **skips** an already-held doc and emits nothing.\n`migrate` then moves that PDF anyway, and having no ingest output to consult,\nfalls back to the filename. So the orphan is produced exactly when the upstream\nstep did the right thing — a skip is indistinguishable from a fresh ingest at the\n`migrate` boundary.\n\n## Proposed guard (NOT written — flagged, per anti-speculation)\n\n`migrate-uploads-to-library.py` should **refuse** to move a PDF into a target dir\nthat has no `structure.json`, and report it rather than inventing the dir. That\nturns a silent orphan into a loud skip. It should probably also consult the\npage-1 stamp itself, but the refusal alone closes the invisibility.\n\nNot implemented here: the immediate case is fixed by deleting the two dirs on\n#6955, and widening that PR to change an ingest script is the author's call.\n\n## Blast radius\n\n`scripts/migrate-uploads-to-library.py` is the only consumer. Nothing in\n`content/`, no producer, no witness, no number. The cost of leaving it is future\norphans on every bulk ingest whose filenames lack the `arxiv-` prefix.\n\n## Default if nothing is done\n\nThe two dirs are deleted on #6955 and the script is unchanged, so the next bulk\n`uploads/` drain reproduces it. `migrate --verify` reports such dirs as\n\"pre-existing problems\", which reads as pre-existing rather than as just-created.\n\n## Related, separate\n\n`library/` also holds **642 dirs against 589 `INDEX.md` rows**; 23 of the gap are\nduplicates whose row is correctly omitted, leaving **8 sectioned documents with no\nrow** — five pre-existing (`ant-v14-n7-s`, `arxiv-1111.2828v2`, `arxiv-1307.6697v2`,\n`arxiv-1401.5542v1`, `arxiv-2104.07437v4`) and three from #6942. Different defect\n(staleness, not identity), fixed in-flight on #6955 by re-running\n`summarize-library.py --apply`, so it carries no bean of its own.\n\n\n---\n\n## Update 2026-09-06 (later): the orphan class is 22 documents, and it PRE-DATES this session\n\nMeasured after merging `main` (with #6942) into #6955 and resolving. My two were\ndeleted; a whole-tree scan for `library/*/` with **no `structure.json`** then found\n**22 more**, every one a bare PDF:\n\n```\n0008027v1 0110009v3 0308152v1 0410111v2 0603444v2 0605242v1 0803.1227v1 \n0806.2317v1 1.9781611972443.fm 1012.4941v2 1408.3518v3 1905.02045v3 \n1907.00949v2 2023unat1343 2108.03616v2 2203.06568v4 2404.02087v1 \n2603.12136v1 amc_2730 \nexploring-the-geometric-buchberger-algorithm-in-integer-prog fulltext m4-24 \n```\n\nAll are present at the merge base, so **none were created by this session** — they\nare a standing corpus condition, not fallout from the three concurrent drains.\n\n### Why these are worse than the INDEX gap\n\nA sectioned document missing an `INDEX.md` row is invisible at **tier 1** and\nfindable at tier 3 (`grep -rln <topic> library/*/sections/`). These 22 have no\n`sections/` at all, so they are invisible at **every tier of corpus-grep path 5** —\ntier 1 (INDEX), tier 2 (`summary.json`), tier 3 (`sections/`) and tier 4 (`ocr/`).\nThe corpus holds the PDF and cannot find a word of it. A \"has the corpus got this?\"\ncheck returns clean while the paper sits on disk.\n\nSeveral names suggest exactly the mechanism this bean is about — `fulltext`,\n`m4-24`, `amc_2730`, `1.9781611972443.fm` are filename-derived doc-ids, i.e. what\n`migrate` produces when it has no ingest output to consult.\n\n### Not drained here, deliberately\n\n22 ingests is not a small related fix, and **three sibling PRs are already\ncontending over `library/`** (#6955, #6962, #6964). Adding 22 documents to a\nfour-way race would make the `INDEX.md` conflict worse for everyone. Recorded for\nthe owner to schedule; the fix is mechanical (`pdf-structure.py` on each, then\n`summarize-library.py --apply`) and needs one owner, not a fourth concurrent one.\n\n### The index arithmetic now closes exactly, which is how the 22 were pinned down\n\nAfter regenerating on #6955: **655 dirs − 609 rows = 46 = 23 duplicates + 22\norphans + 1 container.** No residual.\n\n### CORRECTION to this bean's earlier figure\n\nIt said **8** sectioned documents were missing a row. It is **7**. `ant-v14-n7-s`\nis a bound journal **issue** — `container: true`, ten `container_children` carrying\nthe content — and `summarize-library.py:98` skips containers and duplicates by\ndesign. A correct omission was counted as a defect because my scan did not know\ncontainers existed. The other 7 now have rows.\n\n\n---\n\n## Update 2026-09-07: Part A LANDED in #6978; Part B still gated\n\n**Part A (the guard) is written, calibrated and pushed** — PR #6978, issue #6976.\n`scripts/migrate-uploads-to-library.py` now refuses to create a `library/<doc-id>/`\nwith no `structure.json`, at **both** entry points (a flat PDF, and a directory\nunder `uploads/`), with a non-zero exit and a printed remedy.\n\nThree changes, and the split matters because they catch different things:\n\n1. the arXiv-id fallback checks **both** roots, not `uploads/` only;\n2. an unresolvable flat PDF is REFUSED, not moved;\n3. same refusal for an un-ingested directory under `uploads/`.\n\n**Calibration, because a guard never seen to fail is not evidence.** Each change\nwas reverted ALONE and `--selftest` re-run: three distinct failure signatures,\nPASS only with all three. The selftest carries six cases including two negative\ncontrols (`0406242v4.pdf`, the bean's own old-style-id document that landed\ncorrectly, and an ordinary fresh ingest) — over-matching would block working\ncases.\n\n### CORRECTION to this bean: which half of the fix carries the measured case\n\nThis bean's framing — `pdf-structure.py` skips an ALREADY-HELD document — needs\none qualifier that changes the answer. In the measured incident the sectioned\ncopy was on the **other branch**, not in the working tree `migrate` ran against;\nthat is why `git merge-tree` reported `rename/rename` rather than a duplicate.\nSo the both-roots fallback could **not** have recovered `1808.02836v2` or\n`2108.09349v2`: `library/arxiv-1808.02836v2/` was not there to be found.\n\n**The REFUSAL carries the measured case.** The fallback carries a different and\nlarger class — where the held copy *is* local. Measured on `main`: `source.file`\nis the ingest-time basename, and **226 of 633** `structure.json` carry a `doc_id`\nthat is neither the stem nor `arxiv-<stem>`, so `build_mapping`'s `source.file`\nloop misses a third of the corpus and the fallback is what runs. Both cases are\nin the selftest so the two are never conflated.\n\nMy first selftest failed to make this distinction and PASSED against the\nun-fixed fallback — the held `structure.json` I wrote had a `source.file`\nmatching the upload, so the first loop claimed it and the fallback was never\nreached. A selftest that passes on the broken code is worth nothing; it was only\nfound by reverting the fix deliberately.\n\n### A self-inflicted defect, caught by the script's own `--verify`\n\nThe first draft wrote `\"uploads/1808.02836v2.pdf\"` as a literal in the selftest.\n`rewrite_refs` scans every tracked `.py` **including this one**, so `--verify`\nreported it as a stale reference and `--apply` would have REWRITTEN the script's\nown source, silently breaking the test that guards the rewriter. Fixture names\nare now assembled. Found by running `--verify` on the real tree, not by reading\nthe diff.\n\n### `--verify` now reports the class\n\n`library/ dirs with no structure.json: 22` — **reported, not counted**,\nfollowing this file's own convention for pre-existing conditions. Counting them\nwould make `--verify` permanently red, and a permanently-red gate gets ignored:\nthe same end state as the unfalsifiable check this file's ledger comment already\nrecords the cost of.\n\n### Part B remains OPEN and gated\n\n#6962 and #6964 are both still open and both write `library/INDEX.md`. Verified\n`main` `805f11d62d` independently of any script: **22** orphan dirs, names\nmatching this bean exactly. Intent posted on both siblings.\n\n### ~~`qou-b9c3` does not exist~~ — RETRACTED, see the section below\n\nThis bean originally carried that claim and it was posted on #6964. It is\n**wrong**; `qou-b9c3` is real. Retracted there and corrected below.\n\n## 2026-09-07 — the ORPHAN half duplicates `qou-b9c3`, which was first. This bean keeps the GUARD.\n\nA dispatched agent reported that `qou-b9c3` \"does not exist\" and posted that as a\ncorrection on #6964. **That was wrong and is retracted on that PR.** Verified\nagainst `origin/main`:\n\n  .beans/qou-b9c3--22-pdfs-sit-in-library-never-sectioned-a-third-un.md\n    title:  22 PDFs sit in library/ never sectioned — a third un-ingested\n            population, invisible to every path-5 tier\n    status: todo,  created 2026-09-06T09:42:46Z,  landed d00bb1ba45\n\nThe agent searched the stem `b9c3` and hit `.beans/b9c3--author-prove-\nchi21-garside-zero-...`, an unrelated COMPLETED Lean bean from 2026-07-05,\nrather than searching the full id `qou-b9c3`. Two beans whose ids differ only by\nthe `qou-` prefix. **A stem-only grep in `.beans/` is not an existence check** —\nworth remembering, since the corpus-grep checklist's path 6 is exactly this\ndirectory.\n\n### Consequence: split the ownership\n\n`qou-b9c3` found the same 22 orphans **about eleven minutes before** this bean's\nfinding (their own commit message records the priority). So:\n\n  * **`qou-b9c3` owns the DRAIN** — ingesting the 22. It was first, and a\n    mechanical job has one owner (AGENTS.md).\n  * **`qou-cvx9` (this bean) owns the GUARD** — the identity divergence between\n    `migrate-uploads-to-library.py` (keys on FILENAME) and `pdf-structure.py`\n    (keys on the page-1 arXiv stamp), which is what CREATES orphans. A different\n    defect: the drain clears the existing 22, the guard prevents the next ones.\n\nPart A (the guard) landed in **#6978**. Part B (the drain) is **withdrawn from\nthis bean** rather than merely gated — it belongs to `qou-b9c3`.\n\n### Measurements that stand, independent of the retraction\n\n  * orphan count stable at **22** across `origin/main` at `805f11d62d` and\n    `3036bf171a`; `comm` on the two sets shows no additions, no removals. The\n    defect is NOT actively producing.\n  * index arithmetic closes with no residual:\n    **655 dirs − 609 rows = 46 = 23 duplicates + 22 orphans + 1 container**.\n  * the guard's `--selftest` was calibrated by reverting each of its three\n    changes ALONE and confirming three distinct failure signatures — not merely\n    by observing it pass.\n\n### Two further findings from that work, both live\n\n  * **`pdf-structure.py` is NOT in this repo.** It is\n    `folio-assistant/scripts/pdf-structure.py`, so any drain has a second\n    prerequisite: a folio-assistant clone with `scripts/fix-python-pdf-deps.sh`\n    run. Whoever takes `qou-b9c3` needs this.\n  * **Which half carries the measured case.** In the incident that opened this\n    bean the sectioned copy was on the OTHER branch, so the arXiv-id fallback\n    could not have recovered those two — **the refusal is what carries it.** The\n    fallback covers a larger latent class (226 of 633 `structure.json` have a\n    `doc_id` that is neither the stem nor `arxiv-<stem>`), but it is not what\n    fixed the observed failure.\n\n\n## 2026-09-07 — the guard is SOUND and was BYPASSED; my prediction was wrong\n\nI predicted this bean's guard would miss the canonically-named orphan shape (arxiv-0705.2975v1,\na dir already named canonically, holding only its PDF). **Tested; the prediction is refuted.**\n\n**The guard works.** Reproduced the exact shape in a synthetic repo — 2 ingested artefact dirs plus\none bare skipped PDF, the same mix as the real commit:\n\n    REFUSED 1 move(s) — target has no structure.json:\n        uploads/0705.2975v1.pdf\n            target library/0705.2975v1/ has no structure.json\n\nIt is prefix-agnostic: has_structure() keys on structure.json PRESENCE, not on the arxiv- prefix.\nMy stated reason for expecting a miss was wrong about what the guard keys on. (Note also that with\nno ingested artefacts at all the script bails before any move — an even stronger refusal.)\n\n**So the orphan came in by another route.** 588ed02d5fc created it at 11:38 as a\nplain rename — \"R100 uploads/0705.2975v1.pdf -> library/arxiv-0705.2975v1/0705.2975v1.pdf\"\n— with no structure.json in the commit, two hours AFTER the guard landed at 09:21\n(08d1fa9d4fd, verified an ancestor via git merge-base --is-ancestor). A hand git mv,\nor a tool that is not this script.\n\nThat is the row-33 class in the detector-blindness taxonomy: **a guard installed on one of an API's\nseveral write paths** (bean qou-3ral). The repair is not a second entry-point guard.\n\n**Added: scripts/library-orphan-audit.py** — checks the INVARIANT over library/ itself, which no\nwrite path can bypass: (1) no dir lacks both sections/ and ocr/; (2) dirs - INDEX rows ==\nduplicates + containers + orphans with residual 0.\n\nLive on main: 661 dirs, 637 rows, gap 24 = 23 dup + 1 container + 0 orphans, residual 0 — OK.\nReplayed against history via git ls-tree: 23 orphans at 588ed02d5fc, 0 on main now. It would have\ncaught all 23, including the one the write-path guard could not.\n\n--selftest is calibrated by REVERTING the condition (plant orphan -> must be DETECTED and report()\nmust return non-zero; remove it -> must be clean), not by observing a pass.\n\n\n---\n\n## 2026-09-13 — three fresh instances of the known blanket-rewrite cost, one of which FALSIFIES a record\n\nHit while ingesting `library/arxiv-astro-ph-0203462v1/0203462v1.pdf` (owner upload `7ac8aacd5f`, Hill\net al. 2002 on CS 31082-001). **Not a new defect class** — this script's own\nheader already documents it at lines 28-39 and 271-272: the rewrite is total\n*by design*, including beans, to avoid ~485 dangling references, and\n*\"blanket rewrite cannot tell a citation from a sentence\"*. Recording three\nlive instances, because two of them are worse than a dangling link.\n\n`--apply` rewrote three files that were narrating history, not linking:\n\n1. **`.beans/qou-4lbh`** — *\"a correct path update, `uploads/roth_lemma.pdf`\n   -> `library/roth-lemma/roth_lemma.pdf`\"* became\n   *\"`library/roth-lemma/roth_lemma.pdf` -> `library/roth-lemma/roth_lemma.pdf`\"*.\n   An arrow from a thing to itself. Nonsense, but visibly so.\n\n2. **`.beans/qou-cvx9` (this bean)** — *\"The first draft wrote\n   `uploads/1808.02836v2.pdf` as a literal in the selftest\"* became *\"wrote\n   `library/arxiv-1808.02836v2/1808.02836v2.pdf` as a literal\"*. **This one\n   falsifies a historical claim**: the first draft did not write that. The\n   sentence is now confidently false rather than obviously broken, which is\n   the more expensive failure.\n\n3. **`scripts/library-orphan-audit.py`** — a docstring quoting git's own\n   output, *\"`R100 uploads/0705.2975v1.pdf -> library/arxiv-0705.2975v1/...`\"*,\n   became `R100 library/... -> library/...`. A rename record with identical\n   source and target is not a rename; verbatim quoted evidence, now wrong.\n\nAll three **reverted** rather than committed. They will be rewritten again on\nthe next `--apply`, so this is a recurrence, not a repair.\n\n**The pattern worth naming:** the files hit are the ones *describing the\nmigration itself*, because those are exactly the files that legitimately\ncontain `uploads/` paths as historical text. So the script's blast radius is\nbiased toward its own documentation — and toward the beans a future agent\nwould read to understand it.\n\n**NOT FIXED, and deliberately not.** The obvious fix (skip `.beans/`, or skip\nlines containing an arrow, or require the path to resolve) is a change to\nsomebody else's script, is neither a precision increase nor corpus-derived,\nand therefore needs the owner per AGENTS.md 2026-09-07. Put here for that\ndecision rather than made.\n\n---\n\n## Update 2026-09-06: the pipeline is being run CONCURRENTLY by three agents, which raises the guard's value\n\nMeasured on `origin` while coordinating #6942's merge — **three open PRs are draining\n`uploads/` at once**, and their document sets nest:\n\n| PR | doc dirs touched | writes `INDEX.md` |\n|---|---|---|\n| #6955 | **20** | yes |\n| #6962 | **12** | yes |\n| #6964 | **15** | yes |\n\nAll 12 of #6962's dirs are in both others: **12 ⊂ 15 ⊂ 20**.\n\nThe *content* is the same, not merely the scope. `git rev-parse <branch>:library/<doc>`:\n\n```\narxiv-0902.0350v1   : 6962 tree == 6955 tree ;  6964 +1 file (the PDF)\narxiv-2601.07906v2  : 6962 tree == 6955 tree ;  6964 +1 file (the PDF)\n```\n\nSo #6962 and #6955 produce **byte-identical trees** for the shared documents, and\n#6964 is #6962's ingest plus the migrate step.\n\n### Why this belongs on this bean\n\nThe orphan defect above is a silent failure on the **skip** path. A skip is common\nprecisely when *another agent has already ingested the document* — which is the\nnormal state when three PRs run the pipeline concurrently. So the concurrency does\nnot merely duplicate effort; it **drives traffic through the exact path that\nproduces invisible orphans**. The guard (refuse to move a PDF into a dir with no\n`structure.json`) is what turns that into a loud skip.\n\n### The other cost, which is not this bean's to fix\n\nAll three regenerate `INDEX.md`, so two of the three conflict on it, and a\nhand-resolved index conflict is how rows go missing. The index already carries\nthat damage: **642 dirs against 589 rows**; subtracting the 23 duplicates whose\nrow is correctly omitted leaves **8 sectioned documents with no row**, invisible to\ntier 1 of corpus-grep path 5 while their sections sit on disk.\n\nCoordination comments posted on #6962 and #6964 with the measurements and a stated\nrecommendation (land the superset, let the others reduce to no-ops) marked as\njudgement. Neither PR was touched.\n\n### Standing hazard, not a one-off\n\n`uploads/` is a **live incoming queue**, not a one-time backlog (AGENTS.md corrects\nthis explicitly). So \"N agents ingest the same drop\" recurs every time the owner\ndrops PDFs, and nothing in the pipeline claims ownership of a drain. Worth a\nclaim mechanism — a bean claimed before draining, or a marker file — but that is a\nprocess proposal, not written here.\n\nIn-progress in Round 102 PR litlfred/qou#8453.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): The guard (this bean's remaining scope) landed in #6978: scripts/migrate-uploads-to-library.py:174 has_structure() plus a refusal at :236. '--selftest' now prints 'selftest PASS' and the tree stayed clean. The orphan drain went to qou-b9c3. The 2026-09-13 note on --apply rewriting historical text is a separate owner-policy question.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cvx9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-cvx9</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>migrate-uploads-to-library keys on filename while pdf-structure keys on the arXiv stamp — divergence silently creates orphan doc dirs</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-06T13:48:45Z">2026-09-06 13:48 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:14:57Z">2026-11-29 10:14 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cvx9--migrate-uploads-to-library-keys-on-filename-while.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cvx9--migrate-uploads-to-library-keys-on-filename-while.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-cvx9</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-06T13:48:45Z">2026-09-06 13:48 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:57Z">2026-11-29 10:14 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found pre-merge on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> while probing its merge ordering against <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>. <strong>A defect
+in the branch, not a merge artifact</strong> — it lands orphan documents on <code>main</code> whether
+or not <a href="https://github.com/litlfred/qou/issues/6942">#6942</a> exists.</p>
+<h2>The two scripts disagree on what a document's identity is</h2>
+<table>
+<thead>
+<tr>
+<th>script</th>
+<th>derives doc-id from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/pdf-structure.py</code></td>
+<td>the <strong>page-1 arXiv stamp</strong> — <code>arxiv-1808.02836v2</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a></td>
+<td>the <strong>filename</strong> — <code>1808.02836v2</code></td>
+</tr>
+</tbody>
+</table>
+<p>For every PDF whose filename lacks the <code>arxiv-</code> prefix these disagree. <code>migrate</code>
+does not detect that: it creates <code>library/&#x3C;basename>/</code> and moves the PDF in,
+producing a directory holding <strong>one file</strong> — no <code>structure.json</code>, no <code>sections/</code>,
+no <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> row.</p>
+<h2>Measured</h2>
+<p><code>git ls-tree -r --name-only</code> on <code>origin/claude/uploads-library-ingest-2026-09-06</code>:</p>
+<table>
+<thead>
+<tr>
+<th>orphan created</th>
+<th>files</th>
+<th>the real doc dir</th>
+<th>files</th>
+<th>sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>library/1808.02836v2/</code></td>
+<td><strong>1</strong></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1808.02836v2"><code>library/arxiv-1808.02836v2/</code></a></td>
+<td>24</td>
+<td>22</td>
+</tr>
+<tr>
+<td><code>library/2108.09349v2/</code></td>
+<td><strong>1</strong></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2108.09349v2"><code>library/arxiv-2108.09349v2/</code></a></td>
+<td>22</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p><code>git merge-tree</code> surfaces them as <code>CONFLICT (rename/rename)</code>, which is how they
+were caught — a merge probe, not a check anything runs on purpose.</p>
+<p>A third skipped doc, <code>0406242v4</code>, does <strong>not</strong> trigger it: its old-style arXiv id
+produces no <code>arxiv-</code> prefix, so both scripts agree on the path and the PDF lands
+correctly beside the full ingest.</p>
+<h2>Why it is worse than a cosmetic duplicate</h2>
+<p>The orphan is <strong>invisible to corpus-grep path 5</strong> at every tier — no <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>
+row (tier 1), no <code>summary.json</code> (tier 2), no <code>sections/</code> (tier 3), no <code>ocr/</code>
+(tier 4). So the corpus holds the document twice and a <code>has the corpus got this?</code>
+check finds it once at best. That is the precise failure mode the <code>uploads/</code> →
+<code>library/</code> pipeline exists to close, reintroduced by the last step of the pipeline
+itself.</p>
+<h2>The trigger is the SKIP path, which is the part worth remembering</h2>
+<p><code>pdf-structure.py</code> correctly <strong>skips</strong> an already-held doc and emits nothing.
+<code>migrate</code> then moves that PDF anyway, and having no ingest output to consult,
+falls back to the filename. So the orphan is produced exactly when the upstream
+step did the right thing — a skip is indistinguishable from a fresh ingest at the
+<code>migrate</code> boundary.</p>
+<h2>Proposed guard (NOT written — flagged, per anti-speculation)</h2>
+<p><code>migrate-uploads-to-library.py</code> should <strong>refuse</strong> to move a PDF into a target dir
+that has no <code>structure.json</code>, and report it rather than inventing the dir. That
+turns a silent orphan into a loud skip. It should probably also consult the
+page-1 stamp itself, but the refusal alone closes the invisibility.</p>
+<p>Not implemented here: the immediate case is fixed by deleting the two dirs on
+<a href="https://github.com/litlfred/qou/issues/6955">#6955</a>, and widening that PR to change an ingest script is the author's call.</p>
+<h2>Blast radius</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a> is the only consumer. Nothing in
+<code>content/</code>, no producer, no witness, no number. The cost of leaving it is future
+orphans on every bulk ingest whose filenames lack the <code>arxiv-</code> prefix.</p>
+<h2>Default if nothing is done</h2>
+<p>The two dirs are deleted on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> and the script is unchanged, so the next bulk
+<code>uploads/</code> drain reproduces it. <code>migrate --verify</code> reports such dirs as
+"pre-existing problems", which reads as pre-existing rather than as just-created.</p>
+<h2>Related, separate</h2>
+<p><code>library/</code> also holds <strong>642 dirs against 589 <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> rows</strong>; 23 of the gap are
+duplicates whose row is correctly omitted, leaving <strong>8 sectioned documents with no
+row</strong> — five pre-existing (<code>ant-v14-n7-s</code>, <code>arxiv-1111.2828v2</code>, <code>arxiv-1307.6697v2</code>,
+<code>arxiv-1401.5542v1</code>, <code>arxiv-2104.07437v4</code>) and three from <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>. Different defect
+(staleness, not identity), fixed in-flight on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> by re-running
+<code>summarize-library.py --apply</code>, so it carries no bean of its own.</p>
+<hr>
+<h2>Update 2026-09-06 (later): the orphan class is 22 documents, and it PRE-DATES this session</h2>
+<p>Measured after merging <code>main</code> (with <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>) into <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> and resolving. My two were
+deleted; a whole-tree scan for <code>library/*/</code> with <strong>no <code>structure.json</code></strong> then found
+<strong>22 more</strong>, every one a bare PDF:</p>
+<pre><code>0008027v1 0110009v3 0308152v1 0410111v2 0603444v2 0605242v1 0803.1227v1 
+0806.2317v1 1.9781611972443.fm 1012.4941v2 1408.3518v3 1905.02045v3 
+1907.00949v2 2023unat1343 2108.03616v2 2203.06568v4 2404.02087v1 
+2603.12136v1 amc_2730 
+exploring-the-geometric-buchberger-algorithm-in-integer-prog fulltext m4-24 
+</code></pre>
+<p>All are present at the merge base, so <strong>none were created by this session</strong> — they
+are a standing corpus condition, not fallout from the three concurrent drains.</p>
+<h3>Why these are worse than the INDEX gap</h3>
+<p>A sectioned document missing an <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> row is invisible at <strong>tier 1</strong> and
+findable at tier 3 (<code>grep -rln &#x3C;topic> library/*/sections/</code>). These 22 have no
+<code>sections/</code> at all, so they are invisible at <strong>every tier of corpus-grep path 5</strong> —
+tier 1 (INDEX), tier 2 (<code>summary.json</code>), tier 3 (<code>sections/</code>) and tier 4 (<code>ocr/</code>).
+The corpus holds the PDF and cannot find a word of it. A "has the corpus got this?"
+check returns clean while the paper sits on disk.</p>
+<p>Several names suggest exactly the mechanism this bean is about — <code>fulltext</code>,
+<code>m4-24</code>, <code>amc_2730</code>, <code>1.9781611972443.fm</code> are filename-derived doc-ids, i.e. what
+<code>migrate</code> produces when it has no ingest output to consult.</p>
+<h3>Not drained here, deliberately</h3>
+<p>22 ingests is not a small related fix, and <strong>three sibling PRs are already
+contending over <code>library/</code></strong> (<a href="https://github.com/litlfred/qou/issues/6955">#6955</a>, <a href="https://github.com/litlfred/qou/issues/6962">#6962</a>, <a href="https://github.com/litlfred/qou/issues/6964">#6964</a>). Adding 22 documents to a
+four-way race would make the <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> conflict worse for everyone. Recorded for
+the owner to schedule; the fix is mechanical (<code>pdf-structure.py</code> on each, then
+<code>summarize-library.py --apply</code>) and needs one owner, not a fourth concurrent one.</p>
+<h3>The index arithmetic now closes exactly, which is how the 22 were pinned down</h3>
+<p>After regenerating on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a>: <strong>655 dirs − 609 rows = 46 = 23 duplicates + 22
+orphans + 1 container.</strong> No residual.</p>
+<h3>CORRECTION to this bean's earlier figure</h3>
+<p>It said <strong>8</strong> sectioned documents were missing a row. It is <strong>7</strong>. <code>ant-v14-n7-s</code>
+is a bound journal <strong>issue</strong> — <code>container: true</code>, ten <code>container_children</code> carrying
+the content — and <code>summarize-library.py:98</code> skips containers and duplicates by
+design. A correct omission was counted as a defect because my scan did not know
+containers existed. The other 7 now have rows.</p>
+<hr>
+<h2>Update 2026-09-07: Part A LANDED in <a href="https://github.com/litlfred/qou/issues/6978">#6978</a>; Part B still gated</h2>
+<p><strong>Part A (the guard) is written, calibrated and pushed</strong> — <a href="https://github.com/litlfred/qou/pull/6978">PR #6978</a>, <a href="https://github.com/litlfred/qou/issues/6976">issue #6976</a>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a> now refuses to create a <code>library/&#x3C;doc-id>/</code>
+with no <code>structure.json</code>, at <strong>both</strong> entry points (a flat PDF, and a directory
+under <code>uploads/</code>), with a non-zero exit and a printed remedy.</p>
+<p>Three changes, and the split matters because they catch different things:</p>
+<ol>
+<li>the arXiv-id fallback checks <strong>both</strong> roots, not <code>uploads/</code> only;</li>
+<li>an unresolvable flat PDF is REFUSED, not moved;</li>
+<li>same refusal for an un-ingested directory under <code>uploads/</code>.</li>
+</ol>
+<p><strong>Calibration, because a guard never seen to fail is not evidence.</strong> Each change
+was reverted ALONE and <code>--selftest</code> re-run: three distinct failure signatures,
+PASS only with all three. The selftest carries six cases including two negative
+controls (<code>0406242v4.pdf</code>, the bean's own old-style-id document that landed
+correctly, and an ordinary fresh ingest) — over-matching would block working
+cases.</p>
+<h3>CORRECTION to this bean: which half of the fix carries the measured case</h3>
+<p>This bean's framing — <code>pdf-structure.py</code> skips an ALREADY-HELD document — needs
+one qualifier that changes the answer. In the measured incident the sectioned
+copy was on the <strong>other branch</strong>, not in the working tree <code>migrate</code> ran against;
+that is why <code>git merge-tree</code> reported <code>rename/rename</code> rather than a duplicate.
+So the both-roots fallback could <strong>not</strong> have recovered <code>1808.02836v2</code> or
+<code>2108.09349v2</code>: <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1808.02836v2"><code>library/arxiv-1808.02836v2/</code></a> was not there to be found.</p>
+<p><strong>The REFUSAL carries the measured case.</strong> The fallback carries a different and
+larger class — where the held copy <em>is</em> local. Measured on <code>main</code>: <code>source.file</code>
+is the ingest-time basename, and <strong>226 of 633</strong> <code>structure.json</code> carry a <code>doc_id</code>
+that is neither the stem nor <code>arxiv-&#x3C;stem></code>, so <code>build_mapping</code>'s <code>source.file</code>
+loop misses a third of the corpus and the fallback is what runs. Both cases are
+in the selftest so the two are never conflated.</p>
+<p>My first selftest failed to make this distinction and PASSED against the
+un-fixed fallback — the held <code>structure.json</code> I wrote had a <code>source.file</code>
+matching the upload, so the first loop claimed it and the fallback was never
+reached. A selftest that passes on the broken code is worth nothing; it was only
+found by reverting the fix deliberately.</p>
+<h3>A self-inflicted defect, caught by the script's own <code>--verify</code></h3>
+<p>The first draft wrote <code>"uploads/1808.02836v2.pdf"</code> as a literal in the selftest.
+<code>rewrite_refs</code> scans every tracked <code>.py</code> <strong>including this one</strong>, so <code>--verify</code>
+reported it as a stale reference and <code>--apply</code> would have REWRITTEN the script's
+own source, silently breaking the test that guards the rewriter. Fixture names
+are now assembled. Found by running <code>--verify</code> on the real tree, not by reading
+the diff.</p>
+<h3><code>--verify</code> now reports the class</h3>
+<p><code>library/ dirs with no structure.json: 22</code> — <strong>reported, not counted</strong>,
+following this file's own convention for pre-existing conditions. Counting them
+would make <code>--verify</code> permanently red, and a permanently-red gate gets ignored:
+the same end state as the unfalsifiable check this file's ledger comment already
+records the cost of.</p>
+<h3>Part B remains OPEN and gated</h3>
+<p><a href="https://github.com/litlfred/qou/issues/6962">#6962</a> and <a href="https://github.com/litlfred/qou/issues/6964">#6964</a> are both still open and both write <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>. Verified
+<code>main</code> <a href="https://github.com/litlfred/qou/commit/805f11d62d"><code>805f11d62d</code></a> independently of any script: <strong>22</strong> orphan dirs, names
+matching this bean exactly. Intent posted on both siblings.</p>
+<h3><del><a href="../qou-b9c3/"><code>qou-b9c3</code></a> does not exist</del> — RETRACTED, see the section below</h3>
+<p>This bean originally carried that claim and it was posted on <a href="https://github.com/litlfred/qou/issues/6964">#6964</a>. It is
+<strong>wrong</strong>; <a href="../qou-b9c3/"><code>qou-b9c3</code></a> is real. Retracted there and corrected below.</p>
+<h2>2026-09-07 — the ORPHAN half duplicates <a href="../qou-b9c3/"><code>qou-b9c3</code></a>, which was first. This bean keeps the GUARD.</h2>
+<p>A dispatched agent reported that <a href="../qou-b9c3/"><code>qou-b9c3</code></a> "does not exist" and posted that as a
+correction on <a href="https://github.com/litlfred/qou/issues/6964">#6964</a>. <strong>That was wrong and is retracted on that PR.</strong> Verified
+against <code>origin/main</code>:</p>
+<p>.beans/<a href="../qou-b9c3/">qou-b9c3</a>--22-pdfs-sit-in-library-never-sectioned-a-third-un.md
+title:  22 PDFs sit in library/ never sectioned — a third un-ingested
+population, invisible to every path-5 tier
+status: todo,  created 2026-09-06T09:42:46Z,  landed d00bb1ba45</p>
+<p>The agent searched the stem <a href="../b9c3/"><code>b9c3</code></a> and hit <code>.beans/b9c3--author-prove- chi21-garside-zero-...</code>, an unrelated COMPLETED Lean bean from 2026-07-05,
+rather than searching the full id <a href="../qou-b9c3/"><code>qou-b9c3</code></a>. Two beans whose ids differ only by
+the <code>qou-</code> prefix. <strong>A stem-only grep in <code>.beans/</code> is not an existence check</strong> —
+worth remembering, since the corpus-grep checklist's path 6 is exactly this
+directory.</p>
+<h3>Consequence: split the ownership</h3>
+<p><a href="../qou-b9c3/"><code>qou-b9c3</code></a> found the same 22 orphans <strong>about eleven minutes before</strong> this bean's
+finding (their own commit message records the priority). So:</p>
+<ul>
+<li><strong><a href="../qou-b9c3/"><code>qou-b9c3</code></a> owns the DRAIN</strong> — ingesting the 22. It was first, and a
+mechanical job has one owner (AGENTS.md).</li>
+<li><strong><a href="./"><code>qou-cvx9</code></a> (this bean) owns the GUARD</strong> — the identity divergence between
+<code>migrate-uploads-to-library.py</code> (keys on FILENAME) and <code>pdf-structure.py</code>
+(keys on the page-1 arXiv stamp), which is what CREATES orphans. A different
+defect: the drain clears the existing 22, the guard prevents the next ones.</li>
+</ul>
+<p>Part A (the guard) landed in <strong><a href="https://github.com/litlfred/qou/issues/6978">#6978</a></strong>. Part B (the drain) is <strong>withdrawn from
+this bean</strong> rather than merely gated — it belongs to <a href="../qou-b9c3/"><code>qou-b9c3</code></a>.</p>
+<h3>Measurements that stand, independent of the retraction</h3>
+<ul>
+<li>orphan count stable at <strong>22</strong> across <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/805f11d62d"><code>805f11d62d</code></a> and
+<a href="https://github.com/litlfred/qou/commit/3036bf171a"><code>3036bf171a</code></a>; <code>comm</code> on the two sets shows no additions, no removals. The
+defect is NOT actively producing.</li>
+<li>index arithmetic closes with no residual:
+<strong>655 dirs − 609 rows = 46 = 23 duplicates + 22 orphans + 1 container</strong>.</li>
+<li>the guard's <code>--selftest</code> was calibrated by reverting each of its three
+changes ALONE and confirming three distinct failure signatures — not merely
+by observing it pass.</li>
+</ul>
+<h3>Two further findings from that work, both live</h3>
+<ul>
+<li><strong><code>pdf-structure.py</code> is NOT in this repo.</strong> It is
+<code>folio-assistant/scripts/pdf-structure.py</code>, so any drain has a second
+prerequisite: a folio-assistant clone with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/fix-python-pdf-deps.sh"><code>scripts/fix-python-pdf-deps.sh</code></a>
+run. Whoever takes <a href="../qou-b9c3/"><code>qou-b9c3</code></a> needs this.</li>
+<li><strong>Which half carries the measured case.</strong> In the incident that opened this
+bean the sectioned copy was on the OTHER branch, so the arXiv-id fallback
+could not have recovered those two — <strong>the refusal is what carries it.</strong> The
+fallback covers a larger latent class (226 of 633 <code>structure.json</code> have a
+<code>doc_id</code> that is neither the stem nor <code>arxiv-&#x3C;stem></code>), but it is not what
+fixed the observed failure.</li>
+</ul>
+<h2>2026-09-07 — the guard is SOUND and was BYPASSED; my prediction was wrong</h2>
+<p>I predicted this bean's guard would miss the canonically-named orphan shape (arxiv-0705.2975v1,
+a dir already named canonically, holding only its PDF). <strong>Tested; the prediction is refuted.</strong></p>
+<p><strong>The guard works.</strong> Reproduced the exact shape in a synthetic repo — 2 ingested artefact dirs plus
+one bare skipped PDF, the same mix as the real commit:</p>
+<pre><code>REFUSED 1 move(s) — target has no structure.json:
+    uploads/0705.2975v1.pdf
+        target library/0705.2975v1/ has no structure.json
+</code></pre>
+<p>It is prefix-agnostic: has_structure() keys on structure.json PRESENCE, not on the arxiv- prefix.
+My stated reason for expecting a miss was wrong about what the guard keys on. (Note also that with
+no ingested artefacts at all the script bails before any move — an even stronger refusal.)</p>
+<p><strong>So the orphan came in by another route.</strong> 588ed02d5fc created it at 11:38 as a
+plain rename — "R100 uploads/0705.2975v1.pdf -> library/arxiv-0705.2975v1/0705.2975v1.pdf"
+— with no structure.json in the commit, two hours AFTER the guard landed at 09:21
+(08d1fa9d4fd, verified an ancestor via git merge-base --is-ancestor). A hand git mv,
+or a tool that is not this script.</p>
+<p>That is the row-33 class in the detector-blindness taxonomy: <strong>a guard installed on one of an API's
+several write paths</strong> (bean <a href="../qou-3ral/">qou-3ral</a>). The repair is not a second entry-point guard.</p>
+<p><strong>Added: scripts/library-orphan-audit.py</strong> — checks the INVARIANT over library/ itself, which no
+write path can bypass: (1) no dir lacks both sections/ and ocr/; (2) dirs - INDEX rows ==
+duplicates + containers + orphans with residual 0.</p>
+<p>Live on main: 661 dirs, 637 rows, gap 24 = 23 dup + 1 container + 0 orphans, residual 0 — OK.
+Replayed against history via git ls-tree: 23 orphans at 588ed02d5fc, 0 on main now. It would have
+caught all 23, including the one the write-path guard could not.</p>
+<p>--selftest is calibrated by REVERTING the condition (plant orphan -> must be DETECTED and report()
+must return non-zero; remove it -> must be clean), not by observing a pass.</p>
+<hr>
+<h2>2026-09-13 — three fresh instances of the known blanket-rewrite cost, one of which FALSIFIES a record</h2>
+<p>Hit while ingesting <code>library/arxiv-astro-ph-0203462v1/0203462v1.pdf</code> (owner upload <a href="https://github.com/litlfred/qou/commit/7ac8aacd5f"><code>7ac8aacd5f</code></a>, Hill
+et al. 2002 on CS 31082-001). <strong>Not a new defect class</strong> — this script's own
+header already documents it at lines 28-39 and 271-272: the rewrite is total
+<em>by design</em>, including beans, to avoid ~485 dangling references, and
+<em>"blanket rewrite cannot tell a citation from a sentence"</em>. Recording three
+live instances, because two of them are worse than a dangling link.</p>
+<p><code>--apply</code> rewrote three files that were narrating history, not linking:</p>
+<ol>
+<li>
+<p><strong><code>.beans/qou-4lbh</code></strong> — <em>"a correct path update, <code>uploads/roth_lemma.pdf</code>
+-> <code>library/roth-lemma/roth_lemma.pdf</code>"</em> became
+<em>"<code>library/roth-lemma/roth_lemma.pdf</code> -> <code>library/roth-lemma/roth_lemma.pdf</code>"</em>.
+An arrow from a thing to itself. Nonsense, but visibly so.</p>
+</li>
+<li>
+<p><strong><code>.beans/qou-cvx9</code> (this bean)</strong> — <em>"The first draft wrote
+<code>uploads/1808.02836v2.pdf</code> as a literal in the selftest"</em> became <em>"wrote
+<code>library/arxiv-1808.02836v2/1808.02836v2.pdf</code> as a literal"</em>. <strong>This one
+falsifies a historical claim</strong>: the first draft did not write that. The
+sentence is now confidently false rather than obviously broken, which is
+the more expensive failure.</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/library-orphan-audit.py"><code>scripts/library-orphan-audit.py</code></a></strong> — a docstring quoting git's own
+output, <em>"<code>R100 uploads/0705.2975v1.pdf -> library/arxiv-0705.2975v1/...</code>"</em>,
+became <code>R100 library/... -> library/...</code>. A rename record with identical
+source and target is not a rename; verbatim quoted evidence, now wrong.</p>
+</li>
+</ol>
+<p>All three <strong>reverted</strong> rather than committed. They will be rewritten again on
+the next <code>--apply</code>, so this is a recurrence, not a repair.</p>
+<p><strong>The pattern worth naming:</strong> the files hit are the ones <em>describing the
+migration itself</em>, because those are exactly the files that legitimately
+contain <code>uploads/</code> paths as historical text. So the script's blast radius is
+biased toward its own documentation — and toward the beans a future agent
+would read to understand it.</p>
+<p><strong>NOT FIXED, and deliberately not.</strong> The obvious fix (skip <code>.beans/</code>, or skip
+lines containing an arrow, or require the path to resolve) is a change to
+somebody else's script, is neither a precision increase nor corpus-derived,
+and therefore needs the owner per AGENTS.md 2026-09-07. Put here for that
+decision rather than made.</p>
+<hr>
+<h2>Update 2026-09-06: the pipeline is being run CONCURRENTLY by three agents, which raises the guard's value</h2>
+<p>Measured on <code>origin</code> while coordinating <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>'s merge — <strong>three open PRs are draining
+<code>uploads/</code> at once</strong>, and their document sets nest:</p>
+<table>
+<thead>
+<tr>
+<th>PR</th>
+<th>doc dirs touched</th>
+<th>writes <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/issues/6955">#6955</a></td>
+<td><strong>20</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/issues/6962">#6962</a></td>
+<td><strong>12</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/issues/6964">#6964</a></td>
+<td><strong>15</strong></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>All 12 of <a href="https://github.com/litlfred/qou/issues/6962">#6962</a>'s dirs are in both others: <strong>12 ⊂ 15 ⊂ 20</strong>.</p>
+<p>The <em>content</em> is the same, not merely the scope. <code>git rev-parse &#x3C;branch>:library/&#x3C;doc></code>:</p>
+<pre><code>arxiv-0902.0350v1   : 6962 tree == 6955 tree ;  6964 +1 file (the PDF)
+arxiv-2601.07906v2  : 6962 tree == 6955 tree ;  6964 +1 file (the PDF)
+</code></pre>
+<p>So <a href="https://github.com/litlfred/qou/issues/6962">#6962</a> and <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> produce <strong>byte-identical trees</strong> for the shared documents, and
+<a href="https://github.com/litlfred/qou/issues/6964">#6964</a> is <a href="https://github.com/litlfred/qou/issues/6962">#6962</a>'s ingest plus the migrate step.</p>
+<h3>Why this belongs on this bean</h3>
+<p>The orphan defect above is a silent failure on the <strong>skip</strong> path. A skip is common
+precisely when <em>another agent has already ingested the document</em> — which is the
+normal state when three PRs run the pipeline concurrently. So the concurrency does
+not merely duplicate effort; it <strong>drives traffic through the exact path that
+produces invisible orphans</strong>. The guard (refuse to move a PDF into a dir with no
+<code>structure.json</code>) is what turns that into a loud skip.</p>
+<h3>The other cost, which is not this bean's to fix</h3>
+<p>All three regenerate <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>, so two of the three conflict on it, and a
+hand-resolved index conflict is how rows go missing. The index already carries
+that damage: <strong>642 dirs against 589 rows</strong>; subtracting the 23 duplicates whose
+row is correctly omitted leaves <strong>8 sectioned documents with no row</strong>, invisible to
+tier 1 of corpus-grep path 5 while their sections sit on disk.</p>
+<p>Coordination comments posted on <a href="https://github.com/litlfred/qou/issues/6962">#6962</a> and <a href="https://github.com/litlfred/qou/issues/6964">#6964</a> with the measurements and a stated
+recommendation (land the superset, let the others reduce to no-ops) marked as
+judgement. Neither PR was touched.</p>
+<h3>Standing hazard, not a one-off</h3>
+<p><code>uploads/</code> is a <strong>live incoming queue</strong>, not a one-time backlog (AGENTS.md corrects
+this explicitly). So "N agents ingest the same drop" recurs every time the owner
+drops PDFs, and nothing in the pipeline claims ownership of a drain. Worth a
+claim mechanism — a bean claimed before draining, or a marker file — but that is a
+process proposal, not written here.</p>
+<p>In-progress in Round 102 PR <a href="https://github.com/litlfred/qou/issues/8453">litlfred/qou#8453</a>.</p>
+<h2>2026-11-29 — closed by the Stability drain (landed)</h2>
+<p>Evidence (checked on main 84c93f9fc): The guard (this bean's remaining scope) landed in <a href="https://github.com/litlfred/qou/issues/6978">#6978</a>: scripts/migrate-uploads-to-library.py:174 has_structure() plus a refusal at :236. '--selftest' now prints 'selftest PASS' and the tree stayed clean. The orphan drain went to <a href="../qou-b9c3/">qou-b9c3</a>. The 2026-09-13 note on --apply rewriting historical text is a separate owner-policy question.
+Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fbit",
+  "dcterms:title": "Backfill KG nodes for Lean topic QOU.InformationTheory (42 modules)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-28T20:58:30Z",
+  "dcterms:modified": "2026-11-28T20:58:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qm2d/",
+    "dcterms:identifier": "qou-qm2d",
+    "dcterms:title": "Put the Lean library into the paper: a KG node for every library module"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fbit--backfill-kg-nodes-for-lean-topic-qouinformationthe.md"
+  },
+  "dcterms:description": "Library modules in topic `QOU.InformationTheory` with no block in the paper: 42 need a block, 20 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic QOU.InformationTheory`. Definition of done and conventions: parent epic qou-qm2d."
+}

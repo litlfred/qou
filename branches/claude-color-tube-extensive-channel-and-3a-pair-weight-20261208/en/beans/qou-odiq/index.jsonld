@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-odiq",
+  "dcterms:title": "Categorical: weight filtration + typed tau-assignment obligation (target B brick)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T12:56:47Z",
+  "dcterms:modified": "2026-07-19T12:56:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-odiq--categorical-weight-filtration-typed-tau-assignment.md"
+  },
+  "dcterms:description": ""
+}

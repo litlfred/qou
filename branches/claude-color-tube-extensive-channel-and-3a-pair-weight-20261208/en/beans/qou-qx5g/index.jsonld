@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qx5g",
+  "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks n–z",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:42:43Z",
+  "dcterms:modified": "2026-12-08T01:24:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qx5g--drain-quantum-observable-universes-result-complete.md"
+  },
+  "dcterms:description": "Thread \"Drain observable-universes proofs, second half\" (session https://claude.ai/code/session_01Qmmkt5EXS5BAmajtGrRbL4). Scope: the 46 quantum-observable-universes blocks with stem n–z in result-completeness findings on main dff81ab26. A sibling thread holds a–m. One child bean per block. Agreement verdicts are recorded only on Lean and narrative this thread did not write.\n\n2026-12-08: PR #13201 merged (9 drained). PR #13238 (head 58d849fba16) drains 34 more, handed to the merge steward. Open: reeb-u1-chart-swap, substrate-radial-coordinate, variational-equations (Lean self-assuming/empty; ~20 live references each; owner decision pending)."
+}

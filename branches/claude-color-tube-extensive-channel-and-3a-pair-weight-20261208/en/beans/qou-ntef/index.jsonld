@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ntef",
+  "dcterms:title": "A_ω step 3: exact Φ_b minus Borel sum — numeric A_ω residual",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T22:01:00Z",
+  "dcterms:modified": "2026-10-04T15:16:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ntef--a-%CF%89-step-3-exact-%CF%86-b-minus-borel-sum-numeric-a.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-4iy0` (work-plan reorganisation 2026-10-04). Evidence: [M] A_omega: exact Phi_b minus Borel sum residual, same day\nContent is untouched; only this work item is closed."
+}

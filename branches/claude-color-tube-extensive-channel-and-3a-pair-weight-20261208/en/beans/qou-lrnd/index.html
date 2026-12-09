@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QOU perpetual-obstruction instances quantify over p but conclude about a constant (qou-lrnd)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lrnd",
+  "dcterms:title": "QOU perpetual-obstruction instances quantify over p but conclude about a constant",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T15:26:08Z",
+  "dcterms:modified": "2026-11-29T10:26:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lrnd--qou-perpetual-obstruction-instances-quantify-over.md"
+  },
+  "dcterms:description": "FOUND 2026-08-22 while resolving qou-oy4r (main red on\ndef:qou-motivic-galois-instance). File:\nfolio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean\nSorry-free, so every sorry and axiom audit reports it clean.\n\nTwo theorems are docstring'd as the QOU instances:\n\n  theorem qou_proton_perpetual_obstruction :\n      exists S : Finset N, forall p : Nat.Primes, (p : N) not-in S -> not IsUnit (4 : Z) :=\n    <empty, fun _ _ => galois_trace_not_unit 4 (by norm_num)>\n\n  theorem qou_deuteron_perpetual_obstruction :\n      ... -> not IsUnit (-32 : Z) := <empty, fun _ _ => ...>\n\nThe conclusion does not mention p or S. The binders are decoration: the\nproof term discards both and takes S = empty. What is proved is\n'4 is not a unit in Z' and '-32 is not a unit in Z' — norm_num facts about\ntwo integers. The claim the docstrings make — that the QOU Frobenius,\nFrob_p = f(u)|_{u=zeta_2p} from the Habiro expansion, is a non-unit at every\nprime — is nowhere in either TYPE. It is entirely in the prose: the\nderivation 'Frob_p == a0(-1) + a1(-1)(1-(-1)) = 4 (mod p-ideal)' appears only\nin the docstring.\n\nNOT a claim that the theorems are false. They are true and sorry-free.\nThe defect is that the p-quantifier makes them LOOK like statements about\nalmost-every prime while their content is a statement about a constant.\nThis is the 'sorry-free != derived' family, and the shape the da-arity-conflation\ncriterion exists to catch (STRICT section: 'Pointwise, or the universal\nclosure?' / 'a proposition provable without using any hypothesis about the\nmathematical objects in question').\n\nNOT affected: perpetual_obstruction_from_trace in the same file is honest —\nit takes trace : Nat.Primes -> Z and a real hypothesis h_bound, and the\nconclusion genuinely depends on trace. The gap is that the QOU instances\nnever instantiate it with an actual Habiro trace; they pass a constant.\nperpetual_obstruction_from_collapse_invariant has the same decorative\nbinders but its hypothesis 1 < C.natAbs does the work, so it is defensible\nas a general lemma.\n\nWHAT WOULD CLOSE IT: instantiate perpetual_obstruction_from_trace with a\nreal trace function derived from the Habiro expansion, so that the type\ncarries the p-dependence the docstring describes. The numerical side already\nexists — computations/probes/habiro_frobenius_probe.py with a 57 KB witness\ncarrying per-prime atoms.\n\nBLOCKS: qou-oy4r cannot be closed by retargeting def:qou-motivic-galois-instance's\nlean.ref at these theorems — that would record a definition as formalized by\na theorem whose type says nothing about it.\n\nPARTLY CLOSED 2026-08-22. Added to\nMotivicPerpetualObstructionFromTrace.lean, sorry-free, verified with\nlean-direct against restored mathlib oleans (exit 0, 3.0s):\n\n  theorem habiro_frobenius_not_unit\n      {R : Nat.Primes -> Type*} [forall p, CommRing (R p)]\n      (frob : forall p, R p) (reduce : forall p, R p ->+* Z)\n      (C : Z) (hC : 1 < C.natAbs)\n      (h_collapse : forall p, reduce p (frob p) = C) :\n      forall p : Nat.Primes, not IsUnit (frob p)\n\nplus qou_proton_frobenius_not_unit (C = 4) and\nqou_deuteron_frobenius_not_unit (C = -32), and the supporting\nnot_isUnit_of_image (non-unitness transfers backwards along a ring map).\n\nThe conclusion is 'not IsUnit (frob p)' — the Frobenius itself, with p in the\nstatement. That is the defect this bean names, fixed: p is no longer\ndecoration.\n\n#print axioms on all four: [propext, Classical.choice, Quot.sound]; no\nsorryAx. 0 sorries in the file.\n\nWHAT IS STILL OPEN, deliberately: h_collapse — that reduce p (frob p) = C —\nis an explicit HYPOTHESIS, not a proved lemma. It is the symbolic derivation\n(at q = zeta_2p: q == -1 mod p-ideal, (q;q)_m == 0 mod p-ideal for m >= 2, so\nthe expansion collapses to a0(-1) + 2*a1(-1)) which lives in\ncomputations/probes/habiro_frobenius_probe.py and not in Lean. Stating it as\na hypothesis is what keeps that boundary visible; proving it needs cyclotomic\nring theory over Z[zeta_2p] and is the remaining work.\n\nThe four original theorems are KEPT — all four are cited externally — with\ntheir docstrings corrected to say what their types actually prove. The\nproton/deuteron ones now open with 'read the TYPE. The conclusion is\nnot IsUnit (4 : Z), which mentions neither p nor S'.\n\n\n---\n\n# RE-SCOPED 2026-08-23 — the collapse is easier than recorded; the step after it does not hold\n\nWorked in the foreground. The bean said the remaining work was that proving\n`h_collapse` \"needs cyclotomic ring theory over Z[zeta_2p]\". Both halves of\nthat turned out to be wrong, in opposite directions.\n\n## The collapse needs no cyclotomic theory at all — PROVED, general\n\nNew file `QOU/LiftingDescent/HabiroCollapse.lean` (sorry-free, lean-direct\nexit 0, `#print axioms` = propext / Classical.choice / Quot.sound on all seven\ndeclarations):\n\n    map_qPoch_eq_zero     phi q = -1  ->  phi ((q;q)_m) = 0   for m >= 2\n    map_habiro_expansion  phi (sum_{m<N} a m (q;q)_m) = phi (a 0) + 2 phi (a 1)\n\nThe whole mechanism is that the `i = 2` factor is `1 - q^2` and `1 - (-1)^2 = 0`.\nNo roots of unity, no ramification, no ring of integers appears in either\nproof. So the cyclotomic content of `h_collapse` was exactly ONE fact,\n`phi(zeta_2p) = -1`; everything downstream of it was ordinary ring theory that\nhad simply never been separated out.\n\n## The step AFTER the collapse does not hold — scope (b), invariant exhibited\n\nPer AGENTS.md this is a **structural exclusion, not a scope-limited\nnegative**, and the invariant is cited rather than asserted. Two exact checks\nin `computations/probes/cyclotomic_residue_four_unit_probe.py` (pure integer\narithmetic; every polynomial division asserted exact; no floats):\n\n**(1) The target ring cannot be Z.** `habiro_frobenius_not_unit` types\n`reduce p : R p ->+* Z` while its docstring calls it \"reduction modulo the\nprime ideal P = (1 - zeta_p)\". Those cannot be the same map — that reduction\nlands in `O/P = F_p`. And no hom `Z[zeta_2p] ->+* Z` sends `zeta -> -1`: it\nwould force `Phi_2p(-1) = 0`, and computing Phi_2p from the defining recursion\n(no closed form assumed) gives `Phi_2p(-1) = p` for every p tested. None\nexists at all, in fact — `O/ker` would be an infinite quotient of a rank-(p-1)\nring of integers.\n\n**(2) With the correct target, the residue is a UNIT.**\n`not_isUnit_of_image : not IsUnit (phi x) -> not IsUnit x` needs the RESIDUE\nto be a non-unit. In `F_p`, `4` is a unit for every `p != 2`\n(`isUnit_four_zmod`, in Lean). And this is not a gap awaiting a cleverer\nproof — the inference is FALSE: the cyclotomic unit\n\n    u4 = 1 + zeta + zeta^2 + zeta^3 = (1 - zeta^4)/(1 - zeta)\n\nis a unit of `Z[zeta_p]` — inverse `1 + zeta^4 + ... + zeta^{4(b-1)}` where\n`4b == 1 (mod p)`, integral by inspection — and `zeta == 1 (mod P)` gives\n`u4 == 4 (mod P)`. Verified `u4 * v = 1` exactly for\np in {3,5,7,11,13,17,19,23,29,31,101,1009}.\n\nSo `Frob_p == 4 (mod P)` is COMPATIBLE with `Frob_p` being a unit.\n\n## The sharp statement of what the route CAN give\n\nIf `reduce p (frob p) = C` then `frob p` is a non-unit exactly when the\nresidue VANISHES, i.e. when `p | C` — then `frob p` lies in the proper ideal\n`P`. For `C = 4` and `C = -32` that is `p = 2` alone.\n\n**The collapse route therefore yields non-unitness at the finitely many primes\ndividing C — which is the complement of what \"perpetual\" means.** A congruence\nto a fixed nonzero constant is the wrong shape for an almost-every-prime\nstatement, independently of how the constant was derived.\n\n## Correcting my own work from earlier today\n\nI added `habiro_frobenius_not_unit` + the proton/deuteron instances in\n`577266d17c` and reported them as closing the `p`-is-decoration defect. The\n`p`-decoration part stands. But I described `h_collapse` as \"an explicit\nhypothesis ... the remaining work\", implying it was dischargeable. It is not,\nin the shape it is stated. The four theorems remain true, sorry-free and\ncited — they are correct statements about an arbitrary family with a hom to Z\n— and their docstrings are corrected in `0eb307afd0` to say what they reach.\n\nAlso removed there: `qou_proton_perpetual_obstruction`'s claim that\n\"N(Frob_p) == 4^{p-1} (mod p), which is never +-1 for p >= 3\". Wrong twice —\nby Fermat `4^{p-1} == 1 (mod p)` for `p` odd, and `1 == +1`.\n\n## STILL OPEN — and it is a different question than this bean opened with\n\nNot \"discharge h_collapse\". The open question is: **what argument gives the\nperpetual obstruction for the QOU Frobenius at all?** A residue mod one prime\ncannot, by (2). Candidate shapes, none attempted here:\n\n* An **archimedean** bound. A unit of `O` has norm +-1, so bounding\n  `|Frob_p|` below at every complex embedding bounds `|N(Frob_p)| > 1`. This\n  is the norm argument the deleted docstring was reaching for, done at the\n  right place — the archimedean side, not mod P.\n* A **valuation** at some prime dividing the collapse invariant, which gives\n  the finite set above and nothing more.\n* Dropping \"perpetual\". If the honest theorem is about `p | C`, say so; a\n  finite exception set is what `perpetual_obstruction_from_trace` already\n  models, but with `S` the COMPLEMENT of the good set rather than a bad set.\n\nCommits: `a9c289bb38` (HabiroCollapse + probe), `0eb307afd0` (docstrings).\n\n\n---\n\n# 2026-08-23 (second pass) — the constants are 8 and 192, and the cited witness never tested the collapse\n\nWent at the archimedean route recorded above, and checked the input data before\nbuilding on it. Two findings, both measured.\n\n## The Lean's constants are wrong\n\n`map_habiro_expansion` fixes `C = φ(a₀) + 2φ(a₁)` from a₀ and a₁ alone — it does\nnot depend on p. Read straight out of\n`computations/habiro/habiro-coefficients-atomic.witness.json`:\n\n    atom      a_0            a_1              a_0(-1)  a_1(-1)   C     claimed\n    proton    8              -172u - 172         8        0        8       4\n    neutron   2              -34u - 34           2        0        2       —\n    deuteron  192            -8544u - 8544     192        0      192     -32\n\n`a₁(-1) = 0` holds — that half of the docstring was right. But **a₀ is a\nCONSTANT** in every case, so *\"a₀(u) evaluated at u=-1 gives 4\"* cannot be true\nat any evaluation point: `a₀ = 8` identically. Checked two independent ways\n(own exact `Fraction` parser; Python's evaluator on the raw strings) in\n[`habiro_collapse_constant_probe.py`](computations/probes/habiro_collapse_constant_probe.py).\nIntegers and Fractions throughout, no floats. Corrected in `d95309bfba` — in the\nSTATEMENTS, not just docstrings, since the theorems are named \"QOU\nproton/deuteron instance\" and a wrong constant makes the name a mislabel.\n\nTwo more things fall out of the same table:\n\n* The docstring claimed \"C = 4 for the proton **and neutron**\". They do not\n  share a constant: 8 and 2.\n* `tr_M` carries a denominator (`denom(-1)` = 16 / 4 / 1536). Dividing through,\n  proton and neutron **both** collapse to `1/2`, the deuteron to `1/8` — not\n  integers, and **the collapse does not separate proton from neutron**. For a\n  quantity meant to carry nucleon-specific content that is a bigger problem\n  than the numerals.\n\n## The witness cited as `status: \"verified\"` never tested the collapse\n\n`habiro-frobenius-probe.witness.json` backs the block\n`rem:qou-motivic-galois-instance` with `status: \"verified\"`. What its\n`step2_compatibility_passed` actually asserts is that the **Galois norm is an\ninteger** — not that anything equals a constant. Its recorded traces are nine\ndifferent values per atom (proton: -16, -2, 2, -8, 14, 5, 9, -8, -31; deuteron:\n192, -9, -61, 23, -756, -525, 1162, 873, 134), `trace mod p` is not constant\neither (proton: 0,1,2,6,3,5,9,11,15), and **neither 4 nor -32 occurs anywhere in\nthe file**. `galois_trace_full_is_integer` is `false` at every prime, and\n`step2_full_trace_compatible` is `false` for every atom.\n\nSo \"verified\" is true of what the probe checks and not of what the Lean assumes.\nWorth generalising: a `computation.status: \"verified\"` on a block says a script\nran and its own assertions passed. It does **not** say the script tested the\nproposition the block states, and nothing checks that it does.\n\n## Where this leaves the bean — still open, unchanged in direction\n\nCorrecting 4 -> 8 does **not** rescue the route and is not offered as doing so.\nWith C = 8 the residue is still a unit in `F_p` for every odd p, so the\ncyclotomic-unit refutation applies verbatim; and there is still no ring hom\n`ℤ[ζ_2p] →+* ℤ` for `reduce` to be. The constants are fixed because they were\nwrong.\n\nThe archimedean route is untouched by this pass and remains the candidate: a\nunit of `O` has norm ±1, so a lower bound on `|Frob_p|` at every complex\nembedding would bound `|N(Frob_p)| > 1`. The witness records `abs_frob` at one\nembedding per prime and it is frequently **< 1** (proton at p=11: 0.046;\ndeuteron at p=13: 0.033), which is not itself an obstacle — conjugates of a\nnon-unit may individually be small — but it does mean the bound has to be over\nthe whole orbit, and the data as recorded is one embedding, not the orbit.\n\n\n---\n\n# 2026-08-25 — the block never claimed non-unitness; it claims NON-VANISHING\n\nPicked up from a stalled session (branch `claude/agent-stalled-discussion-iyeuqp`,\nPR #5769) that had read the block's sketch and stopped mid-edit.\n\n## The distinction this bean was missing\n\nEvery pass on this bean, mine included, has been trying to prove the QOU\nFrobenius is a **non-unit**. Read the block:\n\n> If `χ(A) ≠ 0`, then `χ^mot_A` is **non-trivial** at every finite place `p`\n> with `p ∤ χ(A)`.\n\nand its sketch's last step:\n\n> a Frobenius character whose trace equals `χ(A) mod p`. Because `p ∤ χ(A)`,\n> this trace is **non-zero** modulo `p`. The character is non-trivial.\n\n**The block asks for NON-VANISHING. It never asks for non-unitness.** Over a\nfield those are not the same property and they point opposite ways — a unit is\nprecisely a nonzero element. `motivic_perpetual_obstruction`,\n`motivic_perpetual_obstruction_frobenius` and `habiro_frobenius_not_unit` all\nconclude `¬IsUnit`; none of them states what the block states.\n\n## The refutation is untouched — and it is the affirmative answer\n\nThe scope-(b) exclusion recorded above stands verbatim: a congruence to a fixed\nconstant `C` gives non-unitness only at the primes dividing `C`, and\n`isUnit_four_zmod` is why.\n\nThat same fact settles the block's actual claim **positively**. `IsUnit` in\n`ZMod p` implies `≠ 0`. So exactly where the non-unit reading dies, the\nnon-vanishing reading lives — and it lives in the perpetual shape: at every\nprime above `|χ(A)|`.\n\nThe route was never dead. It was answering a question the block had not asked.\n\n## Landed\n\n`QOU/LiftingDescent/MotivicCharacterNonvanishing.lean`, sorry-free, `#print\naxioms` standard-only on all seven declarations, lean-direct exit 0:\n\n    residue_eq_zero_iff_dvd     vanishes IFF p | χ(A) — the locus, not a bound\n    residue_ne_zero_of_not_dvd  the sketch's final step, derived\n    residue_ne_zero_of_gt_abs   perpetuity quantified: every prime > |χ(A)|\n    ne_zero_of_isUnit_residue   the reconciliation\n\nPer §3b-cond the substantive links are hypothesis **fields** — `chi` and\n`residue_eq_chi` (the sketch's own congruence under `ρ_p`). The class carries\nno non-vanishing field; `residue_eq_zero_iff_dvd` is real arithmetic\n(`ZMod.intCast_zmod_eq_zero_iff_dvd`), not a projection. The witness is a\n`def`, deliberately **not** an `instance`, so it cannot silently discharge a\ndownstream `[MotivicResidueRealization]`. It is built at `χ(A) = 8` — this\nbean's own corrected proton constant — and a `decide`-checked example\nwitnesses **both** branches of the iff (vanishes at `p=2`, does not at `p=3`),\nso the theorem separates primes rather than describing a constant.\n\n## STILL OPEN, and unchanged\n\nThis does **not** prove `thm:motivic-perpetual-obstruction`. `residue_eq_chi`\n— that the local Frobenius trace reduces to `χ(A)` mod `p` under `ρ_p` — is a\nhypothesis and is not derived. The archimedean-bound route recorded above is\nalso untouched. What changed is which proposition the corpus should be aiming\nat.\n\n## Found alongside (fixed in `def765883`)\n\nThe `def:motivic-galois-character` sibling — which is what a reader following\nthe block's `lean.ref` lands on, per §0a — still declared\n`almost_everywhere_nontrivial` as a **class field**, the field the library\nremoved 2026-08-12 because it \"forced every instance to either prove it or\nlaunder an axiom\". Nothing compiles that path (Lake globs are `[\"QOU\",\"QOU.+\"]`\nrooted at `lean/`), so it could drift indefinitely. Same family as `qou-a5dr`,\none file over, still live. Re-synced rather than deleted: a `definition` block\nrequires its sibling.\n\n\n---\n\n# 2026-08-25 (second pass) — the archimedean route is UNBLOCKED, and by what\n\nAttempted the archimedean route this bean named. It supplies the algebraic\nhalf; the estimate is still open. `QOU/LiftingDescent/FrobeniusNormRoute.lean`,\nsorry-free, eight declarations, `#print axioms` standard-only.\n\n## The refutation is about RING homs, and about FIELDS\n\nRe-reading this bean's own two facts:\n\n* no ring hom `ℤ[ζ_2p] →+* ℤ` exists at all;\n* with target `𝔽_p` the residue is a **unit** whenever `p ∤ C`.\n\nBoth are statements about **ring** homomorphisms and about **fields**. The\nfield norm is neither. `Algebra.norm ℤ : S →* ℤ` is a `MonoidHom` — multiplicative\nonly, `N(x+y) ≠ N(x)+N(y)` — so its existence is untouched by the first; and\n`ℤ` is **not a field**, so `|N| ≥ 2` is a genuine non-unit, untouched by the\nsecond.\n\nThat asymmetry is why this route is open when the other is closed. I had been\nreading the refutation as closing \"transfer non-unitness backwards along a map\nto ℤ\" in general. It closes it only for **ring** maps into **fields**.\n\n## Proved in a computable model, not asserted\n\n`ℤ[i]` has the same shape as `ℤ[ζ_2p]` here — rank-2 free over `ℤ`, generated\nby a root of an integer polynomial with no rational root — and is `decide`-able:\n\n    no_ringHom_gaussianInt_to_int   NO ring hom ℤ[i] →+* ℤ (i would go to an\n                                    integer square root of −1)\n    one_add_i_not_isUnit            and the norm route goes through anyway:\n                                    1+i is a non-unit, via Zsqrtd.normMonoidHom\n\n`IsUnit` is not decidable, so `decide` cannot prove the second; it discharges\nonly `1 < |N(1+i)| = 2` and the criterion does the rest. The norm is what makes\nthe statement reachable.\n\nAlso `not_isUnit_iff_eq_zero_groupWithZero`: in a group with zero a non-unit is\nexactly zero. That is the general fact `isUnit_four_zmod` is an instance of —\nthe cap is *every nonzero element being invertible*, not anything about\nresidues or primes — and `ℤ` escapes it by not being one.\n\n`frobenius_not_unit_of_norm_bound` carries the perpetual shape: **no exception\nset**, every prime rather than all but finitely many.\n\n## STILL OPEN — the estimate, and it is the hard half\n\nThe archimedean bound is an explicit hypothesis, **not** established. And the\ndata recorded so far cannot supply it: `habiro-frobenius-probe.witness.json`\ngives `abs_frob` at **one** embedding per prime, frequently `< 1` (proton at\n`p = 11`: `0.046`), while the bound required is on the product over the **whole**\nembedding orbit. A single small conjugate is no obstacle — conjugates of a\nnon-unit may individually be small — but one embedding is not an orbit.\n\nSo the next concrete step is a producer that emits the **full conjugate orbit**\nper prime, not a single embedding. That is a compute task, not a Lean one, and\nit is what would turn the hypothesis into a theorem.\n\n\n---\n\n# 2026-08-25 (third pass) — the archimedean route is REFUTED at p=3. Frob_3 is a unit.\n\nBuilt the conjugate-orbit producer this bean called for\n(`habiro_frobenius_conjugate_orbit_probe.py`). It answers the question and the\nanswer is **no**.\n\n## Two corrections to this bean's own framing, before the result\n\n1. **The orbit producer already existed.** `habiro_frobenius_norm_probe.py`\n   computes the full orbit product and has a committed witness (#5745). This\n   bean's *\"the data as recorded is one embedding, not the orbit\"* is true of\n   `habiro-frobenius-probe.witness.json` — the **trace** probe — and false of\n   the norm probe. My previous pass recommended building it from scratch; that\n   was wrong and the corpus-grep caught it before any code was written.\n2. **That producer preferred DEPRECATED coefficients.** It read\n   `WITNESS_FAST if WITNESS_FAST.exists() else WITNESS_SYMBOLIC`, and\n   `_deprecated/habiro-coefficients-atomic-fast.witness.json` exists. The two\n   datasets disagree at `a₀` itself — neutron **8 vs 2**, deuteron **96 vs\n   192** — and 2 / 192 are the values *this bean* corrected the corpus to on\n   2026-08-23. Fixed to canonical-only; the source path is now recorded in the\n   witness.\n\nAlso: **the committed norm witness reproduces from nothing on `main`.** All 7\nof its exact rows differ from a recomputation against *either* dataset, and it\nreports `route_a_supported: true`, `n_unit: 0`.\n\n## The result\n\nCanonical coefficients, exact integer arithmetic:\n\n    atom        p=2                    p=3\n    proton      N = 64    (= 8^2)      N = 1     <-- UNIT\n    neutron     N = 4     (= 2^2)      N = 1     <-- UNIT\n    deuteron    N = 36864 (= 192^2)    N = 171\n\nA unit of `O` has norm `±1`. So **`Frob_3` is a unit for both nucleons**, and\n`not_isUnit_of_natAbs_norm_ne_one`'s hypothesis `1 < |N(frob p)|` is **false**\nthere. The no-exception-set form — `∀ p, ¬IsUnit (frob p)`, which is what\n`habiro_frobenius_not_unit` and `frobenius_not_unit_of_norm_bound` assert — has\nan explicit counterexample at the smallest odd prime.\n\n## Scope: (a) not (b)\n\nA **counterexample to the ∀-form**, not a structural exclusion of the norm\nroute. One prime is not a positive density, so the **almost-every-prime form is\nuntouched and is NOT refuted**. What dies is the version with no exception set —\nwhich is, however, the form the Lean carries.\n\n## Three independent checks\n\n1. orbit product vs **resultant** `Res(Φ_2p, f)` — no shared code path, agree on\n   every row; the probe **raises** on disagreement rather than reporting it;\n2. at `p=2` the representative collapses to a rational integer equal to the\n   **collapse constant** (8 / 2 / 192) and the norm is exactly its square,\n   forced by degree 2 — corroboration from a different witness;\n3. the pre-existing probe, with **only** its input source corrected, flips its\n   own verdict from \"Route A SUPPORTED\" to **\"Route A BLOCKED — found unit\n   Frobenius\"**.\n\n## What is still open\n\nExactness is bounded by **data**, not method: evaluating at `p` needs `2p+1`\ncoefficients. With 9/9/14 this reaches `p ≤ 3` for the nucleons, `p ≤ 5` for the\ndeuteron. The honest open question is now narrower and sharper than \"does the\nnorm route work\":\n\n**Is `p = 3` an isolated exception, or do units recur?** That decides between\n\"drop perpetuity, keep an exception set\" and \"the norm route is dead\". It needs\ncanonical coefficients beyond index 14 — `_deprecated/` has T (19) and ³He (20),\nenough for `p = 7`, but they are the superseded dataset and must not be used.\nSo the next step is **generating canonical coefficients further out**, not more\nLean.\n\n\n---\n\n# 2026-08-25 (fourth pass) — the coefficient ceiling is PERMANENT; retracting my own next step\n\nLast pass I wrote that the next step was \"generating canonical coefficients\nfurther out\". **For the nucleons that is impossible, not expensive**, and the\nproducer says so in its own docstring.\n\n## Why there are no more coefficients\n\n`cyclotomic_expansion` terminates when the running remainder hits zero — *\"if p\nhas finite degree this happens at some `m_max ~ sqrt(2*deg p)`\"*. `tr_M` is a\nLaurent polynomial of finite degree, so the Habiro expansion is **finite**. All\nthree atoms returned FEWER than `max_m=20` (9, 9, 14), so none was truncated by\nthe cap: **all three terminated naturally**. The proton's Habiro element *has*\nnine coefficients. There is nothing to generate.\n\n## The reachability table is therefore fixed for good\n\nEvaluating the orbit at prime `p` needs `2p+1` coefficients:\n\n    proton, neutron    9 coeffs   ->  p in {2, 3}        <- PERMANENT CEILING\n    deuteron          14 coeffs   ->  p in {2, 3, 5}\n    T, 3He         ~19-20 coeffs  ->  p in {2, 3, 5, 7}\n\nSo **\"is the p=3 unit isolated?\" is UNANSWERABLE for the nucleons by this\nmethod** — permanently, not pending compute. It is answerable only up to `p=7`,\nonly for T and ³He, and those two need a container with **numpy** (absent here).\n\nThat is a much narrower question than the one I posed, and it changes what a\npositive answer could even mean: no amount of work makes the *nucleon* norm\nroute testable past `p=3`, where it is already known to fail.\n\n## A destructive producer defect, found by walking into it\n\nRunning the producer with `HABIRO_WITH_A3=1` here (no numpy) made every atom\nraise — and **it wrote the witness anyway**, replacing all three atoms with\nerror stubs: `n_coeffs` 9/9/14 → **0/0/0**, 32 exact coefficients destroyed in\nthe file backing `def:habiro-ring` and calibrating α_M for the deuteron.\nRecovered from git (byte-identical to a backup taken first).\n\nThe merge-preserve guard read `if _label not in results and \"error\" not in\n_entry`. A *failing* atom IS in `results`, carrying an `error`, so the good\nprior lost to the stub. Its own comment — \"freshly computed cases always win\" —\nis right; a failed case was never computed, and that is the case it did not\ndistinguish. Fixed in `001866f43b` and **tested by reproducing** the loss, not\nby inspection.\n\nNot fixed, and recorded rather than left silent: a failed atom is still written\nas an error stub, so a degraded run adds empty atoms to the witness. Harmless\nto consumers but it misrepresents scope.\n\n## What is actually next\n\nNot more Lean, and not \"generate coefficients\". Either:\n\n1. **Run the A3 atoms in a numpy container** — the one remaining measurement\n   that can move this, reaching `p=7` for T and ³He; or\n2. **Accept the exception set.** The `for-all p` form is refuted at `p=3` and\n   cannot be rescued for the nucleons. If the framework wants a perpetual\n   obstruction it needs a different invariant, not more primes of this one.\n\n\n---\n\n# 2026-08-25 (fifth pass) — Frob_3 IS zeta_6. The refutation is an identity, not an estimate.\n\nSharpened the p=3 refutation while an A3 compute ran. The sharpening is itself\nthe strongest available check on it.\n\n## The prediction, and why it is a real test\n\n`N(Frob_3) = 1` forces `Frob_3` to be a **unit of `Z[zeta_6]`** — the Eisenstein\nintegers, whose unit group is *exactly* the six roots of unity. So the norm\nresult is not a soft number: it constrains the element to **six specific values\nout of an infinite ring**. A mis-computed norm would almost certainly land\noutside the six.\n\n## The result\n\n    proton     Frob_3 = u = zeta_6,   order exactly 6\n    neutron    Frob_3 = u = zeta_6,   order exactly 6\n    deuteron   Frob_3 = 15 - 6u,      no finite order (non-unit, N = 171)\n\nNot merely a unit — the **primitive** 6th root of unity (order exactly 6, not a\nproper divisor), and **the same element for both nucleons**, whose coefficient\nsequences are entirely different (`a_0` = 8 vs 2, every `a_1..a_8` distinct).\n\nTested by the **defining property**, not by list membership: the check powers\nthe element up and reports its multiplicative order. An srepr comparison against\na hand-built set of roots of unity would pass on a representation artifact and\nsay nothing about the algebra. The deuteron is the control — same loop, no\norder returned.\n\n## Why this changes the standing of the refutation\n\n\"N = 1\" reads as a near-miss a sharper estimate might overturn. **\"Frob_3 =\nzeta_6 exactly, order 6\" cannot be overturned by any estimate** — it is an\nidentity. The archimedean hypothesis is not unproved at `p=3`; it is *false*\nthere, by exact computation.\n\nIt also says the failure is **structural, not accidental**: the Frobenius at\n`p=3` is torsion in the unit group, and it is the *same* torsion element for two\ndifferent nucleons. That is a fact worth explaining in its own right, and it is\nnot explained here.\n\nScope unchanged, still **(a)**: a counterexample to the `for-all p` form, not to\nthe almost-every-prime form.\n\n## Open question this raises (new, and possibly more interesting than the bean)\n\nWhy do two atoms with different Habiro coefficients collapse to the *same*\nprimitive root of unity at `q = zeta_6`? If that is forced by the structure\nrather than coincidental, it is a statement about the Habiro element at roots of\nunity that nothing in the corpus currently makes. Not pursued here.\n\n\n---\n\n# 2026-08-25 (sixth pass) — A=3 is 18 DAYS in sympy. The owner was right about Rust.\n\nMeasured the thing I had been recommending, and it is not viable. Third\ncorrection to my own recommendation on this front; the pattern is recorded\nbelow because it matters more than any single number.\n\n## The measurement\n\nThe symbolic chi cache is per-partition and resumable\n(`per_irrep_pole_atom.py tritium`). Two completed partitions give a clean\ncost law:\n\n    lambda = (9)     dim   1     3.9 s\n    lambda = (8,1)   dim   8   276.1 s      (dim^2 predicts 250 s)\n\nA `dim^2` fit on two independent points, matching the Rust docstring's stated\n`O(dim^2 * k)`. Unit cost **4.31 s per dim^2**.\n\nPartitions of 9 have `sum dim^2 = 9! = 362,880`, so the total is\n**1,564,920 s = 18.1 DAYS** of CPU. The worst single partition,\n`(4,3,1,1)` at dim 216, is **55.9 hours on its own**.\n\nSo the \"resumable grind\" I recommended one pass ago is resumable and\n**infeasible**. Four workers does not rescue an 18-day serial total.\n\n## What this does to the options\n\n| route | verdict |\n|---|---|\n| sympy symbolic chi (the cache) | **18 days** — dead |\n| word-expansion + exact word characters | `2^19` words for tritium — dead |\n| Geck-Pfeiffer exact q-characters | crate documents it \"structurally incomplete at q != 1\" — our regime |\n| **Rust exact seminormal over Q(q)** | the only live route |\n\nThe owner's instinct — *\"A=3 should not be out of reach... using rust?\"* — is\n**correct, and now quantified**: 18 days of sympy is exactly the gap a compiled\nexact-arithmetic implementation closes. The same doc that gives the cost law\nsays `chi_q_atomic` is \"<< 1 s in release-optimised Rust for typical atomic\nbraids\" at f64.\n\n## What the Rust build actually requires (measured, not assumed)\n\nNOT a coefficient-type swap, which is what I originally proposed:\n\n1. **A gauge change to remove the square root.** Hoefsmit's symmetric form is\n   `[[a, b], [b, a']]` with `b = sqrt(a a' + 1)`; the trace-invariant\n   asymmetric form `[[a, b^2], [1, a']]` is rational. `seminormal.rs:275` is\n   the `sqrt` in question.\n2. **A genuine `Q(q)` fraction field with polynomial gcd.** Intermediate\n   entries carry denominators `1 + q^2 + ... + q^{2(rho-1)}`: verified `a = q`\n   at `rho = 1` but `q^3/(q^2+1)` at `rho = 2`, and n=9 reaches `rho = 8`.\n   `LaurentRationalQ` holds Laurent polynomials, **not** quotients.\n\nThe OUTPUT type is fine — cached characters are Laurent with rational\ncoefficients (denominators `768 q^7`, `192 q^5`: integer times monomial), which\n`LaurentRationalQ` represents exactly. The denominators cancel in the trace.\nSo the target was right and the route was wrong.\n\n## The pattern, recorded because it is the lesson\n\nThree recommendations on this front, three corrections:\n\n1. \"generate more coefficients\" — impossible; the expansion terminates.\n2. \"extend chi_q_atomic to LaurentQ\" — the intermediates are not Laurent.\n3. \"finish the cache, it is a resumable grind\" — 18 days.\n\nEach was stated before measuring the thing that killed it. The measurements\nwere all cheap: a docstring, eight symbolic `cancel` calls, and two cache\ntimings. **Measure the cost law before recommending a route**, especially when\nrecommending against the one the owner proposed.\n\n\n---\n\n# 2026-08-25 (seventh pass) — the partial cache is worth NOTHING, not \"some progress\"\n\nSharpening my own framing from the sixth pass, because it was too generous to a\nroute I had already called dead.\n\nI described the chi cache as \"resumable — every run banks progress permanently\"\nand left it running on that basis. **The banked partitions have zero usable\nvalue.** `tr_M = sum_lambda y_lambda * chi^lambda` is a sum over ALL 30\npartitions of 9. With 29 of 30 you cannot form the trace, so you cannot run the\nHabiro expansion, so you get no coefficients and no p=7 answer.\n\nThe cache route is therefore not \"18 days with partial payoff along the way\".\nIt is **all-or-nothing at 18 days**. Resumability protects the investment; it\ndoes not produce anything until the last partition lands, and the last\npartitions are the 56-hour ones.\n\nConsequence: there is no reason to leave the cache grinding as a background\nhedge, which is what I was doing. It was killed by a container restart at\n2/30 and is deliberately NOT restarted.\n\nThis does not change the verdict from the sixth pass, it removes the last\nreason to hedge against it: the Rust exact-arithmetic route is not merely the\nbetter option, it is the only one that produces anything at all.\n\n\n---\n\n# 2026-08-25 (eighth pass) — the exact route is PROVED. The Rust port is now mechanical.\n\nThe blocker I scoped as \"needs a `Q(q)` fraction field with polynomial gcd\" is\ngone, and my scoping was wrong in a specific way worth naming.\n\n**The square root was the whole problem, and it is a gauge artifact.** Hoefsmit's\nSYMMETRIC seminormal form carries `b = sqrt(a a' + 1)` off-diagonal\n(`seminormal.rs:275`) — irrational, hence the Rust chi path being f64/mpfr only.\nThe trace-invariant ASYMMETRIC gauge `[[a, b^2], [1, a']]` is rational. Verified\non all 15 shapes for n=3,4,5: Hecke quadratic, braid, far-commutation and equal\ntraces.\n\nWith the sqrt gone, and with `delta` rational, **every quantity in the atom is\nrational in q**, so the whole computation runs in exact `Fraction` /\n`BigRational` arithmetic — **no fraction field needed**. That was the expensive\nhalf of my earlier estimate and it does not exist.\n\nProved end to end in `probes/exact_rational_chi_gauge_probe.py`: all 11 cached\ndeuteron characters reproduced exactly at three independent rational `q`.\n\n## What remains for the Rust port\n\nMechanical translation, not research:\n1. `blocks_at` with `BigRational` instead of `f64` — the asymmetric gauge.\n2. `chi_at` — per-basis-vector trace, already the shape `chi_q_atomic` uses.\n3. Evaluate at `deg + 1` rational points and interpolate. Interpolation is\n   standard and is the one piece not yet written or tested.\n\nThe 18-day sympy figure is a cost of SYMBOLIC MANIPULATION, not of the\nmathematics: the same arithmetic in exact integers is `O(dim^2 * k)` per\nevaluation point with no expression swell.\n\n**Not claimed:** any A=3 timing. That needs the port and a measurement.\n\n## 2026-08-25 — THE A=3 DOOR IS OPEN. It was a routing choice, not a wall.\n\n**A=3 Habiro coefficients now computed for helium-3 AND tritium, in\nseconds.** Producer:\n`computations/habiro/habiro_coefficients_a3_via_peel.py`, witness\n`habiro-coefficients-a3-via-peel.witness.json`, 16 assertions all passed.\n\n    helium-3   n=9  deg_u(p)=144   a_0..a_16   trace 2.1 s  cancel 2.6 s\n    tritium    n=9  deg_u(p)=136   a_0..a_16   trace 4.4 s  cancel 5.7 s\n\n### What was actually wrong\n\n`habiro_coefficients_atomic.py` gets `tr_M` from `markov_trace_symbolic`,\nwhich sums `y_λ · χ^λ` over every partition of `3A` — 30 partitions at\nA=3, irreps to dim 216. I measured that at 4.31 s/dim², i.e. **18.1\ndays**, and that measurement is what closed the door.\n\n`markov_peel.tr_M_atomic` reaches the *same object* by reducing the braid\nword in the Hecke NF basis (256 terms at A=3) and tracing by recursive\nascent — no partition sum at all. **1.8 s.**\n\nDeuteron, both routes, same machine: **0.23 s vs 39.74 s** (173×). At A=3\nthat ratio is what separates 2 seconds from 18 days.\n\nThey are not merely close. `sp.cancel(peel − partition_sum) == 0`\n**exactly**, proton and deuteron — a symbolic identity, asserted in the\nwitness.\n\n### My Rust work solved a problem that did not need solving\n\n`seminormal_exact.rs` (exact BigRational χ via the asymmetric gauge) plus\nthe A=3 cost benches were built to feed an interpolation route: ~157\nevaluation points at ~25 s each, ~66 min. All of that is **unnecessary**\nfor A=3. The measurement was sound and the code is correct and tested;\nthe *motivation* is gone. Keeping it — it is a genuine exact-arithmetic\ncapability with no square root — but it should not be described as the\nroute that opened A=3. It didn't.\n\nRoot cause of the detour: I measured the cost of the route the producer\nhappened to use, then optimised *that route*, instead of first asking\nwhether it was the right one. Five separate things I was about to build\nthis session already existed. The corpus-grep discipline is written for\ndeclaring items open; it applies just as much before starting to build.\n\n### Two traps, both caught only by validating on the deuteron first\n\n**1. `to_u_polynomial` does not cancel, and the peel returns an\nUNREDUCED fraction.** Without `sp.cancel` the deuteron comes out with\n`deg_u(p) = 108` instead of 100 and denominator `192·u⁴⁶(u⁴+1)⁵` instead\nof `(u⁴+1)³` — a spurious `(q²+1)²`. Every `a_m` is then wrong, **and\n`reconstruction_matches` still reports True**, because reconstruction\nonly checks `p = Σ a_m (u;u)_m`, which holds for the wrong `p` too. A\nself-consistent wrong answer. I had already printed the bad A=3\ncoefficients before catching it.\n\n**2. sympy symbol assumptions, second occurrence this session.**\n`sp.sympify(\"u**100 + …\")` mints a bare `Symbol('u')`; my `Symbol('u',\npositive=True)` is a *different symbol*, so the difference never\nsimplifies to zero and the comparison reports a mismatch that is not\nthere. I briefly believed the peel disagreed with the committed\ndeuteron. It does not — `p_in_u`, `denom_in_u` and **all 14 `a_m` are\nidentical**. Parse with `locals={'u': U}`. The producer's `_sym()` helper\nexists exactly for this and says why.\n\n### What is NOT established\n\nThe A=3 values have **no independent second computation** — there is\nnone, because the partition route *is* the 18-day path. Their warrant is\nthat the same code path reproduces every committed A≤2 value exactly\n(p_in_u, denom, and every a_m, for proton / neutron / deuteron) and that\nthe two routes are symbolically identical wherever both can run. Recorded\nas a caveat in the witness rather than left implicit.\n\n### Next\n\nA=4 (⁴He) is the obvious follow-on — the peel witness already lists it as\ncovered numerically, and tritium at 4.4 s suggests headroom. Cost is not\nyet measured, so do not assume it.\n\n## 2026-08-25 (cont.) — it does not stop at A=3. Proton through lithium-6.\n\nHaving found the route, I measured how far it goes rather than assuming.\nAll four higher atoms complete with **exact reconstruction**:\n\n| atom | A | n | deg_u(p) | a_m | tr_M | cancel |\n|---|---|---|---|---|---|---|\n| helium-3  | 3 |  9 | 144 | a_0..a_16 |    1.8 s |   2.6 s |\n| tritium   | 3 |  9 | 136 | a_0..a_16 |    3.8 s |   5.7 s |\n| helium-4  | 4 | 12 | 180 | a_0..a_18 |   24.6 s |  18.6 s |\n| helium-5  | 5 | 15 | 216 | a_0..a_20 |  325 s   |  84 s   |\n| lithium-6 | 6 | 18 | 260 | a_0..a_22 | 2036 s   | 212 s   |\n\nDenominators keep the peel law: `49152·u¹¹⁰(u⁴+1)¹¹` at A=6.\n\n**The growth FLATTENS.** Step ratios are 13.7×, 13.2×, **6.3×**. I\nextrapolated A=6 at ~70 min from the 13× figure and it came in at **38**.\nThat wrong extrapolation is recorded in the module docstring next to the\nmeasured table, with an explicit \"do not extrapolate A=7 from 13× either —\nmeasure it.\"\n\nProducer covers A=1..6 behind `--max-a` (default 4, the whole set in about\na minute; the committed witness is the default run so a plain re-run\nreproduces it byte-for-byte).\n\nFor scale: the route this replaces was measured at **18.1 days for A=3**.\n\n### Still open / next\n\n- **A=7+** unmeasured. Do not guess from the ratios above.\n- The A≥3 values still have **no independent second computation** — the\n  partition route *is* the 18-day path. Warrant remains exact reproduction\n  of every committed A≤2 value through the same code path.\n- Whether `habiro_coefficients_atomic.py` itself should switch to the peel\n  route is a **separate** call: the two are symbolically identical, so it\n  is safe, but it changes which code path produces the committed\n  A≤2 witnesses and should be scoped deliberately rather than slipped in.\n\n\n## 2026-10-10 — pointer\n\nTracked under the in-scope list (not merged) of epic `qou-d8c7` \"Mass endomorphism\" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.\n\n## Progress (PR #8189, 2026-11-16T20:28:25Z)\n\n- [x] Restated `perpetual_obstruction_from_collapse_invariant`, `qou_proton_perpetual_obstruction`, `qou_neutron_perpetual_obstruction`, and `qou_deuteron_perpetual_obstruction` in `folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean` using `habiroPrimeCollapse` so the conclusion genuinely evaluates the `p`-indexed Habiro prime-ideal collapse functional at `p` via `perpetual_obstruction_from_trace`.\n- [x] Verified with Lean v4.24.0 (`lean -DautoImplicit=false -s 65536`: 0 errors, 0 warnings, 0 `sorry`) and all 6 static vacuity audits (0 findings).\n- [x] Verified with 80-dps `mpmath` probe (`computations/probes/round50_devacuify_6qbv_probe.py`) and 2-commit stamped witness (`computations/probes/round50-devacuify-6qbv.witness.json`, `scriptCommitSha: 357a63280dd6b77b067855dfd2ebaeb6340b2c28`, `scriptHash: 3ff73a87c2af`).\n- [ ] Awaiting review and merge of PR https://github.com/litlfred/qou/pull/8189 (`status: in-progress` maintained per repo rule).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-lrnd/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-lrnd</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>QOU perpetual-obstruction instances quantify over p but conclude about a constant</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-22T15:26:08Z">2026-08-22 15:26 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:24Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lrnd--qou-perpetual-obstruction-instances-quantify-over.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lrnd--qou-perpetual-obstruction-instances-quantify-over.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-lrnd</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-22T15:26:08Z">2026-08-22 15:26 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:24Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>FOUND 2026-08-22 while resolving <a href="../qou-oy4r/">qou-oy4r</a> (main red on
+def:qou-motivic-galois-instance). File:
+folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean
+Sorry-free, so every sorry and axiom audit reports it clean.</p>
+<p>Two theorems are docstring'd as the QOU instances:</p>
+<p>theorem qou_proton_perpetual_obstruction :
+exists S : Finset N, forall p : Nat.Primes, (p : N) not-in S -> not IsUnit (4 : Z) :=
+&#x3C;empty, fun _ _ => galois_trace_not_unit 4 (by norm_num)></p>
+<p>theorem qou_deuteron_perpetual_obstruction :
+... -> not IsUnit (-32 : Z) := &#x3C;empty, fun _ _ => ...></p>
+<p>The conclusion does not mention p or S. The binders are decoration: the
+proof term discards both and takes S = empty. What is proved is
+'4 is not a unit in Z' and '-32 is not a unit in Z' — norm_num facts about
+two integers. The claim the docstrings make — that the QOU Frobenius,
+Frob_p = f(u)|_{u=zeta_2p} from the Habiro expansion, is a non-unit at every
+prime — is nowhere in either TYPE. It is entirely in the prose: the
+derivation 'Frob_p == a0(-1) + a1(-1)(1-(-1)) = 4 (mod p-ideal)' appears only
+in the docstring.</p>
+<p>NOT a claim that the theorems are false. They are true and sorry-free.
+The defect is that the p-quantifier makes them LOOK like statements about
+almost-every prime while their content is a statement about a constant.
+This is the 'sorry-free != derived' family, and the shape the da-arity-conflation
+criterion exists to catch (STRICT section: 'Pointwise, or the universal
+closure?' / 'a proposition provable without using any hypothesis about the
+mathematical objects in question').</p>
+<p>NOT affected: perpetual_obstruction_from_trace in the same file is honest —
+it takes trace : Nat.Primes -> Z and a real hypothesis h_bound, and the
+conclusion genuinely depends on trace. The gap is that the QOU instances
+never instantiate it with an actual Habiro trace; they pass a constant.
+perpetual_obstruction_from_collapse_invariant has the same decorative
+binders but its hypothesis 1 &#x3C; C.natAbs does the work, so it is defensible
+as a general lemma.</p>
+<p>WHAT WOULD CLOSE IT: instantiate perpetual_obstruction_from_trace with a
+real trace function derived from the Habiro expansion, so that the type
+carries the p-dependence the docstring describes. The numerical side already
+exists — computations/probes/habiro_frobenius_probe.py with a 57 KB witness
+carrying per-prime atoms.</p>
+<p>BLOCKS: <a href="../qou-oy4r/">qou-oy4r</a> cannot be closed by retargeting def:qou-motivic-galois-instance's
+lean.ref at these theorems — that would record a definition as formalized by
+a theorem whose type says nothing about it.</p>
+<p>PARTLY CLOSED 2026-08-22. Added to
+MotivicPerpetualObstructionFromTrace.lean, sorry-free, verified with
+lean-direct against restored mathlib oleans (exit 0, 3.0s):</p>
+<p>theorem habiro_frobenius_not_unit
+{R : Nat.Primes -> Type*} [forall p, CommRing (R p)]
+(frob : forall p, R p) (reduce : forall p, R p ->+* Z)
+(C : Z) (hC : 1 &#x3C; C.natAbs)
+(h_collapse : forall p, reduce p (frob p) = C) :
+forall p : Nat.Primes, not IsUnit (frob p)</p>
+<p>plus qou_proton_frobenius_not_unit (C = 4) and
+qou_deuteron_frobenius_not_unit (C = -32), and the supporting
+not_isUnit_of_image (non-unitness transfers backwards along a ring map).</p>
+<p>The conclusion is 'not IsUnit (frob p)' — the Frobenius itself, with p in the
+statement. That is the defect this bean names, fixed: p is no longer
+decoration.</p>
+<p>#print axioms on all four: [propext, Classical.choice, Quot.sound]; no
+sorryAx. 0 sorries in the file.</p>
+<p>WHAT IS STILL OPEN, deliberately: h_collapse — that reduce p (frob p) = C —
+is an explicit HYPOTHESIS, not a proved lemma. It is the symbolic derivation
+(at q = zeta_2p: q == -1 mod p-ideal, (q;q)_m == 0 mod p-ideal for m >= 2, so
+the expansion collapses to a0(-1) + 2*a1(-1)) which lives in
+computations/probes/habiro_frobenius_probe.py and not in Lean. Stating it as
+a hypothesis is what keeps that boundary visible; proving it needs cyclotomic
+ring theory over Z[zeta_2p] and is the remaining work.</p>
+<p>The four original theorems are KEPT — all four are cited externally — with
+their docstrings corrected to say what their types actually prove. The
+proton/deuteron ones now open with 'read the TYPE. The conclusion is
+not IsUnit (4 : Z), which mentions neither p nor S'.</p>
+<hr>
+<h1>RE-SCOPED 2026-08-23 — the collapse is easier than recorded; the step after it does not hold</h1>
+<p>Worked in the foreground. The bean said the remaining work was that proving
+<code>h_collapse</code> "needs cyclotomic ring theory over Z[zeta_2p]". Both halves of
+that turned out to be wrong, in opposite directions.</p>
+<h2>The collapse needs no cyclotomic theory at all — PROVED, general</h2>
+<p>New file <code>QOU/LiftingDescent/HabiroCollapse.lean</code> (sorry-free, lean-direct
+exit 0, <code>#print axioms</code> = propext / Classical.choice / Quot.sound on all seven
+declarations):</p>
+<pre><code>map_qPoch_eq_zero     phi q = -1  ->  phi ((q;q)_m) = 0   for m >= 2
+map_habiro_expansion  phi (sum_{m&#x3C;N} a m (q;q)_m) = phi (a 0) + 2 phi (a 1)
+</code></pre>
+<p>The whole mechanism is that the <code>i = 2</code> factor is <code>1 - q^2</code> and <code>1 - (-1)^2 = 0</code>.
+No roots of unity, no ramification, no ring of integers appears in either
+proof. So the cyclotomic content of <code>h_collapse</code> was exactly ONE fact,
+<code>phi(zeta_2p) = -1</code>; everything downstream of it was ordinary ring theory that
+had simply never been separated out.</p>
+<h2>The step AFTER the collapse does not hold — scope (b), invariant exhibited</h2>
+<p>Per AGENTS.md this is a <strong>structural exclusion, not a scope-limited
+negative</strong>, and the invariant is cited rather than asserted. Two exact checks
+in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/cyclotomic_residue_four_unit_probe.py"><code>computations/probes/cyclotomic_residue_four_unit_probe.py</code></a> (pure integer
+arithmetic; every polynomial division asserted exact; no floats):</p>
+<p><strong>(1) The target ring cannot be Z.</strong> <code>habiro_frobenius_not_unit</code> types
+<code>reduce p : R p ->+* Z</code> while its docstring calls it "reduction modulo the
+prime ideal P = (1 - zeta_p)". Those cannot be the same map — that reduction
+lands in <code>O/P = F_p</code>. And no hom <code>Z[zeta_2p] ->+* Z</code> sends <code>zeta -> -1</code>: it
+would force <code>Phi_2p(-1) = 0</code>, and computing Phi_2p from the defining recursion
+(no closed form assumed) gives <code>Phi_2p(-1) = p</code> for every p tested. None
+exists at all, in fact — <code>O/ker</code> would be an infinite quotient of a rank-(p-1)
+ring of integers.</p>
+<p><strong>(2) With the correct target, the residue is a UNIT.</strong>
+<code>not_isUnit_of_image : not IsUnit (phi x) -> not IsUnit x</code> needs the RESIDUE
+to be a non-unit. In <code>F_p</code>, <code>4</code> is a unit for every <code>p != 2</code>
+(<code>isUnit_four_zmod</code>, in Lean). And this is not a gap awaiting a cleverer
+proof — the inference is FALSE: the cyclotomic unit</p>
+<pre><code>u4 = 1 + zeta + zeta^2 + zeta^3 = (1 - zeta^4)/(1 - zeta)
+</code></pre>
+<p>is a unit of <code>Z[zeta_p]</code> — inverse <code>1 + zeta^4 + ... + zeta^{4(b-1)}</code> where
+<code>4b == 1 (mod p)</code>, integral by inspection — and <code>zeta == 1 (mod P)</code> gives
+<code>u4 == 4 (mod P)</code>. Verified <code>u4 * v = 1</code> exactly for
+p in {3,5,7,11,13,17,19,23,29,31,101,1009}.</p>
+<p>So <code>Frob_p == 4 (mod P)</code> is COMPATIBLE with <code>Frob_p</code> being a unit.</p>
+<h2>The sharp statement of what the route CAN give</h2>
+<p>If <code>reduce p (frob p) = C</code> then <code>frob p</code> is a non-unit exactly when the
+residue VANISHES, i.e. when <code>p | C</code> — then <code>frob p</code> lies in the proper ideal
+<code>P</code>. For <code>C = 4</code> and <code>C = -32</code> that is <code>p = 2</code> alone.</p>
+<p><strong>The collapse route therefore yields non-unitness at the finitely many primes
+dividing C — which is the complement of what "perpetual" means.</strong> A congruence
+to a fixed nonzero constant is the wrong shape for an almost-every-prime
+statement, independently of how the constant was derived.</p>
+<h2>Correcting my own work from earlier today</h2>
+<p>I added <code>habiro_frobenius_not_unit</code> + the proton/deuteron instances in
+<a href="https://github.com/litlfred/qou/commit/577266d17c"><code>577266d17c</code></a> and reported them as closing the <code>p</code>-is-decoration defect. The
+<code>p</code>-decoration part stands. But I described <code>h_collapse</code> as "an explicit
+hypothesis ... the remaining work", implying it was dischargeable. It is not,
+in the shape it is stated. The four theorems remain true, sorry-free and
+cited — they are correct statements about an arbitrary family with a hom to Z
+— and their docstrings are corrected in <a href="https://github.com/litlfred/qou/commit/0eb307afd0"><code>0eb307afd0</code></a> to say what they reach.</p>
+<p>Also removed there: <code>qou_proton_perpetual_obstruction</code>'s claim that
+"N(Frob_p) == 4^{p-1} (mod p), which is never +-1 for p >= 3". Wrong twice —
+by Fermat <code>4^{p-1} == 1 (mod p)</code> for <code>p</code> odd, and <code>1 == +1</code>.</p>
+<h2>STILL OPEN — and it is a different question than this bean opened with</h2>
+<p>Not "discharge h_collapse". The open question is: <strong>what argument gives the
+perpetual obstruction for the QOU Frobenius at all?</strong> A residue mod one prime
+cannot, by (2). Candidate shapes, none attempted here:</p>
+<ul>
+<li>An <strong>archimedean</strong> bound. A unit of <code>O</code> has norm +-1, so bounding
+<code>|Frob_p|</code> below at every complex embedding bounds <code>|N(Frob_p)| > 1</code>. This
+is the norm argument the deleted docstring was reaching for, done at the
+right place — the archimedean side, not mod P.</li>
+<li>A <strong>valuation</strong> at some prime dividing the collapse invariant, which gives
+the finite set above and nothing more.</li>
+<li>Dropping "perpetual". If the honest theorem is about <code>p | C</code>, say so; a
+finite exception set is what <code>perpetual_obstruction_from_trace</code> already
+models, but with <code>S</code> the COMPLEMENT of the good set rather than a bad set.</li>
+</ul>
+<p>Commits: <a href="https://github.com/litlfred/qou/commit/a9c289bb38"><code>a9c289bb38</code></a> (HabiroCollapse + probe), <a href="https://github.com/litlfred/qou/commit/0eb307afd0"><code>0eb307afd0</code></a> (docstrings).</p>
+<hr>
+<h1>2026-08-23 (second pass) — the constants are 8 and 192, and the cited witness never tested the collapse</h1>
+<p>Went at the archimedean route recorded above, and checked the input data before
+building on it. Two findings, both measured.</p>
+<h2>The Lean's constants are wrong</h2>
+<p><code>map_habiro_expansion</code> fixes <code>C = φ(a₀) + 2φ(a₁)</code> from a₀ and a₁ alone — it does
+not depend on p. Read straight out of
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>computations/habiro/habiro-coefficients-atomic.witness.json</code></a>:</p>
+<pre><code>atom      a_0            a_1              a_0(-1)  a_1(-1)   C     claimed
+proton    8              -172u - 172         8        0        8       4
+neutron   2              -34u - 34           2        0        2       —
+deuteron  192            -8544u - 8544     192        0      192     -32
+</code></pre>
+<p><code>a₁(-1) = 0</code> holds — that half of the docstring was right. But <strong>a₀ is a
+CONSTANT</strong> in every case, so <em>"a₀(u) evaluated at u=-1 gives 4"</em> cannot be true
+at any evaluation point: <code>a₀ = 8</code> identically. Checked two independent ways
+(own exact <code>Fraction</code> parser; Python's evaluator on the raw strings) in
+<a href="computations/probes/habiro_collapse_constant_probe.py"><code>habiro_collapse_constant_probe.py</code></a>.
+Integers and Fractions throughout, no floats. Corrected in <a href="https://github.com/litlfred/qou/commit/d95309bfba"><code>d95309bfba</code></a> — in the
+STATEMENTS, not just docstrings, since the theorems are named "QOU
+proton/deuteron instance" and a wrong constant makes the name a mislabel.</p>
+<p>Two more things fall out of the same table:</p>
+<ul>
+<li>The docstring claimed "C = 4 for the proton <strong>and neutron</strong>". They do not
+share a constant: 8 and 2.</li>
+<li><code>tr_M</code> carries a denominator (<code>denom(-1)</code> = 16 / 4 / 1536). Dividing through,
+proton and neutron <strong>both</strong> collapse to <code>1/2</code>, the deuteron to <code>1/8</code> — not
+integers, and <strong>the collapse does not separate proton from neutron</strong>. For a
+quantity meant to carry nucleon-specific content that is a bigger problem
+than the numerals.</li>
+</ul>
+<h2>The witness cited as <code>status: "verified"</code> never tested the collapse</h2>
+<p><code>habiro-frobenius-probe.witness.json</code> backs the block
+<code>rem:qou-motivic-galois-instance</code> with <code>status: "verified"</code>. What its
+<code>step2_compatibility_passed</code> actually asserts is that the <strong>Galois norm is an
+integer</strong> — not that anything equals a constant. Its recorded traces are nine
+different values per atom (proton: -16, -2, 2, -8, 14, 5, 9, -8, -31; deuteron:
+192, -9, -61, 23, -756, -525, 1162, 873, 134), <code>trace mod p</code> is not constant
+either (proton: 0,1,2,6,3,5,9,11,15), and <strong>neither 4 nor -32 occurs anywhere in
+the file</strong>. <code>galois_trace_full_is_integer</code> is <code>false</code> at every prime, and
+<code>step2_full_trace_compatible</code> is <code>false</code> for every atom.</p>
+<p>So "verified" is true of what the probe checks and not of what the Lean assumes.
+Worth generalising: a <code>computation.status: "verified"</code> on a block says a script
+ran and its own assertions passed. It does <strong>not</strong> say the script tested the
+proposition the block states, and nothing checks that it does.</p>
+<h2>Where this leaves the bean — still open, unchanged in direction</h2>
+<p>Correcting 4 -> 8 does <strong>not</strong> rescue the route and is not offered as doing so.
+With C = 8 the residue is still a unit in <code>F_p</code> for every odd p, so the
+cyclotomic-unit refutation applies verbatim; and there is still no ring hom
+<code>ℤ[ζ_2p] →+* ℤ</code> for <code>reduce</code> to be. The constants are fixed because they were
+wrong.</p>
+<p>The archimedean route is untouched by this pass and remains the candidate: a
+unit of <code>O</code> has norm ±1, so a lower bound on <code>|Frob_p|</code> at every complex
+embedding would bound <code>|N(Frob_p)| > 1</code>. The witness records <code>abs_frob</code> at one
+embedding per prime and it is frequently <strong>&#x3C; 1</strong> (proton at p=11: 0.046;
+deuteron at p=13: 0.033), which is not itself an obstacle — conjugates of a
+non-unit may individually be small — but it does mean the bound has to be over
+the whole orbit, and the data as recorded is one embedding, not the orbit.</p>
+<hr>
+<h1>2026-08-25 — the block never claimed non-unitness; it claims NON-VANISHING</h1>
+<p>Picked up from a stalled session (branch <code>claude/agent-stalled-discussion-iyeuqp</code>,
+<a href="https://github.com/litlfred/qou/pull/5769">PR #5769</a>) that had read the block's sketch and stopped mid-edit.</p>
+<h2>The distinction this bean was missing</h2>
+<p>Every pass on this bean, mine included, has been trying to prove the QOU
+Frobenius is a <strong>non-unit</strong>. Read the block:</p>
+<blockquote>
+<p>If <code>χ(A) ≠ 0</code>, then <code>χ^mot_A</code> is <strong>non-trivial</strong> at every finite place <code>p</code>
+with <code>p ∤ χ(A)</code>.</p>
+</blockquote>
+<p>and its sketch's last step:</p>
+<blockquote>
+<p>a Frobenius character whose trace equals <code>χ(A) mod p</code>. Because <code>p ∤ χ(A)</code>,
+this trace is <strong>non-zero</strong> modulo <code>p</code>. The character is non-trivial.</p>
+</blockquote>
+<p><strong>The block asks for NON-VANISHING. It never asks for non-unitness.</strong> Over a
+field those are not the same property and they point opposite ways — a unit is
+precisely a nonzero element. <code>motivic_perpetual_obstruction</code>,
+<code>motivic_perpetual_obstruction_frobenius</code> and <code>habiro_frobenius_not_unit</code> all
+conclude <code>¬IsUnit</code>; none of them states what the block states.</p>
+<h2>The refutation is untouched — and it is the affirmative answer</h2>
+<p>The scope-(b) exclusion recorded above stands verbatim: a congruence to a fixed
+constant <code>C</code> gives non-unitness only at the primes dividing <code>C</code>, and
+<code>isUnit_four_zmod</code> is why.</p>
+<p>That same fact settles the block's actual claim <strong>positively</strong>. <code>IsUnit</code> in
+<code>ZMod p</code> implies <code>≠ 0</code>. So exactly where the non-unit reading dies, the
+non-vanishing reading lives — and it lives in the perpetual shape: at every
+prime above <code>|χ(A)|</code>.</p>
+<p>The route was never dead. It was answering a question the block had not asked.</p>
+<h2>Landed</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicCharacterNonvanishing.lean"><code>QOU/LiftingDescent/MotivicCharacterNonvanishing.lean</code></a>, sorry-free, <code>#print axioms</code> standard-only on all seven declarations, lean-direct exit 0:</p>
+<pre><code>residue_eq_zero_iff_dvd     vanishes IFF p | χ(A) — the locus, not a bound
+residue_ne_zero_of_not_dvd  the sketch's final step, derived
+residue_ne_zero_of_gt_abs   perpetuity quantified: every prime > |χ(A)|
+ne_zero_of_isUnit_residue   the reconciliation
+</code></pre>
+<p>Per §3b-cond the substantive links are hypothesis <strong>fields</strong> — <code>chi</code> and
+<code>residue_eq_chi</code> (the sketch's own congruence under <code>ρ_p</code>). The class carries
+no non-vanishing field; <code>residue_eq_zero_iff_dvd</code> is real arithmetic
+(<code>ZMod.intCast_zmod_eq_zero_iff_dvd</code>), not a projection. The witness is a
+<code>def</code>, deliberately <strong>not</strong> an <code>instance</code>, so it cannot silently discharge a
+downstream <code>[MotivicResidueRealization]</code>. It is built at <code>χ(A) = 8</code> — this
+bean's own corrected proton constant — and a <code>decide</code>-checked example
+witnesses <strong>both</strong> branches of the iff (vanishes at <code>p=2</code>, does not at <code>p=3</code>),
+so the theorem separates primes rather than describing a constant.</p>
+<h2>STILL OPEN, and unchanged</h2>
+<p>This does <strong>not</strong> prove <code>thm:motivic-perpetual-obstruction</code>. <code>residue_eq_chi</code>
+— that the local Frobenius trace reduces to <code>χ(A)</code> mod <code>p</code> under <code>ρ_p</code> — is a
+hypothesis and is not derived. The archimedean-bound route recorded above is
+also untouched. What changed is which proposition the corpus should be aiming
+at.</p>
+<h2>Found alongside (fixed in <a href="https://github.com/litlfred/qou/commit/def765883"><code>def765883</code></a>)</h2>
+<p>The <code>def:motivic-galois-character</code> sibling — which is what a reader following
+the block's <code>lean.ref</code> lands on, per §0a — still declared
+<code>almost_everywhere_nontrivial</code> as a <strong>class field</strong>, the field the library
+removed 2026-08-12 because it "forced every instance to either prove it or
+launder an axiom". Nothing compiles that path (Lake globs are <code>["QOU","QOU.+"]</code>
+rooted at <code>lean/</code>), so it could drift indefinitely. Same family as <a href="../qou-a5dr/"><code>qou-a5dr</code></a>,
+one file over, still live. Re-synced rather than deleted: a <code>definition</code> block
+requires its sibling.</p>
+<hr>
+<h1>2026-08-25 (second pass) — the archimedean route is UNBLOCKED, and by what</h1>
+<p>Attempted the archimedean route this bean named. It supplies the algebraic
+half; the estimate is still open. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/FrobeniusNormRoute.lean"><code>QOU/LiftingDescent/FrobeniusNormRoute.lean</code></a>,
+sorry-free, eight declarations, <code>#print axioms</code> standard-only.</p>
+<h2>The refutation is about RING homs, and about FIELDS</h2>
+<p>Re-reading this bean's own two facts:</p>
+<ul>
+<li>no ring hom <code>ℤ[ζ_2p] →+* ℤ</code> exists at all;</li>
+<li>with target <code>𝔽_p</code> the residue is a <strong>unit</strong> whenever <code>p ∤ C</code>.</li>
+</ul>
+<p>Both are statements about <strong>ring</strong> homomorphisms and about <strong>fields</strong>. The
+field norm is neither. <code>Algebra.norm ℤ : S →* ℤ</code> is a <code>MonoidHom</code> — multiplicative
+only, <code>N(x+y) ≠ N(x)+N(y)</code> — so its existence is untouched by the first; and
+<code>ℤ</code> is <strong>not a field</strong>, so <code>|N| ≥ 2</code> is a genuine non-unit, untouched by the
+second.</p>
+<p>That asymmetry is why this route is open when the other is closed. I had been
+reading the refutation as closing "transfer non-unitness backwards along a map
+to ℤ" in general. It closes it only for <strong>ring</strong> maps into <strong>fields</strong>.</p>
+<h2>Proved in a computable model, not asserted</h2>
+<p><code>ℤ[i]</code> has the same shape as <code>ℤ[ζ_2p]</code> here — rank-2 free over <code>ℤ</code>, generated
+by a root of an integer polynomial with no rational root — and is <code>decide</code>-able:</p>
+<pre><code>no_ringHom_gaussianInt_to_int   NO ring hom ℤ[i] →+* ℤ (i would go to an
+                                integer square root of −1)
+one_add_i_not_isUnit            and the norm route goes through anyway:
+                                1+i is a non-unit, via Zsqrtd.normMonoidHom
+</code></pre>
+<p><code>IsUnit</code> is not decidable, so <code>decide</code> cannot prove the second; it discharges
+only <code>1 &#x3C; |N(1+i)| = 2</code> and the criterion does the rest. The norm is what makes
+the statement reachable.</p>
+<p>Also <code>not_isUnit_iff_eq_zero_groupWithZero</code>: in a group with zero a non-unit is
+exactly zero. That is the general fact <code>isUnit_four_zmod</code> is an instance of —
+the cap is <em>every nonzero element being invertible</em>, not anything about
+residues or primes — and <code>ℤ</code> escapes it by not being one.</p>
+<p><code>frobenius_not_unit_of_norm_bound</code> carries the perpetual shape: <strong>no exception
+set</strong>, every prime rather than all but finitely many.</p>
+<h2>STILL OPEN — the estimate, and it is the hard half</h2>
+<p>The archimedean bound is an explicit hypothesis, <strong>not</strong> established. And the
+data recorded so far cannot supply it: <code>habiro-frobenius-probe.witness.json</code>
+gives <code>abs_frob</code> at <strong>one</strong> embedding per prime, frequently <code>&#x3C; 1</code> (proton at
+<code>p = 11</code>: <code>0.046</code>), while the bound required is on the product over the <strong>whole</strong>
+embedding orbit. A single small conjugate is no obstacle — conjugates of a
+non-unit may individually be small — but one embedding is not an orbit.</p>
+<p>So the next concrete step is a producer that emits the <strong>full conjugate orbit</strong>
+per prime, not a single embedding. That is a compute task, not a Lean one, and
+it is what would turn the hypothesis into a theorem.</p>
+<hr>
+<h1>2026-08-25 (third pass) — the archimedean route is REFUTED at p=3. Frob_3 is a unit.</h1>
+<p>Built the conjugate-orbit producer this bean called for
+(<code>habiro_frobenius_conjugate_orbit_probe.py</code>). It answers the question and the
+answer is <strong>no</strong>.</p>
+<h2>Two corrections to this bean's own framing, before the result</h2>
+<ol>
+<li><strong>The orbit producer already existed.</strong> <code>habiro_frobenius_norm_probe.py</code>
+computes the full orbit product and has a committed witness (<a href="https://github.com/litlfred/qou/issues/5745">#5745</a>). This
+bean's <em>"the data as recorded is one embedding, not the orbit"</em> is true of
+<code>habiro-frobenius-probe.witness.json</code> — the <strong>trace</strong> probe — and false of
+the norm probe. My previous pass recommended building it from scratch; that
+was wrong and the corpus-grep caught it before any code was written.</li>
+<li><strong>That producer preferred DEPRECATED coefficients.</strong> It read
+<code>WITNESS_FAST if WITNESS_FAST.exists() else WITNESS_SYMBOLIC</code>, and
+<code>_deprecated/habiro-coefficients-atomic-fast.witness.json</code> exists. The two
+datasets disagree at <code>a₀</code> itself — neutron <strong>8 vs 2</strong>, deuteron <strong>96 vs
+192</strong> — and 2 / 192 are the values <em>this bean</em> corrected the corpus to on
+2026-08-23. Fixed to canonical-only; the source path is now recorded in the
+witness.</li>
+</ol>
+<p>Also: <strong>the committed norm witness reproduces from nothing on <code>main</code>.</strong> All 7
+of its exact rows differ from a recomputation against <em>either</em> dataset, and it
+reports <code>route_a_supported: true</code>, <code>n_unit: 0</code>.</p>
+<h2>The result</h2>
+<p>Canonical coefficients, exact integer arithmetic:</p>
+<pre><code>atom        p=2                    p=3
+proton      N = 64    (= 8^2)      N = 1     &#x3C;-- UNIT
+neutron     N = 4     (= 2^2)      N = 1     &#x3C;-- UNIT
+deuteron    N = 36864 (= 192^2)    N = 171
+</code></pre>
+<p>A unit of <code>O</code> has norm <code>±1</code>. So <strong><code>Frob_3</code> is a unit for both nucleons</strong>, and
+<code>not_isUnit_of_natAbs_norm_ne_one</code>'s hypothesis <code>1 &#x3C; |N(frob p)|</code> is <strong>false</strong>
+there. The no-exception-set form — <code>∀ p, ¬IsUnit (frob p)</code>, which is what
+<code>habiro_frobenius_not_unit</code> and <code>frobenius_not_unit_of_norm_bound</code> assert — has
+an explicit counterexample at the smallest odd prime.</p>
+<h2>Scope: (a) not (b)</h2>
+<p>A <strong>counterexample to the ∀-form</strong>, not a structural exclusion of the norm
+route. One prime is not a positive density, so the <strong>almost-every-prime form is
+untouched and is NOT refuted</strong>. What dies is the version with no exception set —
+which is, however, the form the Lean carries.</p>
+<h2>Three independent checks</h2>
+<ol>
+<li>orbit product vs <strong>resultant</strong> <code>Res(Φ_2p, f)</code> — no shared code path, agree on
+every row; the probe <strong>raises</strong> on disagreement rather than reporting it;</li>
+<li>at <code>p=2</code> the representative collapses to a rational integer equal to the
+<strong>collapse constant</strong> (8 / 2 / 192) and the norm is exactly its square,
+forced by degree 2 — corroboration from a different witness;</li>
+<li>the pre-existing probe, with <strong>only</strong> its input source corrected, flips its
+own verdict from "Route A SUPPORTED" to <strong>"Route A BLOCKED — found unit
+Frobenius"</strong>.</li>
+</ol>
+<h2>What is still open</h2>
+<p>Exactness is bounded by <strong>data</strong>, not method: evaluating at <code>p</code> needs <code>2p+1</code>
+coefficients. With 9/9/14 this reaches <code>p ≤ 3</code> for the nucleons, <code>p ≤ 5</code> for the
+deuteron. The honest open question is now narrower and sharper than "does the
+norm route work":</p>
+<p><strong>Is <code>p = 3</code> an isolated exception, or do units recur?</strong> That decides between
+"drop perpetuity, keep an exception set" and "the norm route is dead". It needs
+canonical coefficients beyond index 14 — <code>_deprecated/</code> has T (19) and ³He (20),
+enough for <code>p = 7</code>, but they are the superseded dataset and must not be used.
+So the next step is <strong>generating canonical coefficients further out</strong>, not more
+Lean.</p>
+<hr>
+<h1>2026-08-25 (fourth pass) — the coefficient ceiling is PERMANENT; retracting my own next step</h1>
+<p>Last pass I wrote that the next step was "generating canonical coefficients
+further out". <strong>For the nucleons that is impossible, not expensive</strong>, and the
+producer says so in its own docstring.</p>
+<h2>Why there are no more coefficients</h2>
+<p><code>cyclotomic_expansion</code> terminates when the running remainder hits zero — <em>"if p
+has finite degree this happens at some <code>m_max ~ sqrt(2*deg p)</code>"</em>. <code>tr_M</code> is a
+Laurent polynomial of finite degree, so the Habiro expansion is <strong>finite</strong>. All
+three atoms returned FEWER than <code>max_m=20</code> (9, 9, 14), so none was truncated by
+the cap: <strong>all three terminated naturally</strong>. The proton's Habiro element <em>has</em>
+nine coefficients. There is nothing to generate.</p>
+<h2>The reachability table is therefore fixed for good</h2>
+<p>Evaluating the orbit at prime <code>p</code> needs <code>2p+1</code> coefficients:</p>
+<pre><code>proton, neutron    9 coeffs   ->  p in {2, 3}        &#x3C;- PERMANENT CEILING
+deuteron          14 coeffs   ->  p in {2, 3, 5}
+T, 3He         ~19-20 coeffs  ->  p in {2, 3, 5, 7}
+</code></pre>
+<p>So <strong>"is the p=3 unit isolated?" is UNANSWERABLE for the nucleons by this
+method</strong> — permanently, not pending compute. It is answerable only up to <code>p=7</code>,
+only for T and ³He, and those two need a container with <strong>numpy</strong> (absent here).</p>
+<p>That is a much narrower question than the one I posed, and it changes what a
+positive answer could even mean: no amount of work makes the <em>nucleon</em> norm
+route testable past <code>p=3</code>, where it is already known to fail.</p>
+<h2>A destructive producer defect, found by walking into it</h2>
+<p>Running the producer with <code>HABIRO_WITH_A3=1</code> here (no numpy) made every atom
+raise — and <strong>it wrote the witness anyway</strong>, replacing all three atoms with
+error stubs: <code>n_coeffs</code> 9/9/14 → <strong>0/0/0</strong>, 32 exact coefficients destroyed in
+the file backing <code>def:habiro-ring</code> and calibrating α_M for the deuteron.
+Recovered from git (byte-identical to a backup taken first).</p>
+<p>The merge-preserve guard read <code>if _label not in results and "error" not in _entry</code>. A <em>failing</em> atom IS in <code>results</code>, carrying an <code>error</code>, so the good
+prior lost to the stub. Its own comment — "freshly computed cases always win" —
+is right; a failed case was never computed, and that is the case it did not
+distinguish. Fixed in <a href="https://github.com/litlfred/qou/commit/001866f43b"><code>001866f43b</code></a> and <strong>tested by reproducing</strong> the loss, not
+by inspection.</p>
+<p>Not fixed, and recorded rather than left silent: a failed atom is still written
+as an error stub, so a degraded run adds empty atoms to the witness. Harmless
+to consumers but it misrepresents scope.</p>
+<h2>What is actually next</h2>
+<p>Not more Lean, and not "generate coefficients". Either:</p>
+<ol>
+<li><strong>Run the A3 atoms in a numpy container</strong> — the one remaining measurement
+that can move this, reaching <code>p=7</code> for T and ³He; or</li>
+<li><strong>Accept the exception set.</strong> The <code>for-all p</code> form is refuted at <code>p=3</code> and
+cannot be rescued for the nucleons. If the framework wants a perpetual
+obstruction it needs a different invariant, not more primes of this one.</li>
+</ol>
+<hr>
+<h1>2026-08-25 (fifth pass) — Frob_3 IS zeta_6. The refutation is an identity, not an estimate.</h1>
+<p>Sharpened the p=3 refutation while an A3 compute ran. The sharpening is itself
+the strongest available check on it.</p>
+<h2>The prediction, and why it is a real test</h2>
+<p><code>N(Frob_3) = 1</code> forces <code>Frob_3</code> to be a <strong>unit of <code>Z[zeta_6]</code></strong> — the Eisenstein
+integers, whose unit group is <em>exactly</em> the six roots of unity. So the norm
+result is not a soft number: it constrains the element to <strong>six specific values
+out of an infinite ring</strong>. A mis-computed norm would almost certainly land
+outside the six.</p>
+<h2>The result</h2>
+<pre><code>proton     Frob_3 = u = zeta_6,   order exactly 6
+neutron    Frob_3 = u = zeta_6,   order exactly 6
+deuteron   Frob_3 = 15 - 6u,      no finite order (non-unit, N = 171)
+</code></pre>
+<p>Not merely a unit — the <strong>primitive</strong> 6th root of unity (order exactly 6, not a
+proper divisor), and <strong>the same element for both nucleons</strong>, whose coefficient
+sequences are entirely different (<code>a_0</code> = 8 vs 2, every <code>a_1..a_8</code> distinct).</p>
+<p>Tested by the <strong>defining property</strong>, not by list membership: the check powers
+the element up and reports its multiplicative order. An srepr comparison against
+a hand-built set of roots of unity would pass on a representation artifact and
+say nothing about the algebra. The deuteron is the control — same loop, no
+order returned.</p>
+<h2>Why this changes the standing of the refutation</h2>
+<p>"N = 1" reads as a near-miss a sharper estimate might overturn. <strong>"Frob_3 =
+zeta_6 exactly, order 6" cannot be overturned by any estimate</strong> — it is an
+identity. The archimedean hypothesis is not unproved at <code>p=3</code>; it is <em>false</em>
+there, by exact computation.</p>
+<p>It also says the failure is <strong>structural, not accidental</strong>: the Frobenius at
+<code>p=3</code> is torsion in the unit group, and it is the <em>same</em> torsion element for two
+different nucleons. That is a fact worth explaining in its own right, and it is
+not explained here.</p>
+<p>Scope unchanged, still <strong>(a)</strong>: a counterexample to the <code>for-all p</code> form, not to
+the almost-every-prime form.</p>
+<h2>Open question this raises (new, and possibly more interesting than the bean)</h2>
+<p>Why do two atoms with different Habiro coefficients collapse to the <em>same</em>
+primitive root of unity at <code>q = zeta_6</code>? If that is forced by the structure
+rather than coincidental, it is a statement about the Habiro element at roots of
+unity that nothing in the corpus currently makes. Not pursued here.</p>
+<hr>
+<h1>2026-08-25 (sixth pass) — A=3 is 18 DAYS in sympy. The owner was right about Rust.</h1>
+<p>Measured the thing I had been recommending, and it is not viable. Third
+correction to my own recommendation on this front; the pattern is recorded
+below because it matters more than any single number.</p>
+<h2>The measurement</h2>
+<p>The symbolic chi cache is per-partition and resumable
+(<code>per_irrep_pole_atom.py tritium</code>). Two completed partitions give a clean
+cost law:</p>
+<pre><code>lambda = (9)     dim   1     3.9 s
+lambda = (8,1)   dim   8   276.1 s      (dim^2 predicts 250 s)
+</code></pre>
+<p>A <code>dim^2</code> fit on two independent points, matching the Rust docstring's stated
+<code>O(dim^2 * k)</code>. Unit cost <strong>4.31 s per dim^2</strong>.</p>
+<p>Partitions of 9 have <code>sum dim^2 = 9! = 362,880</code>, so the total is
+<strong>1,564,920 s = 18.1 DAYS</strong> of CPU. The worst single partition,
+<code>(4,3,1,1)</code> at dim 216, is <strong>55.9 hours on its own</strong>.</p>
+<p>So the "resumable grind" I recommended one pass ago is resumable and
+<strong>infeasible</strong>. Four workers does not rescue an 18-day serial total.</p>
+<h2>What this does to the options</h2>
+<table>
+<thead>
+<tr>
+<th>route</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sympy symbolic chi (the cache)</td>
+<td><strong>18 days</strong> — dead</td>
+</tr>
+<tr>
+<td>word-expansion + exact word characters</td>
+<td><code>2^19</code> words for tritium — dead</td>
+</tr>
+<tr>
+<td>Geck-Pfeiffer exact q-characters</td>
+<td>crate documents it "structurally incomplete at q != 1" — our regime</td>
+</tr>
+<tr>
+<td><strong>Rust exact seminormal over Q(q)</strong></td>
+<td>the only live route</td>
+</tr>
+</tbody>
+</table>
+<p>The owner's instinct — <em>"A=3 should not be out of reach... using rust?"</em> — is
+<strong>correct, and now quantified</strong>: 18 days of sympy is exactly the gap a compiled
+exact-arithmetic implementation closes. The same doc that gives the cost law
+says <code>chi_q_atomic</code> is "&#x3C;&#x3C; 1 s in release-optimised Rust for typical atomic
+braids" at f64.</p>
+<h2>What the Rust build actually requires (measured, not assumed)</h2>
+<p>NOT a coefficient-type swap, which is what I originally proposed:</p>
+<ol>
+<li><strong>A gauge change to remove the square root.</strong> Hoefsmit's symmetric form is
+<code>[[a, b], [b, a']]</code> with <code>b = sqrt(a a' + 1)</code>; the trace-invariant
+asymmetric form <code>[[a, b^2], [1, a']]</code> is rational. <code>seminormal.rs:275</code> is
+the <code>sqrt</code> in question.</li>
+<li><strong>A genuine <code>Q(q)</code> fraction field with polynomial gcd.</strong> Intermediate
+entries carry denominators <code>1 + q^2 + ... + q^{2(rho-1)}</code>: verified <code>a = q</code>
+at <code>rho = 1</code> but <code>q^3/(q^2+1)</code> at <code>rho = 2</code>, and n=9 reaches <code>rho = 8</code>.
+<code>LaurentRationalQ</code> holds Laurent polynomials, <strong>not</strong> quotients.</li>
+</ol>
+<p>The OUTPUT type is fine — cached characters are Laurent with rational
+coefficients (denominators <code>768 q^7</code>, <code>192 q^5</code>: integer times monomial), which
+<code>LaurentRationalQ</code> represents exactly. The denominators cancel in the trace.
+So the target was right and the route was wrong.</p>
+<h2>The pattern, recorded because it is the lesson</h2>
+<p>Three recommendations on this front, three corrections:</p>
+<ol>
+<li>"generate more coefficients" — impossible; the expansion terminates.</li>
+<li>"extend chi_q_atomic to LaurentQ" — the intermediates are not Laurent.</li>
+<li>"finish the cache, it is a resumable grind" — 18 days.</li>
+</ol>
+<p>Each was stated before measuring the thing that killed it. The measurements
+were all cheap: a docstring, eight symbolic <code>cancel</code> calls, and two cache
+timings. <strong>Measure the cost law before recommending a route</strong>, especially when
+recommending against the one the owner proposed.</p>
+<hr>
+<h1>2026-08-25 (seventh pass) — the partial cache is worth NOTHING, not "some progress"</h1>
+<p>Sharpening my own framing from the sixth pass, because it was too generous to a
+route I had already called dead.</p>
+<p>I described the chi cache as "resumable — every run banks progress permanently"
+and left it running on that basis. <strong>The banked partitions have zero usable
+value.</strong> <code>tr_M = sum_lambda y_lambda * chi^lambda</code> is a sum over ALL 30
+partitions of 9. With 29 of 30 you cannot form the trace, so you cannot run the
+Habiro expansion, so you get no coefficients and no p=7 answer.</p>
+<p>The cache route is therefore not "18 days with partial payoff along the way".
+It is <strong>all-or-nothing at 18 days</strong>. Resumability protects the investment; it
+does not produce anything until the last partition lands, and the last
+partitions are the 56-hour ones.</p>
+<p>Consequence: there is no reason to leave the cache grinding as a background
+hedge, which is what I was doing. It was killed by a container restart at
+2/30 and is deliberately NOT restarted.</p>
+<p>This does not change the verdict from the sixth pass, it removes the last
+reason to hedge against it: the Rust exact-arithmetic route is not merely the
+better option, it is the only one that produces anything at all.</p>
+<hr>
+<h1>2026-08-25 (eighth pass) — the exact route is PROVED. The Rust port is now mechanical.</h1>
+<p>The blocker I scoped as "needs a <code>Q(q)</code> fraction field with polynomial gcd" is
+gone, and my scoping was wrong in a specific way worth naming.</p>
+<p><strong>The square root was the whole problem, and it is a gauge artifact.</strong> Hoefsmit's
+SYMMETRIC seminormal form carries <code>b = sqrt(a a' + 1)</code> off-diagonal
+(<code>seminormal.rs:275</code>) — irrational, hence the Rust chi path being f64/mpfr only.
+The trace-invariant ASYMMETRIC gauge <code>[[a, b^2], [1, a']]</code> is rational. Verified
+on all 15 shapes for n=3,4,5: Hecke quadratic, braid, far-commutation and equal
+traces.</p>
+<p>With the sqrt gone, and with <code>delta</code> rational, <strong>every quantity in the atom is
+rational in q</strong>, so the whole computation runs in exact <code>Fraction</code> /
+<code>BigRational</code> arithmetic — <strong>no fraction field needed</strong>. That was the expensive
+half of my earlier estimate and it does not exist.</p>
+<p>Proved end to end in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/exact_rational_chi_gauge_probe.py"><code>probes/exact_rational_chi_gauge_probe.py</code></a>: all 11 cached
+deuteron characters reproduced exactly at three independent rational <code>q</code>.</p>
+<h2>What remains for the Rust port</h2>
+<p>Mechanical translation, not research:</p>
+<ol>
+<li><code>blocks_at</code> with <code>BigRational</code> instead of <code>f64</code> — the asymmetric gauge.</li>
+<li><code>chi_at</code> — per-basis-vector trace, already the shape <code>chi_q_atomic</code> uses.</li>
+<li>Evaluate at <code>deg + 1</code> rational points and interpolate. Interpolation is
+standard and is the one piece not yet written or tested.</li>
+</ol>
+<p>The 18-day sympy figure is a cost of SYMBOLIC MANIPULATION, not of the
+mathematics: the same arithmetic in exact integers is <code>O(dim^2 * k)</code> per
+evaluation point with no expression swell.</p>
+<p><strong>Not claimed:</strong> any A=3 timing. That needs the port and a measurement.</p>
+<h2>2026-08-25 — THE A=3 DOOR IS OPEN. It was a routing choice, not a wall.</h2>
+<p><strong>A=3 Habiro coefficients now computed for helium-3 AND tritium, in
+seconds.</strong> Producer:
+<code>computations/habiro/habiro_coefficients_a3_via_peel.py</code>, witness
+<code>habiro-coefficients-a3-via-peel.witness.json</code>, 16 assertions all passed.</p>
+<pre><code>helium-3   n=9  deg_u(p)=144   a_0..a_16   trace 2.1 s  cancel 2.6 s
+tritium    n=9  deg_u(p)=136   a_0..a_16   trace 4.4 s  cancel 5.7 s
+</code></pre>
+<h3>What was actually wrong</h3>
+<p><code>habiro_coefficients_atomic.py</code> gets <code>tr_M</code> from <code>markov_trace_symbolic</code>,
+which sums <code>y_λ · χ^λ</code> over every partition of <code>3A</code> — 30 partitions at
+A=3, irreps to dim 216. I measured that at 4.31 s/dim², i.e. <strong>18.1
+days</strong>, and that measurement is what closed the door.</p>
+<p><code>markov_peel.tr_M_atomic</code> reaches the <em>same object</em> by reducing the braid
+word in the Hecke NF basis (256 terms at A=3) and tracing by recursive
+ascent — no partition sum at all. <strong>1.8 s.</strong></p>
+<p>Deuteron, both routes, same machine: <strong>0.23 s vs 39.74 s</strong> (173×). At A=3
+that ratio is what separates 2 seconds from 18 days.</p>
+<p>They are not merely close. <code>sp.cancel(peel − partition_sum) == 0</code>
+<strong>exactly</strong>, proton and deuteron — a symbolic identity, asserted in the
+witness.</p>
+<h3>My Rust work solved a problem that did not need solving</h3>
+<p><code>seminormal_exact.rs</code> (exact BigRational χ via the asymmetric gauge) plus
+the A=3 cost benches were built to feed an interpolation route: ~157
+evaluation points at ~25 s each, ~66 min. All of that is <strong>unnecessary</strong>
+for A=3. The measurement was sound and the code is correct and tested;
+the <em>motivation</em> is gone. Keeping it — it is a genuine exact-arithmetic
+capability with no square root — but it should not be described as the
+route that opened A=3. It didn't.</p>
+<p>Root cause of the detour: I measured the cost of the route the producer
+happened to use, then optimised <em>that route</em>, instead of first asking
+whether it was the right one. Five separate things I was about to build
+this session already existed. The corpus-grep discipline is written for
+declaring items open; it applies just as much before starting to build.</p>
+<h3>Two traps, both caught only by validating on the deuteron first</h3>
+<p><strong>1. <code>to_u_polynomial</code> does not cancel, and the peel returns an
+UNREDUCED fraction.</strong> Without <code>sp.cancel</code> the deuteron comes out with
+<code>deg_u(p) = 108</code> instead of 100 and denominator <code>192·u⁴⁶(u⁴+1)⁵</code> instead
+of <code>(u⁴+1)³</code> — a spurious <code>(q²+1)²</code>. Every <code>a_m</code> is then wrong, <strong>and
+<code>reconstruction_matches</code> still reports True</strong>, because reconstruction
+only checks <code>p = Σ a_m (u;u)_m</code>, which holds for the wrong <code>p</code> too. A
+self-consistent wrong answer. I had already printed the bad A=3
+coefficients before catching it.</p>
+<p><strong>2. sympy symbol assumptions, second occurrence this session.</strong>
+<code>sp.sympify("u**100 + …")</code> mints a bare <code>Symbol('u')</code>; my <code>Symbol('u', positive=True)</code> is a <em>different symbol</em>, so the difference never
+simplifies to zero and the comparison reports a mismatch that is not
+there. I briefly believed the peel disagreed with the committed
+deuteron. It does not — <code>p_in_u</code>, <code>denom_in_u</code> and <strong>all 14 <code>a_m</code> are
+identical</strong>. Parse with <code>locals={'u': U}</code>. The producer's <code>_sym()</code> helper
+exists exactly for this and says why.</p>
+<h3>What is NOT established</h3>
+<p>The A=3 values have <strong>no independent second computation</strong> — there is
+none, because the partition route <em>is</em> the 18-day path. Their warrant is
+that the same code path reproduces every committed A≤2 value exactly
+(p_in_u, denom, and every a_m, for proton / neutron / deuteron) and that
+the two routes are symbolically identical wherever both can run. Recorded
+as a caveat in the witness rather than left implicit.</p>
+<h3>Next</h3>
+<p>A=4 (⁴He) is the obvious follow-on — the peel witness already lists it as
+covered numerically, and tritium at 4.4 s suggests headroom. Cost is not
+yet measured, so do not assume it.</p>
+<h2>2026-08-25 (cont.) — it does not stop at A=3. Proton through lithium-6.</h2>
+<p>Having found the route, I measured how far it goes rather than assuming.
+All four higher atoms complete with <strong>exact reconstruction</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>A</th>
+<th>n</th>
+<th>deg_u(p)</th>
+<th>a_m</th>
+<th>tr_M</th>
+<th>cancel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>helium-3</td>
+<td>3</td>
+<td>9</td>
+<td>144</td>
+<td>a_0..a_16</td>
+<td>1.8 s</td>
+<td>2.6 s</td>
+</tr>
+<tr>
+<td>tritium</td>
+<td>3</td>
+<td>9</td>
+<td>136</td>
+<td>a_0..a_16</td>
+<td>3.8 s</td>
+<td>5.7 s</td>
+</tr>
+<tr>
+<td>helium-4</td>
+<td>4</td>
+<td>12</td>
+<td>180</td>
+<td>a_0..a_18</td>
+<td>24.6 s</td>
+<td>18.6 s</td>
+</tr>
+<tr>
+<td>helium-5</td>
+<td>5</td>
+<td>15</td>
+<td>216</td>
+<td>a_0..a_20</td>
+<td>325 s</td>
+<td>84 s</td>
+</tr>
+<tr>
+<td>lithium-6</td>
+<td>6</td>
+<td>18</td>
+<td>260</td>
+<td>a_0..a_22</td>
+<td>2036 s</td>
+<td>212 s</td>
+</tr>
+</tbody>
+</table>
+<p>Denominators keep the peel law: <code>49152·u¹¹⁰(u⁴+1)¹¹</code> at A=6.</p>
+<p><strong>The growth FLATTENS.</strong> Step ratios are 13.7×, 13.2×, <strong>6.3×</strong>. I
+extrapolated A=6 at ~70 min from the 13× figure and it came in at <strong>38</strong>.
+That wrong extrapolation is recorded in the module docstring next to the
+measured table, with an explicit "do not extrapolate A=7 from 13× either —
+measure it."</p>
+<p>Producer covers A=1..6 behind <code>--max-a</code> (default 4, the whole set in about
+a minute; the committed witness is the default run so a plain re-run
+reproduces it byte-for-byte).</p>
+<p>For scale: the route this replaces was measured at <strong>18.1 days for A=3</strong>.</p>
+<h3>Still open / next</h3>
+<ul>
+<li><strong>A=7+</strong> unmeasured. Do not guess from the ratios above.</li>
+<li>The A≥3 values still have <strong>no independent second computation</strong> — the
+partition route <em>is</em> the 18-day path. Warrant remains exact reproduction
+of every committed A≤2 value through the same code path.</li>
+<li>Whether <code>habiro_coefficients_atomic.py</code> itself should switch to the peel
+route is a <strong>separate</strong> call: the two are symbolically identical, so it
+is safe, but it changes which code path produces the committed
+A≤2 witnesses and should be scoped deliberately rather than slipped in.</li>
+</ul>
+<h2>2026-10-10 — pointer</h2>
+<p>Tracked under the in-scope list (not merged) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8189">PR #8189</a>, 2026-11-16T20:28:25Z)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Restated <code>perpetual_obstruction_from_collapse_invariant</code>, <code>qou_proton_perpetual_obstruction</code>, <code>qou_neutron_perpetual_obstruction</code>, and <code>qou_deuteron_perpetual_obstruction</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean"><code>folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean</code></a> using <code>habiroPrimeCollapse</code> so the conclusion genuinely evaluates the <code>p</code>-indexed Habiro prime-ideal collapse functional at <code>p</code> via <code>perpetual_obstruction_from_trace</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Verified with Lean v4.24.0 (<code>lean -DautoImplicit=false -s 65536</code>: 0 errors, 0 warnings, 0 <code>sorry</code>) and all 6 static vacuity audits (0 findings).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Verified with 80-dps <code>mpmath</code> probe (<code>computations/probes/round50_devacuify_6qbv_probe.py</code>) and 2-commit stamped witness (<code>computations/probes/round50-devacuify-6qbv.witness.json</code>, <code>scriptCommitSha: 357a63280dd6b77b067855dfd2ebaeb6340b2c28</code>, <code>scriptHash: 3ff73a87c2af</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting review and merge of PR <a href="https://github.com/litlfred/qou/pull/8189">https://github.com/litlfred/qou/pull/8189</a> (<code>status: in-progress</code> maintained per repo rule).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

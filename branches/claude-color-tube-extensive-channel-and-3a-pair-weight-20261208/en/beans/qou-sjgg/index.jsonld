@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sjgg",
+  "dcterms:title": "Fix agreement (disagree): bring-cone-reeb-quaternionic-twist (Bring's surface)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:43:54Z",
+  "dcterms:modified": "2026-12-07T23:43:54Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lfe3/",
+    "dcterms:identifier": "qou-lfe3",
+    "dcterms:title": "Drain Bring's surface result-completeness: agreement reviews (46 blocks)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sjgg--fix-agreement-disagree-bring-cone-reeb-quaternioni.md"
+  },
+  "dcterms:description": "Independent proof-narrative-lean-equiv review, 2026-12-07 (epic qou-lfe3), recorded in folio/quantum-observable-universe/brings-surface/bring-cone-reeb-quaternionic-twist.qa.json.\n\nFinding: disagree: lean.ref reeb_twist_ij (BringCone.lean:48) proves only [M_i,M_j]=2M_k; the link being UT(Sigma_4) with Euler number -6 and facts (i)-(iii) (.md:5,:20) are neither formalised nor cited; BringCone.lean:7-9 still says 3-Sasakian.\n\nFix per result-completeness: narrow the statement or restate/strengthen the Lean until they say the same thing (never weaken the Lean to pass); or restate unproved parts as a conjecture with a bean, or cite with provedIn. Math change: ask the owner on a card before the PR. Agreement verdict afterwards from a reviewer who did not write the fix."
+}

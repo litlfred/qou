@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bca6",
+  "dcterms:title": "Vol(4_1) volume-conjecture LIMIT proof: VolumeConjecture41 class -> sorry-free, BLOCKED on Borel-resummation Mathlib infra",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T23:32:02Z",
+  "dcterms:modified": "2026-11-15T13:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bca6--vol4-1-volume-conjecture-limit-proof-volumeconject.md"
+  },
+  "dcterms:description": "## 2026-11-15 — closed (branch `claude/volume-dilog-bricks-2026-11-15`)\n\nDischarged on main: `VolumeConjecture41` has the sorry-free instance `volumeConjecture41_of_literature` (`FigureEightVolumeLiterature.lean`) from `tendsto_log_kashaev_vol`. The Borel-resummation route this bean expected was not needed."
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:rydberg-content-ladder",
+  "kind": "proposition",
+  "title": "The principal number squared as the full-twist exponent of a two-row diagram",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square"
+  ],
+  "tags": [
+    "hydrogen",
+    "rydberg",
+    "pauli",
+    "jucys-murphy",
+    "content",
+    "two-row",
+    "no-second-su2"
+  ],
+  "leanRef": "qou:QOU.Observations.RydbergContentLadder.murphyProd_twoRow_pauli",
+  "text": "rydberg-content-ladder.md",
+  "provenance": "authored"
+}

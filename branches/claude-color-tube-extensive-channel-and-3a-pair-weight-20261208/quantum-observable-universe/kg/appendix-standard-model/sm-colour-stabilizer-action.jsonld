@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:sm-colour-stabilizer-action",
+  "kind": "conjecture",
+  "title": "Colour stabilizer action on the state space",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+  ],
+  "cites": [
+    "references/baez2002",
+    "references/dubois-violette2016",
+    "references/furey2016",
+    "references/dubois-violette-todorov2018"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "color",
+    "octonion",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourBridge",
+  "text": "sm-colour-stabilizer-action.md",
+  "provenance": "authored"
+}

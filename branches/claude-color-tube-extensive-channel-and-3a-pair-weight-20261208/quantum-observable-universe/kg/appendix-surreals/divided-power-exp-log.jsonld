@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-divided-power-exp-log",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:divided-power-exp-log",
+  "kind": "theorem",
+  "title": "Divided-power exponential and logarithm over a commutative ring: $1 - q^{-1}$ and $\\ln q$ without factorials",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-denominator-free-commring-formulations"
+  ],
+  "cites": [
+    "references/berthelot1974"
+  ],
+  "tags": [
+    "surreals",
+    "commutative-ring",
+    "divided-powers",
+    "constructivist",
+    "jackson-chart"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.DividedPowerExpLog.divided_power_exp_log",
+  "text": "divided-power-exp-log.md",
+  "provenance": "authored"
+}

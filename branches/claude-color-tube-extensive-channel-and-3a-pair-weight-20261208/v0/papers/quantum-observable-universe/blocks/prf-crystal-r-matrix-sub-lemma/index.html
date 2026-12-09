@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:crystal-r-matrix-sub-lemma</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-crystal-r-matrix-sub-lemma",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:crystal-r-matrix-sub-lemma",
+  "kind": "proof",
+  "title": "Proof of the pole order of the seminormal diagonal entry",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crystal-r-matrix-sub-lemma"
+  ],
+  "cites": [
+    "references/hoefsmit1974",
+    "references/wenzl1988"
+  ],
+  "text": "crystal-r-matrix-sub-lemma-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-crystal-r-matrix-sub-lemma/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:crystal-r-matrix-sub-lemma</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-crystal-r-matrix-sub-lemma</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:crystal-r-matrix-sub-lemma">en/quantum-observable-universe/#prf:crystal-r-matrix-sub-lemma</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pole order of the seminormal diagonal entry.</strong> The idea is that the diagonal entry is an explicit rational function of <code class="language-math math-inline">q</code> that depends on <code class="language-math math-inline">T</code> only through the integer <code class="language-math math-inline">\rho = \rho_T(i)</code>. Its behaviour at <code class="language-math math-inline">q = 0</code> is decided by which power of <code class="language-math math-inline">q</code> dominates the denominator <code class="language-math math-inline">1 - q^{-2\rho}</code>. When <code class="language-math math-inline">\rho &#x3C; 0</code> the denominator is regular and nonzero at <code class="language-math math-inline">q = 0</code>, and the factor <code class="language-math math-inline">q^{-1}</code> in the numerator gives a simple pole. When <code class="language-math math-inline">\rho > 0</code> the denominator itself has a pole of order <code class="language-math math-inline">2\rho</code>, and this outweighs the numerator, so the entry vanishes instead. Pulling out the right power of <code class="language-math math-inline">q</code> makes this precise.</p>
+<p><em>What is cited.</em> By the branching rule <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>, the irreducible <code class="language-math math-inline">\mathbf{H}_n(q)</code>-module <code class="language-math math-inline">V_\lambda</code> has a basis <code class="language-math math-inline">\{v_T\}_{T \in \mathrm{SYT}(\lambda)}</code> adapted to the chain <code class="language-math math-inline">\mathbf{H}_1 \subset \cdots \subset \mathbf{H}_n</code>, and each <code class="language-math math-inline">(\mu,\nu)</code>-block of the LR decomposition is spanned by the <code class="language-math math-inline">v_T</code> it contains. Hoefsmit's seminormal form <span class="cite" data-keys="hoefsmit1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span> says that <code class="language-math math-inline">\sigma_i</code> sends <code class="language-math math-inline">v_T</code> to <code class="language-math math-inline">a_T(i)\,v_T</code> plus a multiple of <code class="language-math math-inline">v_{s_iT}</code>, where</p>
+<pre><code class="language-math math-display">  a_T(i) = \frac{q - q^{-1}}{1 - q^{-2\rho}}, \qquad \rho = \rho_T(i).</code></pre>
+<p>So the diagonal entry of <code class="language-math math-inline">A^\lambda_{\mu,\nu}(\sigma_i)</code> at <code class="language-math math-inline">T</code> is <code class="language-math math-inline">a_T(i)</code>. This identification is taken from those sources and is not proved here. The rest of the proof is a computation with <code class="language-math math-inline">a_T(i)</code> in the rational function field <code class="language-math math-inline">K(q)</code>, valid over any field <code class="language-math math-inline">K</code>.</p>
+<p><em><code class="language-math math-inline">\rho</code> is never zero.</em> The entries <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code> of a standard tableau cannot lie on the same diagonal. If they did, then since entries increase along rows and columns, <code class="language-math math-inline">i+1</code> would sit at <code class="language-math math-inline">(r+k, c+k)</code> with <code class="language-math math-inline">k \ge 1</code>, where <code class="language-math math-inline">(r,c)</code> holds <code class="language-math math-inline">i</code>. The cell <code class="language-math math-inline">(r+k-1, c+k)</code> directly above it lies in the diagram. It is in row at least <code class="language-math math-inline">r</code> and in a column to the right of <code class="language-math math-inline">c</code>, so its entry exceeds <code class="language-math math-inline">i</code>, and it is above <code class="language-math math-inline">i+1</code>, so its entry is less than <code class="language-math math-inline">i+1</code>. No integer lies strictly between <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code>. So <code class="language-math math-inline">\rho \neq 0</code>, the denominator <code class="language-math math-inline">1 - q^{-2\rho}</code> is a nonzero element of <code class="language-math math-inline">K(q)</code>, and the two cases below cover every tableau.</p>
+<p><em>Case <code class="language-math math-inline">\rho = -(m+1)</code>, <code class="language-math math-inline">m \ge 0</code>.</em> Here <code class="language-math math-inline">q^{-2\rho} = q^{2(m+1)}</code>, and factoring <code class="language-math math-inline">q^{-1}</code> out of the numerator <code class="language-math math-inline">q - q^{-1} = q^{-1}(q^2 - 1)</code> gives</p>
+<pre><code class="language-math math-display">  a_T(i) = q^{-1}\cdot\frac{q^2 - 1}{1 - q^{2(m+1)}} .</code></pre>
+<p>At <code class="language-math math-inline">q = 0</code> the second factor is a quotient of polynomials with values <code class="language-math math-inline">-1</code> and <code class="language-math math-inline">1</code>, so it is regular and nonzero there. Hence <code class="language-math math-inline">a_T(i)</code> has a pole of order exactly <code class="language-math math-inline">1</code>. For <code class="language-math math-inline">m = 0</code>, the column case, the second factor equals <code class="language-math math-inline">-1</code> identically and <code class="language-math math-inline">a_T(i) = -q^{-1}</code>, the eigenvalue of <code class="language-math math-inline">\sigma_i</code> on the sign representation.</p>
+<p><em>Case <code class="language-math math-inline">\rho = m+1</code>, <code class="language-math math-inline">m \ge 0</code>.</em> Now <code class="language-math math-inline">q^{-2\rho} = q^{-2(m+1)}</code>. Multiplying the numerator and the denominator by <code class="language-math math-inline">q^{2(m+1)}</code> clears the negative powers:</p>
+<pre><code class="language-math math-display">  a_T(i) = \frac{q^{2m+3} - q^{2m+1}}{q^{2(m+1)} - 1}
+  = q^{2m+1}\cdot\frac{q^2 - 1}{q^{2(m+1)} - 1} .</code></pre>
+<p>The second factor takes the value <code class="language-math math-inline">(-1)/(-1) = 1</code> at <code class="language-math math-inline">q = 0</code>, so <code class="language-math math-inline">a_T(i)</code> vanishes there to order <code class="language-math math-inline">2m + 1</code> and has no pole. For <code class="language-math math-inline">m = 0</code>, the row case, <code class="language-math math-inline">a_T(i) = q</code>, the eigenvalue on the trivial representation.</p>
+<p>Together, the two cases give pole order <code class="language-math math-inline">1</code> when <code class="language-math math-inline">\rho \le -1</code> and <code class="language-math math-inline">0</code> when <code class="language-math math-inline">\rho \ge 1</code>, which is the indicator <code class="language-math math-inline">\mathbf{1}[\rho_T(i) \le -1]</code>. No crystal structure is used: the pole order is read directly from the seminormal entry. Off-diagonal entries are not considered. ∎</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:crystal-r-matrix-sub-lemma</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the pole order of the seminormal diagonal entry</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-crystal-r-matrix-sub-lemma</dd>
+<dt>cites</dt><dd><ul><li>references/hoefsmit1974</li><li>references/wenzl1988</li></ul></dd>
+<dt>text</dt><dd>crystal-r-matrix-sub-lemma-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-q-alg-9712003v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-q-alg-9712003v1",
+  "contains": [
+    "library/arxiv-q-alg-9712003v1/sections/page-001",
+    "library/arxiv-q-alg-9712003v1/sections/page-002",
+    "library/arxiv-q-alg-9712003v1/sections/page-003",
+    "library/arxiv-q-alg-9712003v1/sections/page-004",
+    "library/arxiv-q-alg-9712003v1/sections/page-005",
+    "library/arxiv-q-alg-9712003v1/sections/page-006",
+    "library/arxiv-q-alg-9712003v1/sections/page-007",
+    "library/arxiv-q-alg-9712003v1/sections/page-008",
+    "library/arxiv-q-alg-9712003v1/sections/page-009",
+    "library/arxiv-q-alg-9712003v1/sections/page-010",
+    "library/arxiv-q-alg-9712003v1/sections/page-011",
+    "library/arxiv-q-alg-9712003v1/sections/page-012",
+    "library/arxiv-q-alg-9712003v1/sections/page-013",
+    "library/arxiv-q-alg-9712003v1/sections/page-014",
+    "library/arxiv-q-alg-9712003v1/sections/page-015",
+    "library/arxiv-q-alg-9712003v1/sections/page-016",
+    "library/arxiv-q-alg-9712003v1/sections/page-017",
+    "library/arxiv-q-alg-9712003v1/sections/page-018",
+    "library/arxiv-q-alg-9712003v1/sections/page-019",
+    "library/arxiv-q-alg-9712003v1/sections/page-020",
+    "library/arxiv-q-alg-9712003v1/sections/page-021",
+    "library/arxiv-q-alg-9712003v1/sections/page-022",
+    "library/arxiv-q-alg-9712003v1/sections/page-023",
+    "library/arxiv-q-alg-9712003v1/sections/page-024",
+    "library/arxiv-q-alg-9712003v1/sections/page-025",
+    "library/arxiv-q-alg-9712003v1/sections/page-026",
+    "library/arxiv-q-alg-9712003v1/sections/page-027",
+    "library/arxiv-q-alg-9712003v1/sections/page-028",
+    "library/arxiv-q-alg-9712003v1/sections/page-029",
+    "library/arxiv-q-alg-9712003v1/sections/page-030",
+    "library/arxiv-q-alg-9712003v1/sections/page-031",
+    "library/arxiv-q-alg-9712003v1/sections/page-032",
+    "library/arxiv-q-alg-9712003v1/sections/page-033"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "arXiv:q-alg/9712003v1 29 Nov 1997 — A spider is an axiomatization of the representation theory of a group, quantum group, Lie algebra, or other group or group-like object.\n\n**arXiv:q-alg/9712003v1 29 Nov 1997**\n\n*GREG KUPERBERG*\n\n33 pp, 33 sections.\n\n**Abstract.** A spider is an axiomatization of the representation theory of a group, quantum group, Lie algebra, or other group or group-like object. It is also known as a spherical category, or a strict, monoidal category with a few extra properties, or by several other names. A recently useful point of view, developed by other authors, of the representation theory of sl(2) has been to present it as a spider by generators and relations. That is, one has an algebraic spider, deﬁned by invariants of linear representations, and one identiﬁes it as isomorphic to a combinatorial spider, given by generators and relations. We generalize this approach to the rank 2 simple Lie algebras, namely A2, B2, and G2.\n\n**Outline.** Page 1; Page 2; Page 3; Page 4; Page 5; Page 6; Page 7; Page 8; Page 9; Page 10; Page 11; Page 12; Page 13; Page 14; Page 15; Page 16; Page 17; Page 18\n\n**Extracted claims (proposals, not verified).**\n- Theorem 2.1: There exist isomorphisms φn : Wn →Inv(V ⊗n).\n- Theorem 2.1: has few consequences in isolation; it only says that web spaces have the same dimension\n- Theorem 2.2: If a = −2, then the isomorphisms φn : Wn →Inv(V ⊗n) can be uniquely\n- Theorem 2.3: Let N = (n1, . . . , nk) be a multi-index, with\n- Theorem 2.4: If N is a multi-index, then\n- Theorem 5.1: The morphism Φ from the combinatorial to the algebraic A2, B2, or G2 spider is surjective",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv metadata record (https://export.arxiv.org/oai2?verb=GetRecord&identifier=oai:arXiv.org:q-alg/9712003&metadataPrefix=arXiv), submitted 1997-11-29, assumed licence per http://arxiv.org/licenses/assumed-1991-2003/",
+    "written_by": "arxiv-source.py"
+  },
+  "meta": {
+    "doc_id": "arxiv-q-alg-9712003v1",
+    "source_file": "arxiv-q-alg-9712003v1.pdf",
+    "source_sha256": "2b2b06a737702f5976cc591105e010f25d6ff3b5b0ebd7f5aa62d13dde2e65e0",
+    "granularity": "page",
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

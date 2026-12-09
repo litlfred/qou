@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a5p6",
+  "dcterms:title": "setup-folio-assistant: platform clone silently sat 65 commits off-pin; qa-sweep dirties it and freezes the checkout",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:50:54Z",
+  "dcterms:modified": "2026-08-29T20:04:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a5p6--setup-folio-assistant-platform-clone-silently-sat.md"
+  },
+  "dcterms:description": "## The defect\n\n`scripts/setup-folio-assistant.sh` moves the platform clone to `$REF` **only when\nthe clone's tree is clean** (\"never clobber uncommitted local work\"). When it is\ndirty it prints a bare `info` line and moves on.\n\n`qa-sweep` rewrites `content/pipeline/script-sidecars/*.script.json`\n(`last_run_at`, `deps_hash`, `script_hash`) **on every run**. So any use of the\npipeline dirties the clone, and from then on the checkout step is silently\nskipped forever. The more the pipeline is used, the more permanently stale it\nbecomes.\n\n**Measured this session:** the clone sat at `c396c1f`, **65 commits behind the\npin** `e1030e8` (`.folio-assistant-pin`). Nothing reported it — not the setup\nscript, not `check-sidecars.sh`, not the session-start hook.\n\n## The cost — a session's QA findings, wrong\n\nEvery `qa-sweep` I ran used that off-pin code, and two findings I reported were\nartifacts of it:\n\n* **RETRACTED — \"a per-block `qa-sweep` degrades detangler verdicts.\"** I measured\n  36 `detangler-* pass -> n/a` flips and one `detangler-no-forward-ref fail/major\n  -> n/a`, and discarded a 10-block drain to avoid erasing a recorded major\n  finding. Re-tested **at the pin**: `physics-names-knot-operations` gives\n  **0 verdict changes** and retains `findings: 0 critical, 1 major`. The drain is\n  safe at the pinned version. The finding was the stale clone, not the sweep.\n* **STANDS — the label-less-prose enumeration gap.** `walkBlocks(walkRoot)` does\n  not enumerate a `prose()` block with no label (`blocks: 0`). Fixed upstream in\n  folio-assistant `b48cff7` (\"walk: separate what is in the graph from what prose\n  ships\", adds `includeUnlabelled: true`) — but the **pin predates that commit**,\n  so it is live for qou until the pin is bumped. Of the 51 criterion-stale\n  sidecars, 45 are labelled (targetable) and 5 are not.\n\nUnaffected: the 376 / 51 / 325 sidecar-state measurement on `qou-zjfs` is computed\nfrom committed `.qa.json` bytes, not by running the pipeline, so it is independent\nof clone version and stands.\n\n## The fix in this branch\n\n`report_off_ref()` — after the fast-forward attempt **and** on the dirty-tree\npath, compare `HEAD` against the resolved `$REF` and, when they differ, `warn`\nwith the distance, the actual HEAD, and the one-line remedy. `$REF` may be a\nbranch **or a pinned SHA**, so it resolves `origin/$REF` first and falls back to\n`$REF` itself — the first cut compared against `origin/<sha>`, which silently\nmatches nothing and never fired.\n\nVerified both directions: silent at the pin; at `HEAD~7` + dirty it reports\n*\"NOT at e1030e8… (40 commit(s) behind); it is at 1dd31a3\"*.\n\n## Not done here\n\nBumping `.folio-assistant-pin` to pick up `b48cff7` (and 235 other commits) is an\nowner call with its own blast radius — the pin exists precisely so the pipeline\ndoes not move under the corpus. Flagged, not done.\n\n\n## Closed 2026-08-29\n\nThe pin bump this bean deferred was done: #5561, merged. Main carries `428ca5c98c` and\n`report_off_ref` is silent against it. Re-verified in [docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md](docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md)."
+}

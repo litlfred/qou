@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:radial-star-self-consistent-qalpha-and-prolate-wkb</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-radial-star-self-consistent-qalpha-and-prolate-wkb",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:radial-star-self-consistent-qalpha-and-prolate-wkb",
+  "kind": "proof",
+  "title": "Modulo-$2$ $\\alpha$-line parity reduction, cleared radial-star polynomial telescoping, inertia trace elimination, and quartic sum-of-squares Jensen decomposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb"
+  ],
+  "leanRef": "qou:QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb.radial_star_qalpha_and_prolate_wkb_package",
+  "text": "radial-star-self-consistent-qalpha-and-prolate-wkb-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-radial-star-self-consistent-qalpha-and-prolate-wkb/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:radial-star-self-consistent-qalpha-and-prolate-wkb</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-radial-star-self-consistent-qalpha-and-prolate-wkb</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:radial-star-self-consistent-qalpha-and-prolate-wkb">en/quantum-observable-universe/#prf:radial-star-self-consistent-qalpha-and-prolate-wkb</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Modulo-<code class="language-math math-inline">2</code> <code class="language-math math-inline">\alpha</code>-line parity reduction, cleared radial-star polynomial telescoping, inertia trace elimination, and quartic sum-of-squares Jensen decomposition.</strong> For Item 1, reducing modulo <code class="language-math math-inline">2</code> gives <code class="language-math math-inline">(Z + 2) \bmod 2 = Z \bmod 2</code> and <code class="language-math math-inline">(N + 2) \bmod 2 = N \bmod 2</code>, so <code class="language-math math-inline">u(Z + 2, N + 2) = u(Z, N)</code> and the three-way conditional defining <code class="language-math math-inline">\varepsilon_{\mathrm{pair}}</code> takes identical branches at <code class="language-math math-inline">(Z + 2, N + 2)</code> and <code class="language-math math-inline">(Z, N)</code>. Substituting <code class="language-math math-inline">\varepsilon_{\mathrm{pair}}(Z + 2, N + 2) = \varepsilon_{\mathrm{pair}}(Z, N)</code> yields <code class="language-math math-inline">\varepsilon_{\mathrm{pair}}(Z + 2, N + 2)\,\delta_{\mathrm{p}} - \varepsilon_{\mathrm{pair}}(Z, N)\,\delta_{\mathrm{d}} = \varepsilon_{\mathrm{pair}}(Z, N)(\delta_{\mathrm{p}} - \delta_{\mathrm{d}})</code>, which vanishes when <code class="language-math math-inline">\delta_{\mathrm{p}} = \delta_{\mathrm{d}} = \delta</code>. For <code class="language-math math-inline">(2k + 2, 2m)</code> and <code class="language-math math-inline">(2k + 1, 2m + 1)</code>, <code class="language-math math-inline">(2k + 2) \bmod 2 + (2m) \bmod 2 = 0</code> whereas <code class="language-math math-inline">(2k + 1) \bmod 2 + (2m + 1) \bmod 2 = 1 + 1 = 2</code>, so <code class="language-math math-inline">\varepsilon_{\mathrm{pair}}</code> evaluates to <code class="language-math math-inline">1</code> and <code class="language-math math-inline">-1</code> respectively, giving <code class="language-math math-inline">1 \cdot \delta - (-1)\cdot \delta = 2\delta</code>.</p>
+<p>For Item 2, expanding the binomial differences <code class="language-math math-inline">(u + 2) - u = 2</code>, <code class="language-math math-inline">(u + 2)^2 - u^2 = 4(u + 1)</code>, <code class="language-math math-inline">(u + 2)^3 - u^3 = 6 u^2 + 12 u + 8 = 2(3 u^2 + 6 u + 4)</code>, and <code class="language-math math-inline">(u + 2)^4 - u^4 = 8 u^3 + 24 u^2 + 32 u + 16 = 4(u + 1)(2 u^2 + 4 u + 4)</code> inside <code class="language-math math-inline">P_{\mathrm{cl}}(g, c, u + 2) - P_{\mathrm{cl}}(g, c, u)</code> cancels <code class="language-math math-inline">g^4 c_0</code> and gives the stated cubic polynomial in <code class="language-math math-inline">u</code>. Writing <code class="language-math math-inline">B_{\mathrm{disc}}(z, n) = B^\star(z, n) + \eta_{\mathrm{step}}(z, n)</code> with <code class="language-math math-inline">\eta_{\mathrm{step}}(2, 2) = 0</code>, expanding <code class="language-math math-inline">Q_\alpha^{\mathrm{self}}(B^\star; Z, N) - Q_\alpha^{\mathrm{self}}(B_{\mathrm{disc}}; Z, N) = \bigl(B^\star(Z - 2, N - 2) + B^\star(2, 2) - B^\star(Z, N)\bigr) - \bigl(B^\star(Z - 2, N - 2) + \eta_{\mathrm{step}}(Z - 2, N - 2) + B^\star(2, 2) + 0 - B^\star(Z, N) - \eta_{\mathrm{step}}(Z, N)\bigr)</code> leaves <code class="language-math math-inline">\eta_{\mathrm{step}}(Z, N) - \eta_{\mathrm{step}}(Z - 2, N - 2)</code>. Ring homomorphism casts give <code class="language-math math-inline">(N + 2) - (Z + 2) = N - Z</code> in <code class="language-math math-inline">R</code>, so <code class="language-math math-inline">(A + 4)\bigl(A\,E_{\mathrm{kin,d}}\bigr) - A\bigl((A + 4)\,E_{\mathrm{kin,p}}\bigr) = ((A + 4) - A)\,a_{\mathrm{kin}}(N - Z)^2 = 4 a_{\mathrm{kin}}(N - Z)^2</code>; over a strict linearly ordered commutative ring, <code class="language-math math-inline">N \neq Z</code> implies <code class="language-math math-inline">(N - Z)^2 > 0</code>, whence <code class="language-math math-inline">4 a_{\mathrm{kin}}(N - Z)^2 > 0</code> for <code class="language-math math-inline">a_{\mathrm{kin}} > 0</code>. Evaluating <code class="language-math math-inline">Q_\alpha^{\mathrm{self}}(B_{\mathrm{smooth}} + B_{\mathrm{hoop}}) - Q_\alpha^{\mathrm{self}}(B_{\mathrm{smooth}}) = B_{\mathrm{hoop}}(Z - 2, N - 2) + B_{\mathrm{hoop}}(2, 2) - B_{\mathrm{hoop}}(Z, N)</code> at <code class="language-math math-inline">(Z^\star, N^\star)</code> gives <code class="language-math math-inline">0 + 0 - \Delta B_{\mathrm{hoop}} = -\Delta B_{\mathrm{hoop}}</code>, while at <code class="language-math math-inline">(Z^\star + 2, N^\star + 2)</code> it gives <code class="language-math math-inline">\Delta B_{\mathrm{hoop}} + 0 - 0 = \Delta B_{\mathrm{hoop}} > 0</code>, whose difference is <code class="language-math math-inline">\Delta B_{\mathrm{hoop}} - (-\Delta B_{\mathrm{hoop}}) = 2\Delta B_{\mathrm{hoop}} > 0</code>.</p>
+<p>For Item 3, expanding <code class="language-math math-inline">(M_y + M_z) + (M_x + M_z) - 2(M_x + M_y) = 2 M_z - M_x - M_y = Q_{20}</code> and <code class="language-math math-inline">(M_x + M_y) + (M_y + M_z) + (M_x + M_z) = 2(M_x + M_y + M_z)</code> establishes both inertia identities, which vanish and equate when <code class="language-math math-inline">M_x = M_y = M_z</code>. On the four vertices <code class="language-math math-inline">(-1, -1, -1), (1, 1, -1), (1, -1, 1), (-1, 1, 1)</code>, each coordinate square equals <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">M_x = M_y = M_z = 4</code>, <code class="language-math math-inline">Q_{20} = 0</code>, and <code class="language-math math-inline">I_x = I_y = I_z = 8</code>. For <code class="language-math math-inline">(M_x, M_y, M_z) = (M_0 + 2 x_v^2, M_0 + 2 y_v^2, M_0 + 2 z_v^2)</code>, <code class="language-math math-inline">Q_{20} = 2\bigl(2 z_v^2 - (x_v^2 + y_v^2)\bigr) > 0</code> whenever <code class="language-math math-inline">x_v^2 + y_v^2 &#x3C; 2 z_v^2</code>, whence <code class="language-math math-inline">(I_x + I_y) - 2 I_z = Q_{20} > 0</code>.</p>
+<p>For Item 4, <code class="language-math math-inline">(u_0 + 2 b_2) + 2(u_0 - b_2) = 3 u_0</code> directly. Completing the squares gives <code class="language-math math-inline">\mathcal{J}_2(u_0) = 1 + (1 + u_0)^2 > 0</code> and <code class="language-math math-inline">4\mathcal{J}_4(u_0) = (2 u_0^2 + 4 u_0 + 4)^2 + 16(u_0 + 2)^2 + 16 > 0</code>, so <code class="language-math math-inline">\mathcal{J}_4(u_0) > 0</code>. Direct polynomial expansion gives <code class="language-math math-inline">\mathcal{J}_2(u_0 + 2 b_2) + 2\mathcal{J}_2(u_0 - b_2) - 3\mathcal{J}_2(u_0) = (2 b_2)^2 + 2(-b_2)^2 = 6 b_2^2</code> and <code class="language-math math-inline">3\bigl(\mathcal{J}_4(u_0 + 2 b_2) + 2\mathcal{J}_4(u_0 - b_2) - 3\mathcal{J}_4(u_0)\bigr) = 216 b_2^2 + 216 u_0 b_2^2 + 108 u_0^2 b_2^2 + 72 b_2^3 + 72 u_0 b_2^3 + 54 b_2^4 = 6 b_2^2\bigl(2(3 u_0 + b_2 + 3)^2 + 7 b_2^2 + 18\bigr)</code>, both strictly positive whenever <code class="language-math math-inline">b_2 \neq 0</code> because <code class="language-math math-inline">b_2^2 > 0</code> and <code class="language-math math-inline">(3 u_0 + b_2 + 3)^2 \ge 0</code>. Under <code class="language-math math-inline">T_{1/2}^{\mathrm{sph}}\,\mathcal{T}_{\mathrm{sph}} = C_0</code> and <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}}(\mathcal{T}_{\mathrm{pole}} + 2\mathcal{T}_{\mathrm{eq}}) = 3 C_0</code>, subtracting the second equation from <code class="language-math math-inline">3</code> times the first yields <code class="language-math math-inline">(T_{1/2}^{\mathrm{sph}} - T_{1/2}^{\mathrm{prol}})(\mathcal{T}_{\mathrm{pole}} + 2\mathcal{T}_{\mathrm{eq}}) = T_{1/2}^{\mathrm{sph}}\bigl((\mathcal{T}_{\mathrm{pole}} + 2\mathcal{T}_{\mathrm{eq}}) - 3\mathcal{T}_{\mathrm{sph}}\bigr) > 0</code>; since <code class="language-math math-inline">\mathcal{T}_{\mathrm{pole}} + 2\mathcal{T}_{\mathrm{eq}} > 3\mathcal{T}_{\mathrm{sph}} > 0</code>, cancelling its positive sign gives <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}} &#x3C; T_{1/2}^{\mathrm{sph}}</code>. Finally, <code class="language-math math-inline">0 &#x3C; S_\alpha \le 1</code> with <code class="language-math math-inline">S_\alpha \in R^\times</code> implies <code class="language-math math-inline">1 - S_\alpha \ge 0</code> and <code class="language-math math-inline">T_{1/2}^{\mathrm{sph}} S_\alpha^{-1} - T_{1/2}^{\mathrm{sph}} = T_{1/2}^{\mathrm{sph}} S_\alpha^{-1}(1 - S_\alpha) \ge 0</code>, so <code class="language-math math-inline">T_{\mathrm{ref}} &#x3C; T_{1/2}^{\mathrm{sph}} \le T_{1/2}^{\mathrm{sph}} S_\alpha^{-1}</code>, whereas <code class="language-math math-inline">0 &#x3C; T_{1/2}^{\mathrm{prol}} \le T_{\mathrm{ref}}</code> with <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}}, T_{\mathrm{ref}} \in R^\times</code> makes <code class="language-math math-inline">S_{\mathrm{req}} = T_{1/2}^{\mathrm{prol}} T_{\mathrm{ref}}^{-1} \in R^\times</code> satisfy <code class="language-math math-inline">0 &#x3C; S_{\mathrm{req}}</code>, <code class="language-math math-inline">1 - S_{\mathrm{req}} = T_{\mathrm{ref}}^{-1}(T_{\mathrm{ref}} - T_{1/2}^{\mathrm{prol}}) \ge 0</code>, and <code class="language-math math-inline">T_{1/2}^{\mathrm{prol}} S_{\mathrm{req}}^{-1} = T_{\mathrm{ref}}</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:radial-star-self-consistent-qalpha-and-prolate-wkb</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Modulo-$2$ $\alpha$-line parity reduction, cleared radial-star polynomial telescoping, inertia trace elimination, and quartic sum-of-squares Jensen decomposition</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb.radial_star_qalpha_and_prolate_wkb_package</dd>
+<dt>text</dt><dd>radial-star-self-consistent-qalpha-and-prolate-wkb-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

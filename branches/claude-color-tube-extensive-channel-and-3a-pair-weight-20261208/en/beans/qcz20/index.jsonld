@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qcz20",
+  "dcterms:title": "Front C (P!=NP gate): H1(Sigma_4) non-algebraic residue carrier",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-31T20:00:00Z",
+  "dcterms:modified": "2026-11-29T10:26:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz20--front-c-h1-residue-carrier.md"
+  },
+  "dcterms:description": "The P!=NP gate (per merged #4264 algebrization obstruction): the separating\nresidue must be NON-ALGEBRAIC. chi(A)=-6 is FORCED (Bring terminality), so the\nresidue lives canonically in H1(Sigma_4)/HH^2(U_q) — genuinely topological.\n- C1 (tractable, structural): build the H1(Sigma_4) residue observation as a\n  concrete SkeinObservationSystem; state non-algebraicity (no poly shortcut) as a\n  content-bearing §3b-tax PRIMARY conjecture carrier (honest open, no instance),\n  wiring no_horizon_cost_of_polyObservable to Bring's terminal cohomology.\n  Formalizes the gate PRECISELY — CANNOT close it (that IS P!=NP).\nCoordinate with #4141 (owns the P!=NP carrier) — do NOT proliferate; propose to\nland there. Anti-laundering: no instance = honest open; proves nothing about P!=NP.\n\n\n## Round 70 Update (2026-11-18T12:11:25Z)\n- Addressed in PR `litlfred/qou#8466` (HEAD `57eaba11f749480e8b98e9c5a6020b79b2d5a529`, C1 `ac0018f69fff5e2dec418784b19d5c431d4ed5f3`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

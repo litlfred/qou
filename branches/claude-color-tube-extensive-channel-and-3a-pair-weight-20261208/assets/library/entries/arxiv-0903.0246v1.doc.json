@@ -1,0 +1,910 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-0903.0246v1",
+  "title": "arxiv-0903.0246v1",
+  "variant": "pdf",
+  "pages": 30,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Notations and preliminaries",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-notations-and-preliminaries"
+    },
+    {
+      "level": 2,
+      "title": "Hasse–Schmidt derivations",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-hasseschmidt-derivations"
+    },
+    {
+      "level": 2,
+      "title": "Rings of differential operators",
+      "number": null,
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-rings-of-differential-operators"
+    },
+    {
+      "level": 2,
+      "title": "Exponential type series and divided powers",
+      "number": null,
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-exponential-type-series-and-divided-powers"
+    },
+    {
+      "level": 1,
+      "title": "Main Results",
+      "number": null,
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-main-results"
+    },
+    {
+      "level": 2,
+      "title": "The embedding A/k: `39`42`\"613A``45`47`\"603Agr`39`42`\"613A``45`47`\"603ADiffA/k -3mu(`39`42`\"613A``45`47`\"603ASymA/k)*gr",
+      "number": null,
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "The total symbol of a Hasse–Schmidt derivation",
+      "number": null,
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-the-total-symbol-of-a-hasseschmidt-derivation"
+    },
+    {
+      "level": 2,
+      "title": "Relationship with differential smoothness",
+      "number": null,
+      "page": 23,
+      "pageLabel": "23",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-relationship-with-differential-smoothness"
+    },
+    {
+      "level": 1,
+      "title": "Examples and questions",
+      "number": null,
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-examples-and-questions"
+    },
+    {
+      "level": 2,
+      "title": "Logarithmic objects",
+      "number": null,
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-logarithmic-objects"
+    },
+    {
+      "level": 2,
+      "title": "Questions",
+      "number": null,
+      "page": 29,
+      "pageLabel": "29",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-questions"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 4,
+      "labelStart": "1",
+      "labelEnd": "4",
+      "words": 1303,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "syma derk",
+          "heading": false
+        },
+        {
+          "term": "grd diﬀa",
+          "heading": false
+        },
+        {
+          "term": "diﬀa sym",
+          "heading": false
+        },
+        {
+          "term": "graded a-algebras",
+          "heading": false
+        },
+        {
+          "term": "k-linear diﬀerential",
+          "heading": false
+        },
+        {
+          "term": "hasse schmidt",
+          "heading": false
+        },
+        {
+          "term": "canonical divided",
+          "heading": false
+        },
+        {
+          "term": "divided powers",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:0903.0246v1 [math.AC] 2 Mar 2009 Hasse–Schmidt derivations, divided powers and diﬀerential smoothness L. Narv´aez Macarro∗ Abstract Let k be a commutative ring, A a commutative k-algebra and D the ﬁltered ring of k-linear diﬀerential operators of A. We prove that: (1) The graded ring gr D admits a canonical embedding θ into the graded dual of the symmetric algebra of the module ΩA/k of diﬀerentials of A over",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-notations-and-preliminaries",
+      "number": null,
+      "title": "Notations and preliminaries",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 102,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "derk",
+          "heading": false
+        },
+        {
+          "term": "preliminaries",
+          "heading": true
+        },
+        {
+          "term": "a-module",
+          "heading": false
+        }
+      ],
+      "extract": "Notations and preliminaries All rings and algebras considered in this paper are assumed to be commutative with unit element. For any family x = {xi}i∈I of elements in a ring and for any ﬁnite subset L ⊂I, we denote xL = Q i∈L xi. For any integer n ≥1 we will denote [n] = {1, . . . , n} and [0] = ∅. Let k be ring, A a k-algebra and M an A-module. We denote by Derk(A, M) the A-module of k-linear derivations from A to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-hasseschmidt-derivations",
+      "number": null,
+      "title": "Hasse–Schmidt derivations",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 6,
+      "labelStart": "4",
+      "labelEnd": "6",
+      "words": 1261,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hasse schmidt",
+          "heading": true
+        },
+        {
+          "term": "schmidt derivations",
+          "heading": true
+        },
+        {
+          "term": "derivation hsk",
+          "heading": false
+        },
+        {
+          "term": "a-module derk",
+          "heading": false
+        },
+        {
+          "term": "iderk",
+          "heading": false
+        },
+        {
+          "term": "k-derivation",
+          "heading": false
+        },
+        {
+          "term": "ida",
+          "heading": false
+        },
+        {
+          "term": "integrable",
+          "heading": false
+        }
+      ],
+      "extract": "Hasse–Schmidt derivations In this section, k f−→A g−→B will be ring homomorphisms. For each integer m ≥0 we set Bm = B[t]/(tm+1) and for m = ∞, B∞= B[[t]]. We can view Bm as a k–algebra in a natural way (for m ≤∞). A Hasse–Schmidt derivation (over k) ([7]; see also [10], §27, and [13], [14] for more recent references) of length m ≥1 (resp. of length ∞) from A to B, is a sequence D = (D0, D1, . . . , Dm) (resp. D =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-rings-of-differential-operators",
+      "number": null,
+      "title": "Rings of differential operators",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 9,
+      "labelStart": "6",
+      "labelEnd": "9",
+      "words": 884,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "diﬀa",
+          "heading": false
+        },
+        {
+          "term": "diﬀ",
+          "heading": false
+        },
+        {
+          "term": "k-linear diﬀerential",
+          "heading": false
+        },
+        {
+          "term": "derk",
+          "heading": false
+        },
+        {
+          "term": "homk",
+          "heading": false
+        },
+        {
+          "term": "map homa",
+          "heading": false
+        },
+        {
+          "term": "hasse schmidt",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential operators",
+          "heading": false
+        }
+      ],
+      "extract": "Rings of diﬀerential operators A general reference for the notions and results in this section is [4], §16, 16.8. 6 Let k f−→A g−→B be ring homomorphisms and let E, F be two A-modules. The k-module Homk(E, F) has a natural structure of (A; A)-bimodule: (a, h) ∈A × Homk(E, F) 7→ah := [e ∈E 7→(ah)(e) = ah(e) ∈F], (h, a) ∈Homk(E, F) × A 7→ha := [e ∈E 7→(ha)(e) = h(ae) ∈F]. For h ∈Homk(E, F) and a ∈A let us write [h, a]",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-exponential-type-series-and-divided-powers",
+      "number": null,
+      "title": "Exponential type series and divided powers",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 15,
+      "labelStart": "9",
+      "labelEnd": "15",
+      "words": 2524,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sder",
+          "heading": false
+        },
+        {
+          "term": "a-linear isomorphism",
+          "heading": false
+        },
+        {
+          "term": "a-linear map",
+          "heading": false
+        },
+        {
+          "term": "divided powers",
+          "heading": true
+        },
+        {
+          "term": "graded a-algebras",
+          "heading": false
+        },
+        {
+          "term": "exponential type",
+          "heading": true
+        },
+        {
+          "term": "derk",
+          "heading": false
+        },
+        {
+          "term": "k-multiderivation",
+          "heading": false
+        }
+      ],
+      "extract": "Exponential type series and divided powers General references for the notions and results in this section are [11, 12] and [2]. Let B be an A-algebra and let m ≥1 be an integer or m = ∞. The substitution t 7→t + t′ gives rise to an homomorphism of A-algebras R(t) ∈Bm = B[[t]]/(tm+1) 7→R(t + t′) ∈B[[t, t′]]/(t, t′)m+1. (1.3.1) Definition. An element R = R(t) = Pm i=0 Riti in Bm = B[[t]]/(tm+1) is said to be of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-main-results",
+      "number": null,
+      "title": "Main Results",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 19,
+      "labelStart": "15",
+      "labelEnd": "19",
+      "words": 1346,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "grn diﬀ",
+          "heading": false
+        },
+        {
+          "term": "diﬀ homa",
+          "heading": false
+        },
+        {
+          "term": "dxn",
+          "heading": false
+        },
+        {
+          "term": "diﬀa sym",
+          "heading": false
+        },
+        {
+          "term": "a-linear map",
+          "heading": false
+        },
+        {
+          "term": "nxn",
+          "heading": false
+        },
+        {
+          "term": "graded a-algebras",
+          "heading": false
+        },
+        {
+          "term": "sder",
+          "heading": false
+        }
+      ],
+      "extract": "Main Results 2.1 The embedding θA/k : gr DiﬀA/k֒ → \u0000Sym ΩA/k \u0001∗ gr Let A be a ﬁxed k-algebra. For the sake of simplicity, we will omit the subscript “A/k” everywhere: P∗= P∗ A/k, I = IA/k, Ω= ΩA/k(= I/I2), d : A →Ωthe universal diﬀerential, Diﬀ∗= Diﬀ∗ A/k, etc. Let us denote by υ : Sym Ω= Sym I/I2 −→grI P = ∞ M i=0 Ii/Ii+1 (11) the canonical epimorphism of graded A-algebras. Let n ≥0 be an integer. We know that the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-the-total-symbol-of-a-hasseschmidt-derivation",
+      "number": null,
+      "title": "The total symbol of a Hasse–Schmidt derivation",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 23,
+      "labelStart": "19",
+      "labelEnd": "23",
+      "words": 1255,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hasse schmidt",
+          "heading": true
+        },
+        {
+          "term": "schmidt derivation",
+          "heading": true
+        },
+        {
+          "term": "total symbol",
+          "heading": true
+        },
+        {
+          "term": "iderk",
+          "heading": false
+        },
+        {
+          "term": "diﬀa",
+          "heading": false
+        },
+        {
+          "term": "hsk",
+          "heading": false
+        },
+        {
+          "term": "derk",
+          "heading": false
+        },
+        {
+          "term": "dxn",
+          "heading": false
+        }
+      ],
+      "extract": "The total symbol of a Hasse–Schmidt derivation Let A be a ﬁxed k-algebra. In this section, we will see how the diagram gr DiﬀA/k θA/k/ \u0000Sym ΩA/k \u0001∗ gr Γ IDerk(A) nat. / Γ Derk(A) φ O can be completed up to a commutative diagram. (2.2.1) Definition. For any Hasse–Schmidt derivation D ∈HSk(A; m) we deﬁne its total symbol by Σm(D) = m X i=0 σi(Di)ti ∈ \u0000gr DiﬀA/k \u0001 m = \u0000gr DiﬀA/k \u0001 [[t]]/(tm+1). It is clear that Σm(D)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-relationship-with-differential-smoothness",
+      "number": null,
+      "title": "Relationship with differential smoothness",
+      "level": 2,
+      "pageStart": 23,
+      "pageEnd": 26,
+      "labelStart": "23",
+      "labelEnd": "26",
+      "words": 1381,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sym derk",
+          "heading": false
+        },
+        {
+          "term": "diﬀa sym",
+          "heading": false
+        },
+        {
+          "term": "iderk",
+          "heading": false
+        },
+        {
+          "term": "graded a-algebras",
+          "heading": false
+        },
+        {
+          "term": "diﬀ",
+          "heading": false
+        },
+        {
+          "term": "hasse schmidt",
+          "heading": false
+        },
+        {
+          "term": "projective a-module",
+          "heading": false
+        },
+        {
+          "term": "schmidt derivation",
+          "heading": false
+        }
+      ],
+      "extract": "Relationship with diﬀerential smoothness (2.3.1) Proposition. If the homomorphism of graded A-algebras θA/k : gr DiﬀA/k֒ → \u0000Sym ΩA/k \u0001∗ gr ≡SDer• k(A) is surjective (and so an isomorphism), then IDerk(A) = Derk(A). Proof. For simplicity, we will omit the subscript “A/k”. Let δ ∈Derk(A) be a derivation. We will show by induction on n ≥0 that there are Dn ∈Diﬀ(n) such that D0 = IdA, D1 = δ and [Dm, a] = m−1 X i=0",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-examples-and-questions",
+      "number": null,
+      "title": "Examples and questions",
+      "level": 1,
+      "pageStart": 26,
+      "pageEnd": 27,
+      "labelStart": "26",
+      "labelEnd": "27",
+      "words": 161,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "k-algebra",
+          "heading": false
+        },
+        {
+          "term": "hsk",
+          "heading": false
+        },
+        {
+          "term": "questions",
+          "heading": true
+        }
+      ],
+      "extract": "Examples and questions In this section we will assume that our k-algebra A is a quotient of the ambient k-algebra R = k[x1, . . . , xn] or R = k[[x1, . . . , xn]] by an ideal J. Let us denote by π : R →A = R/J the natural projection and by ∆(α) : R →R, α ∈Nn, Taylor’s k-linear diﬀerential operators. The following properties hold: 26 ∆(α)(xβ) = \u001a \u0000β α \u0001 xβ−α if β ≥α 0 if β̸ ≥α. ∆(α) ◦∆(β) = ∆(β) ◦∆(α) = \u0000α+β α \u0001",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-logarithmic-objects",
+      "number": null,
+      "title": "Logarithmic objects",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 29,
+      "labelStart": "27",
+      "labelEnd": "29",
+      "words": 989,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "j-logarithmic k-linear",
+          "heading": false
+        },
+        {
+          "term": "hasse schmidt",
+          "heading": false
+        },
+        {
+          "term": "hsk",
+          "heading": false
+        },
+        {
+          "term": "derk",
+          "heading": false
+        },
+        {
+          "term": "schmidt derivation",
+          "heading": false
+        },
+        {
+          "term": "iderk",
+          "heading": false
+        },
+        {
+          "term": "m-integrable",
+          "heading": false
+        },
+        {
+          "term": "logarithmic",
+          "heading": true
+        }
+      ],
+      "extract": "Logarithmic objects (3.1.1) Definition. A k-linear derivation δ : R →R will be called J- logarithmic if δ(J) ⊂J. The set of k-linear derivations of R which are J- logarithmic will be denoted by Derk(log J). It is clear that Derk(log J) is a R-submodule of Derk(R), and that any δ ∈Derk(log J) gives rise to a unique δ ∈Derk(A) satisfying δ ◦π = π ◦δ. Moreover, the sequence of R-modules 0 →J Derk(R) incl. −−−→Derk(log",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-questions",
+      "number": null,
+      "title": "Questions",
+      "level": 2,
+      "pageStart": 29,
+      "pageEnd": 30,
+      "labelStart": "29",
+      "labelEnd": "30",
+      "words": 550,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "j-logarithmic",
+          "heading": false
+        },
+        {
+          "term": "sch emas",
+          "heading": false
+        },
+        {
+          "term": "m-integrable",
+          "heading": false
+        },
+        {
+          "term": "sevilla",
+          "heading": false
+        },
+        {
+          "term": "derk",
+          "heading": false
+        },
+        {
+          "term": "k-algebras",
+          "heading": false
+        },
+        {
+          "term": "derivations",
+          "heading": false
+        },
+        {
+          "term": "tested",
+          "heading": false
+        }
+      ],
+      "extract": "Questions Let D = (Id, D1, . . . , Dm) be a J-logarithmic Hasse–Schmidt derivation (over k) of length m of R and let Φ : R →Rm = R[[t]]/(tm+1) be the homomorphism of k-algebras determined by D. Since R = k[x] or R = k[[x]], Φ can be canonically lifted to an homomorphism of k-algebras eΦ : R →Rm = R[[t]]/(tm+2) and so we obtain a canonical6 (m+1)-integral eD = (Id, D1, . . . , Dm, Dm+1) ∈HSk(R; m+ 1) of D. If eD′ =",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "diﬀ derk",
+      "heading": false
+    },
+    {
+      "term": "a-module derk",
+      "heading": false
+    },
+    {
+      "term": "sym derk",
+      "heading": false
+    },
+    {
+      "term": "diﬀa diﬀ",
+      "heading": false
+    },
+    {
+      "term": "syma derk",
+      "heading": false
+    },
+    {
+      "term": "derivation hsk",
+      "heading": false
+    },
+    {
+      "term": "hasse schmidt",
+      "heading": true
+    },
+    {
+      "term": "let hsk",
+      "heading": false
+    },
+    {
+      "term": "grd diﬀa",
+      "heading": false
+    },
+    {
+      "term": "diﬀ homa",
+      "heading": false
+    },
+    {
+      "term": "iderk",
+      "heading": false
+    },
+    {
+      "term": "grn diﬀ",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 11,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 11,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p29); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 11 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-0903.0246v1"
+  }
+}

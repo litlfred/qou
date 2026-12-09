@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-886m",
+  "dcterms:title": "G2-opt3 (flux-tube qou-qpj9): refined Y-junction keeping the gluon strand (repair of the #4614 3->2 torus negative).",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T20:19:13Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-886m--g2-opt3-flux-tube-qou-qpj9-refined-y-junction-keep.md"
+  },
+  "dcterms:description": "## Progress Note (2026-11-16)\n- Formalized G2-opt3 refined Y-junction keeping the gluon strand (3-arm total Casimir 4/3 + 4/3 + 3 = 17/3, pairwise singlet attraction sum -1/6 - 3/2 - 3/2 = -19/6, and 120-deg Steiner junction balance) in `QOU/Eightfold/BringThetaBruhatAndMesonH3.lean` (`refined_y_junction_gluon_strand_casimir_certificate`) + 50-dps probe `bring_theta_bruhat_and_meson_h3_probe.py` (PR `litlfred/qou#8163`, head `bc5c91877bf9516be8cbcc8cd12c1a6501a5e983`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8163, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

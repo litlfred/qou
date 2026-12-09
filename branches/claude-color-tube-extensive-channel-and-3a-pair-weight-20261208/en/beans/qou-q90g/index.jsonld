@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q90g",
+  "dcterms:title": "Photon-pair polygon: cubic, transfer matrix, q-normal, exact three-particle LP",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T00:58:51Z",
+  "dcterms:modified": "2026-11-29T16:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qdpz/",
+    "dcterms:identifier": "qou-qdpz",
+    "dcterms:title": "EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q90g--photon-pair-polygon-cubic-transfer-matrix-q-normal.md"
+  },
+  "dcterms:description": "Thread 'Try polytope methods for three particles' (owner 2026-11-29, card 'Lean + blocks, draft PR', plus 'also transfer matrix. formalize defintions'). Branch claude/polytope-three-particle-2026-11-29. Lean QOU.Confinement.PhotonPairPolygon; KG def:photon-pair-transfer, prop:photon-pair-cubic, def:q-normal, prop:q-normal-perpendicular, rem:photon-pair-polygon; probe photon_pair_polygon_exact_lp_probe.py (exact rational reading-3 LP, exact 1.874093 threshold). Open: chain-direction transfer matrix.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

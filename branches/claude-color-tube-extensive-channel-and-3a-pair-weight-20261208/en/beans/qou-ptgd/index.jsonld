@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ptgd",
+  "dcterms:title": "PRUNE: a groupoid with a terminal object is trivial — \"EP is the terminal object of the Ptolemy groupoid\" is false as stated",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-06T10:55:26Z",
+  "dcterms:modified": "2026-09-06T11:27:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ptgd--prune-a-groupoid-with-a-terminal-object-is-trivial.md"
+  },
+  "dcterms:description": "FORMALIZE-FIRST PRUNE (AGENTS.md §Formalize-first probe discipline): settle the\ndialog's central categorical claim before any construction is built on it.\n\nCLAIM TO PROVE (elementary, generic, sorry-free, no Mathlib gap):\n  In a groupoid G, if T is terminal then Hom(X,Y) is a singleton for ALL X,Y.\n  Proof: t_X : X -> T unique; for f : X -> Y, t_Y . f = t_X so f = t_Y^{-1} . t_X.\n  Hence every automorphism group is trivial and G is equivalent to the terminal\n  category.\n\nCONSEQUENCE: the Ptolemy/Pachner groupoid has non-trivial automorphisms (the\nmapping-class group / the symmetry group of the manifold; Sym(S^3 minus 4_1) is\nnon-trivial), so it has NO terminal object. EP is a CANONICAL CHOICE — a\ndistinguished object natural under isometry, i.e. a section of a forgetful\nfunctor, or the unique minimiser of the EP convexity functional — NOT a limit.\nScope-(b) STRUCTURAL exclusion: the invariant cited is the proof above.\n\nDoes NOT refute the underlying idea (a canonical decomposition exists and is\nunique); it refutes the WORD, which matters because \"terminal object\" is what\nwould have made the construction functorial for free.\n\n## CLOSED 2026-09-06 — proved, sorry-free\n\nQOU/Mass/GroupoidTerminalDichotomy.lean, 5 declarations, commit 61f7efc74.\nlean-direct -DautoImplicit=false -s 65536, exit 0, zero warnings; #print axioms\nreports only [propext, Classical.choice, Quot.sound] on all five.\n\nBoth horns proved, so the claim fails on either reading of \"the Ptolemy\ngroupoid\": isTerminal_of_isTerminal (one terminal object makes EVERY object\nterminal -> distinguishes nothing; the unquotiented flip groupoid) and\nisEmpty_isTerminal_of_ne_id (one non-identity endomorphism rules out a terminal\nobject everywhere; Penner's MCG-orbit version). terminal_dichotomy states there\nis no middle case.\n\nClosing is correct under AGENTS.md 13a: the subject is a proved categorical\nfact, not an open conjecture. What it does NOT settle is anything about whether\na cell decomposition can carry a many-body term -- that is qou-eptr, still open."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-utri",
+  "dcterms:title": "Session: universal triangulation — EP/Ptolemy route to the binding gap",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-06T10:55:26Z",
+  "dcterms:modified": "2026-10-04T15:10:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-utri--session-universal-triangulation-ep-ptolemy-route-to-the-binding-gap.md"
+  },
+  "dcterms:description": "Owner brought a dialog proposing: Epstein–Penner canonical decomposition as the\nTERMINAL OBJECT of the Ptolemy groupoid (objects = ideal triangulations, morphisms\n= Pachner 2-3/3-2 flips), shape parameters as coordinates on a cluster X-variety,\nPachner moves as spherical twists on a derived category, EP as the unique\nBridgeland stability chamber. Asked: (a) does it reach the binding gap,\n(b) work on \"universal triangulation\", (c) interplay with Planck length,\n(d) can these give a \"universal object\".\n\nChildren: qou-ptgd (categorical prune), qou-eptr (the actual binding-gap aim),\nqou-plck (Planck / CAL-4), qou-unob (universal object, C_chi terminal).\nNothing derived, nothing wired, no number moves until owner picks a route.\n\n\n\n## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted."
+}

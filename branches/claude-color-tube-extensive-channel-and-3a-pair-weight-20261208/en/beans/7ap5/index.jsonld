@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "7ap5",
+  "dcterms:title": "Session: Prove Rosso-Jones Non-degenerate Proofs",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T14:07:42Z",
+  "dcterms:modified": "2026-06-24T14:09:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/7ap5--session-prove-rosso-jones-non-degenerate-proofs.md"
+  },
+  "dcterms:description": ""
+}

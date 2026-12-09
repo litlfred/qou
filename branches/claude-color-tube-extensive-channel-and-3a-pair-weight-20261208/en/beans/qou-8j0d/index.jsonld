@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8j0d",
+  "dcterms:title": "A_ω step 1: crack the 4₁ index assembly via DGG appendix B anchors",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T22:01:00Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8j0d--a-%CF%89-step-1-crack-the-4-index-assembly-via-dgg-app.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** 4₁ total 3d-index assembled from DGG 1112.5179 eq 4.18, reproducing DGG's printed anchor (4.20) exactly; re-run 2026-10-10 reproduces it. It does not feed A_ω.\n\nEvidence: `computations/probes/qbeta_g3_fourone_index_assembly.py` re-run: exit 0, 0.6 s, \"reproduces (4.20) exactly: True\". Witness `qbeta-g3-fourone-index-assembly.witness.json` has 5/5 passed (anchor 4.20, symmetries 4.19, engine cross-check, q-A-poly annihilation).\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

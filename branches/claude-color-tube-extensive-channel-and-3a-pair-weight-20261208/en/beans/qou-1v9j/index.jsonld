@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1v9j",
+  "dcterms:title": "Fix agreement (disagree): photon-augmentation-jet (Bring's surface)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:44:00Z",
+  "dcterms:modified": "2026-12-07T23:44:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lfe3/",
+    "dcterms:identifier": "qou-lfe3",
+    "dcterms:title": "Drain Bring's surface result-completeness: agreement reviews (46 blocks)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1v9j--fix-agreement-disagree-photon-augmentation-jet-bri.md"
+  },
+  "dcterms:description": "Independent proof-narrative-lean-equiv review, 2026-12-07 (epic qou-lfe3), recorded in folio/quantum-observable-universe/brings-surface/photon-augmentation-jet.qa.json.\n\nFinding: disagree: hecke_sub_mul_self (PhotonJet.lean:53) proves the generator identity only; I = I^2 for the ideal is not in Lean (.ts admits it) and the sign-augmentation case is not stated.\n\nFix per result-completeness: narrow the statement or restate/strengthen the Lean until they say the same thing (never weaken the Lean to pass); or restate unproved parts as a conjecture with a bean, or cite with provedIn. Math change: ask the owner on a card before the PR. Agreement verdict afterwards from a reviewer who did not write the fix."
+}

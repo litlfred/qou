@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-thj7",
+  "dcterms:title": "V4 Murakami deformed-VC / categorical N-selection (absolute q₀, Subgoal-2): derive Vol(4₁;α)⇒ℏ_q⇒q₀ anchor-free; winding |u|≥2π. Coord #2503. FigureEightDeformedMeridianWinding.lean.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T02:56:27Z",
+  "dcterms:modified": "2026-11-29T10:25:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-thj7--v4-murakami-deformed-vc-categorical-n-selection-ab.md"
+  },
+  "dcterms:description": "## Round 79 Formalization Update (2026-11-17)\n\n- **PR**: https://github.com/litlfred/qou/pull/8275 (`15c878c094e65c441587ef0bfb03d3ca8e8ed816`)\n- **Lean Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/QuantumThreeStokesAndWhiteheadWindingBrick.lean` (wired into `folio/quantum-observable-universe/lean/QOU.lean`, verified with `lean -DautoImplicit=false -s 65536` exit 0, 0 `sorry`/`axiom`/`native_decide`, 0 findings across all 7 static Lean audits).\n- **80-dps Probe & Witness**: `computations/probes/quantum_three_stokes_and_whitehead_winding_brick_probe.py` (`scriptCommitSha: b7b0957534826afd08d6dc085fb417146f29739e`) and `computations/probes/quantum-three-stokes-and-whitehead-winding-brick.witness.json` (`allPassed: true`).\n\n## Round 68 Progress\n- Addressed in PR litlfred/qou#8436 (`2d8b265bb4efb67d3e22c86c7d7605f3f1bb60ad`): de-vacuified with non-tautological substantive theorems, 0 sorry/axiom, 0 static audit findings, and 80-dps 2-commit witness.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

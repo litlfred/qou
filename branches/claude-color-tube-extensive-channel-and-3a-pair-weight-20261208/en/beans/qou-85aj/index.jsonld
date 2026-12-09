@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-85aj",
+  "dcterms:title": "lean-axiom-guard: 54/59 registry modules have no source (pre-Q3 paths); missing source must fail freshness",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-07T18:43:28Z",
+  "dcterms:modified": "2026-12-07T18:43:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-85aj--lean-axiom-guard-5459-registry-modules-have-no-sou.md"
+  },
+  "dcterms:description": "Lane axguard (Lean foundations residuals swarm, 2026-12-07).\n\nFinding (run on PR #13013, 2026-12-07): on main, 54 of the 59 modules named in the\n`scripts/lean-axiom-guard.py` registry have no source file in the tree. They are\npre-Q3-restructure module paths (QOU.Archimedean.*, QOU.Knot.*, QOU.Encounter.*,\nQOU.Machinery.*, QOU.BraidKnot.OVTopAssembly, QOU.SchurWeyl.BranchingGenericity, ...).\n`check_freshness` did `if not src.exists(): continue`, so `--can-run` said READY,\nand a full run then failed at import because orphan old oleans collide with current\nmodules (\"environment already contains ... from HeckeTemperleyLieb.IwahoriHeckeAlgebra\").\n\n## Done when\n- every registry row names a module whose source exists on main and a declaration\n  that resolves (rows whose declaration no longer exists anywhere are moved to a\n  marked retired section the guard skips, listed in the PR);\n- a missing registry-cone source is a FAILURE in `check_freshness`, so `--can-run`\n  says BLIND/NOT READY; selftest covers it;\n- a full guard run against a warm lean-direct overlay exits 0, or every mismatch is\n  reported in the PR (promotions recorded, regressions flagged, never silently\n  rebaselined).\n\n## 2026-12-07 — PR #13085 (issue #13083), head 8d9bdcceaad9454e0119578b479ded34ee1d25e4\n- 300 rows repointed to current modules; 20 rows also renamed (namespace changes / decls moved to QOU.Core.HorizontalTranslationGroup and FigureEightVolumeBridgeReal). No rows retired.\n- check_freshness: missing source = failure; --can-run says BLIND (NOT READY). Cone walk covers all lakefile lean_lib roots. Selftest extended.\n- Full run vs lean-direct overlay /tmp/ovl-axguard: all 309 registry declarations match (rc 0). Awaiting review/merge; not completed until merged."
+}

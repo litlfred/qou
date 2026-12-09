@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g3e1",
+  "dcterms:title": "Option-E A=4: the Brunnian deficit MAGNITUDE leg. Sign+order now DERIVED (order 6, coeff -96, exact — PR #4458 / 2026-08-01 audit); the per-lambda magnitude vs mu_4 = -4.591 is STILL OPEN. Next honest step: compare the derived c_4 = E_0*(1-tau_L4) scale against mu_4 and report the ratio as a scope-(a) finding — do NOT re-weight to close it (that is the fitted route).",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T20:25:17Z",
+  "dcterms:modified": "2026-08-01T21:38:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g3e1--option-e-a4-the-brunnian-deficit-magnitude-leg-sig.md"
+  },
+  "dcterms:description": ""
+}

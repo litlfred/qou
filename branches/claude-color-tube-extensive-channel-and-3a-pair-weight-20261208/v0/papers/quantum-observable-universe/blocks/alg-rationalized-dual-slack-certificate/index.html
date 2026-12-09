@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alg:rationalized-dual-slack-certificate</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/alg-rationalized-dual-slack-certificate",
+  "@type": [
+    "folio-assistant-core:Algorithm",
+    "doco:Section"
+  ],
+  "label": "alg:rationalized-dual-slack-certificate",
+  "kind": "algorithm",
+  "title": "Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\\mathcal{L}_0\\text{--}\\mathcal{L}_4$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
+  ],
+  "cites": [
+    "references/farkas1902",
+    "references/kantorovich1939",
+    "references/gatermann-parrilo2004",
+    "references/simmons-duffin2015",
+    "references/goulart-chen2024",
+    "references/dvorak-kolmogorov2024"
+  ],
+  "tags": [
+    "mba",
+    "lp-dual",
+    "dual-slack",
+    "strict-complementarity",
+    "formal-certificate"
+  ],
+  "leanRef": "qou:ToricConicOpt.SymmetryReducedDualCertificate.unique_primal_of_strict_dual_slack",
+  "text": "rationalized-dual-slack-certificate.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/alg-rationalized-dual-slack-certificate/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>alg:rationalized-dual-slack-certificate</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/alg-rationalized-dual-slack-certificate</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#alg:rationalized-dual-slack-certificate">en/quantum-observable-universe/#alg:rationalized-dual-slack-certificate</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Algorithm</span> <strong>Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification (<code class="language-math math-inline">\mathcal{L}_0\text{--}\mathcal{L}_4</code>).</strong> <strong>Prior-art reduction.</strong> Candidate primal--dual solutions for symmetry-reduced linear and semidefinite programs are obtained outside the formal kernel using invariant block diagonalization (<strong>Karin Gatermann</strong> and <strong>Pablo A. Parrilo</strong> <span class="cite" data-keys="gatermann-parrilo2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gatermann-parrilo2004/">Gatermann and Parrilo 2004</a>]</span>) and arbitrary-precision or homogeneous self-dual interior-point conic solvers (<strong>David Simmons-Duffin</strong> <span class="cite" data-keys="simmons-duffin2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/simmons-duffin2015/">Simmons-Duffin 2015</a>]</span>; <strong>Paul J. Goulart</strong> and <strong>Yuwen Chen</strong> <span class="cite" data-keys="goulart-chen2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/goulart-chen2024/">Goulart and Chen 2024</a>]</span>), while ordered-field Farkas certification follows <strong>Gyula Farkas</strong> <span class="cite" data-keys="farkas1902">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/farkas1902/">Farkas 1902</a>]</span>, <strong>Leonid Vitaliyevich Kantorovich</strong> <span class="cite" data-keys="kantorovich1939">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kantorovich1939/">Kantorovich 1939</a>]</span>, and <strong>Martin Dvořák</strong> and <strong>Vladimir Kolmogorov</strong> <span class="cite" data-keys="dvorak-kolmogorov2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dvorak-kolmogorov2024/">Dvořák and Kolmogorov 2024</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">Operator selection LP</a>, <a href="../../../../../en/quantum-observable-universe/#prop:nuclear-chamber-groebner-basis">Physical cluster chamber</a>).</p>
+<ul>
+<li><strong>Input:</strong> Constraint matrix <code class="language-math math-inline">A \in R^{m \times n}</code>, right-hand side <code class="language-math math-inline">b \in R^m</code>, and cost vector <code class="language-math math-inline">c \in R^n</code> over a linearly ordered commutative ring <code class="language-math math-inline">R</code> (such as <code class="language-math math-inline">\mathbb{Q}</code> or a rationalized 80-decimal-place interval enclosure of <code class="language-math math-inline">\mathbb{Q}(q_0)</code>), together with candidate primal weights <code class="language-math math-inline">x^\ast \in R_{\ge 0}^n</code> and dual shadow prices <code class="language-math math-inline">u^\ast = (y_0^\ast, y^\ast) \in R^m</code>.</li>
+<li><strong>Output:</strong> Exact dual-slack vector <code class="language-math math-inline">s(u^\ast) = c - A^\mathsf{T} u^\ast \in R^n</code>, active support <code class="language-math math-inline">\mathcal{I}_+(x^\ast) = \{j : x_j^\ast > 0\}</code>, exact duality gap <code class="language-math math-inline">\Delta_{\mathrm{gap}} = \langle c, x^\ast\rangle - \langle b, u^\ast\rangle</code>, and boolean certificates of global optimality and primal uniqueness.</li>
+<li><strong>QOU delta (solver-external strict complementary-slackness verification):</strong> For central observables in <code class="language-math math-inline">H_n(q)</code>, orthogonality of central Young idempotents reduces matrix positivity <code class="language-math math-inline">\sum_\lambda y_\lambda\,\mathrm{tr}(M_\lambda^\mathsf{T} M_\lambda) \ge 0</code> on <code class="language-math math-inline">TL_n(q)</code> to the finite scalar linear inequalities <code class="language-math math-inline">y_\lambda \ge 0</code>. Rationalizing the numerical oracle's dual multipliers <code class="language-math math-inline">u^\ast</code> turns optimization into three elementary ring identities verified without trusting the solver:
+<ol>
+<li><em>Primal and dual feasibility:</em> verify <code class="language-math math-inline">A x^\ast = b</code>, <code class="language-math math-inline">x^\ast \ge 0</code>, and <code class="language-math math-inline">s_j(u^\ast) = c_j - (A^\mathsf{T} u^\ast)_j \ge 0</code> for all <code class="language-math math-inline">j \in \{1,\dots,n\}</code>, certifying the global lower bound <code class="language-math math-inline">\langle b, u^\ast\rangle \le \langle c, x\rangle</code> for every feasible <code class="language-math math-inline">x</code>;</li>
+<li><em>Zero-gap optimality:</em> verify <code class="language-math math-inline">\sum_{j=1}^n x_j^\ast s_j(u^\ast) = 0</code>, certifying global optimality of <code class="language-math math-inline">x^\ast</code>;</li>
+<li><em>Support and solution uniqueness:</em> verify strict dual slack <code class="language-math math-inline">s_j(u^\ast) > 0</code> on every off-support column <code class="language-math math-inline">j \notin \mathcal{I}_+(x^\ast)</code>, forcing <code class="language-math math-inline">x_j = 0</code> for every optimal <code class="language-math math-inline">x</code> and—when the columns <code class="language-math math-inline">\{A_{\cdot,j}\}_{j \in \mathcal{I}_+(x^\ast)}</code> are linearly independent—certifying <code class="language-math math-inline">x = x^\ast</code> uniquely.</li>
+</ol>
+</li>
+<li><strong>Complexity and precision:</strong> <code class="language-math math-inline">\mathcal{O}(m n)</code> exact ring multiplications over <code class="language-math math-inline">\mathbb{Q}</code> (accompanied by 80-decimal-place numerical dual gap <code class="language-math math-inline">\le 10^{-60}</code> in emitted witness records).</li>
+</ul>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Algorithm</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>alg:rationalized-dual-slack-certificate</dd>
+<dt>kind</dt><dd>algorithm</dd>
+<dt>title</dt><dd>Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\mathcal{L}_0\text{--}\mathcal{L}_4$)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/farkas1902</li><li>references/kantorovich1939</li><li>references/gatermann-parrilo2004</li><li>references/simmons-duffin2015</li><li>references/goulart-chen2024</li><li>references/dvorak-kolmogorov2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mba</li><li>lp-dual</li><li>dual-slack</li><li>strict-complementarity</li><li>formal-certificate</li></ul></dd>
+<dt>leanRef</dt><dd>qou:ToricConicOpt.SymmetryReducedDualCertificate.unique_primal_of_strict_dual_slack</dd>
+<dt>text</dt><dd>rationalized-dual-slack-certificate.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

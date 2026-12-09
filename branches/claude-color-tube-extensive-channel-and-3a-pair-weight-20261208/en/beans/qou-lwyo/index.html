@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QOU run-validate is RED as of 2026-08-21: a correct de-laundering deleted a definition's Lean sibling, and lake build cannot see it (qou-lwyo)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lwyo",
+  "dcterms:title": "QOU run-validate is RED as of 2026-08-21: a correct de-laundering deleted a definition's Lean sibling, and lake build cannot see it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T22:53:13Z",
+  "dcterms:modified": "2026-08-23T07:59:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lwyo--qou-run-validate-is-red-as-of-2026-08-21-a-correct.md"
+  },
+  "dcterms:description": "`bun run scripts/run-validate.ts content/quantum-observable-universe` exits\n**non-zero** on current `main`. One error, four warnings; UGB and Fred2005 are\nboth **0**. Verified on a pristine `origin/main` worktree, so it is not a\nbranch artifact.\n\n```\n✗ [qou-motivic-galois-instance]: Definition \"def:qou-motivic-galois-instance\"\n  requires Lean formalization. Expected sibling file:\n  .../mass-endomorphism/qou-motivic-galois-instance.lean\n  (or Lake-tree resolution from lean.ref\n   \"qou:QOU.LiftingDescent.QOUInstance.qouMotivicGaloisChar\")\n```\n\n## The cause is a good commit, and that is the point\n\n`73a21ac34a` (2026-08-21 20:08) deleted\n`mass-endomorphism/qou-motivic-galois-instance.lean` because it had **three\ntype mismatches, a bare `axiom` on line 87, and had never compiled**. It also\ndemoted `almost_everywhere_nontrivial` from a `MotivicGaloisCharacter` class\nfield to a standalone theorem, so instances stop being forced to \"either prove\nit or launder an axiom\". That is textbook de-laundering and it should stay.\n\nThe block is a **`definition`**, where the Lean sibling is *enforced*. Deleting\nthe sibling made the `lean.ref` unresolvable, and the whole paper's content\nvalidation went red.\n\n**The commit's verification could not have caught it.** It records\n`lake build QOU.LiftingDescent: exit 0, 3139 jobs, sorry-free` — correct, and\nblind to this: the broken thing is a **content-pipeline** constraint, not a Lean\none, and the deleted file was never in the Lean build to begin with. Two\nverification surfaces, and the failure landed in the one that was not run.\n\nThis is the mirror of the sibling-masking hazard recorded on `qou-2u26`: there,\na co-located sibling stub **hides** a dead library ref from every gate; here,\n**deleting** the sibling exposes one, paper-wide and immediately.\n\n## Repointing is not available — I checked\n\nThe obvious cheap fix is to aim the ref at the replacement. It does not exist.\n`lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean` declares\n**five theorems** about the perpetual obstruction —\n`galois_trace_not_unit`, `perpetual_obstruction_from_trace`,\n`qou_proton_perpetual_obstruction`, `qou_deuteron_perpetual_obstruction`,\n`perpetual_obstruction_from_collapse_invariant` — and **zero `instance`**.\n\nThe block is titled *\"QOU `MotivicGaloisCharacter` instance via Habiro\n$\\to \\mathrm{Frob}_p$\"*. None of those five is that instance. Pointing the ref\nat one would put a block's label on a declaration proving something else — the\nmislabelling failure `qou-2u26` is already tracking, committed deliberately.\n\nDropping the `lean` field does not work either: the constraint is on a\n*definition having resolvable Lean*, not on the field being present, so the\nerror persists.\n\n## What is actually left\n\nWrite the instance: `frobenius_at : Nat.Primes → Mhat` for the QOU substrate,\nfrom the Habiro evaluation $\\mathrm{Frob}_p = f(u)|_{u=\\zeta_{2p}}$. The\ncomputational side already exists —\n[`habiro_frobenius_probe.py`](https://github.com/litlfred/qou/blob/main/computations/probes/habiro_frobenius_probe.py)\nplus a 57 KB witness, marked `status: \"verified\"` on the block. Formalising it\nis real mathematics and **must not be discharged with a trivial instance**;\nthat is exactly what `73a21ac34a` removed.\n\nUntil it is written, the honest state is that a `definition` wired into the\npaper asserts a Lean instance nobody has built, and the red is the corpus\ncorrectly saying so. Two blocks depend on it — `…-per-cell` (`example`) and\n`…-verification` (`remark`) — both non-provable kinds, so no §3b propagation\nbreach.\n\n**Decision for the owner.** Either (a) it gets formalised, or (b) the red is\naccepted as a standing honest signal and every branch keeps stepping over it.\nIt is nine hours old, not nine days; but it is paper-wide, and it is already\nbeing reported as inherited noise in at least three separate sessions —\nincluding twice by me before I read the commit.\n\n## Follow-on\n\nThe narrative's own status note is now stale in the other direction: the `.md`\nsays *\"Lean status (2026-08-12): the co-located `.lean` file … has been\ndeleted\"*, describing an **earlier** round. The file `73a21ac34a` deleted today\nis a different one, and the note reads as if today's deletion were already\naccounted for. Worth a line when this is next touched.\n\n\n## The label test was run, and it agrees\n\nThe decisive test from `qou-2u26` — *does any Lean declaration carry the\nblock's own `\\label`?* — is the one that repaired `thm:su2-emergence`,\n`def:mass-identity`, `def:ns-regular-qou` and `prop:descent-eigenspaces`, each\ntime by finding the right declaration hiding under a wrong name. Run here:\n\n```\ngrep -rln 'def:qou-motivic-galois-instance' --include=*.lean content/\n→ (no matches)\n```\n\n**No `.lean` anywhere under `content/` carries this block's label** — not the\nlibrary tree, not any chapter directory. So the one route that has produced a\ncheap repoint four times produces nothing here, which is the expected answer if\nthe declaration genuinely does not exist rather than merely being misnamed.\n\nThat closes the three cheap dispositions: no resolvable ref target (the named\ndecl was deleted), no label-carrying decl to repoint to, and no relief from\ndropping the field. Writing the instance is what is left.\n\n\n---\n\n## The disposition above is wrong — writing the instance would be laundering\n\nI recorded \"what is left is writing `frobenius_at : Nat.Primes → Mhat`\" as the\nremaining work. **That is the third wrong disposition I have given this block,\nand this one would have made things worse rather than merely wasting time.**\nRead the class:\n\n```lean\nclass MotivicGaloisCharacter\n    (K0 Mhat : Type*) [CommRing K0] [CommRing Mhat]\n    (Target : Place → Type*) [∀ v, CommRing (Target v)]\n    [MotivicSubstrate K0 Mhat Target]\n    (motiveA : Mhat) where\n  frobenius_at : Nat.Primes → Mhat\n```\n\n**One data field. Zero Prop fields. No law of any kind.** So\n`⟨fun _ => 0⟩` inhabits it, and *any* instance is vacuous by construction —\nnothing constrains `frobenius_at` to be a Habiro evaluation, a Frobenius\neigenvalue, or anything at all. Writing the instance the block asks for is\nexactly the move `73a21ac34a` set out to eliminate.\n\nIt was not always so. At `73a21ac34a^` the class carried a second field:\n\n```lean\n  almost_everywhere_nontrivial :\n    ∃ N : ℕ, ∀ p : Nat.Primes, (p : ℕ) ≥ N → ¬IsUnit (frobenius_at p)\n```\n\nThat was its **only** law, and removing it was right on its own terms — the\nperpetual obstruction is now a theorem (`perpetual_obstruction_from_collapse_invariant`,\nRoute A, sorry-free), not an axiom instances must fill. The side effect went\nunnoticed: the class it left behind asserts nothing.\n\nThe docstring has not caught up either. It still says the fields encode local\nFrobenius characters *\"satisfying a compatibility with the realization tower of\nthe substrate\"* — a property that is **not encoded**, which is the\n`proof-claims-unencoded` shape in AGENTS.md §3b-tax.\n\n## A second consequence, in the downstream theorem\n\n`motivic_perpetual_obstruction`\n([`MotivicPerpetualObstruction.lean:47`](https://github.com/litlfred/qou/blob/main/content/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstruction.lean))\ntakes the class as a hypothesis and **never uses it**:\n\n```lean\ntheorem motivic_perpetual_obstruction\n    … [hχ : MotivicGaloisCharacter K0 Mhat Target motiveA]\n    (trace : Nat.Primes → ℤ) (N : ℕ)\n    (h_bound : ∀ p, (p : ℕ) ≥ N → 1 < (trace p).natAbs) :\n    ∃ S : Finset ℕ, ∀ p, (p : ℕ) ∉ S → ¬IsUnit (trace p) :=\n  perpetual_obstruction_from_trace trace N h_bound\n```\n\n`hχ` appears in the binder and nowhere else. `perpetual_obstruction_from_trace`\ntakes no instance argument — checked. And the conclusion is about the free\nvariable `trace : Nat.Primes → ℤ`, which is **never linked** to\n`hχ.frobenius_at : Nat.Primes → Mhat`: different types, no map between them, no\nhypothesis relating them.\n\nSo the docstring's claim — *\"For a substrate carrying a `MotivicGaloisCharacter`\nwhose Frobenius eigenvalues satisfy a trace-growth bound … the Frobenius\neigenvalue is not a unit\"* — is not what is proved. What is proved is that an\ninteger-valued function eventually exceeding 1 in absolute value is eventually\nnot a unit, which holds for **any** integer function and mentions no motivic\nstructure. `K0`, `Mhat`, `Target`, `MotivicSubstrate`, `motiveA` and\n`MotivicGaloisCharacter` are all decoration on that statement.\n\nThis may be deliberate — the class as a context marker rather than an\nassumption. But a theorem whose prose says it is *about* a structure, while its\nstatement is independent of that structure, is the mismatch, not the binder.\n\n## Revised disposition\n\nNot \"write the instance\". In order:\n\n1. **Give the class a law, or stop calling it a carrier.** Either encode the\n   realization-tower compatibility the docstring already promises, or drop the\n   promise from the docstring and accept that this is a data bundle, not an\n   axiomatisation. Until then no instance can mean anything, and the `definition`\n   block's paper-wide red is the corpus correctly refusing to accept a claim\n   nothing backs.\n2. **Decide what `motivic_perpetual_obstruction` is for.** Either link `trace`\n   to `hχ.frobenius_at` through a hypothesis so the theorem earns its name, or\n   drop the inert binders and let it be the arithmetic lemma it is.\n3. Only then does an instance become the remaining work.\n\nBoth are design calls on another session's file (`73a21ac34a`, beans qou-f7na /\nqou-janl, neither of which exists in `.beans/`). Recorded, not acted on.\n\n`73a21ac34a` remains a good commit — it removed a file with three type\nmismatches and a bare axiom that had never compiled. These are consequences it\ndid not notice, and its `lake build` could not have shown either: a law-free\nclass compiles, and an unused hypothesis compiles.\n\n\n## Scoping pass 2026-08-22 — the instance is NOT closeable in a session, and the probe backing it has three defects\n\nCorpus-grep run first (all five paths). `QOU.LiftingDescent.QOUInstance` exists\n**nowhere** in the tree — only in the block's own `lean.ref`. A multiline grep for\nany `MotivicGaloisCharacter` instance finds exactly one, the `ℤ` trivial witness\nadded on #5462. So the item is genuinely open; nothing has quietly closed it.\n\n(Note on method: my first grep for instances was line-based and found **zero**,\nbecause the declaration spans two lines. Same instrument-blindness class as the\n`re.MULTILINE` miss earlier today. The multiline re-run is the real number.)\n\n### Why it cannot be closed here\n\nThe class now demands two fields, not one (#5462):\n\n    frobenius_at : Nat.Primes → Mhat\n    frobenius_realize_ne_zero : ∀ p, Nontrivial (Target (Place.finite p)) →\n                                  sub.realize (Place.finite p) (frobenius_at p) ≠ 0\n\nA genuine QOU instance therefore needs, in Lean: the **Habiro ring** (inverse\nlimit of `ℤ[q]/(q;q)_n` — not in Mathlib), the evaluation ring hom to\n`ℤ[ζ_{2p}]`, the atomic Markov trace as an element of it, and non-vanishing\n**for all p**. Items 1-3 are infrastructure; item 4 is the content the deleted\naxiom was laundering.\n\n**The tempting shortcut is banned and I am recording it so nobody re-derives it.**\nWrapping the Habiro data in a `HabiroFrobeniusData` structure and projecting the\ninstance out of it satisfies §3b-cond items 1-4 and **fails item 5**: the carrier\nwould hold the *conclusion* (`frobenius_at` + its non-vanishing) rather than the\n*hypotheses*, making the instance a vacuous self-assuming projection. That is the\nsame laundering `73a21ac34a` removed, under a different spelling.\n\n### What the cited probe actually establishes\n\n`computations/probes/habiro_frobenius_probe.py` → 5 atoms × 9 primes\n(p ∈ {2,3,5,7,11,13,17,19,23}).\n\n**Good, and directly relevant to the new Prop field:** `frob_num` is **nonzero at\n45/45**. The non-vanishing `frobenius_realize_ne_zero` demands is empirically\nsupported everywhere it has been measured — for 9 primes, not ∀ p.\n\n**Defect 1 — the probe reads a `_deprecated/` witness.** Its input resolves to\n`computations/_deprecated/habiro-coefficients-atomic-fast.witness.json`, while\nlive per-atom witnesses exist for exactly those five atoms\n(`habiro-coefficients-{proton,neutron,deuteron,tritium,helium-3}.witness.json`)\nplus a live aggregate at `computations/habiro/habiro-coefficients-atomic.witness.json`.\nThe block's `.ts` carries `computation.status: \"verified\"` on that chain.\n\n**And re-pointing is not a free fix** — the deprecated file is *deeper*, not merely\nolder:\n\n| atom | deprecated | live |\n|---|---|---|\n| proton | 10 | 9 |\n| deuteron | 14 | 13 |\n| tritium | 19 | 16 |\n| ³He | 20 | 16 |\n| neutron | 9 | 9 |\n\nFewer coefficients means the Pochhammer mechanism covers fewer primes. Which\ngeneration is canonical is an owner/author call, not a mechanical repoint.\n\n**Defect 2 — the witness's headline hides the test that fails.**\n`summary.step2_all_atoms_compatible: true` is the **numerator-only** test\n(`is_exact and num_trace_is_integer`). The same script also computes\n`step2_full_trace_passed` (`is_exact and full_trace_is_integer and denom_unit`),\nwhich is **False at 45/45** — every atom, every prime — and the top-level\n`summary` does not surface it at all. A reader of `summary` concludes\ncompatibility; the stronger test never passes.\n\nThe failure is **structured, not noise**. For the proton, `frob_full` is missing\nat p=3 (`denominator vanishes mod Phi_{2p}`); at the other eight primes the full\nGalois trace is a **half-odd-integer**: −4/3, −1/4, then 1/2, −5/2, 3/2, −7/2,\n5/2, −9/2 at p = 7,11,13,17,19,23. So at every prime past the Pochhammer range the\nobstruction is a uniform factor of 2 — `2·Tr(full)` is an odd integer. That looks\nlike a normalisation, and is worth a probe of its own before anyone reads\n`step2_full_trace_compatible: false` as a refutation.\n\n**Defect 3 (cosmetic, but it misleads) — the `.md`'s stated finiteness mechanism\nfires at only 3 of 9 primes.** The block says *\"(u;u)_m vanishes for m ≥ 2p. This\nforces the sum to terminate\"*. With 10 proton coefficients that holds for p ≤ 5\n(2p ≤ 10); at p ≥ 7 the witness records `exact_via:\nhabiro_expansion_terminated_cleanly` instead. Both routes are valid — but the\n`.md` presents one as *the* reason and it is not what fires at two-thirds of the\nprimes.\n\n### A hazard I raised and then refuted myself\n\nI flagged the probe's disjunction\n\n    terminated_clean = record.get(\"expansion_terminated_clean\")\n                    or record.get(\"reconstruction_matches\")\n\nas laundering a weaker tolerance-based flag under a termination-shaped name —\nsharpened by the fact that the deprecated file carries only the first key and the\nlive files carry only the second, so a currency fix would swap which disjunct\nfires. **That concern is wrong.** Reading the producer\n(`_habiro_coefficient_extract.py:220-222`): `recon_matches = (diff == 0)` with\n`diff = sp.expand(reconstruct(coeffs, u) - p_u)` — **exact symbolic** equality with\nzero remainder, not agreement to tolerance. A nonzero `a_m` beyond the listed\nrange would break it. So `reconstruction_matches` is at least as strong as\n`expansion_terminated_clean` and the `or` is sound.\n\nRecorded because I reached the wrong conclusion by inferring semantics from a\nfield *name* — the precise error class the arity-conflation rule exists for —\nand only caught it by opening the producer.\n\n### Next honest step\n\nNot a repoint and not an instance. Either (a) settle which Habiro generation is\ncanonical and refresh the probe, or (b) probe the uniform factor-of-2 in the full\nGalois trace, which is the one lead here with a visible pattern. The Lean\ninstance stays open behind the Habiro-ring infrastructure.\n\n\n**Correction to the Defect-3 paragraph above (same session):** the \"uniform factor\nof 2 / `2·Tr(full)` is an odd integer\" claim is **proton-only and wrong as\nwritten** — the neutron is uniformly 4 and the composites run 8→128. Corrected\nmeasurement and the (better) replacement finding — the obstruction is 2-adic at\nevery prime except p = 2 — are on `qou-iph3`.\n\n## Closed 2026-08-22 — the owner picked a third option, then asked for the gap closed too\n\nThis bean framed the decision as (a) formalise the instance or (b) accept the\nred. The owner answered **A** and then **D** — where A was neither of those: it\nwas *reclassify the block*, and D was *close the real gap in Lean anyway*.\n\n**A — `def:qou-motivic-galois-instance` -> `rem:qou-motivic-galois-instance`**\n(`424e8667a0`). The Lean-sibling requirement is enforced on `definition` kind\nonly, so demoting to `remark` with `interprets: \"def:motivic-galois-character\"`\nremoves the enforcement rather than satisfying it with a stub. That is honest\nin a way (b) was not: the block was never really *defining* anything — it was\nasserting that a particular instance exists, which is a claim, not a naming.\nCost, flagged at the time and accepted: the label changes, so its dependents\nhad to be retargeted.\n\n**D — the gap itself** (`577266d17c`, then PR #5502). Added to\n`MotivicPerpetualObstructionFromTrace.lean`, sorry-free:\n\n```lean\ntheorem not_isUnit_of_image {R} [CommRing R] (phi : R ->+* Int) (x : R)\n    (h : ¬ IsUnit (phi x)) : ¬ IsUnit x := fun hx => h (hx.map phi)\n\ntheorem habiro_frobenius_not_unit {R : Nat.Primes -> Type*} [∀ p, CommRing (R p)]\n    (frob : ∀ p, R p) (reduce : ∀ p, R p ->+* Int) (C : Int) (hC : 1 < C.natAbs)\n    (h_collapse : ∀ p, reduce p (frob p) = C) : ∀ p, ¬ IsUnit (frob p)\n```\n\nplus `qou_proton_frobenius_not_unit` (C = 4) and\n`qou_deuteron_frobenius_not_unit` (C = -32). `#print axioms` is clean on all of\nthem.\n\n**What D did NOT close, stated plainly:** `h_collapse` remains an explicit\nhypothesis — that the Habiro Frobenius reduces to the *same* constant at every\nprime. Proving it needs cyclotomic ring theory over Z[zeta_2p] and is tracked\nin `qou-lrnd`. So this is \"conditional-proved\", not \"premise-established\", and\nthe instance this bean asked for still does not exist.\n\n**Correcting one thing this bean got right for the wrong reason.** It says\nrepointing the ref is unavailable because `…FromTrace.lean` has \"zero\n`instance`\". True, and the conclusion held — but the deeper problem was one\ndirectory over: the *other* motivic block's ref was resolving to a shadowing\nstub with a superseded signature, which is why the corpus simultaneously\ncarried \"open conjecture\" beans (`qou-a5dr`, `qou-ngac`) for a theorem proved\nten days earlier. Both hazards are the sibling-resolution rule; this bean named\nthe deletion half, `qou-2u26` named the masking half, and the stub was the\nthird face of it.\n\n**Validate now.** 52 issues / 11 errors on clean `main` -> 32 / 4 on PR #5502.\nThe 4 that remain are unrelated `.md`-only blocks from `52c68267f2` that never\nhad a `.ts`.\n\n## Merge note 2026-08-23 — the two records above disagree, and both are kept\n\nThey were written on different branches and neither author saw the other.\nThe scoping pass (22:59Z) concludes the instance is **not closeable in a\nsession**; the closure record (21:33Z) reports it **closed** — but closed by\nan *owner decision* the scoping pass did not have in view: the owner picked a\nthird option (reclassify the block to `remark`, removing the Lean-sibling\nenforcement rather than satisfying it with a stub) and then asked for the\nunderlying gap closed in Lean separately.\n\nSo they are not actually in contradiction: *\"cannot be closed by formalising\nthe instance\"* and *\"was closed by not needing the instance\"* are both true.\nThe scoping pass's three probe defects stand on their own and are NOT\naddressed by the reclassification — they remain live.\n\n\n\n## Habiro infra BUILT — and the obvious non-vanishing route is dead, provably\n\n`lean/QOU/Habiro/CyclotomicEvaluation.lean`, 13 declarations, sorry-free,\n`lean`-direct exit 0. Corpus-grep first saved re-deriving two lemmas:\n`QOU.Common.qPochDiag` and `cyclotomic_value_truncates` already existed.\n\n**1. The root-of-unity bridge (was missing).** `cyclotomic_value_truncates`\nassumes `(ζ;ζ)_N = 0` as a *hypothesis*.\n`qPochDiag_eq_zero_of_pow_eq_one` derives it from `ζ^N = 1`. Without this the\ntruncation lemma cannot be applied to a root of unity except by assuming its own\nconclusion.\n\n**2. Evaluation well-definedness.** `habiroEval_stable`: past the order of `ζ`,\ntruncating further changes nothing — the property that makes `ev_ζ` well defined\non the inverse limit. `habiroEval_add` gives additivity;\n`habiroEval_at_two_mul` is the concrete `ℤ[ζ_{2p}]` form.\n\n**Multiplicativity is NOT proved.** The Habiro product is not termwise in\ncyclotomic coordinates. `ev_ζ` here is a well-defined *additive* evaluation, which\nis what `frobenius_at` consumes. Do not cite it as a ring hom.\n\n**3. Non-vanishing for all p — and why the natural criterion is vacuous here.**\n`habiroEval_ne_zero_of_head_not_dvd`: if the `j`-term head is not divisible by\n`(ζ;ζ)_j` then the evaluation is non-zero **for every `N ≥ j`** — a genuine\n∀p criterion, not a per-prime check.\n\nThe natural instance `j = 1` reads *\"`(1-ζ) ∤ a₀ ⇒ ev ≠ 0`\"*. **At the primes\nthis framework needs it says nothing.** `Norm(1 - ζ_n) = Φ_n(1)`, which is 1\nunless `n` is a prime power; `2p` for odd `p` is not. Computed exactly:\n\n    p        2     3     5     7    11    13\n    n = 2p   4     6    10    14    22    26\n    Φ_n(1)   2     1     1     1     1     1\n             ok  unit  unit  unit  unit  unit\n\nSo `1 - ζ_{2p}` is a **unit** for every odd prime and divides everything. `j = 1`\ncovers `p = 2` and nothing else. Recorded as the theorem\n`head_criterion_vacuous_of_isUnit`, not as a comment — I nearly shipped the `j=1`\nversion as *the* answer before running that check.\n\n**The escape, and it is why the theorem is stated `j`-generally:** `j = 2`.\n`(ζ;ζ)_2 = (1-ζ)(1-ζ²)`, and for primitive `ζ_{2p}` the element `ζ²` is a\nprimitive `p`-th root, so `1 - ζ²` has norm `Φ_p(1) = p` — a non-unit.\n\n## What is now open, and it is sharper than before\n\nNon-vanishing at every prime is reduced to a concrete arithmetic condition on the\n**head** of the atomic Markov trace's Habiro expansion: is\n`a₀ + a₁(1-ζ)` divisible by `(1-ζ)(1-ζ²)` in `ℤ[ζ_{2p}]`? If not — for every p —\n`frobenius_at p ≠ 0` follows for all p at once.\n\nThat is a question about the first two Habiro coefficients of a specific series,\nanswerable from the coefficient data the probe already carries. It is **not**\nclosed here and no instance is provided."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-lwyo/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-lwyo</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>QOU run-validate is RED as of 2026-08-21: a correct de-laundering deleted a definition's Lean sibling, and lake build cannot see it</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-21T22:53:13Z">2026-08-21 22:53 UTC</time></span>
+      <span>Updated <time datetime="2026-08-23T07:59:20Z">2026-08-23 07:59 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lwyo--qou-run-validate-is-red-as-of-2026-08-21-a-correct.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-lwyo--qou-run-validate-is-red-as-of-2026-08-21-a-correct.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-lwyo</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-21T22:53:13Z">2026-08-21 22:53 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-23T07:59:20Z">2026-08-23 07:59 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p><code>bun run scripts/run-validate.ts content/quantum-observable-universe</code> exits
+<strong>non-zero</strong> on current <code>main</code>. One error, four warnings; UGB and Fred2005 are
+both <strong>0</strong>. Verified on a pristine <code>origin/main</code> worktree, so it is not a
+branch artifact.</p>
+<pre><code>✗ [qou-motivic-galois-instance]: Definition "def:qou-motivic-galois-instance"
+  requires Lean formalization. Expected sibling file:
+  .../mass-endomorphism/qou-motivic-galois-instance.lean
+  (or Lake-tree resolution from lean.ref
+   "qou:QOU.LiftingDescent.QOUInstance.qouMotivicGaloisChar")
+</code></pre>
+<h2>The cause is a good commit, and that is the point</h2>
+<p><a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> (2026-08-21 20:08) deleted
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/qou-motivic-galois-instance.lean"><code>mass-endomorphism/qou-motivic-galois-instance.lean</code></a> because it had <strong>three
+type mismatches, a bare <code>axiom</code> on line 87, and had never compiled</strong>. It also
+demoted <code>almost_everywhere_nontrivial</code> from a <code>MotivicGaloisCharacter</code> class
+field to a standalone theorem, so instances stop being forced to "either prove
+it or launder an axiom". That is textbook de-laundering and it should stay.</p>
+<p>The block is a <strong><code>definition</code></strong>, where the Lean sibling is <em>enforced</em>. Deleting
+the sibling made the <code>lean.ref</code> unresolvable, and the whole paper's content
+validation went red.</p>
+<p><strong>The commit's verification could not have caught it.</strong> It records
+<code>lake build QOU.LiftingDescent: exit 0, 3139 jobs, sorry-free</code> — correct, and
+blind to this: the broken thing is a <strong>content-pipeline</strong> constraint, not a Lean
+one, and the deleted file was never in the Lean build to begin with. Two
+verification surfaces, and the failure landed in the one that was not run.</p>
+<p>This is the mirror of the sibling-masking hazard recorded on <a href="../qou-2u26/"><code>qou-2u26</code></a>: there,
+a co-located sibling stub <strong>hides</strong> a dead library ref from every gate; here,
+<strong>deleting</strong> the sibling exposes one, paper-wide and immediately.</p>
+<h2>Repointing is not available — I checked</h2>
+<p>The obvious cheap fix is to aim the ref at the replacement. It does not exist.
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean"><code>lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean</code></a> declares
+<strong>five theorems</strong> about the perpetual obstruction —
+<code>galois_trace_not_unit</code>, <code>perpetual_obstruction_from_trace</code>,
+<code>qou_proton_perpetual_obstruction</code>, <code>qou_deuteron_perpetual_obstruction</code>,
+<code>perpetual_obstruction_from_collapse_invariant</code> — and <strong>zero <code>instance</code></strong>.</p>
+<p>The block is titled <em>"QOU <code>MotivicGaloisCharacter</code> instance via Habiro
+$\to \mathrm{Frob}_p$"</em>. None of those five is that instance. Pointing the ref
+at one would put a block's label on a declaration proving something else — the
+mislabelling failure <a href="../qou-2u26/"><code>qou-2u26</code></a> is already tracking, committed deliberately.</p>
+<p>Dropping the <code>lean</code> field does not work either: the constraint is on a
+<em>definition having resolvable Lean</em>, not on the field being present, so the
+error persists.</p>
+<h2>What is actually left</h2>
+<p>Write the instance: <code>frobenius_at : Nat.Primes → Mhat</code> for the QOU substrate,
+from the Habiro evaluation $\mathrm{Frob}<em>p = f(u)|</em>{u=\zeta_{2p}}$. The
+computational side already exists —
+<a href="https://github.com/litlfred/qou/blob/main/computations/probes/habiro_frobenius_probe.py"><code>habiro_frobenius_probe.py</code></a>
+plus a 57 KB witness, marked <code>status: "verified"</code> on the block. Formalising it
+is real mathematics and <strong>must not be discharged with a trivial instance</strong>;
+that is exactly what <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> removed.</p>
+<p>Until it is written, the honest state is that a <code>definition</code> wired into the
+paper asserts a Lean instance nobody has built, and the red is the corpus
+correctly saying so. Two blocks depend on it — <code>…-per-cell</code> (<code>example</code>) and
+<code>…-verification</code> (<code>remark</code>) — both non-provable kinds, so no §3b propagation
+breach.</p>
+<p><strong>Decision for the owner.</strong> Either (a) it gets formalised, or (b) the red is
+accepted as a standing honest signal and every branch keeps stepping over it.
+It is nine hours old, not nine days; but it is paper-wide, and it is already
+being reported as inherited noise in at least three separate sessions —
+including twice by me before I read the commit.</p>
+<h2>Follow-on</h2>
+<p>The narrative's own status note is now stale in the other direction: the <code>.md</code>
+says <em>"Lean status (2026-08-12): the co-located <code>.lean</code> file … has been
+deleted"</em>, describing an <strong>earlier</strong> round. The file <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> deleted today
+is a different one, and the note reads as if today's deletion were already
+accounted for. Worth a line when this is next touched.</p>
+<h2>The label test was run, and it agrees</h2>
+<p>The decisive test from <a href="../qou-2u26/"><code>qou-2u26</code></a> — <em>does any Lean declaration carry the
+block's own <code>\label</code>?</em> — is the one that repaired <code>thm:su2-emergence</code>,
+<code>def:mass-identity</code>, <code>def:ns-regular-qou</code> and <code>prop:descent-eigenspaces</code>, each
+time by finding the right declaration hiding under a wrong name. Run here:</p>
+<pre><code>grep -rln 'def:qou-motivic-galois-instance' --include=*.lean content/
+→ (no matches)
+</code></pre>
+<p><strong>No <code>.lean</code> anywhere under <code>content/</code> carries this block's label</strong> — not the
+library tree, not any chapter directory. So the one route that has produced a
+cheap repoint four times produces nothing here, which is the expected answer if
+the declaration genuinely does not exist rather than merely being misnamed.</p>
+<p>That closes the three cheap dispositions: no resolvable ref target (the named
+decl was deleted), no label-carrying decl to repoint to, and no relief from
+dropping the field. Writing the instance is what is left.</p>
+<hr>
+<h2>The disposition above is wrong — writing the instance would be laundering</h2>
+<p>I recorded "what is left is writing <code>frobenius_at : Nat.Primes → Mhat</code>" as the
+remaining work. <strong>That is the third wrong disposition I have given this block,
+and this one would have made things worse rather than merely wasting time.</strong>
+Read the class:</p>
+<pre><code class="language-lean">class MotivicGaloisCharacter
+    (K0 Mhat : Type*) [CommRing K0] [CommRing Mhat]
+    (Target : Place → Type*) [∀ v, CommRing (Target v)]
+    [MotivicSubstrate K0 Mhat Target]
+    (motiveA : Mhat) where
+  frobenius_at : Nat.Primes → Mhat
+</code></pre>
+<p><strong>One data field. Zero Prop fields. No law of any kind.</strong> So
+<code>⟨fun _ => 0⟩</code> inhabits it, and <em>any</em> instance is vacuous by construction —
+nothing constrains <code>frobenius_at</code> to be a Habiro evaluation, a Frobenius
+eigenvalue, or anything at all. Writing the instance the block asks for is
+exactly the move <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> set out to eliminate.</p>
+<p>It was not always so. At <code>73a21ac34a^</code> the class carried a second field:</p>
+<pre><code class="language-lean">  almost_everywhere_nontrivial :
+    ∃ N : ℕ, ∀ p : Nat.Primes, (p : ℕ) ≥ N → ¬IsUnit (frobenius_at p)
+</code></pre>
+<p>That was its <strong>only</strong> law, and removing it was right on its own terms — the
+perpetual obstruction is now a theorem (<code>perpetual_obstruction_from_collapse_invariant</code>,
+Route A, sorry-free), not an axiom instances must fill. The side effect went
+unnoticed: the class it left behind asserts nothing.</p>
+<p>The docstring has not caught up either. It still says the fields encode local
+Frobenius characters <em>"satisfying a compatibility with the realization tower of
+the substrate"</em> — a property that is <strong>not encoded</strong>, which is the
+<code>proof-claims-unencoded</code> shape in AGENTS.md §3b-tax.</p>
+<h2>A second consequence, in the downstream theorem</h2>
+<p><code>motivic_perpetual_obstruction</code>
+(<a href="https://github.com/litlfred/qou/blob/main/content/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstruction.lean"><code>MotivicPerpetualObstruction.lean:47</code></a>)
+takes the class as a hypothesis and <strong>never uses it</strong>:</p>
+<pre><code class="language-lean">theorem motivic_perpetual_obstruction
+    … [hχ : MotivicGaloisCharacter K0 Mhat Target motiveA]
+    (trace : Nat.Primes → ℤ) (N : ℕ)
+    (h_bound : ∀ p, (p : ℕ) ≥ N → 1 &#x3C; (trace p).natAbs) :
+    ∃ S : Finset ℕ, ∀ p, (p : ℕ) ∉ S → ¬IsUnit (trace p) :=
+  perpetual_obstruction_from_trace trace N h_bound
+</code></pre>
+<p><code>hχ</code> appears in the binder and nowhere else. <code>perpetual_obstruction_from_trace</code>
+takes no instance argument — checked. And the conclusion is about the free
+variable <code>trace : Nat.Primes → ℤ</code>, which is <strong>never linked</strong> to
+<code>hχ.frobenius_at : Nat.Primes → Mhat</code>: different types, no map between them, no
+hypothesis relating them.</p>
+<p>So the docstring's claim — <em>"For a substrate carrying a <code>MotivicGaloisCharacter</code>
+whose Frobenius eigenvalues satisfy a trace-growth bound … the Frobenius
+eigenvalue is not a unit"</em> — is not what is proved. What is proved is that an
+integer-valued function eventually exceeding 1 in absolute value is eventually
+not a unit, which holds for <strong>any</strong> integer function and mentions no motivic
+structure. <code>K0</code>, <code>Mhat</code>, <code>Target</code>, <code>MotivicSubstrate</code>, <code>motiveA</code> and
+<code>MotivicGaloisCharacter</code> are all decoration on that statement.</p>
+<p>This may be deliberate — the class as a context marker rather than an
+assumption. But a theorem whose prose says it is <em>about</em> a structure, while its
+statement is independent of that structure, is the mismatch, not the binder.</p>
+<h2>Revised disposition</h2>
+<p>Not "write the instance". In order:</p>
+<ol>
+<li><strong>Give the class a law, or stop calling it a carrier.</strong> Either encode the
+realization-tower compatibility the docstring already promises, or drop the
+promise from the docstring and accept that this is a data bundle, not an
+axiomatisation. Until then no instance can mean anything, and the <code>definition</code>
+block's paper-wide red is the corpus correctly refusing to accept a claim
+nothing backs.</li>
+<li><strong>Decide what <code>motivic_perpetual_obstruction</code> is for.</strong> Either link <code>trace</code>
+to <code>hχ.frobenius_at</code> through a hypothesis so the theorem earns its name, or
+drop the inert binders and let it be the arithmetic lemma it is.</li>
+<li>Only then does an instance become the remaining work.</li>
+</ol>
+<p>Both are design calls on another session's file (<a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a>, beans qou-f7na /
+qou-janl, neither of which exists in <code>.beans/</code>). Recorded, not acted on.</p>
+<p><a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> remains a good commit — it removed a file with three type
+mismatches and a bare axiom that had never compiled. These are consequences it
+did not notice, and its <code>lake build</code> could not have shown either: a law-free
+class compiles, and an unused hypothesis compiles.</p>
+<h2>Scoping pass 2026-08-22 — the instance is NOT closeable in a session, and the probe backing it has three defects</h2>
+<p>Corpus-grep run first (all five paths). <code>QOU.LiftingDescent.QOUInstance</code> exists
+<strong>nowhere</strong> in the tree — only in the block's own <code>lean.ref</code>. A multiline grep for
+any <code>MotivicGaloisCharacter</code> instance finds exactly one, the <code>ℤ</code> trivial witness
+added on <a href="https://github.com/litlfred/qou/issues/5462">#5462</a>. So the item is genuinely open; nothing has quietly closed it.</p>
+<p>(Note on method: my first grep for instances was line-based and found <strong>zero</strong>,
+because the declaration spans two lines. Same instrument-blindness class as the
+<code>re.MULTILINE</code> miss earlier today. The multiline re-run is the real number.)</p>
+<h3>Why it cannot be closed here</h3>
+<p>The class now demands two fields, not one (<a href="https://github.com/litlfred/qou/issues/5462">#5462</a>):</p>
+<pre><code>frobenius_at : Nat.Primes → Mhat
+frobenius_realize_ne_zero : ∀ p, Nontrivial (Target (Place.finite p)) →
+                              sub.realize (Place.finite p) (frobenius_at p) ≠ 0
+</code></pre>
+<p>A genuine QOU instance therefore needs, in Lean: the <strong>Habiro ring</strong> (inverse
+limit of <code>ℤ[q]/(q;q)_n</code> — not in Mathlib), the evaluation ring hom to
+<code>ℤ[ζ_{2p}]</code>, the atomic Markov trace as an element of it, and non-vanishing
+<strong>for all p</strong>. Items 1-3 are infrastructure; item 4 is the content the deleted
+axiom was laundering.</p>
+<p><strong>The tempting shortcut is banned and I am recording it so nobody re-derives it.</strong>
+Wrapping the Habiro data in a <code>HabiroFrobeniusData</code> structure and projecting the
+instance out of it satisfies §3b-cond items 1-4 and <strong>fails item 5</strong>: the carrier
+would hold the <em>conclusion</em> (<code>frobenius_at</code> + its non-vanishing) rather than the
+<em>hypotheses</em>, making the instance a vacuous self-assuming projection. That is the
+same laundering <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> removed, under a different spelling.</p>
+<h3>What the cited probe actually establishes</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/habiro_frobenius_probe.py"><code>computations/probes/habiro_frobenius_probe.py</code></a> → 5 atoms × 9 primes
+(p ∈ {2,3,5,7,11,13,17,19,23}).</p>
+<p><strong>Good, and directly relevant to the new Prop field:</strong> <code>frob_num</code> is <strong>nonzero at
+45/45</strong>. The non-vanishing <code>frobenius_realize_ne_zero</code> demands is empirically
+supported everywhere it has been measured — for 9 primes, not ∀ p.</p>
+<p><strong>Defect 1 — the probe reads a <code>_deprecated/</code> witness.</strong> Its input resolves to
+<code>computations/_deprecated/habiro-coefficients-atomic-fast.witness.json</code>, while
+live per-atom witnesses exist for exactly those five atoms
+(<code>habiro-coefficients-{proton,neutron,deuteron,tritium,helium-3}.witness.json</code>)
+plus a live aggregate at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>computations/habiro/habiro-coefficients-atomic.witness.json</code></a>.
+The block's <code>.ts</code> carries <code>computation.status: "verified"</code> on that chain.</p>
+<p><strong>And re-pointing is not a free fix</strong> — the deprecated file is <em>deeper</em>, not merely
+older:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>deprecated</th>
+<th>live</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proton</td>
+<td>10</td>
+<td>9</td>
+</tr>
+<tr>
+<td>deuteron</td>
+<td>14</td>
+<td>13</td>
+</tr>
+<tr>
+<td>tritium</td>
+<td>19</td>
+<td>16</td>
+</tr>
+<tr>
+<td>³He</td>
+<td>20</td>
+<td>16</td>
+</tr>
+<tr>
+<td>neutron</td>
+<td>9</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Fewer coefficients means the Pochhammer mechanism covers fewer primes. Which
+generation is canonical is an owner/author call, not a mechanical repoint.</p>
+<p><strong>Defect 2 — the witness's headline hides the test that fails.</strong>
+<code>summary.step2_all_atoms_compatible: true</code> is the <strong>numerator-only</strong> test
+(<code>is_exact and num_trace_is_integer</code>). The same script also computes
+<code>step2_full_trace_passed</code> (<code>is_exact and full_trace_is_integer and denom_unit</code>),
+which is <strong>False at 45/45</strong> — every atom, every prime — and the top-level
+<code>summary</code> does not surface it at all. A reader of <code>summary</code> concludes
+compatibility; the stronger test never passes.</p>
+<p>The failure is <strong>structured, not noise</strong>. For the proton, <code>frob_full</code> is missing
+at p=3 (<code>denominator vanishes mod Phi_{2p}</code>); at the other eight primes the full
+Galois trace is a <strong>half-odd-integer</strong>: −4/3, −1/4, then 1/2, −5/2, 3/2, −7/2,
+5/2, −9/2 at p = 7,11,13,17,19,23. So at every prime past the Pochhammer range the
+obstruction is a uniform factor of 2 — <code>2·Tr(full)</code> is an odd integer. That looks
+like a normalisation, and is worth a probe of its own before anyone reads
+<code>step2_full_trace_compatible: false</code> as a refutation.</p>
+<p><strong>Defect 3 (cosmetic, but it misleads) — the <code>.md</code>'s stated finiteness mechanism
+fires at only 3 of 9 primes.</strong> The block says <em>"(u;u)_m vanishes for m ≥ 2p. This
+forces the sum to terminate"</em>. With 10 proton coefficients that holds for p ≤ 5
+(2p ≤ 10); at p ≥ 7 the witness records <code>exact_via: habiro_expansion_terminated_cleanly</code> instead. Both routes are valid — but the
+<code>.md</code> presents one as <em>the</em> reason and it is not what fires at two-thirds of the
+primes.</p>
+<h3>A hazard I raised and then refuted myself</h3>
+<p>I flagged the probe's disjunction</p>
+<pre><code>terminated_clean = record.get("expansion_terminated_clean")
+                or record.get("reconstruction_matches")
+</code></pre>
+<p>as laundering a weaker tolerance-based flag under a termination-shaped name —
+sharpened by the fact that the deprecated file carries only the first key and the
+live files carry only the second, so a currency fix would swap which disjunct
+fires. <strong>That concern is wrong.</strong> Reading the producer
+(<code>_habiro_coefficient_extract.py:220-222</code>): <code>recon_matches = (diff == 0)</code> with
+<code>diff = sp.expand(reconstruct(coeffs, u) - p_u)</code> — <strong>exact symbolic</strong> equality with
+zero remainder, not agreement to tolerance. A nonzero <code>a_m</code> beyond the listed
+range would break it. So <code>reconstruction_matches</code> is at least as strong as
+<code>expansion_terminated_clean</code> and the <code>or</code> is sound.</p>
+<p>Recorded because I reached the wrong conclusion by inferring semantics from a
+field <em>name</em> — the precise error class the arity-conflation rule exists for —
+and only caught it by opening the producer.</p>
+<h3>Next honest step</h3>
+<p>Not a repoint and not an instance. Either (a) settle which Habiro generation is
+canonical and refresh the probe, or (b) probe the uniform factor-of-2 in the full
+Galois trace, which is the one lead here with a visible pattern. The Lean
+instance stays open behind the Habiro-ring infrastructure.</p>
+<p><strong>Correction to the Defect-3 paragraph above (same session):</strong> the "uniform factor
+of 2 / <code>2·Tr(full)</code> is an odd integer" claim is <strong>proton-only and wrong as
+written</strong> — the neutron is uniformly 4 and the composites run 8→128. Corrected
+measurement and the (better) replacement finding — the obstruction is 2-adic at
+every prime except p = 2 — are on <a href="../qou-iph3/"><code>qou-iph3</code></a>.</p>
+<h2>Closed 2026-08-22 — the owner picked a third option, then asked for the gap closed too</h2>
+<p>This bean framed the decision as (a) formalise the instance or (b) accept the
+red. The owner answered <strong>A</strong> and then <strong>D</strong> — where A was neither of those: it
+was <em>reclassify the block</em>, and D was <em>close the real gap in Lean anyway</em>.</p>
+<p><strong>A — <code>def:qou-motivic-galois-instance</code> -> <code>rem:qou-motivic-galois-instance</code></strong>
+(<a href="https://github.com/litlfred/qou/commit/424e8667a0"><code>424e8667a0</code></a>). The Lean-sibling requirement is enforced on <code>definition</code> kind
+only, so demoting to <code>remark</code> with <code>interprets: "def:motivic-galois-character"</code>
+removes the enforcement rather than satisfying it with a stub. That is honest
+in a way (b) was not: the block was never really <em>defining</em> anything — it was
+asserting that a particular instance exists, which is a claim, not a naming.
+Cost, flagged at the time and accepted: the label changes, so its dependents
+had to be retargeted.</p>
+<p><strong>D — the gap itself</strong> (<a href="https://github.com/litlfred/qou/commit/577266d17c"><code>577266d17c</code></a>, then <a href="https://github.com/litlfred/qou/pull/5502">PR #5502</a>). Added to
+<code>MotivicPerpetualObstructionFromTrace.lean</code>, sorry-free:</p>
+<pre><code class="language-lean">theorem not_isUnit_of_image {R} [CommRing R] (phi : R ->+* Int) (x : R)
+    (h : ¬ IsUnit (phi x)) : ¬ IsUnit x := fun hx => h (hx.map phi)
+
+theorem habiro_frobenius_not_unit {R : Nat.Primes -> Type*} [∀ p, CommRing (R p)]
+    (frob : ∀ p, R p) (reduce : ∀ p, R p ->+* Int) (C : Int) (hC : 1 &#x3C; C.natAbs)
+    (h_collapse : ∀ p, reduce p (frob p) = C) : ∀ p, ¬ IsUnit (frob p)
+</code></pre>
+<p>plus <code>qou_proton_frobenius_not_unit</code> (C = 4) and
+<code>qou_deuteron_frobenius_not_unit</code> (C = -32). <code>#print axioms</code> is clean on all of
+them.</p>
+<p><strong>What D did NOT close, stated plainly:</strong> <code>h_collapse</code> remains an explicit
+hypothesis — that the Habiro Frobenius reduces to the <em>same</em> constant at every
+prime. Proving it needs cyclotomic ring theory over Z[zeta_2p] and is tracked
+in <a href="../qou-lrnd/"><code>qou-lrnd</code></a>. So this is "conditional-proved", not "premise-established", and
+the instance this bean asked for still does not exist.</p>
+<p><strong>Correcting one thing this bean got right for the wrong reason.</strong> It says
+repointing the ref is unavailable because <code>…FromTrace.lean</code> has "zero
+<code>instance</code>". True, and the conclusion held — but the deeper problem was one
+directory over: the <em>other</em> motivic block's ref was resolving to a shadowing
+stub with a superseded signature, which is why the corpus simultaneously
+carried "open conjecture" beans (<a href="../qou-a5dr/"><code>qou-a5dr</code></a>, <a href="../qou-ngac/"><code>qou-ngac</code></a>) for a theorem proved
+ten days earlier. Both hazards are the sibling-resolution rule; this bean named
+the deletion half, <a href="../qou-2u26/"><code>qou-2u26</code></a> named the masking half, and the stub was the
+third face of it.</p>
+<p><strong>Validate now.</strong> 52 issues / 11 errors on clean <code>main</code> -> 32 / 4 on <a href="https://github.com/litlfred/qou/pull/5502">PR #5502</a>.
+The 4 that remain are unrelated <code>.md</code>-only blocks from <a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a> that never
+had a <code>.ts</code>.</p>
+<h2>Merge note 2026-08-23 — the two records above disagree, and both are kept</h2>
+<p>They were written on different branches and neither author saw the other.
+The scoping pass (22:59Z) concludes the instance is <strong>not closeable in a
+session</strong>; the closure record (21:33Z) reports it <strong>closed</strong> — but closed by
+an <em>owner decision</em> the scoping pass did not have in view: the owner picked a
+third option (reclassify the block to <code>remark</code>, removing the Lean-sibling
+enforcement rather than satisfying it with a stub) and then asked for the
+underlying gap closed in Lean separately.</p>
+<p>So they are not actually in contradiction: <em>"cannot be closed by formalising
+the instance"</em> and <em>"was closed by not needing the instance"</em> are both true.
+The scoping pass's three probe defects stand on their own and are NOT
+addressed by the reclassification — they remain live.</p>
+<h2>Habiro infra BUILT — and the obvious non-vanishing route is dead, provably</h2>
+<p><code>lean/QOU/Habiro/CyclotomicEvaluation.lean</code>, 13 declarations, sorry-free,
+<code>lean</code>-direct exit 0. Corpus-grep first saved re-deriving two lemmas:
+<code>QOU.Common.qPochDiag</code> and <code>cyclotomic_value_truncates</code> already existed.</p>
+<p><strong>1. The root-of-unity bridge (was missing).</strong> <code>cyclotomic_value_truncates</code>
+assumes <code>(ζ;ζ)_N = 0</code> as a <em>hypothesis</em>.
+<code>qPochDiag_eq_zero_of_pow_eq_one</code> derives it from <code>ζ^N = 1</code>. Without this the
+truncation lemma cannot be applied to a root of unity except by assuming its own
+conclusion.</p>
+<p><strong>2. Evaluation well-definedness.</strong> <code>habiroEval_stable</code>: past the order of <code>ζ</code>,
+truncating further changes nothing — the property that makes <code>ev_ζ</code> well defined
+on the inverse limit. <code>habiroEval_add</code> gives additivity;
+<code>habiroEval_at_two_mul</code> is the concrete <code>ℤ[ζ_{2p}]</code> form.</p>
+<p><strong>Multiplicativity is NOT proved.</strong> The Habiro product is not termwise in
+cyclotomic coordinates. <code>ev_ζ</code> here is a well-defined <em>additive</em> evaluation, which
+is what <code>frobenius_at</code> consumes. Do not cite it as a ring hom.</p>
+<p><strong>3. Non-vanishing for all p — and why the natural criterion is vacuous here.</strong>
+<code>habiroEval_ne_zero_of_head_not_dvd</code>: if the <code>j</code>-term head is not divisible by
+<code>(ζ;ζ)_j</code> then the evaluation is non-zero <strong>for every <code>N ≥ j</code></strong> — a genuine
+∀p criterion, not a per-prime check.</p>
+<p>The natural instance <code>j = 1</code> reads <em>"<code>(1-ζ) ∤ a₀ ⇒ ev ≠ 0</code>"</em>. <strong>At the primes
+this framework needs it says nothing.</strong> <code>Norm(1 - ζ_n) = Φ_n(1)</code>, which is 1
+unless <code>n</code> is a prime power; <code>2p</code> for odd <code>p</code> is not. Computed exactly:</p>
+<pre><code>p        2     3     5     7    11    13
+n = 2p   4     6    10    14    22    26
+Φ_n(1)   2     1     1     1     1     1
+         ok  unit  unit  unit  unit  unit
+</code></pre>
+<p>So <code>1 - ζ_{2p}</code> is a <strong>unit</strong> for every odd prime and divides everything. <code>j = 1</code>
+covers <code>p = 2</code> and nothing else. Recorded as the theorem
+<code>head_criterion_vacuous_of_isUnit</code>, not as a comment — I nearly shipped the <code>j=1</code>
+version as <em>the</em> answer before running that check.</p>
+<p><strong>The escape, and it is why the theorem is stated <code>j</code>-generally:</strong> <code>j = 2</code>.
+<code>(ζ;ζ)_2 = (1-ζ)(1-ζ²)</code>, and for primitive <code>ζ_{2p}</code> the element <code>ζ²</code> is a
+primitive <code>p</code>-th root, so <code>1 - ζ²</code> has norm <code>Φ_p(1) = p</code> — a non-unit.</p>
+<h2>What is now open, and it is sharper than before</h2>
+<p>Non-vanishing at every prime is reduced to a concrete arithmetic condition on the
+<strong>head</strong> of the atomic Markov trace's Habiro expansion: is
+<code>a₀ + a₁(1-ζ)</code> divisible by <code>(1-ζ)(1-ζ²)</code> in <code>ℤ[ζ_{2p}]</code>? If not — for every p —
+<code>frobenius_at p ≠ 0</code> follows for all p at once.</p>
+<p>That is a question about the first two Habiro coefficients of a specific series,
+answerable from the coefficient data the probe already carries. It is <strong>not</strong>
+closed here and no instance is provided.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

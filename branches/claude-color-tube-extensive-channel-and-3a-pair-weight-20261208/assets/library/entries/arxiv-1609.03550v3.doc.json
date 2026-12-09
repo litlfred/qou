@@ -1,0 +1,2504 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1609.03550v3",
+  "title": "arxiv-1609.03550v3",
+  "variant": "pdf",
+  "pages": 91,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Motivation from quantum mechanics",
+      "number": "1.1",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11-motivation-from-quantum-mechanics"
+    },
+    {
+      "level": 2,
+      "title": "Scattering of waves in one dimension",
+      "number": "1.2",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-12-scattering-of-waves-in-one-dimension"
+    },
+    {
+      "level": 2,
+      "title": "Resonances in the semiclassical limit",
+      "number": "1.3",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-13-resonances-in-the-semiclassical-limit"
+    },
+    {
+      "level": 2,
+      "title": "Other examples from physics and engineering",
+      "number": "1.4",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-14-other-examples-from-physics-and-engineering"
+    },
+    {
+      "level": 1,
+      "title": "Potential scattering in three dimensions",
+      "number": "2",
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-2-potential-scattering-in-three-dimensions"
+    },
+    {
+      "level": 2,
+      "title": "The free resolvent",
+      "number": "2.1",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-21-the-free-resolvent"
+    },
+    {
+      "level": 2,
+      "title": "Meromorphic continuation and definition of resonances",
+      "number": "2.2",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-22-meromorphic-continuation-and-definition-of-re"
+    },
+    {
+      "level": 2,
+      "title": "Upper bound on the number of resonances",
+      "number": "2.3",
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-23-upper-bound-on-the-number-of-resonances"
+    },
+    {
+      "level": 2,
+      "title": "Resonance free regions",
+      "number": "2.4",
+      "page": 23,
+      "pageLabel": "23",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-24-resonance-free-regions"
+    },
+    {
+      "level": 2,
+      "title": "Resonance expansions of scattered waves",
+      "number": "2.5",
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-25-resonance-expansions-of-scattered-waves"
+    },
+    {
+      "level": 2,
+      "title": "Complex scaling in dimension one",
+      "number": "2.6",
+      "page": 32,
+      "pageLabel": "32",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-26-complex-scaling-in-dimension-one"
+    },
+    {
+      "level": 2,
+      "title": "Other results and open problems",
+      "number": "2.7",
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-27-other-results-and-open-problems"
+    },
+    {
+      "level": 1,
+      "title": "Some recent developments",
+      "number": "3",
+      "page": 37,
+      "pageLabel": "37",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-3-some-recent-developments"
+    },
+    {
+      "level": 2,
+      "title": "Meromorphic continuation in geometric scattering",
+      "number": "3.1",
+      "page": 38,
+      "pageLabel": "38",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-31-meromorphic-continuation-in-geometric-scatter"
+    },
+    {
+      "level": 2,
+      "title": "Resonance free regions",
+      "number": "3.2",
+      "page": 45,
+      "pageLabel": "45",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-32-resonance-free-regions"
+    },
+    {
+      "level": 2,
+      "title": "Resonance expansions in general relativity",
+      "number": "3.3",
+      "page": 55,
+      "pageLabel": "55",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-33-resonance-expansions-in-general-relativity"
+    },
+    {
+      "level": 2,
+      "title": "Upper bounds on the number of resonances: fractal Weyl laws",
+      "number": "3.4",
+      "page": 59,
+      "pageLabel": "59",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-34-upper-bounds-on-the-number-of-resonances-frac"
+    },
+    {
+      "level": 1,
+      "title": "Pollicott–Ruelle resonances from a scattering theory viewpoint",
+      "number": "4",
+      "page": 64,
+      "pageLabel": "64",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-4-pollicottruelle-resonances-from-a-scattering-t"
+    },
+    {
+      "level": 2,
+      "title": "Anosov dynamical systems",
+      "number": "4.1",
+      "page": 66,
+      "pageLabel": "66",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-41-anosov-dynamical-systems"
+    },
+    {
+      "level": 2,
+      "title": "Definition of Pollicott–Ruelle resonances",
+      "number": "4.2",
+      "page": 67,
+      "pageLabel": "67",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-42-definition-of-pollicottruelle-resonances"
+    },
+    {
+      "level": 2,
+      "title": "Connections to dynamical zeta functions",
+      "number": "4.3",
+      "page": 72,
+      "pageLabel": "72",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-43-connections-to-dynamical-zeta-functions"
+    },
+    {
+      "level": 2,
+      "title": "Distribution of Pollicott–Ruelle resonances",
+      "number": "4.4",
+      "page": 77,
+      "pageLabel": "77",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-44-distribution-of-pollicottruelle-resonances"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 79,
+      "pageLabel": "79",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 390,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ruelle resonances",
+          "heading": false
+        },
+        {
+          "term": "pollicott ruelle",
+          "heading": false
+        },
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "resonance expansions",
+          "heading": false
+        },
+        {
+          "term": "resonance free",
+          "heading": false
+        },
+        {
+          "term": "corral",
+          "heading": false
+        },
+        {
+          "term": "meromorphic continuation",
+          "heading": false
+        },
+        {
+          "term": "free regions",
+          "heading": false
+        }
+      ],
+      "extract": "MATHEMATICAL STUDY OF SCATTERING RESONANCES MACIEJ ZWORSKI Contents 1. Introduction 2 1.1. Motivation from quantum mechanics 4 1.2. Scattering of waves in one dimension 6 1.3. Resonances in the semiclassical limit 8 1.4. Other examples from physics and engineering 11 2. Potential scattering in three dimensions 13 2.1. The free resolvent 14 2.2. Meromorphic continuation and deﬁnition of resonances 16 2.3. Upper bound",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 724,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "resonances appear",
+          "heading": false
+        },
+        {
+          "term": "decay rate",
+          "heading": false
+        },
+        {
+          "term": "resonance free",
+          "heading": false
+        },
+        {
+          "term": "scattering theory",
+          "heading": false
+        },
+        {
+          "term": "free strips",
+          "heading": false
+        },
+        {
+          "term": "meromorphic continuation",
+          "heading": false
+        },
+        {
+          "term": "recent progress",
+          "heading": false
+        }
+      ],
+      "extract": "Scattering resonances appear in many branches of mathematics, physics and en- gineering. They generalize eigenvalues or bound states to systems in which energy can scatter to inﬁnity. A typical state has then a rate of oscillation (just as a bound state does) and a rate of decay. Although this notion is intrinsically dynamical, an elegant mathematical formulation comes from considering meromorphic continuations of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-11-motivation-from-quantum-mechanics",
+      "number": "1.1",
+      "title": "Motivation from quantum mechanics",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 6,
+      "labelStart": "4",
+      "labelEnd": "6",
+      "words": 728,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resonant states",
+          "heading": false
+        },
+        {
+          "term": "probability density",
+          "heading": false
+        },
+        {
+          "term": "power spectrum",
+          "heading": false
+        },
+        {
+          "term": "resonances",
+          "heading": false
+        },
+        {
+          "term": "interaction region",
+          "heading": false
+        },
+        {
+          "term": "peaks",
+          "heading": false
+        },
+        {
+          "term": "ite",
+          "heading": false
+        },
+        {
+          "term": "wave function",
+          "heading": false
+        }
+      ],
+      "extract": "described by a wave function ψ which is normalized in L2, ∥ψ∥L2 = 1. The probability SCATTERING RESONANCES 5 of ﬁnding the particle in a region Ωis the given by the integral of |ψ(x)|2 over Ω. A pure state is typically an eigenstate of a Hamiltonian P and hence the evolved state is given by ψ(t) := e−itPψ = e−itE0ψ where Pψ = E0ψ. In particular the probability density does not change when the state is propagated. 0",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-12-scattering-of-waves-in-one-dimension",
+      "number": "1.2",
+      "title": "Scattering of waves in one dimension",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 8,
+      "labelStart": "6",
+      "labelEnd": "8",
+      "words": 364,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "wave equation",
+          "heading": false
+        },
+        {
+          "term": "initial data",
+          "heading": false
+        },
+        {
+          "term": "figure",
+          "heading": false
+        },
+        {
+          "term": "potential",
+          "heading": false
+        },
+        {
+          "term": "oscillations",
+          "heading": false
+        },
+        {
+          "term": "localized",
+          "heading": false
+        },
+        {
+          "term": "decay",
+          "heading": false
+        }
+      ],
+      "extract": "given by scattering by compactly supported potentials in dimension one, see Figure 4 for an example of such potential. Scattering resonances are the rates of oscillations and decay of the solution of the wave equation and Figure 6 shows such a solution. We see the main wave escape and some trapped waves bounce in the well created by the potential and leak out. Figure 7 shows the values of the solution at one point.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-13-resonances-in-the-semiclassical-limit",
+      "number": "1.3",
+      "title": "Resonances in the semiclassical limit",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 11,
+      "labelStart": "8",
+      "labelEnd": "11",
+      "words": 1533,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resonances",
+          "heading": true
+        },
+        {
+          "term": "regge resonances",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "resonances close",
+          "heading": false
+        },
+        {
+          "term": "resonance width",
+          "heading": false
+        },
+        {
+          "term": "decay rates",
+          "heading": false
+        },
+        {
+          "term": "schr odinger",
+          "heading": false
+        },
+        {
+          "term": "bound states",
+          "heading": false
+        }
+      ],
+      "extract": "onances can be computed explicitely. One famous example is the Eckart barrier: −∂2 x + cosh−2 x. It falls into the general class of P¨oschel–Teller potentials which can also be used to compute resonances of hyperbolic spaces or hyperbolic cylinders – see [Bo16]. Another example is given by scattering in the exterior of a spherical obstacle. In this case scattering resonances are zeros of Hankel functions which in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-14-other-examples-from-physics-and-engineering",
+      "number": "1.4",
+      "title": "Other examples from physics and engineering",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 13,
+      "labelStart": "11",
+      "labelEnd": "13",
+      "words": 716,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "ligo",
+          "heading": false
+        },
+        {
+          "term": "resonances appearing",
+          "heading": false
+        },
+        {
+          "term": "gravitational waves",
+          "heading": false
+        },
+        {
+          "term": "quasi-normal modes",
+          "heading": false
+        },
+        {
+          "term": "spectral gap",
+          "heading": false
+        },
+        {
+          "term": "black hole",
+          "heading": false
+        },
+        {
+          "term": "mems",
+          "heading": false
+        }
+      ],
+      "extract": "examples of scattering resonances appearing in physical systems. Figure 1 shows resonance peaks for a scanning tunneling microscope experiment where a circular quantum corral of CO molecules is constructed – see [Mo66] and references given there. The resonances are very close to eigenvalues of the Dirichlet Laplacian (rescaled by ℏ2/meﬀwhere meﬀis the eﬀective mass of the Bloch electron). Mathematical results",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-2-potential-scattering-in-three-dimensions",
+      "number": "2",
+      "title": "Potential scattering in three dimensions",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 14,
+      "labelStart": "13",
+      "labelEnd": "14",
+      "words": 153,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "narrative",
+          "heading": false
+        },
+        {
+          "term": "scattering",
+          "heading": true
+        },
+        {
+          "term": "reappear",
+          "heading": false
+        },
+        {
+          "term": "zworski",
+          "heading": false
+        }
+      ],
+      "extract": "Operators of the form PV := −∆+ V , where ∆= ∂2 x1 + ∂2 x2 + ∂2 x3, and where V is bounded and compactly supported, provide a setting in which one can easily present basic theory. Despite the elementary set up, interesting open problems remain – see §2.7. In this section we prove meromorphic continuation of the resolvent of PV , RV (λ) := (PV −λ2)−1, give a sharp bound on the number of resonances in discs, show",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-21-the-free-resolvent",
+      "number": "2.1",
+      "title": "The free resolvent",
+      "level": 2,
+      "pageStart": 14,
+      "pageEnd": 16,
+      "labelStart": "14",
+      "labelEnd": "16",
+      "words": 804,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "schwartz kernel",
+          "heading": false
+        },
+        {
+          "term": "sup sin",
+          "heading": false
+        },
+        {
+          "term": "ρdt",
+          "heading": false
+        },
+        {
+          "term": "resolvent",
+          "heading": true
+        },
+        {
+          "term": "spectral decomposition",
+          "heading": false
+        },
+        {
+          "term": "spectral parameter",
+          "heading": false
+        },
+        {
+          "term": "odd dimensions",
+          "heading": false
+        },
+        {
+          "term": "loc",
+          "heading": false
+        }
+      ],
+      "extract": "L2(R3). We consider its resolvent, writing the spectral parameter as λ2. For Im λ > 0, R0(λ)f(x) = Z R3 R0(λ, x, y)f(y)dy, f ∈L2(R3), (2.1) and we have an explicit formula for the Schwartz kernel of R0(λ): R0(λ, x, y) = eiλ|x−y| 4π|x −y|. (2.2) (Since R0(λ, x, y) depends only on |x−y| due to translation and rotation invariance of −∆, this can be seen using polar coordinates; see see [DZ, Theorem 3.3] for a diﬀerent",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-22-meromorphic-continuation-and-definition-of-re",
+      "number": "2.2",
+      "title": "Meromorphic continuation and definition of resonances",
+      "level": 2,
+      "pageStart": 16,
+      "pageEnd": 19,
+      "labelStart": "16",
+      "labelEnd": "19",
+      "words": 1067,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "comp",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "meromorphic",
+          "heading": true
+        },
+        {
+          "term": "resonant state",
+          "heading": false
+        },
+        {
+          "term": "λdλ",
+          "heading": false
+        },
+        {
+          "term": "jensen",
+          "heading": false
+        },
+        {
+          "term": "resolvent",
+          "heading": false
+        },
+        {
+          "term": "supp",
+          "heading": false
+        }
+      ],
+      "extract": "PV := −∆+ V where V ∈L∞ comp(R3) is allowed to be complex valued. Since PV −λ2 = (I + V R0(λ))(P0 −λ2) (2.12) the study of (PV −λ2)−1 reduces to the study of I + V R0(λ). For Im λ > 0 \\ R0(λ)f(ξ) = ˆf(ξ) |ξ|2 −λ2, where f 7→ˆf is the Fourier transform. This implies that ∥R0(λ)∥L2→L2 = 1 d(λ2, R+) ≤ 1 |λ| Im λ, Im λ > 0. (2.13) It follows that Im λ ≫1 =⇒∥V R0(λ)∥L2→L2 < 1, and hence RV (λ) := (PV −λ2)−1 = R0(λ)(I + V",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-23-upper-bound-on-the-number-of-resonances",
+      "number": "2.3",
+      "title": "Upper bound on the number of resonances",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 23,
+      "labelStart": "19",
+      "labelEnd": "23",
+      "words": 1449,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resonances",
+          "heading": true
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "zw89b",
+          "heading": false
+        },
+        {
+          "term": "bound",
+          "heading": true
+        },
+        {
+          "term": "weyl law",
+          "heading": false
+        },
+        {
+          "term": "upper bounds",
+          "heading": false
+        },
+        {
+          "term": "cec",
+          "heading": false
+        }
+      ],
+      "extract": "nances it is natural to estimate the number of resonances. Since they are now in the complex plane the basic counting function is given by NV (r) := X {m(λ) : |λ| ≤r}, (2.25) where m(λ) is deﬁned in (2.22). We will prove the following optimal bound Theorem 3. Suppose that V ∈L∞ comp(R3). Then NV (r) ≤Cr3. (2.26) The bound, NV (r) ≤Crn, valid in all odd dimensions n, was proved in [Zw89b] using methods developed by",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-24-resonance-free-regions",
+      "number": "2.4",
+      "title": "Resonance free regions",
+      "level": 2,
+      "pageStart": 23,
+      "pageEnd": 27,
+      "labelStart": "23",
+      "labelEnd": "27",
+      "words": 1398,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resonance free",
+          "heading": true
+        },
+        {
+          "term": "shaped obstacles",
+          "heading": false
+        },
+        {
+          "term": "resonance closest",
+          "heading": false
+        },
+        {
+          "term": "star shaped",
+          "heading": false
+        },
+        {
+          "term": "sabine law",
+          "heading": false
+        },
+        {
+          "term": "χrv",
+          "heading": false
+        },
+        {
+          "term": "galkowski",
+          "heading": false
+        },
+        {
+          "term": "e2r",
+          "heading": false
+        }
+      ],
+      "extract": "decay rates of the corresponding resonant states – see §2.5 for a justiﬁcation of that in the context of the wave equation. If there exists a resonance closest to the real axis then (assuming we can justify expansions like (1.2) – see Theorems 5,12) its imaginary part determines the principal rate of decay of waves – see the end of this section for some comments on that. If waves are localized in frequency then",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-25-resonance-expansions-of-scattered-waves",
+      "number": "2.5",
+      "title": "Resonance expansions of scattered waves",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 32,
+      "labelStart": "27",
+      "labelEnd": "32",
+      "words": 1513,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resonance expansions",
+          "heading": true
+        },
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "stefanov zworski",
+          "heading": false
+        },
+        {
+          "term": "erard martinez",
+          "heading": false
+        },
+        {
+          "term": "nakamura stefanov",
+          "heading": false
+        },
+        {
+          "term": "breit wigner",
+          "heading": false
+        },
+        {
+          "term": "deλ",
+          "heading": false
+        },
+        {
+          "term": "l2dλ",
+          "heading": false
+        }
+      ],
+      "extract": "an expansion of solutions to the wave equation in terms of resonances – see (1.2) and Figures 6 and 7. To simplify the presentation we make the following assumption: PV has no eigenvalues and 0 is not a resonance; all resonances of PV are simple2, see [DZ, §2.2,3.2.2] for the general case and [DZ, §7.5] for resonance expansions in the case where trapping is allowed. Theorem 5. Suppose that V ∈L∞(R3) is real valued,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-26-complex-scaling-in-dimension-one",
+      "number": "2.6",
+      "title": "Complex scaling in dimension one",
+      "level": 2,
+      "pageStart": 32,
+      "pageEnd": 36,
+      "labelStart": "32",
+      "labelEnd": "36",
+      "words": 1293,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "complex scaling",
+          "heading": true
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "black box",
+          "heading": false
+        },
+        {
+          "term": "discrete spectrum",
+          "heading": false
+        },
+        {
+          "term": "resonant states",
+          "heading": false
+        },
+        {
+          "term": "iλx",
+          "heading": false
+        },
+        {
+          "term": "comp",
+          "heading": false
+        }
+      ],
+      "extract": "tinuation using analytic Fredholm theory. That allowed us to obtain general bounds on the number of resonances and to justify resonance expansions. To obtain more reﬁned results relating geometry to the distribution of resonances, as indicated in §1.3, we would like to use spectral theory of partial diﬀerential equations. And for that we would like to have a diﬀerential operator whose eigenvalues would be given by",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-27-other-results-and-open-problems",
+      "number": "2.7",
+      "title": "Other results and open problems",
+      "level": 2,
+      "pageStart": 36,
+      "pageEnd": 37,
+      "labelStart": "36",
+      "labelEnd": "37",
+      "words": 546,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "valued potentials",
+          "heading": false
+        },
+        {
+          "term": "resonances",
+          "heading": false
+        },
+        {
+          "term": "christiansen",
+          "heading": false
+        },
+        {
+          "term": "odd dimensions",
+          "heading": false
+        },
+        {
+          "term": "real valued",
+          "heading": false
+        },
+        {
+          "term": "weikard",
+          "heading": false
+        },
+        {
+          "term": "even dimensions",
+          "heading": false
+        },
+        {
+          "term": "crn",
+          "heading": false
+        }
+      ],
+      "extract": "c (Rn), real valued, existence of inﬁnitely many resonances was proved by Melrose [Me95] for n = 3 and by S´a Barreto– Zworski [SZ96] for all odd n (including for any superexponentially decaying potentials). The surprising fact that there exist complex valued potentials in odd dimensions greater than or equal to three that have no resonances at all was discovered by Christiansen [Ch06]. Quantitative statements about",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-3-some-recent-developments",
+      "number": "3",
+      "title": "Some recent developments",
+      "level": 1,
+      "pageStart": 37,
+      "pageEnd": 38,
+      "labelStart": "37",
+      "labelEnd": "38",
+      "words": 413,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "some recent",
+          "heading": true
+        },
+        {
+          "term": "resonance counting",
+          "heading": false
+        },
+        {
+          "term": "odd numbered",
+          "heading": false
+        },
+        {
+          "term": "even numbered",
+          "heading": false
+        },
+        {
+          "term": "fractal weyl",
+          "heading": false
+        },
+        {
+          "term": "trapped",
+          "heading": false
+        },
+        {
+          "term": "weyl laws",
+          "heading": false
+        },
+        {
+          "term": "tamura",
+          "heading": false
+        }
+      ],
+      "extract": "We will now describe some recent developments in meromorphic continuation, res- onance free regions, resonance counting and resonance expansions for semiclassical operators −h2∆g +V on Riemannian manifolds with Euclidean and non-Euclidean in- ﬁnities. We will also formulate some conjectures: some quite realistic (even numbered) and some perhaps less so (odd numbered)6. Before doing it let us mention some interesting",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-31-meromorphic-continuation-in-geometric-scatter",
+      "number": "3.1",
+      "title": "Meromorphic continuation in geometric scattering",
+      "level": 2,
+      "pageStart": 38,
+      "pageEnd": 45,
+      "labelStart": "38",
+      "labelEnd": "45",
+      "words": 2800,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "meromorphic continuation",
+          "heading": true
+        },
+        {
+          "term": "mazzeo melrose",
+          "heading": false
+        },
+        {
+          "term": "sitter black",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic metrics",
+          "heading": false
+        },
+        {
+          "term": "bolley camus",
+          "heading": false
+        },
+        {
+          "term": "eﬀective meromorphic",
+          "heading": false
+        },
+        {
+          "term": "analytic fredholm",
+          "heading": false
+        }
+      ],
+      "extract": "to continue the resolvent meromorphically across the spectrum using analytic Fredholm theory. In §2.6 we presented the method of complex scaling which provides an eﬀective meromorphic continuation in the sense that resonances are identiﬁed with eigenvalues of non-self-adjoint Fredholm operators. As one can see already in the one dimensional presentation that method is closely tied to the structure of the operator",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-32-resonance-free-regions",
+      "number": "3.2",
+      "title": "Resonance free regions",
+      "level": 2,
+      "pageStart": 45,
+      "pageEnd": 55,
+      "labelStart": "45",
+      "labelEnd": "55",
+      "words": 3837,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resonance free",
+          "heading": true
+        },
+        {
+          "term": "nonnenmacher zworski",
+          "heading": false
+        },
+        {
+          "term": "free regions",
+          "heading": true
+        },
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic trapped",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "fractal uncertainty",
+          "heading": false
+        },
+        {
+          "term": "topological pressure",
+          "heading": false
+        }
+      ],
+      "extract": "P = P(h) := −h2∆g + V, (3.20) on Riemannian manifolds (M, g) where M is isometric to (Rn, g0) outside of a com- pact set, with g0 the Euclidean metric, and V ∈C∞ c (Rn; R). More general classes of metrics and potentials can be considered – see [Sj96a]. We could also generalize the class of manifolds – see [WZ00]. Later in this section we will also discuss the case of asymptotically hyperbolic manifolds of §3.1. The",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-33-resonance-expansions-in-general-relativity",
+      "number": "3.3",
+      "title": "Resonance expansions in general relativity",
+      "level": 2,
+      "pageStart": 55,
+      "pageEnd": 59,
+      "labelStart": "55",
+      "labelEnd": "59",
+      "words": 1608,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sitter black",
+          "heading": false
+        },
+        {
+          "term": "sitter metrics",
+          "heading": false
+        },
+        {
+          "term": "black holes",
+          "heading": false
+        },
+        {
+          "term": "rotating black",
+          "heading": false
+        },
+        {
+          "term": "dy15b",
+          "heading": false
+        },
+        {
+          "term": "kerr",
+          "heading": false
+        },
+        {
+          "term": "qnm",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        }
+      ],
+      "extract": "some recent results concerning expansions of solutions to wave equations for black hole metrics in terms of quasi-normal modes (QNM). That is the name by which scattering resonances go in general relativity [KS99]. We want to emphasize the connection to the results of §3.1,§3.2 and in particular to the r–normally hyperbolic dynamics [WZ11]. We will consider the case of Kerr–de Sitter, or asymptotically Kerr–de",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-34-upper-bounds-on-the-number-of-resonances-frac",
+      "number": "3.4",
+      "title": "Upper bounds on the number of resonances: fractal Weyl laws",
+      "level": 2,
+      "pageStart": 59,
+      "pageEnd": 64,
+      "labelStart": "59",
+      "labelEnd": "64",
+      "words": 2010,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fractal upper",
+          "heading": true
+        },
+        {
+          "term": "fractal weyl",
+          "heading": true
+        },
+        {
+          "term": "weyl laws",
+          "heading": true
+        },
+        {
+          "term": "upper bounds",
+          "heading": true
+        },
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "resonances",
+          "heading": true
+        },
+        {
+          "term": "resonant states",
+          "heading": false
+        },
+        {
+          "term": "fbi transform",
+          "heading": false
+        }
+      ],
+      "extract": "standard Weyl law for the density of quantum states was already recalled in (2.29) as motivation for the upper bound on the number of resonances in discs (2.26). In this section we will describe ﬁner upper bounds which take into account the geometry of the trapped set. They were ﬁrst proved by Sj¨ostrand [Sj90] for operators with analytic coeﬃcients but in greater geometric generality than presented here. Throughout",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-4-pollicottruelle-resonances-from-a-scattering-t",
+      "number": "4",
+      "title": "Pollicott–Ruelle resonances from a scattering theory viewpoint",
+      "level": 1,
+      "pageStart": 64,
+      "pageEnd": 66,
+      "labelStart": "64",
+      "labelEnd": "66",
+      "words": 736,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "scattering resonances",
+          "heading": true
+        },
+        {
+          "term": "ruelle",
+          "heading": true
+        },
+        {
+          "term": "anosov ﬂow",
+          "heading": false
+        },
+        {
+          "term": "faure roy",
+          "heading": false
+        },
+        {
+          "term": "pollicott",
+          "heading": true
+        },
+        {
+          "term": "dynamical systems",
+          "heading": false
+        },
+        {
+          "term": "resonance free",
+          "heading": false
+        },
+        {
+          "term": "eckmann",
+          "heading": false
+        }
+      ],
+      "extract": "Suppose that M is a manifold and X a smooth vector ﬁeld on M. The ﬂow ϕt := exp tX gives a group of diﬀeomorphisms ϕt : M →M and a large branch of the theory of dynamical systems is concerned with long time properties of the evolution under ϕt. One way to measure this evolution is by considering correlations: for f, g ∈C∞ c (M) we deﬁne ρf,g(t) := Z M f(ϕ−t(x))g(x)dm(x), (4.1) with respect to a measure on M.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-41-anosov-dynamical-systems",
+      "number": "4.1",
+      "title": "Anosov dynamical systems",
+      "level": 2,
+      "pageStart": 66,
+      "pageEnd": 67,
+      "labelStart": "66",
+      "labelEnd": "67",
+      "words": 486,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "anosov",
+          "heading": true
+        },
+        {
+          "term": "anosov ﬂows",
+          "heading": false
+        },
+        {
+          "term": "ﬂow generated",
+          "heading": false
+        },
+        {
+          "term": "dϕt",
+          "heading": false
+        },
+        {
+          "term": "guillarmou",
+          "heading": false
+        },
+        {
+          "term": "faure",
+          "heading": false
+        },
+        {
+          "term": "scattering theory",
+          "heading": false
+        },
+        {
+          "term": "itp",
+          "heading": false
+        }
+      ],
+      "extract": "M →M a C∞ﬂow generated by X ∈C∞(M; TM). In this article the precise meaning of being chaotic is that the ﬂow is an Anosov ﬂow. That means that the tangent space to M has a continuous decomposition TxM = E0(x) ⊕Es(x) ⊕Eu(x) which is invariant, dϕt(x)E•(x) = E•(ϕt(x)), E0(x) = RXx, and for some C and θ > 0 ﬁxed |dϕt(x)v|ϕt(x) ≤Ce−θ|t||v|x, v ∈Eu(x), t < 0, |dϕt(x)v|ϕt(x) ≤Ce−θ|t||v|x, v ∈Es(x), t > 0. (4.4) where | •",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-42-definition-of-pollicottruelle-resonances",
+      "number": "4.2",
+      "title": "Definition of Pollicott–Ruelle resonances",
+      "level": 2,
+      "pageStart": 67,
+      "pageEnd": 72,
+      "labelStart": "67",
+      "labelEnd": "72",
+      "words": 1880,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pollicott ruelle",
+          "heading": true
+        },
+        {
+          "term": "ruelle resonances",
+          "heading": true
+        },
+        {
+          "term": "keller liverani",
+          "heading": false
+        },
+        {
+          "term": "anosov ﬂow",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "microlocal weights",
+          "heading": false
+        },
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "blank keller",
+          "heading": false
+        }
+      ],
+      "extract": "follow Figure 3. We should consider the power spectrum of correlations: ˆρf,g(λ) := Z ∞ 0 eiλtρf,g(t)dt, (4.10) which is well deﬁned for Im λ > 0. If we show that λ 7−→ˆρf,g(λ) continues meromorphically to Im λ > −A, (4.11) then the poles of the continuation of ˆρf,g(λ) are the complex frequencies we expect to appear in expansions of correlations (4.2). 68 MACIEJ ZWORSKI Let us assume now that the correlations (4.1)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-43-connections-to-dynamical-zeta-functions",
+      "number": "4.3",
+      "title": "Connections to dynamical zeta functions",
+      "level": 2,
+      "pageStart": 72,
+      "pageEnd": 77,
+      "labelStart": "72",
+      "labelEnd": "77",
+      "words": 1773,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "zeta functions",
+          "heading": true
+        },
+        {
+          "term": "anosov ﬂows",
+          "heading": false
+        },
+        {
+          "term": "dz16a",
+          "heading": false
+        },
+        {
+          "term": "glp",
+          "heading": false
+        },
+        {
+          "term": "meromorphic continuation",
+          "heading": false
+        },
+        {
+          "term": "schwartz kernel",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "pollicott",
+          "heading": false
+        }
+      ],
+      "extract": "lations, the study of Pollicott–Ruelle resonances is also motivated by their appearance as poles and zeros of dynamical zeta functions. For motivation and history of that rich subject we refer to [GLP13, §1] and [Po13]. Here we will consider the Ruelle zeta function [Ru76] which is deﬁned by analogy with the Riemann zeta function, SCATTERING RESONANCES 73 ζ(s) = Q p(1 −p−s)−1, with primes p replaced by lengths of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-44-distribution-of-pollicottruelle-resonances",
+      "number": "4.4",
+      "title": "Distribution of Pollicott–Ruelle resonances",
+      "level": 2,
+      "pageStart": 77,
+      "pageEnd": 79,
+      "labelStart": "77",
+      "labelEnd": "79",
+      "words": 981,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ruelle resonances",
+          "heading": true
+        },
+        {
+          "term": "pollicott ruelle",
+          "heading": true
+        },
+        {
+          "term": "anosov ﬂows",
+          "heading": false
+        },
+        {
+          "term": "contact anosov",
+          "heading": false
+        },
+        {
+          "term": "anosov ﬂow",
+          "heading": false
+        },
+        {
+          "term": "real resonances",
+          "heading": false
+        },
+        {
+          "term": "david borthwick",
+          "heading": false
+        },
+        {
+          "term": "liverani",
+          "heading": false
+        }
+      ],
+      "extract": "4.4. Distribution of Pollicott–Ruelle resonances. Exponential decay of correla- tions (4.3) was established by Dolgopyat [Do98] for systems which include geodesic ﬂows on negatively curved compact surfaces and by Liverani [Li04] for all contact Anosov ﬂows, hence in particular for geodesics ﬂows on negatively curved compact manifolds – see (4.8),(4.9). These two papers can also be consulted for the history of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 79,
+      "pageEnd": 91,
+      "labelStart": "79",
+      "labelEnd": "91",
+      "words": 5553,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "maciej zworski",
+          "heading": false
+        },
+        {
+          "term": "scattering resonances",
+          "heading": false
+        },
+        {
+          "term": "chaotic scattering",
+          "heading": false
+        },
+        {
+          "term": "scattering poles",
+          "heading": false
+        },
+        {
+          "term": "schr odinger",
+          "heading": false
+        },
+        {
+          "term": "anosov ﬂows",
+          "heading": false
+        },
+        {
+          "term": "semiclassical resolvent",
+          "heading": false
+        },
+        {
+          "term": "duke math",
+          "heading": false
+        }
+      ],
+      "extract": "[A∗16] B.P. Abbott et al. (LIGO Scientiﬁc Collaboration and Virgo Collaboration), Observation of Gravitational Waves from a Binary Black Hole Merger, Phys. Rev. Lett. 116 (2016), 061102. [Ag86] S. Agmon, Spectral theory of Schr¨odinger operators on Euclidean and non-Euclidean spaces, Comm. Pure Appl. Math. 39(1986), Number S, Supplement. [AC71] J. Aguilar and J.M. Combes, A class of analytic perturbations for",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 0,
+        "items": []
+      },
+      "found_not_listed": {
+        "count": 0,
+        "items": []
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "scattering resonances",
+      "heading": true
+    },
+    {
+      "term": "maciej zworski",
+      "heading": false
+    },
+    {
+      "term": "ruelle resonances",
+      "heading": true
+    },
+    {
+      "term": "real resonances",
+      "heading": false
+    },
+    {
+      "term": "quantum resonances",
+      "heading": false
+    },
+    {
+      "term": "ostrand zworski",
+      "heading": false
+    },
+    {
+      "term": "consider resonances",
+      "heading": false
+    },
+    {
+      "term": "regge resonances",
+      "heading": false
+    },
+    {
+      "term": "shape resonances",
+      "heading": false
+    },
+    {
+      "term": "resonances close",
+      "heading": false
+    },
+    {
+      "term": "dyatlov zworski",
+      "heading": false
+    },
+    {
+      "term": "resonances appear",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "31",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 33,
+      "label": "33",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 34,
+      "label": "34",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 35,
+      "label": "35",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 36,
+      "label": "36",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 37,
+      "label": "37",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 38,
+      "label": "38",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 39,
+      "label": "39",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 40,
+      "label": "40",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 41,
+      "label": "41",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 42,
+      "label": "42",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 43,
+      "label": "43",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 44,
+      "label": "44",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 45,
+      "label": "45",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 46,
+      "label": "46",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 47,
+      "label": "47",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 48,
+      "label": "48",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 49,
+      "label": "49",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 50,
+      "label": "50",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 51,
+      "label": "51",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 52,
+      "label": "52",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 53,
+      "label": "53",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 54,
+      "label": "54",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 55,
+      "label": "55",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 56,
+      "label": "56",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 57,
+      "label": "57",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 58,
+      "label": "58",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 59,
+      "label": "59",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 60,
+      "label": "60",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 61,
+      "label": "61",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 62,
+      "label": "62",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 63,
+      "label": "63",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 64,
+      "label": "64",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 65,
+      "label": "65",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 66,
+      "label": "66",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 67,
+      "label": "67",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 68,
+      "label": "68",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 69,
+      "label": "69",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 70,
+      "label": "70",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 71,
+      "label": "71",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 72,
+      "label": "72",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 73,
+      "label": "73",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 74,
+      "label": "74",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 75,
+      "label": "75",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 76,
+      "label": "76",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 77,
+      "label": "77",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 78,
+      "label": "78",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 79,
+      "label": "79",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 80,
+      "label": "80",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 81,
+      "label": "81",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 82,
+      "label": "82",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 83,
+      "label": "83",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 84,
+      "label": "84",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 85,
+      "label": "85",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 86,
+      "label": "86",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 87,
+      "label": "87",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 88,
+      "label": "88",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 89,
+      "label": "89",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 90,
+      "label": "90",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 91,
+      "label": "91",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "A scanning tunneling microscope (STM) spectrum is a plot of dI/dV (I being the current) as a function of bias voltage V . According to the basic theory of STM, this reﬂects the sample density of states as a function of energy with respect to the Fermi energy (at V = 0). This spectrum shows the serie",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "The experimental set-up for the study of the fractal Weyl law [P∗12] and of the distribution of resonance widths [B∗13]. On the left panel below the resonances for the aspect ration 5.5 in the complex k-plane are shown as well as the distribution of the imaginary parts of k in the right panel. The o",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "If U(t) is a propagator and f, g are states then the correlation (the evolution of f measured by g) is given by ρf,g(t) = ⟨U(t)f, g⟩. For instance the evolution could come from a ﬂow ϕt : M →M on a compact manifold, U(t)f(x) = f(ϕ−t(x)). The power spectrum of correlations is given by bρf,g(λ) :=",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "A simple one dimensional potential with resonances shown in",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "Same potential is used to see propagation, trapping and tunneling of a wave in Figure 6",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "title": "A solution of the wave equation ∂2",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "title": "The plot of u(0, t) showing oscillations and decay of the solution from Figure 6 in the interaction region. The principal decay rate of the wave is determined by the resonance(s) closest to the real axis. For that we need to justify the expansion (1.2) – see Theorem 5",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "title": "Resonances for the sphere in three dimensions. For each spherical momentum ℓthey are given by solutions of H(2)",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "9",
+      "title": "Resonances corresponding to diﬀerent dynamical phenomena as poles of continuation of the resolvent λ →(−h2∂2",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "10",
+      "title": "Distribution of resonance width (decay rates) for a three disc scatterer [B∗13] in a symmetry reduced microwave model shown in Figure 2: the plots show the density of values of resonance width, Im k, for a range of",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "11",
+      "title": "A MEMS device on the left has resonances investigated using the complex scaling/perfectly matched layer methods [BG05] – see §2.6. A numerically constructed resonant state for the elasticity operator used to model the system – see Deﬁnition 2 for a simpler case – is shown on the right",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "12",
+      "title": "Left:",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "13",
+      "title": "Left: Parameter (denoted by δ) dependence of power spectra of El Ni˜no models considered in [C∗14]. Right: the dependence of the spectral gap on the same parameter δ; here the resonance of maps obtained by using Markov partitions are presented and they lie inside of the unit disk. The resonance for",
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "14",
+      "title": "An illustration of the results of [Ga14],[Ga16a]",
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "15",
+      "title": "Here a cavity is connected to the exterior through a neck of width ε. A recent breakthrough by Duyckaerts–Grigis–Martinez [DGM15] provided precise asymptotics (as ε →0) of the resonance width associated to the lowest mode of the cavity",
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "16",
+      "title": "The contour used to obtain the resonance expansion",
+      "page": 30,
+      "pageLabel": "30",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "17",
+      "title": "Curve Γ used in complex scaling. The curve is given by x 7→ x + ig(x) for a C∞function g satisfying g(x) = 0 for −R ≤x ≤R and g(x) = x tan θ for |x| suﬃciently large, where θ is a given constant",
+      "page": 33,
+      "pageLabel": "33",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "18",
+      "title": "Curve Γ used in PML computations – see [BG05] and references given there. A typical curve is given by a function R ∋x 7→x + ig(x) where",
+      "page": 35,
+      "pageLabel": "35",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "19",
+      "title": "Left: surfaces X(ℓ1, ℓ2, ℓ3) with three funnels determined by lengths of the geodesic boundaries of the funnels (3.2) – see [Bo16, §16.2.1]",
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "20",
+      "title": "The meromorphic continuation (3.21): The resonances of P are identiﬁed with the eigenvalues the scaled operator Pθ constructed by a higher dimensional version of the method presented in §2.6. Resonances are studied near a ﬁxed energy level in a neighbourhood of size depending on h",
+      "page": 45,
+      "pageLabel": "45",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "21",
+      "title": "Left: resonances for X(6, 7, 7) and Y (7, 7, π/2) from [Dy16b, Appendix] (see Figure 19 for the deﬁnition and picture of these surfaces; here",
+      "page": 50,
+      "pageLabel": "50",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "22",
+      "title": "A schematic presentation of the results of [Dy15a] for an operator −∆g with an r-normally hyperbolic trapped set. Here R = 1/h and we use the",
+      "page": 51,
+      "pageLabel": "51",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "23",
+      "title": "Left: a schematic representation of an open baker map (a piece-",
+      "page": 53,
+      "pageLabel": "53",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "24",
+      "title": "Left: numerically computed admissible range of parameters for the subextremal Kerr–de Sitter black hole (light shaded) and the range to which the resonance expansions of [Dy15b] apply",
+      "page": 56,
+      "pageLabel": "56",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "25",
+      "title": "The top ﬁgure shows the phase portrait for the Hamiltonian",
+      "page": 60,
+      "pageLabel": "60",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "26",
+      "title": "Top: histogram of imaginary parts of resonances of a three discs",
+      "page": 62,
+      "pageLabel": "62",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "27",
+      "title": "Scattering in Rn and Anosov ﬂows on a compact manifold M: the classical Hamiltonians in phase space (now a “double phase space” in",
+      "page": 65,
+      "pageLabel": "65",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "28",
+      "title": "A schematic representation of the ﬂow on the compactiﬁcation of T ∗M, T",
+      "page": 69,
+      "pageLabel": "69",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "29",
+      "title": "A schematic presentation of the results in Theorems 16. Pollicott–Ruelle resonances of the generator of the ﬂow X (denoted by red asterisks) are approximated by the eigenvalues of X/i + iε∆g (denoted by blue circles) uniformly on compact sets. The asymptotic resonance free strip is uniform with resp",
+      "page": 72,
+      "pageLabel": "72",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 24,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 25,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p79); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 25 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1609.03550v3"
+  }
+}
