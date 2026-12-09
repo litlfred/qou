@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:fujita-miyazawa-3n-bbn-qvalues-comparison",
   title:
-    "Zero-fit Fujita--Miyazawa $\\Delta(1232)$ two-pion-exchange closure along the Tjon line and Ikeda $\\alpha$-clusters, primordial `12`-reaction fusion $Q$-values, and the $d + d$ mirror-branch charge-symmetry-breaking convention audit",
+    "Zero-fit Fujita--Miyazawa $\\Delta(1232)$ two-pion-exchange closure along the Tjon line and Ikeda $\\alpha$-clusters, primordial $12$-reaction fusion $Q$-values, and the $d + d$ mirror-branch charge-symmetry-breaking convention audit",
   interprets: "prop:fujita-miyazawa-3n-bbn-qvalues",
   uses: [
     "prop:fujita-miyazawa-3n-bbn-qvalues",

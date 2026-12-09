@@ -2363,7 +2363,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       witnessFile: "computations/standard_model/seesaw-pmns-weinberg-lock.witness.json",
       witnessPath: "data.weinberg_locked_type_i_seesaw_spectrum.arms.Arm_S1_MR_k14_q0_framed_tau_Hecke4h2.dm31_sq_eV2_85dps",
       defaultPrecision: 5,
-      units: "eV^2",
+      units: null,
     }),
     w6s6_s1_dm31_rel_pct: Object.freeze({
       name: "w6s6_s1_dm31_rel_pct",
@@ -2381,7 +2381,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       witnessFile: "computations/standard_model/seesaw-pmns-weinberg-lock.witness.json",
       witnessPath: "data.weinberg_locked_type_i_seesaw_spectrum.arms.Arm_S1_MR_k14_q0_framed_tau_Hecke4h2.dm21_sq_eV2_85dps",
       defaultPrecision: 4,
-      units: "eV^2",
+      units: null,
     }),
     w6s6_s1_ratio_21_31: Object.freeze({
       name: "w6s6_s1_ratio_21_31",

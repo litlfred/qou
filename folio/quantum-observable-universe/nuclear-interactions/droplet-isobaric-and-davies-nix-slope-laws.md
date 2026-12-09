@@ -1,12 +1,12 @@
 Let $R$ be a strict linearly ordered commutative ring.
 
-1. ($\mathrm{SU}(2)$ Wigner--Casimir four-nucleon $\alpha$-step invariance and droplet neutron-skin stiffening.) *For integer proton and neutron counts $(Z, N) \in \mathbb{Z}^2$, neutron excess satisfies $(N + 2) - (Z + 2) = N - Z$, and the cleared $\mathrm{SU}(2)$ isospin Wigner--Casimir numerator $C_{\mathrm{W},4}(Z, N) = |N - Z|\bigl(|N - Z| + 2\bigr)$ [@wigner1937] obeys*
+1. ($\mathrm{SU}(2)$ Wigner--Casimir four-nucleon $\alpha$-step invariance and droplet neutron-skin stiffening.) *For integer proton and neutron counts $(Z, N) \in \mathbb{Z}^2$, neutron excess satisfies $(N + 2) - (Z + 2) = N - Z$, and the cleared $\mathrm{SU}(2)$ isospin Wigner--Casimir numerator $C_{\mathrm{W},4}(Z, N) = |N - Z|\bigl(|N - Z| + 2\bigr)$ \cite{wigner1937} obeys*
    $$
      C_{\mathrm{W},4}(Z, N) = (N - Z)^2 + 2|N - Z| \ge 0
      \qquad\text{and}\qquad
      C_{\mathrm{W},4}(Z + 2, N + 2) = C_{\mathrm{W},4}(Z, N).
    $$
-   *For any volume symmetry scale $a_{\mathrm{vol}} > 0$, surface-to-volume ratio $\kappa > 0$, and inverse cube-root coordinates $u_2 < u_1$ in $R$, the cleared Myers--\'Swi\k{a}tecki--Danielewicz reciprocal denominator [@myers-swiatecki1969; @danielewicz2003] satisfies $a_{\mathrm{vol}}(1 + \kappa u_2) < a_{\mathrm{vol}}(1 + \kappa u_1)$, and for any $q, q_{\mathrm{inv}} \in R$ with $q\,q_{\mathrm{inv}} = 1$, the cleared $(111)$ broken-bond ratio $\kappa_{\mathrm{FCC},4}(q_{\mathrm{inv}}) = 9 q_{\mathrm{inv}}$ satisfies $q\,\kappa_{\mathrm{FCC},4}(q_{\mathrm{inv}}) = 9$. Moreover, whenever $0 < A_{\mathrm{d}} < A_{\mathrm{p}}$ and $u_{\mathrm{d}}, u_{\mathrm{p}} > 0$ satisfy the radical-free cube-root relations $A_{\mathrm{d}} u_{\mathrm{d}}^3 = 1$ and $A_{\mathrm{p}} u_{\mathrm{p}}^3 = 1$ with $\kappa \ge 0$,*
+   *For any volume symmetry scale $a_{\mathrm{vol}} > 0$, surface-to-volume ratio $\kappa > 0$, and inverse cube-root coordinates $u_2 < u_1$ in $R$, the cleared Myers--\'Swi\k{a}tecki--Danielewicz reciprocal denominator \cite{myers-swiatecki1969,danielewicz2003} satisfies $a_{\mathrm{vol}}(1 + \kappa u_2) < a_{\mathrm{vol}}(1 + \kappa u_1)$, and for any $q, q_{\mathrm{inv}} \in R$ with $q\,q_{\mathrm{inv}} = 1$, the cleared $(111)$ broken-bond ratio $\kappa_{\mathrm{FCC},4}(q_{\mathrm{inv}}) = 9 q_{\mathrm{inv}}$ satisfies $q\,\kappa_{\mathrm{FCC},4}(q_{\mathrm{inv}}) = 9$. Moreover, whenever $0 < A_{\mathrm{d}} < A_{\mathrm{p}}$ and $u_{\mathrm{d}}, u_{\mathrm{p}} > 0$ satisfy the radical-free cube-root relations $A_{\mathrm{d}} u_{\mathrm{d}}^3 = 1$ and $A_{\mathrm{p}} u_{\mathrm{p}}^3 = 1$ with $\kappa \ge 0$,*
    $$
      (A_{\mathrm{p}} u_{\mathrm{p}})^3 - (A_{\mathrm{d}} u_{\mathrm{d}})^3 = A_{\mathrm{p}}^2 - A_{\mathrm{d}}^2,
      \qquad
@@ -18,7 +18,7 @@ Let $R$ be a strict linearly ordered commutative ring.
      = (A_{\mathrm{p}} - A_{\mathrm{d}}) + \kappa(A_{\mathrm{p}} u_{\mathrm{p}} - A_{\mathrm{d}} u_{\mathrm{d}}) > 0.
    $$
 
-2. (Davies--Nix Yukawa-folded massless Maxwell $1/r$ sum-of-squares softening and proton-pair difference.) *For the cleared Davies--Nix double-Yukawa-folded sphere electrostatic factor [@davies-nix1976]*
+2. (Davies--Nix Yukawa-folded massless Maxwell $1/r$ sum-of-squares softening and proton-pair difference.) *For the cleared Davies--Nix double-Yukawa-folded sphere electrostatic factor \cite{davies-nix1976}*
    $$
      F_{\mathrm{DN},8}(\xi, e_2)
      = 8 - 40\xi^2 + 75\xi^3 - 105\xi^5 + 15\xi^2(2 + 9\xi + 11\xi^2 + 5\xi^3)e_2
@@ -31,7 +31,7 @@ Let $R$ be a strict linearly ordered commutative ring.
    $$
    *and every $\xi > 0$, $e_2 \ge 0$ satisfies $F_{\mathrm{DN},8}(0, e_2) = 8$ and $P_{\mathrm{DN},8}(\xi) \le F_{\mathrm{DN},8}(\xi, e_2)$ together with $P_{\mathrm{DN},8}(\xi) < 8$. On integer proton counts $Z \in \mathbb{Z}$, discrete proton pairs telescope as $Z(Z - 1) - (Z - 2)(Z - 3) = 4 Z - 6 = 2(2 Z - 3)$, with $92 \cdot 91 - 82 \cdot 81 = 1730$.*
 
-3. (Rayleigh--Ritz prolate quadrupole relaxation, the actinide deformation sign trap, and $K_4$ octahedral vanishing.) *Whenever $C_{\mathrm{stiff}} > 0$ and $(c_2, \beta_2^\star, \Delta B_{\mathrm{def}}) \in R^3$ satisfy the stationary quadrupole conditions $2 C_{\mathrm{stiff}}\beta_2^\star = c_2$ and $4 C_{\mathrm{stiff}}\Delta B_{\mathrm{def}} = c_2^2$ [@bohr-wheeler1939], one has $\Delta B_{\mathrm{def}} = C_{\mathrm{stiff}}(\beta_2^\star)^2 \ge 0$, with $\Delta B_{\mathrm{def}} > 0$ whenever $c_2 \neq 0$. Consequently, on any baseline whose spherical residual tilts upward ($\delta B_{\mathrm{Pb}} < \delta B_{\mathrm{U}}$) with $\Delta B_{\mathrm{def,U}} > 0$ and $\Delta B_{\mathrm{def,Pb}} = 0$, adding variational prolate relaxation alone strictly worsens the heavy-$A$ slope tilt,*
+3. (Rayleigh--Ritz prolate quadrupole relaxation, the actinide deformation sign trap, and $K_4$ octahedral vanishing.) *Whenever $C_{\mathrm{stiff}} > 0$ and $(c_2, \beta_2^\star, \Delta B_{\mathrm{def}}) \in R^3$ satisfy the stationary quadrupole conditions $2 C_{\mathrm{stiff}}\beta_2^\star = c_2$ and $4 C_{\mathrm{stiff}}\Delta B_{\mathrm{def}} = c_2^2$ \cite{bohr-wheeler1939}, one has $\Delta B_{\mathrm{def}} = C_{\mathrm{stiff}}(\beta_2^\star)^2 \ge 0$, with $\Delta B_{\mathrm{def}} > 0$ whenever $c_2 \neq 0$. Consequently, on any baseline whose spherical residual tilts upward ($\delta B_{\mathrm{Pb}} < \delta B_{\mathrm{U}}$) with $\Delta B_{\mathrm{def,U}} > 0$ and $\Delta B_{\mathrm{def,Pb}} = 0$, adding variational prolate relaxation alone strictly worsens the heavy-$A$ slope tilt,*
    $$
      \delta B_{\mathrm{U}} - \delta B_{\mathrm{Pb}} < (\delta B_{\mathrm{U}} + \Delta B_{\mathrm{def,U}}) - \delta B_{\mathrm{Pb}},
    $$
