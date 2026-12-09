@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T12:26:45Z
+updated_at: 2026-12-09T13:05:09Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -88,7 +88,7 @@ Owner-approved Wave-4 Zero-Fit Algebraic & Scorecard Closures (2026-12-09, v2.0 
 - [x] `qou-w4d5` (completed in `#13296` @ `d8f6fb01fe2b`): Wave-4 Phase 2B — Unsaturated Pre-α (`A = 2, 3`) Dipole-Regularized Coupled `³S₁–³D₁` Deuteron System (`G = diag(8,1)` Self-Adjoint) & Hall–Post `K_3` Triton Identity (`RT-08, RT-09, RT-10`).
 
 Owner-approved Wave-5 Post-Wave-4 Gap-Closure Rollout (2026-12-09, `/tmp/qou6.md`, linked under `qou-spz0` / `qou-5vkl` / `qou-10v9`):
-- [ ] `qou-w5n1` (`in-progress`): Davies–Nix Yukawa-folded `1/r` Maxwell Coulomb + FCC droplet surface-symmetry stiffening + Nilsson–Strutinsky prolate `ΔB_def(β₂)` (`QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean`);
+- [x] `qou-w5n1` (completed in `#13307` @ `0d04c4c2d030`): Davies–Nix Yukawa-folded `1/r` Maxwell Coulomb + FCC droplet surface-symmetry stiffening + Nilsson–Strutinsky prolate `ΔB_def(β₂)` (`QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean`);
 - [x] `qou-w5n2` (completed in `#13304` @ `520360756dc6`): Proved topological simplicial + 4-row Jucys–Murphy `[k⁴]` `2k(k-4)` zero-crossing (`A = 16`) regime splice for `A = 2..16` (`QOU/Nuclear/SimplicialRegimeBoundary.lean`);
 - [x] `qou-w5n3` (completed in `#13300` @ `7c2432fb9bf1`): Zero-fit Otsuka monopole tensor (`1f_{7/2}` iron-peak) spin-saturation law + `T = 0` `N ≈ Z` deuteron condensate (`QOU/Nuclear/OtsukaMonopoleTensor.lean`);
 - [x] `qou-w5m4` (completed in `#13302` @ `438997c4c352`): Dispersive inelastic `T₁(0, Q²)` magnetic-polarizability subtraction & Breit–Darwin recoil closing `Δm_np < 2.5 keV` (`< 0.20%`) and `Q_{β⁻}(n) < 0.30%`;

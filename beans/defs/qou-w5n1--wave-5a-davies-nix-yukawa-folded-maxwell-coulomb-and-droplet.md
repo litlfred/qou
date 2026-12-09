@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w5n1
-title: "Wave-5A Gap-Closure 1 \u2014 Davies\u2013Nix Yukawa-Folded 1/r Maxwell Coulomb, FCC Droplet Surface-Symmetry Stiffening, & Nilsson\u2013Strutinsky Prolate \u0394B_def(\u03b2\u2082) (DropletIsobaricAndSlopeLaws.lean)"
-status: in-progress
+# qou-w5n1
+title: Wave-5A Gap-Closure 1 — Davies–Nix Yukawa-Folded 1/r Maxwell Coulomb, FCC Droplet Surface-Symmetry Stiffening, & Nilsson–Strutinsky Prolate ΔB_def(β₂) (DropletIsobaricAndSlopeLaws.lean)
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T13:05:10Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -166,3 +165,5 @@ Execute strictly under the serialized Lean lock (/tmp/qou-lean-gate.lock, ≤ 3�
 * **Row-2 Lack of 1p Core & Coulson–Bent Hybridization (qou-w5c7):**  
   * H. A. Bent, *An appraisal of valence-bond structures and hybridization in compounds of the first-row elements*, *Chem. Rev.* **61** (1961), 275–311.  
   * W. Kutzelnigg, *Chemical bonding in higher main group elements*, *Angew. Chem. Int. Ed.* **23** (1984), 272–295.
+
+- 2026-12-09T13:05Z (merge-steward): Completed Wave-5A Gap-Closure 1 (`7/7` Wave-5 Gap-Closure PRs complete! `QOU.Nuclear.DropletIsobaricAndSlopeLaws` Stage-`T2` `0 sorry` + 85-dps witness: Davies-Nix Eq. 2.16 `1/r` Maxwell Coulomb + `κ_{SS} = (9/4) q_0^{-1}` droplet surface-symmetry stiffening + prolate `ΔB_def(β_2)` cutting derived `Q_α` heavy-`A` median error `159.4% -> 16.37%` [`9.7x` cut], `238U` `+1.23%`, `214Po` `+0.31%`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13307 (`c1df4d5b42c482a3b99addb27d2396827973c3b2` -> `0d04c4c2d030b5ceb71b6c1d939839404c2f8033`).
