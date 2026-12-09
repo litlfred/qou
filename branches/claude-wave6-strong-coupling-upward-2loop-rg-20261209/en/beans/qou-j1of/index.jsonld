@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j1of",
+  "dcterms:title": "Conjecture conj:co2-lp-dual-binding: prove the symmetric linear O=C=O arrangement minimises Phi_1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:44:05Z",
+  "dcterms:modified": "2026-12-07T23:44:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j1of--conjecture-conjco2-lp-dual-binding-prove-the-symme.md"
+  },
+  "dcterms:description": "Tracking bean for conj:co2-lp-dual-binding (molecular-construction/co2-lp-dual-binding). Proved part: bond orders (2,2) from the orthogonal-channel program. Open: the selection over electron assignments and the 66-strand orderings (Lean hypothesis class Co2SymmetricSelection has no instance). Conditional on conj:q-integer-mass-formula. Filed by qou-jaqj."
+}

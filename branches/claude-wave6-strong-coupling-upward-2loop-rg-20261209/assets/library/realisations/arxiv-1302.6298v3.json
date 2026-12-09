@@ -1,0 +1,46 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1302.6298v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1302.6298v3#theorem:5",
+   "kind": "theorem",
+   "number": "5",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
+      "line": 218
+     },
+     "package": "qou",
+     "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
+     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi",
+     "description": {
+      "layer": "L2",
+      "text": "**KOY Thm 5 (γ = Φ)**, as a named hypothesis: the PBW transition matrix `γ` between two\nreduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated\nindex identification `ι`. The `A₂` instance (with `ι` = reversal of the second datum, `q ↦ q⁻¹`\nand root vectors rescaled by `−q`) is checked for all weights `≤ 6` in\n`computations/probes/ko_3d_r/a2_pbw_transition_q0.py`."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
+ "source": {
+  "title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
+  "reference": "kuniba-okado-yamada2013",
+  "authors": [
+   "Atsuo Kuniba",
+   "Masato Okado",
+   "Yasuhiko Yamada"
+  ],
+  "issued": "2013",
+  "container": "SIGMA. Symmetry, Integrability and Geometry: Methods and Applications",
+  "url": "https://arxiv.org/abs/1302.6298"
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s2pl",
+  "dcterms:title": "UNRECONCILED: weinberg 0.127% (2026-05-06 h_corner audit) vs block's 64% miss - neither cites the other",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T16:10:06Z",
+  "dcterms:modified": "2026-08-14T19:46:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s2pl--unreconciled-weinberg-0127-2026-05-06-h-corner-aud.md"
+  },
+  "dcterms:description": ""
+}

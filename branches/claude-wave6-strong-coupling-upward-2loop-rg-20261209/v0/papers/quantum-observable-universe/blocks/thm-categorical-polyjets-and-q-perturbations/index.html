@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:categorical-polyjets-and-q-perturbations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-categorical-polyjets-and-q-perturbations",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:categorical-polyjets-and-q-perturbations",
+  "kind": "theorem",
+  "title": "Categorical poly-jets, simultaneous non-Eisenstein obstructions, Bombieri–Siegel remainder transfer, and bi-graded $q = 1 + \\varepsilon$ perturbation jets",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks",
+    "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-polyjets-and-q-perturbations"
+  ],
+  "cites": [
+    "references/kontsevich-zagier2001",
+    "references/zagier-dilogarithm",
+    "references/washington1997",
+    "references/beukers1979",
+    "references/nesterenko1996",
+    "references/koelink-swarttouw-1994",
+    "references/askey1989qhermite"
+  ],
+  "tags": [
+    "polylogarithms",
+    "formal-power-series",
+    "eisenstein-series",
+    "q-bessel",
+    "little-q-jacobi",
+    "transcendence",
+    "perturbation-theory"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.CategoricalPolyjetsAndQPerturbations.categorical_polyjets_and_q_perturbations",
+  "text": "categorical-polyjets-and-q-perturbations.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-categorical-polyjets-and-q-perturbations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:categorical-polyjets-and-q-perturbations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-categorical-polyjets-and-q-perturbations</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:categorical-polyjets-and-q-perturbations">en/quantum-observable-universe/#thm:categorical-polyjets-and-q-perturbations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Categorical poly-jets, simultaneous non-Eisenstein obstructions, Bombieri–Siegel remainder transfer, and bi-graded <code class="language-math math-inline">q = 1 + \varepsilon</code> perturbation jets.</strong></p>
+<h2>Differential-decimation categories and <code class="language-math math-inline">q = 1 + \varepsilon</code> perturbation jets</h2>
+<p>The Hahn–Exton <code class="language-math math-inline">q</code>-Bessel summands of <a href="../../../../../en/quantum-observable-universe/#thm:state-integral-residue-holomorphic-blocks">the state-integral holomorphic-block residue identity</a> and the central-binomial kernel <code class="language-math math-inline">B(X)</code> of <a href="../../../../../en/quantum-observable-universe/#thm:huygens-abel-catalan-period-bridge">the Huygens–Abel–Catalan period bridge</a> sit on opposite sides of Eisenstein's algebraic power-series theorem: algebraic series have denominators controlled by a single integer multiplier <code class="language-math math-inline">M^n</code>, whereas polylogarithmic, exponential, and Bessel series accumulate unbounded prime divisors across their coefficients <span class="cite" data-keys="kontsevich-zagier2001 zagier-dilogarithm">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kontsevich-zagier2001/">Kontsevich and Zagier 2001</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/zagier-dilogarithm/">Zagier 2007</a>]</span>. Packaging formal power series into a Frobenius–Euler category over <code class="language-math math-inline">R</code> and lifting to the bi-graded ring <code class="language-math math-inline">R[[\varepsilon]][[X]]</code> at <code class="language-math math-inline">q = 1 + \varepsilon</code> captures both the prime-denominator obstructions and the semiclassical <code class="language-math math-inline">\varepsilon</code>-expansions of <code class="language-math math-inline">q</code>-Bessel and little <code class="language-math math-inline">q</code>-Jacobi operators <span class="cite" data-keys="koelink-swarttouw-1994 askey1989qhermite">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/koelink-swarttouw-1994/">Koelink and Swarttouw 1994</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/askey1989qhermite/">Askey 1989</a>]</span>.</p>
+<p><em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">\vartheta_X = X\,\partial_X</code> be the formal Euler derivation on <code class="language-math math-inline">R[[X]]</code>, and for <code class="language-math math-inline">N \ge 1</code> let <code class="language-math math-inline">\Delta_N \colon R[[X]] \to R[[X]]</code> be the Kubert–Kummer decimation operator <code class="language-math math-inline">[X^n](\Delta_N f) = [X^{N n}]f</code> <span class="cite" data-keys="washington1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/washington1997/">Washington 1997</a>]</span>. Then:</em></p>
+<ol>
+<li>
+<p><em><strong>Frobenius–Euler jet category and Kubert–Kummer weight separation.</strong></em> <em>The intertwining identity <code class="language-math math-inline">\Delta_N(\vartheta_X f) = N\,\vartheta_X(\Delta_N f)</code> equips <code class="language-math math-inline">R[[X]]</code> with a category whose morphisms <code class="language-math math-inline">f \to g</code> are pairs <code class="language-math math-inline">(N, P) \in \mathbb{N}_{\ge 1} \times R[\theta]</code> satisfying <code class="language-math math-inline">g = P(\vartheta_X)\bigl(\Delta_N f\bigr)</code> (decimate first, then apply the Euler polynomial), composing by <code class="language-math math-inline">(M, Q) \circ (N, P) = \bigl(M N,\, Q(\theta)\,P(M\theta)\bigr)</code>. Over <code class="language-math math-inline">\mathbb{Q}</code>, iterated quadratic decimation satisfies <code class="language-math math-inline">\Delta_2^{\circ r}\,\mathrm{Li}_w(X) = 2^{-r w}\,\mathrm{Li}_w(X)</code> for every <code class="language-math math-inline">w \ge 0</code> and <code class="language-math math-inline">r \ge 1</code>, forcing the family <code class="language-math math-inline">\{\mathrm{Li}_w(X)\}_{w \ge 0}</code> to be <code class="language-math math-inline">\mathbb{Q}</code>-linearly independent while annihilating <code class="language-math math-inline">\arctan(X)</code> (<code class="language-math math-inline">\Delta_2\arctan X = 0</code>).</em></p>
+</li>
+<li>
+<p><em><strong>Simultaneous non-Eisenstein obstruction, formal transcendence, and Bombieri–Siegel remainder transfer.</strong></em> <em>Call <code class="language-math math-inline">f \in \mathbb{Q}[[X]]</code> Eisenstein if there exist integers <code class="language-math math-inline">C, M \ge 1</code> such that <code class="language-math math-inline">C M^n [X^n]f \in \mathbb{Z}</code> for all <code class="language-math math-inline">n \ge 1</code>. While <code class="language-math math-inline">(1 - X)^{-1}</code> and <code class="language-math math-inline">B(X) = \sum \binom{2n}{n} X^n</code> are Eisenstein (with <code class="language-math math-inline">(1 - 4X)B(X)^2 = 1</code>), Euclid's infinitude of primes rules out the Eisenstein property simultaneously for <code class="language-math math-inline">\exp(X)</code>, <code class="language-math math-inline">-\ln(1 - X)</code>, <code class="language-math math-inline">\arctan(X)</code>, every polylogarithm <code class="language-math math-inline">\mathrm{Li}_w(X)</code> (<code class="language-math math-inline">w \ge 1</code>), and every classical Bessel Siegel series <code class="language-math math-inline">J_\nu^{\mathrm{S}}(X) = \sum_{k=0}^\infty \frac{(-1)^k}{k!\,(\nu + k)!} X^k</code> (<code class="language-math math-inline">\nu \in \mathbb{N}</code>); moreover, <code class="language-math math-inline">-\ln(1 - X)</code> and <code class="language-math math-inline">\exp(X)</code> are transcendental over <code class="language-math math-inline">\mathbb{Q}[X]</code>. At finite truncation order <code class="language-math math-inline">M</code> and rational point <code class="language-math math-inline">p/q</code> (<code class="language-math math-inline">q \ge 1</code>), if an integer polynomial of degree <code class="language-math math-inline">d</code> evaluated on the stage-<code class="language-math math-inline">M</code> jet truncation clears with multiplier <code class="language-math math-inline">D_M q^{d M}</code> to a nonzero integer and the tail error <code class="language-math math-inline">\varepsilon_{\mathrm{tot}}</code> satisfies</em></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  D_M q^{d M} \varepsilon_{\mathrm{tot}} \;&#x3C;\; 1,</code></pre>
+<p><em>then the exact archimedean evaluation is strictly nonzero <span class="cite" data-keys="beukers1979 nesterenko1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/beukers1979/">Beukers 1979</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nesterenko1996/">Nesterenko 1996</a>]</span>.</em></p>
+<ol start="3">
+<li><em><strong>Bi-graded <code class="language-math math-inline">R[[\varepsilon]][[X]]</code> transcendence lift, Jackson <code class="language-math math-inline">q</code>-Bessel harmonic shift, and little <code class="language-math math-inline">q</code>-Jacobi spectrum.</strong></em> <em>In <code class="language-math math-inline">R[[\varepsilon]][[X]]</code>, let <code class="language-math math-inline">\mathrm{ev}_{\varepsilon=0} \colon F(\varepsilon, X) \mapsto F(0, X)</code> be the classical specialization homomorphism. Over <code class="language-math math-inline">\mathbb{Q}</code>, whenever <code class="language-math math-inline">\mathrm{ev}_{\varepsilon=0}(F) \in \mathbb{Q}[[X]]</code> is transcendental over <code class="language-math math-inline">\mathbb{Q}[X]</code>, <code class="language-math math-inline">F(\varepsilon, X)</code> satisfies no nonzero polynomial relation over <code class="language-math math-inline">\mathbb{Q}[\varepsilon, X]</code>. Expanding <code class="language-math math-inline">q = 1 + \varepsilon</code> gives <code class="language-math math-inline">(q;q)_k = (-1)^k \varepsilon^k \prod_{j=1}^k [j]_{1+\varepsilon}</code> with <code class="language-math math-inline">[k]!_{1+\varepsilon} = k!\bigl(1 + \frac{k(k-1)}{4}\varepsilon + O(\varepsilon^2)\bigr)</code>, so the rescaled Jackson <code class="language-math math-inline">q</code>-Bessel series <code class="language-math math-inline">\mathcal{J}_\nu(\varepsilon, X) \in \mathbb{Q}[[\varepsilon]][[X]]</code> specializes at <code class="language-math math-inline">\varepsilon = 0</code> to <code class="language-math math-inline">J_\nu^{\mathrm{S}}(X)</code> and has linear perturbation mode</em></li>
+</ol>
+<pre><code class="language-math math-display">  [X^k]\bigl([\varepsilon^1]\mathcal{J}_\nu\bigr)
+  \;=\;
+  -\frac{(-1)^k}{k!\,(\nu + k)!}\,\frac{k(k - 1) + (\nu + k)(\nu + k - 1)}{4},</code></pre>
+<p><em>while the little <code class="language-math math-inline">q</code>-Jacobi eigenvalue <code class="language-math math-inline">\lambda_n(1 + \varepsilon) = [n]_{(1+\varepsilon)^{-2}}[n + 1]_{(1+\varepsilon)^2} \in \mathbb{Q}[[\varepsilon]]</code> expands for every <code class="language-math math-inline">n \in \mathbb{N}</code> as</em></p>
+<pre><code class="language-math math-display">  \lambda_n(1 + \varepsilon)
+  \;=\;
+  n(n + 1) \;+\; n(n + 1)\,\varepsilon \;+\; \frac{n(n + 1)(2n^2 + 2n - 1)}{6}\,\varepsilon^2 \;+\; O(\varepsilon^3).</code></pre>
+<h2>Why <code class="language-math math-inline">\varepsilon = 0</code> transcendence lifts automatically to <code class="language-math math-inline">q = 1 + \varepsilon</code></h2>
+<p>Because <code class="language-math math-inline">\mathbb{Q}[[\varepsilon]][[X]]</code> is an integral domain, any hypothetical nonzero polynomial relation <code class="language-math math-inline">\sum_{j=0}^d A_j(\varepsilon, X) F(\varepsilon, X)^j = 0</code> with <code class="language-math math-inline">A_j \in \mathbb{Q}[\varepsilon, X]</code> can be divided by the highest common power <code class="language-math math-inline">\varepsilon^r</code> dividing every coefficient <code class="language-math math-inline">A_j</code>. After stripping <code class="language-math math-inline">\varepsilon^r</code>, at least one reduced coefficient <code class="language-math math-inline">\widetilde{A}_{j_0}(0, X) \in \mathbb{Q}[X]</code> is nonzero, and applying the ring homomorphism <code class="language-math math-inline">\mathrm{ev}_{\varepsilon=0}</code> projects the relation onto <code class="language-math math-inline">\sum_{j=0}^d \widetilde{A}_j(0, X) F(0, X)^j = 0</code> in <code class="language-math math-inline">\mathbb{Q}[[X]]</code>. Thus formal transcendence of <code class="language-math math-inline">\exp(X)</code> immediately forces perturbative transcendence of the <code class="language-math math-inline">q</code>-exponential <code class="language-math math-inline">\exp_{1+\varepsilon}(X)</code>, and any classical Siegel <code class="language-math math-inline">E</code>-function transcendence input for <code class="language-math math-inline">J_\nu^{\mathrm{S}}(X)</code> lifts without extra differential-Galois work to <code class="language-math math-inline">\mathcal{J}_\nu(\varepsilon, X)</code>.</p>
+<p>For the little <code class="language-math math-inline">q</code>-Jacobi Casimir eigenvalue <code class="language-math math-inline">\lambda_n(q) = [n]_{q^{-2}}[n+1]_{q^2}</code> on the quantum two-sphere <span class="cite" data-keys="koelink-swarttouw-1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/koelink-swarttouw-1994/">Koelink and Swarttouw 1994</a>]</span>, setting <code class="language-math math-inline">q = 1 + \varepsilon</code> recovers the classical spherical Laplacian spectrum <code class="language-math math-inline">n(n + 1)</code> at <code class="language-math math-inline">\varepsilon^0</code>, an identical linear shift <code class="language-math math-inline">n(n + 1)\varepsilon</code> from the asymmetric <code class="language-math math-inline">q^{-2}</code> versus <code class="language-math math-inline">q^2</code> conventions, and a quartic Casimir curvature <code class="language-math math-inline">\frac{1}{6}n(n + 1)(2n^2 + 2n - 1)\varepsilon^2</code>.</p>
+<h2>Scope</h2>
+<p>Kubert–Kummer distribution relations are classical <span class="cite" data-keys="washington1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/washington1997/">Washington 1997</a>]</span>, Diophantine remainder nonvanishing criteria underlie the irrationality and independence methods of Siegel, Bombieri, Beukers, and Nesterenko <span class="cite" data-keys="beukers1979 nesterenko1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/beukers1979/">Beukers 1979</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nesterenko1996/">Nesterenko 1996</a>]</span>, and Jackson <code class="language-math math-inline">q</code>-Bessel and little <code class="language-math math-inline">q</code>-Jacobi orthogonal functions were developed by Askey and by Koelink and Swarttouw <span class="cite" data-keys="askey1989qhermite koelink-swarttouw-1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/askey1989qhermite/">Askey 1989</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/koelink-swarttouw-1994/">Koelink and Swarttouw 1994</a>]</span>. What is assembled here is the purely algebraic jet apparatus: the Frobenius–Euler category over <code class="language-math math-inline">R</code>, simultaneous prime-divisor exclusion of Eisenstein bounds across exponential, logarithmic, polylogarithmic, and Bessel jets, the <code class="language-math math-inline">\varepsilon</code>-factorization lift from <code class="language-math math-inline">\mathbb{Q}[[X]]</code> to <code class="language-math math-inline">\mathbb{Q}[[\varepsilon]][[X]]</code>, and the exact <code class="language-math math-inline">\varepsilon^1</code> and <code class="language-math math-inline">\varepsilon^2</code> Casimir coefficients.</p>
+<p>Crucially, the Bombieri–Siegel inequality <code class="language-math math-inline">D_M q^{d M} \varepsilon_{\mathrm{tot}} &#x3C; 1</code> is a conditional transfer lemma: for slowly converging or naive Taylor truncations, <code class="language-math math-inline">D_M q^{d M} \varepsilon_{\mathrm{tot}}</code> diverges as <code class="language-math math-inline">M \to \infty</code>, so obtaining unconditional irrationality at an archimedean point requires constructing Padé or hypergeometric approximants (such as Beukers's Legendre-polynomial integrals <span class="cite" data-keys="beukers1979">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/beukers1979/">Beukers 1979</a>]</span>) that compress denominators exponentially below the naive Taylor least common multiple.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:categorical-polyjets-and-q-perturbations</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Categorical poly-jets, simultaneous non-Eisenstein obstructions, Bombieri–Siegel remainder transfer, and bi-graded $q = 1 + \varepsilon$ perturbation jets</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks</li><li>papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-categorical-polyjets-and-q-perturbations</dd>
+<dt>cites</dt><dd><ul><li>references/kontsevich-zagier2001</li><li>references/zagier-dilogarithm</li><li>references/washington1997</li><li>references/beukers1979</li><li>references/nesterenko1996</li><li>references/koelink-swarttouw-1994</li><li>references/askey1989qhermite</li></ul></dd>
+<dt>tags</dt><dd><ul><li>polylogarithms</li><li>formal-power-series</li><li>eisenstein-series</li><li>q-bessel</li><li>little-q-jacobi</li><li>transcendence</li><li>perturbation-theory</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.CategoricalPolyjetsAndQPerturbations.categorical_polyjets_and_q_perturbations</dd>
+<dt>text</dt><dd>categorical-polyjets-and-q-perturbations.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:inner-gamma-w-radiative-box-beta-shift</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-inner-gamma-w-radiative-box-beta-shift",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:inner-gamma-w-radiative-box-beta-shift",
+  "kind": "conjecture",
+  "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-inner-gamma-w-radiative-box-beta-shift",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point",
+    "papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley",
+    "papers/quantum-observable-universe/blocks/conj-neutron-lifetime-weak-bridge",
+    "papers/quantum-observable-universe/blocks/conj-neutron-outer-radiative-dressing",
+    "papers/quantum-observable-universe/blocks/conj-fcc-gamow-teller-halflife-selection"
+  ],
+  "cites": [
+    "references/sirlin1967",
+    "references/sirlin1978",
+    "references/marciano-sirlin2006",
+    "references/cirigliano-et-al2022",
+    "references/hardy-towner2020"
+  ],
+  "tags": [
+    "beta-decay",
+    "radiative-corrections",
+    "electroweak",
+    "neutron-lifetime",
+    "superallowed-fermi",
+    "atomic-binding"
+  ],
+  "leanRef": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
+  "text": "inner-gamma-w-radiative-box-beta-shift-conjecture.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-inner-gamma-w-radiative-box-beta-shift/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:inner-gamma-w-radiative-box-beta-shift</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-inner-gamma-w-radiative-box-beta-shift</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:inner-gamma-w-radiative-box-beta-shift">en/quantum-observable-universe/#conj:inner-gamma-w-radiative-box-beta-shift</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Bring--Schwinger Plancherel inner <code class="language-math math-inline">\gamma W</code> radiative box, <code class="language-math math-inline">\mathrm{SU}(6)</code> constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay.</strong> <strong>Conjecture.</strong> Under <a href="../../../../../en/quantum-observable-universe/#conj:electroweak-vev-fixed-point">the electroweak fixed-point conjecture</a>, <a href="../../../../../en/quantum-observable-universe/#conj:weak-axial-cabibbo-cayley">the axial and Cayley Cabibbo conjecture</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-lifetime-weak-bridge">the neutron-lifetime weak bridge</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-outer-radiative-dressing">the outer radiative-dressing conjecture</a>, and <a href="../../../../../en/quantum-observable-universe/#conj:fcc-gamow-teller-halflife-selection">the <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> beta-selection conjecture</a>, the universal inner electroweak radiative factor <code class="language-math math-inline">(1 + \Delta_R^V)</code>, the effective axial radiative ratio <code class="language-math math-inline">\lambda = g_A(1 + \delta_{\mathrm{RC}}^\lambda)</code>, and the neutral-atom beta endpoint boundary shifts of <a href="../../../../../en/quantum-observable-universe/#prop:inner-gamma-w-radiative-box-beta-shift">the radiative-dressed beta-decay and atomic-shift proposition</a> are governed at zero free parameters by:</p>
+<ol>
+<li><em>Inner <code class="language-math math-inline">\gamma W</code> radiative box from derived Plancherel electroweak and two-pion thresholds:</em> <code class="language-math math-inline">\Delta_R^V(q) = (\alpha(q)/(2\pi))\bigl[3\ln(M_Z(q)/m_p(q)) + \ln(M_Z(q)/m_A(q)) + 2C_{\mathrm{Born}}^V(q)\bigr]</code> with <code class="language-math math-inline">M_Z(q)/M_W(q) = \bigl(2P_3(h)[2]_q^2\bigr)/\bigl(4\cdot 2P_2(h)\bigr)</code>, <code class="language-math math-inline">m_A(q) = m_p(q) + 2m_{\pi^\pm}</code>, and constituent <code class="language-math math-inline">\mathrm{SU}(6)</code> vector Born constant <code class="language-math math-inline">C_{\mathrm{Born}}^V(q) = \tfrac{3}{4}g_A^{(0)}(q)</code> <span class="cite" data-keys="sirlin1978 marciano-sirlin2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sirlin1978/">Sirlin 1978</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/marciano-sirlin2006/">Marciano, Sirlin 2006</a>]</span>.</li>
+<li><em>Elastic <code class="language-math math-inline">\mathrm{SU}(6)</code> Born axial dressing and opposite-sign Thomas--Fermi atomic shifts:</em> <code class="language-math math-inline">\delta_{\mathrm{RC}}^\lambda(q) = (\alpha(q)/(2\pi))\bigl(\tfrac{9}{2g_A(q)} - \tfrac{3}{4}g_A(q)\bigr)</code> <span class="cite" data-keys="cirigliano-et-al2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cirigliano-et-al2022/">Cirigliano et al. 2022</a>]</span>, while neutral-atom beta endpoints shift relative to bare-nuclear releases by <code class="language-math math-inline">+\Delta B_e(Z)</code> on <code class="language-math math-inline">\beta^-</code> and <code class="language-math math-inline">-\Delta B_e(Z)</code> on <code class="language-math math-inline">\beta^+</code> under the variational Thomas--Fermi binding scale <code class="language-math math-inline">B_e(Z) = \tfrac{1225}{144(12\pi)^{2/3}}\alpha(q)^2 m_e Z^{7/3}</code>.</li>
+</ol>
+<p>At <code class="language-math math-inline">q_0 \approx :val[igw_q0_85dps]</code>, clause 1 yields <code class="language-math math-inline">\Delta_R^V(q_0) \approx :val[igw_delta_rv_pred]</code> (<code class="language-math math-inline">:val[igw_delta_rv_ms06_pull]\sigma</code> against <code class="language-math math-inline">0.02361 \pm 0.00038</code> <span class="cite" data-keys="marciano-sirlin2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/marciano-sirlin2006/">Marciano, Sirlin 2006</a>]</span>) and dresses the superallowed <code class="language-math math-inline">0^+ \to 0^+</code> comparative half-life from <code class="language-math math-inline">:val[igw_ft_tree_s]\;\mathrm{s}</code> (<code class="language-math math-inline">+:val[igw_ft_tree_pct]\%</code>) to <code class="language-math math-inline">:val[igw_ft_rad_s]\;\mathrm{s}</code> (<code class="language-math math-inline">:val[igw_ft_rad_pct]\%</code> against <code class="language-math math-inline">3072.27 \pm 0.72\;\mathrm{s}</code> <span class="cite" data-keys="hardy-towner2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hardy-towner2020/">Hardy, Towner 2020</a>]</span>; implied <code class="language-math math-inline">\lvert V_{ud}\rvert \approx :val[igw_vud_ht_rad]</code>, <code class="language-math math-inline">+:val[igw_vud_ht_rad_pct]\%</code>), while clauses 1 and 2 together shift free-neutron <code class="language-math math-inline">\tau_n</code> from <code class="language-math math-inline">:val[igw_taun_sym3_outer_s]\;\mathrm{s}</code> (<code class="language-math math-inline">+4.29\%</code>) to <code class="language-math math-inline">:val[igw_taun_sym3_full_s]\;\mathrm{s}</code> (<code class="language-math math-inline">+:val[igw_taun_sym3_full_pct]\%</code>) on the <code class="language-math math-inline">\operatorname{Sym}^3</code> axial coupling and from <code class="language-math math-inline">:val[igw_taun_shared_outer_s]\;\mathrm{s}</code> (<code class="language-math math-inline">+2.33\%</code>) to <code class="language-math math-inline">:val[igw_taun_shared_inner_s]\;\mathrm{s}</code> (<code class="language-math math-inline">+:val[igw_taun_shared_inner_pct]\%</code>) and <code class="language-math math-inline">:val[igw_taun_shared_full_s]\;\mathrm{s}</code> (<code class="language-math math-inline">:val[igw_taun_shared_full_pct]\%</code>) on the shared-<code class="language-math math-inline">G</code> axial coupling <span class="cite" data-keys="sirlin1967">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sirlin1967/">Sirlin 1967</a>]</span>. Because identifying the dispersive hadronic <code class="language-math math-inline">\gamma W</code> structure function and chiral pion-loop counterterms with the two-pion threshold and constituent Born terms remains an open field-theoretic bridge, this bundle is maintained as a conditional hypothesis with no global instance.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:inner-gamma-w-radiative-box-beta-shift</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Bring--Schwinger Plancherel inner $\gamma W$ radiative box, $\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-inner-gamma-w-radiative-box-beta-shift</li><li>papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point</li><li>papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley</li><li>papers/quantum-observable-universe/blocks/conj-neutron-lifetime-weak-bridge</li><li>papers/quantum-observable-universe/blocks/conj-neutron-outer-radiative-dressing</li><li>papers/quantum-observable-universe/blocks/conj-fcc-gamow-teller-halflife-selection</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/sirlin1967</li><li>references/sirlin1978</li><li>references/marciano-sirlin2006</li><li>references/cirigliano-et-al2022</li><li>references/hardy-towner2020</li></ul></dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>radiative-corrections</li><li>electroweak</li><li>neutron-lifetime</li><li>superallowed-fermi</li><li>atomic-binding</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass</dd>
+<dt>text</dt><dd>inner-gamma-w-radiative-box-beta-shift-conjecture.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

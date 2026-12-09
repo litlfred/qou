@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "sp02",
+  "dcterms:title": "B: standardPolytabloid_straightening (SpechtStandardBasis.lean ~291) — Garnir straightening",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T16:30:00Z",
+  "dcterms:modified": "2026-09-26T11:03:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../sp00/",
+    "dcterms:identifier": "sp00",
+    "dcterms:title": "EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sp02--b-standardpolytabloid-straightening-spechtstandard.md"
+  },
+  "dcterms:description": "Garnir relations / straightening algorithm (Sagan §2.6). Absent from Mathlib. Gives spanning leg of dim=#SYT.\n\nParent: sp00.\n\n## MEASURED COMPLETE 2026-09-06 (audit under `qou-1knw` follow-up)\n\nRe-measured with `#print axioms` against freshly-rebuilt oleans. This bean was\n`todo`; the declaration it tracks is proved.\n\n`SpechtStandardBasis.standardPolytabloid_straightening` —\n`[propext, Classical.choice, Quot.sound]`. Signature:\n`∀ {k} [Field k] [CharZero k] {μ} (t : Tableau μ), polytabloid t ∈ span k (range standardPolytabloid)`\n— the full Garnir spanning conclusion, only `Field`/`CharZero` as hypotheses.\nThe bean said \"Absent from Mathlib\", which is true and irrelevant: it was built\nin-repo."
+}

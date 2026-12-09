@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2w7g",
+  "dcterms:title": "Lane 1 EXECUTE: deformed u≠0 median/Borel resummation of Φ_b — extract bar-odd A_ω Stokes jump",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T08:21:44Z",
+  "dcterms:modified": "2026-07-18T08:37:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xhjl/",
+    "dcterms:identifier": "qou-xhjl",
+    "dcterms:title": "Session: 1ppq path reevaluation post-week (faddeev branch)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2w7g--lane-1-execute-deformed-u0-medianborel-resummation.md"
+  },
+  "dcterms:description": ""
+}

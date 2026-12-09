@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jcmw",
+  "dcterms:title": "PROBE A1: compute HH^1(H_5(zeta_5)) at the Bring root of unity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-07T17:20:58Z",
+  "dcterms:modified": "2026-08-08T18:55:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jcmw--probe-a1-compute-hh1h-5zeta-5-at-the-bring-root-of.md"
+  },
+  "dcterms:description": "Direct finite-dim Hochschild-1 computation at the ACTUAL Bring case (H_5, 5th root of unity), extending the verified n=3 mechanism check (hh1_hecke_outer_derivations.py: dim HH^1=1 at roots of unity, 0 generic). Uses the merged HochschildH1.lean Der/Inn infra + OuterDerivationResidue. Deliverable: dim HH^1(H_5(zeta_5)) and the outer-derivation structure. Tractable, decisive, formalizable. NECESSARY not sufficient for res!=0 (see bean B). Parent thread: PR #4687.\n\n\n## DONE 2026-08-08 (PR #4788, branch claude/l2-gap-prunes-2026-08-08)\n\n**dim HH^1(H_5(zeta_5)) = 1** — semisimple control at generic q gives 0. Built a\ngeneral-n engine (regular rep constructed programmatically); regresses exactly\nagainst the merged hand-coded hh1_hecke_outer_derivations.py at n=3 (0/1/1).\n\n**The outer class is TRACE-VISIBLE**: it acts with rank 1 on the 7-dimensional\ncocenter HH_0, so it CAN move tr_M. Inner derivations act as zero on HH_0, so the\ninduced action is canonically attached to the class. This direction is EXACT\n(rank_p <= rank_0, so a non-containment mod p persists to characteristic 0), and\nit closes the degree-mismatch worry the 08-08 assessment raised.\n\n**The bar-parity sub-test is VACUOUS — but this DUPLICATES bean `qou-qb8b`,\nwhich landed on main first the same day** (docs/audits/2026-08-08-hh1-outer-\nclass-bar-parity-prune-does-not-exist.md). Cite that one; mine is independent\ncorroboration only, and its audit explicitly advised NOT running this leg.\nCorpus-grep failure on my part: checked at session start, not re-checked before\nclaiming. The genuinely new parts are the H_5(zeta_5) dimension count + cocenter\nrank (which qou-qb8b left as \"remains worth doing\") and the cost correction\n(480 unknowns, not the 14,400 that audit estimated -- so H_5 is cheap). Over Q(zeta), bar is a sigma-semilinear\nalgebra automorphism of H_n(zeta) itself. With dim HH^1 = 1, [D^bar] = mu.[D]\nforces mu.sigma(mu) = 1; Hilbert 90 gives mu = nu/sigma(nu); and since\nsigma(a) = -a for a = zeta - zeta^{-1}, the generators nu.D and a.nu.D of the\nSAME line are bar-even and bar-odd respectively. Parity is a property of a chosen\nGENERATOR, not of the class -- it carries no information on a 1-dim HH^1 and\ncannot prune anything. Free corollary: im(D_0), ker(D_0) automatically bar-stable.\nVerified in exact Q(i) on H_3; hypotheses confirmed for zeta_5 in Q[x]/Phi_5.\n\nNet: the lead was expected to die cheaply in one of three ways and died in none.\nAll three cheap dismissals are spent; it must now be worked or left on its merits.\nStill true: nobody has shown the c_3 swing IS this class, and q_0 is not a root of\nunity. Audits: 2026-08-08-hh1-h5-bring-root-cocenter-action.md,\n2026-08-08-bar-parity-gate-is-vacuous-on-one-dim-hh1.md"
+}

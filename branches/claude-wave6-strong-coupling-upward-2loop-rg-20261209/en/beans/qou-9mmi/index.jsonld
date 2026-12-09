@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9mmi",
+  "dcterms:title": "Brick B: LiTwo_reflection — needs (i) g'=0⇒const on Ioo 0 1 (easy, from hasDerivAt_LiTwo, DONE-able) + (ii) Abel LEFT-continuity of LiTwo at 1 to pin const=π²/6 (nontrivial infra, overlaps #3787 Abel bricks). PR #4088 landed the derivative (C+A).",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T06:24:56Z",
+  "dcterms:modified": "2026-07-19T07:35:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9mmi--brick-b-litwo-reflection-glixli1-xlog-xlog1-x-g0-o.md"
+  },
+  "dcterms:description": ""
+}

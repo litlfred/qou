@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which element is Delta? Two nucleon-word models (1-/2-crossing vs 11-crossing) both carry the name, and a possible third in pyhecke (qou-bg3w)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bg3w",
+  "dcterms:title": "Which element is Delta? Two nucleon-word models (1-/2-crossing vs 11-crossing) both carry the name, and a possible third in pyhecke",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-28T15:47:38Z",
+  "dcterms:modified": "2026-11-29T10:25:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bg3w--which-element-is-delta-two-nucleon-word-models-1-2.md"
+  },
+  "dcterms:description": "Parent: `qou-cds1`. Surfaced by\n`computations/qbeta/qbeta_delta_element_fork_pricing_probe.py` (15/15, exact\nsymbolic Q(q)) and\n`docs/audits/2026-08-28-cds1-two-nucleon-word-models.md`.\n\n## The question\n\n`qbeta-counit-closed-form.md` names ONE object -- *\"Delta = NF(n) - NF(p), the\nsingle-wrap normal-form difference of the neutron and proton typed-crossing\nelements in H_3(q)\"* -- and asserts two closed forms for it,\n\n    eps(Delta) = h^2/2 - h        tr_M(Delta) = h^2/2 - h*z .\n\nTWO different elements of H_3(q) answer to that description, and BOTH closed\nforms hold for the smaller and FAIL for the larger. Nobody has chosen.\n\n| | Delta_S | Delta_L |\n|---|---|---|\n| source | `deuteron-binding-dressing-proton-net.md` net coefficients | `hecke_core._PROTON_G0/_G1` etc. |\n| crossings | 1 (p), 2 (n) -- DERIVED, see below | 11 each |\n| net(Delta) | h^2/2 - h = epsNPq = -0.187207 | -0.233198 |\n| tr_M^z | h^2/2 - h z (AFFINE in z) | QUADRATIC in z |\n| chi^(2,1) | 0 identically | -0.106814 |\n\nDelta_S's crossing count is derived, not assumed: a typed crossing (sigma+d)\nhas net = 1+d and net is multiplicative across DISTINCT generators, so\nnet(n) = 1 - 3h/2 + h^2/2 = (1 - h/2)(1 - h) exactly. Delta_L's 11 matches\n`q-beta-c3-hopf-three-fold-markov.md`'s *\"both 11 typed crossings\"*.\n\nMechanism: net is NOT multiplicative WITHIN one generator, because\nT_0^2 = h T_0 + 1 reduces -- net(T_0^2) = 1+h vs net(T_0)^2 = 1. So an\n11-crossing word cannot carry a 1-crossing coefficient. Structural, not a slip.\n\n## Why it is load-bearing for qou-cds1\n\n1. The D-frame trace baseline (`-15.451 %`, `92.1x the entire five-rung\n   ladder`) takes its counit from Delta_S and its Markov trace from Delta_L.\n   Priced consistently on Delta_S it is **257.26x** -- the published figure\n   UNDERSTATES by 2.793x. (Calibrated: the probe reproduces the committed\n   92.1058... exactly, which is what proves the attribution.)\n2. qou-cds1's **(D1)** -- `2*alpha = net(Delta) - tr_M^z(Delta)`, the ONLY\n   derivation of the ladder phase the corpus has -- is AFFINE in z only because\n   Delta_S is supported on {gamma, sigma0, sigma1}. On Delta_L it is quadratic,\n   so alpha = (z-1)h/2 is not the counit-minus-trace gap there at all.\n   **If Delta_L is canonical, (D1) is unavailable** and branch 3\n   (KZ / Kohno-Drinfeld holonomy) is the only remaining home for a derivation\n   of alpha.\n\n## A possible THIRD model -- FLAGGED, NOT CLAIMED\n\n`pyhecke.atom.PROTON_NF` / `NEUTRON_NF` have coordinate sums 0.999125 and\n0.810835, difference **-0.188291** -- within 0.58 % of epsNPq, matching neither\nDelta_S (-0.187207 exactly) nor Delta_L (-0.233198).\n\nThose constants are stored **float64** and I did **not** verify that pyhecke\nuses the same basis ordering, so the coordinate sum may not be `net`. Check the\nbasis convention FIRST; do not treat -0.188291 as a measurement until then.\n\n## Not the same question as qou-avt6 / qou-goc9\n\nThose are about the **augmentation** (sigma -> q, an algebra map). This is\nabout the **coordinate sum** `net` (T_w -> 1), which is what epsNPq actually is\n(qou-99qc) and what Q_A is computed from. Under `net` the element DOES exist --\nit is Delta_S. Neither result implies the other; do not merge them.\n\n## What would close this\n\nAn owner/corpus call on which element the decay channel is about, or a\nderivation that selects one. Until then the D-frame re-derivation cannot be\nposed, because the phase leg's status depends on the answer.\n\n\n## 2026-08-29 — the \"possible THIRD model\" is RESOLVED, and there is a FOURTH\n\nProbe: computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py (14/14).\n\n**The basis-convention check this bean asked for is done.** It said: *\"Those\nconstants are stored float64 and I did not verify that pyhecke uses the same\nbasis ordering... Check the basis convention FIRST; do not treat -0.188291 as a\nmeasurement.\"*\n\nChecked. PROTON_NF/NEUTRON_NF are the output of pyhecke.atom.build_nucleon_nf,\na **9-crossing** builder (3x(sigma_0, sigma_1^-1) = 6, plus 3 quark pairs; it\nomits the gluon dressing deliberately — \"No separate gluon dressing — B_3 IS\nthe gluon structure\"). Its **exact** net is **-0.1883216147**. The stored\nfloat64 coordinate-sum difference is -0.188290601. **The coordinate sum IS net**\nand the residual is float64 h versus exact _H_FRAC. So the third model is real,\nit is the 9-crossing one, and -0.188291 is its net. The flag can come off.\n\n**A FOURTH construction exists and this bean conflates two of them.** There are\nthree long models in pyhecke.atom, not one:\n\n     build_nucleon_nf     ( 9 crossings)      net = -0.1883216147\n     build_atom_nf_exact  (11, interleaved)   net = -0.2272041420\n     nucleon_gen_chains   (11, gen-grouped)   net = -0.2332458961\n\nThe two 11-crossing builders carry the SAME multiset of typed crossings and\ndiffer only in ORDER — build_atom_nf_exact interleaves gen-0 and gen-1 within\nthe B_3 block, nucleon_gen_chains emits all gen-0 then all gen-1. H_3(q) is not\ncommutative across generators, so these are DIFFERENT ELEMENTS, and their nets\ndiffer by 2.6 %. This bean's Delta_L (-0.233198) is the **gen-grouped** one, via\n_PROTON_G0/_G1; the exact atom/mass pipeline uses the **interleaved** one.\n\nSo the question this bean asks — *which element is Delta?* — has **four**\ncandidates, not three, and two of them are 11-crossing.\n\n**What this does NOT change:** (D1) is unavailable for all three long models.\nThe z^2 coefficient of tr_M is nonzero for each, with h = 0 as its only real\nroot, against a substrate at h ~ 0.209. Details in the cds1 tail. Note in\nparticular that **L+ vanishes exactly for this bean's Delta_L** — the exclusion\nthere rides on L-, not L+.\n\n**Still open, and still the block on qou-cds1:** which element the decay channel\nis about. The candidate set is now measured and priced, but nothing here selects\none.\n\n\n## 2026-08-29 (LATER) — every decimal in the entry above was at q = 111/100\n\nCaught by a SIBLING's numbers, not by re-reading my own. PR #5958 independently\nmeasured the same elements and reported the gen-grouped net as -0.2331977;\nmine said -0.2332458961. Agreement to 4 digits, which I would have called\nconfirmation — but a 2.1e-4 relative gap is ~18000x the 11.54 ppb mu-p\ntension, so it had to be something else.\n\n**`pyhecke.gram._H_FRAC` derives from `_Q_FRAC = Fraction(111, 100)`** — q =\n1.11 exactly, a deliberate exactness device (\"H_3(q) at q = 111/100 is exact in\nQ\"). It is **185 ppm** off the substrate pin.\n\nContained, and checked before calling it anything: `_H_FRAC` / `_Q_FRAC` /\n`hm_exact` / `build_atom_nf_exact` have 12 importers and the ONLY one emitting\na witness is under `_deprecated/`; `computations/lint_q_approximation.py`\nalready guards the class. Not a production leak — the defect was mine, reading\nit as the substrate.\n\n### Corrected table, and it makes every identification STRONGER\n\n                       quoted at 111/100    at the substrate pin   vs recorded\n  Delta_S               -0.187237882         -0.187207194529        -0.187207     4 -> 6 digits\n  9-crossing            -0.188321615         -0.188290601471        -0.188290601  4 -> NINE\n  11 interleaved        -0.227204142         -0.227159711766        (no record)\n  11 gen-grouped        -0.233245896         -0.233197711316        -0.233198     4 -> 6\n                                                                    (#5958: -0.2331977, 9 digits)\n\n**The 9-crossing row settles this bean's open question.** The entry above\nexplained its residual as \"float64 h vs exact _H_FRAC\". That was wrong and\nthere was no residual: at the substrate pin the exact net matches the stored\nfloat64 PROTON_NF/NEUTRON_NF coordinate-sum difference to NINE significant\nfigures. **The coordinate sum IS net** — conclusion unchanged, stated reason\nreplaced.\n\nThe symbolic exclusions are untouched: they are polynomial identities in h and\nnever depended on a pin.\n\n### The candidate set is larger than either of us had\n\n#5958's candidates come from CONTENT BLOCKS, mine from PYHECKE CODE PATHS, and\nonly the two endpoints overlap. Union:\n\n  Delta_S (short model)                        -0.187207194529\n  build_nucleon_nf (9 crossings)               -0.188290601471\n  categorical-* as STATED                      -0.2089        (#5958)\n  categorical-* recipe as CONSTRUCTED k=1      -0.2137638     (#5958)\n  build_atom_nf_exact (11, interleaved)        -0.227159711766\n  hecke_core / nucleon_gen_chains (11, grouped) -0.233197711316\n\n**Six**, not four, and not two. Still unadjudicated; still an owner call.\n\n\n## 2026-08-29 (LATER STILL) — L+ and L- were reported SWAPPED\n\nPR #5958 caught it, by the strongest evidence available: they transcribed the\nSAME element independently and published all six NF components. Every value\nagrees — with slots 3 and 4 exchanged.\n\n`gram.py` is the canonical owner:\n\n    NF_BASIS = [(), (0,), (1,), (0,1), (1,0), (0,1,0)]\n    NF_NAMES = [\"gamma\",\"sigma_0\",\"sigma_1\",\"L+\",\"L-\",\"e^-\"]\n\nso canonical L+ = sigma_0 sigma_1 at index 3. But `hm_sym` puts sigma_0 sigma_1\nin slot **4** and sigma_1 sigma_0 in slot **3**. My probe reused NF_NAMES\npositionally and printed them backwards. Now pinned by `_assert_slots()`, which\nbuilds both words and asserts where they land.\n\n**Corrected claim.** The entries above say \"L+ is exactly 0 for Delta_L, so the\nexclusion rides on L-\". In canonical naming it is the REVERSE: **L- (sigma_1\nsigma_0) vanishes; the exclusion rides on L+.**\n\n**The exclusion is untouched.** The z^2 coefficient is d[L+] + d[L-] + h*d[e^-],\nSYMMETRIC in the two slots because TR weights both with z^2. A 3<->4 swap cannot\nmove it. Every verdict and every polynomial stands.\n\n**Confirmed independently, and worth keeping:** e^- is identically 0 for BOTH\nnucleons in the gen-grouped model — I get this, and #5958 reports the same from\nthe other side. So the whole z(hz+1) term drops out of tr_M(Delta_L); the L\ncoordinates alone carry the z^2 there.\n\n### Four corrections to one probe in one day\n\nnine-crossing element called eleven; the wrong invariant; decimals at\nq = 111/100; swapped basis labels. Each caught by evidence rather than\nre-reading, three of four by measuring against something external, and NONE of\nthem moved the conclusion. That is not luck: the verdict rests on a symmetric\nsum over the two L slots plus a degree argument in h, and no error of this\nclass can reach either.\n\n\n## 2026-08-29 — the last two candidates are priced; the fork IS binary\n\n`computations/qbeta/qbeta_d1_categorical_candidates_probe.py` (5/5). This bean\nlisted six candidates with (D1) measured for four. The two `categorical-*` ones\nare now done, and the two are not the same kind of object:\n\n* **\"as STATED\" (-0.2089) is not an element.** It is the difference of two\n  QUOTED NUMBERS — net(p) = 1.0065 and net(n) = 0.7976, at 5 and 4 significant\n  figures. There is no word, so no NF vector, so no tr_M. **(D1) is not\n  ill-behaved for it; it is NOT WELL-POSED.** A stated net is a target the\n  content blocks assert, not something one can trace. It should be struck from\n  the candidate list as a category error rather than carried as a sixth option.\n\n* **\"as CONSTRUCTED (k=1)\" (-0.2137638) is an element, and is EXCLUDED:**\n\n      [z^2] tr_M = -(q-1)^3 (q+1)^3 (3q^8 - 5q^6 + 5q^4 - 5q^2 + 3) / (4 q^7)\n\n  The octic has **no real root** (exact Sturm count 0), so the only real roots\n  are q = ±1, both h = 0, against a substrate h ~ 0.209. Scope-(b), invariant\n  cited — the same degree argument that excludes the three pyhecke models.\n\n**Consequence for the decision.** Five of six are priced and the sixth is a\ncategory error, so the candidate set collapses: **Delta_S is the only element\ncarrying (D1)**. The fork is binary after all — Delta_S, or no (D1) at all and\nbranch 3 (KZ / Kohno-Drinfeld holonomy) as the only remaining home for a\nderivation of alpha. Nothing here selects between those two; that is still the\nowner call this bean exists for. What is gone is the possibility that a third\nroute was hiding in the unmeasured candidates.\n\nMethod note: exact symbolic in h/q, no float64, and **no q0 substitution** —\nthe verdict is a statement about a polynomial, not about a pin. That is what\nmakes it immune to all four correction classes in this bean's history (a\n9-crossing element called eleven; the wrong invariant; decimals silently at\nq = 111/100; swapped basis labels).\n\nCaught in this probe before it shipped: the root check first read\n`solve(c1, h)` while the coefficient comes back in **q**, so it returned `[]`\nand **passed vacuously**. Now solves in q and maps through h = q - 1/q, with an\nexact Sturm count on the octic where a nonzero-h root could have hidden.\n\n\n\n## 2026-09-03 — the 92.1058x is BRACKETED by the two consistent ratios, not understated\n\n`computations/qbeta/qbeta_d_frame_baseline_element_consistency_probe.py` (5/5,\nsympy exact at the 50-digit q_0 as a Rational, no float64).\n\nThis bean records the straddle as *\"priced consistently on Delta_S it is\n257.26x -- the published figure UNDERSTATES by 2.793x\"*. Both halves reproduce\nexactly (257.26025 and 2.79309x). **But the understatement figure is itself\nDelta_S-conditional, and the bean does not say so.** Priced on Delta_L the same\npublished number OVERSTATES by 147.688x:\n\n    element     counit (net)              trace at z_D            ratio\n    Delta_S     -0.1872071945   +0.1678 % -0.1062356398  -43.157 %  257.260\n    published   -0.1872071945   +0.1678 % -0.1580160043  -15.451 %   92.106\n    Delta_L     -0.2331977113  +24.776 %  -0.1580160043  -15.451 %    0.6237\n\nThe two consistent ratios BRACKET the published one, strictly. So it is not an\napproximation to either with a correction factor -- a cross-element ratio does\nnot have one, and quoting \"2.793x\" silently fixes the element. Same shape as\nthe four corrections this bean already collects: a quantity true relative to\none choice, reported as though the choice were not being made.\n\nTwo things established on the way, both checked rather than assumed:\n\n* **The two trace routes are ONE functional.** The baseline probe's Frobenius\n  pairing `sum_lambda y_lambda(q, N=2) chi^lambda` and the Markov trace at\n  `z_D` agree on Delta_L to better than 1e-40 (-0.158016004341491298 both). That\n  is what licenses pricing Delta_S's trace from its recorded closed form\n  `h^2/2 - h z` instead of guessing a word for it.\n* **The straddle took the flattering half of each element** -- Delta_S carries\n  the corpus's best counit (+0.168 % against Delta_L's +24.8 %) and Delta_L the\n  better of the two traces (-15.5 % against -43.2 %). No intent alleged: the\n  counit is a hardcoded closed form and the trace is built from an imported\n  word, so the two halves were never in one place to be compared. That is why\n  it survived review.\n\n**Not fixed, deliberately:** the 92.1058 in `qbeta_d_frame_trace_baseline_probe`\nis left intact, because it is what `qbeta_delta_element_fork_pricing_probe`\ncalibrates against. The producer now carries a docstring banner naming which\nelement each half is on. The fix for a straddle is to say which element, not to\nmove a number consumers key on.\n\n## 2026-09-03 — and (D1) on Delta_S derives the form that is already excluded\n\nNot stated in this bean or in qou-cds1, and it changes what the fork decides.\n\nFrom this bean's own recorded closed forms, `net(Delta_S) = h^2/2 - h` and\n`tr_M^z(Delta_S) = h^2/2 - h z`, the (D1) relation gives\n\n    2 alpha = net - tr_M^z  =>  alpha = h(z-1)/2 = (z-1)h/2\n\n**identically** -- which is exactly the single-wrap eigenphase axiomatised at\n`q-beta-cos-resummation.ts:48`, and exactly the functional form PR #6264\nexcluded EXHAUSTIVELY over the admissible set `{q, z_D}` (z_D misses by 1087\nwindows; z = q is excluded structurally, since alpha < 0 forces z < 1 while\nq > 1 always).\n\nSo the fork's two arms are not \"a derivation of alpha\" versus \"none\":\n\n* **Delta_S canonical** -> (D1) available -> it derives the refuted form, and\n  the axiom becomes a *derived-and-refuted* claim rather than an unsupported\n  one.\n* **any long model canonical** -> (D1) unavailable (quadratic in z, only real\n  root h = 0) -> the axiom stays unsupported, and qou-cds1's terminus already\n  records that no route to alpha is known to be open.\n\nEither way alpha is undetermined in that form. What the owner call decides is\nwhich of those two the corpus records -- which is a smaller decision than this\nbean was carrying, and worth knowing before spending it.\n\nRecorded on `prop:qbeta-counit-closed-form` as an authorNote, together with a\ncaveat that `Delta = NF(n) - NF(p)` as written there does not name a unique\nelement (six constructions answer to it; five priced, one struck as a category\nerror). Consumers must name their builder.\n\nScope-(a) throughout. No observable moves -- not Q_beta, not a mass, not a\nbinding, not L2.\n\n\n\n## 🛑 CORRECTION 2026-09-12 (from PR #7212) — the \"exact vs float64\" attribution in this bean is REFUTED\n\nThis bean states: *\"Its **exact** net is **-0.1883216147**. The stored float64\ncoordinate-sum difference is -0.188290601. The coordinate sum IS net and the\nresidual is float64 h versus exact _H_FRAC. So the third model is real, it is\nthe 9-crossing one, and -0.188291 is its net. The flag can come off.\"*\n\nThe CONCLUSION is right — the third model is real, it is the 9-crossing one,\nand the coordinate sum IS net. **The stated REASON is wrong, and so is the\nfigure called \"exact\".**\n\nBOTH of those numbers are exact. They are at DIFFERENT q:\n\n  -0.18832161472187   at q = 111/100      <- what this bean calls \"exact\"\n  -0.18829060147138   at the proton pin   <- what this bean calls \"float64\"\n\nFloat64 rounding shows at ~1e-16, not the 1.6e-4 seen here. The gap is the\n185 ppm `_Q_FRAC` device in `pyhecke.gram` (q = 111/100, an exactness choice\nthat is ~16000x the 11.54 ppb mu-p tension), NOT float64 arithmetic.\n\nThis was already diagnosed on 2026-09-04 in\n`docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md` §(ii),\nwhich names it \"the same 185 ppm `_Q_FRAC` trap\", and is asserted in\n`qbeta_delta_candidate_census_probe`'s check\n`bg3w_nuc9_residual_is_the_pin_not_float64`. The correction never reached this\nbean.\n\nTHE TABLE IN THIS BEAN IS AT q = 111/100. All three figures:\n\n  model                                quoted (q=111/100)   substrate proton\n  build_nucleon_nf     ( 9 crossings)  -0.1883216147        -0.1882906015\n  build_atom_nf_exact  (11, interl.)   -0.2272041420        -0.2271597118\n  nucleon_gen_chains   (11, gen-grp)   -0.2332458961        -0.2331977113\n\nCross-check that fixes them: the gen-grouped substrate figure is the\ncalibration constant `qbeta_option_e_order_dof_range_probe` (merged) asserts at\n1e-30, -0.23319771131565870204...\n\nAlso corrected 2026-09-12 in `qbeta_d1_eleven_crossing_exclusion_probe`'s\ndocstring table (commit 4694165f19), which carried the same three 1.11 figures\nwhile its own runtime assertion printed the substrate value — the earlier fix\nhad reached that probe's code and not its prose.\n\nNOT closing this bean; only recording the correction. Status left as the owning\nagent set it.\n\nIn-progress in Round 101 PR litlfred/qou#8450.\n\n6-model Delta = NF(n)-NF(p) 80-dps audit witness staged at 19f6177c368.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bg3w/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-bg3w</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Which element is Delta? Two nucleon-word models (1-/2-crossing vs 11-crossing) both carry the name, and a possible third in pyhecke</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-28T15:47:38Z">2026-08-28 15:47 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:25:06Z">2026-11-29 10:25 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bg3w--which-element-is-delta-two-nucleon-word-models-1-2.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bg3w--which-element-is-delta-two-nucleon-word-models-1-2.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-bg3w</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-28T15:47:38Z">2026-08-28 15:47 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:06Z">2026-11-29 10:25 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Parent: <a href="../qou-cds1/"><code>qou-cds1</code></a>. Surfaced by
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_delta_element_fork_pricing_probe.py"><code>computations/qbeta/qbeta_delta_element_fork_pricing_probe.py</code></a> (15/15, exact
+symbolic Q(q)) and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-28-cds1-two-nucleon-word-models.md"><code>docs/audits/2026-08-28-cds1-two-nucleon-word-models.md</code></a>.</p>
+<h2>The question</h2>
+<p><code>qbeta-counit-closed-form.md</code> names ONE object -- <em>"Delta = NF(n) - NF(p), the
+single-wrap normal-form difference of the neutron and proton typed-crossing
+elements in H_3(q)"</em> -- and asserts two closed forms for it,</p>
+<pre><code>eps(Delta) = h^2/2 - h        tr_M(Delta) = h^2/2 - h*z .
+</code></pre>
+<p>TWO different elements of H_3(q) answer to that description, and BOTH closed
+forms hold for the smaller and FAIL for the larger. Nobody has chosen.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Delta_S</th>
+<th>Delta_L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>source</td>
+<td><code>deuteron-binding-dressing-proton-net.md</code> net coefficients</td>
+<td><code>hecke_core._PROTON_G0/_G1</code> etc.</td>
+</tr>
+<tr>
+<td>crossings</td>
+<td>1 (p), 2 (n) -- DERIVED, see below</td>
+<td>11 each</td>
+</tr>
+<tr>
+<td>net(Delta)</td>
+<td>h^2/2 - h = epsNPq = -0.187207</td>
+<td>-0.233198</td>
+</tr>
+<tr>
+<td>tr_M^z</td>
+<td>h^2/2 - h z (AFFINE in z)</td>
+<td>QUADRATIC in z</td>
+</tr>
+<tr>
+<td>chi^(2,1)</td>
+<td>0 identically</td>
+<td>-0.106814</td>
+</tr>
+</tbody>
+</table>
+<p>Delta_S's crossing count is derived, not assumed: a typed crossing (sigma+d)
+has net = 1+d and net is multiplicative across DISTINCT generators, so
+net(n) = 1 - 3h/2 + h^2/2 = (1 - h/2)(1 - h) exactly. Delta_L's 11 matches
+<code>q-beta-c3-hopf-three-fold-markov.md</code>'s <em>"both 11 typed crossings"</em>.</p>
+<p>Mechanism: net is NOT multiplicative WITHIN one generator, because
+T_0^2 = h T_0 + 1 reduces -- net(T_0^2) = 1+h vs net(T_0)^2 = 1. So an
+11-crossing word cannot carry a 1-crossing coefficient. Structural, not a slip.</p>
+<h2>Why it is load-bearing for <a href="../qou-cds1/">qou-cds1</a></h2>
+<ol>
+<li>The D-frame trace baseline (<code>-15.451 %</code>, <code>92.1x the entire five-rung ladder</code>) takes its counit from Delta_S and its Markov trace from Delta_L.
+Priced consistently on Delta_S it is <strong>257.26x</strong> -- the published figure
+UNDERSTATES by 2.793x. (Calibrated: the probe reproduces the committed
+92.1058... exactly, which is what proves the attribution.)</li>
+<li><a href="../qou-cds1/">qou-cds1</a>'s <strong>(D1)</strong> -- <code>2*alpha = net(Delta) - tr_M^z(Delta)</code>, the ONLY
+derivation of the ladder phase the corpus has -- is AFFINE in z only because
+Delta_S is supported on {gamma, sigma0, sigma1}. On Delta_L it is quadratic,
+so alpha = (z-1)h/2 is not the counit-minus-trace gap there at all.
+<strong>If Delta_L is canonical, (D1) is unavailable</strong> and branch 3
+(KZ / Kohno-Drinfeld holonomy) is the only remaining home for a derivation
+of alpha.</li>
+</ol>
+<h2>A possible THIRD model -- FLAGGED, NOT CLAIMED</h2>
+<p><code>pyhecke.atom.PROTON_NF</code> / <code>NEUTRON_NF</code> have coordinate sums 0.999125 and
+0.810835, difference <strong>-0.188291</strong> -- within 0.58 % of epsNPq, matching neither
+Delta_S (-0.187207 exactly) nor Delta_L (-0.233198).</p>
+<p>Those constants are stored <strong>float64</strong> and I did <strong>not</strong> verify that pyhecke
+uses the same basis ordering, so the coordinate sum may not be <code>net</code>. Check the
+basis convention FIRST; do not treat -0.188291 as a measurement until then.</p>
+<h2>Not the same question as <a href="../qou-avt6/">qou-avt6</a> / <a href="../qou-goc9/">qou-goc9</a></h2>
+<p>Those are about the <strong>augmentation</strong> (sigma -> q, an algebra map). This is
+about the <strong>coordinate sum</strong> <code>net</code> (T_w -> 1), which is what epsNPq actually is
+(<a href="../qou-99qc/">qou-99qc</a>) and what Q_A is computed from. Under <code>net</code> the element DOES exist --
+it is Delta_S. Neither result implies the other; do not merge them.</p>
+<h2>What would close this</h2>
+<p>An owner/corpus call on which element the decay channel is about, or a
+derivation that selects one. Until then the D-frame re-derivation cannot be
+posed, because the phase leg's status depends on the answer.</p>
+<h2>2026-08-29 — the "possible THIRD model" is RESOLVED, and there is a FOURTH</h2>
+<p>Probe: computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py (14/14).</p>
+<p><strong>The basis-convention check this bean asked for is done.</strong> It said: <em>"Those
+constants are stored float64 and I did not verify that pyhecke uses the same
+basis ordering... Check the basis convention FIRST; do not treat -0.188291 as a
+measurement."</em></p>
+<p>Checked. PROTON_NF/NEUTRON_NF are the output of pyhecke.atom.build_nucleon_nf,
+a <strong>9-crossing</strong> builder (3x(sigma_0, sigma_1^-1) = 6, plus 3 quark pairs; it
+omits the gluon dressing deliberately — "No separate gluon dressing — B_3 IS
+the gluon structure"). Its <strong>exact</strong> net is <strong>-0.1883216147</strong>. The stored
+float64 coordinate-sum difference is -0.188290601. <strong>The coordinate sum IS net</strong>
+and the residual is float64 h versus exact _H_FRAC. So the third model is real,
+it is the 9-crossing one, and -0.188291 is its net. The flag can come off.</p>
+<p><strong>A FOURTH construction exists and this bean conflates two of them.</strong> There are
+three long models in pyhecke.atom, not one:</p>
+<pre><code> build_nucleon_nf     ( 9 crossings)      net = -0.1883216147
+ build_atom_nf_exact  (11, interleaved)   net = -0.2272041420
+ nucleon_gen_chains   (11, gen-grouped)   net = -0.2332458961
+</code></pre>
+<p>The two 11-crossing builders carry the SAME multiset of typed crossings and
+differ only in ORDER — build_atom_nf_exact interleaves gen-0 and gen-1 within
+the B_3 block, nucleon_gen_chains emits all gen-0 then all gen-1. H_3(q) is not
+commutative across generators, so these are DIFFERENT ELEMENTS, and their nets
+differ by 2.6 %. This bean's Delta_L (-0.233198) is the <strong>gen-grouped</strong> one, via
+_PROTON_G0/_G1; the exact atom/mass pipeline uses the <strong>interleaved</strong> one.</p>
+<p>So the question this bean asks — <em>which element is Delta?</em> — has <strong>four</strong>
+candidates, not three, and two of them are 11-crossing.</p>
+<p><strong>What this does NOT change:</strong> (D1) is unavailable for all three long models.
+The z^2 coefficient of tr_M is nonzero for each, with h = 0 as its only real
+root, against a substrate at h ~ 0.209. Details in the cds1 tail. Note in
+particular that <strong>L+ vanishes exactly for this bean's Delta_L</strong> — the exclusion
+there rides on L-, not L+.</p>
+<p><strong>Still open, and still the block on <a href="../qou-cds1/">qou-cds1</a>:</strong> which element the decay channel
+is about. The candidate set is now measured and priced, but nothing here selects
+one.</p>
+<h2>2026-08-29 (LATER) — every decimal in the entry above was at q = 111/100</h2>
+<p>Caught by a SIBLING's numbers, not by re-reading my own. <a href="https://github.com/litlfred/qou/pull/5958">PR #5958</a> independently
+measured the same elements and reported the gen-grouped net as -0.2331977;
+mine said -0.2332458961. Agreement to 4 digits, which I would have called
+confirmation — but a 2.1e-4 relative gap is ~18000x the 11.54 ppb mu-p
+tension, so it had to be something else.</p>
+<p><strong><code>pyhecke.gram._H_FRAC</code> derives from <code>_Q_FRAC = Fraction(111, 100)</code></strong> — q =
+1.11 exactly, a deliberate exactness device ("H_3(q) at q = 111/100 is exact in
+Q"). It is <strong>185 ppm</strong> off the substrate pin.</p>
+<p>Contained, and checked before calling it anything: <code>_H_FRAC</code> / <code>_Q_FRAC</code> /
+<code>hm_exact</code> / <code>build_atom_nf_exact</code> have 12 importers and the ONLY one emitting
+a witness is under <code>_deprecated/</code>; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lint_q_approximation.py"><code>computations/lint_q_approximation.py</code></a>
+already guards the class. Not a production leak — the defect was mine, reading
+it as the substrate.</p>
+<h3>Corrected table, and it makes every identification STRONGER</h3>
+<pre><code>                   quoted at 111/100    at the substrate pin   vs recorded
+</code></pre>
+<p>Delta_S               -0.187237882         -0.187207194529        -0.187207     4 -> 6 digits
+9-crossing            -0.188321615         -0.188290601471        -0.188290601  4 -> NINE
+11 interleaved        -0.227204142         -0.227159711766        (no record)
+11 gen-grouped        -0.233245896         -0.233197711316        -0.233198     4 -> 6
+(<a href="https://github.com/litlfred/qou/issues/5958">#5958</a>: -0.2331977, 9 digits)</p>
+<p><strong>The 9-crossing row settles this bean's open question.</strong> The entry above
+explained its residual as "float64 h vs exact _H_FRAC". That was wrong and
+there was no residual: at the substrate pin the exact net matches the stored
+float64 PROTON_NF/NEUTRON_NF coordinate-sum difference to NINE significant
+figures. <strong>The coordinate sum IS net</strong> — conclusion unchanged, stated reason
+replaced.</p>
+<p>The symbolic exclusions are untouched: they are polynomial identities in h and
+never depended on a pin.</p>
+<h3>The candidate set is larger than either of us had</h3>
+<p><a href="https://github.com/litlfred/qou/issues/5958">#5958</a>'s candidates come from CONTENT BLOCKS, mine from PYHECKE CODE PATHS, and
+only the two endpoints overlap. Union:</p>
+<p>Delta_S (short model)                        -0.187207194529
+build_nucleon_nf (9 crossings)               -0.188290601471
+categorical-* as STATED                      -0.2089        (<a href="https://github.com/litlfred/qou/issues/5958">#5958</a>)
+categorical-* recipe as CONSTRUCTED k=1      -0.2137638     (<a href="https://github.com/litlfred/qou/issues/5958">#5958</a>)
+build_atom_nf_exact (11, interleaved)        -0.227159711766
+hecke_core / nucleon_gen_chains (11, grouped) -0.233197711316</p>
+<p><strong>Six</strong>, not four, and not two. Still unadjudicated; still an owner call.</p>
+<h2>2026-08-29 (LATER STILL) — L+ and L- were reported SWAPPED</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5958">PR #5958</a> caught it, by the strongest evidence available: they transcribed the
+SAME element independently and published all six NF components. Every value
+agrees — with slots 3 and 4 exchanged.</p>
+<p><code>gram.py</code> is the canonical owner:</p>
+<pre><code>NF_BASIS = [(), (0,), (1,), (0,1), (1,0), (0,1,0)]
+NF_NAMES = ["gamma","sigma_0","sigma_1","L+","L-","e^-"]
+</code></pre>
+<p>so canonical L+ = sigma_0 sigma_1 at index 3. But <code>hm_sym</code> puts sigma_0 sigma_1
+in slot <strong>4</strong> and sigma_1 sigma_0 in slot <strong>3</strong>. My probe reused NF_NAMES
+positionally and printed them backwards. Now pinned by <code>_assert_slots()</code>, which
+builds both words and asserts where they land.</p>
+<p><strong>Corrected claim.</strong> The entries above say "L+ is exactly 0 for Delta_L, so the
+exclusion rides on L-". In canonical naming it is the REVERSE: <strong>L- (sigma_1
+sigma_0) vanishes; the exclusion rides on L+.</strong></p>
+<p><strong>The exclusion is untouched.</strong> The z^2 coefficient is d[L+] + d[L-] + h*d[e^-],
+SYMMETRIC in the two slots because TR weights both with z^2. A 3&#x3C;->4 swap cannot
+move it. Every verdict and every polynomial stands.</p>
+<p><strong>Confirmed independently, and worth keeping:</strong> e^- is identically 0 for BOTH
+nucleons in the gen-grouped model — I get this, and <a href="https://github.com/litlfred/qou/issues/5958">#5958</a> reports the same from
+the other side. So the whole z(hz+1) term drops out of tr_M(Delta_L); the L
+coordinates alone carry the z^2 there.</p>
+<h3>Four corrections to one probe in one day</h3>
+<p>nine-crossing element called eleven; the wrong invariant; decimals at
+q = 111/100; swapped basis labels. Each caught by evidence rather than
+re-reading, three of four by measuring against something external, and NONE of
+them moved the conclusion. That is not luck: the verdict rests on a symmetric
+sum over the two L slots plus a degree argument in h, and no error of this
+class can reach either.</p>
+<h2>2026-08-29 — the last two candidates are priced; the fork IS binary</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d1_categorical_candidates_probe.py"><code>computations/qbeta/qbeta_d1_categorical_candidates_probe.py</code></a> (5/5). This bean
+listed six candidates with (D1) measured for four. The two <code>categorical-*</code> ones
+are now done, and the two are not the same kind of object:</p>
+<ul>
+<li>
+<p><strong>"as STATED" (-0.2089) is not an element.</strong> It is the difference of two
+QUOTED NUMBERS — net(p) = 1.0065 and net(n) = 0.7976, at 5 and 4 significant
+figures. There is no word, so no NF vector, so no tr_M. <strong>(D1) is not
+ill-behaved for it; it is NOT WELL-POSED.</strong> A stated net is a target the
+content blocks assert, not something one can trace. It should be struck from
+the candidate list as a category error rather than carried as a sixth option.</p>
+</li>
+<li>
+<p><strong>"as CONSTRUCTED (k=1)" (-0.2137638) is an element, and is EXCLUDED:</strong></p>
+<pre><code>[z^2] tr_M = -(q-1)^3 (q+1)^3 (3q^8 - 5q^6 + 5q^4 - 5q^2 + 3) / (4 q^7)
+</code></pre>
+<p>The octic has <strong>no real root</strong> (exact Sturm count 0), so the only real roots
+are q = ±1, both h = 0, against a substrate h ~ 0.209. Scope-(b), invariant
+cited — the same degree argument that excludes the three pyhecke models.</p>
+</li>
+</ul>
+<p><strong>Consequence for the decision.</strong> Five of six are priced and the sixth is a
+category error, so the candidate set collapses: <strong>Delta_S is the only element
+carrying (D1)</strong>. The fork is binary after all — Delta_S, or no (D1) at all and
+branch 3 (KZ / Kohno-Drinfeld holonomy) as the only remaining home for a
+derivation of alpha. Nothing here selects between those two; that is still the
+owner call this bean exists for. What is gone is the possibility that a third
+route was hiding in the unmeasured candidates.</p>
+<p>Method note: exact symbolic in h/q, no float64, and <strong>no q0 substitution</strong> —
+the verdict is a statement about a polynomial, not about a pin. That is what
+makes it immune to all four correction classes in this bean's history (a
+9-crossing element called eleven; the wrong invariant; decimals silently at
+q = 111/100; swapped basis labels).</p>
+<p>Caught in this probe before it shipped: the root check first read
+<code>solve(c1, h)</code> while the coefficient comes back in <strong>q</strong>, so it returned <code>[]</code>
+and <strong>passed vacuously</strong>. Now solves in q and maps through h = q - 1/q, with an
+exact Sturm count on the octic where a nonzero-h root could have hidden.</p>
+<h2>2026-09-03 — the 92.1058x is BRACKETED by the two consistent ratios, not understated</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d_frame_baseline_element_consistency_probe.py"><code>computations/qbeta/qbeta_d_frame_baseline_element_consistency_probe.py</code></a> (5/5,
+sympy exact at the 50-digit q_0 as a Rational, no float64).</p>
+<p>This bean records the straddle as <em>"priced consistently on Delta_S it is
+257.26x -- the published figure UNDERSTATES by 2.793x"</em>. Both halves reproduce
+exactly (257.26025 and 2.79309x). <strong>But the understatement figure is itself
+Delta_S-conditional, and the bean does not say so.</strong> Priced on Delta_L the same
+published number OVERSTATES by 147.688x:</p>
+<pre><code>element     counit (net)              trace at z_D            ratio
+Delta_S     -0.1872071945   +0.1678 % -0.1062356398  -43.157 %  257.260
+published   -0.1872071945   +0.1678 % -0.1580160043  -15.451 %   92.106
+Delta_L     -0.2331977113  +24.776 %  -0.1580160043  -15.451 %    0.6237
+</code></pre>
+<p>The two consistent ratios BRACKET the published one, strictly. So it is not an
+approximation to either with a correction factor -- a cross-element ratio does
+not have one, and quoting "2.793x" silently fixes the element. Same shape as
+the four corrections this bean already collects: a quantity true relative to
+one choice, reported as though the choice were not being made.</p>
+<p>Two things established on the way, both checked rather than assumed:</p>
+<ul>
+<li><strong>The two trace routes are ONE functional.</strong> The baseline probe's Frobenius
+pairing <code>sum_lambda y_lambda(q, N=2) chi^lambda</code> and the Markov trace at
+<code>z_D</code> agree on Delta_L to better than 1e-40 (-0.158016004341491298 both). That
+is what licenses pricing Delta_S's trace from its recorded closed form
+<code>h^2/2 - h z</code> instead of guessing a word for it.</li>
+<li><strong>The straddle took the flattering half of each element</strong> -- Delta_S carries
+the corpus's best counit (+0.168 % against Delta_L's +24.8 %) and Delta_L the
+better of the two traces (-15.5 % against -43.2 %). No intent alleged: the
+counit is a hardcoded closed form and the trace is built from an imported
+word, so the two halves were never in one place to be compared. That is why
+it survived review.</li>
+</ul>
+<p><strong>Not fixed, deliberately:</strong> the 92.1058 in <code>qbeta_d_frame_trace_baseline_probe</code>
+is left intact, because it is what <code>qbeta_delta_element_fork_pricing_probe</code>
+calibrates against. The producer now carries a docstring banner naming which
+element each half is on. The fix for a straddle is to say which element, not to
+move a number consumers key on.</p>
+<h2>2026-09-03 — and (D1) on Delta_S derives the form that is already excluded</h2>
+<p>Not stated in this bean or in <a href="../qou-cds1/">qou-cds1</a>, and it changes what the fork decides.</p>
+<p>From this bean's own recorded closed forms, <code>net(Delta_S) = h^2/2 - h</code> and
+<code>tr_M^z(Delta_S) = h^2/2 - h z</code>, the (D1) relation gives</p>
+<pre><code>2 alpha = net - tr_M^z  =>  alpha = h(z-1)/2 = (z-1)h/2
+</code></pre>
+<p><strong>identically</strong> -- which is exactly the single-wrap eigenphase axiomatised at
+<code>q-beta-cos-resummation.ts:48</code>, and exactly the functional form <a href="https://github.com/litlfred/qou/pull/6264">PR #6264</a>
+excluded EXHAUSTIVELY over the admissible set <code>{q, z_D}</code> (z_D misses by 1087
+windows; z = q is excluded structurally, since alpha &#x3C; 0 forces z &#x3C; 1 while
+q > 1 always).</p>
+<p>So the fork's two arms are not "a derivation of alpha" versus "none":</p>
+<ul>
+<li><strong>Delta_S canonical</strong> -> (D1) available -> it derives the refuted form, and
+the axiom becomes a <em>derived-and-refuted</em> claim rather than an unsupported
+one.</li>
+<li><strong>any long model canonical</strong> -> (D1) unavailable (quadratic in z, only real
+root h = 0) -> the axiom stays unsupported, and <a href="../qou-cds1/">qou-cds1</a>'s terminus already
+records that no route to alpha is known to be open.</li>
+</ul>
+<p>Either way alpha is undetermined in that form. What the owner call decides is
+which of those two the corpus records -- which is a smaller decision than this
+bean was carrying, and worth knowing before spending it.</p>
+<p>Recorded on <code>prop:qbeta-counit-closed-form</code> as an authorNote, together with a
+caveat that <code>Delta = NF(n) - NF(p)</code> as written there does not name a unique
+element (six constructions answer to it; five priced, one struck as a category
+error). Consumers must name their builder.</p>
+<p>Scope-(a) throughout. No observable moves -- not Q_beta, not a mass, not a
+binding, not L2.</p>
+<h2>🛑 CORRECTION 2026-09-12 (from <a href="https://github.com/litlfred/qou/pull/7212">PR #7212</a>) — the "exact vs float64" attribution in this bean is REFUTED</h2>
+<p>This bean states: <em>"Its <strong>exact</strong> net is <strong>-0.1883216147</strong>. The stored float64
+coordinate-sum difference is -0.188290601. The coordinate sum IS net and the
+residual is float64 h versus exact _H_FRAC. So the third model is real, it is
+the 9-crossing one, and -0.188291 is its net. The flag can come off."</em></p>
+<p>The CONCLUSION is right — the third model is real, it is the 9-crossing one,
+and the coordinate sum IS net. <strong>The stated REASON is wrong, and so is the
+figure called "exact".</strong></p>
+<p>BOTH of those numbers are exact. They are at DIFFERENT q:</p>
+<p>-0.18832161472187   at q = 111/100      &#x3C;- what this bean calls "exact"
+-0.18829060147138   at the proton pin   &#x3C;- what this bean calls "float64"</p>
+<p>Float64 rounding shows at ~1e-16, not the 1.6e-4 seen here. The gap is the
+185 ppm <code>_Q_FRAC</code> device in <code>pyhecke.gram</code> (q = 111/100, an exactness choice
+that is ~16000x the 11.54 ppb mu-p tension), NOT float64 arithmetic.</p>
+<p>This was already diagnosed on 2026-09-04 in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md"><code>docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md</code></a> §(ii),
+which names it "the same 185 ppm <code>_Q_FRAC</code> trap", and is asserted in
+<code>qbeta_delta_candidate_census_probe</code>'s check
+<code>bg3w_nuc9_residual_is_the_pin_not_float64</code>. The correction never reached this
+bean.</p>
+<p>THE TABLE IN THIS BEAN IS AT q = 111/100. All three figures:</p>
+<p>model                                quoted (q=111/100)   substrate proton
+build_nucleon_nf     ( 9 crossings)  -0.1883216147        -0.1882906015
+build_atom_nf_exact  (11, interl.)   -0.2272041420        -0.2271597118
+nucleon_gen_chains   (11, gen-grp)   -0.2332458961        -0.2331977113</p>
+<p>Cross-check that fixes them: the gen-grouped substrate figure is the
+calibration constant <code>qbeta_option_e_order_dof_range_probe</code> (merged) asserts at
+1e-30, -0.23319771131565870204...</p>
+<p>Also corrected 2026-09-12 in <code>qbeta_d1_eleven_crossing_exclusion_probe</code>'s
+docstring table (commit 4694165f19), which carried the same three 1.11 figures
+while its own runtime assertion printed the substrate value — the earlier fix
+had reached that probe's code and not its prose.</p>
+<p>NOT closing this bean; only recording the correction. Status left as the owning
+agent set it.</p>
+<p>In-progress in Round 101 PR <a href="https://github.com/litlfred/qou/issues/8450">litlfred/qou#8450</a>.</p>
+<p>6-model Delta = NF(n)-NF(p) 80-dps audit witness staged at 19f6177c368.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

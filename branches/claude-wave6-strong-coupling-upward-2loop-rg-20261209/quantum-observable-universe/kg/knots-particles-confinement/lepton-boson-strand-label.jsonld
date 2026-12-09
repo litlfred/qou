@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-lepton-boson-strand-label",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:lepton-boson-strand-label",
+  "kind": "remark",
+  "title": "Telling the muon and tau from the W and Z on the same torus links",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-annular-particle-label",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet",
+    "papers/quantum-observable-universe/blocks/prop-three-generations-even-ladder"
+  ],
+  "tags": [
+    "lepton",
+    "electroweak",
+    "annulus",
+    "named-choice",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.MassTheory.AnnularLabelStrandCount.muon_label_ne_W",
+  "text": "lepton-boson-strand-label.md",
+  "provenance": "authored"
+}

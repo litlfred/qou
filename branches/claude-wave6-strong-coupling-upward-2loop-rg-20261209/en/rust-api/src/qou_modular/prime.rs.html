@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/qou-modular/src/prime.rs`."><title>prime.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="qou_modular" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/qou_modular/prime.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">qou_modular/</div>prime.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! The prime table and `u32` arithmetic modulo a prime below 2^31.
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! Every operation fits the shape a GPU kernel uses (`u32` storage, no 64-bit
+<a href=#4 id=4 data-nosnippet>4</a>//! types in WGSL); the CPU versions here use `u64` internally and are the
+<a href=#5 id=5 data-nosnippet>5</a>//! reference the WGSL versions in `qou-shaders` are tested against.
+<a href=#6 id=6 data-nosnippet>6</a>
+<a href=#7 id=7 data-nosnippet>7</a></span><span class="kw">use </span>num_bigint::BigInt;
+<a href=#8 id=8 data-nosnippet>8</a><span class="kw">use </span>num_integer::Integer;
+<a href=#9 id=9 data-nosnippet>9</a><span class="kw">use </span>num_rational::BigRational;
+<a href=#10 id=10 data-nosnippet>10</a><span class="kw">use </span>num_traits::ToPrimitive;
+<a href=#11 id=11 data-nosnippet>11</a>
+<a href=#12 id=12 data-nosnippet>12</a><span class="doccomment">/// The eight largest primes below 2^31, in decreasing order.
+<a href=#13 id=13 data-nosnippet>13</a>///
+<a href=#14 id=14 data-nosnippet>14</a>/// Sums of two residues stay below 2^32, so a `u32` addition never overflows.
+<a href=#15 id=15 data-nosnippet>15</a></span><span class="kw">pub const </span>PRIMES_31: [u32; <span class="number">8</span>] = [
+<a href=#16 id=16 data-nosnippet>16</a>    <span class="number">2_147_483_647</span>,
+<a href=#17 id=17 data-nosnippet>17</a>    <span class="number">2_147_483_629</span>,
+<a href=#18 id=18 data-nosnippet>18</a>    <span class="number">2_147_483_587</span>,
+<a href=#19 id=19 data-nosnippet>19</a>    <span class="number">2_147_483_579</span>,
+<a href=#20 id=20 data-nosnippet>20</a>    <span class="number">2_147_483_563</span>,
+<a href=#21 id=21 data-nosnippet>21</a>    <span class="number">2_147_483_549</span>,
+<a href=#22 id=22 data-nosnippet>22</a>    <span class="number">2_147_483_543</span>,
+<a href=#23 id=23 data-nosnippet>23</a>    <span class="number">2_147_483_497</span>,
+<a href=#24 id=24 data-nosnippet>24</a>];
+<a href=#25 id=25 data-nosnippet>25</a>
+<a href=#26 id=26 data-nosnippet>26</a><span class="doccomment">/// `(a + b) mod p`, for `a, b &lt; p &lt; 2^31`.
+<a href=#27 id=27 data-nosnippet>27</a></span><span class="kw">pub fn </span>add_mod(a: u32, b: u32, p: u32) -&gt; u32 {
+<a href=#28 id=28 data-nosnippet>28</a>    <span class="kw">let </span>s = a + b;
+<a href=#29 id=29 data-nosnippet>29</a>    <span class="kw">if </span>s &gt;= p {
+<a href=#30 id=30 data-nosnippet>30</a>        s - p
+<a href=#31 id=31 data-nosnippet>31</a>    } <span class="kw">else </span>{
+<a href=#32 id=32 data-nosnippet>32</a>        s
+<a href=#33 id=33 data-nosnippet>33</a>    }
+<a href=#34 id=34 data-nosnippet>34</a>}
+<a href=#35 id=35 data-nosnippet>35</a>
+<a href=#36 id=36 data-nosnippet>36</a><span class="doccomment">/// `(a - b) mod p`, for `a, b &lt; p`.
+<a href=#37 id=37 data-nosnippet>37</a></span><span class="kw">pub fn </span>sub_mod(a: u32, b: u32, p: u32) -&gt; u32 {
+<a href=#38 id=38 data-nosnippet>38</a>    <span class="kw">if </span>a &gt;= b {
+<a href=#39 id=39 data-nosnippet>39</a>        a - b
+<a href=#40 id=40 data-nosnippet>40</a>    } <span class="kw">else </span>{
+<a href=#41 id=41 data-nosnippet>41</a>        a + (p - b)
+<a href=#42 id=42 data-nosnippet>42</a>    }
+<a href=#43 id=43 data-nosnippet>43</a>}
+<a href=#44 id=44 data-nosnippet>44</a>
+<a href=#45 id=45 data-nosnippet>45</a><span class="doccomment">/// `(a * b) mod p`.
+<a href=#46 id=46 data-nosnippet>46</a></span><span class="kw">pub fn </span>mul_mod(a: u32, b: u32, p: u32) -&gt; u32 {
+<a href=#47 id=47 data-nosnippet>47</a>    ((a <span class="kw">as </span>u64 * b <span class="kw">as </span>u64) % p <span class="kw">as </span>u64) <span class="kw">as </span>u32
+<a href=#48 id=48 data-nosnippet>48</a>}
+<a href=#49 id=49 data-nosnippet>49</a>
+<a href=#50 id=50 data-nosnippet>50</a><span class="doccomment">/// `a^e mod p` by square-and-multiply.
+<a href=#51 id=51 data-nosnippet>51</a></span><span class="kw">pub fn </span>pow_mod(<span class="kw-2">mut </span>a: u32, <span class="kw-2">mut </span>e: u64, p: u32) -&gt; u32 {
+<a href=#52 id=52 data-nosnippet>52</a>    <span class="kw">let </span><span class="kw-2">mut </span>acc = <span class="number">1 </span>% p;
+<a href=#53 id=53 data-nosnippet>53</a>    <span class="kw">while </span>e &gt; <span class="number">0 </span>{
+<a href=#54 id=54 data-nosnippet>54</a>        <span class="kw">if </span>e &amp; <span class="number">1 </span>== <span class="number">1 </span>{
+<a href=#55 id=55 data-nosnippet>55</a>            acc = mul_mod(acc, a, p);
+<a href=#56 id=56 data-nosnippet>56</a>        }
+<a href=#57 id=57 data-nosnippet>57</a>        a = mul_mod(a, a, p);
+<a href=#58 id=58 data-nosnippet>58</a>        e &gt;&gt;= <span class="number">1</span>;
+<a href=#59 id=59 data-nosnippet>59</a>    }
+<a href=#60 id=60 data-nosnippet>60</a>    acc
+<a href=#61 id=61 data-nosnippet>61</a>}
+<a href=#62 id=62 data-nosnippet>62</a>
+<a href=#63 id=63 data-nosnippet>63</a><span class="doccomment">/// `a^{-1} mod p` (Fermat), or `None` when `a ≡ 0`.
+<a href=#64 id=64 data-nosnippet>64</a></span><span class="kw">pub fn </span>inv_mod(a: u32, p: u32) -&gt; <span class="prelude-ty">Option</span>&lt;u32&gt; {
+<a href=#65 id=65 data-nosnippet>65</a>    <span class="kw">if </span>a.is_multiple_of(p) {
+<a href=#66 id=66 data-nosnippet>66</a>        <span class="prelude-val">None
+<a href=#67 id=67 data-nosnippet>67</a>    </span>} <span class="kw">else </span>{
+<a href=#68 id=68 data-nosnippet>68</a>        <span class="prelude-val">Some</span>(pow_mod(a, p <span class="kw">as </span>u64 - <span class="number">2</span>, p))
+<a href=#69 id=69 data-nosnippet>69</a>    }
+<a href=#70 id=70 data-nosnippet>70</a>}
+<a href=#71 id=71 data-nosnippet>71</a>
+<a href=#72 id=72 data-nosnippet>72</a><span class="doccomment">/// Reduce a big integer modulo `p` into `0..p`.
+<a href=#73 id=73 data-nosnippet>73</a></span><span class="kw">pub fn </span>bigint_mod_p(n: <span class="kw-2">&amp;</span>BigInt, p: u32) -&gt; u32 {
+<a href=#74 id=74 data-nosnippet>74</a>    <span class="kw">let </span>r = n.mod_floor(<span class="kw-2">&amp;</span>BigInt::from(p));
+<a href=#75 id=75 data-nosnippet>75</a>    r.to_u32().expect(<span class="string">"residue below p fits u32"</span>)
+<a href=#76 id=76 data-nosnippet>76</a>}
+<a href=#77 id=77 data-nosnippet>77</a>
+<a href=#78 id=78 data-nosnippet>78</a><span class="doccomment">/// Image of a rational `a/b` in `Z/p`, or `None` when `p` divides the denominator
+<a href=#79 id=79 data-nosnippet>79</a>/// (a "bad prime" for this value; the driver skips it).
+<a href=#80 id=80 data-nosnippet>80</a></span><span class="kw">pub fn </span>rational_mod_p(r: <span class="kw-2">&amp;</span>BigRational, p: u32) -&gt; <span class="prelude-ty">Option</span>&lt;u32&gt; {
+<a href=#81 id=81 data-nosnippet>81</a>    <span class="kw">let </span>d = bigint_mod_p(r.denom(), p);
+<a href=#82 id=82 data-nosnippet>82</a>    <span class="kw">let </span>n = bigint_mod_p(r.numer(), p);
+<a href=#83 id=83 data-nosnippet>83</a>    inv_mod(d, p).map(|di| mul_mod(n, di, p))
+<a href=#84 id=84 data-nosnippet>84</a>}
+<a href=#85 id=85 data-nosnippet>85</a>
+<a href=#86 id=86 data-nosnippet>86</a><span class="doccomment">/// `true` when a residue vector is all zeros (used to detect a zero answer early).
+<a href=#87 id=87 data-nosnippet>87</a></span><span class="kw">pub fn </span>is_zero_vec(v: <span class="kw-2">&amp;</span>[u32]) -&gt; bool {
+<a href=#88 id=88 data-nosnippet>88</a>    v.iter().all(|x| <span class="kw-2">*</span>x == <span class="number">0</span>)
+<a href=#89 id=89 data-nosnippet>89</a>}
+<a href=#90 id=90 data-nosnippet>90</a>
+<a href=#91 id=91 data-nosnippet>91</a>
+<a href=#92 id=92 data-nosnippet>92</a><span class="attr">#[cfg(test)]
+<a href=#93 id=93 data-nosnippet>93</a></span><span class="kw">mod </span>tests {
+<a href=#94 id=94 data-nosnippet>94</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#95 id=95 data-nosnippet>95</a>
+<a href=#96 id=96 data-nosnippet>96</a>    <span class="attr">#[test]
+<a href=#97 id=97 data-nosnippet>97</a>    </span><span class="kw">fn </span>table_is_decreasing_and_below_2_31() {
+<a href=#98 id=98 data-nosnippet>98</a>        <span class="macro">assert!</span>(PRIMES_31.windows(<span class="number">2</span>).all(|w| w[<span class="number">0</span>] &gt; w[<span class="number">1</span>]));
+<a href=#99 id=99 data-nosnippet>99</a>        <span class="macro">assert!</span>(PRIMES_31.iter().all(|p| (<span class="kw-2">*</span>p <span class="kw">as </span>u64) &lt; (<span class="number">1u64 </span>&lt;&lt; <span class="number">31</span>)));
+<a href=#100 id=100 data-nosnippet>100</a>    }
+<a href=#101 id=101 data-nosnippet>101</a>
+<a href=#102 id=102 data-nosnippet>102</a>    <span class="attr">#[test]
+<a href=#103 id=103 data-nosnippet>103</a>    </span><span class="kw">fn </span>inverse_round_trips() {
+<a href=#104 id=104 data-nosnippet>104</a>        <span class="kw">let </span>p = PRIMES_31[<span class="number">1</span>];
+<a href=#105 id=105 data-nosnippet>105</a>        <span class="kw">for </span>a <span class="kw">in </span>[<span class="number">1u32</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">12345</span>, p - <span class="number">1</span>] {
+<a href=#106 id=106 data-nosnippet>106</a>            <span class="macro">assert_eq!</span>(mul_mod(a, inv_mod(a, p).unwrap(), p), <span class="number">1</span>);
+<a href=#107 id=107 data-nosnippet>107</a>        }
+<a href=#108 id=108 data-nosnippet>108</a>        <span class="macro">assert_eq!</span>(inv_mod(<span class="number">0</span>, p), <span class="prelude-val">None</span>);
+<a href=#109 id=109 data-nosnippet>109</a>    }
+<a href=#110 id=110 data-nosnippet>110</a>
+<a href=#111 id=111 data-nosnippet>111</a>    <span class="attr">#[test]
+<a href=#112 id=112 data-nosnippet>112</a>    </span><span class="kw">fn </span>three_halves_mod_p() {
+<a href=#113 id=113 data-nosnippet>113</a>        <span class="kw">let </span>p = PRIMES_31[<span class="number">0</span>];
+<a href=#114 id=114 data-nosnippet>114</a>        <span class="kw">let </span>r = BigRational::new(<span class="number">3</span>.into(), <span class="number">2</span>.into());
+<a href=#115 id=115 data-nosnippet>115</a>        <span class="kw">let </span>x = rational_mod_p(<span class="kw-2">&amp;</span>r, p).unwrap();
+<a href=#116 id=116 data-nosnippet>116</a>        <span class="macro">assert_eq!</span>(mul_mod(x, <span class="number">2</span>, p), <span class="number">3</span>);
+<a href=#117 id=117 data-nosnippet>117</a>    }
+<a href=#118 id=118 data-nosnippet>118</a>}
+</code></pre></div></section></main></body></html>

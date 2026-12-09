@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3g69",
+  "dcterms:title": "saddle E1 (easy): log-sum≈max squeeze — (2π/N)|log Σₖaₖ − maxₖ log aₖ| ≤ (2π/N)logN → 0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:12:36Z",
+  "dcterms:modified": "2026-07-19T13:31:35Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3g69--saddle-e1-easy-log-summax-squeeze-2%CF%80nlog-%CF%83%E2%82%96a.md"
+  },
+  "dcterms:description": ""
+}

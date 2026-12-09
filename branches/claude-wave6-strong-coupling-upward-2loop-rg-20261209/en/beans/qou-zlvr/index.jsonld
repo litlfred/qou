@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zlvr",
+  "dcterms:title": "Three q-NS conjecture carriers asserted nothing about their subject (PR #6099)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T03:50:55Z",
+  "dcterms:modified": "2026-08-30T09:05:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zlvr--three-q-ns-conjecture-carriers-asserted-nothing-ab.md"
+  },
+  "dcterms:description": "PR #6099 (draft), branch `claude/upstream-vacuous-carriers-2026-08-30`.\n\nThree carriers, one defect family: the object a claim is about must be data\nor a parameter, never something the instance chooses or something the claim\nnever mentions.\n\n- `QOU.FluidDynamics.QAubinLions` — one field, `∃ q_thresh : ℝ, q_thresh > 0`,\n  discharged by 1. Docstring had literal holes where symbols were dropped.\n- `QOU.FluidDynamics.RegularityBreakdown` — one field, `∃ Re_c : ℝ, Re_c > 0`,\n  discharged by 1, AND about the wrong object: its docstring speaks of a\n  critical Reynolds number and a Sobolev H² bound, neither of which the .md\n  conjecture mentions.\n- `QOU.FluidDynamics.LeviGrowthTrichotomy` — `condNumber` and `beta` with no\n  field relating them. MEASURED against the old definition: two instances\n  type-check, including `condNumber ≡ 1` (true exponent 0) with `beta = 1`,\n  the opposite branch of the conjecture. All three theorems in the file used\n  only `beta_mem`, so they were facts about [0,1] dressed as facts about a\n  Levi trichotomy.\n\nAll three now parametrised by the objects their .md is about, one field per\nclause, with consistency witnesses and six negative controls. The tie earns a\ntheorem: `bounded_condNumber_forces_beta_zero` derives the .md's branch-(A)\nidentification of β = 0 with C_L = O(1), which the old definition made false.\n\nlean-direct exit 0 on all three; no sorry; #print axioms clean; qa-sweep\nrefreshed; zero consumers of any changed declaration.\n\nStill open and untouched: the value of β — which branch of conj:levi-degeneracy\nobtains — remains the conjecture's open content.\n\nCOMPLETED — PR #6099 merged 2026-08-30.\n\nAll three fluid-dynamics carriers landed parametrised by the objects their .md\nis about, with consistency witnesses and six negative controls:\nQAubinLions, RegularityBreakdown, and LeviGrowthTrichotomy (whose beta is now\ntied to condNumber by a two-sided limsup, earning\nbounded_condNumber_forces_beta_zero).\n\nRe-measured after the merge: scripts/unbounded-quantifier-audit.py reports 0\ncandidates over 57 files across fluid-dynamics/ and lean/QOU/FluidDynamics/.\nThe q-NS carriers no longer assert nothing.\n\nScope note, so this is not over-read: this closed STATEMENT HYGIENE, not\nmathematics. None of the six walls in qou-innq moved. What changed is that\nwall 3 (the Levi branch value beta) is now EXPRESSIBLE in Lean, which it was\nnot before."
+}

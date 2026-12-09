@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-49ug",
+  "dcterms:title": "diproton/dineutron chi have no real producer — they are absent from the shared ATOMS registry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T02:44:33Z",
+  "dcterms:modified": "2026-08-16T03:43:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-49ug--diprotondineutron-chi-have-no-real-producer-they-a.md"
+  },
+  "dcterms:description": "## Diagnosis — there is no mathematical obstruction, just a missing registry row\n\n`chi-diproton-h6-at-q0-50dps.witness.json` and its dineutron twin are the last\nproducerless χ atoms. Their `scriptFile` currently names\n`computations/regenerate_chi_atom_conventionD.py` — a **one-shot migration\nscript I wrote**, not a producer. It re-derived them *in place* from the file's\nown `chi_lambda` values (sound, because χ is a character and carries no\nconvention), but that is a migration, not a derivation from the braid.\n\n**Why they are producerless.** Both χ producers —\n`chi_at_q0_via_hoefsmit_mpfr` (line 51) and `chi_at_q0_via_matrix_m_mpfr`\n(line 81) — import the *same* registry, `per_irrep_pole_atom.ATOMS`, a plain\n`name → (Z, N)` dict of 11 entries. `diproton` and `dineutron` are simply not\nin it.\n\n**Nothing else blocks them.** Measured, not assumed — the parabolic split the\nmatrix-M trace identity requires works for both, identically to the deuteron:\n\n```\ndiproton   Z=2 N=0:  n=6  |left|=11  bridge=1  |right|=11   SPLITS ok\ndineutron  Z=0 N=2:  n=6  |left|=11  bridge=1  |right|=11   SPLITS ok\ndeuteron   Z=1 N=1:  n=6  |left|=11  bridge=1  |right|=11   SPLITS ok\n```\n\nOne σ₃ bridge each, which is exactly the precondition `_split_atom_braid`\nenforces. The A=1 refusal that blocks proton/neutron does not apply — these are\nA=2.\n\n## How to attack\n\n1. **Add two rows** to `per_irrep_pole_atom.ATOMS`: `\"diproton\": (2, 0)` and\n   `\"dineutron\": (0, 2)`. Both producers pick them up from the shared registry;\n   no producer code changes.\n2. **Run `chi_at_q0_via_hoefsmit_mpfr`** for the two. That producer owns the\n   `chi-{atom}-h6-at-q0-50dps.witness.json` filenames the existing witnesses\n   already use, so it takes over `scriptFile` from my migration script and the\n   orphan count drops.\n3. **Use it as a cross-check, which is the real prize.** The hoefsmit run\n   recomputes χ from the braid word, independently of the values my migration\n   copied forward. If they agree, my in-place re-derivation is confirmed. If\n   they disagree, the migration was wrong and two witnesses in the corpus are\n   bad — a genuinely useful negative either way.\n\n## The one thing to check FIRST\n\n`ATOMS` is iterated by other consumers (mass tables, binding sweeps, Δ_λ\nfeeds). Diproton and dineutron are **unbound** systems — adding them to a\nshared registry may silently pull them into sweeps that assume every entry is a\nbound nucleus, and produce nonsense rows that look like predictions. Grep the\nconsumers of `ATOMS` before adding, and if any sweep iterates it wholesale,\nprefer a separate `UNBOUND_CHANNELS` dict that the two χ producers merge in,\nrather than widening `ATOMS` itself."
+}

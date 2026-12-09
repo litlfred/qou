@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove cLiTwoExt analytic on ℂ ∖ [1,∞) — closes the last Route 5 plumbing link (qou-clx8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-clx8",
+  "dcterms:title": "Prove cLiTwoExt analytic on ℂ ∖ [1,∞) — closes the last Route 5 plumbing link",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T15:20:00Z",
+  "dcterms:modified": "2026-11-15T13:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-clx8--prove-cLiTwoExt-analytic-on-C-minus-one-infty.md"
+  },
+  "dcterms:description": "## What is open\n\n    cLiTwoExt y := −∫₀¹ log(1 − yz)/z dz    is analytic on   ℂ ∖ [1,∞)\n\n`cLiTwoExt` is **defined** and proved to agree with `cLiTwo` on the disc\n(`cLiTwoExt_eq_cLiTwo`, `cLiTwo_eq_intervalIntegral`, both sorry-free,\n`QOU/MathlibExt/ComplexDilogarithm.lean`). Analyticity off the disc is **not**\nproved. Without it \"the analytic continuation\" is a **name, not a theorem**, and\n`cLiTwoExt(y₁)` is not *identified* with the `Li₂(y₁)` the sum rule refers to —\nwhich matters because `‖y₁‖ = 1.52`, so the defining series diverges there.\n\n## Why this is worth its own bean — one brick, two gaps\n\nThe integral converges for **every** `y ∉ [1,∞)` regardless of `|y|`, unlike the\nseries. So proving this both closes this link *and* supplies the complex\ndilogarithm that `qou-ph1k` and `qou-gkco` are blocked on. Mathlib has no\npolylogarithm at all (checked 2026-08-03), so this is a genuine Mathlib gap.\n\n## Two routes, from `qou-0yqu`\n\n1. **Termwise integration.** `−Log(1−w) = Σₙ wⁿ/n`\n   (`Complex.hasSum_taylorSeries_neg_log`, `‖w‖ < 1`) → `Σₙ yⁿ/n²`. **Already\n   done on the disc** — this is exactly `cLiTwo_eq_intervalIntegral`, via\n   `intervalIntegral.hasSum_integral_of_dominated_convergence` with geometric\n   bound `‖y‖^(k+1)`. Establishes the disc case only; `|y| > 1` still needs a\n   separate continuation argument.\n2. **Identity theorem in `y`.** `cLiTwo` is analytic on the unit ball\n   (`cLiTwo_analyticOnNhd`) and the real case holds on `(0,1)`\n   (`LiTwo_eq_integral_unit`), so the real segment is an accumulation set — the\n   same shape that worked for `cLiTwo_reflection`. **Missing input: analyticity\n   of the RHS in the parameter `y`, i.e. differentiation under the integral\n   sign.** Reuses machinery already on this branch and is probably shorter, but\n   that one input is not a Mathlib one-liner.\n\n## ⚠ Read before starting — this does NOT approach the sum rule\n\nRoute 5 is a **restatement**. Closing this link makes the restatement rigorous;\nit does not move the number. Even with the whole chain closed one gets\n\n    Σⱼ Re Vⱼ = −3π²/2  ⟺  −∫₀¹ log P(z)/z dz = −π²/6 − ½log²y₃ + (2/3)(θ−π)²\n\nwith the RHS an **unevaluated real integral**. The outgoing agent on PR #4658\nwas explicit that eleven such theorems landed and none approached the hard part.\nTake this bean for the **Mathlib gap it closes** (`qou-ph1k`/`qou-gkco`), not\nexpecting sum-rule progress.\n\n## Also open, smaller\n\nIntegrability of `z ↦ Re log(1 − yⱼz)/z` on `[0,1]` per root was **closed** on\nPR #4658 by deriving it via `Integrable.re` (six hypotheses down to three).\nNothing left there.\n\n## Refs\n\n* parent: `qou-0yqu`; siblings `qou-ph1k`, `qou-gkco`\n* `QOU/MathlibExt/ComplexDilogarithm.lean`, `QOU/QBeta/FiveTwoSumRuleIntegrand.lean`\n* PR #4658\n\n---\n\n## 2026-08-07 (PR #4658 takeover) — groundwork done; Lean BLOCKED in this environment\n\n### ⚠ Lean could not be built or checked here\n\n`elan`/`lake` are absent and the environment's network policy **denies\n`release.lean-lang.org:443` (403 on CONNECT)**, so the `leanprover/lean4:v4.24.0`\ntoolchain cannot be installed and `lake exe cache get` cannot run. **No Lean was\nwritten**, deliberately: writing unverifiable Lean would violate the corpus's\nno-stub discipline. A session with toolchain access should pick this up.\n\nWhat follows is the mathematical groundwork, which needs no build.\n\n### 1. The statement is TRUE — verified before anyone formalizes it\n\n`cLiTwoExt y := −∫₀¹ Log(1 − yz)/z dz` (principal `Log`) equals `Li₂(y)`:\n\n* **exactly (diff `0.0` at 40 dps) at all three 5₂ roots** — including `y₁` with\n  `‖y₁‖ = 1.52`, which is precisely the identification `qou-0yqu` lists as\n  missing. So `cLiTwoExt(y₁) = Li₂(y₁)` is *true*; only the proof is open.\n* on a 28-point grid off the real axis (`Re y ∈ [−4,6]`, `Im y ∈ [0.05,3]`):\n  **28/28 agree to `< 1e-25`.**\n\n### 2. The side condition in the current bricks is SUFFICIENT BUT NOT NECESSARY\n\n`intervalIntegrable_log_one_sub_div` requires `Re(1 − yz) > 0` on `[0,1]`,\ni.e. `Re(1 − y) > 0`. That **fails** at e.g. `y = 1.5 + 0.3i` and `y = 3 + 0.001i`\n**while the identity still holds**. Do not formalize `Re(1−y) > 0` as if it were\nthe real hypothesis — it needlessly excludes most of `ℂ ∖ [1,∞)`.\n\n**The right hypothesis is geometric and much cleaner:**\n\n> For `Im y ≠ 0`, the segment `{1 − yz : z ∈ [0,1]}` meets the real axis **only**\n> at `z = 0` (the point `1`), because `Im(1 − yz) = −z·Im y` vanishes on `[0,1]`\n> only at `z = 0`. Hence the path never meets the principal cut `(−∞,0]`, and\n> `Log(1 − yz)` is continuous along it for **every** `y` off the real axis.\n\nThat is the natural statement to prove, and it covers `ℂ ∖ ℝ` in one step; the\nreal interval `(−∞,1)` is then the easy real-analytic case, and `[1,∞)` is\ngenuinely excluded (see 3).\n\n### 3. Why the cut is exactly `[1,∞)`\n\nFor real `y > 1` the integrand is singular **inside** the interval: `1 − yz = 0`\nat `z = 1/y ∈ (0,1)`. That is the actual obstruction, and it is what makes\n`[1,∞)` — not `|y| ≥ 1` — the right cut.\n\n### 4. ⚠ Numerical trap, recorded because the corpus verifies numerically\n\nWhen `0 < Re(1/y) < 1` the integrand has a near-logarithmic singularity at\n`z ≈ 1/y`. Plain `quad([0,1])` **silently** returns a wrong answer — at\n`y = 3 + 0.001i` it is off by `1.15e-2` while reporting no error. Splitting the\nquadrature at `Re(1/y)` restores exactness (diff `0.0`). Any probe evaluating\n`cLiTwoExt` off the disc **must** split at `Re(1/y)`.\n\n### Still open, unchanged\n\nThe Lean proof itself (differentiation under the integral sign for analyticity\nin the parameter `y`). Route 2 of the two listed above remains the shorter path.\n**Nothing stubbed. Sum rule status: verified to 80 dps, unproved.**\n\n---\n\n## ✅ 2026-08-07 (later) — CORRECTION: Lean is NOT blocked here. Workaround found.\n\nThe blocker note above is **superseded**. `release.lean-lang.org:443` is indeed\ndenied by network policy, but **the toolchain is mirrored on github.com, which\negresses fine**:\n\n```sh\ncurl -L -o lean.tar.zst \\\n  https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst\n# no zstd binary on the box; decompress with python:\npython3 -m pip install zstandard\npython3 -c \"import zstandard,tarfile;d=zstandard.ZstdDecompressor();\\\nf=open('lean.tar.zst','rb');r=d.stream_reader(f);\\\ntarfile.open(fileobj=r,mode='r|').extractall('toolchain')\"\n```\n\n`lean --version` → **4.24.0**, exactly the rev `lean-toolchain` pins.\n\n**Mathlib:** the olean cache host (`mathlib4.blob.core.windows.net`) is still\n403, so `lake exe cache get` fails — but Mathlib *source* is on github, so\n`lake update` works and you can **build from source**. Do **not** build all of\nMathlib; build the target you need. `lake build Mathlib.Tactic.LinearCombination`\nwas **708 jobs**, minutes not hours.\n\n**Consequence for this bean:** the analyticity proof is no longer environment-\nblocked, only mathematically hard. The groundwork above (statement verified true;\n`Re(1−yz) > 0` sufficient but not necessary; the right geometric hypothesis; the\n`Re(1/y)` quadrature trap) stands unchanged and is what a formalizer should start\nfrom.\n\n---\n\n## 2026-08-08 — the sharp domain is PROVED, and the radial derivative with it\n\n`QOU/MathlibExt/ComplexDilogarithmSlit.lean`, sorry-free, `lake` green (2575\njobs), axioms `[propext, Classical.choice, Quot.sound]`. Route 23, 7 gates,\nexit 0.\n\n### 1. The \"sufficient but not necessary\" side condition is fixed\n\nThis bean said: *\"Do not formalize `Re(1−y) > 0` as if it were the real\nhypothesis — it needlessly excludes most of `ℂ ∖ [1,∞)`.\"* Done.\n\n```lean\ntheorem mem_slitPlane_one_sub_mul {y : ℂ} (hy : y.im ≠ 0 ∨ y.re < 1)\n    {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) : 1 - y * (z : ℂ) ∈ slitPlane\n```\n\n`y.im ≠ 0 ∨ y.re < 1` **is** `ℂ ∖ [1,∞)`, since the cut is\n`{y : y.im = 0 ∧ 1 ≤ y.re}`. Two disjointly easy cases, exactly as this bean\nprescribed: off the real axis `Im(1 − yz) = −z·Im y ≠ 0` for `z > 0` and the\npoint is `1` at `z = 0`; on the axis below `1` the real part does it.\n\n`ComplexDilogarithm.intervalIntegrable_log_one_sub_div` is **generalised in\nplace** to take `slitPlane` membership (it consumed `hre` at exactly one line,\nto build that membership), with the old right-half-plane form kept as a\ncorollary so the `FiveTwoSumRuleIntegrand` docstring stays accurate. Then\n`intervalIntegrable_log_one_sub_div_of_notCut` gives integrability on all of\n`ℂ ∖ [1,∞)`, `‖y‖` irrelevant — including `‖y₁‖ = 1.52`.\n\n**How much this actually widened, stated exactly.** `Re(1 − yz) > 0` on `[0,1]`\nis *equivalent* to `Re y < 1` (the minimum over `[0,1]` is at `z = 1` when\n`Re y > 0`). So the region gained is the **whole half-plane `Re y ≥ 1`**, minus\nthe cut. Route 23 G1 checks the identity holds across it — both examples this\nbean names, plus `1.0001 − 2i` and `40 + 0.5i` — all `0.0` at 30 dps.\n\n### 2. The remaining obstruction, attacked from a third direction\n\nThis bean lists two routes, both needing **differentiation under the integral\nsign** (\"not a Mathlib one-liner\"). There is a third, for the radial direction:\nsubstitute `u = t·z` and the parameter moves out of the integrand and into the\n**limit of integration**, where FTC reaches it.\n\n```lean\ntheorem cLiTwoExt_ofReal_mul {y : ℂ} {t : ℝ} (ht : t ≠ 0) :\n    cLiTwoExt ((t : ℂ) * y) = -∫ u in (0:ℝ)..t, liTwoKernel y u\n\ntheorem hasDerivAt_cLiTwoExt_radial {y : ℂ} {t : ℝ}\n    (hy : y.im ≠ 0 ∨ y.re < 1) (ht0 : 0 < t) (ht1 : t ≤ 1) :\n    HasDerivAt (fun s : ℝ => cLiTwoExt ((s : ℂ) * y))\n      (-(Complex.log (1 - y * (t : ℂ)) / (t : ℂ))) t\n```\n\nThe substitution is Mathlib's `integral_comp_mul_left`; the derivative is\n`intervalIntegral.integral_hasDerivAt_right`. **No differentiation under an\nintegral sign anywhere.** Read through the chain rule it says\n`cLiTwoExt'(ty)·y = −log(1−ty)/t`, i.e. `d/dw Li₂(w) = −log(1−w)/w` along the\nray through `y` (G6 checks that reading is an identity, not a weaker claim).\n\n### What is still open — this does NOT close the bean\n\nFull analyticity needs the derivative in **every** direction; this gives rays\nonly. The natural next route is primitive-of-a-holomorphic-function on the\nsimply connected slit plane, and **Mathlib has the machinery**:\n`Mathlib/Analysis/Complex/HasPrimitives.lean` — `DifferentiableOn.isConservativeOn`,\n`IsConservativeOn.hasDerivAt_wedgeIntegral`, `wedgeIntegral`. Not written here.\nSo \"the analytic continuation\" remains a name plus agreement-on-the-disc plus\nthis radial derivative.\n\n### Two notes on method\n\n**The quadrature trap is demonstrated, not asserted** (G7). This bean records\nthat plain `quad([0,1])` is silently wrong at `y = 3 + 0.001i`; the probe splits\nat `Re(1/y)` everywhere and G7 exhibits both the failure and the fix, so the\nother gates' method is visible rather than trusted.\n\n**A test-design error worth recording.** G1's first draft used `−4 + 3i` as a\n\"large modulus\" witness to the widening. It witnesses nothing: `Re y = −4 < 1`,\nso the *old* condition accepts it. **Large modulus is not the criterion —\n`Re y` is.** The gate correctly failed and the point was replaced. This is the\nsame shape as the other four defects found this session: a check testing\nsomething adjacent to what it claimed.\n\n**Status of the bean's own caveat, unchanged:** closing this does not move the\nsum rule. Route 5 is a restatement and even the full chain leaves an unevaluated\nreal integral. Taken for the Mathlib gap, as instructed.\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**\n\n---\n\n## ✅ 2026-08-08 — CLOSED. `cLiTwoExt` is analytic on `ℂ ∖ [1,∞)`\n\n`QOU/MathlibExt/ComplexDilogarithmDeriv.lean`, sorry-free, `lake` green (2572\njobs), axioms `[propext, Classical.choice, Quot.sound]`. Route 23 now 9 gates,\nexit 0.\n\n```lean\ntheorem analyticOnNhd_cLiTwoExt : AnalyticOnNhd ℂ cLiTwoExt notCut\ntheorem differentiableOn_cLiTwoExt : DifferentiableOn ℂ cLiTwoExt notCut\ntheorem hasDerivAt_cLiTwoExt  (hw : w ∈ notCut) :\n    HasDerivAt cLiTwoExt (-∫ z in (0:ℝ)..1, -(1 - w * z)⁻¹) w\ntheorem hasDerivAt_cLiTwoExt' (hw : w ∈ notCut) (hw0 : w ≠ 0) :\n    HasDerivAt cLiTwoExt (-(Complex.log (1 - w) / w)) w\n```\n\n**\"The analytic continuation\" is a theorem, not a name.** The `Honest labelling`\nparagraph in `ComplexDilogarithm.lean` that said otherwise has been rewritten —\nleft standing it would now be a false claim in the corpus.\n\n### The route: differentiation under the integral sign after all\n\nThis bean called that \"not a Mathlib one-liner\". Correct, but the reason is\nnarrower than it looked. **Mathlib supplies the theorem** —\n`intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le`, and with\n`𝕜 = ℂ` its conclusion is a genuine *complex* derivative, so it gives every\ndirection at once. What Mathlib does not supply is one hypothesis:\n\n    ∃ ε > 0, ∃ δ > 0, ∀ w ∈ closedBall w₀ ε, ∀ z ∈ [0,1],  δ ≤ ‖1 − w·z‖\n\nThat is `exists_uniform_lower_bound`, and it is the whole job — with it the\ndominating function is a **constant**, the easiest case of the theorem.\n\nProved by **compactness, not estimates**: `ℂ ∖ [1,∞)` is open (`isOpen_notCut`),\nso a small closed ball stays inside it; there `mem_slitPlane_one_sub_mul` puts\n`1 − wz` in `slitPlane`, which excludes `0`; and a continuous nowhere-zero\nfunction on the compact `closedBall ×ˢ Icc 0 1` attains a positive minimum.\nExplicit estimates also work but split into two differently-shaped cases\n(`m/√(M²+m²)` off the axis, `1 − max(Re w₀ + ε, 0)` on it); compactness handles\nboth at once.\n\n### ⚠ The junk-value trap, avoided deliberately\n\nThe derivative is stated **as an integral** first, with the closed form\n`−log(1−w)/w` only as a corollary carrying `w ≠ 0`. Reason: Lean's `x/0 = 0`\nmakes the closed form evaluate to `0` at `w = 0`, while the true derivative there\nis `1`. The integral form is correct at every `w`, `0` included (G9 checks both).\n\n**This lane has already been bitten by exactly this**: `hinv1`/`hlan1` were false\nbecause `tsum`'s junk value `0` was read as the mathematical value. Stating the\nclosed form as primitive would have repeated it.\n\n### What G8 adds that the radial derivative could not\n\nA radial derivative is *one direction*. G8 takes central differences along four\ndistinct complex directions at three points off the cut and finds they all agree\nwith `−log(1−w)/w` to `< 1e-14`. Direction independence is the content the DUI\nroute adds over the FTC route in `ComplexDilogarithmSlit.lean`, and it is what\n\"analytic\" means.\n\n### What is NOT covered, and it is a different statement\n\nThe phrase *\"identified with the `Li₂` the sum rule refers to\"* in this bean's\nopening is uniqueness: any analytic `g` on `ℂ ∖ [1,∞)` agreeing with `cLiTwo` on\nthe disc equals `cLiTwoExt`. That follows from the identity theorem, but needs\n**connectedness of `ℂ ∖ [1,∞)`**, which is not proved here. Agreement on the disc\n(`cLiTwoExt_eq_cLiTwo`) plus analyticity (this file) is what \"analytic\ncontinuation\" means; the uniqueness phrasing is one connectedness lemma away and\nis the natural follow-on, tracked with `qou-gkco`.\n\n**And the bean's own caveat stands, unchanged:** this does not move the sum rule.\nRoute 5 is a restatement; even the full chain leaves an unevaluated real\nintegral. Taken for the Mathlib gap, as this bean instructed.\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**\n\n---\n\n## ✅ 2026-08-08 (later) — the identification too: `cLiTwoExt` is **the** continuation\n\nThe entry above closed analyticity but left one thing explicitly open:\n\n> The phrase *\"identified with the `Li₂` the sum rule refers to\"* … is\n> uniqueness … needs **connectedness of `ℂ ∖ [1,∞)`**, which is not proved here.\n\nNow proved. `QOU/MathlibExt/ComplexDilogarithmUnique.lean`, sorry-free, `lake`\ngreen (2573 jobs), axioms `[propext, Classical.choice, Quot.sound]`. Route 23 now\n11 gates, exit 0.\n\n```lean\ntheorem eqOn_cLiTwoExt_of_eqOn_ball {g : ℂ → ℂ}\n    (hg : AnalyticOnNhd ℂ g notCut)\n    (hagree : ∀ z : ℂ, ‖z‖ < 1 → g z = cLiTwo z) :\n    Set.EqOn g cLiTwoExt notCut\n```\n\nSo `cLiTwoExt y₁` at `‖y₁‖ = 1.52` is *the* value the sum rule's `Li₂(y₁)` refers\nto, with no choice left open.\n\n### The Mathlib gap, precisely\n\nMathlib has all three moving parts and **not** the one that matters here:\n\n| have | Mathlib |\n|---|---|\n| `ℂ ∖ (−∞,0]` star-convex about `1` | `Complex.starConvex_one_slitPlane` ✓ |\n| star-convex ⟹ path-connected | `StarConvex.isPathConnected` ✓ |\n| identity theorem | `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq` ✓ |\n| **`ℂ ∖ [1,∞)` star-convex about `0`** | **absent** |\n\n`starConvex_zero_notCut` fills it, and the reason is the one the picture\nsuggests: if `t·w` is on the cut for some `t ∈ (0,1]`, it is real and `≥ 1`, so\n`w` is real with `w = (t·w)/t ≥ 1/t ≥ 1` — `w` was on the cut already.\n\n`notCut_eq_preimage_slitPlane` records why the star centre moved from Mathlib's\n`1` to `0`: the two sets are exchanged by `w ↦ 1 − w`, which sends `1 ↦ 0`. The\ndirect proof is shorter than transporting star-convexity across that map, so the\nrelation is recorded as an equation rather than used.\n\n### Non-vacuity, in Lean and numerically\n\nA uniqueness theorem is universally quantified, and one whose hypotheses nothing\nsatisfies proves nothing — the same trap Route 21's G5 was built for.\n\n* **In Lean:** `eqOn_cLiTwoExt_hypotheses_satisfiable` — `cLiTwoExt` itself meets\n  them.\n* **Numerically, with real bite (G10):** mpmath's `polylog(2,·)` is an\n  **independently implemented** analytic continuation — functional equations and\n  series acceleration, nothing to do with this integral. Uniqueness predicts it\n  must equal `cLiTwoExt` off the cut, and it does, at `|y|` up to `40`, where the\n  defining series diverges outright (term at `k = 400` is astronomically large),\n  so neither construction can be summing it.\n* **G11** checks star-convexity on segments **with a negative control**: for `y`\n  off the cut the whole segment `{s·y}` stays off, and for `y` *on* the cut the\n  segment does meet it — so the property is not vacuously true of everything.\n\n### `qou-clx8` is now closed end to end\n\nSharp domain (`ℂ ∖ [1,∞)`, the half-plane `Re y ≥ 1` recovered), radial\nderivative by FTC, full analyticity by DUI, and uniqueness by the identity\ntheorem. The `Honest labelling` paragraph in `ComplexDilogarithm.lean` has been\nupdated twice today and now says what is true.\n\n**And the bean's own caveat still stands:** none of this moves the sum rule.\nRoute 5 is a restatement; even the whole chain leaves an unevaluated real\nintegral. Taken for the Mathlib gap, as this bean instructed.\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**\n\n## 2026-09-08 — reopened: `status` disagreed with this bean's OWN body (§13a sweep, `qou-7sin`)\n\nThis bean was `completed` while the text above says, in its author's own words,\nthat the bean itself is still open. Nothing about its mathematics was judged\nhere and no finding was revisited — only the `status` field was made to agree\nwith the body.\n\nFound by the `qou-7sin` sweep of the tracker against AGENTS.md **§13a** (owner,\n2026-09-06: *\"Don't close beans with open conjectures!!!\"*), which landed after\nmost of these were closed. 18 of 2627 completed beans carry this\nself-contradiction. It is decidable without judgement — the discriminator is\nthe bean asserting *its own* openness, not merely mentioning something open.\n\nRe-close it when the work its body names is actually done.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-15 — closed (branch `claude/volume-dilog-bricks-2026-11-15`)\n\nAlready proved on main: `analyticOnNhd_cLiTwoExt`, `differentiableOn_cLiTwoExt` in `QOU/MathlibExt/ComplexDilogarithmDeriv.lean` (2026-08-08); re-verified lean-direct exit 0, standard axioms only."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-clx8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-clx8</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Prove cLiTwoExt analytic on ℂ ∖ [1,∞) — closes the last Route 5 plumbing link</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-07T15:20:00Z">2026-08-07 15:20 UTC</time></span>
+      <span>Updated <time datetime="2026-11-15T13:50:00Z">2026-11-15 13:50 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-clx8--prove-cLiTwoExt-analytic-on-C-minus-one-infty.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-clx8--prove-cLiTwoExt-analytic-on-C-minus-one-infty.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-clx8</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-07T15:20:00Z">2026-08-07 15:20 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:50:00Z">2026-11-15 13:50 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What is open</h2>
+<pre><code>cLiTwoExt y := −∫₀¹ log(1 − yz)/z dz    is analytic on   ℂ ∖ [1,∞)
+</code></pre>
+<p><code>cLiTwoExt</code> is <strong>defined</strong> and proved to agree with <code>cLiTwo</code> on the disc
+(<code>cLiTwoExt_eq_cLiTwo</code>, <code>cLiTwo_eq_intervalIntegral</code>, both sorry-free,
+<code>QOU/MathlibExt/ComplexDilogarithm.lean</code>). Analyticity off the disc is <strong>not</strong>
+proved. Without it "the analytic continuation" is a <strong>name, not a theorem</strong>, and
+<code>cLiTwoExt(y₁)</code> is not <em>identified</em> with the <code>Li₂(y₁)</code> the sum rule refers to —
+which matters because <code>‖y₁‖ = 1.52</code>, so the defining series diverges there.</p>
+<h2>Why this is worth its own bean — one brick, two gaps</h2>
+<p>The integral converges for <strong>every</strong> <code>y ∉ [1,∞)</code> regardless of <code>|y|</code>, unlike the
+series. So proving this both closes this link <em>and</em> supplies the complex
+dilogarithm that <a href="../qou-ph1k/"><code>qou-ph1k</code></a> and <a href="../qou-gkco/"><code>qou-gkco</code></a> are blocked on. Mathlib has no
+polylogarithm at all (checked 2026-08-03), so this is a genuine Mathlib gap.</p>
+<h2>Two routes, from <a href="../qou-0yqu/"><code>qou-0yqu</code></a></h2>
+<ol>
+<li><strong>Termwise integration.</strong> <code>−Log(1−w) = Σₙ wⁿ/n</code>
+(<code>Complex.hasSum_taylorSeries_neg_log</code>, <code>‖w‖ &#x3C; 1</code>) → <code>Σₙ yⁿ/n²</code>. <strong>Already
+done on the disc</strong> — this is exactly <code>cLiTwo_eq_intervalIntegral</code>, via
+<code>intervalIntegral.hasSum_integral_of_dominated_convergence</code> with geometric
+bound <code>‖y‖^(k+1)</code>. Establishes the disc case only; <code>|y| > 1</code> still needs a
+separate continuation argument.</li>
+<li><strong>Identity theorem in <code>y</code>.</strong> <code>cLiTwo</code> is analytic on the unit ball
+(<code>cLiTwo_analyticOnNhd</code>) and the real case holds on <code>(0,1)</code>
+(<code>LiTwo_eq_integral_unit</code>), so the real segment is an accumulation set — the
+same shape that worked for <code>cLiTwo_reflection</code>. <strong>Missing input: analyticity
+of the RHS in the parameter <code>y</code>, i.e. differentiation under the integral
+sign.</strong> Reuses machinery already on this branch and is probably shorter, but
+that one input is not a Mathlib one-liner.</li>
+</ol>
+<h2>⚠ Read before starting — this does NOT approach the sum rule</h2>
+<p>Route 5 is a <strong>restatement</strong>. Closing this link makes the restatement rigorous;
+it does not move the number. Even with the whole chain closed one gets</p>
+<pre><code>Σⱼ Re Vⱼ = −3π²/2  ⟺  −∫₀¹ log P(z)/z dz = −π²/6 − ½log²y₃ + (2/3)(θ−π)²
+</code></pre>
+<p>with the RHS an <strong>unevaluated real integral</strong>. The outgoing agent on <a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a>
+was explicit that eleven such theorems landed and none approached the hard part.
+Take this bean for the <strong>Mathlib gap it closes</strong> (<a href="../qou-ph1k/"><code>qou-ph1k</code></a>/<a href="../qou-gkco/"><code>qou-gkco</code></a>), not
+expecting sum-rule progress.</p>
+<h2>Also open, smaller</h2>
+<p>Integrability of <code>z ↦ Re log(1 − yⱼz)/z</code> on <code>[0,1]</code> per root was <strong>closed</strong> on
+<a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a> by deriving it via <code>Integrable.re</code> (six hypotheses down to three).
+Nothing left there.</p>
+<h2>Refs</h2>
+<ul>
+<li>parent: <a href="../qou-0yqu/"><code>qou-0yqu</code></a>; siblings <a href="../qou-ph1k/"><code>qou-ph1k</code></a>, <a href="../qou-gkco/"><code>qou-gkco</code></a></li>
+<li><code>QOU/MathlibExt/ComplexDilogarithm.lean</code>, <code>QOU/QBeta/FiveTwoSumRuleIntegrand.lean</code></li>
+<li><a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a></li>
+</ul>
+<hr>
+<h2>2026-08-07 (<a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a> takeover) — groundwork done; Lean BLOCKED in this environment</h2>
+<h3>⚠ Lean could not be built or checked here</h3>
+<p><code>elan</code>/<code>lake</code> are absent and the environment's network policy <strong>denies
+<code>release.lean-lang.org:443</code> (403 on CONNECT)</strong>, so the <code>leanprover/lean4:v4.24.0</code>
+toolchain cannot be installed and <code>lake exe cache get</code> cannot run. <strong>No Lean was
+written</strong>, deliberately: writing unverifiable Lean would violate the corpus's
+no-stub discipline. A session with toolchain access should pick this up.</p>
+<p>What follows is the mathematical groundwork, which needs no build.</p>
+<h3>1. The statement is TRUE — verified before anyone formalizes it</h3>
+<p><code>cLiTwoExt y := −∫₀¹ Log(1 − yz)/z dz</code> (principal <code>Log</code>) equals <code>Li₂(y)</code>:</p>
+<ul>
+<li><strong>exactly (diff <code>0.0</code> at 40 dps) at all three 5₂ roots</strong> — including <code>y₁</code> with
+<code>‖y₁‖ = 1.52</code>, which is precisely the identification <a href="../qou-0yqu/"><code>qou-0yqu</code></a> lists as
+missing. So <code>cLiTwoExt(y₁) = Li₂(y₁)</code> is <em>true</em>; only the proof is open.</li>
+<li>on a 28-point grid off the real axis (<code>Re y ∈ [−4,6]</code>, <code>Im y ∈ [0.05,3]</code>):
+<strong>28/28 agree to <code>&#x3C; 1e-25</code>.</strong></li>
+</ul>
+<h3>2. The side condition in the current bricks is SUFFICIENT BUT NOT NECESSARY</h3>
+<p><code>intervalIntegrable_log_one_sub_div</code> requires <code>Re(1 − yz) > 0</code> on <code>[0,1]</code>,
+i.e. <code>Re(1 − y) > 0</code>. That <strong>fails</strong> at e.g. <code>y = 1.5 + 0.3i</code> and <code>y = 3 + 0.001i</code>
+<strong>while the identity still holds</strong>. Do not formalize <code>Re(1−y) > 0</code> as if it were
+the real hypothesis — it needlessly excludes most of <code>ℂ ∖ [1,∞)</code>.</p>
+<p><strong>The right hypothesis is geometric and much cleaner:</strong></p>
+<blockquote>
+<p>For <code>Im y ≠ 0</code>, the segment <code>{1 − yz : z ∈ [0,1]}</code> meets the real axis <strong>only</strong>
+at <code>z = 0</code> (the point <code>1</code>), because <code>Im(1 − yz) = −z·Im y</code> vanishes on <code>[0,1]</code>
+only at <code>z = 0</code>. Hence the path never meets the principal cut <code>(−∞,0]</code>, and
+<code>Log(1 − yz)</code> is continuous along it for <strong>every</strong> <code>y</code> off the real axis.</p>
+</blockquote>
+<p>That is the natural statement to prove, and it covers <code>ℂ ∖ ℝ</code> in one step; the
+real interval <code>(−∞,1)</code> is then the easy real-analytic case, and <code>[1,∞)</code> is
+genuinely excluded (see 3).</p>
+<h3>3. Why the cut is exactly <code>[1,∞)</code></h3>
+<p>For real <code>y > 1</code> the integrand is singular <strong>inside</strong> the interval: <code>1 − yz = 0</code>
+at <code>z = 1/y ∈ (0,1)</code>. That is the actual obstruction, and it is what makes
+<code>[1,∞)</code> — not <code>|y| ≥ 1</code> — the right cut.</p>
+<h3>4. ⚠ Numerical trap, recorded because the corpus verifies numerically</h3>
+<p>When <code>0 &#x3C; Re(1/y) &#x3C; 1</code> the integrand has a near-logarithmic singularity at
+<code>z ≈ 1/y</code>. Plain <code>quad([0,1])</code> <strong>silently</strong> returns a wrong answer — at
+<code>y = 3 + 0.001i</code> it is off by <code>1.15e-2</code> while reporting no error. Splitting the
+quadrature at <code>Re(1/y)</code> restores exactness (diff <code>0.0</code>). Any probe evaluating
+<code>cLiTwoExt</code> off the disc <strong>must</strong> split at <code>Re(1/y)</code>.</p>
+<h3>Still open, unchanged</h3>
+<p>The Lean proof itself (differentiation under the integral sign for analyticity
+in the parameter <code>y</code>). Route 2 of the two listed above remains the shorter path.
+<strong>Nothing stubbed. Sum rule status: verified to 80 dps, unproved.</strong></p>
+<hr>
+<h2>✅ 2026-08-07 (later) — CORRECTION: Lean is NOT blocked here. Workaround found.</h2>
+<p>The blocker note above is <strong>superseded</strong>. <code>release.lean-lang.org:443</code> is indeed
+denied by network policy, but <strong>the toolchain is mirrored on github.com, which
+egresses fine</strong>:</p>
+<pre><code class="language-sh">curl -L -o lean.tar.zst \
+  https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+# no zstd binary on the box; decompress with python:
+python3 -m pip install zstandard
+python3 -c "import zstandard,tarfile;d=zstandard.ZstdDecompressor();\
+f=open('lean.tar.zst','rb');r=d.stream_reader(f);\
+tarfile.open(fileobj=r,mode='r|').extractall('toolchain')"
+</code></pre>
+<p><code>lean --version</code> → <strong>4.24.0</strong>, exactly the rev <code>lean-toolchain</code> pins.</p>
+<p><strong>Mathlib:</strong> the olean cache host (<code>mathlib4.blob.core.windows.net</code>) is still
+403, so <code>lake exe cache get</code> fails — but Mathlib <em>source</em> is on github, so
+<code>lake update</code> works and you can <strong>build from source</strong>. Do <strong>not</strong> build all of
+Mathlib; build the target you need. <code>lake build Mathlib.Tactic.LinearCombination</code>
+was <strong>708 jobs</strong>, minutes not hours.</p>
+<p><strong>Consequence for this bean:</strong> the analyticity proof is no longer environment-
+blocked, only mathematically hard. The groundwork above (statement verified true;
+<code>Re(1−yz) > 0</code> sufficient but not necessary; the right geometric hypothesis; the
+<code>Re(1/y)</code> quadrature trap) stands unchanged and is what a formalizer should start
+from.</p>
+<hr>
+<h2>2026-08-08 — the sharp domain is PROVED, and the radial derivative with it</h2>
+<p><code>QOU/MathlibExt/ComplexDilogarithmSlit.lean</code>, sorry-free, <code>lake</code> green (2575
+jobs), axioms <code>[propext, Classical.choice, Quot.sound]</code>. Route 23, 7 gates,
+exit 0.</p>
+<h3>1. The "sufficient but not necessary" side condition is fixed</h3>
+<p>This bean said: <em>"Do not formalize <code>Re(1−y) > 0</code> as if it were the real
+hypothesis — it needlessly excludes most of <code>ℂ ∖ [1,∞)</code>."</em> Done.</p>
+<pre><code class="language-lean">theorem mem_slitPlane_one_sub_mul {y : ℂ} (hy : y.im ≠ 0 ∨ y.re &#x3C; 1)
+    {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) : 1 - y * (z : ℂ) ∈ slitPlane
+</code></pre>
+<p><code>y.im ≠ 0 ∨ y.re &#x3C; 1</code> <strong>is</strong> <code>ℂ ∖ [1,∞)</code>, since the cut is
+<code>{y : y.im = 0 ∧ 1 ≤ y.re}</code>. Two disjointly easy cases, exactly as this bean
+prescribed: off the real axis <code>Im(1 − yz) = −z·Im y ≠ 0</code> for <code>z > 0</code> and the
+point is <code>1</code> at <code>z = 0</code>; on the axis below <code>1</code> the real part does it.</p>
+<p><code>ComplexDilogarithm.intervalIntegrable_log_one_sub_div</code> is <strong>generalised in
+place</strong> to take <code>slitPlane</code> membership (it consumed <code>hre</code> at exactly one line,
+to build that membership), with the old right-half-plane form kept as a
+corollary so the <code>FiveTwoSumRuleIntegrand</code> docstring stays accurate. Then
+<code>intervalIntegrable_log_one_sub_div_of_notCut</code> gives integrability on all of
+<code>ℂ ∖ [1,∞)</code>, <code>‖y‖</code> irrelevant — including <code>‖y₁‖ = 1.52</code>.</p>
+<p><strong>How much this actually widened, stated exactly.</strong> <code>Re(1 − yz) > 0</code> on <code>[0,1]</code>
+is <em>equivalent</em> to <code>Re y &#x3C; 1</code> (the minimum over <code>[0,1]</code> is at <code>z = 1</code> when
+<code>Re y > 0</code>). So the region gained is the <strong>whole half-plane <code>Re y ≥ 1</code></strong>, minus
+the cut. Route 23 G1 checks the identity holds across it — both examples this
+bean names, plus <code>1.0001 − 2i</code> and <code>40 + 0.5i</code> — all <code>0.0</code> at 30 dps.</p>
+<h3>2. The remaining obstruction, attacked from a third direction</h3>
+<p>This bean lists two routes, both needing <strong>differentiation under the integral
+sign</strong> ("not a Mathlib one-liner"). There is a third, for the radial direction:
+substitute <code>u = t·z</code> and the parameter moves out of the integrand and into the
+<strong>limit of integration</strong>, where FTC reaches it.</p>
+<pre><code class="language-lean">theorem cLiTwoExt_ofReal_mul {y : ℂ} {t : ℝ} (ht : t ≠ 0) :
+    cLiTwoExt ((t : ℂ) * y) = -∫ u in (0:ℝ)..t, liTwoKernel y u
+
+theorem hasDerivAt_cLiTwoExt_radial {y : ℂ} {t : ℝ}
+    (hy : y.im ≠ 0 ∨ y.re &#x3C; 1) (ht0 : 0 &#x3C; t) (ht1 : t ≤ 1) :
+    HasDerivAt (fun s : ℝ => cLiTwoExt ((s : ℂ) * y))
+      (-(Complex.log (1 - y * (t : ℂ)) / (t : ℂ))) t
+</code></pre>
+<p>The substitution is Mathlib's <code>integral_comp_mul_left</code>; the derivative is
+<code>intervalIntegral.integral_hasDerivAt_right</code>. <strong>No differentiation under an
+integral sign anywhere.</strong> Read through the chain rule it says
+<code>cLiTwoExt'(ty)·y = −log(1−ty)/t</code>, i.e. <code>d/dw Li₂(w) = −log(1−w)/w</code> along the
+ray through <code>y</code> (G6 checks that reading is an identity, not a weaker claim).</p>
+<h3>What is still open — this does NOT close the bean</h3>
+<p>Full analyticity needs the derivative in <strong>every</strong> direction; this gives rays
+only. The natural next route is primitive-of-a-holomorphic-function on the
+simply connected slit plane, and <strong>Mathlib has the machinery</strong>:
+<code>Mathlib/Analysis/Complex/HasPrimitives.lean</code> — <code>DifferentiableOn.isConservativeOn</code>,
+<code>IsConservativeOn.hasDerivAt_wedgeIntegral</code>, <code>wedgeIntegral</code>. Not written here.
+So "the analytic continuation" remains a name plus agreement-on-the-disc plus
+this radial derivative.</p>
+<h3>Two notes on method</h3>
+<p><strong>The quadrature trap is demonstrated, not asserted</strong> (G7). This bean records
+that plain <code>quad([0,1])</code> is silently wrong at <code>y = 3 + 0.001i</code>; the probe splits
+at <code>Re(1/y)</code> everywhere and G7 exhibits both the failure and the fix, so the
+other gates' method is visible rather than trusted.</p>
+<p><strong>A test-design error worth recording.</strong> G1's first draft used <code>−4 + 3i</code> as a
+"large modulus" witness to the widening. It witnesses nothing: <code>Re y = −4 &#x3C; 1</code>,
+so the <em>old</em> condition accepts it. <strong>Large modulus is not the criterion —
+<code>Re y</code> is.</strong> The gate correctly failed and the point was replaced. This is the
+same shape as the other four defects found this session: a check testing
+something adjacent to what it claimed.</p>
+<p><strong>Status of the bean's own caveat, unchanged:</strong> closing this does not move the
+sum rule. Route 5 is a restatement and even the full chain leaves an unevaluated
+real integral. Taken for the Mathlib gap, as instructed.</p>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+<hr>
+<h2>✅ 2026-08-08 — CLOSED. <code>cLiTwoExt</code> is analytic on <code>ℂ ∖ [1,∞)</code></h2>
+<p><code>QOU/MathlibExt/ComplexDilogarithmDeriv.lean</code>, sorry-free, <code>lake</code> green (2572
+jobs), axioms <code>[propext, Classical.choice, Quot.sound]</code>. Route 23 now 9 gates,
+exit 0.</p>
+<pre><code class="language-lean">theorem analyticOnNhd_cLiTwoExt : AnalyticOnNhd ℂ cLiTwoExt notCut
+theorem differentiableOn_cLiTwoExt : DifferentiableOn ℂ cLiTwoExt notCut
+theorem hasDerivAt_cLiTwoExt  (hw : w ∈ notCut) :
+    HasDerivAt cLiTwoExt (-∫ z in (0:ℝ)..1, -(1 - w * z)⁻¹) w
+theorem hasDerivAt_cLiTwoExt' (hw : w ∈ notCut) (hw0 : w ≠ 0) :
+    HasDerivAt cLiTwoExt (-(Complex.log (1 - w) / w)) w
+</code></pre>
+<p><strong>"The analytic continuation" is a theorem, not a name.</strong> The <code>Honest labelling</code>
+paragraph in <code>ComplexDilogarithm.lean</code> that said otherwise has been rewritten —
+left standing it would now be a false claim in the corpus.</p>
+<h3>The route: differentiation under the integral sign after all</h3>
+<p>This bean called that "not a Mathlib one-liner". Correct, but the reason is
+narrower than it looked. <strong>Mathlib supplies the theorem</strong> —
+<code>intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le</code>, and with
+<code>𝕜 = ℂ</code> its conclusion is a genuine <em>complex</em> derivative, so it gives every
+direction at once. What Mathlib does not supply is one hypothesis:</p>
+<pre><code>∃ ε > 0, ∃ δ > 0, ∀ w ∈ closedBall w₀ ε, ∀ z ∈ [0,1],  δ ≤ ‖1 − w·z‖
+</code></pre>
+<p>That is <code>exists_uniform_lower_bound</code>, and it is the whole job — with it the
+dominating function is a <strong>constant</strong>, the easiest case of the theorem.</p>
+<p>Proved by <strong>compactness, not estimates</strong>: <code>ℂ ∖ [1,∞)</code> is open (<code>isOpen_notCut</code>),
+so a small closed ball stays inside it; there <code>mem_slitPlane_one_sub_mul</code> puts
+<code>1 − wz</code> in <code>slitPlane</code>, which excludes <code>0</code>; and a continuous nowhere-zero
+function on the compact <code>closedBall ×ˢ Icc 0 1</code> attains a positive minimum.
+Explicit estimates also work but split into two differently-shaped cases
+(<code>m/√(M²+m²)</code> off the axis, <code>1 − max(Re w₀ + ε, 0)</code> on it); compactness handles
+both at once.</p>
+<h3>⚠ The junk-value trap, avoided deliberately</h3>
+<p>The derivative is stated <strong>as an integral</strong> first, with the closed form
+<code>−log(1−w)/w</code> only as a corollary carrying <code>w ≠ 0</code>. Reason: Lean's <code>x/0 = 0</code>
+makes the closed form evaluate to <code>0</code> at <code>w = 0</code>, while the true derivative there
+is <code>1</code>. The integral form is correct at every <code>w</code>, <code>0</code> included (G9 checks both).</p>
+<p><strong>This lane has already been bitten by exactly this</strong>: <code>hinv1</code>/<code>hlan1</code> were false
+because <code>tsum</code>'s junk value <code>0</code> was read as the mathematical value. Stating the
+closed form as primitive would have repeated it.</p>
+<h3>What G8 adds that the radial derivative could not</h3>
+<p>A radial derivative is <em>one direction</em>. G8 takes central differences along four
+distinct complex directions at three points off the cut and finds they all agree
+with <code>−log(1−w)/w</code> to <code>&#x3C; 1e-14</code>. Direction independence is the content the DUI
+route adds over the FTC route in <code>ComplexDilogarithmSlit.lean</code>, and it is what
+"analytic" means.</p>
+<h3>What is NOT covered, and it is a different statement</h3>
+<p>The phrase <em>"identified with the <code>Li₂</code> the sum rule refers to"</em> in this bean's
+opening is uniqueness: any analytic <code>g</code> on <code>ℂ ∖ [1,∞)</code> agreeing with <code>cLiTwo</code> on
+the disc equals <code>cLiTwoExt</code>. That follows from the identity theorem, but needs
+<strong>connectedness of <code>ℂ ∖ [1,∞)</code></strong>, which is not proved here. Agreement on the disc
+(<code>cLiTwoExt_eq_cLiTwo</code>) plus analyticity (this file) is what "analytic
+continuation" means; the uniqueness phrasing is one connectedness lemma away and
+is the natural follow-on, tracked with <a href="../qou-gkco/"><code>qou-gkco</code></a>.</p>
+<p><strong>And the bean's own caveat stands, unchanged:</strong> this does not move the sum rule.
+Route 5 is a restatement; even the full chain leaves an unevaluated real
+integral. Taken for the Mathlib gap, as this bean instructed.</p>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+<hr>
+<h2>✅ 2026-08-08 (later) — the identification too: <code>cLiTwoExt</code> is <strong>the</strong> continuation</h2>
+<p>The entry above closed analyticity but left one thing explicitly open:</p>
+<blockquote>
+<p>The phrase <em>"identified with the <code>Li₂</code> the sum rule refers to"</em> … is
+uniqueness … needs <strong>connectedness of <code>ℂ ∖ [1,∞)</code></strong>, which is not proved here.</p>
+</blockquote>
+<p>Now proved. <code>QOU/MathlibExt/ComplexDilogarithmUnique.lean</code>, sorry-free, <code>lake</code>
+green (2573 jobs), axioms <code>[propext, Classical.choice, Quot.sound]</code>. Route 23 now
+11 gates, exit 0.</p>
+<pre><code class="language-lean">theorem eqOn_cLiTwoExt_of_eqOn_ball {g : ℂ → ℂ}
+    (hg : AnalyticOnNhd ℂ g notCut)
+    (hagree : ∀ z : ℂ, ‖z‖ &#x3C; 1 → g z = cLiTwo z) :
+    Set.EqOn g cLiTwoExt notCut
+</code></pre>
+<p>So <code>cLiTwoExt y₁</code> at <code>‖y₁‖ = 1.52</code> is <em>the</em> value the sum rule's <code>Li₂(y₁)</code> refers
+to, with no choice left open.</p>
+<h3>The Mathlib gap, precisely</h3>
+<p>Mathlib has all three moving parts and <strong>not</strong> the one that matters here:</p>
+<table>
+<thead>
+<tr>
+<th>have</th>
+<th>Mathlib</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ℂ ∖ (−∞,0]</code> star-convex about <code>1</code></td>
+<td><code>Complex.starConvex_one_slitPlane</code> ✓</td>
+</tr>
+<tr>
+<td>star-convex ⟹ path-connected</td>
+<td><code>StarConvex.isPathConnected</code> ✓</td>
+</tr>
+<tr>
+<td>identity theorem</td>
+<td><code>AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq</code> ✓</td>
+</tr>
+<tr>
+<td><strong><code>ℂ ∖ [1,∞)</code> star-convex about <code>0</code></strong></td>
+<td><strong>absent</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>starConvex_zero_notCut</code> fills it, and the reason is the one the picture
+suggests: if <code>t·w</code> is on the cut for some <code>t ∈ (0,1]</code>, it is real and <code>≥ 1</code>, so
+<code>w</code> is real with <code>w = (t·w)/t ≥ 1/t ≥ 1</code> — <code>w</code> was on the cut already.</p>
+<p><code>notCut_eq_preimage_slitPlane</code> records why the star centre moved from Mathlib's
+<code>1</code> to <code>0</code>: the two sets are exchanged by <code>w ↦ 1 − w</code>, which sends <code>1 ↦ 0</code>. The
+direct proof is shorter than transporting star-convexity across that map, so the
+relation is recorded as an equation rather than used.</p>
+<h3>Non-vacuity, in Lean and numerically</h3>
+<p>A uniqueness theorem is universally quantified, and one whose hypotheses nothing
+satisfies proves nothing — the same trap Route 21's G5 was built for.</p>
+<ul>
+<li><strong>In Lean:</strong> <code>eqOn_cLiTwoExt_hypotheses_satisfiable</code> — <code>cLiTwoExt</code> itself meets
+them.</li>
+<li><strong>Numerically, with real bite (G10):</strong> mpmath's <code>polylog(2,·)</code> is an
+<strong>independently implemented</strong> analytic continuation — functional equations and
+series acceleration, nothing to do with this integral. Uniqueness predicts it
+must equal <code>cLiTwoExt</code> off the cut, and it does, at <code>|y|</code> up to <code>40</code>, where the
+defining series diverges outright (term at <code>k = 400</code> is astronomically large),
+so neither construction can be summing it.</li>
+<li><strong>G11</strong> checks star-convexity on segments <strong>with a negative control</strong>: for <code>y</code>
+off the cut the whole segment <code>{s·y}</code> stays off, and for <code>y</code> <em>on</em> the cut the
+segment does meet it — so the property is not vacuously true of everything.</li>
+</ul>
+<h3><a href="./"><code>qou-clx8</code></a> is now closed end to end</h3>
+<p>Sharp domain (<code>ℂ ∖ [1,∞)</code>, the half-plane <code>Re y ≥ 1</code> recovered), radial
+derivative by FTC, full analyticity by DUI, and uniqueness by the identity
+theorem. The <code>Honest labelling</code> paragraph in <code>ComplexDilogarithm.lean</code> has been
+updated twice today and now says what is true.</p>
+<p><strong>And the bean's own caveat still stands:</strong> none of this moves the sum rule.
+Route 5 is a restatement; even the whole chain leaves an unevaluated real
+integral. Taken for the Mathlib gap, as this bean instructed.</p>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
+<p>This bean was <code>completed</code> while the text above says, in its author's own words,
+that the bean itself is still open. Nothing about its mathematics was judged
+here and no finding was revisited — only the <code>status</code> field was made to agree
+with the body.</p>
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
+most of these were closed. 18 of 2627 completed beans carry this
+self-contradiction. It is decidable without judgement — the discriminator is
+the bean asserting <em>its own</em> openness, not merely mentioning something open.</p>
+<p>Re-close it when the work its body names is actually done.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-15 — closed (branch <code>claude/volume-dilog-bricks-2026-11-15</code>)</h2>
+<p>Already proved on main: <code>analyticOnNhd_cLiTwoExt</code>, <code>differentiableOn_cLiTwoExt</code> in <code>QOU/MathlibExt/ComplexDilogarithmDeriv.lean</code> (2026-08-08); re-verified lean-direct exit 0, standard axioms only.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

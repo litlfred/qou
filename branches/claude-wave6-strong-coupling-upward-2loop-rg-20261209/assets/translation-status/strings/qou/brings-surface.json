@@ -1,0 +1,696 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "brings-surface",
+ "hashes": {
+  "ar": "ffe52a31deddc30a",
+  "es": "082c17940db8fa6b",
+  "fr": "9650e1d7412603f5",
+  "ru": "f95274715e3b0be1",
+  "zh": "54c5ed6a60c3096f"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Bring's Surface",
+   "hash": "f089e72abf2ebcbd",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سطح برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La superficie de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La surface de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Поверхность Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "布林曲面",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Why this universe",
+   "hash": "e2414756ae07aa37",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لماذا هذا الكون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Por qué este universo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pourquoi cet univers",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Почему именно эта вселенная",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "为何是这个宇宙",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Physical regimes and limiting context",
+   "hash": "89dac1162fb9de8c",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأنظمة الفيزيائية والسياق الحدّي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Regímenes físicos y contexto límite",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Régimes physiques et contexte limite",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Физические режимы и предельный контекст",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "物理区间与极限背景",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bring's surface algebraic substructure",
+   "hash": "797ebfda6af356ca",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنية الجبرية التحتية لسطح برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Subestructura algebraica de la superficie de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Sous-structure algébrique de la surface de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Алгебраическая подструктура поверхности Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "布林曲面的代数子结构",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bring's surface as a QOU",
+   "hash": "77780a6a58d44001",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سطح برينغ بوصفه QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La superficie de Bring como QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La surface de Bring comme QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Поверхность Бринга как QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "作为 QOU 的布林曲面",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Color tube coordinates",
+   "hash": "f58e1f6633d41e47",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إحداثيات أنبوب اللون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Coordenadas del tubo de color",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Coordonnées des tubes de couleur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Координаты цветовой трубки",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "颜色管坐标",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Color fibration and elliptic curves",
+   "hash": "b291d1a0803d07f1",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تليف اللون والمنحنيات الإهليلجية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fibración de color y curvas elípticas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fibration de couleur et courbes elliptiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Цветовое расслоение и эллиптические кривые",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "色纤维化与椭圆曲线",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bundle structures and smoothness",
+   "hash": "5c023006bdbf31ad",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "بنى الحزم والنعومة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estructuras de fibrado y suavidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Structures de fibré et régularité",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Структуры расслоений и гладкость",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "丛结构与光滑性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Spectral resolvents and gauge structures",
+   "hash": "87f91be56b94268f",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المحلِّلات الطيفية والبنى المعيارية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resolventes espectrales y estructuras de gauge",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Résolvantes spectrales et structures de jauge",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спектральные резольвенты и калибровочные структуры",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "谱预解式与规范结构",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Descartes condition $\\\\chi = -6$",
+   "hash": "3a2ae25ee7393ae1",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شرط ديكارت $\\\\chi = -6$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La condición de Descartes $\\\\chi = -6$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La condition de Descartes $\\\\chi = -6$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условие Декарта $\\\\chi = -6$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "笛卡儿条件 $\\\\chi = -6$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Descartes condition: leptons and chirality",
+   "hash": "c811951e47177de0",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شرط ديكارت: اللبتونات واليدوانية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Condición de Descartes: leptones y quiralidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Condition de Descartes : leptons et chiralité",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условие Декарта: лептоны и киральность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "笛卡儿条件：轻子与手征性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Descartes condition: torus-knot generators and genus completeness",
+   "hash": "631a531fcfc54dd3",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شرط ديكارت: مولِّدات العقد الطوقية واكتمال الجنس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Condición de Descartes: generadores de nudos tóricos y completitud del género",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Condition de Descartes : générateurs en nœuds toriques et complétude du genre",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условие Декарта: образующие торических узлов и полнота по роду",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "笛卡儿条件：环面纽结生成元与亏格完备性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The genus-ideal filtration",
+   "hash": "e2d821644d35fa5f",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ترشيح مثالي الجنس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La filtración por ideales de género",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La filtration par les idéaux de genre",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фильтрация идеалами рода",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "亏格理想滤过",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The unit particle as a cohomological defect",
+   "hash": "0130db0aa600f740",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جسيم الوحدة بوصفه عيبًا كوهومولوجيًا",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La partícula unidad como defecto cohomológico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La particule unité comme défaut cohomologique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Единичная частица как когомологический дефект",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "作为上同调缺陷的单位粒子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Descartes theorem",
+   "hash": "6339511bb322969e",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مبرهنة ديكارت",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El teorema de Descartes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le théorème de Descartes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Теорема Декарта",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "笛卡儿定理",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Orbital Symmetry and Cohomological Embedding",
+   "hash": "c3429862ee6d08a2",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التناظر المداري والتضمين الكوهومولوجي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Simetría orbital e inmersión cohomológica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Symétrie orbitale et plongement cohomologique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Орбитальная симметрия и когомологическое вложение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "轨道对称性与上同调嵌入",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bring fibres, the inter-nucleon channel, and charge conjugation",
+   "hash": "fa531ffb09420e09",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ألياف برينغ، والقناة بين النويات، والمرافقة الشحنية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fibras de Bring, el canal entre nucleones y la conjugación de carga",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fibres de Bring, canal internucléonique et conjugaison de charge",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Слои Бринга, межнуклонный канал и зарядовое сопряжение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "布林纤维、核子间通道与电荷共轭",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

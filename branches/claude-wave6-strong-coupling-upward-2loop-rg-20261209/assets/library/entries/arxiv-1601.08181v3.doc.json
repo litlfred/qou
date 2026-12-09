@@ -1,0 +1,2308 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1601.08181v3",
+  "title": "arxiv-1601.08181v3",
+  "variant": "pdf",
+  "pages": 71,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Part I. Introduction",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-part-i-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Overview and discussion",
+      "number": "1",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-1-overview-and-discussion"
+    },
+    {
+      "level": 2,
+      "title": "Plan of the paper",
+      "number": "2",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-2-plan-of-the-paper"
+    },
+    {
+      "level": 1,
+      "title": "Part II. The elliptic dilogarithm",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-part-ii-the-elliptic-dilogarithm"
+    },
+    {
+      "level": 2,
+      "title": "The sunset Feynman integral",
+      "number": "3",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-3-the-sunset-feynman-integral"
+    },
+    {
+      "level": 3,
+      "title": "The sunset open elliptic curve",
+      "number": "3.1",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-31-the-sunset-open-elliptic-curve"
+    },
+    {
+      "level": 3,
+      "title": "Derivation of the Picard-Fuchs equation",
+      "number": "3.2",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-32-derivation-of-the-picard-fuchs-equation"
+    },
+    {
+      "level": 3,
+      "title": "The elliptic dilogarithm",
+      "number": "3.3",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-33-the-elliptic-dilogarithm"
+    },
+    {
+      "level": 2,
+      "title": "Approach via Motives",
+      "number": "4",
+      "page": 20,
+      "pageLabel": "20",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-4-approach-via-motives"
+    },
+    {
+      "level": 1,
+      "title": "Part III. The local mirror symmetry",
+      "number": null,
+      "page": 25,
+      "pageLabel": "25",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-part-iii-the-local-mirror-symmetry"
+    },
+    {
+      "level": 2,
+      "title": "B-model",
+      "number": "5",
+      "page": 25,
+      "pageLabel": "25",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-5-b-model"
+    },
+    {
+      "level": 3,
+      "title": "Laurent polynomial",
+      "number": "5.1",
+      "page": 25,
+      "pageLabel": "25",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-51-laurent-polynomial"
+    },
+    {
+      "level": 3,
+      "title": "Maximal projective crepant partial desingularization",
+      "number": "5.2",
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-52-maximal-projective-crepant-partial-desingular"
+    },
+    {
+      "level": 3,
+      "title": "Elliptic fibration",
+      "number": "5.3",
+      "page": 28,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-53-elliptic-fibration"
+    },
+    {
+      "level": 3,
+      "title": "Middle homology of XF",
+      "number": "5.4",
+      "page": 29,
+      "pageLabel": "29",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-54-middle-homology-of-xf"
+    },
+    {
+      "level": 3,
+      "title": "Degeneration as z00",
+      "number": "5.5",
+      "page": 32,
+      "pageLabel": "32",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 3,
+      "title": "Middle cohomology of X0",
+      "number": "5.6",
+      "page": 33,
+      "pageLabel": "33",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-56-middle-cohomology-of-x0"
+    },
+    {
+      "level": 3,
+      "title": "Monodromy and asymptotics of periods",
+      "number": "5.7",
+      "page": 35,
+      "pageLabel": "35",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-57-monodromy-and-asymptotics-of-periods"
+    },
+    {
+      "level": 2,
+      "title": "A-model",
+      "number": "6",
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-6-a-model"
+    },
+    {
+      "level": 3,
+      "title": "Elliptic fibration and even cohomology",
+      "number": "6.1",
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-61-elliptic-fibration-and-even-cohomology"
+    },
+    {
+      "level": 3,
+      "title": "The quantum Z-variation of Hodge structure",
+      "number": "6.2",
+      "page": 41,
+      "pageLabel": "41",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-62-the-quantum-z-variation-of-hodge-structure"
+    },
+    {
+      "level": 3,
+      "title": "Monodromy types",
+      "number": "6.3",
+      "page": 45,
+      "pageLabel": "45",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-63-monodromy-types"
+    },
+    {
+      "level": 3,
+      "title": "Mirror map",
+      "number": "6.4",
+      "page": 47,
+      "pageLabel": "47",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-64-mirror-map"
+    },
+    {
+      "level": 3,
+      "title": "The sunset case",
+      "number": "6.5",
+      "page": 50,
+      "pageLabel": "50",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-65-the-sunset-case"
+    },
+    {
+      "level": 2,
+      "title": "The multiparameter sunset integral",
+      "number": "7",
+      "page": 52,
+      "pageLabel": "52",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-7-the-multiparameter-sunset-integral"
+    },
+    {
+      "level": 3,
+      "title": "Degeneration of the Yukawa coupling",
+      "number": "7.1",
+      "page": 52,
+      "pageLabel": "52",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-71-degeneration-of-the-yukawa-coupling"
+    },
+    {
+      "level": 3,
+      "title": "Inhomogeneous equation for the sunset integral",
+      "number": "7.2",
+      "page": 54,
+      "pageLabel": "54",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-72-inhomogeneous-equation-for-the-sunset-integra"
+    },
+    {
+      "level": 3,
+      "title": "On the local Gromov-Witten numbers",
+      "number": "7.3",
+      "page": 58,
+      "pageLabel": "58",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-026-73-on-the-local-gromov-witten-numbers"
+    },
+    {
+      "level": 3,
+      "title": "The local Gromov-Witten numbers in the all equal masses case",
+      "number": "7.4",
+      "page": 60,
+      "pageLabel": "60",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-027-74-the-local-gromov-witten-numbers-in-the-all-eq"
+    },
+    {
+      "level": 1,
+      "title": "Part IV. Appendices",
+      "number": null,
+      "page": 62,
+      "pageLabel": "62",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "A. Theta functions",
+      "number": null,
+      "page": 62,
+      "pageLabel": "62",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-028-a-theta-functions"
+    },
+    {
+      "level": 2,
+      "title": "B. The coefficients of the Picard-Fuchs equation",
+      "number": null,
+      "page": 63,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-029-b-the-coefficients-of-the-picard-fuchs-equation"
+    },
+    {
+      "level": 3,
+      "title": "B.1. The coefficients Cx, Cy and Cz",
+      "number": null,
+      "page": 63,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-030-b1-the-coefficients-cx-cy-and-cz"
+    },
+    {
+      "level": 3,
+      "title": "B.2. The coefficients x, y and z",
+      "number": null,
+      "page": 66,
+      "pageLabel": "66",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "References",
+      "number": null,
+      "page": 68,
+      "pageLabel": "68",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-031-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": "2",
+      "words": 201,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset feynman",
+          "heading": false
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "kerr pierre",
+          "heading": false
+        },
+        {
+          "term": "feynman integral",
+          "heading": false
+        },
+        {
+          "term": "spencer bloch",
+          "heading": false
+        },
+        {
+          "term": "motivic cohomology",
+          "heading": false
+        },
+        {
+          "term": "local mirror",
+          "heading": false
+        }
+      ],
+      "extract": "LOCAL MIRROR SYMMETRY AND THE SUNSET FEYNMAN INTEGRAL by Spencer Bloch, Matt Kerr & Pierre Vanhove Abstract. — We study the sunset Feynman integral deﬁned as the scalar two-point self-energy at two-loop order in a two dimensional space-time. We ﬁrstly compute the Feynman integral, for arbitrary internal masses, in terms of the regulator of a class in the motivic cohomology of a 1-parameter family of open elliptic",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-part-i-introduction",
+      "number": null,
+      "title": "Part I. Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "3",
+      "words": 237,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset integral",
+          "heading": false
+        },
+        {
+          "term": "elliptic ﬁbration",
+          "heading": false
+        },
+        {
+          "term": "elliptic dilogarithm",
+          "heading": false
+        },
+        {
+          "term": "picard-fuchs equation",
+          "heading": false
+        },
+        {
+          "term": "local gromov-witten",
+          "heading": false
+        }
+      ],
+      "extract": "1. Overview and discussion .......................................... 3 2. Plan of the paper ................................................ 7 Part II. The elliptic dilogarithm................................ 8 3. The sunset Feynman integral .................................... 8 3.1. The sunset open elliptic curve .............................. 8 3.2. Derivation of the Picard-Fuchs equation .................... 11",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-1-overview-and-discussion",
+      "number": "1",
+      "title": "Overview and discussion",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 7,
+      "labelStart": "3",
+      "labelEnd": "7",
+      "words": 1615,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset feynman",
+          "heading": false
+        },
+        {
+          "term": "sunset elliptic",
+          "heading": false
+        },
+        {
+          "term": "gromov-witten prepotential",
+          "heading": false
+        },
+        {
+          "term": "local gromov-witten",
+          "heading": false
+        },
+        {
+          "term": "three-loop banana",
+          "heading": false
+        },
+        {
+          "term": "feynman integrals",
+          "heading": false
+        },
+        {
+          "term": "sunset case",
+          "heading": false
+        },
+        {
+          "term": "banana graph",
+          "heading": false
+        }
+      ],
+      "extract": "m1 m2 m3 KK This work concerns the Feynman integral in two dimensional space-time associated to the sunset graph in the above ﬁgure, given by I⊖(s) :=s ˆ x≥0 y≥0 dxdy s(ξ2 1x +ξ2 2y +ξ2 3)(xy +x +y)−xy. (1.1) Here ξi = mi/µ (i = 1, 2, 3) are positive non vanishing real numbers, given by the ratios of the internal masses by the arbitrary infrared scaleµ, ands is the inverse of the norm of the external momentumK2",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-2-plan-of-the-paper",
+      "number": "2",
+      "title": "Plan of the paper",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 360,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset integral",
+          "heading": false
+        },
+        {
+          "term": "picard-fuchs equation",
+          "heading": false
+        },
+        {
+          "term": "mixed hodge",
+          "heading": false
+        },
+        {
+          "term": "hodge structure",
+          "heading": false
+        },
+        {
+          "term": "limiting mixed",
+          "heading": false
+        },
+        {
+          "term": "mirror symmetry",
+          "heading": false
+        },
+        {
+          "term": "plan",
+          "heading": true
+        },
+        {
+          "term": "grant",
+          "heading": false
+        }
+      ],
+      "extract": "The plan of the paper is the following. In part II, we analyse the sunset Feynman integral (1.1). In section 3.1 we describe the geometry of the sunset family of elliptic curve and in section 3.2 derive the Picard-Fuchs equation following Griﬃths’s ap- proach in [Gri] for deriving the Picard-Fuchs equation from the cohomology of smooth projective hyperspace deﬁned by rational form inP2. In section 3.3 we derive the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-part-ii-the-elliptic-dilogarithm",
+      "number": null,
+      "title": "Part II. The elliptic dilogarithm",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-004-3-the-sunset-feynman-integral",
+      "number": "3",
+      "title": "The sunset Feynman integral",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 140,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset",
+          "heading": true
+        },
+        {
+          "term": "integral",
+          "heading": true
+        },
+        {
+          "term": "scaleµ",
+          "heading": false
+        }
+      ],
+      "extract": "The sunset Feynman integral is I⊖(s) =−s ˆ ∆ Ω⊖(s). (3.1) where the domain of integration is ∆ ={(x,y,z )∈ P2|x,y,z ≥ 0}, (3.2) and Ω⊖(s) := xdy∧dz +ydz∧dx +zdx∧dy xyz (1−sφ⊖) . (3.3) where we have set φ⊖ = (ξ2 1x +ξ2 2y +ξ2 3z)(x−1 +y−1 +z−1). (3.4) Where ξi = mi/µ for i = 1, 2, 3 are non-vanishing positive real numbers given by the ratio of the internal masses parametersmi and an infrared scaleµ. In this work we",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-31-the-sunset-open-elliptic-curve",
+      "number": "3.1",
+      "title": "The sunset open elliptic curve",
+      "level": 3,
+      "pageStart": 8,
+      "pageEnd": 11,
+      "labelStart": "8",
+      "labelEnd": "11",
+      "words": 871,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset elliptic",
+          "heading": true
+        },
+        {
+          "term": "elliptic curve",
+          "heading": true
+        },
+        {
+          "term": "thej-invariant",
+          "heading": false
+        },
+        {
+          "term": "fors",
+          "heading": false
+        },
+        {
+          "term": "typei",
+          "heading": false
+        },
+        {
+          "term": "qij",
+          "heading": false
+        },
+        {
+          "term": "singular ﬁbers",
+          "heading": false
+        },
+        {
+          "term": "ξiξj",
+          "heading": false
+        }
+      ],
+      "extract": "polar part ofΩ⊖(s) deﬁnes an open with marked points elliptic curve E⊖ := { xyz−s(ξ2 1x +ξ2 2y +ξ2 3z)(xy +xz +yz) = 0|(x,y,z )∈ P2} . (3.5) The discriminant is ∆ = 16s−6M 2 6 4∏ i=1 (1−sµ2 i ), (3.6) and theJ-invariant is J =−(∏4 i=1(1−sµ2 i ) + 16s3∏3 i=1ξ2 i )3 s6M 2 6 ∏4 i=1(1−sµ2 i ) , (3.7) with µ1 :=−ξ1 +ξ2 +ξ3, µ 2 :=ξ1−ξ2 +ξ3, µ3 :=ξ1 +ξ2−ξ3, µ 4 :=ξ1 +ξ2 +ξ3, (3.8) 9 and M2 :=ξ2 1 +ξ2 2 +ξ2 3, M4 :=ξ2 1ξ2",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-32-derivation-of-the-picard-fuchs-equation",
+      "number": "3.2",
+      "title": "Derivation of the Picard-Fuchs equation",
+      "level": 3,
+      "pageStart": 11,
+      "pageEnd": 15,
+      "labelStart": "11",
+      "labelEnd": "15",
+      "words": 1281,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "picard-fuchs",
+          "heading": true
+        },
+        {
+          "term": "sunset integral",
+          "heading": false
+        },
+        {
+          "term": "picard-fuchs operator",
+          "heading": false
+        },
+        {
+          "term": "xcx",
+          "heading": false
+        },
+        {
+          "term": "zcz",
+          "heading": false
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "xyz",
+          "heading": false
+        }
+      ],
+      "extract": "short and explicit derivation of the diﬀerential equation satisﬁed by the sunset integral L⊖ ( −1 sI⊖(s) ) =S⊖(s) (3.29) where L⊖ is the Picard-Fuchs operator (withδs :=sd/ds) L⊖ =δ2 s +q1(s)δs +q0(s) (3.30) and S⊖(s) is the inhomogeneous term composed by the sum of the Yukawa coupling Y⊖(s) and logarithmic contributions in the masses S⊖(s) =Y⊖(s) + 3∑ i=1 ci(s) log(ξ2 i ). (3.31) The logarithms terms arises from",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-33-the-elliptic-dilogarithm",
+      "number": "3.3",
+      "title": "The elliptic dilogarithm",
+      "level": 3,
+      "pageStart": 15,
+      "pageEnd": 20,
+      "labelStart": "15",
+      "labelEnd": "20",
+      "words": 1203,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "elliptic dilogarithm",
+          "heading": true
+        },
+        {
+          "term": "sunset integral",
+          "heading": false
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "modulo periods",
+          "heading": false
+        },
+        {
+          "term": "spencer bloch",
+          "heading": false
+        },
+        {
+          "term": "abw",
+          "heading": false
+        },
+        {
+          "term": "mod periods",
+          "heading": false
+        }
+      ],
+      "extract": "expression of the sunset integralI⊖(s) in (3.1) in term of the elliptic dilogarithms. A derivation via motives will given in section 4. 16 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE We start by considering the ratio of the coordinates on the sunset cubic curve as functions on C×/qZ X Z (x) = θ1(x/x(Q1))θ1(x/x(P3)) θ1(x/x(P1))θ1(x/x(Q3)) Y Z (x) = θ1(x/x(Q2))θ1(x/x(P3)) θ1(x/x(P2))θ1(x/x(Q3)). (3.58) where x(P ) is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-4-approach-via-motives",
+      "number": "4",
+      "title": "Approach via Motives",
+      "level": 2,
+      "pageStart": 20,
+      "pageEnd": 25,
+      "labelStart": "20",
+      "labelEnd": "25",
+      "words": 1640,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset feynman",
+          "heading": false
+        },
+        {
+          "term": "h2n",
+          "heading": false
+        },
+        {
+          "term": "gysin sequence",
+          "heading": false
+        },
+        {
+          "term": "hodge structures",
+          "heading": false
+        },
+        {
+          "term": "feynman integral",
+          "heading": false
+        },
+        {
+          "term": "top row",
+          "heading": false
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "class inh",
+          "heading": false
+        }
+      ],
+      "extract": "The purpose of this section is to prove formula (3.79) for the sunset Feynman integral in two dimensions with arbitrary masses. This is a beautiful illustration how the theory of motives can yield information about Feynman integrals. With an eye toward future applications, we will permit ourselves to say a bit more than what is strictly necessary for the sunset case. We ﬁx masses and external momenta and just writeE",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-part-iii-the-local-mirror-symmetry",
+      "number": null,
+      "title": "Part III. The local mirror symmetry",
+      "level": 1,
+      "pageStart": 25,
+      "pageEnd": 25,
+      "labelStart": "25",
+      "labelEnd": "25",
+      "words": 49,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "foldsxz",
+          "heading": false
+        },
+        {
+          "term": "mirror",
+          "heading": true
+        },
+        {
+          "term": "hori-vafa",
+          "heading": false
+        }
+      ],
+      "extract": "In this part we revisit the approach of [CKYZ] to local mirror symmetry, by semi- stably degenerating a family of elliptically-ﬁbered Calabi-Yau 3-foldsXz0,z (deﬁned by (5.1)) to a singular compactiﬁcation of the local Hori-Vafa 3-fold Yz :={1−s(ξ2 1x +ξ2 2y +ξ2 3)(1 +x−1 +y−1) +uv = 0}⊂ (C∗)2× C2",
+      "extractCut": false
+    },
+    {
+      "id": "sec-010-5-b-model",
+      "number": "5",
+      "title": "B-model",
+      "level": 2,
+      "pageStart": 25,
+      "pageEnd": 25,
+      "labelStart": "25",
+      "labelEnd": "25",
+      "words": 90,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hodge structure",
+          "heading": false
+        },
+        {
+          "term": "limiting mixed",
+          "heading": false
+        },
+        {
+          "term": "foldx",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we describe the degeneration from a compact Calabi-Yau 3-foldX to the local Hori-Vafa modelY (which is a noncompact Calabi-Yau 3-fold) [HV]. The main point is that the third homology ofY matches the invariant part of the limiting mixed Hodge structure ofH3(X) (Theorem 5.3). Comparing with the limiting mixed Hodge structure of the A-model in the next section will allow us to deduce a strong form of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-51-laurent-polynomial",
+      "number": "5.1",
+      "title": "Laurent polynomial",
+      "level": 3,
+      "pageStart": 25,
+      "pageEnd": 26,
+      "labelStart": "25",
+      "labelEnd": "26",
+      "words": 341,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "newton polytope",
+          "heading": false
+        },
+        {
+          "term": "fan",
+          "heading": false
+        },
+        {
+          "term": "desingularization",
+          "heading": false
+        },
+        {
+          "term": "toric",
+          "heading": false
+        },
+        {
+          "term": "compactiﬁcation",
+          "heading": false
+        },
+        {
+          "term": "laurent",
+          "heading": true
+        }
+      ],
+      "extract": "polytope ∆◦, and writer =|∂∆∩ Z2|,r◦ =|∂∆◦∩ Z2|, andν (≤r,r◦) for the common number of edges and vertices of both∆ and ∆◦. The toric surface associated to∆ is constructed from the fan on (the vertices of)∆◦, and has canonical desingularization P∆ ↠ ˇP∆ arising from the fan on all integer points of∂∆◦. Writing ∂∆∩ Z2 = {m(j)}r j=1, the general Laurent polynomial with Newton polytope∆ is fa(x,y ) :=a0 + r∑ j=1 ajxm(j)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-52-maximal-projective-crepant-partial-desingular",
+      "number": "5.2",
+      "title": "Maximal projective crepant partial desingularization",
+      "level": 3,
+      "pageStart": 26,
+      "pageEnd": 28,
+      "labelStart": "26",
+      "labelEnd": "28",
+      "words": 425,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tetrahedra hull",
+          "heading": false
+        },
+        {
+          "term": "form hull",
+          "heading": false
+        },
+        {
+          "term": "elementary tetrahedra",
+          "heading": false
+        },
+        {
+          "term": "facets",
+          "heading": false
+        },
+        {
+          "term": "step",
+          "heading": false
+        },
+        {
+          "term": "triangulation",
+          "heading": false
+        },
+        {
+          "term": "draw",
+          "heading": false
+        }
+      ],
+      "extract": "and for an arbitrary choice of triangulation tr(∂ ˆ∆◦) may have isolated terminal sin- gularities. We shall now describe (and ﬁx) a triangulation which results in a smooth P ˆ∆. The integral points onˆ∆◦ are (0, 0, 1, 0), (0, 0, 0, 1), (6∆◦)Z× (−2,−3), (4∆◦)Z× (−1,−2), (3∆◦)Z× (−1,−1), (2∆◦)Z× (0,−1), ∆◦ Z× (0, 0). It hasν facets of the form hull{6e◦ i× (−2,−3), (0, 0, 1, 0), (0, 0, 0, 1)} =: f◦ a,i where{e◦ i}ν i=1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-53-elliptic-fibration",
+      "number": "5.3",
+      "title": "Elliptic fibration",
+      "level": 3,
+      "pageStart": 28,
+      "pageEnd": 29,
+      "labelStart": "28",
+      "labelEnd": "29",
+      "words": 627,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ﬁbers ofρ",
+          "heading": false
+        },
+        {
+          "term": "typei",
+          "heading": false
+        },
+        {
+          "term": "components ofd",
+          "heading": false
+        },
+        {
+          "term": "weierstrass elliptic",
+          "heading": false
+        },
+        {
+          "term": "elliptic curve",
+          "heading": false
+        },
+        {
+          "term": "b2c",
+          "heading": false
+        },
+        {
+          "term": "local system",
+          "heading": false
+        },
+        {
+          "term": "sing",
+          "heading": false
+        }
+      ],
+      "extract": "Z (resp. on the triangulation tr(∂ ˆ∆◦)). By Step 1 in §5.2, we have a map of fansΣ ˆ∆→ Σ∆ hence a diagram ˇP ˆ∆ P ˆ∆ oooo P \u000f\u000f\u000f\u000f (x,y,u,v )_ (generically) \u000f\u000f P∆ (x,y ) with P a morphism. The components ofD ˆ∆ := P ˆ∆\\G4 m not lying over a component of D∆ = P∆\\G2 m, are the ones dual toZ-points of ˆ∆◦ with ﬁrst two coordinates0 (except the origin). These are(0, 0)× (1, 0), (0, 1), (−2,−3), (−1,−2), (−1,−1), (0,−1),",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-54-middle-homology-of-xf",
+      "number": "5.4",
+      "title": "Middle homology of XF",
+      "level": 3,
+      "pageStart": 29,
+      "pageEnd": 33,
+      "labelStart": "29",
+      "labelEnd": "33",
+      "words": 1209,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "crossing divisors",
+          "heading": false
+        },
+        {
+          "term": "tube",
+          "heading": false
+        },
+        {
+          "term": "thath",
+          "heading": false
+        },
+        {
+          "term": "hde",
+          "heading": false
+        },
+        {
+          "term": "leray spectral",
+          "heading": false
+        },
+        {
+          "term": "normal crossing",
+          "heading": false
+        }
+      ],
+      "extract": "thatai>0 andz0 are suﬃciently small. Write𝓁(θ) resp. 𝓁∗(θ) for the number of integral points in a polytopeθ resp. its interior. We have h3,0(XF ) =𝓁∗( ˆ∆) = 1 since ˆ∆ is reﬂexive, with the (unique up to scale) holomorphic 3-form given by ΩF = 1 (2πi)3ResXF (dx/x∧dy/y∧du/u∧dv/v F ) ∈ Ω3(XF ). 30 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE We have also the Batyrev formula [Bat] h2,1(XF ) =𝓁( ˆ∆)− ∑ σ facet of ˆ∆",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-56-middle-cohomology-of-x0",
+      "number": "5.6",
+      "title": "Middle cohomology of X0",
+      "level": 3,
+      "pageStart": 33,
+      "pageEnd": 35,
+      "labelStart": "33",
+      "labelEnd": "35",
+      "words": 628,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mixed hodge",
+          "heading": false
+        },
+        {
+          "term": "hodge structure",
+          "heading": false
+        },
+        {
+          "term": "inv",
+          "heading": false
+        },
+        {
+          "term": "wij",
+          "heading": false
+        },
+        {
+          "term": "ker",
+          "heading": false
+        },
+        {
+          "term": "lim",
+          "heading": false
+        },
+        {
+          "term": "top",
+          "heading": false
+        },
+        {
+          "term": "composite",
+          "heading": false
+        }
+      ],
+      "extract": "sequence of mixed Hodge structure H5(X′ 0)(−4)→H3(X′ 0)→H3 lim(Xt) N →H3 lim(Xt)(−1) sinceX′ → ∆ is a semistable degeneration. Using the combinatorics of tr( ˆ∆◦) one shows that⊕H4(W′ i)↠⊕H4(W′ ij), and clearly⊕H5(W′ i) = H5(Y ′ ) = H1(Y ′ )(−3) which we shall show is zero (see below). SoH5(X′ 0), hence H5(X′ 0), is zero; writing H3 inv(Xt) for the mixed Hodge structureker(T−I) = ker(N)⊂H3 lim(Xt), we have H3(X′",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-57-monodromy-and-asymptotics-of-periods",
+      "number": "5.7",
+      "title": "Monodromy and asymptotics of periods",
+      "level": 3,
+      "pageStart": 35,
+      "pageEnd": 39,
+      "labelStart": "35",
+      "labelEnd": "39",
+      "words": 1207,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "periods",
+          "heading": true
+        },
+        {
+          "term": "limiting periods",
+          "heading": false
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "spencer bloch",
+          "heading": false
+        },
+        {
+          "term": "z𝓁",
+          "heading": false
+        },
+        {
+          "term": "singular fold",
+          "heading": false
+        },
+        {
+          "term": "forκ",
+          "heading": false
+        }
+      ],
+      "extract": "nature of the limiting periods (i.e., by Theorem 5.3, periods onYa). Set ηa := 1 (2πi)3ResYa (dx/x∧dy/y∧du∧dv fa(x,y ) +uv ) = 1 (2πi)3 dx x ∧ dy y ∧ du u ⏐⏐⏐⏐ Ya ∈ Ω3 (Ya). Write R{x,y} := log(x)dy y − 2πi log(y)δTx (5.13) (8)either by the computation of the basis in §5.4, or by the Remark below 36 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE for the 1-current on G2 m, where log(x) is the (discontinuous) branch with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-6-a-model",
+      "number": "6",
+      "title": "A-model",
+      "level": 2,
+      "pageStart": 39,
+      "pageEnd": 39,
+      "labelStart": "39",
+      "labelEnd": "39",
+      "words": 117,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hodge structure",
+          "heading": false
+        },
+        {
+          "term": "a-model",
+          "heading": true
+        },
+        {
+          "term": "structureh",
+          "heading": false
+        }
+      ],
+      "extract": "It will be useful in the sequel to denote byVB the Z-variation of Hodge structure H3(XF ) considered over a product of punctured disks with parametersz0,...,z r−2. 6. A-model We now turn to the (integral) variation of Hodge structure arising from the quantum product onHeven(X◦), where X◦⊂ P ˆ∆◦ is the Batyrev mirror ofX. Its equivalence to the B-model variation of Hodge structureH3(X) allows us to compute all",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-61-elliptic-fibration-and-even-cohomology",
+      "number": "6.1",
+      "title": "Elliptic fibration and even cohomology",
+      "level": 3,
+      "pageStart": 39,
+      "pageEnd": 41,
+      "labelStart": "39",
+      "labelEnd": "41",
+      "words": 717,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "intersections withx",
+          "heading": false
+        },
+        {
+          "term": "components ofd",
+          "heading": false
+        },
+        {
+          "term": "diαi",
+          "heading": false
+        },
+        {
+          "term": "elliptic",
+          "heading": true
+        },
+        {
+          "term": "anticanonical",
+          "heading": false
+        },
+        {
+          "term": "hull",
+          "heading": false
+        },
+        {
+          "term": "planes",
+          "heading": false
+        },
+        {
+          "term": "nondegenerate",
+          "heading": false
+        }
+      ],
+      "extract": "lating ∂ ˆ∆ produces a resolution of singularitiesP ˆ∆◦↠ ˇP ˆ∆◦. The desired triangulation is achieved by: –inserting the 1 2-planes Hw (w∈ (∂∆)Z) as in Step 1 of §5.2, which subdivides the 2-face ∆× (−1,−1) and each of the facets f1 = hull{∆× (−1,−1), (0, 0,−1, 1)}, f2 = hull{∆× (−1,−1), (0, 0, 2,−1)} intor pieces; and –further subdividing the facet-pieces by inserting 2-planes through the edges of ∆× (−1,−1) and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-62-the-quantum-z-variation-of-hodge-structure",
+      "number": "6.2",
+      "title": "The quantum Z-variation of Hodge structure",
+      "level": 3,
+      "pageStart": 41,
+      "pageEnd": 45,
+      "labelStart": "41",
+      "labelEnd": "45",
+      "words": 874,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hodge structure",
+          "heading": true
+        },
+        {
+          "term": "knum",
+          "heading": false
+        },
+        {
+          "term": "𝓁j",
+          "heading": false
+        },
+        {
+          "term": "ˆξp",
+          "heading": false
+        },
+        {
+          "term": "ˆξcj",
+          "heading": false
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "mukai pairing",
+          "heading": false
+        }
+      ],
+      "extract": "and [Ir, §5], we now introduce a weight 3 variation of Hodge structure on VO = V ⊗O ((∆∗)r−1), where the ∆∗ are punctured disks with coordinates qj = e2πiτj, j = 0,...,r − 2. (Writeκ : Hr−1→ (∆∗)r−1 for the obvious map sendingτ↦→q.) The Hodge ﬁltration is straightforward, given by FpVO :=⊕a≥pH3−a,3−a(X◦)O, 42 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE so that 1X◦ = [X ◦](⊗1) generates F 3. The polarization is just",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-63-monodromy-types",
+      "number": "6.3",
+      "title": "Monodromy types",
+      "level": 3,
+      "pageStart": 45,
+      "pageEnd": 47,
+      "labelStart": "45",
+      "labelEnd": "47",
+      "words": 551,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oji",
+          "heading": false
+        },
+        {
+          "term": "oci",
+          "heading": false
+        },
+        {
+          "term": "type iib",
+          "heading": false
+        },
+        {
+          "term": "type iia",
+          "heading": false
+        },
+        {
+          "term": "ojj",
+          "heading": false
+        },
+        {
+          "term": "kock",
+          "heading": false
+        },
+        {
+          "term": "ock",
+          "heading": false
+        },
+        {
+          "term": "jijjjk",
+          "heading": false
+        }
+      ],
+      "extract": "Knum 0 (X◦)Q, by applyingO(−Jj)⊗ to the basis OX◦;OJ0,..., OJr−2;OC0,..., OCr−2;Op. Writingi resp. k for the rows resp. columns of the various blocks, this gives Tj =   1 0 0 0 −δj i δk i 0 0 0 −JiJjJk δk i 0 0 0 −δk j 1  , where we note thatJiJjJk is ˜αk i = ( r◦ αk 0 αi 0 αk i ) resp. ( αj 0 αj k αj i 0 ) if j = 0 resp. 1,...,r − 2. So Nj = (Tj−I)− 1 2(Tj−I)2 + 1 3(Tj−I)3 =   0 0 0 0 −δj i 0 0 0 − 1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-64-mirror-map",
+      "number": "6.4",
+      "title": "Mirror map",
+      "level": 3,
+      "pageStart": 47,
+      "pageEnd": 50,
+      "labelStart": "47",
+      "labelEnd": "50",
+      "words": 998,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mirror map",
+          "heading": true
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "gromov-witten invariants",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "local gromov-witten",
+          "heading": false
+        },
+        {
+          "term": "ˆξd",
+          "heading": false
+        },
+        {
+          "term": "spencer bloch",
+          "heading": false
+        },
+        {
+          "term": "b-model",
+          "heading": false
+        }
+      ],
+      "extract": "i=0 bixv(i) a general □-regular Laurent polynomial (with v(0) = 0), and assume none of the{v(i)}m+n i=0 = □∩ Zn lie on the relative interior of afacet of□. If V denotes the Q-vector space formally generated by the{v(i)}m+n i=1 , let R := ker{V→ Qn} be the relations subspace, with Q-basis{r(j) =∑m+n i=1 r(j) i v(i)}m j=1, and set (forj = 1,...,m ) wj :=b − ∑ ir(j) i 0 ∏ i b r(j) i i = ∏ i ( bi b0 )r(j) i . WriteX ⊂P□",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-65-the-sunset-case",
+      "number": "6.5",
+      "title": "The sunset case",
+      "level": 3,
+      "pageStart": 50,
+      "pageEnd": 52,
+      "labelStart": "50",
+      "labelEnd": "52",
+      "words": 518,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ock",
+          "heading": false
+        },
+        {
+          "term": "sunset",
+          "heading": true
+        },
+        {
+          "term": "q𝓁",
+          "heading": false
+        },
+        {
+          "term": "ˆξd",
+          "heading": false
+        },
+        {
+          "term": "feynman locus",
+          "heading": false
+        },
+        {
+          "term": "𝓁i",
+          "heading": false
+        },
+        {
+          "term": "local gromov-witten",
+          "heading": false
+        },
+        {
+          "term": "iib",
+          "heading": false
+        }
+      ],
+      "extract": "curves on the Fano surface P a a a 23 6 4 a a0 a1 C C C C C C 1 2 3 4 6 5 ∆ o∆ = D0 a5 coefficients of Laurent polynomial (15)These are rational and possibly negative numbers, so only “count” anything in the sense of excess intersection number. 51 we haver =r◦ =ν = 6, di = 1, and 𝓁i j =    −1, i =j 1, i ≡ (6) j± 1 0, otherwise. From this we deduce that J1 =−D1 +D3 +D4 (=D6), J 2 =D3 +D4, J3 =D1 +D2, J 4 =D1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-7-the-multiparameter-sunset-integral",
+      "number": "7",
+      "title": "The multiparameter sunset integral",
+      "level": 2,
+      "pageStart": 52,
+      "pageEnd": 52,
+      "labelStart": "52",
+      "labelEnd": "52",
+      "words": 82,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sunset integral",
+          "heading": true
+        },
+        {
+          "term": "picard-fuchs equation",
+          "heading": false
+        },
+        {
+          "term": "arithm",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we use regulators (see §5.7) to derive the inhomogeneous Picard-Fuchs equation (Prop. 7.2) for the sunset integral, and also to relate it to the elliptic dilog- arithm (Remark 7.5). This analysis complements the derivation of the Picard-Fuchs equation given in section 3.2 and the evaluation of the sunset integral in section 3.3. Using Corollary 6.3, we are able to derive an expression for the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-71-degeneration-of-the-yukawa-coupling",
+      "number": "7.1",
+      "title": "Degeneration of the Yukawa coupling",
+      "level": 3,
+      "pageStart": 52,
+      "pageEnd": 54,
+      "labelStart": "52",
+      "labelEnd": "54",
+      "words": 609,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "yukawa coupling",
+          "heading": true
+        },
+        {
+          "term": "loc",
+          "heading": false
+        },
+        {
+          "term": "tempered",
+          "heading": false
+        },
+        {
+          "term": "ﬁbers",
+          "heading": false
+        },
+        {
+          "term": "limit",
+          "heading": false
+        },
+        {
+          "term": "zero",
+          "heading": false
+        },
+        {
+          "term": "along",
+          "heading": false
+        },
+        {
+          "term": "below",
+          "heading": false
+        }
+      ],
+      "extract": "for the B-modelQ-local system given by applyingΘ◦γ to (6.21). According to§§6.2,6.4 (esp. (6.13)) we ﬁnd t[Ω]B = ( 1,τ 0,...,τ r−2, Φ′ 0 (2πi)3 +O(τ),..., Φ′ r−2 (2πi)3 +O(τ), (7.1) 1 (2πi)3 { 2Φ− r−2∑ 𝓁=0 τ𝓁Φ′ 𝓁 } +O(τ) ) 53 There are two ways to deﬁne Yukawa coupling: while (withδz :=z∂z) ˜Yijk := ˆ X ˜Ω∧∇ 3 δziδzjδzk ˜Ω, (7.2) makes sense “globally” (inz0,,...,z k), we consider instead (referring to (6.28)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-72-inhomogeneous-equation-for-the-sunset-integra",
+      "number": "7.2",
+      "title": "Inhomogeneous equation for the sunset integral",
+      "level": 3,
+      "pageStart": 54,
+      "pageEnd": 58,
+      "labelStart": "54",
+      "labelEnd": "58",
+      "words": 1053,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "δtx",
+          "heading": false
+        },
+        {
+          "term": "classes inh",
+          "heading": false
+        },
+        {
+          "term": "spencer bloch",
+          "heading": false
+        },
+        {
+          "term": "πir",
+          "heading": false
+        },
+        {
+          "term": "abouts",
+          "heading": false
+        },
+        {
+          "term": "sunset",
+          "heading": true
+        }
+      ],
+      "extract": "ysis of the 1-parameter familyE⊖ ε → P1, we write as usual{{ϕ(i) 0}6 i=1,ϕ 1}⊂K E (cf. 55 §5.4), and recall that on the Feynman locus,{{ϕ(i) 0}3 i=1,ϕ 1} furnish a basis for¯KE (cf. §5.6). For the holomorphic period (abouts = 0), the usual residue computation yields π0 = ˆ ϕ0 ω = ˆ ϕ(i) 0 ω (i = 1, 2, 3) (7.8) = ∑ m≥0 sm  ∑ |b|=m ξb (m b )2   =: ∑ m≥0 smβm, where (m b ) = m! b1!b2!b3! and the coeﬃcientsβm are",
+      "extractCut": true
+    },
+    {
+      "id": "sec-026-73-on-the-local-gromov-witten-numbers",
+      "number": "7.3",
+      "title": "On the local Gromov-Witten numbers",
+      "level": 3,
+      "pageStart": 58,
+      "pageEnd": 60,
+      "labelStart": "58",
+      "labelEnd": "60",
+      "words": 466,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "n𝓁",
+          "heading": false
+        },
+        {
+          "term": "ˆq𝓁",
+          "heading": false
+        },
+        {
+          "term": "gromov-witten",
+          "heading": true
+        },
+        {
+          "term": "feynman integral",
+          "heading": false
+        },
+        {
+          "term": "πiπ",
+          "heading": false
+        },
+        {
+          "term": "symmetries",
+          "heading": false
+        }
+      ],
+      "extract": "N𝓁1,𝓁2,𝓁3 (cf. (6.32)), note ﬁrst that symmetries ofP∆ immediately imply that for any σ∈S3, N𝓁 =Nσ(𝓁). We also know that N100 +N010 +N001 = 6, as this is the number of “anticanonical-degree-one” rational curves onP∆ (the six toric boundary components). The symmetries also force the prepotentialΦloc = (2πi)R1 to be symmetric in the τi = (2πi)R(i) 0 (i = 1, 2, 3). Indeed, this is already recorded in (6.33), which",
+      "extractCut": true
+    },
+    {
+      "id": "sec-027-74-the-local-gromov-witten-numbers-in-the-all-eq",
+      "number": "7.4",
+      "title": "The local Gromov-Witten numbers in the all equal masses case",
+      "level": 3,
+      "pageStart": 60,
+      "pageEnd": 62,
+      "labelStart": "60",
+      "labelEnd": "62",
+      "words": 555,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "local gromov-witten",
+          "heading": true
+        },
+        {
+          "term": "equal masses",
+          "heading": true
+        },
+        {
+          "term": "masses case",
+          "heading": true
+        },
+        {
+          "term": "mod period",
+          "heading": false
+        },
+        {
+          "term": "sunset integral",
+          "heading": false
+        },
+        {
+          "term": "holomorphic period",
+          "heading": false
+        },
+        {
+          "term": "s𝓁",
+          "heading": false
+        },
+        {
+          "term": "n𝓁",
+          "heading": false
+        }
+      ],
+      "extract": "all equal masses case. —In this subsection we compute the local Gromov-Witten invariants for the all equal masses case. The family of elliptic curvesE⊖ :={xyz− s(x +y +z)(xy +xz +yz) = 0|(x,y,z )∈ P2} deﬁnes a pencil of elliptic curves inP2 corresponding to a modular family of elliptic curvesf :E⊖→X1(6) ={τ∈ C|ℑm(τ)> 0}/Γ1(6) (see [BV]). 7.4.1. The local Gromov-Witten numbers. —In this case Proposition 7.6 applied",
+      "extractCut": true
+    },
+    {
+      "id": "sec-028-a-theta-functions",
+      "number": null,
+      "title": "A. Theta functions",
+      "level": 2,
+      "pageStart": 62,
+      "pageEnd": 63,
+      "labelStart": "62",
+      "labelEnd": "63",
+      "words": 209,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "theta functions",
+          "heading": true
+        },
+        {
+          "term": "qnx",
+          "heading": false
+        },
+        {
+          "term": "jacobi",
+          "heading": false
+        }
+      ],
+      "extract": "In this appendix we recall standard results on Jacobi theta functions that are used in the text. We use the notationq =e2πiτ with τ the period ratio chosen to lie in the upper-half-plane, andx∈ C×/qZ θ1(x) := q 1 8 i ( x 1 2−x− 1 2 ) ∞∏ n=1 (1−qn)(1−qnx)(1−qn/x), (A.1) and θ2(x) :=q 1 8 ( x 1 2 +x− 1 2 ) ∞∏ n=1 (1−qn)(1 +qnx)(1 +qn/x), (A.2) 63 and θ3(x) := ∞∏ n=1 (1−qn)(1 +qn−1/2x)(1 +qn−1/2/x), (A.3) and ﬁnally",
+      "extractCut": true
+    },
+    {
+      "id": "sec-029-b-the-coefficients-of-the-picard-fuchs-equation",
+      "number": null,
+      "title": "B. The coefficients of the Picard-Fuchs equation",
+      "level": 2,
+      "pageStart": 63,
+      "pageEnd": 63,
+      "labelStart": "63",
+      "labelEnd": "63",
+      "words": 23,
+      "summary": null,
+      "keywords": [],
+      "extract": "In this appendix we give the explicit expressions for the coeﬃcients of the homoge- neous polynomials used when deriving the sunset Picard-Fuchs equation.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-030-b1-the-coefficients-cx-cy-and-cz",
+      "number": null,
+      "title": "B.1. The coefficients Cx, Cy and Cz",
+      "level": 3,
+      "pageStart": 63,
+      "pageEnd": 68,
+      "labelStart": "63",
+      "labelEnd": "68",
+      "words": 1398,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "pierre anhove",
+          "heading": false
+        },
+        {
+          "term": "spencer bloch",
+          "heading": false
+        },
+        {
+          "term": "mogeneous polynomials",
+          "heading": false
+        }
+      ],
+      "extract": "mogeneous polynomials of degree 4 in(x,y,z ) of the form Cx =xy2zC 1,2,1 x +x2z2C2,0,2 x +x2yzC 2,1,1 x +x3zC 3,0,1 x , Cy =xyz2C1,1,2 y +xy2zC 1,2,1 y +x2z2C2,0,2 y +x2yzC 2,1,1 y , (B.1) Cz =xz3C1,0,3 z +xyz2C1,1,2 z +xy2zC 1,2,1 z +x2z2C2,0,2 z +x2yzC 2,1,1 z . 64 SPENCER BLOCH, MATT KERR & PIERRE V ANHOVE Their detailed expressions are given by forCx 6 4∏ i=1 (sµ2 i− 1)Cx =sxz ( m2 1x(9x + 20y) + 3m2 2y(6x +y) +",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-references",
+      "number": null,
+      "title": "References",
+      "level": 2,
+      "pageStart": 68,
+      "pageEnd": 71,
+      "labelStart": "68",
+      "labelEnd": "71",
+      "words": 1073,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "weinzierl",
+          "heading": false
+        },
+        {
+          "term": "matt kerr",
+          "heading": false
+        },
+        {
+          "term": "feynman amplitudes",
+          "heading": false
+        },
+        {
+          "term": "feynman graph",
+          "heading": false
+        },
+        {
+          "term": "hep-ph",
+          "heading": false
+        },
+        {
+          "term": "feynman integrals",
+          "heading": false
+        },
+        {
+          "term": "spencer bloch",
+          "heading": false
+        },
+        {
+          "term": "mirror symmetry",
+          "heading": false
+        }
+      ],
+      "extract": "[ABW1] L. Adams, C. Bogner and S. Weinzierl, The two-loop sunrise graph with arbitrary masses, J. Math. Phys.54 (2013) 052303. [arXiv:1302.7004 [hep-ph]]. [ABW2] L. Adams, C. Bogner, and S. Weinzierl, The two-loop sunrise graph in two space- time dimensions with arbitrary masses in terms of elliptic dilogarithms,J. Math. Phys. 55 (2014) 10, 102301. [arXiv:1405.5640 [hep-ph]]. [ABW3] L. Adams, C. Bogner, and S.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 1,
+        "items": [
+          "Mirror map"
+        ]
+      },
+      "found_not_listed": {
+        "count": 0,
+        "items": []
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "matt kerr",
+      "heading": false
+    },
+    {
+      "term": "pierre anhove",
+      "heading": false
+    },
+    {
+      "term": "sunset elliptic",
+      "heading": true
+    },
+    {
+      "term": "sunset feynman",
+      "heading": true
+    },
+    {
+      "term": "spencer bloch",
+      "heading": false
+    },
+    {
+      "term": "sunset integral",
+      "heading": true
+    },
+    {
+      "term": "masses sunset",
+      "heading": false
+    },
+    {
+      "term": "sunset case",
+      "heading": true
+    },
+    {
+      "term": "sunset graph",
+      "heading": false
+    },
+    {
+      "term": "elliptic curve",
+      "heading": true
+    },
+    {
+      "term": "local gromov-witten",
+      "heading": true
+    },
+    {
+      "term": "mixed hodge",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "31",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 33,
+      "label": "33",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 34,
+      "label": "34",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 35,
+      "label": "35",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 36,
+      "label": "36",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 37,
+      "label": "37",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 38,
+      "label": "38",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 39,
+      "label": "39",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 40,
+      "label": "40",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 41,
+      "label": "41",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 42,
+      "label": "42",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 43,
+      "label": "43",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 44,
+      "label": "44",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 45,
+      "label": "45",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 46,
+      "label": "46",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 47,
+      "label": "47",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 48,
+      "label": "48",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 49,
+      "label": "49",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 50,
+      "label": "50",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 51,
+      "label": "51",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 52,
+      "label": "52",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 53,
+      "label": "53",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 54,
+      "label": "54",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 55,
+      "label": "55",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 56,
+      "label": "56",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 57,
+      "label": "57",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 58,
+      "label": "58",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 59,
+      "label": "59",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 60,
+      "label": "60",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 61,
+      "label": "61",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 62,
+      "label": "62",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 63,
+      "label": "63",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 64,
+      "label": "64",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 65,
+      "label": "65",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 66,
+      "label": "66",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 67,
+      "label": "67",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 68,
+      "label": "68",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 69,
+      "label": "69",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 70,
+      "label": "70",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 71,
+      "label": "71",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "Results of linear dependence of vector v deﬁned in (3.80) using the PARI/GP command lindep(v). The last column gives the absolute value for the numerical evaluation linear relations",
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 35,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 33,
+      "note": "3 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "1 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p68); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 33 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1601.08181v3"
+  }
+}

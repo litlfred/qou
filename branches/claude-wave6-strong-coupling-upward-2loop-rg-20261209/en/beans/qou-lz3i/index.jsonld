@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lz3i",
+  "dcterms:title": "Gist §6.2 & §7: Formalize Kenyon critical rhombic conductance D*D factorization on (111) FCC belts and cite Joyce elliptic G_FCC(0) / Brio–Wu",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-08T14:04:44Z",
+  "dcterms:modified": "2026-12-08T14:04:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-o9iw/",
+    "dcterms:identifier": "qou-o9iw",
+    "dcterms:title": "Session: Gist 35e9fe5c41880fc549b66e553a6bc00b triage & relational quantum pressure gradient"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lz3i--gist-62-7-formalize-kenyon-critical-rhombic-conduc.md"
+  },
+  "dcterms:description": "From Gist `35e9fe5c41880fc549b66e553a6bc00b` §6.2 & §7. (1) Formalize Kenyon (Invent. Math. 150, 409–439, 2002, DOI `10.1007/s002220200208`) critical rhombic conductance `Delta = D^* D` factorization on 2D isoradial / `(111)` FCC slices (strictly 2D planar/annular, never misapplied to 3D bulk). (2) Verify and add `kenyon2002`, `joyce1998` (`10.1088/0305-4470/31/22/011`), and `brio-wu1988` (`10.1016/0021-9991(88)90120-9`) to `folio/references/`."
+}

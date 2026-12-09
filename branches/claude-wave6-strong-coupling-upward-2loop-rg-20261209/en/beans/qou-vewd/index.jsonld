@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vewd",
+  "dcterms:title": "ACCURACY Conditional -> Derived (v_weak): discharge ElectroweakDressingFactor via OqSU2 Haar KMS variance & audit BringZeroModeScaleIdentification",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T15:38:39Z",
+  "dcterms:modified": "2026-11-28T21:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vewd--accuracy-conditional-to-derived-v-weak-oqsu2-haar.md"
+  },
+  "dcterms:description": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `v_weak`. Discharge `ElectroweakDressingFactor` via `OqSU2` Haar KMS variance (`#10022`) and audit `BringZeroModeScaleIdentification`; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).\n\n- **2026-11-28 (merge-steward, PR `#10053` @ `a19f42b3970b3c367550076d0bba7501fa8e4131`)**: Discharged `ElectroweakDressingFactor` via `O_q(SU(2))` Haar KMS variance, narrowing `v_weak` from 2 premises down to 1 single scale premise (`BringZeroModeScaleIdentification`). Kept `in-progress` per Rule 13a until `BringZeroModeScaleIdentification` is discharged."
+}

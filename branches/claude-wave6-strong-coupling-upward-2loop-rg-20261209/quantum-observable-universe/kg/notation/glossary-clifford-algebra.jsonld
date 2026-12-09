@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-clifford-algebra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-clifford-algebra",
+  "kind": "remark",
+  "title": "Clifford algebra",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "clifford-algebra"
+  ],
+  "text": "glossary-clifford-algebra.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tkhe",
+  "dcterms:title": "Surface term for A ≥ 5: contact graph with a raised cap, or an α-cluster inter-quartet bond word",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-11-29T23:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qdpz/",
+    "dcterms:identifier": "qou-qdpz",
+    "dcterms:title": "EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tkhe--surface-term-for-a-5-contact-graph-with-a-raised.md"
+  },
+  "dcterms:description": "Shell words, transfer matrix and T3 bond counting are proved to give no A^{2/3} surface term (#10474). Only a contact cap near the close-packing degree, or an α-cluster superstructure (needs an inter-quartet bond word, none exists), remain. Pre-register before any comparison.\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nOne route carried to a pre-registered chart-free test, or both closed."
+}

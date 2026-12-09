@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x6au",
+  "dcterms:title": "F2 [scope]: Lawrence-Rozansky modulus |S_0lambda(zeta)|=d_zeta/D — decidable next step + non-dup check",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T20:47:20Z",
+  "dcterms:modified": "2026-07-17T20:58:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x6au--f2-scope-lawrence-rozansky-modulus-s-0lambdazetad.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electron-higgs-conjugation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electron-higgs-conjugation",
+  "kind": "proposition",
+  "title": "The electron word conjugates the Higgs words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-higgs-boson",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-relation"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "electron",
+    "higgs",
+    "figure-eight",
+    "hecke-algebra",
+    "wedderburn"
+  ],
+  "leanRef": "qou:QOU.ParticleSPolyRelations.electron_higgs_conjugation",
+  "text": "electron-higgs-conjugation.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-hbar-derivative-reading",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:hbar-derivative-reading",
+  "kind": "conjecture",
+  "title": "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation"
+  ],
+  "tags": [
+    "mass-theory",
+    "kashaev"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
+  "text": "hbar-derivative-reading.md",
+  "provenance": "authored"
+}

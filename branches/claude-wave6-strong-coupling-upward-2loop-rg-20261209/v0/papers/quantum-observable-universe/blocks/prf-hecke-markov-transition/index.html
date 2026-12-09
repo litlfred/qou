@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-markov-transition</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-markov-transition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-markov-transition",
+  "kind": "proof",
+  "title": "Proof of Hecke generator as stochastic transition operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-markov-transition"
+  ],
+  "text": "hecke-markov-transition-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-markov-transition/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-markov-transition</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-markov-transition</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-markov-transition">en/quantum-observable-universe/#prf:hecke-markov-transition</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Hecke generator as stochastic transition operator.</strong> <em>Proof.</em></p>
+<p><strong>(i)</strong> Direct computation from <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code>.
+Since <code class="language-math math-inline">\sigma_i</code> satisfies a quadratic with distinct roots <code class="language-math math-inline">q</code> and
+<code class="language-math math-inline">-q^{-1}</code>, the spectral projectors are
+<code class="language-math math-inline">e_\pm = (\sigma_i - \lambda_\mp)/(\lambda_\pm - \lambda_\mp)</code>.
+Substituting <code class="language-math math-inline">\lambda_+ = q</code>, <code class="language-math math-inline">\lambda_- = -q^{-1}</code> gives the
+stated formulas.</p>
+<p><strong>(ii)</strong> For real <code class="language-math math-inline">q</code> the numbers <code class="language-math math-inline">p_+ = q^2/(q^2+1)</code> and
+<code class="language-math math-inline">p_- = 1/(q^2+1)</code> are non-negative with <code class="language-math math-inline">p_+ + p_- = 1</code>, and they are
+the weights <code class="language-math math-inline">q/(q+q^{-1})</code> and <code class="language-math math-inline">q^{-1}/(q+q^{-1})</code> of the eigenvalues
+<code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> (in absolute value) of <code class="language-math math-inline">\sigma_i</code> normalised by
+<code class="language-math math-inline">q + q^{-1}</code>.  Since <code class="language-math math-inline">s_i</code> acts by a permutation matrix, the convex
+combination <code class="language-math math-inline">K_i = p_+ \cdot \mathrm{id} + p_- \cdot s_i</code> has
+non-negative entries and rows summing to <code class="language-math math-inline">1</code>, so it is row-stochastic.</p>
+<p>Since <code class="language-math math-inline">s_i</code> acts by a permutation matrix, <code class="language-math math-inline">K_i</code> is symmetric, so its
+columns also sum to <code class="language-math math-inline">1</code>: <code class="language-math math-inline">K_i</code> is doubly stochastic, and its stationary
+law is the uniform measure on <code class="language-math math-inline">S_n</code>, not a Mallows measure
+<code class="language-math math-inline">\pi(\sigma) \propto Q^{\mathrm{inv}(\sigma)}</code> with <code class="language-math math-inline">Q \neq 1</code>. (In the
+normalisation <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> used here, the
+Hecke parameter of <code class="language-math math-inline">(T - Q)(T + 1) = 0</code> is <code class="language-math math-inline">Q = q^2</code>, with <code class="language-math math-inline">T = q\,\sigma_i</code>.) The Diaconis--Ram
+systematic-scan Metropolis chain <span class="cite" data-keys="diaconis-ram2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/diaconis-ram2000/">Diaconis and Ram 2000</a>]</span>, which does
+target the Mallows measure, accepts the transposition with a
+probability that depends on whether it creates an inversion; it is a
+different operator from <code class="language-math math-inline">K_i</code>.</p>
+<p>The braid relation fails for <code class="language-math math-inline">K_i</code>. Write <code class="language-math math-inline">a = p_+</code>, <code class="language-math math-inline">b = p_-</code> and use
+<code class="language-math math-inline">s_i^2 = 1</code>. Expanding,
+<code class="language-math math-inline">K_1K_2K_1 = a^3 + a^2b\,(2s_1 + s_2) + ab^2\,(s_1s_2 + s_2s_1 + 1) + b^3\,s_1s_2s_1</code>,
+and <code class="language-math math-inline">K_2K_1K_2</code> is the same with <code class="language-math math-inline">s_1 \leftrightarrow s_2</code>. Since
+<code class="language-math math-inline">s_1s_2s_1 = s_2s_1s_2</code>, the difference is <code class="language-math math-inline">a^2b\,(s_1 - s_2)</code>, which is
+non-zero because <code class="language-math math-inline">a, b > 0</code> and <code class="language-math math-inline">s_1 \neq s_2</code>.</p>
+<p><strong>(iii)</strong> This is the defining Markov property of the Jones--Markov
+trace with parameter <code class="language-math math-inline">z</code>: <code class="language-math math-inline">\mathrm{tr}_M(x \sigma_n) = z \cdot
+\mathrm{tr}_M(x)</code> for <code class="language-math math-inline">x \in H_{n-1}(R, q)</code>. Read probabilistically, the
+contribution of the rightmost generator separates as a scalar
+independent of the preceding element, which is the memorylessness of a
+Markov chain.</p>
+<p><strong>(iv)</strong> Induction on <code class="language-math math-inline">\ell</code> when each generator occurs at most once.
+Let <code class="language-math math-inline">\sigma_m</code> be the letter of highest index, so the word is
+<code class="language-math math-inline">u\,\sigma_m\,v</code> with <code class="language-math math-inline">u, v</code> words in <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{m-1}</code>.
+By cyclicity of the trace, <code class="language-math math-inline">\mathrm{tr}_M(u\,\sigma_m\,v) =
+\mathrm{tr}_M(v u\,\sigma_m)</code>, and <code class="language-math math-inline">vu \in H_{m}(q)</code> does not involve
+<code class="language-math math-inline">\sigma_m</code>, so the Markov property gives
+<code class="language-math math-inline">\mathrm{tr}_M(vu\,\sigma_m) = z\,\mathrm{tr}_M(vu)</code>. The word <code class="language-math math-inline">vu</code> has
+<code class="language-math math-inline">\ell - 1</code> letters, each generator still at most once, so by induction
+<code class="language-math math-inline">\mathrm{tr}_M(\sigma_{i_1}\cdots\sigma_{i_\ell}) = z^{\ell}</code>, the base
+case being <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>.
+If a generator repeats, the remaining word is no longer in
+<code class="language-math math-inline">H_{m-1}(q)</code> and the Markov property does not apply; the step fails
+(for <code class="language-math math-inline">\sigma_1\sigma_2\sigma_1</code> one gets <code class="language-math math-inline">h z^2 + z \neq z^3</code>).</p>
+<h2>Limiting behaviour</h2>
+<p>At <code class="language-math math-inline">q = 1</code> (classical limit), <code class="language-math math-inline">p_+ = p_- = 1/2</code> and the chain is
+a fair random walk on <code class="language-math math-inline">S_n</code>.  As <code class="language-math math-inline">q \to \infty</code> (deep-quantum
+limit), <code class="language-math math-inline">p_+ \to 1</code> and <code class="language-math math-inline">K_i \to \mathrm{id}</code>: the chain becomes
+constant, with no transpositions.  The per-step Shannon entropy
+<code class="language-math math-inline">H = -p_+\ln p_+ - p_-\ln p_-</code> tends to <code class="language-math math-inline">\ln 2</code> as <code class="language-math math-inline">q \to 1</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-markov-transition-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-markov-transition-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-markov-transition</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Hecke generator as stochastic transition operator</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-markov-transition</dd>
+<dt>text</dt><dd>hecke-markov-transition-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

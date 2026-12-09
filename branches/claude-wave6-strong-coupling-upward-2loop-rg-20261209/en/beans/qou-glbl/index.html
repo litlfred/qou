@@ -1,0 +1,2316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP A CLOSED, UNCONDITIONALLY: envelopeS_total_concrete_final proves S(pi) = S(0) + pi^2 with NO hypotheses. (qou-glbl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-glbl",
+  "dcterms:title": "GAP A CLOSED, UNCONDITIONALLY: envelopeS_total_concrete_final proves S(pi) = S(0) + pi^2 with NO hypotheses.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T17:30:00Z",
+  "dcterms:modified": "2026-09-26T11:03:16Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-glbl--gap-a-the-globally-differentiable-root-labelling.md"
+  },
+  "dcterms:description": "## What is open\n\n`hasDerivAt_envelopeS` (`S′ = 2φ`) and `envelopeS_total` (`S(π) − S(0) = π²`)\nare proved in `QOU/QBeta/FiveTwoTransport.lean`, but they take the root\nlabelling `Y₁, Y₂, Y₃ : ℝ → ℂ` as **given, differentiable functions**. Supplying\nthat labelling is the single remaining hypothesis in the transport chain —\nevery other input in the table is proved.\n\n## Why it is narrow, and much narrower than it was\n\nThree measurements have shrunk it:\n\n1. **`S` is symmetric in the roots**, so as a function of `φ` it needs no\n   labelling to be *defined* — only to be *differentiated term by term*, which\n   is local. `envelope_integrate` already tolerates one exceptional point.\n2. **Route 32 G8: the real root never collides.** `|∂p/∂y|` at the positive real\n   root never drops below **1.75** on the arc. Only the *other two* roots\n   collide, and only at `φ₀ = 137.9206708879635°`.\n3. **The symmetric functions of the colliding pair are smooth.** With `t` the\n   real root, `y₂ + y₃ = 2c − t` and `y₂y₃ = 1/t` — both differentiable wherever\n   `t` is, with no exceptional point.\n\nSo the obstruction is confined to **splitting one quadratic with smooth\ncoefficients**, at one point where its discriminant vanishes.\n\n## 2026-08-08 — AUDITED. B1-vs-B2 was a FALSE CHOICE; the glue is already proved.\n\nThe bean said \"decide between B1 and B2 by inspection\". Inspected. The decision\ndoes not arise, because **`envelopeS_total` already has the exceptional-point\nform**:\n\n```\nenvelopeS_total (hcont : ContinuousOn (envelopeS Y₁ Y₂ Y₃) (Icc 0 π))\n                (hderiv : ∀ φ ∈ Ico 0 π, φ ≠ c → HasDerivAt (envelopeS …) (2φ) φ) :\n  envelopeS Y₁ Y₂ Y₃ π = envelopeS Y₁ Y₂ Y₃ 0 + π²\n```\n\nOne exceptional point `c` is already tolerated. So B2's machinery is **built**,\nand Gap A is not \"construct a global labelling\" — it is two smaller things:\n\n* **(a)** a *locally* differentiable labelling on `[0,π] ∖ {φ₀}` — the scalar\n  IFT (`QOU.MathlibExt.ImplicitScalar`, proved) supplies this, with\n  non-degeneracy from `|∂p/∂y| ≥ 1.75` at the real root (Route 32 G8);\n* **(b)** a *continuous* labelling on all of `[0,π]`, including `φ₀`.\n\n**(b) is much easier than what this bean feared**, and the reason is worth\nstating: at `φ₀` the two colliding roots converge *to the same value*. So any\nlabelling has both branches tending to a common limit — **continuity survives\nexactly what differentiability does not.** The bean's title (\"globally\ndifferentiable\") named the wrong requirement.\n\n### ✅ (b) IS PROVED — `continuous_otherRoots`, 2026-08-08\n\n    continuous_otherRoots : Continuous (fun p : ℝ × ℝ => otherRoots p.1 p.2)\n\n`QOU/QBeta/FiveTwoRootStructure.lean`, sorry-free, `lake`-verified, axioms\n`[propext, Classical.choice, Quot.sound]`. Checked at an actual collision\n(`γ = β²/4`), where the two roots genuinely coincide.\n\n`otherRoots` is piecewise on the sign of `β² − 4γ` — and that sign change **is**\nthe collision. It is continuous anyway, because at `β² − 4γ = 0` **both branches\ngive `(−β/2, −β/2)`**: `Real.sqrt 0 = 0` on one side, and the imaginary part\nvanishes on the other. `Continuous.if_le` is exactly the right shape, and its\nboundary obligation is precisely that agreement.\n\nSo the *labelling of the colliding pair* is continuous through the collision,\nwhile not being differentiable there. **That asymmetry is what makes Gap A\ntractable**, and it is now a theorem rather than an argument.\n\n### ✅ (a)'s NON-DEGENERACY IS PROVED — and Route 32 G8's `1.75` is exactly `7/4`\n\n    unitCubic_deriv_ge (ht0 : 0 < t) (ht1 : t < 1) (hp : unitCubic c t = 0) :\n      7/4 ≤ 3t² − 4ct + (2c+1)\n\n    unitCubic_deriv_ne_zero : … → 3t² − 4ct + (2c+1) ≠ 0\n\n`exists_hasDerivAt_root` needs exactly `curveDy ≠ 0`. On `|x| = 1` the curve is\n`x · unitCubic c`, so `curveDy = x·(3t² − 4ct + 2c+1)` and — `x ≠ 0` — the\nnon-degeneracy is a statement about the **real cubic alone**.\n\nTwo exact facts prove it, with `c` eliminated by the root relation:\n\n* `(3t² − 4ct + 2c+1)·t(1−t) = −t⁴ + 2t³ + t² − 2t + 1` — a **`c`-free quartic**;\n* that quartic satisfies `q(t) − 7/16 = (2t−1)²(9 + 4t − 4t²)/16 ≥ 0` on `(0,1)`,\n  and `t(1−t) ≤ 1/4`.\n\nDividing gives `∂p/∂y ≥ (7/16)/(1/4) = 7/4`.\n\n**The bound is TIGHT, not a lossy estimate.** At `c = 3/4` the root `t = 1/2`\ngives `∂p/∂y = 7/4` exactly — verified in Lean — and `c = 3/4 = cos φ` is on the\narc. So Route 32 G8's measured minimum of `1.75` is *attained*, and the measured\nand proved values agree exactly rather than approximately.\n\n### ✅ `heⱼ` — the envelope condition — is DISCHARGED, and Route 30's leak with it\n\n    exists_int_dVdy_mul (hx : x ≠ 0) (hy : y ≠ 0) … (hc : curve x y = 0) :\n      ∃ k : ℤ, dVdy x y * y = −(k · 2πi)\n\n    re_dVdy_mul_eq_zero_of_real … (hc : curve x (t : ℂ) = 0) :\n      (dVdy x t · t').re = 0\n\n**The general statement is cleaner than either special case.** Route 30 G2\nrefuted \"the envelope hypothesis is free on the curve\": `∂V/∂y = 0` at two roots\nbut `2πi/t` at the positive real one, because `−t` sits on `log`'s cut. Behind\nboth is one fact — on the curve the **exponentiated** saddle holds exactly, so\nthe logarithmic one holds *up to* `2πi`, hence\n\n    ∂V/∂y · y ∈ 2πi·ℤ\n\nat **every** point of the curve. `k = 0` recovers the two easy roots; `k = ∓1`\nis the real root's leak. **Nothing has to be known in advance about which root\nis which** — which is the point, since that classification is exactly what the\nlabelling problem makes awkward.\n\nThe second theorem then discharges `heⱼ` at the real root: `dVdy·y ∈ 2πi·ℤ`\nmakes `dVdy` purely imaginary when `y` is real, and a real `Y'` leaves nothing\nin the real part. Route 30's correction, proved rather than assumed.\n\n### What remains: assembly only\n\n| piece | status |\n|---|---|\n| continuity through the collision | ✅ `continuous_otherRoots` |\n| IFT non-degeneracy off the collision | ✅ `unitCubic_deriv_ne_zero` (tight at 7/4) |\n| local differentiable labelling | ✅ `exists_hasDerivAt_root` (pre-existing) |\n| the envelope condition `heⱼ` | ✅ `re_dVdy_mul_eq_zero_of_real` / `exists_int_dVdy_mul` |\n| the log-sum conditions `hA`, `hB` | ✅ `logSumA_eq_log`, `logSumB_eq_neg_log` (pre-existing) |\n| one-exceptional-point glue | ✅ `envelopeS_total` (pre-existing) |\n| **`VSide`, all six fields, every root on the OPEN arc** | ✅ `vSide_of_root` |\n| ⚠ `VSide` at `φ = π` | **FALSE — Route 36 G7, below. Prove over `Ico`, never `Icc`.** |\n| the `log(−y)` **routing** — which root takes which route | ✅ `log_neg_route` |\n| the labelling's *shape* + route 2's path condition | ✅ forced, Route 36 G9 |\n| `t(c)` single-valued and differentiable | ✅ `eq_realRoot'`, `hasDerivAt_realRoot` |\n| `Y₁` (real branch), `Y₂ Y₃` continuous through the collision | ✅ `Yreal`, `continuous_Ypair` |\n| `Y₂ Y₃` **differentiable** off the collision | ✅ `hasDerivAt_Ypair_fst/snd` |\n| all three branches are **curve** roots | ✅ `curve_Yreal`, `curve_Ypair` |\n| `VSide` + the `log(−y)` derivatives at the CONCRETE branches | ✅ `FiveTwoEnvelopeInstance.lean` |\n| `heⱼ` at the pair — first tight bound (`Re y < 1`) | ✅ `one_sub_Ypair_mem_slitPlane` |\n| Vieta for the labelling (`hA`/`hB`'s `hv₁ hv₂ hv₃`) | ✅ `vieta_hv1/hv2`, `vieta_e3` |\n| the four sign facts `hA`/`hB` need | ✅ `im_mul_Ypair_*`, `im_div_Ypair_*` |\n| `hA` and `hB` at the concrete labelling | ✅ `logSumA_concrete`, `logSumB_concrete` |\n| `heⱼ` at the pair (`k = 0`), BOTH branches | ✅ `he_Ypair` |\n| `hcont` at `φ = π` | ✅ `continuousAt_re_cLiTwoExt` (2-D, not one-sided) |\n\nWhat is left is building the concrete labelling and discharging the remaining\nper-root side conditions. That is bookkeeping over proved parts — which this\nlane's record says is *exactly* where unexamined regions hide, so it should not\nbe called trivial in advance.\n\n### 2026-08-08 — `VSide` measured first, then 4 of 6 fields proved\n\n`VSide` is the hypothesis that was once **vacuous** (correction 6 on #4701), so\nit was measured before any Lean was written for it. **Route 36**\n(`qbeta_5two_route36_vside_nonvacuity_probe.py`, **14 gates**, all pass — G3 is a\n**retraction** and G7 a recorded *refutation*, both below):\n\n* **G1 non-vacuity** — all six conditions hold *simultaneously* at all 597 checks\n  (199 **interior** arc points × 3 roots; the endpoints are not sampled — G7). The correction-6 version scores 199 failures under\n  the same gate, so the gate is falsifiable rather than decorative.\n* **G2 a trap** — `polyroots` returns `|Im| ~ 2.6e-41` for the real root at **one**\n  arc point, so a naive `Im ≠ 0` disjunct test misattributes it. It bites 1 time\n  in 597: rare enough that a spot check sees a clean split and concludes the\n  naive test is fine. Classified by root type instead.\n* **G5, unanticipated** — there are **291** real roots over 199 arc points, not\n  199. On `|x| = 1` the cubic has real coefficients, the arc crosses the\n  discriminant (`16c⁴−48c³+28c²+12c−31`, unique root in `[−1,1]` at\n  `c* = −0.74221766588`), and at **46** of the points *all three* roots are real.\n  Two consequences: `continuous_otherRoots`' collision branch is **live**, not\n  defensive; and the real branch of `y ∈ notCut` must cover three roots there.\n* **G6** — the arc's real roots climb to `2cos(π/7) − 1`, the largest level-7\n  root, as `φ → π`. The transport's endpoint **is** the level-7 configuration\n  `sum_re_deformedV_at_neg_one` evaluates, not merely near it.\n\nProved on the back of that (`FiveTwoRootStructure`, `FiveTwoTransport`, both\n`lake`-verified per module, sorry-free, axioms `[propext, Classical.choice,\nQuot.sound]`):\n\n* `unitCubic_shift` / `unitCubic_pos_of_one_le` / `unitCubic_root_lt_one` —\n  expanding about `t = 1` gives `1 + (4−2c)s + (3−2c)s² + s³`, **all coefficients\n  positive for `c ≤ 1`**, so no real root reaches 1. This bounds *every* real\n  root, which G5 says is required: `exists_pinning_data`'s distinguished\n  `t ∈ (0,1)` would leave two of three unhandled at those 46 points.\n* `root_mem_notCut` — the real/complex case split, discharged.\n* `root_ne_zero`, `mul_root_ne_zero`, `div_root_ne_zero`, and\n  `vSide_of_notCut_mul_div`, which reduces `VSide` to exactly its two\n  root-dependent fields — the residue is now in a **signature**, not in prose.\n\n⚠ **`|x| = 1` in `root_mem_notCut` is load-bearing, and G6 proves it exactly.**\nThe curve is quadratic in `x`, so fixing a bad `y` and solving gives a\ncounterexample outright: at `y = 2`, `2x² − 9x + 2 = 0` gives `x = (9±√65)/4`,\nboth real, neither on the unit circle, with `y = 2 ∉ notCut`. Drop the hypothesis\nand the theorem is false. Recorded in the docstring so it is not later \"simplified\".\n\n### ⚠⚠ 2026-08-08 — `VSide` is **FALSE at `φ = π`**. Route 36 G7.\n\nFound while attacking the last two fields, by measuring instead of assuming. It\nis the single most important thing in this bean.\n\nAt the endpoint `x = −1` the three roots are the **level-7 roots** and are all\nreal, so for each of them `Im(x·y) = y·sin φ` — and every imaginary part vanishes\n*simultaneously*. Two roots are still carried by `Re < 1`. The third,\n`y = −2.2469796`, gives `x·y = +2.2469796`: real, `Re ≥ 1`, sitting exactly on\nLi₂'s cut. **`VSide.hc₂` and `hc₃` are false there.**\n\nSo: **prove `VSide` over `Ico 0 π`, never `Icc 0 π`.** Any attempt at the closed\ninterval is an attempt at something false.\n\nThree things this exposes, each worth keeping:\n\n1. **G1 structurally could not see it.** It samples `φ = π(i+1)/(N+1)` — the\n   *open* interval. \"Holds at all 597 checks\" would have been read as covering a\n   point it never tested. The sampling was right by luck, not by design.\n2. **A naive evaluation reports the endpoint as FINE.** `exp(iπ)` returns\n   `−1 + 4.1e-43i`, and that spurious imaginary part satisfies `notCut`'s first\n   disjunct. This is **the same trap G2 documents, in a second place** — and the\n   first time it would have produced a false *pass* rather than a wrong reason.\n   `x` must be built exactly as `mpc(-1, 0)`.\n3. **The transport is unaffected, and the reason is structural, not lucky.**\n   `envelopeS_total` asks for `ContinuousOn … (Icc 0 π)` but `HasDerivAt` only on\n   `Ico 0 π`. The endpoint needs a **value**, not differentiability — and\n   `sum_re_deformedV_at_neg_one` (`qou-asem`) already supplies that value at\n   `x = −1` with no differentiability hypothesis in it. The two results meet\n   exactly where this one has to stop.\n\nRecorded in the `VSide` docstring so it cannot be re-attempted quietly.\n\n### ✅✅ `VSide` IS CLOSED on the open arc — all six fields, every root\n\n    vSide_of_root (hx : |x| = 1) (hxim : x.im ≠ 0) (hc : curve x y = 0) : VSide x y\n\nNo root structure, no labelling, no case analysis left to the caller. Sorry-free,\n`lake`-verified (2584 jobs), axioms `[propext, Classical.choice, Quot.sound]`.\nSupersedes the intermediate `vSide_of_real_root` (real roots only), which is\nremoved rather than left as clutter.\n\n`hxim` is the open-arc condition and it is load-bearing, not decorative: at\n`φ = π` it is exactly what fails, and `VSide` fails with it. The theorem and G7's\nrefutation are the same fact seen from two sides.\n\nThe two hard fields went as follows.\n\n**`hc₂` (`x·y ∈ notCut`) — the disjunction, used as a disjunction.**\n\n    mul_mem_notCut : x*y ∈ notCut\n\nIf `Im(x·y) ≠ 0`, done. If `x·y` is real — which G3 shows *does* happen, once, on\n`(0,π)` — then:\n\n    quintic_of_mul_real (hx : |x|=1) (hxim : x.im ≠ 0) (hc : curve x y = 0)\n      (hxy : x*y = r) : r⁵ − r³ + 1 = 0\n    quintic_root_lt_one (h : r⁵ − r³ + 1 = 0) : r < 1\n\npins the value and puts it below 1. **`quintic_of_mul_real` needs no Vieta and no\nroot tracking**, which is what made it cheap: substituting `x·y = r` into the\ncurve (times `x²`) gives a cubic in `x` with *real* coefficients; on `|x| = 1` the\nquadratic `x² + 1 = 2·(Re x)·x` is the minimal polynomial of a non-real `x` over\n`ℝ`, so that cubic reduces to `α·x + β` with `α, β` real; `x.im ≠ 0` forces both\nto vanish; and `r⁵ − r³ + 1 = α + (r² + 2c)·β` identically. Both certificates\nwere checked at generic `(r, c, x)` **off** the locus before any Lean was written.\n\n`unitCircle_quadratic` was extracted from inside `curve_eq_unitCubic` for this,\nand `curve_eq_unitCubic` now uses it — one line instead of a repeated `nlinarith`.\n\n**`hc₃` (`y/x ∈ notCut`) — free, via an involution nobody had noticed.**\n\n    curve_inv (hx0 : x ≠ 0) (y : ℂ) : curve x⁻¹ y * x² = curve x y\n\n`x ↦ x⁻¹` maps the curve to itself, so `y/x` is just `x·y` read at `x⁻¹` — which\non `|x| = 1` differs only by the sign of `Im x`. `hc₃` needs no argument of its\nown, and this also **explains** G3's observation that the two crossings sit at the\nsame `φ` with the same value: they are the same crossing.\n\n### ✅ The `log(−y)` routing is settled — `log_neg_route`\n\n    log_neg_route (hx0 : x ≠ 0) (hc : curve x y = 0) :\n      −y ∈ slitPlane ∨ (0 < y.re ∧ y.im = 0)\n\n`−y ∈ slitPlane` unfolds to `Re y < 0 ∨ Im y ≠ 0`, so it fails **precisely** at a\npositive real `y`. Route 36 **G8** measures that neither route is droppable:\nexactly **one** root per arc point is positive real (199 of 597 — route 2), and\nthe other 398 take route 1, either as a genuine complex pair (153 points) or, past\nthe discriminant flip, as *negative* reals (46 points). Dropping route 2 would\nrepeat correction 6 in a new place — a statement carrying only `slitPlane` is\nvacuous at that root.\n\n⚠ **This settles the routing, not the derivative.** Route 2's lemma is stated for\na path `fun u => ((t u : ℝ) : ℂ)` — it needs `Yⱼ` **real-valued near `φ`**, not\nmerely real *at* `φ`. That is a condition on the labelling rather than on the\nroot, so it folds into the concrete `Y₁ Y₂ Y₃` and is now the *only* thing the\n`log(−y)` hypotheses still want.\n\n### ✅ The concrete labelling is FORCED — every piece is already a theorem\n\nRoute 36 **G9**. The construction is not a design choice; it is the only one that\nworks, and it discharges G8's residue instead of inheriting it:\n\n    Y₁ φ = ((t (cos φ) : ℝ) : ℂ)        t(c) = the unique root of `unitCubic c` in (0,1)\n    (Y₂ φ, Y₃ φ) = otherRoots (t − 2c) (t² − 2ct + 2c + 1)\n\nFour facts make it well defined, and **all four are already proved**:\n\n| need | supplied by |\n|---|---|\n| `t` exists | `exists_root_mem_Ioo` |\n| `t` is **single-valued** | `real_root_neg_of_ne` — the other real roots are negative |\n| `t` is differentiable in `c` | `ImplicitScalar` + `unitCubic_deriv_ne_zero` (`∂p/∂y ≥ 7/4`) |\n| `(Y₂,Y₃)` continuous through the collision | `continuous_otherRoots` |\n\nMeasured on 399 arc points: the `(0,1)` root is unique at every one, `t` ranges over\n**`[0.4301680, 0.8019354]`** — bounded away from both ends, so\n`unitCubic_deriv_ge`'s `0 < t < 1` holds with margin — and `|dt/dφ| ≲ 0.233`. The\nendpoints cross-check against G6 independently: `t → 0.4301597` at `φ = 0` (the\nreal root at `x = +1`) and `t → 0.8019377 = 2cos(π/7) − 1` at `φ = π`, the largest\nlevel-7 root.\n\n**And it closes G8's residue.** G8 noted that route 2's lemma is stated for a path\n`fun u => ((t u : ℝ) : ℂ)`, so it needs `Y` real-valued *near* `φ`, not merely real\n*at* `φ` — a condition on the labelling rather than the root. `Y₁` above is\nreal-valued **by construction**, which is exactly that shape. Better: G9 measures\nthat the `(0,1)` root *is* the unique **positive real** root, i.e. precisely the one\n`log_neg_route` sends to route 2. The two fit without adjustment.\n\n**Still open:** the Lean assembly — defining `t(c)` from the existence and\nuniqueness theorems and differentiating it through `ImplicitScalar`. The pieces\nare proved; what is missing is putting them together, and this lane's record says\nthat is exactly where unexamined regions hide.\n\n### ✅ `realRoot` is a differentiable function of `c` — `FiveTwoRootLabelling.lean`\n\n    realRoot (c : ℝ) : ℝ                       the root of `unitCubic c` in (0,1)\n    eq_realRoot'  (hc : c < 3/2) (h0 : 0 < r) (hp : unitCubic c r = 0) : r = realRoot c\n    hasDerivAt_realRoot (hc : c < 3/2) :\n      HasDerivAt realRoot (−(−2t² + 2t) / (3t² − 4ct + 2c + 1)) c\n\nThe derivative was checked against a numerical derivative at seven values of `c`\nspanning the arc, agreeing to **5.7e-42**, *before* any Lean was written. At\n`c = 3/4` it is exactly `−2/7` — the point where `unitCubic_deriv_ge`'s bound\n`7/4` is attained, so the two results meet on the nose.\n\n**`eq_realRoot` came out stronger than drafted.** It was written with `r < 1` and\nLean flagged that hypothesis as unused — correctly: `real_root_neg_of_ne` makes\nevery root other than `realRoot c` negative, so *any positive* root equals it, no\nupper bound needed. That is Route 36 G8's \"exactly one positive real root per arc\npoint\", in the form a proof can use.\n\n### ⚠→✅ The `φ = 0` endpoint: a real obstruction, then removed\n\nA first version carried `hc : c < 1`, excluding `c = 1` — which is `φ = 0`, an\nendpoint of the transport. That would have cost an **exceptional point**, and\n`envelopeS_total` tolerates exactly one, already spent on the collision at\n`φ₀ = 137.9206708879635°`. Two exceptions would have meant **Gap A does not close\nby assembling what is already proved** — the opposite of what this bean's\nremaining-work line implied. It was recorded as such before being attacked.\n\nIt is removed, and the fix is algebra rather than analysis. Uniqueness has a\n**second, independent proof** near `c = 1`: `∂p/∂t = 3t² − 4ct + (2c+1)` has\ndiscriminant-in-`t` equal to `16c² − 24c − 12`, negative on\n`c ∈ (−0.3956…, 1.8956…)`. So on `[1/2, 3/2]` the cubic is strictly *increasing*,\nhence injective, hence has at most one real root anywhere — `strictMono_unitCubic`,\nwith no root structure at all.\n\n| regime | covers | via |\n|---|---|---|\n| `real_root_neg_of_ne` | `c ≤ 1` | the other real roots are negative |\n| `strictMono_unitCubic` | `[1/2, 3/2]` | positive derivative ⟹ injective |\n\nThey overlap on `[1/2, 1]`, so together they give uniqueness for every `c < 3/2`\n— the entire arc range `[−1,1]` *plus* a two-sided neighbourhood of the endpoint.\n`c = 1` is interior; `φ = 0` needs no exception; `envelopeS_total`'s one exception\nstays available for `φ₀`, which is what it was for.\n\n⚠ `unitCubic_deriv_pos` is **not** `unitCubic_deriv_ge`. The latter bounds the\nderivative *at a root in `(0,1)`*; the former has no root hypothesis and no\nconstraint on `t`, which is exactly what monotonicity needs. Conflating them\nwould give a strictly weaker statement that does not prove injectivity.\n\n**Still open:** composing `realRoot` with `cos` to get `Y₁`, building `(Y₂, Y₃)`\nfrom `otherRoots`, and feeding the three into `hasDerivAt_envelopeS`.\n\n### The last two obligations, stated exactly\n\nEverything else in the transport chain is proved and instantiated at the concrete\nlabelling. **Obligation (2) is now CLOSED** — see the section below it. One\nremains, and both have their dead ends gated rather than remembered.\n\n**(1) `heⱼ` at the pair — needs `k = 0` in `dVdy·y ∈ 2πi·ℤ`.**\n\nEquivalent form worth keeping: `Re(dVdy·Y′) = k·2π·Im(Y′/y)` and\n`Im(Y′/y) = d(arg y)/dφ`, so\n\n    heⱼ  ⟺  k · d(arg y)/dφ = 0.\n\nAt the *real* root `arg y ≡ 0`, so `k` never matters — which is exactly why\n`re_dVdy_mul_eq_zero_of_real` needs no pinning. At the pair `arg y` is not\nconstant, so `k = 0` is unavoidable.\n\n| route | status |\n|---|---|\n| bound the four `arg`s separately | ❌ **closed** — Route 36 G13: they sum to 11.857 > 2π |\n| saddle identity `(1−xy)(1−y/x) = y²/(1−y)` | ❌ **closed** — Route 36 G14: leaves `m = ±1`, never 0 |\n| three `Complex.log_mul` splits | ❌ **closed** — Route 38 G2: split (iii) is FALSE wherever `Re y > 0` |\n| **a four-regime interval argument** | ✅ **found and measured** — Route 38 G9–G13 |\n\n### ✅ ROUTE FOUND — Route 38, four regimes, 15 gates all pass\n\nWrite `A = arg(1−y)`, `a₁ = arg(1−xy)`, `a₂ = arg(1−y/x)`, `C = 2·arg(−y)`. Then\n`A + a₁ + a₂ − C = 2πk` — that is just `exists_int_dVdy_mul` with imaginary parts\ntaken — so **`k = 0` follows from any bound putting the total strictly inside\n`(−2π, 2π)`**. In each of four regimes the four components lie in intervals whose\n*sum* is strictly inside it. Route 38 G13 checks each component against its\nclaimed interval and **computes** the summed interval rather than asserting it.\n\n| regime | what supplies the missing `π/2` | summed interval | n |\n|---|---|---|---|\n| complex pair, `Re y > 0` | `Re y = cos φ − t/2` with `t > 0` forces `cos φ > 0`, so every term of `Im(xy) = cos φ·Im y + sin φ·Re y` carries the sign of `Im y` | `(−3π/2, 2π)` | 160 |\n| complex pair, `Re y ≤ 0`, `cos φ ≤ 0` | both terms of `Im(xy)` flip | `(−3π/2, 2π)` | 107 |\n| complex pair, `Re y ≤ 0`, `cos φ > 0` | **an identity, not a sign**: `Re(xy) + Re(y/x) = 2cos φ·Re y ≤ 0`, so one factor has `Re ≤ 0` and its `arg` lies in `(−π/2, π/2)` | `(−2π, 2π)` | 40 |\n| real pair (past the discriminant) | both roots are **negative**, so `A = 0` and `C = 0` outright and the total collapses to `a₁ + a₂` | `(−π, π)` | 186 |\n\nEvery regime is non-empty, so none is decorative — regime 3 is the smallest at 40\nchecks and is the only one no sign argument reaches.\n\n**Only `Im y > 0` is analysed.** `Ypair.2 = conj Ypair.1` (`Ypair_conj`, proved),\nand on `|x| = 1` conjugation swaps `x·y` with `y/x`, so `S(conj y) = −S(y)` and\nthe second branch is free (G14).\n\n⚠ **The tree's four sign facts are really TWO inequalities.** Writing `y = p+qi`,\n`x = c+si`: `cq − sp > 0` (unconditional) *is* both `im_div_Ypair_fst_pos` and\n`im_mul_Ypair_snd_neg`; `cq + sp < 0` (needs `c < 0`) *is* both\n`im_mul_Ypair_fst_neg` and `im_div_Ypair_snd_pos`. A first draft of Route 38's\ngates mirrored each inequality branch-by-branch with a sign factor and **failed**\n— `Im(x·y)` for one branch pairs with `Im(y/x)` for the *other*, not with itself.\nConjugation is the only correct symmetry here.\n\n⚠ **`im_mul_Ypair_fst_neg`'s `cos φ < 0` is not a gap to be filled.** Route 38 G3\nmeasures that it genuinely fails at 181 of 400 arc points, all at `cos φ > 0` —\nand that failure region *is* regime 1, where the **opposite** sign is what\nsupplies the bound. Strengthening the lemma would be attempting something false.\n\n### ✅✅ `heⱼ` IS CLOSED — both pair branches, `Ico 0 π`\n\n    he_Ypair (h : pairDisc φ < 0) (hlo : 0 ≤ φ) (hhi : φ < π) (Y' : ℂ) :\n      (dVdy (arcX φ) (Ypair φ).1 * Y').re = 0\n        ∧ (dVdy (arcX φ) (Ypair φ).2 * Y').re = 0\n\n`QOU/QBeta/FiveTwoPairSaddle.lean` (new, the abstract half) +\n`QOU/QBeta/FiveTwoEnvelopeInstance.lean` (the instantiation). Both `lake`-verified\nper module, sorry-free, warning-free; every load-bearing declaration audits to\n`[propext, Classical.choice, Quot.sound]`.\n\n**It comes out STRONGER than the hypothesis asks.** `hasDerivAt_envelopeS` wants\n`(∂V/∂y · Y′).re = 0`, i.e. the derivative *annihilated*. What is proved is\n`∂V/∂y = 0` outright (`dVdy_Ypair_fst_eq_zero`, `dVdy_Ypair_snd_eq_zero`), so it\nholds **for every `Y′`** and nothing about the labelling's derivative is needed.\n\nThe chain:\n\n1. `dVdy_eq_zero_of_argSum_bound` — take imaginary parts in `exists_int_dVdy_mul`\n   and `argSum = k·2π`, so **any** bound under `2π` forces `k = 0`.\n2. the four regime bounds, dispatched by `Re y = cos φ − t/2` and `sign(cos φ)`.\n   The dispatch is **three-way, not four-way**, and that is not a simplification:\n   `t > 0` makes `Re y > 0` *force* `cos φ > 0`, so the fourth cell is empty.\n3. the conjugate branch by `argSum_conj`, not by mirroring.\n\n### ✅ Two things the instantiation needed that were not obvious\n\n**The `Ico` endpoint has to be argued, not inherited.** `im_div_Ypair_fst_pos`\ncarries `0 < x.im`, i.e. **strictly** `sin φ > 0`, and `VSide` carries\n`x.im ≠ 0` — both fail at `φ = 0`, which `envelopeS_total` needs. `sin φ = 0` on\n`[0,π)` forces `φ = 0` (`Real.sin_eq_zero_iff_of_lt_of_lt`), where `arcX 0 = 1`\nand all three side conditions collapse to `1 − y ≠ 0`. Working on the open\ninterval instead would have left a hole exactly at the point the transport\nstarts from.\n\n**`argSum_conj`'s four `arg ≠ π` side conditions are load-bearing.**\n`Complex.arg_conj` is `if arg x = π then π else −arg x`, so a term sitting on\n`log`'s cut does **not** flip, and the identity would break by `2π` — precisely\nthe size of error that decides `k`. Each is discharged from `notCut`:\n`w ∈ notCut` with `Im w = 0` forces `Re w < 1`, hence `Re(1−w) > 0`, hence\n`arg(1−w) = 0` (`arg_one_sub_ne_pi`). The fourth, `arg(−y) ≠ π`, is `Im y ≠ 0`.\n\n### ⚠⚠ `heⱼ` is FALSE at `φ = π`, on `Ypair.2` — Route 38 G15\n\n`S = 2π` there, so `k = ±1`. **The second time in this lane an endpoint has hidden\nbehind open-interval sampling** (Route 36 G7 was the first), and the cause is\nidentical to VSide's endpoint failure: `x·y = 2.2469796` lands ON Li₂'s cut, so\n`a₁ = a₂ = π` instead of cancelling. Benign for the same structural reason —\n`envelopeS_total` needs `HasDerivAt` only on `Ico 0 π`. Evaluated at\n`x = mpc(-1,0)` exactly; `exp(iπ)` returns `−1 + 4.1e-43i` and reports a clean 0.\n\n### Why the *obvious* route is closed, and what `S = 0` really is\n\n`S = 0` is **equivalent** to three `Complex.log_mul` splits holding at once:\n\n    (i)   log(1−xy) + log(1−y/x) = log((1−xy)(1−y/x))\n    (ii)  log(1−y)  + log(that)  = log(y²)\n    (iii) 2·log(−y)              = log(y²)\n\nand **(iii) is false wherever `Re y > 0`** — 320 of 800 checks, all with the pair\ngenuinely complex. Route 38 G2 measures each wrap integer: `n₁ ≡ 0` (split (i) is\nfree, G4) and `n₂ = n₃ ∈ {−1,0,1}`. So `S = 0` holds by **wrap cancellation**,\nnot because the splits are legitimate, and a proof that performs the three splits\nunconditionally is proving something false.\n\n**(2) `hcont` at `φ = π` — and it is ONE-SIDED, not 2-D (G11, corrected).**\n\n`envelope_integrate` takes `ContinuousOn S (Icc 0 b)` — the **closed** interval —\nso this cannot be dodged by working on `Ico`.\n\nTwo thirds of it are already theorems:\n\n* **which side the value sits on** — `arg_one_sub_mul_ofReal` gives `arg = +π` on\n  the negative part of `1 − x·t`, which is precisely the limit from `Im < 0`;\n* **continuity along the real ray**, across the cut —\n  `continuousOn_cLiTwoExt_ofReal_Icc'`, for any `b > 0`.\n\nWhat is missing is continuity along a **non-real** approach: the arc reaches\n`x·y → 2.2469796` with `Im(x·y) ≈ −r·(π−φ)`, not along the real axis. And it is **one\nterm, not three**: at `φ = π` the branches are `Yreal = 0.8019377`,\n`Ypair.1 = −0.5549581`, `Ypair.2 = −2.2469796`, so `x·y` is `−0.8019`, `+0.5550`,\n`+2.2470` — only `Ypair.2` reaches the cut. (`pairDisc(π) = 2.8629 > 0`, so\n`otherRoots` is in its real branch there.) So the\nneeded statement is `cLiTwoExt` continuous at a cut point restricted to\n`{w | w.im ≤ 0}` — one-sided, and a dominated-convergence argument on the\ndefining integral rather than a two-dimensional continuity theorem about `Re Li₂`.\n\n✅ **And the pointwise half is now proved, for free.** Mathlib already has\n`Complex.continuousWithinAt_log_of_re_neg_of_im_zero`: `log` is continuous at a\n*negative real* restricted to the **upper** half plane `{0 ≤ z.im}`. And\n`w ↦ 1 − w·t` carries `{Im w ≤ 0}` into `{0 ≤ Im z}` for `t > 0`, since\n`Im(1 − w·t) = −t·Im w`. So approaching the cut *from below in `w`* is\napproaching `log`'s cut *from above in `1 − w·t`* — the conventions agree, and\nLean's principal branch already sits there (`arg_one_sub_mul_ofReal`):\n\n    continuousWithinAt_clog_one_sub_mul (ht : 0 < t)\n      (hre : (1 − w₀·t).re < 0) (him : (1 − w₀·t).im = 0) :\n      ContinuousWithinAt (fun w => log (1 − w·t)) {w | w.im ≤ 0} w₀\n\n`ComplexDilogarithmOnCut.lean`, `lake`-verified (2709 jobs), sorry-free, axioms\n`[propext, Classical.choice, Quot.sound]`.\n\n### ⚠⚠ \"Dominated convergence alone\" was NOT achievable — Route 37\n\nThe line above this one used to read *\"what is left of G11 is dominated\nconvergence alone — a uniform integrable bound for `‖log(1−wt)/t‖` near `w₀`\"*.\n**No such bound exists**, and the reason is one line: the integrand's log\nsingularity sits at `t = 1/w` and **moves with `w`**. For every `t` near `1/w₀`\nthe point `w = 1/t` is real, lies in the approach set, and sends `|log(1−wt)|` to\ninfinity — so the pointwise supremum over any neighbourhood is `+∞` on a whole\ninterval of `t`, and no `w`-independent dominating function exists at any\nstrength. (Vitali / uniform integrability would work; Mathlib has it in no usable\nshape.)\n\nThat is a different failure from the two before it. The first two revisions\nover-*estimated* a step that turned out cheap; this one named a **technique**,\nand the technique was the thing that was false. \"Not yet priced\" and \"priced\nwrong\" look identical in a bean until someone tries it.\n\n### ✅✅ OBLIGATION (2) IS CLOSED — `ComplexDilogarithmInversion.lean`\n\n    continuousAt_re_cLiTwoExt (hx : 1 < x) :\n      ContinuousAt (fun w : ℂ => (cLiTwoExt w).re) (x : ℂ)\n\n`lake build QOU.MathlibExt.ComplexDilogarithmInversion` — 3232 jobs, exit 0, no\nerrors, no warnings, sorry-free; all ten declarations audit to\n`[propext, Classical.choice, Quot.sound]`. Wired into `QOU.lean`; orphan gate\nclean.\n\n**2-D, not one-sided** — which is what G11's *first* version asked for and I\nretracted as an over-statement. It was not an over-statement; it is the natural\nshape here, and it costs nothing extra over one side. The transport needs both:\nRoute 37 G8 measures that at `φ → π` the argument `x·y` reaches `w₀` from\n**below** and `y/x` reaches the **same point** from **above**, so a one-sided\ntheorem would have had to be proved twice, in mirror image.\n\nThe carrier is the **inversion formula on `ℂ ∖ [0,∞)`**, as a full complex\nequation:\n\n    invCombo w = cLiTwoExt w + cLiTwoExt w⁻¹ + log(−w)²/2 = −π²/6\n\nRead as `Li₂(w) = −π²/6 − Li₂(1/w) − ½log(−w)²`, the singular structure at `w₀`\nis carried **entirely by an elementary function**: `1/w₀ = 0.445` is an interior\npoint where `analyticOnNhd_cLiTwoExt` already gives continuity, and `log(−w)²` is\nelementary. Four pieces, each with a reason it is not free:\n\n| piece | why it costs something |\n|---|---|\n| `invDomain = ℂ ∖ [0,∞)` **connected** | the constant is pinned at `−1`, an *interior* point. On a half plane the only computable base point (`−1` again) sits on the **boundary** and the constant would need a limit. `-slitPlane` + `starConvex_one_slitPlane.neg` gives it in three lines |\n| `log(1−1/w) + log(−w) = log(1−w)` | needs `arg(1−1/w) + arg(−w) ∈ (−π,π]`. The two args have strictly **opposite** signs on `ℂ ∖ [0,∞)`; on `(0,1)` both are `+π` and the sum is `2π` — Route 37 G5 checks it **fails** there, so the domain is load-bearing, not defensive |\n| `Re(log(−w)²) = (log‖w‖)² − (\\|arg w\\| − π)²` | the whole theorem, in one rewrite. `arg(−w)` jumps by `2π` across the positive reals; `\\|arg w\\|` does not jump there at all |\n| the value **on** the cut | `re_inversion_identity`, already proved — for real `x ≥ 1` **only**, which is exactly why nothing stronger than `.re` is claimed |\n\n⚠ **`.re` is load-bearing, not cosmetic.** `cLiTwoExt` *jumps* across the cut, by\n`2πi·log x` (Route 37 G4 measures 9.45 at `x = 4.5`). A statement about\n`cLiTwoExt` unqualified would be **false**. `envelopeS` takes `.re` of every\nterm, which is the only reason the endpoint is reachable at all.\n\n⚠ **Which boundary value Lean computes.** Lean's `Complex.log` takes `arg = +π`\non the negative reals, and `1 − x·t` is a negative real once `t > 1/x`. So\n`cLiTwoExt x` is the limit from **below**, `Li₂(x − i0)`, `Im = −π·log x`. Route\n37 G3 pins this against the independently known jump `2πi·log x`; getting it\nbackwards flips the sign of the `log(−w)²` correction and **every other gate\nstill passes**.\n\n**Bonus: `deformedV`'s fourth term comes free.** `deformedV` ends in\n`log(−y)²`, and at `φ = π` the real branch is `Yreal = 0.8019377 > 0`, so `−y`\nis a negative real — on `log`'s cut. `continuousAt_re_log_neg_sq` (`0 < w.re`)\ncovers that term as a 2-D statement too, so the same lemma discharges it.\n\nRoute 37, **11 gates, all pass**. G0 is a regression gate on the quadrature\nsplit — the reference integral is *wrong* without it, and this lane has already\nshipped a partial version of that fix which repaired the on-cut value while\nleaving every off-cut comparison quietly wrong. G4 and G8 gate on the **ratio**\n`gap/ε` across six decades, not on a small residual at the finest sample: the\ngap at `ε = 1e-3` is `2.4e-3`, so a fixed threshold would only have been\nreporting how small `ε` was.\n\n⚠ The earlier note said G11's first version \"asked for the harder thing\n(`Re Li₂` continuous across the cut)\" and called it my over-statement. **That\nretraction was itself wrong** and is withdrawn: the 2-D statement is what got\nproved, and it is what the transport needs.\n\n### ⚠⚠ G3 RETRACTED — `x·y` **does** become real, and the crossing is exact\n\nThe original G3 claimed `x·y` and `y/x` are **never** real on the arc, so their\n`notCut` membership \"needs no case split at all\". **False.** The gate passed on a\ngrid minimum of `|Im(x·y)|` tested against `1e-6` — and a grid minimum is not a\nlower bound. Refining the grid shrank it like `1/N` (`0.00587` at N = 399,\n`0.00215` at N = 999), which is the signature of a simple **zero crossing**.\n\nThere is exactly one on `(0,π)`, found by bisecting the *symmetric*\n`∏ⱼ Im(x·yⱼ)` so the search needs no branch tracking. At it `x·y` is real with\n\n    r = −1.2365057033914990243   the unique real root of   r⁵ − r³ + 1 = 0\n\nand `c = r(1+r)/2`, `t = 1/r²` — all three matching to **20 digits**. Vieta gives\nit: `x·y₂ = r` real with `|x| = 1` forces `y₂ = r·conj x`, hence `y₃ = r·x`, and\nsubstituting into the curve makes `x` a root of a cubic with **real**\ncoefficients; `x` is non-real on the open arc, so `conj x` is a root too and the\nthird is `−r²`. (`x·y₂` and `y₃/x` are the *same* real number there, which is why\nboth crossings coincide.)\n\n`notCut` still holds — **via `Re < 1`, not via `Im ≠ 0`.** So the proof obligation\nis the *opposite* of what the retracted claim said, and the disjunction is\ngenuinely needed.\n\n✅ The Lean consequence that makes it benign is proved:\n\n    quintic_root_lt_one (h : r⁵ − r³ + 1 = 0) : r < 1\n\nbecause `r ≥ 1` forces `r⁵ − r³ + 1 = r³(r²−1) + 1 ≥ 1 > 0`.\n\n**Both retractions this session share one shape:** a *negative* claim (\"never\nreal\", \"holds everywhere\") backed by *positive samples on a grid*. Neither can be\nestablished that way. Where Route 36 now asserts a \"never\" it evaluates an exact\nendpoint or bisects a symmetric function — not a denser grid.\n\n**`VSide` is no longer open** — see the section above. `exists_pinning_data`'s\nsign facts turned out not to be needed for it at all: the route through the\ncrossing (`Im ≠ 0` away from `φ*`, `quintic_root_lt_one` at it) is uniform in the\nroot and needs no per-root labelling, which is what made `hc₂` land in one\ntheorem instead of a case analysis over `y₂`, `y₃` and `c`'s sign.\n\n⚠ Note also what G3's *other* number meant: `min |Im(x·y)| = 0.00676` at\n`φ = 0.0157` belongs to the **real** root (`t·sin φ → 0` as `φ → 0`), not the\npair. That one is harmless — `Re(x·t) = t·cos φ < 1` carries it — but it is the\n*same* degeneration that is fatal at `φ = π`, where `Re` does not.\n\n### The original \"what remains: (a) only\" note, superseded\n\nA locally differentiable labelling on `[0,π] ∖ {φ₀}`, and the real root `t(φ)`\nglobally. The scalar IFT (`QOU.MathlibExt.ImplicitScalar`, proved) supplies it,\nwith non-degeneracy from `|∂p/∂y| ≥ 1.75` at the real root (Route 32 G8). Then\n`envelopeS_total`'s exceptional-point form closes the transport.\n\nNote the pieces now sit on both sides of `φ₀`: `continuous_otherRoots` handles\nthe collision, the IFT handles everything else, and `envelopeS_total` glues them\nwith one point excluded.\n\n## ✅ THE ASSEMBLY IS DONE — and it found two things\n\n    hasDerivAt_envelopeS_concrete (hd : pairDisc φ < 0) (hlo : 0 < φ) (hhi : φ < π) :\n      HasDerivAt (envelopeS Yreal (fun u => (Ypair u).1) (fun u => (Ypair u).2)) (2*φ) φ\n\n`FiveTwoEnvelopeInstance.lean`, `lake`-verified, sorry-free, warning-free, axioms\n`[propext, Classical.choice, Quot.sound]`. All **fourteen** hypotheses of\n`hasDerivAt_envelopeS` are now theorems about `Yreal` / `Ypair`; nothing about\nthe labelling is left for a caller to supply.\n\nThis bean predicted that assembly is \"exactly where unexamined regions hide\". It\nwas right, twice.\n\n### ✅ FINDING 1 — `envelopeS_total`'s `Ico` was too strong, and `φ = 0` dissolves\n\n    total_of_deriv_on_ioo (hc0 : 0 < c) (hcb : c < b)\n      (hcont : ContinuousOn f (Icc 0 b))\n      (hderiv : ∀ φ ∈ Ioo 0 b, φ ≠ c → HasDerivAt f (2*φ) φ) :\n      f b = f 0 + b²\n    envelopeS_total_of_ioo …   -- same conclusion as envelopeS_total, Ico → Ioo\n\n`envelopeS_total` demanded the derivative on `Ico 0 π`, **including `φ = 0`** —\nwhere three inputs (`vSide_*`, `logSumA_concrete`, `logSumB_concrete`) all carry\n`sin φ ≠ 0` and stop. That looked like the last obstruction.\n\nIt is not an obstruction; it is a hypothesis that was never needed.\n`intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le` wants the derivative on\nthe **open** interval with continuity on the closed one, so splitting at the\nexceptional point disposes of `φ₀` **and both endpoints at once**. The `Ico` form\nwas written when the exceptional point was the only endpoint in view.\n\n⚠ Record this shape: *a blocker that is really an over-strong hypothesis in your\nown upstream lemma.* Three of this lane's four \"blockers\" have now dissolved on\ncontact, and two of them were mine to begin with.\n\n### ✅ FINDING 2 IS CLOSED — the real-pair regime, and it cost one inequality\n\n    hasDerivAt_Ypair_fst_real / _snd_real (h : 0 < pairDisc φ)\n    he_Ypair_real (h : 0 < pairDisc φ) (hsin : 0 < sin φ) (Y' : ℂ)\n    logSumB_concrete_real\n    hasDerivAt_envelopeS_concrete_real (hd : 0 < pairDisc φ) (0 < φ) (φ < π)\n\nand the two regimes joined:\n\n    hasDerivAt_envelopeS_concrete_of_ne (hd : pairDisc φ ≠ 0) (0 < φ) (φ < π) :\n      HasDerivAt (envelopeS Yreal Ypair.1 Ypair.2) (2*φ) φ\n\n`pairDisc φ ≠ 0` — *not at the collision* — is now the **only** hypothesis\nbesides being in the open interval.\n\n**The one real step is `pairBeta_pos`.** Everything on the real branch turns on\nboth roots being **negative**, which is `β > 0` and `γ > 0`. `γ = 1/t > 0` is free\nfrom `gamma_rel`. `β > 0` is not free, and it is not \"obvious from the picture\"\neither — if it failed both roots would be *positive*, contradicting Route 36 G8's\nmeasurement that exactly one root per arc point is positive real. Proved from\n`pairDisc > 0` alone: if `β ≤ 0` then `2c ≥ t > 0`, so `β² = (2c−t)² ≤ (2−t)²`\nusing `c ≤ 1`, while `4γ = 4/t > 4 > (2−t)²` for `t ∈ (0,1)` — so\n`pairDisc = β² − 4γ < 0`, contradiction. **No fact about where `φ₀` sits is\nused**, which matters: the crossing's location is measured (`c* = −0.7422`), not\nproved.\n\nTwo smaller mirrorings, each taking the *opposite* disjunct from the complex case:\n\n* `−y ∈ slitPlane` by `Re > 0` (it is a positive real) rather than by `Im ≠ 0`;\n* `logSumB`'s two `Im(y/x) > 0` facts directly from `Im(y/x) = −sin φ·Re y`\n  rather than through the conjugacy `Ypair.2 = conj Ypair.1`, which is a\n  complex-branch fact and simply false here.\n\n### ✅✅ THE TRANSPORT IS REDUCED TO CONTINUITY ALONE\n\n    envelopeS_total_concrete (hc0 : 0 < c) (hcπ : c < π)\n      (hcoll : ∀ φ ∈ Ioo 0 π, φ ≠ c → pairDisc φ ≠ 0)\n      (hcont : ContinuousOn (envelopeS Yreal Ypair.1 Ypair.2) (Icc 0 π)) :\n      envelopeS … π = envelopeS … 0 + π²\n\nEvery hypothesis `hasDerivAt_envelopeS` and `envelopeS_total` between them asked\nfor is now a theorem about the concrete labelling. What is left is `hcont`, plus\n`hcoll` — the statement that `φ₀` is the *only* zero of `pairDisc` on the arc,\nwhich Route 32 measures and nothing proves, and which is therefore carried as a\nhypothesis rather than assumed.\n\n### The superseded note on FINDING 2\n\n`hasDerivAt_Ypair_fst` / `_snd` both carry `pairDisc φ < 0`, so\n`hasDerivAt_envelopeS_concrete` holds on **`Ioo 0 φ₀`** only —\n`φ₀ = 137.9206708879635° = 2.4068…` rad. Past the collision the pair is **real**\n(Route 36 G5: at 46 of 199 arc points all three roots are real), `otherRoots` is\nin its `√d` branch, and *nothing in the tree differentiates it there*.\n\nThis was invisible until the assembly was attempted: every statement about the\npair had been written with `pairDisc φ < 0` in it, so the gap never surfaced as\na missing hypothesis — it surfaced as a theorem that silently covers only part\nof the arc.\n\n**It should be cheap.** `√` is differentiable away from `0`, and `pairDisc φ > 0`\nis exactly what keeps it away, mirroring `hasDerivAt_Ypair_fst`'s use of\n`pairNegDisc φ > 0`. The `heⱼ` side is already proved for it —\n`abs_argSum_lt_of_real_neg` is regime 4, and Route 38 G12 measures its 186\nchecks — but instantiating that needs *both real roots negative*, which follows\nfrom `sum = 2c − t < 0` and `product = pairGamma > 0` past the crossing.\n\n## What remains, exactly\n\n| piece | status |\n|---|---|\n| `S′ = 2φ` on `Ioo 0 φ₀` | ✅ `hasDerivAt_envelopeS_concrete` |\n| the `Ico`/`Ioo` glue | ✅ `envelopeS_total_of_ioo` |\n| `S′ = 2φ` on `Ioo φ₀ π` (real pair) | ✅ `hasDerivAt_envelopeS_concrete_real` |\n| both regimes joined | ✅ `hasDerivAt_envelopeS_concrete_of_ne` |\n| the whole transport, given continuity | ✅ `envelopeS_total_concrete` |\n| `hcont : ContinuousOn (envelopeS …) (Icc 0 π)` | ✅ `continuousOn_envelopeS_concrete` |\n| the transport, end to end | ✅ `envelopeS_total_concrete_of_unique_collision` |\n| `hcoll` — `φ₀` is the only zero of `pairDisc` | ⏳ **the only hypothesis left.** Measured (Route 32); carried, not assumed |\n\n### ✅✅✅ `hcont` IS CLOSED, and with it Gap A\n\n    continuousOn_envelopeS_concrete :\n      ContinuousOn (envelopeS Yreal Ypair.1 Ypair.2) (Icc 0 π)\n\n    envelopeS_total_concrete_of_unique_collision (hc0 : 0 < c) (hcπ : c < π)\n      (hcoll : ∀ φ ∈ Ioo 0 π, φ ≠ c → pairDisc φ ≠ 0) :\n      envelopeS … π = envelopeS … 0 + π²\n\n`lake`-verified per module, sorry-free, **warning-free**, axioms `[propext,\nClassical.choice, Quot.sound]`.\n\nThree composition lemmas do the work — `continuousAt_re_cLiTwoExt_comp`,\n`continuousAt_re_log_neg_sq_comp`, `continuousAt_re_deformedV_comp` — each taking\nthe cut in its **two** admissible cases: off it, or strictly inside it. The\nsecond case is `continuousAt_re_cLiTwoExt`, and without it there is no `Icc 0 π`\nstatement at all: at `φ = π` two of the nine `Li₂` arguments are\n`−Ypair.2 π = 2.2469796`, sitting **on** `[1,∞)`.\n\n**The endpoint is proved from the cubic alone.** `t³ + 2t² − t − 1 = 0` with\n`0 < t < 1` gives, by pure algebra and `nlinarith`:\n\n| fact | why |\n|---|---|\n| `t² + t − 1 > 0` | if `t² ≤ 1−t` then `t³ ≤ t − t²`, while the cubic says `t³ = 1 + t − 2t²`; together `t² ≥ 1`, against `t < 1` |\n| `pairDisc π > 0` | `t(t+2)² − 4 = 2t² + 5t − 3` after substituting the cubic, positive for `t > 1/2` |\n| `Ypair.2 π < −1` | `β = t + 2 > 2` |\n| `Ypair.1 π > −1` | `√d > t`, which *is* `t² + t − 1 > 0` |\n\n⚠ **No numeric bound on `t = 2cos(π/7) − 1 = 0.8019…` is used anywhere.** That\nvalue is *measured*; a proof leaning on the decimal would be leaning on a\nmeasurement, which is the failure this lane has retracted twice.\n\n⚠ `pairDisc 0 < 0` had to be proved too — the real-branch statements are false at\n`φ = 0`, and without it the `sin φ > 0` derivations would have been arguing at a\npoint where their conclusion does not hold. It follows from `pairBeta_pos`\ncontrapositively: `β 0 = t − 2 < 0`.\n\nBoth are bookkeeping over proved parts — and this bean's own record says that is\nnot a reason to call them trivial.\n\n## ✅✅✅ GAP A IS CLOSED, UNCONDITIONALLY\n\n    envelopeS_total_concrete_final :\n      envelopeS Yreal Ypair.1 Ypair.2 π = envelopeS Yreal Ypair.1 Ypair.2 0 + π²\n\n**No hypotheses.** `lake`-verified, sorry-free, warning-free, axioms\n`[propext, Classical.choice, Quot.sound]`.\n\nThe last hypothesis — `hcoll`, that `φ₀` is the only zero of `pairDisc` — is\nproved, and so is the *existence* of the collision, so nothing is left to supply.\n\n### `hcoll` was a claim about a QUARTIC, not about `φ`\n\nRoute 32 located the crossing by scanning `φ`. That is a claim about how many\nzeros a function has, backed by samples — the shape this lane has retracted\ntwice. The algebra replaces it. `pairDisc` depends on `φ` **only** through\n`t = realRootPath φ`, and\n\n    pairDisc_mul_eq_collQuartic :\n      pairDisc φ · t² · (t−1)² = t⁴ − 2t³ + 7t² − 6t + 1\n\nThe quotient of `LHS − RHS` by the cubic was **computed, not guessed**, and\nRoute 39 G1 checks the identity at five values of `c` *outside* `[−1,1]` — it is\na consequence of `unitCubic c t = 0` alone, and checking it only on the arc would\nnot have shown that.\n\nThen two facts, and the second was already in the tree:\n\n| fact | source |\n|---|---|\n| `E′ t = 2(2t−1)(t² − t + 3)`, quadratic factor positive (disc `−11`) ⟹ `E` strictly increasing above `t = 1/2` | `strictMonoOn_collQuartic` — one minimum, no root-locating |\n| `pairDisc ≥ 0 ⟹ t² + t − 1 ≥ 0`, i.e. `t ≥ 0.618 > 1/2` | **`W_nonneg_of_disc_nonneg`, already proved**, for a different purpose |\n| `t` strictly increasing in `φ` | `strictMonoOn_realRootPath` — `dt/dc < 0` and `dc/dφ = −sin φ < 0`, two signs |\n\n⚠ **`E` has a SECOND root in `(0,1)`, at `t = 0.2192`** (Route 39 G4). It is out\nof range — `two_fifths_lt` gives `t > 2/5` — but an argument that forgot it would\nbe proving something false, so the gate measures it rather than assuming it away.\n\n### And the collision EXISTS, by IVT with both ends already proved\n\n    exists_collision : ∃ c ∈ Ioo 0 π, pairDisc c = 0\n\n`pairDisc 0 < 0` (proved on the way to `hcont`) and `pairDisc π > 0` (proved from\nthe cubic on the way to the endpoint bracket). Both were already there for other\nreasons; the IVT step is three lines. **Nothing numeric anywhere in the closure.**\n\n### ⚠ What this does NOT get you — unchanged\n\n`S(0) = −3π²/2` **is** the 5₂ sum rule, and `S(0) = 3·S(π)`, so `S(π) − S(0) = π²`\n**reformulates** it. Gap A was a named gap *inside* a proved chain; closing it\ndoes not move the headline, and this bean has said so from the start.\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**\n\n## What the hypotheses actually demand — measured, not assumed\n\nEvery *algebraic* hypothesis in the envelope chain is **symmetric**:\n\n| hypothesis | form |\n|---|---|\n| `h₁, h₂, h₃` | the elementary symmetric functions `Σyⱼ`, `Σyᵢyⱼ`, `y₁y₂y₃` |\n| `hA`, `hB` | log **sums** over the fiber |\n\nThe only per-root demands are `hYⱼ : HasDerivAt Yⱼ Yⱼ' φ` and\n`heⱼ : (∂V/∂y · Yⱼ').re = 0`. And `heⱼ` says the derivative is **annihilated** —\nso `Yⱼ'` enters the conclusion only through a product that vanishes.\n\n**The hypothesis demands strictly more than the conclusion uses.** That is the\nprecise statement of Gap A, and it is why the fix is a reformulation rather than\na construction.\n\n## The Lagrangian frame — why this is the native way to see it\n\nRaised in conversation, and it is right. The deformed curve `p(x,y) = 0` is a\n**Lagrangian** in `(ℂ*)²` for `ω = dlog x ∧ dlog y`; `V` is its generating\nfunction; and \"`∂V/∂y = 0` on the curve\" is exactly the statement that `dV`\nrestricted to the Lagrangian is the tautological one-form. **The envelope\ntheorem *is* that statement.**\n\nWhat the frame buys is not a new technique but the right diagnosis: upstairs on\nthe curve there is no labelling problem at all. `S(φ)` is a **pushforward** — a\nsum over the fiber of `C → x`-line — and a fiber sum is insensitive to how the\nsheets are named. The branch point is an artefact of projecting down. That is\nthe same conclusion the hypothesis audit reaches from the other side, which is\nthe useful part: two independent routes to \"work symmetrically\".\n\n## Reeb flow — assessed and set aside\n\nAlso raised. I do not see a route, and would rather say so than force one:\n\n* The corpus's Reeb material (`QOU/AlgebraicSubstrate/ReebEpsilon.lean`) is the\n  Reeb **infinitesimal `ε`** from Conway's surreals — the substrate clock. That\n  is a different object from the contact-geometry Reeb vector field.\n* Gap A is a branched triple cover of a real interval. There is no contact\n  structure in play, and no periodic-orbit question. Reeb flow answers\n  \"does this contact manifold carry a closed orbit\"; Gap A asks \"can I name\n  three sheets smoothly through a collision\".\n\nRecorded so it is not re-derived. If a specific contact structure on the\nspectral curve is intended, that would change the assessment — the objection is\nto the unspecified version, not to the idea in principle.\n\n## Attack vectors (B1/B2 SUPERSEDED — see the audit above)\n\n### B1 — Split the labelling: `t` globally, the pair symmetrically\nProve `t : ℝ → ℝ` differentiable on all of `[0,π]` directly from the scalar IFT\n(`QOU/MathlibExt/ImplicitScalar.lean`, already proved), using `|∂p/∂y| ≥ 1.75`\nas the non-degeneracy hypothesis — **no exceptional point at all** for `t`.\nThen handle `y₂, y₃` only through `y₂ + y₃` and `y₂y₃`, never individually.\n**This is the intended route** and the reason Route 32 measured the 1.75 bound.\nThe question to settle first: does `Σⱼ ∂V/∂x` and the envelope collapse actually\nfactor through the symmetric functions, or does some step need `y₂` alone? If\nthe latter, B1 fails and B2/B3 are needed.\n\n### B2 — Accept the exceptional point and use what already exists\n`constant_of_hasDerivWithinAt_zero_off_point`\n(`QOU/Archimedean/ConstantOffOnePoint.lean`, proved) is built for exactly this:\ncontinuous everywhere, derivative zero off **one** point. If the labelling can\nbe made differentiable on `[0,π] ∖ {φ₀}` and `S` shown merely *continuous* at\n`φ₀`, the theorem closes with no global labelling at all. Continuity of `S` at\n`φ₀` should be easy — `S` is symmetric, and the roots vary continuously through\na collision even though the labelling does not. **This may be strictly easier\nthan B1** and it reuses a lemma already in the tree.\n\n### B3 — Local IFT on each side, glued\nTwo applications of the scalar IFT on `[0, φ₀)` and `(φ₀, π]`, then glue. The\ngluing is where it gets delicate: `dy/dφ` **diverges** like\n`0.65040643/√|φ−φ₀|` (Route 31 G6, `C = 2.6016257` stable over five decades), so\nthe labelled derivative does not extend. What saves it is that `∂V/∂y = 0`\nannihilates the divergent `y′`, leaving the labelled *term's* derivative bounded\nat **2.7268867** all the way in. That is the envelope theorem visible\nnumerically — but turning \"the product stays bounded\" into a Lean derivative\nstatement at `φ₀` needs care, and a first draft of Route 31 G6 got the reason\nwrong (it claimed the terms *jump*; they do not).\n\n### B4 — Puiseux / square-root parametrisation through the collision\nThe two colliding roots separate like `C·√|φ−φ₀|`, so `y₂, y₃` are analytic in\n`√(φ−φ₀)`, not in `φ`. A labelling in the Puiseux variable would be globally\nsmooth. **Costly**: Mathlib has no Puiseux-series API for this, and it would be\nnew infrastructure for one point. Listed for completeness; do not start here.\n\n## Do this first\n\n**Decide between B1 and B2 by inspection, not by proving either.** Read\n`FiveTwoEnvelopeSum.lean` and `FiveTwoEnvelopeWiring.lean` and answer one\nquestion: does any proved step need an individual `y₂`, or do they all factor\nthrough `y₂+y₃` and `y₂y₃`? That single answer picks the route and saves\nattempting the wrong one.\n\n## ⚠ What this does NOT get you\n\nClosing this proves `S(π) − S(0) = π²`. **That is not the sum rule.**\n`S(0) = −3π²/2` *is* the 5₂ sum rule (residual 1e-30) and `S(0) = 3·S(π)`, so\nthe transport **reformulates** the sum rule rather than approaching it. Anyone\npicking this up should know that before starting: it closes a named gap in a\nproved chain, it does not move the headline.\n\n## Refs\n\n* `qou-trns` (parent), `qou-0yqu`, `qou-rstq`\n* Proved and waiting on this: `QOU/QBeta/FiveTwoTransport.lean`\n* Tools already in tree: `QOU/MathlibExt/ImplicitScalar.lean`,\n  `QOU/Archimedean/ConstantOffOnePoint.lean`\n* Probes: Route 31 (G4 non-vacuity, G6 the bounded-derivative measurement),\n  Route 32 (G8 the 1.75 bound)\n\n**The 5₂ sum rule remains verified to 80 dps, unproved.**"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-glbl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-glbl</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>GAP A CLOSED, UNCONDITIONALLY: envelopeS_total_concrete_final proves S(pi) = S(0) + pi^2 with NO hypotheses.</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T17:30:00Z">2026-08-08 17:30 UTC</time></span>
+      <span>Updated <time datetime="2026-09-26T11:03:16Z">2026-09-26 11:03 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-glbl--gap-a-the-globally-differentiable-root-labelling.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-glbl--gap-a-the-globally-differentiable-root-labelling.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-glbl</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T17:30:00Z">2026-08-08 17:30 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-09-26T11:03:16Z">2026-09-26 11:03 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What is open</h2>
+<p><code>hasDerivAt_envelopeS</code> (<code>S′ = 2φ</code>) and <code>envelopeS_total</code> (<code>S(π) − S(0) = π²</code>)
+are proved in <code>QOU/QBeta/FiveTwoTransport.lean</code>, but they take the root
+labelling <code>Y₁, Y₂, Y₃ : ℝ → ℂ</code> as <strong>given, differentiable functions</strong>. Supplying
+that labelling is the single remaining hypothesis in the transport chain —
+every other input in the table is proved.</p>
+<h2>Why it is narrow, and much narrower than it was</h2>
+<p>Three measurements have shrunk it:</p>
+<ol>
+<li><strong><code>S</code> is symmetric in the roots</strong>, so as a function of <code>φ</code> it needs no
+labelling to be <em>defined</em> — only to be <em>differentiated term by term</em>, which
+is local. <code>envelope_integrate</code> already tolerates one exceptional point.</li>
+<li><strong>Route 32 G8: the real root never collides.</strong> <code>|∂p/∂y|</code> at the positive real
+root never drops below <strong>1.75</strong> on the arc. Only the <em>other two</em> roots
+collide, and only at <code>φ₀ = 137.9206708879635°</code>.</li>
+<li><strong>The symmetric functions of the colliding pair are smooth.</strong> With <code>t</code> the
+real root, <code>y₂ + y₃ = 2c − t</code> and <code>y₂y₃ = 1/t</code> — both differentiable wherever
+<code>t</code> is, with no exceptional point.</li>
+</ol>
+<p>So the obstruction is confined to <strong>splitting one quadratic with smooth
+coefficients</strong>, at one point where its discriminant vanishes.</p>
+<h2>2026-08-08 — AUDITED. B1-vs-B2 was a FALSE CHOICE; the glue is already proved.</h2>
+<p>The bean said "decide between B1 and B2 by inspection". Inspected. The decision
+does not arise, because <strong><code>envelopeS_total</code> already has the exceptional-point
+form</strong>:</p>
+<pre><code>envelopeS_total (hcont : ContinuousOn (envelopeS Y₁ Y₂ Y₃) (Icc 0 π))
+                (hderiv : ∀ φ ∈ Ico 0 π, φ ≠ c → HasDerivAt (envelopeS …) (2φ) φ) :
+  envelopeS Y₁ Y₂ Y₃ π = envelopeS Y₁ Y₂ Y₃ 0 + π²
+</code></pre>
+<p>One exceptional point <code>c</code> is already tolerated. So B2's machinery is <strong>built</strong>,
+and Gap A is not "construct a global labelling" — it is two smaller things:</p>
+<ul>
+<li><strong>(a)</strong> a <em>locally</em> differentiable labelling on <code>[0,π] ∖ {φ₀}</code> — the scalar
+IFT (<code>QOU.MathlibExt.ImplicitScalar</code>, proved) supplies this, with
+non-degeneracy from <code>|∂p/∂y| ≥ 1.75</code> at the real root (Route 32 G8);</li>
+<li><strong>(b)</strong> a <em>continuous</em> labelling on all of <code>[0,π]</code>, including <code>φ₀</code>.</li>
+</ul>
+<p><strong>(b) is much easier than what this bean feared</strong>, and the reason is worth
+stating: at <code>φ₀</code> the two colliding roots converge <em>to the same value</em>. So any
+labelling has both branches tending to a common limit — <strong>continuity survives
+exactly what differentiability does not.</strong> The bean's title ("globally
+differentiable") named the wrong requirement.</p>
+<h3>✅ (b) IS PROVED — <code>continuous_otherRoots</code>, 2026-08-08</h3>
+<pre><code>continuous_otherRoots : Continuous (fun p : ℝ × ℝ => otherRoots p.1 p.2)
+</code></pre>
+<p><code>QOU/QBeta/FiveTwoRootStructure.lean</code>, sorry-free, <code>lake</code>-verified, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>. Checked at an actual collision
+(<code>γ = β²/4</code>), where the two roots genuinely coincide.</p>
+<p><code>otherRoots</code> is piecewise on the sign of <code>β² − 4γ</code> — and that sign change <strong>is</strong>
+the collision. It is continuous anyway, because at <code>β² − 4γ = 0</code> <strong>both branches
+give <code>(−β/2, −β/2)</code></strong>: <code>Real.sqrt 0 = 0</code> on one side, and the imaginary part
+vanishes on the other. <code>Continuous.if_le</code> is exactly the right shape, and its
+boundary obligation is precisely that agreement.</p>
+<p>So the <em>labelling of the colliding pair</em> is continuous through the collision,
+while not being differentiable there. <strong>That asymmetry is what makes Gap A
+tractable</strong>, and it is now a theorem rather than an argument.</p>
+<h3>✅ (a)'s NON-DEGENERACY IS PROVED — and Route 32 G8's <code>1.75</code> is exactly <code>7/4</code></h3>
+<pre><code>unitCubic_deriv_ge (ht0 : 0 &#x3C; t) (ht1 : t &#x3C; 1) (hp : unitCubic c t = 0) :
+  7/4 ≤ 3t² − 4ct + (2c+1)
+
+unitCubic_deriv_ne_zero : … → 3t² − 4ct + (2c+1) ≠ 0
+</code></pre>
+<p><code>exists_hasDerivAt_root</code> needs exactly <code>curveDy ≠ 0</code>. On <code>|x| = 1</code> the curve is
+<code>x · unitCubic c</code>, so <code>curveDy = x·(3t² − 4ct + 2c+1)</code> and — <code>x ≠ 0</code> — the
+non-degeneracy is a statement about the <strong>real cubic alone</strong>.</p>
+<p>Two exact facts prove it, with <code>c</code> eliminated by the root relation:</p>
+<ul>
+<li><code>(3t² − 4ct + 2c+1)·t(1−t) = −t⁴ + 2t³ + t² − 2t + 1</code> — a <strong><code>c</code>-free quartic</strong>;</li>
+<li>that quartic satisfies <code>q(t) − 7/16 = (2t−1)²(9 + 4t − 4t²)/16 ≥ 0</code> on <code>(0,1)</code>,
+and <code>t(1−t) ≤ 1/4</code>.</li>
+</ul>
+<p>Dividing gives <code>∂p/∂y ≥ (7/16)/(1/4) = 7/4</code>.</p>
+<p><strong>The bound is TIGHT, not a lossy estimate.</strong> At <code>c = 3/4</code> the root <code>t = 1/2</code>
+gives <code>∂p/∂y = 7/4</code> exactly — verified in Lean — and <code>c = 3/4 = cos φ</code> is on the
+arc. So Route 32 G8's measured minimum of <code>1.75</code> is <em>attained</em>, and the measured
+and proved values agree exactly rather than approximately.</p>
+<h3>✅ <code>heⱼ</code> — the envelope condition — is DISCHARGED, and Route 30's leak with it</h3>
+<pre><code>exists_int_dVdy_mul (hx : x ≠ 0) (hy : y ≠ 0) … (hc : curve x y = 0) :
+  ∃ k : ℤ, dVdy x y * y = −(k · 2πi)
+
+re_dVdy_mul_eq_zero_of_real … (hc : curve x (t : ℂ) = 0) :
+  (dVdy x t · t').re = 0
+</code></pre>
+<p><strong>The general statement is cleaner than either special case.</strong> Route 30 G2
+refuted "the envelope hypothesis is free on the curve": <code>∂V/∂y = 0</code> at two roots
+but <code>2πi/t</code> at the positive real one, because <code>−t</code> sits on <code>log</code>'s cut. Behind
+both is one fact — on the curve the <strong>exponentiated</strong> saddle holds exactly, so
+the logarithmic one holds <em>up to</em> <code>2πi</code>, hence</p>
+<pre><code>∂V/∂y · y ∈ 2πi·ℤ
+</code></pre>
+<p>at <strong>every</strong> point of the curve. <code>k = 0</code> recovers the two easy roots; <code>k = ∓1</code>
+is the real root's leak. <strong>Nothing has to be known in advance about which root
+is which</strong> — which is the point, since that classification is exactly what the
+labelling problem makes awkward.</p>
+<p>The second theorem then discharges <code>heⱼ</code> at the real root: <code>dVdy·y ∈ 2πi·ℤ</code>
+makes <code>dVdy</code> purely imaginary when <code>y</code> is real, and a real <code>Y'</code> leaves nothing
+in the real part. Route 30's correction, proved rather than assumed.</p>
+<h3>What remains: assembly only</h3>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>continuity through the collision</td>
+<td>✅ <code>continuous_otherRoots</code></td>
+</tr>
+<tr>
+<td>IFT non-degeneracy off the collision</td>
+<td>✅ <code>unitCubic_deriv_ne_zero</code> (tight at 7/4)</td>
+</tr>
+<tr>
+<td>local differentiable labelling</td>
+<td>✅ <code>exists_hasDerivAt_root</code> (pre-existing)</td>
+</tr>
+<tr>
+<td>the envelope condition <code>heⱼ</code></td>
+<td>✅ <code>re_dVdy_mul_eq_zero_of_real</code> / <code>exists_int_dVdy_mul</code></td>
+</tr>
+<tr>
+<td>the log-sum conditions <code>hA</code>, <code>hB</code></td>
+<td>✅ <code>logSumA_eq_log</code>, <code>logSumB_eq_neg_log</code> (pre-existing)</td>
+</tr>
+<tr>
+<td>one-exceptional-point glue</td>
+<td>✅ <code>envelopeS_total</code> (pre-existing)</td>
+</tr>
+<tr>
+<td><strong><code>VSide</code>, all six fields, every root on the OPEN arc</strong></td>
+<td>✅ <code>vSide_of_root</code></td>
+</tr>
+<tr>
+<td>⚠ <code>VSide</code> at <code>φ = π</code></td>
+<td><strong>FALSE — Route 36 G7, below. Prove over <code>Ico</code>, never <code>Icc</code>.</strong></td>
+</tr>
+<tr>
+<td>the <code>log(−y)</code> <strong>routing</strong> — which root takes which route</td>
+<td>✅ <code>log_neg_route</code></td>
+</tr>
+<tr>
+<td>the labelling's <em>shape</em> + route 2's path condition</td>
+<td>✅ forced, Route 36 G9</td>
+</tr>
+<tr>
+<td><code>t(c)</code> single-valued and differentiable</td>
+<td>✅ <code>eq_realRoot'</code>, <code>hasDerivAt_realRoot</code></td>
+</tr>
+<tr>
+<td><code>Y₁</code> (real branch), <code>Y₂ Y₃</code> continuous through the collision</td>
+<td>✅ <code>Yreal</code>, <code>continuous_Ypair</code></td>
+</tr>
+<tr>
+<td><code>Y₂ Y₃</code> <strong>differentiable</strong> off the collision</td>
+<td>✅ <code>hasDerivAt_Ypair_fst/snd</code></td>
+</tr>
+<tr>
+<td>all three branches are <strong>curve</strong> roots</td>
+<td>✅ <code>curve_Yreal</code>, <code>curve_Ypair</code></td>
+</tr>
+<tr>
+<td><code>VSide</code> + the <code>log(−y)</code> derivatives at the CONCRETE branches</td>
+<td>✅ <code>FiveTwoEnvelopeInstance.lean</code></td>
+</tr>
+<tr>
+<td><code>heⱼ</code> at the pair — first tight bound (<code>Re y &#x3C; 1</code>)</td>
+<td>✅ <code>one_sub_Ypair_mem_slitPlane</code></td>
+</tr>
+<tr>
+<td>Vieta for the labelling (<code>hA</code>/<code>hB</code>'s <code>hv₁ hv₂ hv₃</code>)</td>
+<td>✅ <code>vieta_hv1/hv2</code>, <code>vieta_e3</code></td>
+</tr>
+<tr>
+<td>the four sign facts <code>hA</code>/<code>hB</code> need</td>
+<td>✅ <code>im_mul_Ypair_*</code>, <code>im_div_Ypair_*</code></td>
+</tr>
+<tr>
+<td><code>hA</code> and <code>hB</code> at the concrete labelling</td>
+<td>✅ <code>logSumA_concrete</code>, <code>logSumB_concrete</code></td>
+</tr>
+<tr>
+<td><code>heⱼ</code> at the pair (<code>k = 0</code>), BOTH branches</td>
+<td>✅ <code>he_Ypair</code></td>
+</tr>
+<tr>
+<td><code>hcont</code> at <code>φ = π</code></td>
+<td>✅ <code>continuousAt_re_cLiTwoExt</code> (2-D, not one-sided)</td>
+</tr>
+</tbody>
+</table>
+<p>What is left is building the concrete labelling and discharging the remaining
+per-root side conditions. That is bookkeeping over proved parts — which this
+lane's record says is <em>exactly</em> where unexamined regions hide, so it should not
+be called trivial in advance.</p>
+<h3>2026-08-08 — <code>VSide</code> measured first, then 4 of 6 fields proved</h3>
+<p><code>VSide</code> is the hypothesis that was once <strong>vacuous</strong> (correction 6 on <a href="https://github.com/litlfred/qou/issues/4701">#4701</a>), so
+it was measured before any Lean was written for it. <strong>Route 36</strong>
+(<code>qbeta_5two_route36_vside_nonvacuity_probe.py</code>, <strong>14 gates</strong>, all pass — G3 is a
+<strong>retraction</strong> and G7 a recorded <em>refutation</em>, both below):</p>
+<ul>
+<li><strong>G1 non-vacuity</strong> — all six conditions hold <em>simultaneously</em> at all 597 checks
+(199 <strong>interior</strong> arc points × 3 roots; the endpoints are not sampled — G7). The correction-6 version scores 199 failures under
+the same gate, so the gate is falsifiable rather than decorative.</li>
+<li><strong>G2 a trap</strong> — <code>polyroots</code> returns <code>|Im| ~ 2.6e-41</code> for the real root at <strong>one</strong>
+arc point, so a naive <code>Im ≠ 0</code> disjunct test misattributes it. It bites 1 time
+in 597: rare enough that a spot check sees a clean split and concludes the
+naive test is fine. Classified by root type instead.</li>
+<li><strong>G5, unanticipated</strong> — there are <strong>291</strong> real roots over 199 arc points, not
+199. On <code>|x| = 1</code> the cubic has real coefficients, the arc crosses the
+discriminant (<code>16c⁴−48c³+28c²+12c−31</code>, unique root in <code>[−1,1]</code> at
+<code>c* = −0.74221766588</code>), and at <strong>46</strong> of the points <em>all three</em> roots are real.
+Two consequences: <code>continuous_otherRoots</code>' collision branch is <strong>live</strong>, not
+defensive; and the real branch of <code>y ∈ notCut</code> must cover three roots there.</li>
+<li><strong>G6</strong> — the arc's real roots climb to <code>2cos(π/7) − 1</code>, the largest level-7
+root, as <code>φ → π</code>. The transport's endpoint <strong>is</strong> the level-7 configuration
+<code>sum_re_deformedV_at_neg_one</code> evaluates, not merely near it.</li>
+</ul>
+<p>Proved on the back of that (<code>FiveTwoRootStructure</code>, <code>FiveTwoTransport</code>, both
+<code>lake</code>-verified per module, sorry-free, axioms <code>[propext, Classical.choice, Quot.sound]</code>):</p>
+<ul>
+<li><code>unitCubic_shift</code> / <code>unitCubic_pos_of_one_le</code> / <code>unitCubic_root_lt_one</code> —
+expanding about <code>t = 1</code> gives <code>1 + (4−2c)s + (3−2c)s² + s³</code>, <strong>all coefficients
+positive for <code>c ≤ 1</code></strong>, so no real root reaches 1. This bounds <em>every</em> real
+root, which G5 says is required: <code>exists_pinning_data</code>'s distinguished
+<code>t ∈ (0,1)</code> would leave two of three unhandled at those 46 points.</li>
+<li><code>root_mem_notCut</code> — the real/complex case split, discharged.</li>
+<li><code>root_ne_zero</code>, <code>mul_root_ne_zero</code>, <code>div_root_ne_zero</code>, and
+<code>vSide_of_notCut_mul_div</code>, which reduces <code>VSide</code> to exactly its two
+root-dependent fields — the residue is now in a <strong>signature</strong>, not in prose.</li>
+</ul>
+<p>⚠ <strong><code>|x| = 1</code> in <code>root_mem_notCut</code> is load-bearing, and G6 proves it exactly.</strong>
+The curve is quadratic in <code>x</code>, so fixing a bad <code>y</code> and solving gives a
+counterexample outright: at <code>y = 2</code>, <code>2x² − 9x + 2 = 0</code> gives <code>x = (9±√65)/4</code>,
+both real, neither on the unit circle, with <code>y = 2 ∉ notCut</code>. Drop the hypothesis
+and the theorem is false. Recorded in the docstring so it is not later "simplified".</p>
+<h3>⚠⚠ 2026-08-08 — <code>VSide</code> is <strong>FALSE at <code>φ = π</code></strong>. Route 36 G7.</h3>
+<p>Found while attacking the last two fields, by measuring instead of assuming. It
+is the single most important thing in this bean.</p>
+<p>At the endpoint <code>x = −1</code> the three roots are the <strong>level-7 roots</strong> and are all
+real, so for each of them <code>Im(x·y) = y·sin φ</code> — and every imaginary part vanishes
+<em>simultaneously</em>. Two roots are still carried by <code>Re &#x3C; 1</code>. The third,
+<code>y = −2.2469796</code>, gives <code>x·y = +2.2469796</code>: real, <code>Re ≥ 1</code>, sitting exactly on
+Li₂'s cut. <strong><code>VSide.hc₂</code> and <code>hc₃</code> are false there.</strong></p>
+<p>So: <strong>prove <code>VSide</code> over <code>Ico 0 π</code>, never <code>Icc 0 π</code>.</strong> Any attempt at the closed
+interval is an attempt at something false.</p>
+<p>Three things this exposes, each worth keeping:</p>
+<ol>
+<li><strong>G1 structurally could not see it.</strong> It samples <code>φ = π(i+1)/(N+1)</code> — the
+<em>open</em> interval. "Holds at all 597 checks" would have been read as covering a
+point it never tested. The sampling was right by luck, not by design.</li>
+<li><strong>A naive evaluation reports the endpoint as FINE.</strong> <code>exp(iπ)</code> returns
+<code>−1 + 4.1e-43i</code>, and that spurious imaginary part satisfies <code>notCut</code>'s first
+disjunct. This is <strong>the same trap G2 documents, in a second place</strong> — and the
+first time it would have produced a false <em>pass</em> rather than a wrong reason.
+<code>x</code> must be built exactly as <code>mpc(-1, 0)</code>.</li>
+<li><strong>The transport is unaffected, and the reason is structural, not lucky.</strong>
+<code>envelopeS_total</code> asks for <code>ContinuousOn … (Icc 0 π)</code> but <code>HasDerivAt</code> only on
+<code>Ico 0 π</code>. The endpoint needs a <strong>value</strong>, not differentiability — and
+<code>sum_re_deformedV_at_neg_one</code> (<a href="../qou-asem/"><code>qou-asem</code></a>) already supplies that value at
+<code>x = −1</code> with no differentiability hypothesis in it. The two results meet
+exactly where this one has to stop.</li>
+</ol>
+<p>Recorded in the <code>VSide</code> docstring so it cannot be re-attempted quietly.</p>
+<h3>✅✅ <code>VSide</code> IS CLOSED on the open arc — all six fields, every root</h3>
+<pre><code>vSide_of_root (hx : |x| = 1) (hxim : x.im ≠ 0) (hc : curve x y = 0) : VSide x y
+</code></pre>
+<p>No root structure, no labelling, no case analysis left to the caller. Sorry-free,
+<code>lake</code>-verified (2584 jobs), axioms <code>[propext, Classical.choice, Quot.sound]</code>.
+Supersedes the intermediate <code>vSide_of_real_root</code> (real roots only), which is
+removed rather than left as clutter.</p>
+<p><code>hxim</code> is the open-arc condition and it is load-bearing, not decorative: at
+<code>φ = π</code> it is exactly what fails, and <code>VSide</code> fails with it. The theorem and G7's
+refutation are the same fact seen from two sides.</p>
+<p>The two hard fields went as follows.</p>
+<p><strong><code>hc₂</code> (<code>x·y ∈ notCut</code>) — the disjunction, used as a disjunction.</strong></p>
+<pre><code>mul_mem_notCut : x*y ∈ notCut
+</code></pre>
+<p>If <code>Im(x·y) ≠ 0</code>, done. If <code>x·y</code> is real — which G3 shows <em>does</em> happen, once, on
+<code>(0,π)</code> — then:</p>
+<pre><code>quintic_of_mul_real (hx : |x|=1) (hxim : x.im ≠ 0) (hc : curve x y = 0)
+  (hxy : x*y = r) : r⁵ − r³ + 1 = 0
+quintic_root_lt_one (h : r⁵ − r³ + 1 = 0) : r &#x3C; 1
+</code></pre>
+<p>pins the value and puts it below 1. <strong><code>quintic_of_mul_real</code> needs no Vieta and no
+root tracking</strong>, which is what made it cheap: substituting <code>x·y = r</code> into the
+curve (times <code>x²</code>) gives a cubic in <code>x</code> with <em>real</em> coefficients; on <code>|x| = 1</code> the
+quadratic <code>x² + 1 = 2·(Re x)·x</code> is the minimal polynomial of a non-real <code>x</code> over
+<code>ℝ</code>, so that cubic reduces to <code>α·x + β</code> with <code>α, β</code> real; <code>x.im ≠ 0</code> forces both
+to vanish; and <code>r⁵ − r³ + 1 = α + (r² + 2c)·β</code> identically. Both certificates
+were checked at generic <code>(r, c, x)</code> <strong>off</strong> the locus before any Lean was written.</p>
+<p><code>unitCircle_quadratic</code> was extracted from inside <code>curve_eq_unitCubic</code> for this,
+and <code>curve_eq_unitCubic</code> now uses it — one line instead of a repeated <code>nlinarith</code>.</p>
+<p><strong><code>hc₃</code> (<code>y/x ∈ notCut</code>) — free, via an involution nobody had noticed.</strong></p>
+<pre><code>curve_inv (hx0 : x ≠ 0) (y : ℂ) : curve x⁻¹ y * x² = curve x y
+</code></pre>
+<p><code>x ↦ x⁻¹</code> maps the curve to itself, so <code>y/x</code> is just <code>x·y</code> read at <code>x⁻¹</code> — which
+on <code>|x| = 1</code> differs only by the sign of <code>Im x</code>. <code>hc₃</code> needs no argument of its
+own, and this also <strong>explains</strong> G3's observation that the two crossings sit at the
+same <code>φ</code> with the same value: they are the same crossing.</p>
+<h3>✅ The <code>log(−y)</code> routing is settled — <code>log_neg_route</code></h3>
+<pre><code>log_neg_route (hx0 : x ≠ 0) (hc : curve x y = 0) :
+  −y ∈ slitPlane ∨ (0 &#x3C; y.re ∧ y.im = 0)
+</code></pre>
+<p><code>−y ∈ slitPlane</code> unfolds to <code>Re y &#x3C; 0 ∨ Im y ≠ 0</code>, so it fails <strong>precisely</strong> at a
+positive real <code>y</code>. Route 36 <strong>G8</strong> measures that neither route is droppable:
+exactly <strong>one</strong> root per arc point is positive real (199 of 597 — route 2), and
+the other 398 take route 1, either as a genuine complex pair (153 points) or, past
+the discriminant flip, as <em>negative</em> reals (46 points). Dropping route 2 would
+repeat correction 6 in a new place — a statement carrying only <code>slitPlane</code> is
+vacuous at that root.</p>
+<p>⚠ <strong>This settles the routing, not the derivative.</strong> Route 2's lemma is stated for
+a path <code>fun u => ((t u : ℝ) : ℂ)</code> — it needs <code>Yⱼ</code> <strong>real-valued near <code>φ</code></strong>, not
+merely real <em>at</em> <code>φ</code>. That is a condition on the labelling rather than on the
+root, so it folds into the concrete <code>Y₁ Y₂ Y₃</code> and is now the <em>only</em> thing the
+<code>log(−y)</code> hypotheses still want.</p>
+<h3>✅ The concrete labelling is FORCED — every piece is already a theorem</h3>
+<p>Route 36 <strong>G9</strong>. The construction is not a design choice; it is the only one that
+works, and it discharges G8's residue instead of inheriting it:</p>
+<pre><code>Y₁ φ = ((t (cos φ) : ℝ) : ℂ)        t(c) = the unique root of `unitCubic c` in (0,1)
+(Y₂ φ, Y₃ φ) = otherRoots (t − 2c) (t² − 2ct + 2c + 1)
+</code></pre>
+<p>Four facts make it well defined, and <strong>all four are already proved</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>need</th>
+<th>supplied by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t</code> exists</td>
+<td><code>exists_root_mem_Ioo</code></td>
+</tr>
+<tr>
+<td><code>t</code> is <strong>single-valued</strong></td>
+<td><code>real_root_neg_of_ne</code> — the other real roots are negative</td>
+</tr>
+<tr>
+<td><code>t</code> is differentiable in <code>c</code></td>
+<td><code>ImplicitScalar</code> + <code>unitCubic_deriv_ne_zero</code> (<code>∂p/∂y ≥ 7/4</code>)</td>
+</tr>
+<tr>
+<td><code>(Y₂,Y₃)</code> continuous through the collision</td>
+<td><code>continuous_otherRoots</code></td>
+</tr>
+</tbody>
+</table>
+<p>Measured on 399 arc points: the <code>(0,1)</code> root is unique at every one, <code>t</code> ranges over
+<strong><code>[0.4301680, 0.8019354]</code></strong> — bounded away from both ends, so
+<code>unitCubic_deriv_ge</code>'s <code>0 &#x3C; t &#x3C; 1</code> holds with margin — and <code>|dt/dφ| ≲ 0.233</code>. The
+endpoints cross-check against G6 independently: <code>t → 0.4301597</code> at <code>φ = 0</code> (the
+real root at <code>x = +1</code>) and <code>t → 0.8019377 = 2cos(π/7) − 1</code> at <code>φ = π</code>, the largest
+level-7 root.</p>
+<p><strong>And it closes G8's residue.</strong> G8 noted that route 2's lemma is stated for a path
+<code>fun u => ((t u : ℝ) : ℂ)</code>, so it needs <code>Y</code> real-valued <em>near</em> <code>φ</code>, not merely real
+<em>at</em> <code>φ</code> — a condition on the labelling rather than the root. <code>Y₁</code> above is
+real-valued <strong>by construction</strong>, which is exactly that shape. Better: G9 measures
+that the <code>(0,1)</code> root <em>is</em> the unique <strong>positive real</strong> root, i.e. precisely the one
+<code>log_neg_route</code> sends to route 2. The two fit without adjustment.</p>
+<p><strong>Still open:</strong> the Lean assembly — defining <code>t(c)</code> from the existence and
+uniqueness theorems and differentiating it through <code>ImplicitScalar</code>. The pieces
+are proved; what is missing is putting them together, and this lane's record says
+that is exactly where unexamined regions hide.</p>
+<h3>✅ <code>realRoot</code> is a differentiable function of <code>c</code> — <code>FiveTwoRootLabelling.lean</code></h3>
+<pre><code>realRoot (c : ℝ) : ℝ                       the root of `unitCubic c` in (0,1)
+eq_realRoot'  (hc : c &#x3C; 3/2) (h0 : 0 &#x3C; r) (hp : unitCubic c r = 0) : r = realRoot c
+hasDerivAt_realRoot (hc : c &#x3C; 3/2) :
+  HasDerivAt realRoot (−(−2t² + 2t) / (3t² − 4ct + 2c + 1)) c
+</code></pre>
+<p>The derivative was checked against a numerical derivative at seven values of <code>c</code>
+spanning the arc, agreeing to <strong>5.7e-42</strong>, <em>before</em> any Lean was written. At
+<code>c = 3/4</code> it is exactly <code>−2/7</code> — the point where <code>unitCubic_deriv_ge</code>'s bound
+<code>7/4</code> is attained, so the two results meet on the nose.</p>
+<p><strong><code>eq_realRoot</code> came out stronger than drafted.</strong> It was written with <code>r &#x3C; 1</code> and
+Lean flagged that hypothesis as unused — correctly: <code>real_root_neg_of_ne</code> makes
+every root other than <code>realRoot c</code> negative, so <em>any positive</em> root equals it, no
+upper bound needed. That is Route 36 G8's "exactly one positive real root per arc
+point", in the form a proof can use.</p>
+<h3>⚠→✅ The <code>φ = 0</code> endpoint: a real obstruction, then removed</h3>
+<p>A first version carried <code>hc : c &#x3C; 1</code>, excluding <code>c = 1</code> — which is <code>φ = 0</code>, an
+endpoint of the transport. That would have cost an <strong>exceptional point</strong>, and
+<code>envelopeS_total</code> tolerates exactly one, already spent on the collision at
+<code>φ₀ = 137.9206708879635°</code>. Two exceptions would have meant <strong>Gap A does not close
+by assembling what is already proved</strong> — the opposite of what this bean's
+remaining-work line implied. It was recorded as such before being attacked.</p>
+<p>It is removed, and the fix is algebra rather than analysis. Uniqueness has a
+<strong>second, independent proof</strong> near <code>c = 1</code>: <code>∂p/∂t = 3t² − 4ct + (2c+1)</code> has
+discriminant-in-<code>t</code> equal to <code>16c² − 24c − 12</code>, negative on
+<code>c ∈ (−0.3956…, 1.8956…)</code>. So on <code>[1/2, 3/2]</code> the cubic is strictly <em>increasing</em>,
+hence injective, hence has at most one real root anywhere — <code>strictMono_unitCubic</code>,
+with no root structure at all.</p>
+<table>
+<thead>
+<tr>
+<th>regime</th>
+<th>covers</th>
+<th>via</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>real_root_neg_of_ne</code></td>
+<td><code>c ≤ 1</code></td>
+<td>the other real roots are negative</td>
+</tr>
+<tr>
+<td><code>strictMono_unitCubic</code></td>
+<td><code>[1/2, 3/2]</code></td>
+<td>positive derivative ⟹ injective</td>
+</tr>
+</tbody>
+</table>
+<p>They overlap on <code>[1/2, 1]</code>, so together they give uniqueness for every <code>c &#x3C; 3/2</code>
+— the entire arc range <code>[−1,1]</code> <em>plus</em> a two-sided neighbourhood of the endpoint.
+<code>c = 1</code> is interior; <code>φ = 0</code> needs no exception; <code>envelopeS_total</code>'s one exception
+stays available for <code>φ₀</code>, which is what it was for.</p>
+<p>⚠ <code>unitCubic_deriv_pos</code> is <strong>not</strong> <code>unitCubic_deriv_ge</code>. The latter bounds the
+derivative <em>at a root in <code>(0,1)</code></em>; the former has no root hypothesis and no
+constraint on <code>t</code>, which is exactly what monotonicity needs. Conflating them
+would give a strictly weaker statement that does not prove injectivity.</p>
+<p><strong>Still open:</strong> composing <code>realRoot</code> with <code>cos</code> to get <code>Y₁</code>, building <code>(Y₂, Y₃)</code>
+from <code>otherRoots</code>, and feeding the three into <code>hasDerivAt_envelopeS</code>.</p>
+<h3>The last two obligations, stated exactly</h3>
+<p>Everything else in the transport chain is proved and instantiated at the concrete
+labelling. <strong>Obligation (2) is now CLOSED</strong> — see the section below it. One
+remains, and both have their dead ends gated rather than remembered.</p>
+<p><strong>(1) <code>heⱼ</code> at the pair — needs <code>k = 0</code> in <code>dVdy·y ∈ 2πi·ℤ</code>.</strong></p>
+<p>Equivalent form worth keeping: <code>Re(dVdy·Y′) = k·2π·Im(Y′/y)</code> and
+<code>Im(Y′/y) = d(arg y)/dφ</code>, so</p>
+<pre><code>heⱼ  ⟺  k · d(arg y)/dφ = 0.
+</code></pre>
+<p>At the <em>real</em> root <code>arg y ≡ 0</code>, so <code>k</code> never matters — which is exactly why
+<code>re_dVdy_mul_eq_zero_of_real</code> needs no pinning. At the pair <code>arg y</code> is not
+constant, so <code>k = 0</code> is unavoidable.</p>
+<table>
+<thead>
+<tr>
+<th>route</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bound the four <code>arg</code>s separately</td>
+<td>❌ <strong>closed</strong> — Route 36 G13: they sum to 11.857 > 2π</td>
+</tr>
+<tr>
+<td>saddle identity <code>(1−xy)(1−y/x) = y²/(1−y)</code></td>
+<td>❌ <strong>closed</strong> — Route 36 G14: leaves <code>m = ±1</code>, never 0</td>
+</tr>
+<tr>
+<td>three <code>Complex.log_mul</code> splits</td>
+<td>❌ <strong>closed</strong> — Route 38 G2: split (iii) is FALSE wherever <code>Re y > 0</code></td>
+</tr>
+<tr>
+<td><strong>a four-regime interval argument</strong></td>
+<td>✅ <strong>found and measured</strong> — Route 38 G9–G13</td>
+</tr>
+</tbody>
+</table>
+<h3>✅ ROUTE FOUND — Route 38, four regimes, 15 gates all pass</h3>
+<p>Write <code>A = arg(1−y)</code>, <code>a₁ = arg(1−xy)</code>, <code>a₂ = arg(1−y/x)</code>, <code>C = 2·arg(−y)</code>. Then
+<code>A + a₁ + a₂ − C = 2πk</code> — that is just <code>exists_int_dVdy_mul</code> with imaginary parts
+taken — so <strong><code>k = 0</code> follows from any bound putting the total strictly inside
+<code>(−2π, 2π)</code></strong>. In each of four regimes the four components lie in intervals whose
+<em>sum</em> is strictly inside it. Route 38 G13 checks each component against its
+claimed interval and <strong>computes</strong> the summed interval rather than asserting it.</p>
+<table>
+<thead>
+<tr>
+<th>regime</th>
+<th>what supplies the missing <code>π/2</code></th>
+<th>summed interval</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>complex pair, <code>Re y > 0</code></td>
+<td><code>Re y = cos φ − t/2</code> with <code>t > 0</code> forces <code>cos φ > 0</code>, so every term of <code>Im(xy) = cos φ·Im y + sin φ·Re y</code> carries the sign of <code>Im y</code></td>
+<td><code>(−3π/2, 2π)</code></td>
+<td>160</td>
+</tr>
+<tr>
+<td>complex pair, <code>Re y ≤ 0</code>, <code>cos φ ≤ 0</code></td>
+<td>both terms of <code>Im(xy)</code> flip</td>
+<td><code>(−3π/2, 2π)</code></td>
+<td>107</td>
+</tr>
+<tr>
+<td>complex pair, <code>Re y ≤ 0</code>, <code>cos φ > 0</code></td>
+<td><strong>an identity, not a sign</strong>: <code>Re(xy) + Re(y/x) = 2cos φ·Re y ≤ 0</code>, so one factor has <code>Re ≤ 0</code> and its <code>arg</code> lies in <code>(−π/2, π/2)</code></td>
+<td><code>(−2π, 2π)</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td>real pair (past the discriminant)</td>
+<td>both roots are <strong>negative</strong>, so <code>A = 0</code> and <code>C = 0</code> outright and the total collapses to <code>a₁ + a₂</code></td>
+<td><code>(−π, π)</code></td>
+<td>186</td>
+</tr>
+</tbody>
+</table>
+<p>Every regime is non-empty, so none is decorative — regime 3 is the smallest at 40
+checks and is the only one no sign argument reaches.</p>
+<p><strong>Only <code>Im y > 0</code> is analysed.</strong> <code>Ypair.2 = conj Ypair.1</code> (<code>Ypair_conj</code>, proved),
+and on <code>|x| = 1</code> conjugation swaps <code>x·y</code> with <code>y/x</code>, so <code>S(conj y) = −S(y)</code> and
+the second branch is free (G14).</p>
+<p>⚠ <strong>The tree's four sign facts are really TWO inequalities.</strong> Writing <code>y = p+qi</code>,
+<code>x = c+si</code>: <code>cq − sp > 0</code> (unconditional) <em>is</em> both <code>im_div_Ypair_fst_pos</code> and
+<code>im_mul_Ypair_snd_neg</code>; <code>cq + sp &#x3C; 0</code> (needs <code>c &#x3C; 0</code>) <em>is</em> both
+<code>im_mul_Ypair_fst_neg</code> and <code>im_div_Ypair_snd_pos</code>. A first draft of Route 38's
+gates mirrored each inequality branch-by-branch with a sign factor and <strong>failed</strong>
+— <code>Im(x·y)</code> for one branch pairs with <code>Im(y/x)</code> for the <em>other</em>, not with itself.
+Conjugation is the only correct symmetry here.</p>
+<p>⚠ <strong><code>im_mul_Ypair_fst_neg</code>'s <code>cos φ &#x3C; 0</code> is not a gap to be filled.</strong> Route 38 G3
+measures that it genuinely fails at 181 of 400 arc points, all at <code>cos φ > 0</code> —
+and that failure region <em>is</em> regime 1, where the <strong>opposite</strong> sign is what
+supplies the bound. Strengthening the lemma would be attempting something false.</p>
+<h3>✅✅ <code>heⱼ</code> IS CLOSED — both pair branches, <code>Ico 0 π</code></h3>
+<pre><code>he_Ypair (h : pairDisc φ &#x3C; 0) (hlo : 0 ≤ φ) (hhi : φ &#x3C; π) (Y' : ℂ) :
+  (dVdy (arcX φ) (Ypair φ).1 * Y').re = 0
+    ∧ (dVdy (arcX φ) (Ypair φ).2 * Y').re = 0
+</code></pre>
+<p><code>QOU/QBeta/FiveTwoPairSaddle.lean</code> (new, the abstract half) +
+<code>QOU/QBeta/FiveTwoEnvelopeInstance.lean</code> (the instantiation). Both <code>lake</code>-verified
+per module, sorry-free, warning-free; every load-bearing declaration audits to
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><strong>It comes out STRONGER than the hypothesis asks.</strong> <code>hasDerivAt_envelopeS</code> wants
+<code>(∂V/∂y · Y′).re = 0</code>, i.e. the derivative <em>annihilated</em>. What is proved is
+<code>∂V/∂y = 0</code> outright (<code>dVdy_Ypair_fst_eq_zero</code>, <code>dVdy_Ypair_snd_eq_zero</code>), so it
+holds <strong>for every <code>Y′</code></strong> and nothing about the labelling's derivative is needed.</p>
+<p>The chain:</p>
+<ol>
+<li><code>dVdy_eq_zero_of_argSum_bound</code> — take imaginary parts in <code>exists_int_dVdy_mul</code>
+and <code>argSum = k·2π</code>, so <strong>any</strong> bound under <code>2π</code> forces <code>k = 0</code>.</li>
+<li>the four regime bounds, dispatched by <code>Re y = cos φ − t/2</code> and <code>sign(cos φ)</code>.
+The dispatch is <strong>three-way, not four-way</strong>, and that is not a simplification:
+<code>t > 0</code> makes <code>Re y > 0</code> <em>force</em> <code>cos φ > 0</code>, so the fourth cell is empty.</li>
+<li>the conjugate branch by <code>argSum_conj</code>, not by mirroring.</li>
+</ol>
+<h3>✅ Two things the instantiation needed that were not obvious</h3>
+<p><strong>The <code>Ico</code> endpoint has to be argued, not inherited.</strong> <code>im_div_Ypair_fst_pos</code>
+carries <code>0 &#x3C; x.im</code>, i.e. <strong>strictly</strong> <code>sin φ > 0</code>, and <code>VSide</code> carries
+<code>x.im ≠ 0</code> — both fail at <code>φ = 0</code>, which <code>envelopeS_total</code> needs. <code>sin φ = 0</code> on
+<code>[0,π)</code> forces <code>φ = 0</code> (<code>Real.sin_eq_zero_iff_of_lt_of_lt</code>), where <code>arcX 0 = 1</code>
+and all three side conditions collapse to <code>1 − y ≠ 0</code>. Working on the open
+interval instead would have left a hole exactly at the point the transport
+starts from.</p>
+<p><strong><code>argSum_conj</code>'s four <code>arg ≠ π</code> side conditions are load-bearing.</strong>
+<code>Complex.arg_conj</code> is <code>if arg x = π then π else −arg x</code>, so a term sitting on
+<code>log</code>'s cut does <strong>not</strong> flip, and the identity would break by <code>2π</code> — precisely
+the size of error that decides <code>k</code>. Each is discharged from <code>notCut</code>:
+<code>w ∈ notCut</code> with <code>Im w = 0</code> forces <code>Re w &#x3C; 1</code>, hence <code>Re(1−w) > 0</code>, hence
+<code>arg(1−w) = 0</code> (<code>arg_one_sub_ne_pi</code>). The fourth, <code>arg(−y) ≠ π</code>, is <code>Im y ≠ 0</code>.</p>
+<h3>⚠⚠ <code>heⱼ</code> is FALSE at <code>φ = π</code>, on <code>Ypair.2</code> — Route 38 G15</h3>
+<p><code>S = 2π</code> there, so <code>k = ±1</code>. <strong>The second time in this lane an endpoint has hidden
+behind open-interval sampling</strong> (Route 36 G7 was the first), and the cause is
+identical to VSide's endpoint failure: <code>x·y = 2.2469796</code> lands ON Li₂'s cut, so
+<code>a₁ = a₂ = π</code> instead of cancelling. Benign for the same structural reason —
+<code>envelopeS_total</code> needs <code>HasDerivAt</code> only on <code>Ico 0 π</code>. Evaluated at
+<code>x = mpc(-1,0)</code> exactly; <code>exp(iπ)</code> returns <code>−1 + 4.1e-43i</code> and reports a clean 0.</p>
+<h3>Why the <em>obvious</em> route is closed, and what <code>S = 0</code> really is</h3>
+<p><code>S = 0</code> is <strong>equivalent</strong> to three <code>Complex.log_mul</code> splits holding at once:</p>
+<pre><code>(i)   log(1−xy) + log(1−y/x) = log((1−xy)(1−y/x))
+(ii)  log(1−y)  + log(that)  = log(y²)
+(iii) 2·log(−y)              = log(y²)
+</code></pre>
+<p>and <strong>(iii) is false wherever <code>Re y > 0</code></strong> — 320 of 800 checks, all with the pair
+genuinely complex. Route 38 G2 measures each wrap integer: <code>n₁ ≡ 0</code> (split (i) is
+free, G4) and <code>n₂ = n₃ ∈ {−1,0,1}</code>. So <code>S = 0</code> holds by <strong>wrap cancellation</strong>,
+not because the splits are legitimate, and a proof that performs the three splits
+unconditionally is proving something false.</p>
+<p><strong>(2) <code>hcont</code> at <code>φ = π</code> — and it is ONE-SIDED, not 2-D (G11, corrected).</strong></p>
+<p><code>envelope_integrate</code> takes <code>ContinuousOn S (Icc 0 b)</code> — the <strong>closed</strong> interval —
+so this cannot be dodged by working on <code>Ico</code>.</p>
+<p>Two thirds of it are already theorems:</p>
+<ul>
+<li><strong>which side the value sits on</strong> — <code>arg_one_sub_mul_ofReal</code> gives <code>arg = +π</code> on
+the negative part of <code>1 − x·t</code>, which is precisely the limit from <code>Im &#x3C; 0</code>;</li>
+<li><strong>continuity along the real ray</strong>, across the cut —
+<code>continuousOn_cLiTwoExt_ofReal_Icc'</code>, for any <code>b > 0</code>.</li>
+</ul>
+<p>What is missing is continuity along a <strong>non-real</strong> approach: the arc reaches
+<code>x·y → 2.2469796</code> with <code>Im(x·y) ≈ −r·(π−φ)</code>, not along the real axis. And it is <strong>one
+term, not three</strong>: at <code>φ = π</code> the branches are <code>Yreal = 0.8019377</code>,
+<code>Ypair.1 = −0.5549581</code>, <code>Ypair.2 = −2.2469796</code>, so <code>x·y</code> is <code>−0.8019</code>, <code>+0.5550</code>,
+<code>+2.2470</code> — only <code>Ypair.2</code> reaches the cut. (<code>pairDisc(π) = 2.8629 > 0</code>, so
+<code>otherRoots</code> is in its real branch there.) So the
+needed statement is <code>cLiTwoExt</code> continuous at a cut point restricted to
+<code>{w | w.im ≤ 0}</code> — one-sided, and a dominated-convergence argument on the
+defining integral rather than a two-dimensional continuity theorem about <code>Re Li₂</code>.</p>
+<p>✅ <strong>And the pointwise half is now proved, for free.</strong> Mathlib already has
+<code>Complex.continuousWithinAt_log_of_re_neg_of_im_zero</code>: <code>log</code> is continuous at a
+<em>negative real</em> restricted to the <strong>upper</strong> half plane <code>{0 ≤ z.im}</code>. And
+<code>w ↦ 1 − w·t</code> carries <code>{Im w ≤ 0}</code> into <code>{0 ≤ Im z}</code> for <code>t > 0</code>, since
+<code>Im(1 − w·t) = −t·Im w</code>. So approaching the cut <em>from below in <code>w</code></em> is
+approaching <code>log</code>'s cut <em>from above in <code>1 − w·t</code></em> — the conventions agree, and
+Lean's principal branch already sits there (<code>arg_one_sub_mul_ofReal</code>):</p>
+<pre><code>continuousWithinAt_clog_one_sub_mul (ht : 0 &#x3C; t)
+  (hre : (1 − w₀·t).re &#x3C; 0) (him : (1 − w₀·t).im = 0) :
+  ContinuousWithinAt (fun w => log (1 − w·t)) {w | w.im ≤ 0} w₀
+</code></pre>
+<p><code>ComplexDilogarithmOnCut.lean</code>, <code>lake</code>-verified (2709 jobs), sorry-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<h3>⚠⚠ "Dominated convergence alone" was NOT achievable — Route 37</h3>
+<p>The line above this one used to read <em>"what is left of G11 is dominated
+convergence alone — a uniform integrable bound for <code>‖log(1−wt)/t‖</code> near <code>w₀</code>"</em>.
+<strong>No such bound exists</strong>, and the reason is one line: the integrand's log
+singularity sits at <code>t = 1/w</code> and <strong>moves with <code>w</code></strong>. For every <code>t</code> near <code>1/w₀</code>
+the point <code>w = 1/t</code> is real, lies in the approach set, and sends <code>|log(1−wt)|</code> to
+infinity — so the pointwise supremum over any neighbourhood is <code>+∞</code> on a whole
+interval of <code>t</code>, and no <code>w</code>-independent dominating function exists at any
+strength. (Vitali / uniform integrability would work; Mathlib has it in no usable
+shape.)</p>
+<p>That is a different failure from the two before it. The first two revisions
+over-<em>estimated</em> a step that turned out cheap; this one named a <strong>technique</strong>,
+and the technique was the thing that was false. "Not yet priced" and "priced
+wrong" look identical in a bean until someone tries it.</p>
+<h3>✅✅ OBLIGATION (2) IS CLOSED — <code>ComplexDilogarithmInversion.lean</code></h3>
+<pre><code>continuousAt_re_cLiTwoExt (hx : 1 &#x3C; x) :
+  ContinuousAt (fun w : ℂ => (cLiTwoExt w).re) (x : ℂ)
+</code></pre>
+<p><code>lake build QOU.MathlibExt.ComplexDilogarithmInversion</code> — 3232 jobs, exit 0, no
+errors, no warnings, sorry-free; all ten declarations audit to
+<code>[propext, Classical.choice, Quot.sound]</code>. Wired into <code>QOU.lean</code>; orphan gate
+clean.</p>
+<p><strong>2-D, not one-sided</strong> — which is what G11's <em>first</em> version asked for and I
+retracted as an over-statement. It was not an over-statement; it is the natural
+shape here, and it costs nothing extra over one side. The transport needs both:
+Route 37 G8 measures that at <code>φ → π</code> the argument <code>x·y</code> reaches <code>w₀</code> from
+<strong>below</strong> and <code>y/x</code> reaches the <strong>same point</strong> from <strong>above</strong>, so a one-sided
+theorem would have had to be proved twice, in mirror image.</p>
+<p>The carrier is the <strong>inversion formula on <code>ℂ ∖ [0,∞)</code></strong>, as a full complex
+equation:</p>
+<pre><code>invCombo w = cLiTwoExt w + cLiTwoExt w⁻¹ + log(−w)²/2 = −π²/6
+</code></pre>
+<p>Read as <code>Li₂(w) = −π²/6 − Li₂(1/w) − ½log(−w)²</code>, the singular structure at <code>w₀</code>
+is carried <strong>entirely by an elementary function</strong>: <code>1/w₀ = 0.445</code> is an interior
+point where <code>analyticOnNhd_cLiTwoExt</code> already gives continuity, and <code>log(−w)²</code> is
+elementary. Four pieces, each with a reason it is not free:</p>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>why it costs something</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invDomain = ℂ ∖ [0,∞)</code> <strong>connected</strong></td>
+<td>the constant is pinned at <code>−1</code>, an <em>interior</em> point. On a half plane the only computable base point (<code>−1</code> again) sits on the <strong>boundary</strong> and the constant would need a limit. <code>-slitPlane</code> + <code>starConvex_one_slitPlane.neg</code> gives it in three lines</td>
+</tr>
+<tr>
+<td><code>log(1−1/w) + log(−w) = log(1−w)</code></td>
+<td>needs <code>arg(1−1/w) + arg(−w) ∈ (−π,π]</code>. The two args have strictly <strong>opposite</strong> signs on <code>ℂ ∖ [0,∞)</code>; on <code>(0,1)</code> both are <code>+π</code> and the sum is <code>2π</code> — Route 37 G5 checks it <strong>fails</strong> there, so the domain is load-bearing, not defensive</td>
+</tr>
+<tr>
+<td><code>Re(log(−w)²) = (log‖w‖)² − (|arg w| − π)²</code></td>
+<td>the whole theorem, in one rewrite. <code>arg(−w)</code> jumps by <code>2π</code> across the positive reals; <code>|arg w|</code> does not jump there at all</td>
+</tr>
+<tr>
+<td>the value <strong>on</strong> the cut</td>
+<td><code>re_inversion_identity</code>, already proved — for real <code>x ≥ 1</code> <strong>only</strong>, which is exactly why nothing stronger than <code>.re</code> is claimed</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ <strong><code>.re</code> is load-bearing, not cosmetic.</strong> <code>cLiTwoExt</code> <em>jumps</em> across the cut, by
+<code>2πi·log x</code> (Route 37 G4 measures 9.45 at <code>x = 4.5</code>). A statement about
+<code>cLiTwoExt</code> unqualified would be <strong>false</strong>. <code>envelopeS</code> takes <code>.re</code> of every
+term, which is the only reason the endpoint is reachable at all.</p>
+<p>⚠ <strong>Which boundary value Lean computes.</strong> Lean's <code>Complex.log</code> takes <code>arg = +π</code>
+on the negative reals, and <code>1 − x·t</code> is a negative real once <code>t > 1/x</code>. So
+<code>cLiTwoExt x</code> is the limit from <strong>below</strong>, <code>Li₂(x − i0)</code>, <code>Im = −π·log x</code>. Route
+37 G3 pins this against the independently known jump <code>2πi·log x</code>; getting it
+backwards flips the sign of the <code>log(−w)²</code> correction and <strong>every other gate
+still passes</strong>.</p>
+<p><strong>Bonus: <code>deformedV</code>'s fourth term comes free.</strong> <code>deformedV</code> ends in
+<code>log(−y)²</code>, and at <code>φ = π</code> the real branch is <code>Yreal = 0.8019377 > 0</code>, so <code>−y</code>
+is a negative real — on <code>log</code>'s cut. <code>continuousAt_re_log_neg_sq</code> (<code>0 &#x3C; w.re</code>)
+covers that term as a 2-D statement too, so the same lemma discharges it.</p>
+<p>Route 37, <strong>11 gates, all pass</strong>. G0 is a regression gate on the quadrature
+split — the reference integral is <em>wrong</em> without it, and this lane has already
+shipped a partial version of that fix which repaired the on-cut value while
+leaving every off-cut comparison quietly wrong. G4 and G8 gate on the <strong>ratio</strong>
+<code>gap/ε</code> across six decades, not on a small residual at the finest sample: the
+gap at <code>ε = 1e-3</code> is <code>2.4e-3</code>, so a fixed threshold would only have been
+reporting how small <code>ε</code> was.</p>
+<p>⚠ The earlier note said G11's first version "asked for the harder thing
+(<code>Re Li₂</code> continuous across the cut)" and called it my over-statement. <strong>That
+retraction was itself wrong</strong> and is withdrawn: the 2-D statement is what got
+proved, and it is what the transport needs.</p>
+<h3>⚠⚠ G3 RETRACTED — <code>x·y</code> <strong>does</strong> become real, and the crossing is exact</h3>
+<p>The original G3 claimed <code>x·y</code> and <code>y/x</code> are <strong>never</strong> real on the arc, so their
+<code>notCut</code> membership "needs no case split at all". <strong>False.</strong> The gate passed on a
+grid minimum of <code>|Im(x·y)|</code> tested against <code>1e-6</code> — and a grid minimum is not a
+lower bound. Refining the grid shrank it like <code>1/N</code> (<code>0.00587</code> at N = 399,
+<code>0.00215</code> at N = 999), which is the signature of a simple <strong>zero crossing</strong>.</p>
+<p>There is exactly one on <code>(0,π)</code>, found by bisecting the <em>symmetric</em>
+<code>∏ⱼ Im(x·yⱼ)</code> so the search needs no branch tracking. At it <code>x·y</code> is real with</p>
+<pre><code>r = −1.2365057033914990243   the unique real root of   r⁵ − r³ + 1 = 0
+</code></pre>
+<p>and <code>c = r(1+r)/2</code>, <code>t = 1/r²</code> — all three matching to <strong>20 digits</strong>. Vieta gives
+it: <code>x·y₂ = r</code> real with <code>|x| = 1</code> forces <code>y₂ = r·conj x</code>, hence <code>y₃ = r·x</code>, and
+substituting into the curve makes <code>x</code> a root of a cubic with <strong>real</strong>
+coefficients; <code>x</code> is non-real on the open arc, so <code>conj x</code> is a root too and the
+third is <code>−r²</code>. (<code>x·y₂</code> and <code>y₃/x</code> are the <em>same</em> real number there, which is why
+both crossings coincide.)</p>
+<p><code>notCut</code> still holds — <strong>via <code>Re &#x3C; 1</code>, not via <code>Im ≠ 0</code>.</strong> So the proof obligation
+is the <em>opposite</em> of what the retracted claim said, and the disjunction is
+genuinely needed.</p>
+<p>✅ The Lean consequence that makes it benign is proved:</p>
+<pre><code>quintic_root_lt_one (h : r⁵ − r³ + 1 = 0) : r &#x3C; 1
+</code></pre>
+<p>because <code>r ≥ 1</code> forces <code>r⁵ − r³ + 1 = r³(r²−1) + 1 ≥ 1 > 0</code>.</p>
+<p><strong>Both retractions this session share one shape:</strong> a <em>negative</em> claim ("never
+real", "holds everywhere") backed by <em>positive samples on a grid</em>. Neither can be
+established that way. Where Route 36 now asserts a "never" it evaluates an exact
+endpoint or bisects a symmetric function — not a denser grid.</p>
+<p><strong><code>VSide</code> is no longer open</strong> — see the section above. <code>exists_pinning_data</code>'s
+sign facts turned out not to be needed for it at all: the route through the
+crossing (<code>Im ≠ 0</code> away from <code>φ*</code>, <code>quintic_root_lt_one</code> at it) is uniform in the
+root and needs no per-root labelling, which is what made <code>hc₂</code> land in one
+theorem instead of a case analysis over <code>y₂</code>, <code>y₃</code> and <code>c</code>'s sign.</p>
+<p>⚠ Note also what G3's <em>other</em> number meant: <code>min |Im(x·y)| = 0.00676</code> at
+<code>φ = 0.0157</code> belongs to the <strong>real</strong> root (<code>t·sin φ → 0</code> as <code>φ → 0</code>), not the
+pair. That one is harmless — <code>Re(x·t) = t·cos φ &#x3C; 1</code> carries it — but it is the
+<em>same</em> degeneration that is fatal at <code>φ = π</code>, where <code>Re</code> does not.</p>
+<h3>The original "what remains: (a) only" note, superseded</h3>
+<p>A locally differentiable labelling on <code>[0,π] ∖ {φ₀}</code>, and the real root <code>t(φ)</code>
+globally. The scalar IFT (<code>QOU.MathlibExt.ImplicitScalar</code>, proved) supplies it,
+with non-degeneracy from <code>|∂p/∂y| ≥ 1.75</code> at the real root (Route 32 G8). Then
+<code>envelopeS_total</code>'s exceptional-point form closes the transport.</p>
+<p>Note the pieces now sit on both sides of <code>φ₀</code>: <code>continuous_otherRoots</code> handles
+the collision, the IFT handles everything else, and <code>envelopeS_total</code> glues them
+with one point excluded.</p>
+<h2>✅ THE ASSEMBLY IS DONE — and it found two things</h2>
+<pre><code>hasDerivAt_envelopeS_concrete (hd : pairDisc φ &#x3C; 0) (hlo : 0 &#x3C; φ) (hhi : φ &#x3C; π) :
+  HasDerivAt (envelopeS Yreal (fun u => (Ypair u).1) (fun u => (Ypair u).2)) (2*φ) φ
+</code></pre>
+<p><code>FiveTwoEnvelopeInstance.lean</code>, <code>lake</code>-verified, sorry-free, warning-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>. All <strong>fourteen</strong> hypotheses of
+<code>hasDerivAt_envelopeS</code> are now theorems about <code>Yreal</code> / <code>Ypair</code>; nothing about
+the labelling is left for a caller to supply.</p>
+<p>This bean predicted that assembly is "exactly where unexamined regions hide". It
+was right, twice.</p>
+<h3>✅ FINDING 1 — <code>envelopeS_total</code>'s <code>Ico</code> was too strong, and <code>φ = 0</code> dissolves</h3>
+<pre><code>total_of_deriv_on_ioo (hc0 : 0 &#x3C; c) (hcb : c &#x3C; b)
+  (hcont : ContinuousOn f (Icc 0 b))
+  (hderiv : ∀ φ ∈ Ioo 0 b, φ ≠ c → HasDerivAt f (2*φ) φ) :
+  f b = f 0 + b²
+envelopeS_total_of_ioo …   -- same conclusion as envelopeS_total, Ico → Ioo
+</code></pre>
+<p><code>envelopeS_total</code> demanded the derivative on <code>Ico 0 π</code>, <strong>including <code>φ = 0</code></strong> —
+where three inputs (<code>vSide_*</code>, <code>logSumA_concrete</code>, <code>logSumB_concrete</code>) all carry
+<code>sin φ ≠ 0</code> and stop. That looked like the last obstruction.</p>
+<p>It is not an obstruction; it is a hypothesis that was never needed.
+<code>intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le</code> wants the derivative on
+the <strong>open</strong> interval with continuity on the closed one, so splitting at the
+exceptional point disposes of <code>φ₀</code> <strong>and both endpoints at once</strong>. The <code>Ico</code> form
+was written when the exceptional point was the only endpoint in view.</p>
+<p>⚠ Record this shape: <em>a blocker that is really an over-strong hypothesis in your
+own upstream lemma.</em> Three of this lane's four "blockers" have now dissolved on
+contact, and two of them were mine to begin with.</p>
+<h3>✅ FINDING 2 IS CLOSED — the real-pair regime, and it cost one inequality</h3>
+<pre><code>hasDerivAt_Ypair_fst_real / _snd_real (h : 0 &#x3C; pairDisc φ)
+he_Ypair_real (h : 0 &#x3C; pairDisc φ) (hsin : 0 &#x3C; sin φ) (Y' : ℂ)
+logSumB_concrete_real
+hasDerivAt_envelopeS_concrete_real (hd : 0 &#x3C; pairDisc φ) (0 &#x3C; φ) (φ &#x3C; π)
+</code></pre>
+<p>and the two regimes joined:</p>
+<pre><code>hasDerivAt_envelopeS_concrete_of_ne (hd : pairDisc φ ≠ 0) (0 &#x3C; φ) (φ &#x3C; π) :
+  HasDerivAt (envelopeS Yreal Ypair.1 Ypair.2) (2*φ) φ
+</code></pre>
+<p><code>pairDisc φ ≠ 0</code> — <em>not at the collision</em> — is now the <strong>only</strong> hypothesis
+besides being in the open interval.</p>
+<p><strong>The one real step is <code>pairBeta_pos</code>.</strong> Everything on the real branch turns on
+both roots being <strong>negative</strong>, which is <code>β > 0</code> and <code>γ > 0</code>. <code>γ = 1/t > 0</code> is free
+from <code>gamma_rel</code>. <code>β > 0</code> is not free, and it is not "obvious from the picture"
+either — if it failed both roots would be <em>positive</em>, contradicting Route 36 G8's
+measurement that exactly one root per arc point is positive real. Proved from
+<code>pairDisc > 0</code> alone: if <code>β ≤ 0</code> then <code>2c ≥ t > 0</code>, so <code>β² = (2c−t)² ≤ (2−t)²</code>
+using <code>c ≤ 1</code>, while <code>4γ = 4/t > 4 > (2−t)²</code> for <code>t ∈ (0,1)</code> — so
+<code>pairDisc = β² − 4γ &#x3C; 0</code>, contradiction. <strong>No fact about where <code>φ₀</code> sits is
+used</strong>, which matters: the crossing's location is measured (<code>c* = −0.7422</code>), not
+proved.</p>
+<p>Two smaller mirrorings, each taking the <em>opposite</em> disjunct from the complex case:</p>
+<ul>
+<li><code>−y ∈ slitPlane</code> by <code>Re > 0</code> (it is a positive real) rather than by <code>Im ≠ 0</code>;</li>
+<li><code>logSumB</code>'s two <code>Im(y/x) > 0</code> facts directly from <code>Im(y/x) = −sin φ·Re y</code>
+rather than through the conjugacy <code>Ypair.2 = conj Ypair.1</code>, which is a
+complex-branch fact and simply false here.</li>
+</ul>
+<h3>✅✅ THE TRANSPORT IS REDUCED TO CONTINUITY ALONE</h3>
+<pre><code>envelopeS_total_concrete (hc0 : 0 &#x3C; c) (hcπ : c &#x3C; π)
+  (hcoll : ∀ φ ∈ Ioo 0 π, φ ≠ c → pairDisc φ ≠ 0)
+  (hcont : ContinuousOn (envelopeS Yreal Ypair.1 Ypair.2) (Icc 0 π)) :
+  envelopeS … π = envelopeS … 0 + π²
+</code></pre>
+<p>Every hypothesis <code>hasDerivAt_envelopeS</code> and <code>envelopeS_total</code> between them asked
+for is now a theorem about the concrete labelling. What is left is <code>hcont</code>, plus
+<code>hcoll</code> — the statement that <code>φ₀</code> is the <em>only</em> zero of <code>pairDisc</code> on the arc,
+which Route 32 measures and nothing proves, and which is therefore carried as a
+hypothesis rather than assumed.</p>
+<h3>The superseded note on FINDING 2</h3>
+<p><code>hasDerivAt_Ypair_fst</code> / <code>_snd</code> both carry <code>pairDisc φ &#x3C; 0</code>, so
+<code>hasDerivAt_envelopeS_concrete</code> holds on <strong><code>Ioo 0 φ₀</code></strong> only —
+<code>φ₀ = 137.9206708879635° = 2.4068…</code> rad. Past the collision the pair is <strong>real</strong>
+(Route 36 G5: at 46 of 199 arc points all three roots are real), <code>otherRoots</code> is
+in its <code>√d</code> branch, and <em>nothing in the tree differentiates it there</em>.</p>
+<p>This was invisible until the assembly was attempted: every statement about the
+pair had been written with <code>pairDisc φ &#x3C; 0</code> in it, so the gap never surfaced as
+a missing hypothesis — it surfaced as a theorem that silently covers only part
+of the arc.</p>
+<p><strong>It should be cheap.</strong> <code>√</code> is differentiable away from <code>0</code>, and <code>pairDisc φ > 0</code>
+is exactly what keeps it away, mirroring <code>hasDerivAt_Ypair_fst</code>'s use of
+<code>pairNegDisc φ > 0</code>. The <code>heⱼ</code> side is already proved for it —
+<code>abs_argSum_lt_of_real_neg</code> is regime 4, and Route 38 G12 measures its 186
+checks — but instantiating that needs <em>both real roots negative</em>, which follows
+from <code>sum = 2c − t &#x3C; 0</code> and <code>product = pairGamma > 0</code> past the crossing.</p>
+<h2>What remains, exactly</h2>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S′ = 2φ</code> on <code>Ioo 0 φ₀</code></td>
+<td>✅ <code>hasDerivAt_envelopeS_concrete</code></td>
+</tr>
+<tr>
+<td>the <code>Ico</code>/<code>Ioo</code> glue</td>
+<td>✅ <code>envelopeS_total_of_ioo</code></td>
+</tr>
+<tr>
+<td><code>S′ = 2φ</code> on <code>Ioo φ₀ π</code> (real pair)</td>
+<td>✅ <code>hasDerivAt_envelopeS_concrete_real</code></td>
+</tr>
+<tr>
+<td>both regimes joined</td>
+<td>✅ <code>hasDerivAt_envelopeS_concrete_of_ne</code></td>
+</tr>
+<tr>
+<td>the whole transport, given continuity</td>
+<td>✅ <code>envelopeS_total_concrete</code></td>
+</tr>
+<tr>
+<td><code>hcont : ContinuousOn (envelopeS …) (Icc 0 π)</code></td>
+<td>✅ <code>continuousOn_envelopeS_concrete</code></td>
+</tr>
+<tr>
+<td>the transport, end to end</td>
+<td>✅ <code>envelopeS_total_concrete_of_unique_collision</code></td>
+</tr>
+<tr>
+<td><code>hcoll</code> — <code>φ₀</code> is the only zero of <code>pairDisc</code></td>
+<td>⏳ <strong>the only hypothesis left.</strong> Measured (Route 32); carried, not assumed</td>
+</tr>
+</tbody>
+</table>
+<h3>✅✅✅ <code>hcont</code> IS CLOSED, and with it Gap A</h3>
+<pre><code>continuousOn_envelopeS_concrete :
+  ContinuousOn (envelopeS Yreal Ypair.1 Ypair.2) (Icc 0 π)
+
+envelopeS_total_concrete_of_unique_collision (hc0 : 0 &#x3C; c) (hcπ : c &#x3C; π)
+  (hcoll : ∀ φ ∈ Ioo 0 π, φ ≠ c → pairDisc φ ≠ 0) :
+  envelopeS … π = envelopeS … 0 + π²
+</code></pre>
+<p><code>lake</code>-verified per module, sorry-free, <strong>warning-free</strong>, axioms <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>Three composition lemmas do the work — <code>continuousAt_re_cLiTwoExt_comp</code>,
+<code>continuousAt_re_log_neg_sq_comp</code>, <code>continuousAt_re_deformedV_comp</code> — each taking
+the cut in its <strong>two</strong> admissible cases: off it, or strictly inside it. The
+second case is <code>continuousAt_re_cLiTwoExt</code>, and without it there is no <code>Icc 0 π</code>
+statement at all: at <code>φ = π</code> two of the nine <code>Li₂</code> arguments are
+<code>−Ypair.2 π = 2.2469796</code>, sitting <strong>on</strong> <code>[1,∞)</code>.</p>
+<p><strong>The endpoint is proved from the cubic alone.</strong> <code>t³ + 2t² − t − 1 = 0</code> with
+<code>0 &#x3C; t &#x3C; 1</code> gives, by pure algebra and <code>nlinarith</code>:</p>
+<table>
+<thead>
+<tr>
+<th>fact</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t² + t − 1 > 0</code></td>
+<td>if <code>t² ≤ 1−t</code> then <code>t³ ≤ t − t²</code>, while the cubic says <code>t³ = 1 + t − 2t²</code>; together <code>t² ≥ 1</code>, against <code>t &#x3C; 1</code></td>
+</tr>
+<tr>
+<td><code>pairDisc π > 0</code></td>
+<td><code>t(t+2)² − 4 = 2t² + 5t − 3</code> after substituting the cubic, positive for <code>t > 1/2</code></td>
+</tr>
+<tr>
+<td><code>Ypair.2 π &#x3C; −1</code></td>
+<td><code>β = t + 2 > 2</code></td>
+</tr>
+<tr>
+<td><code>Ypair.1 π > −1</code></td>
+<td><code>√d > t</code>, which <em>is</em> <code>t² + t − 1 > 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>⚠ <strong>No numeric bound on <code>t = 2cos(π/7) − 1 = 0.8019…</code> is used anywhere.</strong> That
+value is <em>measured</em>; a proof leaning on the decimal would be leaning on a
+measurement, which is the failure this lane has retracted twice.</p>
+<p>⚠ <code>pairDisc 0 &#x3C; 0</code> had to be proved too — the real-branch statements are false at
+<code>φ = 0</code>, and without it the <code>sin φ > 0</code> derivations would have been arguing at a
+point where their conclusion does not hold. It follows from <code>pairBeta_pos</code>
+contrapositively: <code>β 0 = t − 2 &#x3C; 0</code>.</p>
+<p>Both are bookkeeping over proved parts — and this bean's own record says that is
+not a reason to call them trivial.</p>
+<h2>✅✅✅ GAP A IS CLOSED, UNCONDITIONALLY</h2>
+<pre><code>envelopeS_total_concrete_final :
+  envelopeS Yreal Ypair.1 Ypair.2 π = envelopeS Yreal Ypair.1 Ypair.2 0 + π²
+</code></pre>
+<p><strong>No hypotheses.</strong> <code>lake</code>-verified, sorry-free, warning-free, axioms
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>The last hypothesis — <code>hcoll</code>, that <code>φ₀</code> is the only zero of <code>pairDisc</code> — is
+proved, and so is the <em>existence</em> of the collision, so nothing is left to supply.</p>
+<h3><code>hcoll</code> was a claim about a QUARTIC, not about <code>φ</code></h3>
+<p>Route 32 located the crossing by scanning <code>φ</code>. That is a claim about how many
+zeros a function has, backed by samples — the shape this lane has retracted
+twice. The algebra replaces it. <code>pairDisc</code> depends on <code>φ</code> <strong>only</strong> through
+<code>t = realRootPath φ</code>, and</p>
+<pre><code>pairDisc_mul_eq_collQuartic :
+  pairDisc φ · t² · (t−1)² = t⁴ − 2t³ + 7t² − 6t + 1
+</code></pre>
+<p>The quotient of <code>LHS − RHS</code> by the cubic was <strong>computed, not guessed</strong>, and
+Route 39 G1 checks the identity at five values of <code>c</code> <em>outside</em> <code>[−1,1]</code> — it is
+a consequence of <code>unitCubic c t = 0</code> alone, and checking it only on the arc would
+not have shown that.</p>
+<p>Then two facts, and the second was already in the tree:</p>
+<table>
+<thead>
+<tr>
+<th>fact</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E′ t = 2(2t−1)(t² − t + 3)</code>, quadratic factor positive (disc <code>−11</code>) ⟹ <code>E</code> strictly increasing above <code>t = 1/2</code></td>
+<td><code>strictMonoOn_collQuartic</code> — one minimum, no root-locating</td>
+</tr>
+<tr>
+<td><code>pairDisc ≥ 0 ⟹ t² + t − 1 ≥ 0</code>, i.e. <code>t ≥ 0.618 > 1/2</code></td>
+<td><strong><code>W_nonneg_of_disc_nonneg</code>, already proved</strong>, for a different purpose</td>
+</tr>
+<tr>
+<td><code>t</code> strictly increasing in <code>φ</code></td>
+<td><code>strictMonoOn_realRootPath</code> — <code>dt/dc &#x3C; 0</code> and <code>dc/dφ = −sin φ &#x3C; 0</code>, two signs</td>
+</tr>
+</tbody>
+</table>
+<p>⚠ <strong><code>E</code> has a SECOND root in <code>(0,1)</code>, at <code>t = 0.2192</code></strong> (Route 39 G4). It is out
+of range — <code>two_fifths_lt</code> gives <code>t > 2/5</code> — but an argument that forgot it would
+be proving something false, so the gate measures it rather than assuming it away.</p>
+<h3>And the collision EXISTS, by IVT with both ends already proved</h3>
+<pre><code>exists_collision : ∃ c ∈ Ioo 0 π, pairDisc c = 0
+</code></pre>
+<p><code>pairDisc 0 &#x3C; 0</code> (proved on the way to <code>hcont</code>) and <code>pairDisc π > 0</code> (proved from
+the cubic on the way to the endpoint bracket). Both were already there for other
+reasons; the IVT step is three lines. <strong>Nothing numeric anywhere in the closure.</strong></p>
+<h3>⚠ What this does NOT get you — unchanged</h3>
+<p><code>S(0) = −3π²/2</code> <strong>is</strong> the 5₂ sum rule, and <code>S(0) = 3·S(π)</code>, so <code>S(π) − S(0) = π²</code>
+<strong>reformulates</strong> it. Gap A was a named gap <em>inside</em> a proved chain; closing it
+does not move the headline, and this bean has said so from the start.</p>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+<h2>What the hypotheses actually demand — measured, not assumed</h2>
+<p>Every <em>algebraic</em> hypothesis in the envelope chain is <strong>symmetric</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>hypothesis</th>
+<th>form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h₁, h₂, h₃</code></td>
+<td>the elementary symmetric functions <code>Σyⱼ</code>, <code>Σyᵢyⱼ</code>, <code>y₁y₂y₃</code></td>
+</tr>
+<tr>
+<td><code>hA</code>, <code>hB</code></td>
+<td>log <strong>sums</strong> over the fiber</td>
+</tr>
+</tbody>
+</table>
+<p>The only per-root demands are <code>hYⱼ : HasDerivAt Yⱼ Yⱼ' φ</code> and
+<code>heⱼ : (∂V/∂y · Yⱼ').re = 0</code>. And <code>heⱼ</code> says the derivative is <strong>annihilated</strong> —
+so <code>Yⱼ'</code> enters the conclusion only through a product that vanishes.</p>
+<p><strong>The hypothesis demands strictly more than the conclusion uses.</strong> That is the
+precise statement of Gap A, and it is why the fix is a reformulation rather than
+a construction.</p>
+<h2>The Lagrangian frame — why this is the native way to see it</h2>
+<p>Raised in conversation, and it is right. The deformed curve <code>p(x,y) = 0</code> is a
+<strong>Lagrangian</strong> in <code>(ℂ*)²</code> for <code>ω = dlog x ∧ dlog y</code>; <code>V</code> is its generating
+function; and "<code>∂V/∂y = 0</code> on the curve" is exactly the statement that <code>dV</code>
+restricted to the Lagrangian is the tautological one-form. <strong>The envelope
+theorem <em>is</em> that statement.</strong></p>
+<p>What the frame buys is not a new technique but the right diagnosis: upstairs on
+the curve there is no labelling problem at all. <code>S(φ)</code> is a <strong>pushforward</strong> — a
+sum over the fiber of <code>C → x</code>-line — and a fiber sum is insensitive to how the
+sheets are named. The branch point is an artefact of projecting down. That is
+the same conclusion the hypothesis audit reaches from the other side, which is
+the useful part: two independent routes to "work symmetrically".</p>
+<h2>Reeb flow — assessed and set aside</h2>
+<p>Also raised. I do not see a route, and would rather say so than force one:</p>
+<ul>
+<li>The corpus's Reeb material (<code>QOU/AlgebraicSubstrate/ReebEpsilon.lean</code>) is the
+Reeb <strong>infinitesimal <code>ε</code></strong> from Conway's surreals — the substrate clock. That
+is a different object from the contact-geometry Reeb vector field.</li>
+<li>Gap A is a branched triple cover of a real interval. There is no contact
+structure in play, and no periodic-orbit question. Reeb flow answers
+"does this contact manifold carry a closed orbit"; Gap A asks "can I name
+three sheets smoothly through a collision".</li>
+</ul>
+<p>Recorded so it is not re-derived. If a specific contact structure on the
+spectral curve is intended, that would change the assessment — the objection is
+to the unspecified version, not to the idea in principle.</p>
+<h2>Attack vectors (B1/B2 SUPERSEDED — see the audit above)</h2>
+<h3>B1 — Split the labelling: <code>t</code> globally, the pair symmetrically</h3>
+<p>Prove <code>t : ℝ → ℝ</code> differentiable on all of <code>[0,π]</code> directly from the scalar IFT
+(<code>QOU/MathlibExt/ImplicitScalar.lean</code>, already proved), using <code>|∂p/∂y| ≥ 1.75</code>
+as the non-degeneracy hypothesis — <strong>no exceptional point at all</strong> for <code>t</code>.
+Then handle <code>y₂, y₃</code> only through <code>y₂ + y₃</code> and <code>y₂y₃</code>, never individually.
+<strong>This is the intended route</strong> and the reason Route 32 measured the 1.75 bound.
+The question to settle first: does <code>Σⱼ ∂V/∂x</code> and the envelope collapse actually
+factor through the symmetric functions, or does some step need <code>y₂</code> alone? If
+the latter, B1 fails and B2/B3 are needed.</p>
+<h3>B2 — Accept the exceptional point and use what already exists</h3>
+<p><code>constant_of_hasDerivWithinAt_zero_off_point</code>
+(<code>QOU/Archimedean/ConstantOffOnePoint.lean</code>, proved) is built for exactly this:
+continuous everywhere, derivative zero off <strong>one</strong> point. If the labelling can
+be made differentiable on <code>[0,π] ∖ {φ₀}</code> and <code>S</code> shown merely <em>continuous</em> at
+<code>φ₀</code>, the theorem closes with no global labelling at all. Continuity of <code>S</code> at
+<code>φ₀</code> should be easy — <code>S</code> is symmetric, and the roots vary continuously through
+a collision even though the labelling does not. <strong>This may be strictly easier
+than B1</strong> and it reuses a lemma already in the tree.</p>
+<h3>B3 — Local IFT on each side, glued</h3>
+<p>Two applications of the scalar IFT on <code>[0, φ₀)</code> and <code>(φ₀, π]</code>, then glue. The
+gluing is where it gets delicate: <code>dy/dφ</code> <strong>diverges</strong> like
+<code>0.65040643/√|φ−φ₀|</code> (Route 31 G6, <code>C = 2.6016257</code> stable over five decades), so
+the labelled derivative does not extend. What saves it is that <code>∂V/∂y = 0</code>
+annihilates the divergent <code>y′</code>, leaving the labelled <em>term's</em> derivative bounded
+at <strong>2.7268867</strong> all the way in. That is the envelope theorem visible
+numerically — but turning "the product stays bounded" into a Lean derivative
+statement at <code>φ₀</code> needs care, and a first draft of Route 31 G6 got the reason
+wrong (it claimed the terms <em>jump</em>; they do not).</p>
+<h3>B4 — Puiseux / square-root parametrisation through the collision</h3>
+<p>The two colliding roots separate like <code>C·√|φ−φ₀|</code>, so <code>y₂, y₃</code> are analytic in
+<code>√(φ−φ₀)</code>, not in <code>φ</code>. A labelling in the Puiseux variable would be globally
+smooth. <strong>Costly</strong>: Mathlib has no Puiseux-series API for this, and it would be
+new infrastructure for one point. Listed for completeness; do not start here.</p>
+<h2>Do this first</h2>
+<p><strong>Decide between B1 and B2 by inspection, not by proving either.</strong> Read
+<code>FiveTwoEnvelopeSum.lean</code> and <code>FiveTwoEnvelopeWiring.lean</code> and answer one
+question: does any proved step need an individual <code>y₂</code>, or do they all factor
+through <code>y₂+y₃</code> and <code>y₂y₃</code>? That single answer picks the route and saves
+attempting the wrong one.</p>
+<h2>⚠ What this does NOT get you</h2>
+<p>Closing this proves <code>S(π) − S(0) = π²</code>. <strong>That is not the sum rule.</strong>
+<code>S(0) = −3π²/2</code> <em>is</em> the 5₂ sum rule (residual 1e-30) and <code>S(0) = 3·S(π)</code>, so
+the transport <strong>reformulates</strong> the sum rule rather than approaching it. Anyone
+picking this up should know that before starting: it closes a named gap in a
+proved chain, it does not move the headline.</p>
+<h2>Refs</h2>
+<ul>
+<li><a href="../qou-trns/"><code>qou-trns</code></a> (parent), <a href="../qou-0yqu/"><code>qou-0yqu</code></a>, <a href="../qou-rstq/"><code>qou-rstq</code></a></li>
+<li>Proved and waiting on this: <code>QOU/QBeta/FiveTwoTransport.lean</code></li>
+<li>Tools already in tree: <code>QOU/MathlibExt/ImplicitScalar.lean</code>,
+<code>QOU/Archimedean/ConstantOffOnePoint.lean</code></li>
+<li>Probes: Route 31 (G4 non-vacuity, G6 the bounded-derivative measurement),
+Route 32 (G8 the 1.75 bound)</li>
+</ul>
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

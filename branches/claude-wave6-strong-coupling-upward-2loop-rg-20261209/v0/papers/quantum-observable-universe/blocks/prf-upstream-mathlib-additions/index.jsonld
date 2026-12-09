@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-upstream-mathlib-additions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:upstream-mathlib-additions",
+  "kind": "proof",
+  "title": "Proof of the upstream Mathlib additions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-upstream-mathlib-additions"
+  ],
+  "text": "upstream-mathlib-additions-proof.md",
+  "provenance": "authored"
+}

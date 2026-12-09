@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sdx8",
+  "dcterms:title": "Root finders, fits and PSLQ identifications to algebraic numbers and proofs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T19:20:00Z",
+  "dcterms:modified": "2026-12-04T19:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sdx0/",
+    "dcterms:identifier": "qou-sdx0",
+    "dcterms:title": "Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sdx8--root-finders-fits-and-pslq-to-algebraic-numbers-and-proofs.md"
+  },
+  "dcterms:description": "612 root-finder calls (338 files), 134 fit/optimizer calls (69), 127 PSLQ/identify calls (74); concentrated in computations/probes and computations/qbeta (5₂ routes, Ohtsuki κ). A root found by iteration becomes a named root of an explicit Z-polynomial with a selector (template: qou-sdx2, FiveTwoCollisionExact); a PSLQ identification becomes a proof or stays labelled 'numerically identified' in a named hypothesis. Fits are not allowed in derivations at all (standing rule)."
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-c5-involution-leibniz-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:c5-involution-leibniz-decomposition",
+  "kind": "proof",
+  "title": "Proof of Decomposition quantity $c_5^{\\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-c5-involution-leibniz-decomposition"
+  ],
+  "text": "c5-involution-leibniz-decomposition-proof.md",
+  "provenance": "authored"
+}

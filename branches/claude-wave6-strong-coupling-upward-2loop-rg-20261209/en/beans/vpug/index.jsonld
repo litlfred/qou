@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vpug",
+  "dcterms:title": "Lean: AJ-operator identification as §3b-cond conditional class; finite recurrence by ring/decide; saddles as classes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T20:35:58Z",
+  "dcterms:modified": "2026-06-30T23:34:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vpug--lean-aj-operator-identification-as-3b-cond-conditi.md"
+  },
+  "dcterms:description": ""
+}

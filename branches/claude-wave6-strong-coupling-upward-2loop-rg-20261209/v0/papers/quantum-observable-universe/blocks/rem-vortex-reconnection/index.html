@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:vortex-reconnection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-vortex-reconnection",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vortex-reconnection",
+  "kind": "remark",
+  "title": "Vortex reconnection as divisor surgery",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-helicity-conservation",
+    "papers/quantum-observable-universe/blocks/rem-trefoil-vortex-chirality-flip"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
+  "cites": [
+    "references/enciso2017",
+    "references/scheeler2014"
+  ],
+  "tags": [
+    "vortex",
+    "reconnection",
+    "divisor",
+    "topology-change",
+    "pair-creation"
+  ],
+  "text": "vortex-reconnection.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-vortex-reconnection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:vortex-reconnection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-vortex-reconnection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:vortex-reconnection">en/quantum-observable-universe/#rem:vortex-reconnection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark IV.1.30</span> <strong>Vortex reconnection as divisor surgery.</strong> When two vortex filaments approach, the divisor <code class="language-math math-inline">\{\psi = 0\}</code> undergoes surgery. In smooth inviscid (Euler) flow, vortex lines are transported by the flow and their <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-link-type">link type</a> is fixed, so a change of topology is incompatible with smoothness there. Viscous reconnection carries no such obstruction: there exist smooth solutions of the three-dimensional Navier--Stokes equations in which vortex lines and vortex tubes of arbitrary knot and link type are created and destroyed in arbitrarily short time <span class="cite cite-unresolved" data-keys="enciso2017">[enciso2017]</span>. Reconnection by itself is therefore compatible with smooth classical viscous flow, and the role assigned here to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-pressure">quantum pressure</a> <code class="language-math math-inline">Q_q</code> is to organise the surgery. Let <code class="language-math math-inline">D = \sum_i n_i\varrho_i</code> denote the effective divisor framing the vortex configuration, where <code class="language-math math-inline">\varrho_i</code> represent the filament components and <code class="language-math math-inline">n_i \in \frac{1}{2}\mathbb{Z}</code> identify their intensity levels. Reconnection constitutes a <strong>birational transformation</strong> on the divisor:</p>
+<pre><code class="language-math math-display">  D =  \cdots + \varrho_i + \varrho_j + \cdots
+  \quad\xrightarrow{\text{surgery}}\quad
+  D' =  \cdots + \varrho_i' + \varrho_j' + \cdots,</code></pre>
+<p>where <code class="language-math math-inline">\varrho_i'</code> and <code class="language-math math-inline">\varrho_j'</code> designate the reconnected filaments. The surgery preserves three quantities:</p>
+<ul>
+<li><strong>Total circulation</strong>: <code class="language-math math-inline">\Gamma_i^{(q)} + \Gamma_j^{(q)} = \Gamma_{i'}^{(q)} + \Gamma_{j'}^{(q)}</code> (enforcing conservation of the <code class="language-math math-inline">\mathrm{SU}_q(2)</code> Casimir).</li>
+<li><strong>Categorical helicity</strong>: <code class="language-math math-inline">\mathcal{H}_q[D] = \mathcal{H}_q[D']</code> (<a href="../../../../../en/quantum-observable-universe/#conj:helicity-conservation">helicity conservation</a>), although writhe and twist are free to redistribute. The redistribution is forced whenever the exchange acts as a crossing change between distinct filaments <code class="language-math math-inline">a \neq b</code> of a pure braid. A crossing change of sign <code class="language-math math-inline">\epsilon = \pm 1</code> moves <code class="language-math math-inline">\mathrm{lk}(\varrho_a, \varrho_b)</code> by exactly <code class="language-math math-inline">-\epsilon</code> and the mutual helicity <code class="language-math math-inline">\sum_{a \neq b} \mathrm{lk}\,\Gamma_a\Gamma_b</code> by exactly <code class="language-math math-inline">-2\epsilon\,\Gamma_a\Gamma_b</code>, while the Reidemeister II and III moves leave both unchanged. Conservation of the total therefore requires an equal and opposite change in the writhe-plus-twist term, which is the transfer from linking to coiling observed in reconnecting vortex links <span class="cite" data-keys="scheeler2014">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/scheeler2014/">Scheeler et al. 2014</a>]</span>.</li>
+<li><strong>Total homology class</strong>: <code class="language-math math-inline">[D] = [D']</code> evaluated in <code class="language-math math-inline">H_1(\mathcal{S})</code>.</li>
+</ul>
+<p><strong>Three types of divisor surgery.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Surgery type</th>
+<th>Divisor operation</th>
+<th>Physical process</th>
+<th>Hecke eigenvalue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass-through</strong></td>
+<td><code class="language-math math-inline">\varrho_i, \varrho_j \to \varrho_i, \varrho_j</code></td>
+<td>Elastic scattering</td>
+<td><code class="language-math math-inline">q</code> (symmetric)</td>
+</tr>
+<tr>
+<td><strong>Strand exchange</strong></td>
+<td><code class="language-math math-inline">\varrho_i, \varrho_j \to \varrho_i', \varrho_j'</code></td>
+<td>Reconnection</td>
+<td><code class="language-math math-inline">-q^{-1}</code> (antisymmetric)</td>
+</tr>
+<tr>
+<td><strong>Annihilation</strong></td>
+<td><code class="language-math math-inline">\varrho_i, \bar\varrho_i \to E_0</code></td>
+<td>Pair annihilation <code class="language-math math-inline">\to</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The first two classes map exactly to the two eigenvalues of the <a href="../../../../../en/quantum-observable-universe/#rem:braid-fluid">Hecke relation</a> <code class="language-math math-inline">(T - q)(T + q^{-1}) = 0</code>, explicitly verifying the <a href="../../../../../en/quantum-observable-universe/#rem:braid-fluid">braid--fluid correspondence</a>. The third class, annihilation, triggers when a filament encounters its orientation-reversed partner <code class="language-math math-inline">\bar\varrho_i</code>. The pair physically collapses into an exceptional divisor <code class="language-math math-inline">E_0 \cong \mathbb{CP}^1</code>, jettisoning energy <code class="language-math math-inline">2\mathcal{E}_q[\varrho_i]</code> as Kelvin-wave radiation along adjacent filaments.</p>
+<p><strong>Blowup and pair creation.</strong>
+The inverse mechanism — the <strong>blowup</strong> of an exceptional divisor — constitutes pair creation. When an intense Kelvin wave on a filament <code class="language-math math-inline">\varrho_k</code> concentrates energy locally, and that density breaches <code class="language-math math-inline">2\mathcal{E}_q[\varrho_{\min}]</code> (twice the fundamental <a href="../../../../../en/quantum-observable-universe/#rem:geodesic-vortices">geodesic vortex</a> energy), the exceptional divisor expands into a filament--anti-filament pair:</p>
+<pre><code class="language-math math-display">  E_0  \to  \varrho_{\mathrm{new}} + \bar\varrho_{\mathrm{new}}.</code></pre>
+<p>These newly created filaments carry the minimal spin <code class="language-math math-inline">j = \frac{1}{2}</code>. This gives the fluid-dynamical analogue of pair production: a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">photon</a> (the Kelvin wave) generates an electron--positron pair (the vortex--antivortex pair).</p>
+<p><strong>Selection rules.</strong>
+Reconnections obey the <strong>fusion rules</strong> of <code class="language-math math-inline">\mathrm{SU}_q(2)</code> representation theory. The specific reconnection <code class="language-math math-inline">\varrho_i + \varrho_j \to \varrho_{i'} + \varrho_{j'}</code> proceeds if and only if the Clebsch--Gordan decomposition</p>
+<pre><code class="language-math math-display">  V_{j_i} \otimes V_{j_j}
+  = 
+  \bigoplus_{J = |j_i - j_j|}^{j_i + j_j} V_J</code></pre>
+<p>incorporates the target representation <code class="language-math math-inline">V_{j_{i'}} \otimes V_{j_{j'}}</code> as a viable summand. This ties vortex reconnection to the Clebsch--Gordan decomposition of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-su2">quantum group</a>.</p>
+<p><strong>Connection to chirality.</strong>
+The <a href="../../../../../en/quantum-observable-universe/#rem:trefoil-vortex-chirality-flip">trefoil chirality flip</a> defines three avenues for chirality reversal. Translated to divisor terms:</p>
+<ol>
+<li><strong>Passage through exceptional divisor</strong>: The vortex collapses briefly to <code class="language-math math-inline">E_0</code> and re-inflates bearing reversed orientation. This is effectively pair annihilation paired directly with opposite-chirality pair creation.</li>
+<li><strong>Complex <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> rotation</strong>: The divisor sweeps through a homotopically non-trivial path mapped inside the complexified state bundle. No surgery occurs, but the ambient manifold must accommodate complexification.</li>
+<li><strong>Reidemeister reconnection</strong>: A structural series of strand exchanges (Reidemeister moves) explicitly alters the core knot type. This denotes a shell transition, not a modification of particle identity.</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/vortex-reconnection.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/vortex-reconnection.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:vortex-reconnection</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Vortex reconnection as divisor surgery</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-helicity-conservation</li><li>papers/quantum-observable-universe/blocks/rem-trefoil-vortex-chirality-flip</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-madelung-fluid</dd>
+<dt>cites</dt><dd><ul><li>references/enciso2017</li><li>references/scheeler2014</li></ul></dd>
+<dt>tags</dt><dd><ul><li>vortex</li><li>reconnection</li><li>divisor</li><li>topology-change</li><li>pair-creation</li></ul></dd>
+<dt>text</dt><dd>vortex-reconnection.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

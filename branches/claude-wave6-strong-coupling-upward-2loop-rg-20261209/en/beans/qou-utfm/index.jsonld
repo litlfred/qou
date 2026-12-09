@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-utfm",
+  "dcterms:title": "Verify: check all sorry status for trefoil-electron ID lean files",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T19:09:34Z",
+  "dcterms:modified": "2026-08-04T22:13:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-utfm--verify-check-all-sorry-status-for-trefoil-electron.md"
+  },
+  "dcterms:description": ""
+}

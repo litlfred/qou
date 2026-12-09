@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/dyatlov-zworski2019/blocks/prose-sec-022",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Upper bounds on the number of resonances",
+  "pageStart": 135,
+  "pageEnd": 139,
+  "text": "../sections/sec-022-34-upper-bounds-on-the-number-of-resonances.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/dyatlov-zworski2019/manifest.jsonld",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/dyatlov-zworski2019/manifest.jsonld",
+  "provenance": "ingested"
+}

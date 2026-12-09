@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-muon-n5-connector-and-frechet",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:muon-n5-connector-and-frechet",
+  "kind": "proof",
+  "title": "Proof of the Artin $B_3$ muon--electron connector conjugation and the division-free first-order jet Fréchet Jacobian",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-muon-n5-connector-and-frechet",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MuonN5ConnectorAndFrechet.muon_n5_connector_and_frechet_package",
+  "text": "muon-n5-connector-and-frechet-proof.md",
+  "provenance": "authored"
+}

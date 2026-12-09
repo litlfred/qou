@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0nr6",
+  "dcterms:title": "GAP: Radó triangulation of X/G with branch values as vertices (yslf step 1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-27T22:05:08Z",
+  "dcterms:modified": "2026-11-27T22:16:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-yslf/",
+      "dcterms:identifier": "qou-yslf",
+      "dcterms:title": "GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0nr6--gap-rad%C3%B3-triangulation-of-xg-with-branch-values-a.md"
+  },
+  "dcterms:description": "Split out of qou-yslf on 2026-11-27. Every compact Riemann surface (here X/G) has a finite triangulation, refinable so a given finite set (the branch values) are vertices. Radó 1925; Mathlib has no triangulations of surfaces. Also needed: the combinatorial Euler characteristic equals 2 - 2g for the analytic genus g (surface homology, also absent from Mathlib). Open. No axiom or class may stand in for it.\n\n\n\n2026-11-27: now a BACKUP route. By owner ruling (map-first) the chi = -6 chain starts from the finite Bring map (QOU/BringsSurface/BringMapChain.lean) and the smooth surface is a model of the map, so the chain does not need this bean."
+}

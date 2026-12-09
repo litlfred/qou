@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vo9t",
+  "dcterms:title": "Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-12T19:14:23Z",
+  "dcterms:modified": "2026-11-29T16:45:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-s028/",
+      "dcterms:identifier": "qou-s028",
+      "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vo9t--session-bring-obstruction-coefficients-yekutieli-g.md"
+  },
+  "dcterms:description": "Session claude/bold-gates-00l1bl (PR #7747, issue #7746). Owner asked (2026-10-12): bean + work the coefficient question and the Bring-specific lifting claim; bean + start proving Yekutieli's theorem for the brane tower's actual gerbes.\n\n\n**2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch B):** in-progress → todo. Stale claim (session ended); work not finished — see docs/coordination/2026-11-20-dangling-claims-proposal.md.\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nAPPLIES (epic). Children reviewed this pass; none superseded. No ruling since 2026-10-12 retires the coefficient question or the Yekutieli tiers."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3e6u",
+  "dcterms:title": "Prove the coadjoint-orbit embedding and general observability for fiber-adjoint-involution",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-08T00:26:57Z",
+  "dcterms:modified": "2026-12-08T00:26:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3e6u--prove-the-coadjoint-orbit-embedding-and-general-ob.md"
+  },
+  "dcterms:description": "Conjecture conj:fiber-adjoint-involution-conjecture (split from prop:fiber-adjoint-involution). Would be proved by Lean showing that under the self-duality A ≅ A^∨ of the Frobenius pairing, σ embeds P(V) into Ad(A) as the coadjoint orbit of a highest-weight vector (image a single orbit, bijection onto it), and that Hom(1, Ad(A)) = 0 for any group G acting irreducibly and non-trivially on Ad(A) (Schur), not only for sl2 via exists_axiom_2_observability."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uqsl",
+  "dcterms:title": "W2: grade bound — dissipation closure ⇒ Ω(1+ε) at most ω-grade-1 (FiniteOfGrade; the α=1 surreal reading)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T21:15:05Z",
+  "dcterms:modified": "2026-07-24T21:17:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9z9l/",
+    "dcterms:identifier": "qou-9z9l",
+    "dcterms:title": "Session: super-classical side — [k]_{1+ε} ≥ k forward direction + dissipation-closure grade bound"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uqsl--w2-grade-bound-dissipation-closure-%CF%891%CE%B5-at-most.md"
+  },
+  "dcterms:description": ""
+}
