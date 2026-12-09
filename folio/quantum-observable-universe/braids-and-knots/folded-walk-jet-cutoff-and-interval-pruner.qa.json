@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "451020e65280",
+          "ts": "648a7e645e38",
+          "lean": "eadc66d0ee0f",
+          "lean_statement": "a5f6219ccace"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a1-qou-ca4f-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T00:04:04.673Z",
+        "reviewed_sha": "e6947c1675d60b7ce41af92a2613e771eadf321c",
+        "evidence": "QOU/PreTranscription/FoldedWalkJetCutoff.lean:774 folded_walk_jet_cutoff_and_interval_pruner (together with sigma_mul_descent, sigmaInv_mul_descent, sigmaInv_mul_ascent, foldedWalk_positive_nonneg, foldedWalk_positive_len_add_folds_le, foldedWalkPruned_exact_in_jet_ring, folded_walk_damping_ratio, folded_walk_term_refactor, folded_walk_cauchy_tail_bound, s12_trivial_sector_refutes_unit_trace_bound, and fusion_zero_of_checkAdmissible_false) proves clauses (1)-(5) of thm:folded-walk-jet-cutoff-and-interval-pruner constructively at Stage T2 (0 sorry, 0 custom axioms, 0 classical, 0 Matrix, 0 ModuleCat, 0 Field, 0 field_simp, 0 Real). Narrative proof prf:folded-walk-jet-cutoff-and-interval-pruner matches step-for-step."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T00:04:04.673Z"
+}

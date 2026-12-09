@@ -82,6 +82,8 @@ export default chapter({
             "coxeter-geometric-representation-proof",
             "tau-assignment-tower-square",
             "tau-assignment-tower-square-proof",
+            "folded-walk-jet-cutoff-and-interval-pruner",
+            "folded-walk-jet-cutoff-and-interval-pruner-proof",
           ],
         }),
         section({
@@ -318,6 +320,7 @@ export default chapter({
         "bar-involution-grading-lean-proofs",
         "h3-hecke-idempotents",
         "braid-link-types",
+        "complements-folded-alcove-walks-weyl-chambers",
       ],
     }),
 

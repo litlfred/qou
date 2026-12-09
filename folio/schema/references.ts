@@ -4028,6 +4028,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-08: Melvin-Morton-Rozansky higher-order colored Jones expansion & Manin-Marcolli hyperbolic modular-symbol cat-map dynamics (qou-5p4m).
   { id: "rozansky1997" },
   { id: "manin-marcolli2002" },
+  // 2026-12-08: Folded Hecke alcove walks & Weyl-chamber polyhedral fusion pre-filtering (qou-ca4f).
+  { id: "ram2006" },
+  { id: "schwer2006" },
+  { id: "kapovich-leeb-millson2008" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
