@@ -23,6 +23,8 @@
     "beta_composite_median_err_pct": "129.46344954300000000",
     "beta_composite_n": 1009,
     "beta_composite_pauli_pairing_median_err_pct": "70.363600000000000000",
+    "beta_composite_shared_a_jm4_spliced_mean_err_keV": "596.37901259489718496",
+    "beta_composite_shared_a_wigner_tfs_median_err_pct": "9.9859439966868436869",
     "binding_3d_mean_err_pct": "7.5973132698638597408",
     "binding_3d_median_err_pct": "5.7411918153080647536",
     "binding_3d_n_nuclides": 2542,
@@ -33,6 +35,7 @@
     "fusion_n_exothermic": 11,
     "fusion_n_reactions": 12,
     "he4_binding_err_pct": "3.6521286277642503942",
+    "jwst_lrd_hecke_minus_rydberg_lever_arm": "23.285521582165016281",
     "m_mu_err_pct": "0.000021120586445867700572",
     "m_mu_err_ppb": "211.20586445867700572",
     "m_mu_pull": "9.7024645799405089908",
@@ -58,10 +61,12 @@
     "q_beta_t3_rel_pct": "-2.2040565632846173048",
     "ruled_trace_2h_binding_keV": "6.8355903439122055393",
     "ruled_trace_2h_rel_pct": "-99.692722547707853983",
+    "triton_halflife_hall_post_mec_rel_pct": "0.32648034177478745445",
     "v_weak_err_ppb": "29.373874469956058981",
     "v_weak_pred_GeV": "246.21964356171226358",
     "v_weak_pull": "-0.11420353839410179044",
     "v_weak_rel_ppb": "-29.373874469956058981",
-    "v_weak_sigma": "0.11420353839410179044"
+    "v_weak_sigma": "0.11420353839410179044",
+    "water_lvap_clementi_raimondi_polar_kJmol": "40.103869040317549302"
   }
 }
