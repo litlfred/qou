@@ -133,6 +133,23 @@
         "severity": "minor",
         "evidence": "lean.ref ModuliSymmetryD4.moduli_symmetry_d4_statement (moduli-symmetry-d4.lean:244), lean-verify exit 0 sorry-free, axioms clean. States: sigma^4=tau^2=(sigma tau)^2=id on C^x; d4Act k e = sigma^k o tau^e; injectivity of (k,e) -> sigma^k tau^e(phi) on Fin 4 x Bool (8 distinct points, hence faithful action of order 8 and |G8|=8); sigma moves along each row and tau sends row 1 to row 2; Im=0 iff k in {0,2} (G8 cap R = {+-phi,+-phi^-1} = golden quartet) and Re=0 iff k in {1,3} (G8 cap iR = iQ); P(z)P(z/i) = (z^4-3z^2+1)(z^4+3z^2+1) = z^8-7z^4+1; every point of G8 is a root of z^8-7z^4+1. Octic and golden-quartic lemmas are ring-first (any CommRing with i^2=-1). One claim short: md says the octet contains THE eight roots of P_C (roots subset of G8); the Lean proves G8 subset of roots and |G8|=8 but not that z^8-7z^4+1 has at most 8 roots, though the docstring asserts 'so the eight distinct points are its eight roots'. Narrative proof argues the same result.",
         "notes": "No statement change: add the converse via Polynomial.card_roots' (degree 8) or directly: z^8-7z^4+1=0 -> exists k e, z = d4Act k e phi (factor as prod over the 8 points). Housekeeping (not agreement): .ts caveat 2026-11-29 still says faithfulness and the octet are not formalised; module docstring calls sigma an involution."
+      },
+      {
+        "field_hash": {
+          "md": "6fd8ca3554c7",
+          "ts": "23abbee3c987",
+          "lean": "b24ca1007cee",
+          "lean_statement": "071dad990d10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:27:22.617Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Extended QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_statement (moduli-symmetry-d4.lean, verified exit 0, sorry-free) with the converse iff z^8 - 7*z^4 + 1 = 0 <-> exists k e, z = d4Act k e phi alongside the D4 relations, 8-point faithfulness on phi = (1+sqrt(5))/2, row action, real/imaginary quartet split, and quartic product factorisation."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2201,6 +2218,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:19.153Z",
+  "updated_at": "2026-12-09T23:27:22.617Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
