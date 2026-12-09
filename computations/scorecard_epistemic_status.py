@@ -90,6 +90,7 @@ T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1Interfac
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 FCC_GT_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean"
 TYPE_B_POLE_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean"
+TYPE_B_MUON_DISCHARGE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean"
 BORROMEAN_QUAD_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
@@ -107,11 +108,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
              "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
              "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
-    "m_mu_type_b": ("Conditional", TYPE_B_POLE_LEAN, "class TypeBHiggsPoleSplitClass",
-                    "conditional on TypeBHiggsPoleSplitClass: proton calibration with per-quark Type-B boundary pole "
-                    "subtraction 12 - delta_k, delta_k = -(1/3) tr_M((V^3 - 1)(D_1 - 1))(8G) (+0.229873 keV on "
-                    "Lambda_q = 8 G m_e; factor-1000 keV-vs-MeV unit audit), moving proton-pinned m_mu from "
-                    "+211.206 ppb to -1.025 ppb (-0.047 sigma vs CODATA 2022 m_mu)"),
+    "m_mu_type_b": ("Derived", TYPE_B_MUON_DISCHARGE_LEAN, "theorem type_b_muon_equipartition_discharge_package",
+                    "derived via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization "
+                    "in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence "
+                    "equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 "
+                    "move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
                        "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
@@ -514,7 +515,6 @@ CONJECTURES: dict[str, list[str]] = {
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     "m_mu": ["conj:muon-lepton-relation"],
-    "m_mu_type_b": ["conj:type-b-higgs-pole-split", "conj:muon-lepton-relation"],
     "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
     "m_n_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
     "delta_m_np_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],

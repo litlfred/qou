@@ -48,6 +48,25 @@
     "papers/quantum-observable-universe/blocks/conj-type-b-higgs-pole-split",
     "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
     "papers/quantum-observable-universe/blocks/conj-borromean-diquark-quadrupole-split",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel",
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/conj-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling",
+    "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression",
+    "papers/quantum-observable-universe/blocks/prose-sm-params-strong-coupling",
+    "papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge",
+    "papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges",
+    "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic",
+    "papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass",
+    "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
+    "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/quantum-observable-universe/blocks/conj-common-scale-skew-cayley-ckm-texture",
+    "papers/quantum-observable-universe/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-inelastic-breit-darwin",
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/quantum-observable-universe/blocks/conj-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
     "papers/quantum-observable-universe/blocks/chap-observations",
     "papers/quantum-observable-universe/blocks/prose-accuracy-dashboard",
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
@@ -55,7 +74,11 @@
   "cites": [
     "references/codata2022",
     "references/pdg2024",
-    "references/flag2024"
+    "references/flag2024",
+    "references/esteban-nufit2024",
+    "references/weinberg1977-quark-masses",
+    "references/kaplan-manohar1986",
+    "references/antusch-drees-kersten-lindner-ratz2001"
   ],
   "tags": [
     "introduction",
