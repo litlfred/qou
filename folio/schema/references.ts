@@ -4113,6 +4113,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "coleman-weinberg1973" },
   { id: "chamseddine-connes-marcolli2007" },
   { id: "degrassi2012" },
+  // 2026-12-09: Wolfenstein CKM parametrization & Fritzsch-Xing maximal CP / nearest-neighbor flavor mixing (qou-w6s5).
+  { id: "wolfenstein1983" },
+  { id: "fritzsch-xing1995" },
+  { id: "fritzsch-xing2000" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
