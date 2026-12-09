@@ -214,6 +214,7 @@ export default chapter({
         "crow-approach-amplification",
         "q-ns-research-programme",
         "q-metric-contact-deformation",
+        "unimodular-td-cometric-viscosity-reconciliation",
         "outro-fluid-dynamics",
       ],
     }),

@@ -355,6 +355,7 @@ export default chapter({
         "photon-cartan-split-interpretation",
         "bring-symmetry-character-table",
         "bring-first-eigenvalue-cuts",
+        "bring-joukowski-aw3-q-heun-accessory-remark",
       ],
     }),
     section({
