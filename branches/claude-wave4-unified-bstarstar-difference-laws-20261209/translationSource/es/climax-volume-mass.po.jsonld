@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/wave4-unified-bstarstar-difference-laws-20261209",
-    "sha": "3c09c60051846f78e5299903c52521e3d6806578",
+    "sha": "16e504c2f06680d7dcabcc586eb9a50cfb5a4354",
     "pr": "claude/wave4-unified-bstarstar-difference-laws-20261209",
-    "run": "48241873915"
+    "run": "48263053327"
   },
   "@graph": [
     {

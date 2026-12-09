@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2260,
+      "count": 2248,
       "unit": "open beans"
     }
   },
@@ -10868,7 +10868,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:54Z",
-      "updatedAt": "2026-12-09T06:50:30Z",
+      "updatedAt": "2026-12-09T09:27:49Z",
       "preview": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding t",
       "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
       "page": "qou-10v9/"
@@ -22483,7 +22483,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:56Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T09:27:49Z",
       "preview": "qou-side platform work, witness integrity, bean hygiene, and the migration onto current folio-assistant.\n\n\n\n## 2026-11-29T10:05Z — takeover (cloud session, thread \"Drain the stability epic\")\nThe qou-s028 relay manager stalled (last snapshot 02:26Z). This session picks up the Stability milestone: triage of the 240 open non-epic beans (close those whose work landed on main, with evidence; fix mechan",
       "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
       "page": "qou-5vkl/"
@@ -33612,19 +33612,19 @@
       "page": "qou-abzr/"
     },
     {
-      "id": "qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit",
-      "title": "Wave-3 Accuracy 6 \\u2014 De-select scan-chosen kaon-to-pion ratio m_{K\\u00b1}/m_{\\u03c0\\u00b1} ([Selected] -> [Conditional]/[Derived]) & zero-fit 1-loop electroweak RG running sin^2 \\u03b8_W(0) = 3/8 -> sin^2 \\u03b8_W(M_Z) = 0.23122 with M_W, M_Z predictions",
-      "status": "todo",
+      "id": "qou-ac0w",
+      "title": "Wave-3 Accuracy 6 — De-select scan-chosen kaon-to-pion ratio m_{K±}/m_{π±} ([Selected] -> [Conditional]/[Derived]) & zero-fit 1-loop electroweak RG running sin^2 θ_W(0) = 3/8 -> sin^2 θ_W(M_Z) = 0.23122 with M_W, M_Z predictions",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T00:40:04Z",
-      "updatedAt": "2026-12-09T00:40:04Z",
-      "preview": "Owner-approved Wave-3 Accuracy 6 under `qou-10v9`: de-select the scan-chosen kaon-to-pion ratio $m_{K^\\pm}/m_{\\pi^\\pm}$ (`[Selected] -> [Conditional]/[Derived]`) and derive zero-fit 1-loop electroweak RG running $\\sin^2\\theta_W(0) = 3/8 \\to \\sin^2\\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c), strictly zero-fit.",
+      "updatedAt": "2026-12-09T08:31:00Z",
+      "preview": "Owner-approved Wave-3 Accuracy 6 under `qou-10v9`: de-select the scan-chosen kaon-to-pion ratio $m_{K^\\pm}/m_{\\pi^\\pm}$ (`[Selected] -> [Conditional]/[Derived]`) and derive zero-fit 1-loop electroweak RG running $\\sin^2\\theta_W(0) = 3/8 \\to \\sin^2\\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c), strictly zero-fit.\n\n- 2026-12-09T08:31Z (merge-steward): Co",
       "file": "beans/defs/qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit.md",
-      "page": "qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit/"
+      "page": "qou-ac0w/"
     },
     {
       "id": "qou-ac1r",
@@ -33657,19 +33657,19 @@
       "page": "qou-ac2t/"
     },
     {
-      "id": "qou-ac3b--inter-nucleon-color-tube-extensive-channel-and-3a-strand-s",
-      "title": "Inter-nucleon color-tube extensive channel (conj:inter-nucleon-color-tube) and 3A-strand state-sum derivation of q_0 M_1(q_0\\u207b\\u00b9) (qou-0c19, qou-h1e0: heavy binding volume deficit 5.8% -> <2% & nuclear rest mass 0.058% -> <0.02%)",
-      "status": "todo",
+      "id": "qou-ac3b",
+      "title": "Inter-nucleon color-tube extensive channel (conj:inter-nucleon-color-tube) and 3A-strand state-sum derivation of q_0 M_1(q_0⁻¹) (qou-0c19, qou-h1e0: heavy binding volume deficit 5.8% -> <2% & nuclear rest mass 0.058% -> <0.02%)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T23:08:55Z",
-      "updatedAt": "2026-12-08T23:08:55Z",
-      "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (`qou-0c19`, `qou-h1e0`): derive and formalize the inter-nucleon color-tube extensive channel (`conj:inter-nucleon-color-tube`) and $3A$-strand state-sum derivation of $q_0 M_1(q_0^{-1})$, reducing the heavy-nuclide binding volume deficit (`5.8% -> <2%`) and nuclear rest-mass residual (`0.058% -> <0.02%`) with zero fitted constants.",
+      "updatedAt": "2026-12-09T07:09:08Z",
+      "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (`qou-0c19`, `qou-h1e0`): derive and formalize the inter-nucleon color-tube extensive channel (`conj:inter-nucleon-color-tube`) and $3A$-strand state-sum derivation of $q_0 M_1(q_0^{-1})$, reducing the heavy-nuclide binding volume deficit (`5.8% -> <2%`) and nuclear rest-mass residual (`0.058% -> <0.02%`) with zero fitted constants.\n\n- 202",
       "file": "beans/defs/qou-ac3b--inter-nucleon-color-tube-extensive-channel-and-3a-strand-s.md",
-      "page": "qou-ac3b--inter-nucleon-color-tube-extensive-channel-and-3a-strand-s/"
+      "page": "qou-ac3b/"
     },
     {
       "id": "qou-ac4d",
@@ -33717,34 +33717,34 @@
       "page": "qou-ac6s/"
     },
     {
-      "id": "qou-ac7c--wave-3-accuracy-3-cabibbo-vus-ademollo-gatto-flavor-breaki",
-      "title": "Wave-3 Accuracy 3 \\u2014 Cabibbo |V_us| (-9.24% / -24.4\\u03c3) SU(3)_F Ademollo\\u2013Gatto flavor-breaking Cayley dressing & \\u03bc_p/\\u03bc_n (-2.26%) vs. g_A^(0) (-0.67%) two-body pion-exchange magnetic-current split",
-      "status": "todo",
+      "id": "qou-ac7c",
+      "title": "Wave-3 Accuracy 3 — Cabibbo |V_us| (-9.24% / -24.4σ) SU(3)_F Ademollo–Gatto flavor-breaking Cayley dressing & μ_p/μ_n (-2.26%) vs. g_A^(0) (-0.67%) two-body pion-exchange magnetic-current split",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T00:40:04Z",
-      "updatedAt": "2026-12-09T00:40:04Z",
-      "preview": "Owner-approved Wave-3 Accuracy 3 under `qou-10v9`: derive and formalize Cabibbo $|V_{us}|$ (`-9.24%` / `-24.4σ`) $SU(3)_F$ Ademollo–Gatto flavor-breaking Cayley dressing and the $\\mu_p/\\mu_n$ (`-2.26%`) vs. $g_A^{(0)}$ (`-0.67%`) two-body pion-exchange magnetic-current split (`ACCURACY.md` Priority #5 & Table 3.4a notes `[16]–[17]`, respecting `both_close_iff`), strictly zero-fit.",
+      "updatedAt": "2026-12-09T07:17:06Z",
+      "preview": "Owner-approved Wave-3 Accuracy 3 under `qou-10v9`: derive and formalize Cabibbo $|V_{us}|$ (`-9.24%` / `-24.4σ`) $SU(3)_F$ Ademollo–Gatto flavor-breaking Cayley dressing and the $\\mu_p/\\mu_n$ (`-2.26%`) vs. $g_A^{(0)}$ (`-0.67%`) two-body pion-exchange magnetic-current split (`ACCURACY.md` Priority #5 & Table 3.4a notes `[16]–[17]`, respecting `both_close_iff`), strictly zero-fit.\n\n- 2026-12-09T07",
       "file": "beans/defs/qou-ac7c--wave-3-accuracy-3-cabibbo-vus-ademollo-gatto-flavor-breaki.md",
-      "page": "qou-ac7c--wave-3-accuracy-3-cabibbo-vus-ademollo-gatto-flavor-breaki/"
+      "page": "qou-ac7c/"
     },
     {
-      "id": "qou-ac8h--wave-3-accuracy-4-composite-nuclear-beta-decay-half-lives",
-      "title": "Wave-3 Accuracy 4 \\u2014 Composite nuclear \\u03b2-decay half-lives t_{1/2} (3H -3.0%, 137Cs +9.5%) with inner radiative box \\u0394_R^V & finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 [Unclassified] Table 3.4a Q_{\\u03b2\\u207b} rows (71.7% median)",
-      "status": "todo",
+      "id": "qou-ac8h",
+      "title": "Wave-3 Accuracy 4 — Composite nuclear β-decay half-lives t_{1/2} (3H -3.0%, 137Cs +9.5%) with inner radiative box Δ_R^V & finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 [Unclassified] Table 3.4a Q_{β⁻} rows (71.7% median)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T00:40:04Z",
-      "updatedAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T08:06:35Z",
       "preview": "Owner-approved Wave-3 Accuracy 4 under `qou-10v9`: derive and evaluate composite nuclear $\\beta$-decay half-lives $t_{1/2}$ (${}^3\\mathrm{H}$ `-3.0%`, ${}^{137}\\mathrm{Cs}$ `+9.5%`) with inner radiative box $\\Delta_R^V$ and finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 `[Unclassified]` Table 3.4a $Q_{\\beta^-}$ rows (`71.7%` median; `ACCURACY.md` §1c & Table 3.4a), stric",
       "file": "beans/defs/qou-ac8h--wave-3-accuracy-4-composite-nuclear-beta-decay-half-lives.md",
-      "page": "qou-ac8h--wave-3-accuracy-4-composite-nuclear-beta-decay-half-lives/"
+      "page": "qou-ac8h/"
     },
     {
       "id": "qou-ac9f",
@@ -45782,19 +45782,19 @@
       "page": "qou-efzm/"
     },
     {
-      "id": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math",
-      "title": "EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections \\u2014 678 sink remarks, 0 physics chapters touched",
-      "status": "todo",
+      "id": "qou-eg00",
+      "title": "EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections — 678 sink remarks, 0 physics chapters touched",
+      "status": "completed",
       "type": "milestone",
       "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T21:05:39Z",
+      "updatedAt": "2026-12-09T07:24:10Z",
       "preview": "Parent milestone for EGA/SGA End-of-Chapter `Complements` (`sec:<chapter>-complements`) rollout across pure-math chapters and pure-math sections (`678` sink remarks relocated to end-of-chapter `Complements`, `0` physics chapters touched):\n- `qou-egb0`: Batch 0 — authoring-skill `Complements` rule + `ega-sga-remarks-audit.ts`;\n- `qou-egb1`: Batch 1 — Chapters 1–7 (sequenced after `ws2`+`ws3` and `q",
       "file": "beans/defs/qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math.md",
-      "page": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math/"
+      "page": "qou-eg00/"
     },
     {
       "id": "qou-eg4l",
@@ -45868,7 +45868,7 @@
     {
       "id": "qou-egb3",
       "title": "Batch 3: EGA/SGA End-of-Chapter Complements rollout (Chapter 12 [§§12.1–12.47], sequenced after ws2+ws3)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-eg00",
@@ -45877,15 +45877,15 @@
         "qou-egb0"
       ],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:01Z",
-      "preview": "Batch 3 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 12 (`§§12.1–12.47`) into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "updatedAt": "2026-12-09T07:24:09Z",
+      "preview": "Batch 3 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 12 (`§§12.1–12.47`) into `sec:<chapter>-complements` (`0` physics chapters touched).\n\n- 2026-12-09T07:24Z (merge-steward): Drained Batch 3 pure-math EGA/SGA `Compléments` (`rem:*`) remarks into load-bearing monograph subsections (`ega-sga-remarks-audit.ts --s",
       "file": "beans/defs/qou-egb3--batch-3-ega-sga-complements-rollout-ch12-12-1-12-47.md",
       "page": "qou-egb3/"
     },
     {
       "id": "qou-egb4",
       "title": "Batch 4: EGA/SGA End-of-Chapter Complements rollout (Chapter 21 [math] & Appendix D, sequenced after ws2+ws3)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-eg00",
@@ -45894,8 +45894,8 @@
         "qou-egb0"
       ],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:01Z",
-      "preview": "Batch 4 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 21 (pure-math sections only) and Appendix D into `sec:<chapter>-complements` (`0` physics chapters touched).",
+      "updatedAt": "2026-12-09T07:24:09Z",
+      "preview": "Batch 4 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 21 (pure-math sections only) and Appendix D into `sec:<chapter>-complements` (`0` physics chapters touched).\n\n- 2026-12-09T07:24Z (merge-steward): Drained Batch 4 final pure-math EGA/SGA `Compléments` (`rem:*`) remarks into load-bearing monograph subsections ",
       "file": "beans/defs/qou-egb4--batch-4-ega-sga-complements-rollout-ch21-math-and-app-d.md",
       "page": "qou-egb4/"
     },
@@ -69989,7 +69989,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-12-04T16:00:00Z",
-      "updatedAt": "2026-12-07T15:55:00Z",
+      "updatedAt": "2026-12-09T08:17:51Z",
       "preview": "Owner, 2026-12-04 15:52Z (msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9hnUueyp8VBtbJWs9miYp7), verbatim: \"make that a milestone-- Ntable to strangle\". Goal: the register of named choices (folio/quantum-observable-universe/introduction/intro-named-choices.md) drains to zero: every choice is derived, merged, or moved to a cited premise. Ratchet: scripts/named-choices-ratchet.py --check (baseline scripts/named-",
       "file": "beans/defs/qou-nt00--milestone-n-table-to-zero-strangle-the-named-choi.md",
       "page": "qou-nt00/"
@@ -84665,7 +84665,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T09:27:49Z",
       "preview": "Parent milestone tracking the eight owner-approved work packages (2026-12-08):\n1. `qou-hs4q`: Hardouin-Singer (2008) & Hendriks-Singer (1999) algebraic q-difference rational/coboundary hypertranscendence & `qou-tnz0` strangulation;\n2. `qou-fr1t`: Finite-ring `R` `[CommRing R] [Fintype R]` `GL_d(R)` permutation cellular-automaton specialization & `q=1` 't Hooft collapse;\n3. `qou-sz2a`: Explicit `Sp",
       "file": "beans/defs/qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula.md",
       "page": "qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula/"
@@ -94271,19 +94271,19 @@
       "page": "qou-w4d5--wave-4-phase-2b-unsaturated-pre-alpha-a2-3-dipole-regulari/"
     },
     {
-      "id": "qou-w4e2--wave-4-phase-1a-full-3x3-skew-cayley-electroweak-unitarity",
-      "title": "Wave-4 Phase 1A \\u2014 Full 3\\u00d73 Skew-Cayley Electroweak Unitarity, Correlated (V_ud^\\u2605, g_A^\\u2605, \\u0394_R^V) (Ft, \\u03c4_n) Evaluation, & Two-Coupling Projective GQW Weinberg Running (RT-02, RT-03)",
-      "status": "todo",
+      "id": "qou-w4e2",
+      "title": "Wave-4 Phase 1A — Full 3×3 Skew-Cayley Electroweak Unitarity, Correlated (V_ud^★, g_A^★, Δ_R^V) (Ft, τ_n) Evaluation, & Two-Coupling Projective GQW Weinberg Running (RT-02, RT-03)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T04:57:20Z",
-      "updatedAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T07:33:49Z",
       "preview": "Owner-approved Wave-4 Phase 1A specification (v2.0 Post-Red-Team Scrub; enforces `RT-02`, `RT-03`, and `REQ-GLOBAL-01..06`).\n\n# **3\\. Strategy 2 (qou-w4e2): Full 3 × 3 Cayley Electroweak Unitarity & Coupled Two-Coupling Weinberg Running**\n\n## **3.1 Full 3 × 3 Division-Free Skew-Cayley Unitarity & Coupled (ℱt, τ\\_n) Evaluation (RT-03 Fix)**\n\nIn `#13277` (`qou-ac1r`), evaluating superallowed 0⁺ → 0⁺",
       "file": "beans/defs/qou-w4e2--wave-4-phase-1a-full-3x3-skew-cayley-electroweak-unitarity.md",
-      "page": "qou-w4e2--wave-4-phase-1a-full-3x3-skew-cayley-electroweak-unitarity/"
+      "page": "qou-w4e2/"
     },
     {
       "id": "qou-w4gn",
@@ -94346,34 +94346,34 @@
       "page": "qou-w4m3--wave-4-phase-2a-first-principles-delta-m-np-closure-correc/"
     },
     {
-      "id": "qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star",
-      "title": "Wave-4 Phase 1B \\u2014 Unified Zero-Fit Nuclear Functional B\\u2605\\u2605(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)",
-      "status": "todo",
+      "id": "qou-w4n1",
+      "title": "Wave-4 Phase 1B — Unified Zero-Fit Nuclear Functional B★★(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T04:57:20Z",
-      "updatedAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T08:40:49Z",
       "preview": "Owner-approved Wave-4 Phase 1B specification (v2.0 Post-Red-Team Scrub; enforces `RT-01`, 0 bulk double-count, and `REQ-GLOBAL-01..06`).\n\n# **2\\. Strategy 1 (qou-w4n1): Unified Zero-Fit Nuclear Functional B★★(Z, N)**\n\n## **2.1 Functional Specification & Anti-Double-Counting Architecture**\n\n### **Requirement REQ-S1-01 (Single Canonical Bulk Base & Five Orthogonal Terms)**\n\nDefine the unified zero-f",
       "file": "beans/defs/qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star.md",
-      "page": "qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star/"
+      "page": "qou-w4n1/"
     },
     {
-      "id": "qou-w4s4--wave-4-phase-1c-closing-spacetime-open-interfaces-tl3-h3-a",
-      "title": "Wave-4 Phase 1C \\u2014 Closing Spacetime [OPEN] Interfaces: TL_3/H_3 (2,1) AW(3) q-Heun Accessory Map, Unimodular T_d Cometric O(h) Viscosity Cancellation, & 2 \\u2194 3 Pachner Regge Cocycle (RT-06, RT-07)",
-      "status": "todo",
+      "id": "qou-w4s4",
+      "title": "Wave-4 Phase 1C — Closing Spacetime [OPEN] Interfaces: TL_3/H_3 (2,1) AW(3) q-Heun Accessory Map, Unimodular T_d Cometric O(h) Viscosity Cancellation, & 2 ↔ 3 Pachner Regge Cocycle (RT-06, RT-07)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T04:57:20Z",
-      "updatedAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T07:48:42Z",
       "preview": "Owner-approved Wave-4 Phase 1C specification (v2.0 Post-Red-Team Scrub; enforces `RT-06`, `RT-07`, and `REQ-GLOBAL-01..06`).\n\n# **5\\. Strategy 4 (qou-w4s4): Closing Spacetime Spec \\[OPEN\\] Interfaces (AW(3), Unimodular T\\_d Viscosity & 2 ↔ 3 Pachner)**\n\n## **5.1 Genuine TL\\_3(R, q) (2, 1\\) AW(3) Proof of open:q-heun-accessory-holonomy-map (RT-06 Fix)**\n\nWe formalize the actual 2 × 2 (2, 1\\) repres",
       "file": "beans/defs/qou-w4s4--wave-4-phase-1c-closing-spacetime-open-interfaces-tl3-h3-a.md",
-      "page": "qou-w4s4--wave-4-phase-1c-closing-spacetime-open-interfaces-tl3-h3-a/"
+      "page": "qou-w4s4/"
     },
     {
       "id": "qou-w5av",
@@ -94406,19 +94406,19 @@
       "page": "qou-w5c7--wave-5c-row2-coulson-bent-vsepr-and-bcs-alpha-preformation/"
     },
     {
-      "id": "qou-w5e5--wave-5c-two-stage-projective-gqw-electroweak-threshold-rg",
-      "title": "Wave-5C Gap-Closure 5 \\u2014 Two-Stage Projective GQW Electroweak Threshold RG (N_H = 2 Type-B Higgs & Bar-Chiral M_R(q\\u2080)) + Bottle-vs-Beam \\u03c4_n(q\\u2080) Discriminator (TwoStageWeinbergThresholdRG.lean)",
-      "status": "todo",
+      "id": "qou-w5e5",
+      "title": "Wave-5C Gap-Closure 5 — Two-Stage Projective GQW Electroweak Threshold RG (N_H = 2 Type-B Higgs & Bar-Chiral M_R(q₀)) + Bottle-vs-Beam τ_n(q₀) Discriminator (TwoStageWeinbergThresholdRG.lean)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T08:51:21Z",
       "preview": "Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# 6. Deep Analysis & Closure of Mechanism 5 (qou-w5e5): Two-Threshold Electroweak RG & Neutron-Lifetime Discriminator\n\n## 6.1 Exact Two-Threshold Rational RG Matching for sin² θ_W(M_Z)\n\nWhen Slot 14 (qou-ac0w) runs minimal N_H = 1 Standard Model 1-loop RG down from si",
       "file": "beans/defs/qou-w5e5--wave-5c-two-stage-projective-gqw-electroweak-threshold-rg.md",
-      "page": "qou-w5e5--wave-5c-two-stage-projective-gqw-electroweak-threshold-rg/"
+      "page": "qou-w5e5/"
     },
     {
       "id": "qou-w5fw",
@@ -94601,19 +94601,19 @@
       "page": "qou-w6am/"
     },
     {
-      "id": "qou-w6s1--wave-6a1-strong-cp-nearest-neighbor-skew-cayley-su3",
-      "title": "Wave-6A-1 L_SM Sector I Op #4 \\u2014 Strong CP (\\u03b8\\u0304_tree = 0 Eliminating \\u03b8 = \\u03c0) Coexisting with J_CP \\u2260 0 via Complex Nearest-Neighbor (z\\u2081\\u2083 = 0) Skew-Cayley SU(3) over GaussPair R (StrongCPNearestNeighborSU3.lean + strong_cp_su3_audit.py)",
-      "status": "todo",
+      "id": "qou-w6s1",
+      "title": "Wave-6A-1 L_SM Sector I Op #4 — Strong CP (θ̄_tree = 0 Eliminating θ = π) Coexisting with J_CP ≠ 0 via Complex Nearest-Neighbor (z₁₃ = 0) Skew-Cayley SU(3) over GaussPair R (StrongCPNearestNeighborSU3.lean + strong_cp_su3_audit.py)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T09:27:49Z",
       "preview": "Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **2\\. Sector 1 (qou-w6s1, Op \\#4): Solving Strong CP (θ̄\\_QCD \\= 0\\) Alongside Non-Zero CKM CP Violation (J\\_CP ≠ 0\\)**\n\n# **2.1 Red-Team Audit of the Strong-CP / CKM-CP Paradox**\n\nIn the Standard Model Lagrangian, ",
       "file": "beans/defs/qou-w6s1--wave-6a1-strong-cp-nearest-neighbor-skew-cayley-su3.md",
-      "page": "qou-w6s1--wave-6a1-strong-cp-nearest-neighbor-skew-cayley-su3/"
+      "page": "qou-w6s1/"
     },
     {
       "id": "qou-w6s2--wave-6a2-strong-coupling-upward-2loop-confinement-flow",
@@ -109926,18 +109926,6 @@
     },
     {
       "kind": "blocker-closed",
-      "bean": "qou-egb0",
-      "blocks": "qou-egb3",
-      "detail": "is completed but still blocks `qou-egb3`, which is todo"
-    },
-    {
-      "kind": "blocker-closed",
-      "bean": "qou-egb0",
-      "blocks": "qou-egb4",
-      "detail": "is completed but still blocks `qou-egb4`, which is todo"
-    },
-    {
-      "kind": "blocker-closed",
       "bean": "qou-eggf",
       "blocks": "qou-s028",
       "detail": "is completed but still blocks `qou-s028`, which is in-progress"
@@ -110085,13 +110073,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 931,
-        "closed": 339,
-        "open": 592,
+        "closed": 346,
+        "open": 585,
         "inProgress": 27,
-        "todo": 565,
+        "todo": 558,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.364124597207304,
+        "share": 0.3716433941997852,
         "page": "qou-10v9/"
       },
       {
@@ -110111,20 +110099,20 @@
         "page": "qou-ifwe/"
       },
       {
-        "id": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math",
-        "title": "EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections \\u2014 678 sink remarks, 0 physics chapters touched",
+        "id": "qou-eg00",
+        "title": "EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections — 678 sink remarks, 0 physics chapters touched",
         "file": "beans/defs/qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math.md",
-        "status": "todo",
+        "status": "completed",
         "epics": 0,
-        "total": 0,
-        "closed": 0,
+        "total": 5,
+        "closed": 5,
         "open": 0,
         "inProgress": 0,
         "todo": 0,
         "draft": 0,
         "unclassified": 0,
-        "share": null,
-        "page": "qou-eg00--ega-sga-end-of-chapter-complements-rollout-across-pure-math/"
+        "share": 1,
+        "page": "qou-eg00/"
       },
       {
         "id": "qou-lpep",
@@ -110319,9 +110307,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 435,
-    "openTotal": 2260,
-    "coveredOpen": 1811,
+    "orphanOpen": 431,
+    "openTotal": 2248,
+    "coveredOpen": 1804,
     "duplicateIds": 0
   }
 }

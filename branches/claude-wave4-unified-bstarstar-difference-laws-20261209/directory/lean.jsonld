@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/wave4-unified-bstarstar-difference-laws-20261209",
-    "sha": "3c09c60051846f78e5299903c52521e3d6806578",
+    "sha": "16e504c2f06680d7dcabcc586eb9a50cfb5a4354",
     "pr": "claude/wave4-unified-bstarstar-difference-laws-20261209",
-    "run": "48241873915"
+    "run": "48263053327"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 8409,
+      "fileCount": 8422,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     }
   ]

@@ -14,7 +14,8 @@
   "dcterms:modified": "2026-12-09T01:22:36Z",
   "dcterms:isPartOf": {
     "@id": "../qou-eg00/",
-    "dcterms:identifier": "qou-eg00"
+    "dcterms:identifier": "qou-eg00",
+    "dcterms:title": "EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections — 678 sink remarks, 0 physics chapters touched"
   },
   "dcterms:requires": [
     {

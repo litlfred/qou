@@ -1316,7 +1316,7 @@ end QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 <td align="left"><strong>RT-03</strong></td>
 <td align="left"><strong>S2 (CKM)</strong></td>
 <td align="left">Wrote |V_ud|² = 1 − |V_us|² − |V_ub|² in prose while Lean only proved 2 × 2 (1 − t²)² + (2t)² = (1 + t²)², and skipped the exact correlation τ_n ∝ |V_ud|⁻² (1 + 3 λ²)⁻¹.</td>
-<td align="left">If <code>ws12</code> (<code>qou-ac7c</code>) shifts both |V_ud| (0.97906 → ~0.9743) AND λ = |g_A/g_V| via the 2-body pion-exchange operator, updating |V_ud| alone in τ_n while holding g_A at the old value corrupts τ_n (82% of τ_n phase-space weight sits in 3 λ²!).</td>
+<td align="left">If <code>ws12</code> (<a href="../qou-ac7c/"><code>qou-ac7c</code></a>) shifts both |V_ud| (0.97906 → ~0.9743) AND λ = |g_A/g_V| via the 2-body pion-exchange operator, updating |V_ud| alone in τ_n while holding g_A at the old value corrupts τ_n (82% of τ_n phase-space weight sits in 3 λ²!).</td>
 <td align="left">Prove <strong>full 3 × 3 skew-symmetric rational Cayley unitarity</strong> (I − S)(I + S)⁻¹ over <code>[CommRing R]</code> (via (I − S)(I + S) = I − S² and Sᵀ = −S, 0 divisions, 0 <code>[Field]</code>), and mandate simultaneous (V_ud^★, g_A^★, Δ_R^V, δ_RC^λ) evaluation in τ_n.</td>
 </tr>
 <tr>
@@ -1385,23 +1385,23 @@ end QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>qou-w4e2</strong> (Phase 1A, ~45m)</td>
-<td align="left"><code>QOU/StandardModel/ElectroweakTriangleAndWeinbergRG.lean</code> (three_gen_cayley_first_row_unitarity, gqw_beta_diff_generation_independent, gqw_projective_two_coupling_identity)</td>
-<td align="left"><code>computations/standard_model/electroweak_unitarity_triangle_probe.py</code> → <code>electroweak-unitarity-triangle.witness.json</code></td>
+<td align="left"><strong><a href="../qou-w4e2/">qou-w4e2</a></strong> (Phase 1A, ~45m)</td>
+<td align="left"><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakTriangleAndWeinbergRG.lean"><code>QOU/StandardModel/ElectroweakTriangleAndWeinbergRG.lean</code></a> (three_gen_cayley_first_row_unitarity, gqw_beta_diff_generation_independent, gqw_projective_two_coupling_identity)</td>
+<td align="left"><a href="https://github.com/litlfred/qou/blob/HEAD/computations/standard_model/electroweak_unitarity_triangle_probe.py"><code>computations/standard_model/electroweak_unitarity_triangle_probe.py</code></a> → <code>electroweak-unitarity-triangle.witness.json</code></td>
 <td align="left"><code>electroweak-unitarity-triangle-comparison.{md,ts}</code></td>
 <td align="left">Correlated (V_ud^★, g_A^★, Δ_R^V) check on (ℱt, τ_n); both Route-A and Route-B sin² θ_W(M_Z) MS-bar vs on-shell logged honestly; 12/12 ratchets clean.</td>
 </tr>
 <tr>
-<td align="left"><strong>qou-w4n1</strong> (Phase 1B, ~45m)</td>
+<td align="left"><strong><a href="../qou-w4n1/">qou-w4n1</a></strong> (Phase 1B, ~45m)</td>
 <td align="left"><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/UnifiedHamiltonianDifferenceLaws.lean"><code>QOU/Nuclear/UnifiedHamiltonianDifferenceLaws.lean</code></a> (mirror_pair_isolates_yukawa_coulomb, isobaric_beta_cancels_bulk, alpha_step_parity_invariance_and_oddA_cancellation)</td>
 <td align="left"><a href="https://github.com/litlfred/qou/blob/HEAD/computations/nuclear/unified_bstarstar_joint_probe.py"><code>computations/nuclear/unified_bstarstar_joint_probe.py</code></a> (&#x3C; 250 ms) → <code>unified-bstarstar-joint.witness.json</code></td>
 <td align="left"><code>unified-bstarstar-comparison.{md,ts}</code></td>
 <td align="left">0 bulk double-count; 36/36 mirror pairs match <a href="https://github.com/litlfred/qou/issues/13280"><code>#13280</code></a> (1.78% A ≥ 7) identically; joint 2,542 binding + 1,009 Q_{β⁻} + 1,051 Q_α from one B★★.</td>
 </tr>
 <tr>
-<td align="left"><strong>qou-w4s4</strong> (Phase 1C, ~45m)</td>
-<td align="left"><code>QOU/Spacetime/OpenInterfaceClosures.lean</code> (tl3_rep_exact_relations, hecke_h3_skein_and_braid, aw3_kite_head_accessory_trace, td_unimodular_cometric_cancels_linear_drift)</td>
-<td align="left"><code>computations/spacetime/pachner_2_3_regge_cocycle_probe.py</code> → <code>pachner-2-3-regge-cocycle.witness.json</code></td>
+<td align="left"><strong><a href="../qou-w4s4/">qou-w4s4</a></strong> (Phase 1C, ~45m)</td>
+<td align="left"><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Spacetime/OpenInterfaceClosures.lean"><code>QOU/Spacetime/OpenInterfaceClosures.lean</code></a> (tl3_rep_exact_relations, hecke_h3_skein_and_braid, aw3_kite_head_accessory_trace, td_unimodular_cometric_cancels_linear_drift)</td>
+<td align="left"><a href="https://github.com/litlfred/qou/blob/HEAD/computations/spacetime/pachner_2_3_regge_cocycle_probe.py"><code>computations/spacetime/pachner_2_3_regge_cocycle_probe.py</code></a> → <code>pachner-2-3-regge-cocycle.witness.json</code></td>
 <td align="left">Update Ch. 7, 8, 20 Complements &#x26; close 2 [OPEN] tags</td>
 <td align="left">Stage-T2 0 Matrix / 0 ℝ; O(h) linear viscosity drift proved = 0 under unimodular T_d star; 2 ↔ 3 Kashaev–Luo–Vartanov O(h²) cocycle measured to 85 dps.</td>
 </tr>
@@ -1428,10 +1428,10 @@ end QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 • J. Gasser &#x26; H. Leutwyler, <em>Implications of scaling for the proton-neutron mass difference</em>, <em>Nucl. Phys. B</em> <strong>94</strong> (1975), 269–310.<br>
 • A. Walker-Loud, C. E. Carlson &#x26; G. A. Miller, <em>The electromagnetic self-energy contribution to M_p − M_n and the isovector nucleon magnetic polarizability</em>, <em>Phys. Rev. Lett.</em> <strong>108</strong> (2012), 232301 (<a href="https://arxiv.org/abs/1203.0254">arXiv:1203.0254</a>).<br>
 • Sz. Borsanyi et al. (BMW Collaboration), <em>Ab initio calculation of the neutron-proton mass difference</em>, <em>Science</em> <strong>347</strong> (2015), 1452–1455 (<a href="https://arxiv.org/abs/1406.4088">arXiv:1406.4088</a>).</li>
-<li><strong>One-Loop Weinberg Angle Running (qou-w4e2):</strong><br>
+<li><strong>One-Loop Weinberg Angle Running (<a href="../qou-w4e2/">qou-w4e2</a>):</strong><br>
 • H. Georgi, H. R. Quinn &#x26; S. Weinberg, <em>Hierarchy of interactions in unified gauge theories</em>, <em>Phys. Rev. Lett.</em> <strong>33</strong> (1974), 451–454.<br>
 • A. Sirlin, <em>Radiative corrections in the SU(2)_L × U(1) theory: A simple renormalization framework</em>, <em>Phys. Rev. D</em> <strong>22</strong> (1980), 971–981.</li>
-<li><strong>AW(3) Heun Realization &#x26; Shaped 2 ↔ 3 Pachner Triangulations (qou-w4s4):</strong><br>
+<li><strong>AW(3) Heun Realization &#x26; Shaped 2 ↔ 3 Pachner Triangulations (<a href="../qou-w4s4/">qou-w4s4</a>):</strong><br>
 • P. Baseilhac, S. Tsujimoto, L. Vinet &#x26; A. Zhedanov, <em>The Heun–Askey–Wilson algebra and the Heun operator of Askey–Wilson type</em>, <em>Ann. Henri Poincaré</em> <strong>20</strong> (2019), 3091–3112 (<a href="https://arxiv.org/abs/1811.11407">arXiv:1811.11407</a>).<br>
 • R. Kashaev, F. Luo &#x26; G. Vartanov, <em>A TQFT of Turaev–Viro type on shaped triangulations</em>, <em>Ann. Henri Poincaré</em> <strong>17</strong> (2016), 1109–1143 (<a href="https://arxiv.org/abs/1210.8393">arXiv:1210.8393</a>).</li>
 <li><strong>Dipole-Regularized Deuteron Tensor OPE &#x26; Hall–Post 3-Body Bound (qou-w4d5):</strong><br>
