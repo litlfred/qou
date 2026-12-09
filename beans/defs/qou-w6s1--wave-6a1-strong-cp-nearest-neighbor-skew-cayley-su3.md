@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w6s1
-title: "Wave-6A-1 L_SM Sector I Op #4 \u2014 Strong CP (\u03b8\u0304_tree = 0 Eliminating \u03b8 = \u03c0) Coexisting with J_CP \u2260 0 via Complex Nearest-Neighbor (z\u2081\u2083 = 0) Skew-Cayley SU(3) over GaussPair R (StrongCPNearestNeighborSU3.lean + strong_cp_su3_audit.py)"
-status: todo
+# qou-w6s1
+title: 'Wave-6A-1 L_SM Sector I Op #4 — Strong CP (θ̄_tree = 0 Eliminating θ = π) Coexisting with J_CP ≠ 0 via Complex Nearest-Neighbor (z₁₃ = 0) Skew-Cayley SU(3) over GaussPair R (StrongCPNearestNeighborSU3.lean + strong_cp_su3_audit.py)'
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T09:27:49Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -177,3 +176,5 @@ Queue these six self-contained beans after Wave-5 completes (under the serialize
   * P. Minkowski, [μ → e γ at a rate of one out of 10⁹ muon decays?](https://doi.org/10.1016/0370-2693\(77\)90435-X), *Phys. Lett. B* **67** (1977), 421–428.  
   * P. F. Harrison, D. H. Perkins & W. G. Scott, [Tri-bimaximal mixing and the neutrino oscillation data](https://doi.org/10.1016/S0370-2693\(02\)01336-9), *Phys. Lett. B* **530** (2002), 167 ([arXiv:hep-ph/0202074](https://arxiv.org/abs/hep-ph/0202074)).  
   * G. Altarelli & F. Feruglio, [Tri-bimaximal neutrino mixing, A₄ and the modular symmetry](https://doi.org/10.1016/j.nuclphysb.2006.02.015), *Nucl. Phys. B* **741** (2006), 215–235 ([arXiv:hep-ph/0512103](https://arxiv.org/abs/hep-ph/0512103)).
+
+- 2026-12-09T09:27Z (merge-steward): Completed Wave-6A-1 L_SM Sector I Op #4 (`QOU.StandardModel.StrongCPNearestNeighborSU3` Stage-`T2` `0 sorry` over `GaussPair R`: nearest-neighbor complex skew-Cayley `SU(3)` `θ̄_tree = 0` eliminating `θ = π` while coexisting with `J_CP ≠ 0`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13293 (`cd10959ac39902bc2545ad4896dd3cd498795817` -> `1f3ecd7ee32fe748a685c5e5818c899498a91cee`).

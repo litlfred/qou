@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T08:51:20Z
+updated_at: 2026-12-09T09:27:49Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -97,7 +97,7 @@ Owner-approved Wave-5 Post-Wave-4 Gap-Closure Rollout (2026-12-09, `/tmp/qou6.md
 - [ ] `qou-w5c7` (`todo`): Row-2 lack-of-`1p`-core Coulson–Bent `2s–2p` VSEPR rehybridization (`NH₃, H₂O ±0.05°`) & BCS Kramers `u_m² v_m²` `α`-preformation (`< 0.08 dex`, `QOU/Chemistry/CoulsonBentRow2Hybridization.lean`).
 
 Owner-approved Wave-6 Standard Model Full 27-Monomial `L_SM` Closure Rollout (2026-12-09, `/tmp/qou7.md`, sequenced right after Wave-5, linked under `qou-spz0` / `qou-5vkl` / `qou-10v9`):
-- [ ] `qou-w6s1` (`todo`): Sector I Op `#4` — Strong CP (`θ̄_tree = 0` eliminating `θ = π`) coexisting with `J_CP ≠ 0` via complex nearest-neighbor (`z₁₃ = 0`) skew-Cayley `SU(3)` over `GaussPair R` (`QOU/StandardModel/StrongCPNearestNeighborSU3.lean`);
+- [x] `qou-w6s1` (completed in `#13293` @ `1f3ecd7ee32f`): Sector I Op `#4` — Strong CP (`θ̄_tree = 0` eliminating `θ = π`) coexisting with `J_CP ≠ 0` via complex nearest-neighbor (`z₁₃ = 0`) skew-Cayley `SU(3)` over `GaussPair R` (`QOU/StandardModel/StrongCPNearestNeighborSU3.lean`);
 - [ ] `qou-w6s2` (`todo`): Sector III Ops `#3, #11–#13` — `α_s(M_Z)` via upward IR→UV 2-loop confinement flow from `m_p/[3]_{q₀}` across `N_f = 3 → 4 → 5` (`QOU/StandardModel/StrongCouplingBetaCascade.lean`);
 - [ ] `qou-w6s3` (`todo`): Sector IV Ops `#22–#23` — Higgs mass `m_H` & quartic `λ` via `U_{q₀}(su₂)` spin-1 Plancherel ratio `[3]_{q₀}/6 = 1/2 + h_A²/6` (`124.903 GeV`) & 2-loop Coleman–Weinberg criticality at `M_R(q₀)` (`QOU/StandardModel/HiggsPlancherelAndSpectralTrace.lean`);
 - [ ] `qou-w6s4` (`todo`): Sector V Ops `#25–#26A` — Heavy quark masses `(m_t, m_b, m_c)` via `Λ^{even} K⁵` gauge–Yukawa Pendleton–Ross IR focusing (`y_t = g_U`), `5̄` `y_b = y_τ` lock, & trace-free `B - L` Georgi–Jarlskog Clebsch `3(+1) + 1(-3) = 0` (`QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean`);
