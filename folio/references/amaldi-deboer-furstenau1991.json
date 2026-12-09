@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "amaldi-deboer-furstenau1991",
+  "type": "article-journal",
+  "title": "Comparison of grand unified theories with electroweak and strong coupling constants measured at LEP",
+  "author": [
+    {
+      "family": "Amaldi",
+      "given": "Ugo"
+    },
+    {
+      "family": "de Boer",
+      "given": "Wim"
+    },
+    {
+      "family": "Fürstenau",
+      "given": "Hermann"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "260",
+  "issue": "3-4",
+  "page": "447-455",
+  "DOI": "10.1016/0370-2693(91)91641-8",
+  "URL": "https://doi.org/10.1016/0370-2693(91)91641-8"
+}
