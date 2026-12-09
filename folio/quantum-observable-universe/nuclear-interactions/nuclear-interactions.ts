@@ -163,6 +163,9 @@ export default chapter({
         "deuteron-and-hall-post-three-body",
         "deuteron-and-hall-post-three-body-proof",
         "few-body-tensor-hall-post-comparison",
+        "fujita-miyazawa-3n-bbn-qvalues",
+        "fujita-miyazawa-3n-bbn-qvalues-proof",
+        "fujita-miyazawa-3n-bbn-qvalues-comparison",
       ],
     }),
 

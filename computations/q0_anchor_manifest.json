@@ -565,6 +565,7 @@
     "frobenius_gram_matrix_probe",
     "frobenius_partition_sum",
     "fugacity_conjugate_sector_probe",
+    "fujita_miyazawa_3n_and_bbn_qvalues_probe",
     "full_twist_delta_n2_verification",
     "fusion_process_joint_h15_lp",
     "fvk_selection_probe",
