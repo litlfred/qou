@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "g2go",
+  "dcterms:title": "Credit existing sorry-free Lean for lem:jones-mobius-diagonal (checker false-negative)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:31:26Z",
+  "dcterms:modified": "2026-07-11T11:37:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/g2go--credit-existing-sorry-free-lean-for-lemjones-mobiu.md"
+  },
+  "dcterms:description": "Swarm triage: the block's lean.ref (qou:QOU.Braiding.JonesMobiusDiagonal.markov_eq_mobius_contact) resolves to an EXISTING sorry-free §3b-cond proof, but compute-prop-has-probe/-consumer false-flag NOT-WIRED (no sibling .lean + lean.validation:not_checked; resolveCanonicalLean/library-decl not credited by the compute checkers). Fix: make the compute-prop checkers credit the resolved library .lean (or set lean.validation), then re-sweep. DO NOT add a numeric probe (Mobius-kernel diagonal compute is not written down). No fabrication.\n\n## Root-cause diagnosis (2026-07-06)\n\nNot a per-block issue — a corpus-wide infra bug. folio's `schemas/lean-packages.ts`\nis a dependency-injected registry (`configureLeanPackages`), but nothing calls it in\nthe **qa-sweep runtime** (only `scripts/tests/lean-ref-coverage.test.ts` does). So\n`LEAN_PACKAGES` is empty at runtime, `leanPackageByName('qou')` → undefined, and\n`resolveCanonicalLean(ref, contentRoot)` → undefined for **every** library-only block\n(no sibling `.lean`) — wall-side / voice / q-usage / compute-prop all silently skip\nthem. Both target library Leans are confirmed sorry-free.\n\nFIX (focused PR + corpus regression check):\n1. Bootstrap `configureLeanPackages()` in the folio pipeline runtime (qou still ships\n   the static qou/ugb/fred2005 list w/ lakeRoots in `schemas/lean-packages.ts`).\n2. `qa-utils.ts resolveCanonicalLean` REPO_ROOT → `findContentRepoRoot()` (drafted on\n   branch `claude/qa-utils-resolve-lean-content-root-2026-07-06`; do NOT ship alone —\n   inert without part 1)."
+}

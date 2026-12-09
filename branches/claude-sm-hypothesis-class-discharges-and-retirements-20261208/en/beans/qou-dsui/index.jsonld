@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dsui",
+  "dcterms:title": "EM-linking: analyse the ~4% residual structure in the extended mirror series (A=3..41, bound pairs). Both surviving hypotheses leave ~4-4.5% scatter — is it noise, shell structure (magic numbers at Z=8,20), or a systematic trend? Check residuals vs Z parity, shell closure, and deformation. A shell-structure signature would point at a genuinely different mechanism than either geometric hypothesis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T21:25:43Z",
+  "dcterms:modified": "2026-08-01T21:29:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dsui--em-linking-analyse-the-4-residual-structure-in-the.md"
+  },
+  "dcterms:description": ""
+}

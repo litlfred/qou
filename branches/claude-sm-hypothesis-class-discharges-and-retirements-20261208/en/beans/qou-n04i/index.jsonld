@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n04i",
+  "dcterms:title": "RED-TEAM: m_p = 2(m_μ·F_Bor − 6·m_e) — parameter-free-in-q₀ but fitted-by-selection (β_Bor/q³/2/6)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T20:34:54Z",
+  "dcterms:modified": "2026-11-29T10:26:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wp3h/",
+    "dcterms:identifier": "qou-wp3h",
+    "dcterms:title": "Step-9a chosen joints (m_p/m_e chain)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n04i--red-team-m-p-2m-%CE%BCf-bor-6m-e-parameter-free-in-q-b.md"
+  },
+  "dcterms:description": "## Findings (2026-08-22) — audit doc docs/audits/2026-08-22-mp-fbor-massformula-redteam.md\n\nVERDICT: one-continuous-parameter (q₀) fit dressed with post-hoc integers + asserted normalization. NOT a parameter-free derivation of m_p/m_e.\n\nDOF: 1 continuous (q₀), consumed by 1 anchor. Production pins q₀ by INVERTING this very formula against m_p/m_e (constants.py:112 _solve_q_proton_f64) → m_p is a machine-precision round-trip, ZERO predictive content. Only non-circular test = μ-p consistency: m_μ/m_e misses 211 ppb (~963× the 100× target).\n\nPer-piece tiers:\n- Vol(4₁)=2Cl₂(π/3): DERIVED ✓ (0 DOF)\n- convention D: DERIVED ✓ (fibre N=2 from SU(2)-emergence forces z_D; FibreDimensionForcesTL.lean, not CODATA-selected) — genuine bright spot\n- |tr_M(β_Bor)| closed form: DERIVED (Lean) given β_Bor+D\n- β_Bor=Borromean=proton: SELECTED/CONJECTURAL (conj:proton-borromean-assembly)\n- F_Bor's /q³: ASSERTED, breaks bar-symmetry, 37% lever (cites bean qou-24w9)\n- integers 2 (dim V_{(2,1)}) & 6 (|S₃|): post-hoc; the −1/12 Ocneanu provenance is REFUTED for β_Bor (trM~q⁻⁴ coeff 1, NOT q⁻¹⁰·−1/12) yet still cited in the live conj + def blocks\n- prop:proton-mass-substrate-identity: near-vacuous self-assuming projection (§3b-cond item 5 — just distributes the assumed assembly law)\n\nSensitivity (60-dps probe): bind=6 uniquely lands μ at 211 ppb (bind=5,7 → ~943,000 ppb); but only because F_Bor pre-normalized so 2·m_μ·F_Bor overshoots m_p by EXACTLY 12.0 m_e. Integer is the residual re-labeled, not derived.\n\nFollow-ups (not done, read-only): (1) scrub refuted −1/12 from conj+def blocks; (2) resolve qou-24w9 /q³; (3) re-label the prop.\n\n### Progress Update (2026-11-16, PR #8171)\n- Retired the refuted `(the Ocneanu −1/12 leading-pole inverse)` parenthetical on `|S₃| = 6` in `folio/quantum-observable-universe/lean/QOU/AppendixQValues/ProtonBorromeanAssembly.lean` (lines 21 and 59), aligning with `f-bor-borromean-observable.lean:109-114`.\n- Opened PR `litlfred/qou#8171` (`1c72739193707fef67fbebe3aa153f994c73933e`). Keeping status `in-progress` pending owner review.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

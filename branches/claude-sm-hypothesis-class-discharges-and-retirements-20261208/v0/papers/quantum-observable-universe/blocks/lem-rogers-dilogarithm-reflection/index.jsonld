@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-rogers-dilogarithm-reflection",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:rogers-dilogarithm-reflection",
+  "kind": "lemma",
+  "title": "The Rogers dilogarithm on $(0,1)$ satisfies $L(x) + L(1-x) = \\pi^2/6$",
+  "cites": [
+    "references/rogers1907",
+    "references/lewin1981"
+  ],
+  "tags": [
+    "dilogarithm",
+    "rogers",
+    "reflection",
+    "five-two"
+  ],
+  "leanRef": "qou:FiveTwoRogersReflection.rogersL_reflection",
+  "text": "rogers-dilogarithm-reflection.md",
+  "provenance": "authored"
+}

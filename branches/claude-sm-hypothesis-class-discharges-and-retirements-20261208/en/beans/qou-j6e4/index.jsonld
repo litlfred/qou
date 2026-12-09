@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j6e4",
+  "dcterms:title": "Task1: consolidate Δ_λ ℓ¹-ceiling (no re-derivation closes binding; new ≥4-body term required) into precision-goals + Δ_λ ledger",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T20:12:07Z",
+  "dcterms:modified": "2026-08-08T20:24:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j6e4--task1-consolidate-%CE%B4-%CE%BB-%E2%84%93-ceiling-no-re-derivati.md"
+  },
+  "dcterms:description": ""
+}

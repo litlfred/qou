@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qc8k",
+  "dcterms:title": "Cite [habiro2002] at QOU.BraidKnot.HabiroNewtonLadder",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:10Z",
+  "dcterms:modified": "2026-11-21T12:54:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qc8k--cite-habiro2002-at-qoubraidknothabironewtonladder.md"
+  },
+  "dcterms:description": "HabiroNewtonLadder.lean:59 cites [habiro2002] for the Habiro-Le colored-Jones double-Pochhammer formula; the same file already cites habiro2004cyclotomic correctly at line 18. Align line 59 with line 18.\n\nSource: `habiro2002` (bib key; PDF not committed to this repo)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-21 — cite-intake drain (wave 1)\n\nVerdict: **done** (commit `6045aa23b`, branch `claude/cite-intake-drain-2026-11-21`, PR #8818, issue #8814). habiro2000 §3 eq(2), held\n\nSuperseded-premise check: the edited text was read against `docs/coordination/owner-rulings.md` (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.\n\nStatus stays in-progress until PR #8818 merges.\n\n## 2026-11-21 — PR #8818 merged\n\nThe cite-intake work above landed on main. Status set to completed."
+}

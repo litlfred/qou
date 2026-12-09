@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "9oev",
+  "dcterms:title": "Prove jp_categorical_jet.lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T04:30:34Z",
+  "dcterms:modified": "2026-06-24T04:32:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../niq9/",
+    "dcterms:identifier": "niq9",
+    "dcterms:title": "Session: Prove Lean sorry stubs Batch 10"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/9oev--prove-jp-categorical-jetlean.md"
+  },
+  "dcterms:description": ""
+}

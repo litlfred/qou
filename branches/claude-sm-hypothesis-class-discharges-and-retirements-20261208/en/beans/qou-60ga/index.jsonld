@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-60ga",
+  "dcterms:title": "Brick 1: LiTwo_neg_one = -π²/12 + neg_LiTwo_one (bar-odd cusp partner)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:57:00Z",
+  "dcterms:modified": "2026-07-18T19:40:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-60ga--brick-1-litwo-neg-one-%CF%8012-neg-litwo-one-bar-odd-c.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y68m",
+  "dcterms:title": "R3-a: Lean 3b-cond class-selection (CAL-3 unique on bond channel) + Frobenius multiplicity-one route to coefficient 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T16:14:32Z",
+  "dcterms:modified": "2026-07-13T20:16:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y68m--r3-a-lean-3b-cond-class-selection-cal-3-unique-on.md"
+  },
+  "dcterms:description": ""
+}

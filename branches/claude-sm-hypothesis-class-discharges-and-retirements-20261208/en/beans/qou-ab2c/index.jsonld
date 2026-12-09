@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ab2c",
+  "dcterms:title": "Item 4: prepare-merge PR #4088 (rebase onto main +13, one-voice, Lean check, request reviews)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T12:43:05Z",
+  "dcterms:modified": "2026-07-19T13:16:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ab2c--item-4-prepare-merge-pr-4088-rebase-onto-main-13-o.md"
+  },
+  "dcterms:description": ""
+}

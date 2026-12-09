@@ -1,0 +1,1825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>habiro-frobenius probe: deprecated input, hidden failing test, half-integer full trace (qou-iph3)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iph3",
+  "dcterms:title": "habiro-frobenius probe: deprecated input, hidden failing test, half-integer full trace",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T22:55:17Z",
+  "dcterms:modified": "2026-08-28T18:39:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iph3--habiro-frobenius-probe-deprecated-input-hidden-fai.md"
+  },
+  "dcterms:description": "Split out of the `qou-lwyo` scoping pass (2026-08-22), which carries the full\nmeasurement. Three independent defects in\n`computations/probes/habiro_frobenius_probe.py` and its witness — none blocks\n`qou-lwyo`'s Lean instance, all three affect what the block\n`def:qou-motivic-galois-instance` can claim, whose `.ts` says\n`computation.status: \"verified\"`.\n\n**1. Input is a `_deprecated/` witness.** Resolves to\n`computations/_deprecated/habiro-coefficients-atomic-fast.witness.json`. Live\nper-atom witnesses exist for all five atoms, plus a live aggregate at\n`computations/habiro/habiro-coefficients-atomic.witness.json`.\n\nNot a mechanical repoint — the deprecated file is **deeper**: proton 10 vs 9,\ndeuteron 14 vs 13, tritium 19 vs 16, ³He 20 vs 16, neutron 9 vs 9. Fewer\ncoefficients ⇒ the Pochhammer mechanism (`2p ≤ n_coeffs`) covers fewer primes.\nWhich generation is canonical is an author call.\n\n**2. The witness headline omits the test that fails.**\n`summary.step2_all_atoms_compatible: true` is the numerator-only test. The same\nscript computes `step2_full_trace_passed` — **False at 45/45** (5 atoms × 9\nprimes) — and the top-level `summary` never surfaces it. Reading `summary` alone\ngives the opposite impression to the per-prime data.\n\nFix: surface `step2_full_trace_compatible` in the top-level summary alongside the\nnumerator result, so the witness reports both tests it runs.\n\n**3. The full-trace failure is a uniform factor of 2 — probe it before reading it\nas a refutation.** Proton: `frob_full` missing at p=3 (`denominator vanishes mod\nPhi_{2p}`); at the remaining eight primes the full Galois trace is a\n**half-odd-integer** — −4/3, −1/4, then 1/2, −5/2, 3/2, −7/2, 5/2, −9/2 at\np = 7,11,13,17,19,23. So past the Pochhammer range, `2·Tr(full)` is an odd\ninteger, uniformly. That is the shape of a missing normalisation, not of a broken\nclaim, and it is the one lead in this area with a visible pattern.\n\nPer the \"(a)/(b) scope\" discipline: `step2_full_trace_compatible: false` is a\n**scope-(a)** negative — this normalisation of the full trace, as computed, is not\nintegral. It is **not** a structural exclusion of full-trace compatibility, and\nnothing in the corpus should cite it as one.\n\n\n## CORRECTION (same session, 2026-08-22) — \"uniform factor of 2\" is WRONG\n\nDefect 3 above says the full-trace failure is *\"a uniform factor of 2 — `2·Tr(full)`\nis an odd integer, uniformly\"*. **That is false.** I measured the **proton only**\nand generalised to all five atoms without checking. Measured denominators of\n`Tr(full)`, all 5 atoms × 9 primes:\n\n| atom | p=2 | 3 | 5 | 7 | 11 | 13 | 17 | 19 | 23 |\n|---|---|---|---|---|---|---|---|---|---|\n| proton | 3 | — | 4 | 2 | 2 | 2 | 2 | 2 | 2 |\n| neutron | 3 | — | 4 | 4 | 4 | 4 | 4 | 4 | 4 |\n| deuteron | 30 | — | — | 16 | 32 | 32 | 16 | 8 | 32 |\n| tritium | 90720 | — | — | — | 32 | 128 | 64 | 64 | 128 |\n| ³He | 90720 | — | — | — | 64 | 16 | 128 | 64 | 128 |\n\nDenominator 2 occurs for the **proton alone**, and only at p ≥ 7. The neutron is\nuniformly 4; the composites run 8 → 128 and grow with A.\n\nA second thing I assumed and did not check: I reasoned that\n`Tr(num)/Tr(full)` recovers `denom`, having verified it at p=2 (−16 / (−4/3) = 12).\nIt does not — the Galois trace is not multiplicative, and `denom` is not\nGalois-invariant, so that quotient is meaningless wherever the orbit is bigger.\nIt came out non-integral at most primes, which is the symptom of the assumption\nbeing wrong rather than of anything in the data.\n\n## What the corrected measurement actually shows — a better lead than the wrong one\n\n**Away from p = 2, the obstruction is exactly 2-adic.** For every atom and every\np ∈ {5,7,11,13,17,19,23} the denominator of `Tr(full)` is a **power of 2**:\n`Tr(full) ∈ ℤ[1/2]`, with `v₂` running 1..7 and increasing with A.\n\n**Every non-2-power denominator in the whole 45-cell table sits at p = 2**:\n3 (proton, neutron), 30 (deuteron), 90720 (tritium, ³He). p = 3 has no `frob_full`\nat all (`denominator vanishes mod Phi_{2p}`).\n\nSo `step2_full_trace_passed` fails for a *structured* reason — non-integrality is\n2-adic away from the prime 2, and only at p = 2 do odd primes enter the\ndenominator. That is a sharper and more suggestive shape than the one I wrote\nfirst, and it is the actual lead. It remains a **scope-(a)** negative: this\nnormalisation of the full trace is not integral. Nothing here excludes full-trace\ncompatibility structurally.\n\n\n## Follow-up measurement — orbit size REFUTED, extensivity in A measured\n\nExact integer arithmetic on `v₂(denominator of Tr(full))`, 31 cells (5 atoms ×\np ∈ {5,…,23}; p=2 excluded as the documented odd-prime exception, p=3 has no\n`frob_full`).\n\n**Refuted: `v₂` does not track the Galois orbit size.** Orbit size is `p−1` and\nrises monotonically across the row, while `v₂` does not. Deuteron, p = 7 … 23:\n\n    orbit   6  10  12  16  18  22\n    v₂      4   5   5   4   3   5\n\nNon-monotonic, and it *falls* at p=19 where the orbit is second-largest. Tritium\nand ³He behave the same way. So the natural \"the trace is a sum over a\n(p−1)-element orbit, hence the 2-power\" explanation is **wrong** — worth\nrecording, since it is the first hypothesis anyone will reach for.\n\n**Measured: `v₂` is extensive in the constituent count A.**\n\n| A | atom | v₂ range over p |\n|---|---|---|\n| 1 | proton | 1–2 |\n| 1 | neutron | 2 (constant in p) |\n| 2 | deuteron | 3–5 |\n| 3 | tritium | 5–7 |\n| 3 | ³He | 4–7 |\n\nThe A=1 and A=2 bands are **disjoint** (2 vs 3); A=2 and A=3 overlap by one.\nIncrement is roughly 2 per unit of A.\n\n**I am deliberately not fitting a formula.** Three distinct A values, 31 points,\nand two of the five atoms share A=3 — that is far too little to separate `2A`,\n`2(A−1)+c`, or anything else, and fitting one here is the numerology this repo's\ndiscipline exists to prevent. The claim is the **shape**: extensive in A, not a\nfunction of the orbit.\n\n**One asymmetry worth a look.** The neutron's `v₂` is exactly **constant** (2 at\nevery prime); the proton's varies (2 at p=5, 1 at p≥7). Same A, same\n`n_coeffs` to within one. p/n asymmetry is a recurring theme in this corpus, and\nthis is a clean, small instance of it.\n\n**Why the extensivity is interesting rather than incidental:** `183aa45d06` landed\non main the same day — *\"the surviving binding normalisation is N(q)^{A-1},\nextensive in constituent count A\"*. An extensive 2-adic valuation is the shape an\n`X^{A−1}`-style normalisation would leave behind. **Stated as a question, not a\nclaim** — I have not read that derivation, and matching two things that are both\n\"extensive in A\" is weak evidence on its own. Whoever picks this up should read\n`183aa45d06` first and decide whether the exponents are even commensurable.\n\n\n## The extensivity is DEFLATED — it is the Habiro denominator's integer content\n\nI flagged the `v₂`-extensive-in-A finding as possibly resonating with\n`183aa45d06` (*\"the surviving binding normalisation is `N(q)^{A-1}`, extensive in\nconstituent count A\"*), and said whoever picked it up should read that derivation\nfirst. I read it, then ran the control I should have run before flagging anything:\n**is there a mundane source of a 2-power that grows with A?**\n\nThere is, and it accounts for the whole effect. `frob_full = frob_num / denom`,\nand `denom_in_u` carries an integer content that is a pure power of 2:\n\n| atom | A | `denom_in_u` leading terms | content | `v₂` |\n|---|---|---|---|---|\n| proton | 1 | `4u²⁸ + 4u²⁴ + 4u²⁰` | 4 | 2 |\n| neutron | 1 | `4u²⁴ + 4u²⁰ + 4u¹⁶` | 4 | 2 |\n| deuteron | 2 | `32u⁷⁶ + 128u⁷² + 288u⁶⁸ + …` | 32 | 5 |\n| tritium | 3 | `128u¹⁶⁶ + 896u¹⁶² + …` | 128 | 7 |\n| ³He | 3 | `128u¹⁶⁴ + 896u¹⁶⁰ + …` | 128 | 7 |\n\nMeasured over the 30 cells with p ≥ 5:\n\n    v₂(denominator of Tr(full))  ≤  v₂(content of denom_in_u)     30/30, no violation\n    equality attained                                            in every atom\n\nand the per-atom **maxima match exactly, 5/5**: 2, 2, 5, 7, 7.\n\nSo the \"extensive in A\" behaviour of `v₂` is a property of the Habiro expansion's\nown denominator normalisation, and the A-dependence is inherited from how\n`denom_in_u` is built. It is **not** a signal about the motivic channel, and the\n`N(q)^{A-1}` resonance is **withdrawn** — two things are \"extensive in A\" for\nunrelated reasons, which is precisely the coincidence-of-vocabulary this repo's\ndiscipline warns about. Nobody should spend a pass chasing it.\n\n**What survives.** The bound `v₂(den Tr(full)) ≤ v₂(content(denom_in_u))`, tight\nper atom, is a real and useful statement: it says `step2_full_trace_passed`'s\nfailure is bounded by, and traceable to, a *known and inspectable* normalisation\nconstant rather than anything mysterious. That makes the fix concrete — if the\nfull trace should be integral, the place to look is the content of `denom_in_u`,\nnot the Galois theory.\n\n**Sequencing note for the next agent.** Both wrong turns here (the \"uniform factor\nof 2\", then the `N(q)^{A-1}` resonance) came from reporting a pattern before\nrunning the cheap control that could kill it. The control was three lines and one\nfield of the input witness. Run it first.\n\n\n## Option investigation 2026-08-23 — the framing on this bean was WRONG\n\nI recorded item 1 as *\"the probe reads a `_deprecated/` witness that is DEEPER\nthan the live one, so repointing loses primes\"* — i.e. a staleness/depth\ntrade-off. **Measured, that is not what the difference is.**\n\n### The coefficients differ from m = 0, not past a truncation point\n\n| atom | dep n | live n | first differing m |\n|---|---|---|---|\n| proton | 10 | 9 | **1** |\n| neutron | 9 | 9 | **0** |\n| deuteron | 14 | 13 | **0** |\n| tritium | 19 | 16 | **0** |\n| ³He | 20 | 16 | **0** |\n\nNeutron `a₀`: **8** (dep) vs **2** (live). Ratios are not constant across `m`\n(proton `a₁`: −240 vs −172; `a₂` leading: 1417 vs 865), so it is not a rescaling\neither. These are different series, and depth is a side effect.\n\n### The driver, and it is semantic\n\n`include_inter` differs — and `binding_canonical.py:306-308` says what it means:\n\n    atom_elem = build_atom_symbolic(Z, N, include_inter=True,  ...)   # BOUND\n    free_elem = build_atom_symbolic(Z, N, include_inter=False, ...)   # FREE\n\nso the flag is the **bound-vs-free** distinction, whose *difference* is the\nbinding. Both settings are meaningful objects; neither is \"old\".\n\n    deprecated:  proton False   neutron False   deuteron/tritium/³He True\n    live:        all five True\n\n**The deprecated aggregate mixes the two conventions inside one file** — its A=1\natoms are FREE, its composites are BOUND. The probe reads all five uniformly.\n\n### Three structural hypotheses, all REFUTED by exact symbolic test\n\nI eyeballed the live deuteron's `tr_M` as a product of the proton and neutron\nnumerators and it is not. Tested with `sympy.simplify(together(...)) == 0`:\n\n- live deuteron = live proton × live neutron — **False**\n- live tritium = p·n², live ³He = p²·n — **False**\n- live deuteron = dep_proton × dep_neutron — **False**\n- dep proton = live proton, dep deuteron = live deuteron — **False** (so even\n  where the flag AGREES the traces differ; deprecated deuteron is an expanded\n  degree-52 ratio, live is a two-factor product form)\n\nSo the generational difference is **not** explained by `include_inter` alone.\nDifferent producers, different eras, no simple relation.\n\n### One more constraint on the options\n\n`_habiro_coefficient_extract.py:288` **hardcodes** `\"include_inter\": True`. The\nlive extractor structurally cannot emit the free variant, so \"regenerate the\ndeprecated file with the current producer\" is not available without editing that\nline.\n\n## The three options, honestly\n\n**A — repoint the probe to the live per-atom witnesses.** Uniform (all BOUND),\ncurrent, per-atom. Costs: shallower (proton 10→9, tritium 19→16, ³He 20→16), so\nthe Pochhammer truncation mechanism covers fewer primes; and the A=1 atoms change\nmeaning from free to bound, which changes what `frobenius_at` is a Frobenius *of*.\n\n**B — keep the deprecated aggregate.** Deeper, but its A=1 atoms are FREE while\nits composites are BOUND, so the probe's five-atom comparison is across two\ndifferent object classes. Every current conclusion on this bean (`frob_num` ≠ 0\nat 45/45; numerator test 45/45 pass; full-trace 45/45 fail) is computed from that\nmixed file and inherits the mix.\n\n**C — regenerate all five uniformly with the current producer** (recommended).\nRequires un-hardcoding line 288 so the flag is a parameter again, then emitting\nboth variants explicitly. Only option that yields a uniform, current, documented\ndataset — and it makes the bound/free pair available, which is what\n`binding_canonical` wants anyway.\n\n**This needs the author's call**, because A-vs-C is a question about what the\nmotivic Frobenius should be built from — a free nucleon or a bound one — not a\nmechanical repoint. I have not changed any producer or witness.\n\n## RESOLVED (option C run) — and TWO of my own claims here were wrong\n\nRan the producer end-to-end: `python3 -u _habiro_coefficient_extract.py`,\n**236.4 s, FAILURES: 0**, all 20 canonical atoms + the mass-table summary,\nregenerated uniformly from one `(τ_p, τ_n)`.\n\n### Correction 1 — \"the driver is semantic: `include_inter`\" was WRONG\n\n`canonical_interface_kinds(1,0)` and `(0,1)` both return **`[]`**, so the\ninterface product is `1` and **free ≡ bound at A = 1**. The flag cannot be what\nmade the deprecated proton differ from the live one. `include_inter: True` at\nline 288 is a **correct descriptive label** — this producer always multiplies in\nthe interface product — not a hardcoded switch suppressing a variant.\n\n**So the \"blocker\" I reported to the author does not exist.** Nothing had to be\nun-hardcoded. Emitting a genuine *free* variant would mean omitting\n`_interface_product_symbolic`, which is a different change, and at A = 1 it would\nbe a no-op anyway.\n\n### Correction 2 — \"the committed composites cannot be reproduced\" was OVERSTATED\n\nThat came from comparing `tr_M_in_q` with `sp.simplify(together(...))`. At the\ncoefficient level, measured per atom:\n\n    proton, neutron        reproduce EXACTLY (tr_M string-equal, all a_m equal)\n    deuteron, ³He          coefficients IDENTICAL; only the tr_M SERIALISATION\n                           differs (expanded vs factored — same expression)\n    tritium                genuinely differs (16 -> 15 coefficients, from m=1)\n\nFour of five reproduced. One did not.\n\n### What the full run actually found — 16 of 20, and the split is exact\n\n| | |\n|---|---|\n| coefficients changed | **16** atoms |\n| unchanged | proton, neutron, deuteron, ³He |\n\n**The split is predicted perfectly (20/20) by one property: whether the atom's\n`canonical_interface_kinds` contain `negative`/`averaged`.** Every atom with a\n`negative` interface changed; every all-`positive` atom did not.\n\nBoth generations are self-consistent: old **and** new carry\n`reconstruction_matches: True` (exact symbolic `Σ a_m (u;u)_m = p(u)`), and both\n`deg_p_u` and `denom_in_u` changed on all 16. So these are exact expansions of\n**different input polynomials**, not a precision or truncation artefact.\n\n### Attribution — localised, NOT settled\n\n`_markov_z_q` documents its own migration: `z = q³/(q²+1)` (**convention D**),\n\"was `1/(q^{1/2}+q^{-1/2})`, convention C, excised by the owner ruling of\n2026-08-09 … the audit keyed off an assignment TARGET and this computes straight\ninto its return, so it had no name to match\" — the detector-blindness class.\n\nThe tempting conclusion is \"the 16 were computed under convention C\". **I am not\nasserting that, and the data argues against it:** the deuteron's only interface\nfactor **is** `z`, and the deuteron is **unchanged**. A C→D change in `z` would\nhave moved it. So the difference sits in the `negative`/`averaged` branch —\n`(z − h)` / `(z − h/2)` — not in `z` itself.\n\nWhich upstream edit did it is **not established here**. Do not write \"the\nmass-table witnesses were convention-C\" anywhere on the strength of this bean.\n\n### Verification\n\n- `scripts/precision-gates.sh --changed` → **all blocking gates green, EXIT=0**.\n  (The one `!!` is a pre-existing untraceable literal in\n  `qbeta_t4_stokes3_crux_probe.py:60`, unrelated.)\n- All regenerated files: `reconstruction_matches: True`.\n- Diff is `computations/habiro-coefficients-*` only.\n\n### Not merged, deliberately\n\nThe ask was five atoms; the honest run touches **16**, and it rewrites\nmass-table witnesses with downstream consumers. That is 3× the requested blast\nradius with an unresolved attribution, so it goes up as a PR for the author, not\nonto main.\n\n---\n\n## RESOLVED for defect 1 (2026-08-23) — the table is convention D, all 25, merged\n\nThe two cautions above were right about **their own evidence** and are now\nsuperseded by a different measurement. Recorded rather than deleted, because\nthe reasoning is the instructive part.\n\n**\"Do not write that the mass-table witnesses were convention-C.\"** They were.\nMeasured by reconstructing every committed `tr_M_in_q` from `(τ_p, τ_n)` under\neach convention — exact arithmetic, three perfect-square rationals so `√q` is\nexact (`computations/habiro/habiro_mass_table_convention_attribution_probe.py`,\nPR #5543):\n\n    before:  C 25/25   D 2/25      after:  D 25/25   C 2/25\n\nThe 2 either way are proton and neutron: empty interface product, so C and D\nmake the same statement about them.\n\n**\"The deuteron is unchanged, so `z` did not change.\"** The deuteron DID change\n— in every field except the one that was compared. `tr_M_at_q0` moved\n0.565089262867502 → 0.6933894087146489 (+22.7 %) and `denom_in_u` went from\n`(q+1)`-type to `(q²+1)`-type factors; only `p_in_u` held. And `p_in_u` is the\none field that CANNOT move for an all-`positive` atom: `p(u) := u^shift · denom\n· tr_M(u²)`, so for a pure power `z^k` the swap is absorbed wholesale by\n`denom`. Put `z` inside a sum `(z − h)` and the numerator moves. **The 16/4\nsplit is the signature of the swap, not evidence against it.**\n\n**\"Not merged, deliberately — 3× the requested blast radius.\"** The owner was\nasked and chose to go wider still: regenerate all 25. Merged as `cde2fbcd89`.\n\nThe blast radius was in fact **25**, not 16 — `ATOMS` had 20 entries while\n`main` carried 25 committed atom witnesses, all five extras naming this same\nproducer. They had been dropped from the list, so every run silently covered 20\nof 25. That is the mechanism by which a mixed-convention table arises, and it\nwould have survived a merge of the 20-atom version.\n\nTwo gate failures surfaced by adding them, both fixed at the producer, no\nbaseline widened: the `raw-float64` ratchet went RED (summary regressed 21 → 26,\nexactly +5 — now 21 → 0, corpus 487570 → 487524), and the environment block\nwould have recorded less than the witnesses on disk (numpy/scipy missing,\nmpmath downgraded) — the exact versions were installed and the run repeated.\n\n**Defects 2 and 3 are untouched by all of this and remain open:** the witness\nheadline still omits `step2_full_trace_passed` (False at 45/45), and the uniform\nhalf-odd-integer full trace still wants a probe before it is read as a\nrefutation.\n\n\n## RESOLVED for defects 1 and 2 — PR #5884 (2026-08-28)\n\nBranch `claude/habiro-probe-convention-d-2026-08-28`, two commits.\n\n**Defect 1 (deprecated input) — fixed.** Repointed to the symbolic-q\naggregate `habiro-coefficients-atomic.witness.json`, with the fallback\nremoved deliberately (a missing canonical source is now an error, not a\nsilent substitution). The \"which generation is canonical is an author\ncall\" framing in the bean body is now settled by measurement, not by\njudgement: on `cdbdc84af1` the symbolic-q aggregate matches the per-atom\nconvention-D witnesses **5/5**; the deprecated fast path matches **0/5**.\nThe deprecated file was never regenerated for convention D, so the depth\nadvantage it had (proton 10 vs 9, etc.) was depth in superseded data.\n\n**Defect 2 (hidden failing test) — fixed.** The top-level summary now\ncarries `step2_all_atoms_full_trace_compatible`,\n`n_atoms_step2_full_trace_passed`, `n_cells_truncated`,\n`n_cells_step2_full_trace_passed`, `cells_step2_full_trace_passed`, and a\n`summary_note` naming which of the two tests is the headline. Both print.\n\nThis mattered more than the bean anticipated. The body says the full-trace\ntest is \"False at 45/45\", so surfacing it would have surfaced a uniform\nnegative. On convention-D data it is **2/45**: the proton and the neutron\nat p=2, both with `Tr(full) = -1`. The omission was hiding a signal, not a\nuniform false.\n\n**Defect 3 — DEAD, and so is its correction.** Both the original\n\"uniform factor of 2\" claim and the corrected denominator table above\nwere measured on the deprecated pre-convention-D coefficients. On the\nconvention-D data **17 of the 45 cells have an odd part 3** in the\ndenominator — 192, 96, 768, 384, 3. The half-odd-integer pattern that\nmade defect 3 \"the one lead in this area with a visible pattern\" does not\nexist in the canonical data. Do not carry it forward; it was an artifact.\n\nThe scope-(a) framing in the bean body still stands and still applies:\n`step2_full_trace_compatible: false` on 43 of 45 cells is a scope-(a)\nnegative about this normalisation as computed, not a structural exclusion.\n\n**Also fixed in passing:** a NO-FLOAT64 defect the repoint exposed —\n`frob_complex` / `abs_frob` went through `complex(...)`, collapsing 30 dps\nto binary64 and serializing raw floats. Fixed at the producer (`sp.N` at\nmodule dps, carry `mpmath.mpf`, serialize via `_precision.fmt`). No\nbaseline touched. `precision-gates.sh --changed` clears the raw-float64\nratchet; the two remaining REDs reproduce on pristine main.\n\n**Still open — the successor question.** `j=2` head divisibility: is\n`a_0 + a_1(1-zeta)` divisible by `(1-zeta)(1-zeta^2)` in Z[zeta_{2p}]?\nThis feeds `QOU.Habiro.habiroEval_ne_zero_of_head_not_dvd` (#5513, merged,\nsorry-free) and would upgrade the numerical \"45/45 nonzero\" observation to\na proof at each p where it holds. Note `j=1` is vacuous for odd p —\n`1 - zeta_{2p}` is a unit there (`Norm = Phi_{2p}(1) = 1` for 2p not a\nprime power), which is exactly what `head_criterion_vacuous_of_isUnit`\nrecords. `j=2` is non-vacuous at every p because `1 - zeta_p` has norm p.\nNow answerable from the regenerated coefficients.\n\n\n## Defect 4 (the successor question) — ANSWERED, same PR #5884\n\nThe j=2 head criterion resolves, and it gives more than the numerical\nsweep did.\n\nFor odd p, Z[zeta_{2p}] = Z[zeta_p], the ramified prime is\np = (1 - zeta_p) with residue field F_p in which zeta_{2p} = -1, and\n(1 - zeta) is a unit. So divisibility of the head H = a_0 + a_1(1 - zeta)\nby (zeta;zeta)_2 collapses to ONE INTEGER per atom:\n\n    A := a_0(-1) + 2*a_1(-1)     criterion fires  <=>  p does not divide A\n\n  atom       A       factors      silent at\n  proton     8       2^3          no odd prime\n  neutron    2       2            no odd prime\n  deuteron   192     2^6 * 3      p = 3 only\n  tritium    384     2^7 * 3      p = 3 only\n  3He        1536    2^9 * 3      p = 3 only\n\nSo Frob_p != 0 for all five atoms at every prime p outside {2, 3}. At\np = 2 the reduction does not apply (2p = 4 IS a prime power); done by\nexact Z[i] arithmetic, fires for the neutron only.\n\nThis is strictly stronger than the frobenius sweep, which is bounded by\ncoefficient depth and covers 9 primes. The criterion reads only a_0 and\na_1, so it is depth-independent and covers infinitely many p.\n\n**Silence is not vanishing** — scope-(a), not scope-(b). Where the\ncriterion is silent the sweep still measures nonzero (proton at p=2,\nfrob_num = 16; deuteron at p=3, Tr(num) = 24). It is a sufficient\ncondition for non-vanishing and nothing more should be read into its\nfailing.\n\nCross-checked against brute-force divisibility in Z[u]/Phi_{2p}(u) at 14\nprimes: agree 70/70. That check validates the residue-field reduction,\nwhich is otherwise a hand argument.\n\nLanded: computations/probes/habiro_head_divisibility_probe.py (exact\ninteger arithmetic, no float anywhere) plus three sorry-free Lean\ndeclarations in QOU/Habiro/CyclotomicEvaluation.lean — habiroEval_two,\nqPochDiag_two, habiroEval_ne_zero_of_head_not_dvd_two. Verified\nlean-direct exit 0 against the real import cone; #print axioms shows no\nsorryAx on any of the three.\n\nThe j=1 vacuity I predicted is confirmed as the reason the shipped\n_one form was unusable: Norm(1 - zeta_n) = Phi_n(1) = 1 unless n is a\nprime power, so 1 - zeta_{2p} is a unit at every odd prime.\n\n\n## CLOSED — PR #5884 merged to main as ef261ff5b6 (2026-08-28)\n\nAll three defects resolved or retracted, plus the successor question answered:\n\n- defect 1 (deprecated input) — fixed, repointed to the convention-D symbolic-q\n  witness with the fallback removed deliberately;\n- defect 2 (hidden failing test) — fixed, the full-trace test now reaches the\n  top-level summary, where it reads 2/45 rather than the uniform false the\n  bean expected;\n- defect 3 (half-odd-integer full trace) — RETRACTED as a stale-data artifact,\n  along with my own earlier correction to it. On convention-D data 17 of 45\n  cells carry an odd part 3;\n- defect 4 (j=2 head divisibility) — answered, and then some: Frob_p != 0 at\n  EVERY prime for the five on-disk atoms. Odd primes via the closed form\n  A(Z,N) = 2^(3Z+N) * 12^[mixed] (j=2 for p not dividing A, j=3 for p=3);\n  p=2 by direct exact evaluation in Z[i], where Frob_2 = -2^(1-2M) is never\n  zero.\n\nSuccessor bean qou-9w5z carries the structural follow-up (where the factor of\n3 comes from, why p=2 resists the criterion, and three further retractions)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-iph3/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-iph3</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>habiro-frobenius probe: deprecated input, hidden failing test, half-integer full trace</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-22T22:55:17Z">2026-08-22 22:55 UTC</time></span>
+      <span>Updated <time datetime="2026-08-28T18:39:38Z">2026-08-28 18:39 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iph3--habiro-frobenius-probe-deprecated-input-hidden-fai.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-iph3--habiro-frobenius-probe-deprecated-input-hidden-fai.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-iph3</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-22T22:55:17Z">2026-08-22 22:55 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-28T18:39:38Z">2026-08-28 18:39 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Split out of the <a href="../qou-lwyo/"><code>qou-lwyo</code></a> scoping pass (2026-08-22), which carries the full
+measurement. Three independent defects in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/habiro_frobenius_probe.py"><code>computations/probes/habiro_frobenius_probe.py</code></a> and its witness — none blocks
+<a href="../qou-lwyo/"><code>qou-lwyo</code></a>'s Lean instance, all three affect what the block
+<code>def:qou-motivic-galois-instance</code> can claim, whose <code>.ts</code> says
+<code>computation.status: "verified"</code>.</p>
+<p><strong>1. Input is a <code>_deprecated/</code> witness.</strong> Resolves to
+<code>computations/_deprecated/habiro-coefficients-atomic-fast.witness.json</code>. Live
+per-atom witnesses exist for all five atoms, plus a live aggregate at
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>computations/habiro/habiro-coefficients-atomic.witness.json</code></a>.</p>
+<p>Not a mechanical repoint — the deprecated file is <strong>deeper</strong>: proton 10 vs 9,
+deuteron 14 vs 13, tritium 19 vs 16, ³He 20 vs 16, neutron 9 vs 9. Fewer
+coefficients ⇒ the Pochhammer mechanism (<code>2p ≤ n_coeffs</code>) covers fewer primes.
+Which generation is canonical is an author call.</p>
+<p><strong>2. The witness headline omits the test that fails.</strong>
+<code>summary.step2_all_atoms_compatible: true</code> is the numerator-only test. The same
+script computes <code>step2_full_trace_passed</code> — <strong>False at 45/45</strong> (5 atoms × 9
+primes) — and the top-level <code>summary</code> never surfaces it. Reading <code>summary</code> alone
+gives the opposite impression to the per-prime data.</p>
+<p>Fix: surface <code>step2_full_trace_compatible</code> in the top-level summary alongside the
+numerator result, so the witness reports both tests it runs.</p>
+<p><strong>3. The full-trace failure is a uniform factor of 2 — probe it before reading it
+as a refutation.</strong> Proton: <code>frob_full</code> missing at p=3 (<code>denominator vanishes mod Phi_{2p}</code>); at the remaining eight primes the full Galois trace is a
+<strong>half-odd-integer</strong> — −4/3, −1/4, then 1/2, −5/2, 3/2, −7/2, 5/2, −9/2 at
+p = 7,11,13,17,19,23. So past the Pochhammer range, <code>2·Tr(full)</code> is an odd
+integer, uniformly. That is the shape of a missing normalisation, not of a broken
+claim, and it is the one lead in this area with a visible pattern.</p>
+<p>Per the "(a)/(b) scope" discipline: <code>step2_full_trace_compatible: false</code> is a
+<strong>scope-(a)</strong> negative — this normalisation of the full trace, as computed, is not
+integral. It is <strong>not</strong> a structural exclusion of full-trace compatibility, and
+nothing in the corpus should cite it as one.</p>
+<h2>CORRECTION (same session, 2026-08-22) — "uniform factor of 2" is WRONG</h2>
+<p>Defect 3 above says the full-trace failure is <em>"a uniform factor of 2 — <code>2·Tr(full)</code>
+is an odd integer, uniformly"</em>. <strong>That is false.</strong> I measured the <strong>proton only</strong>
+and generalised to all five atoms without checking. Measured denominators of
+<code>Tr(full)</code>, all 5 atoms × 9 primes:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>p=2</th>
+<th>3</th>
+<th>5</th>
+<th>7</th>
+<th>11</th>
+<th>13</th>
+<th>17</th>
+<th>19</th>
+<th>23</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proton</td>
+<td>3</td>
+<td>—</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>neutron</td>
+<td>3</td>
+<td>—</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>deuteron</td>
+<td>30</td>
+<td>—</td>
+<td>—</td>
+<td>16</td>
+<td>32</td>
+<td>32</td>
+<td>16</td>
+<td>8</td>
+<td>32</td>
+</tr>
+<tr>
+<td>tritium</td>
+<td>90720</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>32</td>
+<td>128</td>
+<td>64</td>
+<td>64</td>
+<td>128</td>
+</tr>
+<tr>
+<td>³He</td>
+<td>90720</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>64</td>
+<td>16</td>
+<td>128</td>
+<td>64</td>
+<td>128</td>
+</tr>
+</tbody>
+</table>
+<p>Denominator 2 occurs for the <strong>proton alone</strong>, and only at p ≥ 7. The neutron is
+uniformly 4; the composites run 8 → 128 and grow with A.</p>
+<p>A second thing I assumed and did not check: I reasoned that
+<code>Tr(num)/Tr(full)</code> recovers <code>denom</code>, having verified it at p=2 (−16 / (−4/3) = 12).
+It does not — the Galois trace is not multiplicative, and <code>denom</code> is not
+Galois-invariant, so that quotient is meaningless wherever the orbit is bigger.
+It came out non-integral at most primes, which is the symptom of the assumption
+being wrong rather than of anything in the data.</p>
+<h2>What the corrected measurement actually shows — a better lead than the wrong one</h2>
+<p><strong>Away from p = 2, the obstruction is exactly 2-adic.</strong> For every atom and every
+p ∈ {5,7,11,13,17,19,23} the denominator of <code>Tr(full)</code> is a <strong>power of 2</strong>:
+<code>Tr(full) ∈ ℤ[1/2]</code>, with <code>v₂</code> running 1..7 and increasing with A.</p>
+<p><strong>Every non-2-power denominator in the whole 45-cell table sits at p = 2</strong>:
+3 (proton, neutron), 30 (deuteron), 90720 (tritium, ³He). p = 3 has no <code>frob_full</code>
+at all (<code>denominator vanishes mod Phi_{2p}</code>).</p>
+<p>So <code>step2_full_trace_passed</code> fails for a <em>structured</em> reason — non-integrality is
+2-adic away from the prime 2, and only at p = 2 do odd primes enter the
+denominator. That is a sharper and more suggestive shape than the one I wrote
+first, and it is the actual lead. It remains a <strong>scope-(a)</strong> negative: this
+normalisation of the full trace is not integral. Nothing here excludes full-trace
+compatibility structurally.</p>
+<h2>Follow-up measurement — orbit size REFUTED, extensivity in A measured</h2>
+<p>Exact integer arithmetic on <code>v₂(denominator of Tr(full))</code>, 31 cells (5 atoms ×
+p ∈ {5,…,23}; p=2 excluded as the documented odd-prime exception, p=3 has no
+<code>frob_full</code>).</p>
+<p><strong>Refuted: <code>v₂</code> does not track the Galois orbit size.</strong> Orbit size is <code>p−1</code> and
+rises monotonically across the row, while <code>v₂</code> does not. Deuteron, p = 7 … 23:</p>
+<pre><code>orbit   6  10  12  16  18  22
+v₂      4   5   5   4   3   5
+</code></pre>
+<p>Non-monotonic, and it <em>falls</em> at p=19 where the orbit is second-largest. Tritium
+and ³He behave the same way. So the natural "the trace is a sum over a
+(p−1)-element orbit, hence the 2-power" explanation is <strong>wrong</strong> — worth
+recording, since it is the first hypothesis anyone will reach for.</p>
+<p><strong>Measured: <code>v₂</code> is extensive in the constituent count A.</strong></p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>atom</th>
+<th>v₂ range over p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>proton</td>
+<td>1–2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>neutron</td>
+<td>2 (constant in p)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>deuteron</td>
+<td>3–5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>tritium</td>
+<td>5–7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>³He</td>
+<td>4–7</td>
+</tr>
+</tbody>
+</table>
+<p>The A=1 and A=2 bands are <strong>disjoint</strong> (2 vs 3); A=2 and A=3 overlap by one.
+Increment is roughly 2 per unit of A.</p>
+<p><strong>I am deliberately not fitting a formula.</strong> Three distinct A values, 31 points,
+and two of the five atoms share A=3 — that is far too little to separate <code>2A</code>,
+<code>2(A−1)+c</code>, or anything else, and fitting one here is the numerology this repo's
+discipline exists to prevent. The claim is the <strong>shape</strong>: extensive in A, not a
+function of the orbit.</p>
+<p><strong>One asymmetry worth a look.</strong> The neutron's <code>v₂</code> is exactly <strong>constant</strong> (2 at
+every prime); the proton's varies (2 at p=5, 1 at p≥7). Same A, same
+<code>n_coeffs</code> to within one. p/n asymmetry is a recurring theme in this corpus, and
+this is a clean, small instance of it.</p>
+<p><strong>Why the extensivity is interesting rather than incidental:</strong> <a href="https://github.com/litlfred/qou/commit/183aa45d06"><code>183aa45d06</code></a> landed
+on main the same day — <em>"the surviving binding normalisation is N(q)^{A-1},
+extensive in constituent count A"</em>. An extensive 2-adic valuation is the shape an
+<code>X^{A−1}</code>-style normalisation would leave behind. <strong>Stated as a question, not a
+claim</strong> — I have not read that derivation, and matching two things that are both
+"extensive in A" is weak evidence on its own. Whoever picks this up should read
+<a href="https://github.com/litlfred/qou/commit/183aa45d06"><code>183aa45d06</code></a> first and decide whether the exponents are even commensurable.</p>
+<h2>The extensivity is DEFLATED — it is the Habiro denominator's integer content</h2>
+<p>I flagged the <code>v₂</code>-extensive-in-A finding as possibly resonating with
+<a href="https://github.com/litlfred/qou/commit/183aa45d06"><code>183aa45d06</code></a> (<em>"the surviving binding normalisation is <code>N(q)^{A-1}</code>, extensive in
+constituent count A"</em>), and said whoever picked it up should read that derivation
+first. I read it, then ran the control I should have run before flagging anything:
+<strong>is there a mundane source of a 2-power that grows with A?</strong></p>
+<p>There is, and it accounts for the whole effect. <code>frob_full = frob_num / denom</code>,
+and <code>denom_in_u</code> carries an integer content that is a pure power of 2:</p>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>A</th>
+<th><code>denom_in_u</code> leading terms</th>
+<th>content</th>
+<th><code>v₂</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proton</td>
+<td>1</td>
+<td><code>4u²⁸ + 4u²⁴ + 4u²⁰</code></td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>neutron</td>
+<td>1</td>
+<td><code>4u²⁴ + 4u²⁰ + 4u¹⁶</code></td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>deuteron</td>
+<td>2</td>
+<td><code>32u⁷⁶ + 128u⁷² + 288u⁶⁸ + …</code></td>
+<td>32</td>
+<td>5</td>
+</tr>
+<tr>
+<td>tritium</td>
+<td>3</td>
+<td><code>128u¹⁶⁶ + 896u¹⁶² + …</code></td>
+<td>128</td>
+<td>7</td>
+</tr>
+<tr>
+<td>³He</td>
+<td>3</td>
+<td><code>128u¹⁶⁴ + 896u¹⁶⁰ + …</code></td>
+<td>128</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>Measured over the 30 cells with p ≥ 5:</p>
+<pre><code>v₂(denominator of Tr(full))  ≤  v₂(content of denom_in_u)     30/30, no violation
+equality attained                                            in every atom
+</code></pre>
+<p>and the per-atom <strong>maxima match exactly, 5/5</strong>: 2, 2, 5, 7, 7.</p>
+<p>So the "extensive in A" behaviour of <code>v₂</code> is a property of the Habiro expansion's
+own denominator normalisation, and the A-dependence is inherited from how
+<code>denom_in_u</code> is built. It is <strong>not</strong> a signal about the motivic channel, and the
+<code>N(q)^{A-1}</code> resonance is <strong>withdrawn</strong> — two things are "extensive in A" for
+unrelated reasons, which is precisely the coincidence-of-vocabulary this repo's
+discipline warns about. Nobody should spend a pass chasing it.</p>
+<p><strong>What survives.</strong> The bound <code>v₂(den Tr(full)) ≤ v₂(content(denom_in_u))</code>, tight
+per atom, is a real and useful statement: it says <code>step2_full_trace_passed</code>'s
+failure is bounded by, and traceable to, a <em>known and inspectable</em> normalisation
+constant rather than anything mysterious. That makes the fix concrete — if the
+full trace should be integral, the place to look is the content of <code>denom_in_u</code>,
+not the Galois theory.</p>
+<p><strong>Sequencing note for the next agent.</strong> Both wrong turns here (the "uniform factor
+of 2", then the <code>N(q)^{A-1}</code> resonance) came from reporting a pattern before
+running the cheap control that could kill it. The control was three lines and one
+field of the input witness. Run it first.</p>
+<h2>Option investigation 2026-08-23 — the framing on this bean was WRONG</h2>
+<p>I recorded item 1 as <em>"the probe reads a <code>_deprecated/</code> witness that is DEEPER
+than the live one, so repointing loses primes"</em> — i.e. a staleness/depth
+trade-off. <strong>Measured, that is not what the difference is.</strong></p>
+<h3>The coefficients differ from m = 0, not past a truncation point</h3>
+<table>
+<thead>
+<tr>
+<th>atom</th>
+<th>dep n</th>
+<th>live n</th>
+<th>first differing m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proton</td>
+<td>10</td>
+<td>9</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>neutron</td>
+<td>9</td>
+<td>9</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>deuteron</td>
+<td>14</td>
+<td>13</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>tritium</td>
+<td>19</td>
+<td>16</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>³He</td>
+<td>20</td>
+<td>16</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Neutron <code>a₀</code>: <strong>8</strong> (dep) vs <strong>2</strong> (live). Ratios are not constant across <code>m</code>
+(proton <code>a₁</code>: −240 vs −172; <code>a₂</code> leading: 1417 vs 865), so it is not a rescaling
+either. These are different series, and depth is a side effect.</p>
+<h3>The driver, and it is semantic</h3>
+<p><code>include_inter</code> differs — and <code>binding_canonical.py:306-308</code> says what it means:</p>
+<pre><code>atom_elem = build_atom_symbolic(Z, N, include_inter=True,  ...)   # BOUND
+free_elem = build_atom_symbolic(Z, N, include_inter=False, ...)   # FREE
+</code></pre>
+<p>so the flag is the <strong>bound-vs-free</strong> distinction, whose <em>difference</em> is the
+binding. Both settings are meaningful objects; neither is "old".</p>
+<pre><code>deprecated:  proton False   neutron False   deuteron/tritium/³He True
+live:        all five True
+</code></pre>
+<p><strong>The deprecated aggregate mixes the two conventions inside one file</strong> — its A=1
+atoms are FREE, its composites are BOUND. The probe reads all five uniformly.</p>
+<h3>Three structural hypotheses, all REFUTED by exact symbolic test</h3>
+<p>I eyeballed the live deuteron's <code>tr_M</code> as a product of the proton and neutron
+numerators and it is not. Tested with <code>sympy.simplify(together(...)) == 0</code>:</p>
+<ul>
+<li>live deuteron = live proton × live neutron — <strong>False</strong></li>
+<li>live tritium = p·n², live ³He = p²·n — <strong>False</strong></li>
+<li>live deuteron = dep_proton × dep_neutron — <strong>False</strong></li>
+<li>dep proton = live proton, dep deuteron = live deuteron — <strong>False</strong> (so even
+where the flag AGREES the traces differ; deprecated deuteron is an expanded
+degree-52 ratio, live is a two-factor product form)</li>
+</ul>
+<p>So the generational difference is <strong>not</strong> explained by <code>include_inter</code> alone.
+Different producers, different eras, no simple relation.</p>
+<h3>One more constraint on the options</h3>
+<p><code>_habiro_coefficient_extract.py:288</code> <strong>hardcodes</strong> <code>"include_inter": True</code>. The
+live extractor structurally cannot emit the free variant, so "regenerate the
+deprecated file with the current producer" is not available without editing that
+line.</p>
+<h2>The three options, honestly</h2>
+<p><strong>A — repoint the probe to the live per-atom witnesses.</strong> Uniform (all BOUND),
+current, per-atom. Costs: shallower (proton 10→9, tritium 19→16, ³He 20→16), so
+the Pochhammer truncation mechanism covers fewer primes; and the A=1 atoms change
+meaning from free to bound, which changes what <code>frobenius_at</code> is a Frobenius <em>of</em>.</p>
+<p><strong>B — keep the deprecated aggregate.</strong> Deeper, but its A=1 atoms are FREE while
+its composites are BOUND, so the probe's five-atom comparison is across two
+different object classes. Every current conclusion on this bean (<code>frob_num</code> ≠ 0
+at 45/45; numerator test 45/45 pass; full-trace 45/45 fail) is computed from that
+mixed file and inherits the mix.</p>
+<p><strong>C — regenerate all five uniformly with the current producer</strong> (recommended).
+Requires un-hardcoding line 288 so the flag is a parameter again, then emitting
+both variants explicitly. Only option that yields a uniform, current, documented
+dataset — and it makes the bound/free pair available, which is what
+<code>binding_canonical</code> wants anyway.</p>
+<p><strong>This needs the author's call</strong>, because A-vs-C is a question about what the
+motivic Frobenius should be built from — a free nucleon or a bound one — not a
+mechanical repoint. I have not changed any producer or witness.</p>
+<h2>RESOLVED (option C run) — and TWO of my own claims here were wrong</h2>
+<p>Ran the producer end-to-end: <code>python3 -u _habiro_coefficient_extract.py</code>,
+<strong>236.4 s, FAILURES: 0</strong>, all 20 canonical atoms + the mass-table summary,
+regenerated uniformly from one <code>(τ_p, τ_n)</code>.</p>
+<h3>Correction 1 — "the driver is semantic: <code>include_inter</code>" was WRONG</h3>
+<p><code>canonical_interface_kinds(1,0)</code> and <code>(0,1)</code> both return <strong><code>[]</code></strong>, so the
+interface product is <code>1</code> and <strong>free ≡ bound at A = 1</strong>. The flag cannot be what
+made the deprecated proton differ from the live one. <code>include_inter: True</code> at
+line 288 is a <strong>correct descriptive label</strong> — this producer always multiplies in
+the interface product — not a hardcoded switch suppressing a variant.</p>
+<p><strong>So the "blocker" I reported to the author does not exist.</strong> Nothing had to be
+un-hardcoded. Emitting a genuine <em>free</em> variant would mean omitting
+<code>_interface_product_symbolic</code>, which is a different change, and at A = 1 it would
+be a no-op anyway.</p>
+<h3>Correction 2 — "the committed composites cannot be reproduced" was OVERSTATED</h3>
+<p>That came from comparing <code>tr_M_in_q</code> with <code>sp.simplify(together(...))</code>. At the
+coefficient level, measured per atom:</p>
+<pre><code>proton, neutron        reproduce EXACTLY (tr_M string-equal, all a_m equal)
+deuteron, ³He          coefficients IDENTICAL; only the tr_M SERIALISATION
+                       differs (expanded vs factored — same expression)
+tritium                genuinely differs (16 -> 15 coefficients, from m=1)
+</code></pre>
+<p>Four of five reproduced. One did not.</p>
+<h3>What the full run actually found — 16 of 20, and the split is exact</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coefficients changed</td>
+<td><strong>16</strong> atoms</td>
+</tr>
+<tr>
+<td>unchanged</td>
+<td>proton, neutron, deuteron, ³He</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The split is predicted perfectly (20/20) by one property: whether the atom's
+<code>canonical_interface_kinds</code> contain <code>negative</code>/<code>averaged</code>.</strong> Every atom with a
+<code>negative</code> interface changed; every all-<code>positive</code> atom did not.</p>
+<p>Both generations are self-consistent: old <strong>and</strong> new carry
+<code>reconstruction_matches: True</code> (exact symbolic <code>Σ a_m (u;u)_m = p(u)</code>), and both
+<code>deg_p_u</code> and <code>denom_in_u</code> changed on all 16. So these are exact expansions of
+<strong>different input polynomials</strong>, not a precision or truncation artefact.</p>
+<h3>Attribution — localised, NOT settled</h3>
+<p><code>_markov_z_q</code> documents its own migration: <code>z = q³/(q²+1)</code> (<strong>convention D</strong>),
+"was <code>1/(q^{1/2}+q^{-1/2})</code>, convention C, excised by the owner ruling of
+2026-08-09 … the audit keyed off an assignment TARGET and this computes straight
+into its return, so it had no name to match" — the detector-blindness class.</p>
+<p>The tempting conclusion is "the 16 were computed under convention C". <strong>I am not
+asserting that, and the data argues against it:</strong> the deuteron's only interface
+factor <strong>is</strong> <code>z</code>, and the deuteron is <strong>unchanged</strong>. A C→D change in <code>z</code> would
+have moved it. So the difference sits in the <code>negative</code>/<code>averaged</code> branch —
+<code>(z − h)</code> / <code>(z − h/2)</code> — not in <code>z</code> itself.</p>
+<p>Which upstream edit did it is <strong>not established here</strong>. Do not write "the
+mass-table witnesses were convention-C" anywhere on the strength of this bean.</p>
+<h3>Verification</h3>
+<ul>
+<li><code>scripts/precision-gates.sh --changed</code> → <strong>all blocking gates green, EXIT=0</strong>.
+(The one <code>!!</code> is a pre-existing untraceable literal in
+<code>qbeta_t4_stokes3_crux_probe.py:60</code>, unrelated.)</li>
+<li>All regenerated files: <code>reconstruction_matches: True</code>.</li>
+<li>Diff is <code>computations/habiro-coefficients-*</code> only.</li>
+</ul>
+<h3>Not merged, deliberately</h3>
+<p>The ask was five atoms; the honest run touches <strong>16</strong>, and it rewrites
+mass-table witnesses with downstream consumers. That is 3× the requested blast
+radius with an unresolved attribution, so it goes up as a PR for the author, not
+onto main.</p>
+<hr>
+<h2>RESOLVED for defect 1 (2026-08-23) — the table is convention D, all 25, merged</h2>
+<p>The two cautions above were right about <strong>their own evidence</strong> and are now
+superseded by a different measurement. Recorded rather than deleted, because
+the reasoning is the instructive part.</p>
+<p><strong>"Do not write that the mass-table witnesses were convention-C."</strong> They were.
+Measured by reconstructing every committed <code>tr_M_in_q</code> from <code>(τ_p, τ_n)</code> under
+each convention — exact arithmetic, three perfect-square rationals so <code>√q</code> is
+exact (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_mass_table_convention_attribution_probe.py"><code>computations/habiro/habiro_mass_table_convention_attribution_probe.py</code></a>,
+<a href="https://github.com/litlfred/qou/pull/5543">PR #5543</a>):</p>
+<pre><code>before:  C 25/25   D 2/25      after:  D 25/25   C 2/25
+</code></pre>
+<p>The 2 either way are proton and neutron: empty interface product, so C and D
+make the same statement about them.</p>
+<p><strong>"The deuteron is unchanged, so <code>z</code> did not change."</strong> The deuteron DID change
+— in every field except the one that was compared. <code>tr_M_at_q0</code> moved
+0.565089262867502 → 0.6933894087146489 (+22.7 %) and <code>denom_in_u</code> went from
+<code>(q+1)</code>-type to <code>(q²+1)</code>-type factors; only <code>p_in_u</code> held. And <code>p_in_u</code> is the
+one field that CANNOT move for an all-<code>positive</code> atom: <code>p(u) := u^shift · denom · tr_M(u²)</code>, so for a pure power <code>z^k</code> the swap is absorbed wholesale by
+<code>denom</code>. Put <code>z</code> inside a sum <code>(z − h)</code> and the numerator moves. <strong>The 16/4
+split is the signature of the swap, not evidence against it.</strong></p>
+<p><strong>"Not merged, deliberately — 3× the requested blast radius."</strong> The owner was
+asked and chose to go wider still: regenerate all 25. Merged as <a href="https://github.com/litlfred/qou/commit/cde2fbcd89"><code>cde2fbcd89</code></a>.</p>
+<p>The blast radius was in fact <strong>25</strong>, not 16 — <code>ATOMS</code> had 20 entries while
+<code>main</code> carried 25 committed atom witnesses, all five extras naming this same
+producer. They had been dropped from the list, so every run silently covered 20
+of 25. That is the mechanism by which a mixed-convention table arises, and it
+would have survived a merge of the 20-atom version.</p>
+<p>Two gate failures surfaced by adding them, both fixed at the producer, no
+baseline widened: the <code>raw-float64</code> ratchet went RED (summary regressed 21 → 26,
+exactly +5 — now 21 → 0, corpus 487570 → 487524), and the environment block
+would have recorded less than the witnesses on disk (numpy/scipy missing,
+mpmath downgraded) — the exact versions were installed and the run repeated.</p>
+<p><strong>Defects 2 and 3 are untouched by all of this and remain open:</strong> the witness
+headline still omits <code>step2_full_trace_passed</code> (False at 45/45), and the uniform
+half-odd-integer full trace still wants a probe before it is read as a
+refutation.</p>
+<h2>RESOLVED for defects 1 and 2 — <a href="https://github.com/litlfred/qou/pull/5884">PR #5884</a> (2026-08-28)</h2>
+<p>Branch <code>claude/habiro-probe-convention-d-2026-08-28</code>, two commits.</p>
+<p><strong>Defect 1 (deprecated input) — fixed.</strong> Repointed to the symbolic-q
+aggregate <code>habiro-coefficients-atomic.witness.json</code>, with the fallback
+removed deliberately (a missing canonical source is now an error, not a
+silent substitution). The "which generation is canonical is an author
+call" framing in the bean body is now settled by measurement, not by
+judgement: on <a href="https://github.com/litlfred/qou/commit/cdbdc84af1"><code>cdbdc84af1</code></a> the symbolic-q aggregate matches the per-atom
+convention-D witnesses <strong>5/5</strong>; the deprecated fast path matches <strong>0/5</strong>.
+The deprecated file was never regenerated for convention D, so the depth
+advantage it had (proton 10 vs 9, etc.) was depth in superseded data.</p>
+<p><strong>Defect 2 (hidden failing test) — fixed.</strong> The top-level summary now
+carries <code>step2_all_atoms_full_trace_compatible</code>,
+<code>n_atoms_step2_full_trace_passed</code>, <code>n_cells_truncated</code>,
+<code>n_cells_step2_full_trace_passed</code>, <code>cells_step2_full_trace_passed</code>, and a
+<code>summary_note</code> naming which of the two tests is the headline. Both print.</p>
+<p>This mattered more than the bean anticipated. The body says the full-trace
+test is "False at 45/45", so surfacing it would have surfaced a uniform
+negative. On convention-D data it is <strong>2/45</strong>: the proton and the neutron
+at p=2, both with <code>Tr(full) = -1</code>. The omission was hiding a signal, not a
+uniform false.</p>
+<p><strong>Defect 3 — DEAD, and so is its correction.</strong> Both the original
+"uniform factor of 2" claim and the corrected denominator table above
+were measured on the deprecated pre-convention-D coefficients. On the
+convention-D data <strong>17 of the 45 cells have an odd part 3</strong> in the
+denominator — 192, 96, 768, 384, 3. The half-odd-integer pattern that
+made defect 3 "the one lead in this area with a visible pattern" does not
+exist in the canonical data. Do not carry it forward; it was an artifact.</p>
+<p>The scope-(a) framing in the bean body still stands and still applies:
+<code>step2_full_trace_compatible: false</code> on 43 of 45 cells is a scope-(a)
+negative about this normalisation as computed, not a structural exclusion.</p>
+<p><strong>Also fixed in passing:</strong> a NO-FLOAT64 defect the repoint exposed —
+<code>frob_complex</code> / <code>abs_frob</code> went through <code>complex(...)</code>, collapsing 30 dps
+to binary64 and serializing raw floats. Fixed at the producer (<code>sp.N</code> at
+module dps, carry <code>mpmath.mpf</code>, serialize via <code>_precision.fmt</code>). No
+baseline touched. <code>precision-gates.sh --changed</code> clears the raw-float64
+ratchet; the two remaining REDs reproduce on pristine main.</p>
+<p><strong>Still open — the successor question.</strong> <code>j=2</code> head divisibility: is
+<code>a_0 + a_1(1-zeta)</code> divisible by <code>(1-zeta)(1-zeta^2)</code> in Z[zeta_{2p}]?
+This feeds <code>QOU.Habiro.habiroEval_ne_zero_of_head_not_dvd</code> (<a href="https://github.com/litlfred/qou/issues/5513">#5513</a>, merged,
+sorry-free) and would upgrade the numerical "45/45 nonzero" observation to
+a proof at each p where it holds. Note <code>j=1</code> is vacuous for odd p —
+<code>1 - zeta_{2p}</code> is a unit there (<code>Norm = Phi_{2p}(1) = 1</code> for 2p not a
+prime power), which is exactly what <code>head_criterion_vacuous_of_isUnit</code>
+records. <code>j=2</code> is non-vacuous at every p because <code>1 - zeta_p</code> has norm p.
+Now answerable from the regenerated coefficients.</p>
+<h2>Defect 4 (the successor question) — ANSWERED, same <a href="https://github.com/litlfred/qou/pull/5884">PR #5884</a></h2>
+<p>The j=2 head criterion resolves, and it gives more than the numerical
+sweep did.</p>
+<p>For odd p, Z[zeta_{2p}] = Z[zeta_p], the ramified prime is
+p = (1 - zeta_p) with residue field F_p in which zeta_{2p} = -1, and
+(1 - zeta) is a unit. So divisibility of the head H = a_0 + a_1(1 - zeta)
+by (zeta;zeta)_2 collapses to ONE INTEGER per atom:</p>
+<pre><code>A := a_0(-1) + 2*a_1(-1)     criterion fires  &#x3C;=>  p does not divide A
+</code></pre>
+<p>atom       A       factors      silent at
+proton     8       2^3          no odd prime
+neutron    2       2            no odd prime
+deuteron   192     2^6 * 3      p = 3 only
+tritium    384     2^7 * 3      p = 3 only
+3He        1536    2^9 * 3      p = 3 only</p>
+<p>So Frob_p != 0 for all five atoms at every prime p outside {2, 3}. At
+p = 2 the reduction does not apply (2p = 4 IS a prime power); done by
+exact Z[i] arithmetic, fires for the neutron only.</p>
+<p>This is strictly stronger than the frobenius sweep, which is bounded by
+coefficient depth and covers 9 primes. The criterion reads only a_0 and
+a_1, so it is depth-independent and covers infinitely many p.</p>
+<p><strong>Silence is not vanishing</strong> — scope-(a), not scope-(b). Where the
+criterion is silent the sweep still measures nonzero (proton at p=2,
+frob_num = 16; deuteron at p=3, Tr(num) = 24). It is a sufficient
+condition for non-vanishing and nothing more should be read into its
+failing.</p>
+<p>Cross-checked against brute-force divisibility in Z[u]/Phi_{2p}(u) at 14
+primes: agree 70/70. That check validates the residue-field reduction,
+which is otherwise a hand argument.</p>
+<p>Landed: computations/probes/habiro_head_divisibility_probe.py (exact
+integer arithmetic, no float anywhere) plus three sorry-free Lean
+declarations in QOU/Habiro/CyclotomicEvaluation.lean — habiroEval_two,
+qPochDiag_two, habiroEval_ne_zero_of_head_not_dvd_two. Verified
+lean-direct exit 0 against the real import cone; #print axioms shows no
+sorryAx on any of the three.</p>
+<p>The j=1 vacuity I predicted is confirmed as the reason the shipped
+<em>one form was unusable: Norm(1 - zeta_n) = Phi_n(1) = 1 unless n is a
+prime power, so 1 - zeta</em>{2p} is a unit at every odd prime.</p>
+<h2>CLOSED — <a href="https://github.com/litlfred/qou/pull/5884">PR #5884</a> merged to main as ef261ff5b6 (2026-08-28)</h2>
+<p>All three defects resolved or retracted, plus the successor question answered:</p>
+<ul>
+<li>defect 1 (deprecated input) — fixed, repointed to the convention-D symbolic-q
+witness with the fallback removed deliberately;</li>
+<li>defect 2 (hidden failing test) — fixed, the full-trace test now reaches the
+top-level summary, where it reads 2/45 rather than the uniform false the
+bean expected;</li>
+<li>defect 3 (half-odd-integer full trace) — RETRACTED as a stale-data artifact,
+along with my own earlier correction to it. On convention-D data 17 of 45
+cells carry an odd part 3;</li>
+<li>defect 4 (j=2 head divisibility) — answered, and then some: Frob_p != 0 at
+EVERY prime for the five on-disk atoms. Odd primes via the closed form
+A(Z,N) = 2^(3Z+N) * 12^[mixed] (j=2 for p not dividing A, j=3 for p=3);
+p=2 by direct exact evaluation in Z[i], where Frob_2 = -2^(1-2M) is never
+zero.</li>
+</ul>
+<p>Successor bean <a href="../qou-9w5z/">qou-9w5z</a> carries the structural follow-up (where the factor of
+3 comes from, why p=2 resists the criterion, and three further retractions).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

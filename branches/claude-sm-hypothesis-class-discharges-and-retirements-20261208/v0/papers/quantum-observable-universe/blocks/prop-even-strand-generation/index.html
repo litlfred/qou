@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:even-strand-generation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:even-strand-generation",
+  "kind": "proposition",
+  "title": "One generation is the even part of five odd strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fermi-pair-wedge",
+    "papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi"
+  ],
+  "cites": [
+    "references/baez-huerta2010"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "fermi-statistics",
+    "anomaly"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OddExterior.evenExterior_cubic",
+  "text": "even-strand-generation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-even-strand-generation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:even-strand-generation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-even-strand-generation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">en/quantum-observable-universe/#prop:even-strand-generation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>One generation is the even part of five odd strands.</strong> <strong>Proposition.</strong> Label a state of several strands of <code class="language-math math-inline">5 = C \oplus V</code> by the subset
+<code class="language-math math-inline">S \subseteq \{0,\dots,4\}</code> of strands it carries, read as the wedge <code class="language-math math-inline">e_S \in \Lambda^{|S|} K^5</code>.
+Let <code class="language-math math-inline">y</code> be a diagonal charge with <code class="language-math math-inline">\sum_i y_i = 0</code> and <code class="language-math math-inline">y_S = \sum_{i \in S} y_i</code>. Then</p>
+<ol>
+<li>the even part <code class="language-math math-inline">\Lambda^0 \oplus \Lambda^2 \oplus \Lambda^4</code> has <code class="language-math math-inline">1 + 10 + 5</code> states and no
+state of degree <code class="language-math math-inline">1</code>; the odd part <code class="language-math math-inline">\Lambda^1 \oplus \Lambda^3 \oplus \Lambda^5</code> has
+<code class="language-math math-inline">5 + 10 + 1</code> and no state of degree <code class="language-math math-inline">4</code>;</li>
+<li><code class="language-math math-inline">S \mapsto S^c</code> is a bijection from the even part to the odd part, and
+<code class="language-math math-inline">y_{S^c} = -y_S</code>; in particular the degree-<code class="language-math math-inline">4</code> state missing <code class="language-math math-inline">j</code> has charge <code class="language-math math-inline">-y_j</code>;</li>
+<li><code class="language-math math-inline">\sum_{|S| \text{ even}} y_S = 0</code> and <code class="language-math math-inline">\sum_{|S| \text{ even}} y_S^3 = 0</code>, and the same
+for the odd part.</li>
+</ol>
+<p>With <code class="language-math math-inline">y = Q(\alpha) = T_3 + \alpha Y_0</code>, the even part is
+<code class="language-math math-inline">1 \oplus \Lambda^2 5 \oplus \bar 5</code>: one generation and a singlet, the <code class="language-math math-inline">\mathrm{Spin}(10)</code>
+spinor of <span class="cite" data-keys="baez-huerta2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez-huerta2010/">Baez and Huerta 2010</a>]</span>. The odd part is its charge conjugate.</p>
+<p><strong>Proof.</strong> Items 1 and 2 (the bijection) are finite checks over the <code class="language-math math-inline">32</code> subsets. For the
+charge, <code class="language-math math-inline">y_S + y_{S^c} = \sum_i y_i = 0</code>. Item 3 follows from item 2 and the odd-part
+identities <code class="language-math math-inline">\sum_{|S|\text{ odd}} y_S = 8 p_1</code> and
+<code class="language-math math-inline">\sum_{|S|\text{ odd}} y_S^3 = p_1(2p_1^2 + 6p_2)</code>, with <code class="language-math math-inline">p_1 = \sum_i y_i</code> and
+<code class="language-math math-inline">p_2 = \sum_i y_i^2</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>Scope.</strong> Each part contains exactly one of <code class="language-math math-inline">\Lambda^1 = 5</code> and <code class="language-math math-inline">\Lambda^4 \cong \bar 5</code>, so
+neither contains a vector-like <code class="language-math math-inline">5 \oplus \bar 5</code>. With odd strands, a two-strand state is a
+wedge, which is the Fermi channel of
+<a href="../../../../../en/quantum-observable-universe/hecke-sign-channel-is-fermi.md">the Hecke sign-channel proposition</a>. The <code class="language-math math-inline">\mathbb{Z}/2</code>
+grading by strand count is free. Two things are still inputs: that strands are odd, and the
+sign that takes the even part (rather than the odd part) as matter.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/even-strand-generation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/even-strand-generation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:even-strand-generation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One generation is the even part of five odd strands</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fermi-pair-wedge</li><li>papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi</li></ul></dd>
+<dt>cites</dt><dd>references/baez-huerta2010</dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>hypercharge</li><li>fermi-statistics</li><li>anomaly</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.OddExterior.evenExterior_cubic</dd>
+<dt>text</dt><dd>even-strand-generation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

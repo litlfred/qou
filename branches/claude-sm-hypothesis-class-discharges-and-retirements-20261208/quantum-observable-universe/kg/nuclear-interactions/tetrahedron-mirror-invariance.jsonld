@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tetrahedron-mirror-invariance",
+  "kind": "proposition",
+  "title": "Planar tetrahedra are mirror invariant; the framing twist is not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-suq2-kirchhoff-gyrator-right-hand-rule"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tetrahedron-mirror-invariance"
+  ],
+  "cites": [
+    "references/kirillov-reshetikhin1989",
+    "references/turaev2010"
+  ],
+  "tags": [
+    "tetrahedron",
+    "quantum-6j",
+    "chirality",
+    "framing",
+    "mirror"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TetrahedronMirrorInvariance.tetrahedron_mirror_invariance_package",
+  "text": "tetrahedron-mirror-invariance.md",
+  "provenance": "authored"
+}

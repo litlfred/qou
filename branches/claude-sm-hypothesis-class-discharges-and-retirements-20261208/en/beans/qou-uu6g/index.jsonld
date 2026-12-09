@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uu6g",
+  "dcterms:title": "prop:t-beta-markov-frobenius-collapse: Lean proves X=S -> X*X=S*S, block claims min Frobenius norm over H_n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-22T15:20:06Z",
+  "dcterms:modified": "2026-11-22T15:29:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uwyf/",
+    "dcterms:identifier": "qou-uwyf",
+    "dcterms:title": "Lean audit snapshot gaps (2026-11-21 regeneration)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uu6g--propt-beta-markov-frobenius-collapse-lean-proves-x.md"
+  },
+  "dcterms:description": "Found by rule 6 (rewrite-by-own-hypotheses) of scripts/lean-self-assuming-audit.py, 2026-11-22.\nThe block's lean.ref QOU.QBeta.MarkovFrobeniusCollapse.t_beta_collapse is `(h : X = S) : X * X = S * S := by rw [h]`. The .md claims: over H_n(R,q) with the Markov trace and twisted form tr_M(X Y†), the minimum-norm element with tr_M(T)=S is S·1 with norm S², unique up to the radical. Twin: t_beta_markov_min_frobenius_collapse_substrate in markov-trace-frobenius-selection.lean.\nHonest fix (corpus-derived, the .md fixes the claim): state it over an abstract R-algebra H (ordered field R) with linear τ, τ(1)=1, τ(X†)=τ(X), positivity τ(Y Y†) ≥ 0; prove τ(X X†) ≥ S² from τ(X)=S by completing the square. Positivity is Wenzl's theorem and is a hypothesis, not the conclusion. Or demote.\n\n\n2026-11-22: fixed in PR #9033 (rebase-merged, 1c2d81edee3). lean-direct exit 0."
+}

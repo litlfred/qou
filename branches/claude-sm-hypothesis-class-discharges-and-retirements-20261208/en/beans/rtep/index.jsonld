@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "rtep",
+  "dcterms:title": "Bwse full closure — RT ribbon-functor+Kirby calculus AND BW=Hecke MTC identification",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-02T09:20:00Z",
+  "dcterms:modified": "2026-12-01T14:59:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/rtep--keystone-bwse-full-closure-program-rt-and-bwhecke.md"
+  },
+  "dcterms:description": "Owner directive 2026-08-02: actually DO the two irreducible inputs of bwse (not just decompose them).\nHonest tiering below — two are achievable incrementally, two are genuine walls (one a multi-month\nMathlib topology project, one a physics identification that is NOT a Lean theorem). Children:\nrtrb (ribbon layer), rttg (RT tangle functor), rtkb (Kirby calculus+invariance), hkmt (Hecke as\nMTC), bwhk (BW=Hecke identification). Everything must obey §Axiomatization-is-NOT-a-Proof: no\naxiom/class substitutes for a proof; a physics identification stated as a hypothesis is NOT a\nclosure of bwse.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: bwse full closure — RT ribbon-functor+Kirby calculus AND BW=Hecke MTC identification\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: APPLIES.** Umbrella for rtrb/rttg/rtkb/hkmt/bwhk; rtrb now done.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)\n- **Holder:** ws15-p3-p5-p6 (`62596b78`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6`\n- **Branch:** `claude/drain-rttg-framed-tangle-ribbon-functor-20261128`\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\nClosed post-merge: landed on origin/main in PR #10262 (5a623d623fd)."
+}

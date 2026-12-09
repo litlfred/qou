@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:level-3a-two-row-isobaric-parabola",
+  "kind": "proposition",
+  "title": "Level-$3A$ two-row $[3A - k, k]$ Casimir parabola, ballot completeness, writhe scaling, and $\\Lambda_{\\mathrm{FCC}}$ Pauli kinetic symmetry slope",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
+    "papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian",
+    "papers/quantum-observable-universe/blocks/prop-beta-stability"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-level-3a-two-row-isobaric-parabola"
+  ],
+  "cites": [
+    "references/ram1997",
+    "references/murphy1992",
+    "references/wigner1937",
+    "references/cook-dallacasa1987"
+  ],
+  "tags": [
+    "isospin",
+    "symmetry-energy",
+    "isobaric-parabola",
+    "casimir",
+    "two-row-partition",
+    "writhe-scaling",
+    "pauli-exclusion",
+    "fcc-lattice"
+  ],
+  "leanRef": "qou:QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package",
+  "text": "level-3a-two-row-isobaric-parabola.md",
+  "leanSource": "level-3a-two-row-isobaric-parabola.lean",
+  "provenance": "authored"
+}

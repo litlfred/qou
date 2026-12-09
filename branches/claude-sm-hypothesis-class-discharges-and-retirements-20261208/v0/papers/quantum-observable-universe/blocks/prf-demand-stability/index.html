@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:demand-stability</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-demand-stability",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:demand-stability",
+  "kind": "proof",
+  "title": "Proof of the demand characterisation of nuclear and atomic stability",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-demand-stability",
+    "papers/quantum-observable-universe/blocks/def-demand-profile",
+    "papers/quantum-observable-universe/blocks/def-derived-atom",
+    "papers/quantum-observable-universe/blocks/rem-periodic-table-demand"
+  ],
+  "text": "demand-stability-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-demand-stability/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:demand-stability</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-demand-stability</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:demand-stability">en/quantum-observable-universe/#prf:demand-stability</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the demand characterisation of nuclear and atomic stability.</strong> The proposition has three clauses of different kinds, and we treat them separately. Clause 2 is a theorem about the <a href="../../../../../en/quantum-observable-universe/#def:demand-profile">demand profile</a> and holds for every element of a Hecke algebra written in normal form. Clauses 1 and 3 are definitions: they fix what <em>beta-stable</em> and <em>doubly magic</em> mean for a <a href="../../../../../en/quantum-observable-universe/#def:derived-atom">derived atom</a>, in terms of the demand magnitude and the Markov trace. That these meanings single out the nuclei observed to be stable is the content of the <a href="../../../../../en/quantum-observable-universe/#rem:periodic-table-demand">periodic-table demand conjecture</a>, and the argument below does not prove it.</p>
+<p><strong>Clause 2: shell closure is vanishing demand.</strong> The demand profile of <code class="language-math math-inline">\mathcal{A} = \sum_w c_w\,w</code> is the set of pairs <code class="language-math math-inline">(w, c_w)</code> with <code class="language-math math-inline">c_w &#x3C; 0</code>, and its magnitude is <code class="language-math math-inline">|\mathrm{dem}| = \sum_{c_w &#x3C; 0} |c_w| = \sum_w \max(-c_w, 0)</code>. Each summand <code class="language-math math-inline">\max(-c_w, 0)</code> is non-negative, so the sum vanishes exactly when every summand vanishes, that is, exactly when <code class="language-math math-inline">c_w \geq 0</code> for every <code class="language-math math-inline">w</code>. The profile is empty under the same condition. So <code class="language-math math-inline">\mathrm{dem}(\mathcal{A}) = \varnothing</code>, <code class="language-math math-inline">|\mathrm{dem}(\mathcal{A})| = 0</code> and "all normal-form coefficients are non-negative" are three names for one property. This is why a shell-closed atom is a minimiser of the demand magnitude in every comparison: its demand is <code class="language-math math-inline">0</code>, and no demand is negative.</p>
+<p><strong>A comparison lemma behind Clause 1.</strong> Clause 1 compares demand magnitudes across a single nucleon exchange. When two normal forms <code class="language-math math-inline">c_p</code> and <code class="language-math math-inline">c_n</code> are non-negative in every channel except the <code class="language-math math-inline">e^-</code> channel, the demand of each is carried by that one channel, <code class="language-math math-inline">|\mathrm{dem}(c)| = \max(-c_{e^-}, 0)</code>. If moreover <code class="language-math math-inline">c_n(e^-) &#x3C; c_p(e^-) \leq 0</code>, then <code class="language-math math-inline">|\mathrm{dem}(c_p)| = -c_p(e^-) &#x3C; -c_n(e^-) = |\mathrm{dem}(c_n)|</code>. So in this situation the configuration with the less negative <code class="language-math math-inline">e^-</code> coefficient is the one Clause 1 calls stable. This is the precise sense in which the <code class="language-math math-inline">e^-</code> channel records the balance of <code class="language-math math-inline">\beta</code> decay.</p>
+<p><strong>Why the inductive step stays linear.</strong> The two identities for same-type nucleon pairs are instances of the Hecke relation. If <code class="language-math math-inline">C_{pp} = \sigma_i</code>, then <code class="language-math math-inline">C_{pp}^2 = \sigma_i^2 = h\,\sigma_i + \mathbf{1} = h\,C_{pp} + \mathbf{1}</code> directly. If <code class="language-math math-inline">C_{nn} = \sigma_i - h</code>, then</p>
+<pre><code class="language-math math-display">  C_{nn}^2 = \sigma_i^2 - 2h\,\sigma_i + h^2
+  = h\,\sigma_i + \mathbf{1} - 2h\,\sigma_i + h^2
+  = \mathbf{1} - h(\sigma_i - h)
+  = \mathbf{1} - h\,C_{nn}.</code></pre>
+<p>In both cases a repeated same-type crossing reduces to a combination of one crossing and the identity. Appending a nucleon therefore never squares the length of a crossing word, and the normal form grows at most linearly in the number of nucleons.</p>
+<p><strong>What remains conditional.</strong> Clauses 1 and 3 identify stability with minimal demand and minimal trace among neighbours. Their agreement with the observed valley of stability and the observed doubly magic nuclei is the periodic-table demand conjecture, which we do not prove. The remark on the single-wrap nucleon normal forms is a direct reading of their coefficients: neither has an <code class="language-math math-inline">e^-</code> term, so the <code class="language-math math-inline">e^-</code> channel adds nothing to the demand of either, and the free-neutron decay is carried by the net difference instead.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/demand-stability-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/demand-stability-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:demand-stability</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the demand characterisation of nuclear and atomic stability</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-demand-stability</li><li>papers/quantum-observable-universe/blocks/def-demand-profile</li><li>papers/quantum-observable-universe/blocks/def-derived-atom</li><li>papers/quantum-observable-universe/blocks/rem-periodic-table-demand</li></ul></dd>
+<dt>text</dt><dd>demand-stability-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

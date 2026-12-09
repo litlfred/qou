@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2toh",
+  "dcterms:title": "M1 machinery: choose route — Kerov limit-shape+EM (uses CompositeEulerMaclaurin) vs discrete Bessel-J asymptotics",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T01:34:20Z",
+  "dcterms:modified": "2026-08-29T01:36:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2toh--m1-machinery-choose-route-kerov-limit-shapeem-uses.md"
+  },
+  "dcterms:description": "DECIDED: Route 1 (Kerov limit-shape + CompositeEulerMaclaurin). Rationale in\ndocs/audits/2026-08-29-covariance-kernel-M1-machinery-inventory-and-route.md: kink cancels => smooth\nintegrand => existing order-2 EM remainder applies; Route 2 (Bessel-J asymptotics) is a larger new build."
+}

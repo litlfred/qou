@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pwgw",
+  "dcterms:title": "physics lead: |u|=HA scale-match, exact 4₁ A-poly branch tracking + phase",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T14:42:20Z",
+  "dcterms:modified": "2026-11-29T10:24:54Z",
+  "dcterms:isPartOf": {
+    "@id": "../c7vs/",
+    "dcterms:identifier": "c7vs",
+    "dcterms:title": "EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pwgw--physics-lead-uha-scale-match-exact-4-a-poly-branch.md"
+  },
+  "dcterms:description": "## Round 73 Progress (`litlfred/qou#8257`)\n- **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/HabiroCyclotomicRecurrenceAndHopfCSBrick.lean` (`figure_eight_branch_discriminant_and_norm_one_phase_lock`)\n- **Summary**: Proved norm-one branch discriminant `(L1 - L2)^2 = b^2 - 4`, second power sum `L1^2 + L2^2 = b^2 - 2`, and strict negativity `b^2 - 4 < 0` in the elliptic scale-match window `b^2 < 4`.\n- **80-dps Probe & Witness**: `computations/probes/habiro_cyclotomic_recurrence_and_hopf_cs_brick_probe.py` -> `computations/probes/habiro-cyclotomic-recurrence-and-hopf-cs-brick.witness.json` (`scriptCommitSha: aee44290d86add18624df3d3bce0a730246dc422`, PR head `eb8e68feba9367aa951532accb9ea1ab3a723c3a`)\n- **PR**: https://github.com/litlfred/qou/pulls (`status: in-progress` pending merge)\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nNo change. The latest note above points at batch PR #8257, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: RESCOPE.** RESCOPE. The title's \"|u| = ℏ·A scale-match\" matches the A-polynomial deformation to ℏ_q times the boost factor A ≈ 2.054, and qou-yh67 records that A as MEASURED (read off the CAL-2 channel), not derived. A match against a measured scale is a fit under §NO FITTING. Corrected question: the 4₁ A-polynomial branch tracking and phase as formal mathematics (branch discriminant, norm-one locus), with no scale matched to data until qou-yh67 derives A. Blocked on qou-yh67 for any physical reading.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

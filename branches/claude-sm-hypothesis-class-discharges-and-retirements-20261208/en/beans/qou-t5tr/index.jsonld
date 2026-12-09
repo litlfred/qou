@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t5tr",
+  "dcterms:title": "fred2005->LeiPawl citation swap: no 'LeiPawl' key exists; fred2005 (owner dissertation) abstract matches GS/Dist(G) claim — confirm intent + add ref if new",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T21:35:29Z",
+  "dcterms:modified": "2026-10-04T15:19:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t5tr--fred2005-leipawl-citation-swap-no-leipawl-key-exis.md"
+  },
+  "dcterms:description": ""
+}

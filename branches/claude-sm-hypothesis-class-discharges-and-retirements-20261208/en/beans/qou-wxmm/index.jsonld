@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wxmm",
+  "dcterms:title": "Infra: LP strong duality + SDP feasibility (Bertsimas)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:39:43Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wxmm--infra-lp-strong-duality-sdp-feasibility-bertsimas.md"
+  },
+  "dcterms:description": "Blocks: operator_selection_lp, atomic_lp_stability (2), shell_filling_rule (3), lp_dual_stability, confinement_frobenius_reciprocity. Need Mathlib LP strong-duality theorem (no duality gap for bounded LP). Ref: [bertsimas1997]\n\n- Round 82 (`lane-e667`): Formalized `qou-71ma`, `qou-n226`, `qou-oilr`, `qou-omuz`, `qou-wxmm` in `QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate` with 80-dps `mpmath` 2-commit witness stamp (`84401456f07c58b1279d96f566c292313ce4c028` -> `0c9aa2b99fc76a7fc726e889fc36119e8f63d65c`, `scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97`) in PR `litlfred/qou#8441` (`status: in-progress`).\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via origin/main 08a2 verified (`65f0ae8b0e9234b65b1a9ff883fee1026614fc08`)."
+}

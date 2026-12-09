@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:lie-transfer-integrated</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-lie-transfer-integrated",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:lie-transfer-integrated",
+  "kind": "remark",
+  "title": "Lie algebras, differential operators and difference equations in one filtered picture",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-difference-equation",
+    "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n",
+    "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-enveloping-algebra",
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-cube-commutator",
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-lie-invisible",
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-sl2",
+    "papers/quantum-observable-universe/blocks/prop-photon-augmentation-jet",
+    "papers/quantum-observable-universe/blocks/prop-baxterised-hecke-ybe",
+    "papers/quantum-observable-universe/blocks/prop-quantum-torus-q-difference-kernel",
+    "papers/quantum-observable-universe/blocks/prop-skew-poisson-integration",
+    "papers/quantum-observable-universe/blocks/rem-enveloping-algebra"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-enveloping-algebra",
+  "cites": [
+    "references/kohno1987",
+    "references/drinfeld1991",
+    "references/blanes-casas-oteo-ros2009"
+  ],
+  "tags": [
+    "lie-algebra",
+    "divided-powers",
+    "difference-equation",
+    "differential-operator",
+    "transfer-matrix",
+    "photon",
+    "drinfeld-kohno"
+  ],
+  "text": "lie-transfer-integrated.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-lie-transfer-integrated/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:lie-transfer-integrated</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-lie-transfer-integrated</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:lie-transfer-integrated">en/quantum-observable-universe/#rem:lie-transfer-integrated</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Lie algebras, differential operators and difference equations in one filtered picture.</strong> The transfer matrix, the Lie algebra, differential operators and difference equations in this chapter are four views of one filtered algebra. Let <code class="language-math math-inline">A</code> be the group algebra of the pure braid group, or <code class="language-math math-inline">H_n(q)</code> over <code class="language-math math-inline">\mathbb{Q}[[\hbar]]</code> with <code class="language-math math-inline">q = e^{\hbar}</code>, and let <code class="language-math math-inline">F</code> be its augmentation or <code class="language-math math-inline">\hbar</code>-adic filtration.</p>
+<ol>
+<li><strong>Degree one: the Lie algebra.</strong> The associated graded of <code class="language-math math-inline">F</code> is <code class="language-math math-inline">U(\mathfrak{t}_n)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:drinfeld-kohno-enveloping-algebra">Drinfeld–Kohno algebra</a>). Its generators <code class="language-math math-inline">t_{ij}</code> are the residues of a first-order differential operator, the KZ connection, which is flat exactly when they satisfy the infinitesimal pure braid relations (<a href="../../../../../en/quantum-observable-universe/#prop:kz-flat-every-n">flatness</a>).</li>
+<li><strong>All degrees: divided powers.</strong> Differential operators of order <code class="language-math math-inline">n</code> are divided powers <code class="language-math math-inline">x^{(n)} = x^n/n!</code>, and in the <code class="language-math math-inline">q</code>-setting the Lusztig powers <code class="language-math math-inline">E^{(n)} = E^n/[n]_q!</code> (<a href="../../../../../en/quantum-observable-universe/#rem:enveloping-algebra">enveloping algebra</a>). They make the exponential integral, and with the PBW theorem they form the distribution algebra of a formal group (<a href="../../../../../en/quantum-observable-universe/#prop:skew-poisson-integration">skew-Poisson integration</a>).</li>
+<li><strong>Group-like elements: difference equations.</strong> Braid generators, the photon and the <a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">transfer matrix</a> act by finite steps. Their powers solve linear difference equations (<a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-difference-equation">difference equation</a>), and a difference operator is an inner derivation of a quantum torus (<a href="../../../../../en/quantum-observable-universe/#prop:quantum-torus-q-difference-kernel">q-difference kernel</a>).</li>
+</ol>
+<p>Two bridges join the first and third views. The algebraic bridge is the exponential: a shift is <code class="language-math math-inline">\exp(\hbar\,\partial) = \sum_n \hbar^n \partial^{(n)}</code>, and in the <code class="language-math math-inline">q</code>-setting <code class="language-math math-inline">f(qx) = f(x) + (q - 1)\,x\,D_q f(x)</code> exactly, with <code class="language-math math-inline">[n]_q!</code> in the <code class="language-math math-inline">q</code>-Taylor series. The analytic bridge is monodromy: solving the KZ equation turns <code class="language-math math-inline">t_{ij}</code> into braid generators. That bridge is proved here for two strands (<a href="../../../../../en/quantum-observable-universe/#conj:hecke-monodromy-step-two">Hecke monodromy</a>).</p>
+<p>The photon sits in this picture as follows. At a character of <code class="language-math math-inline">H_n(q)</code> there is no Lie algebra, because the <a href="../../../../../en/quantum-observable-universe/#prop:photon-augmentation-jet">augmentation jet</a> vanishes. The Lie algebra of <code class="language-math math-inline">B_3</code> itself sees only the writhe, so it cannot see the vertex coefficient <code class="language-math math-inline">\varphi_{01}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:photon-vertex-lie-invisible">Lie invisibility</a>). The vertex is seen in two places. On the pure braid group, its cube is the commutator <code class="language-math math-inline">[\sigma_0^2, \sigma_1^2]</code> with leading term <code class="language-math math-inline">[t_{01}, t_{12}]</code> (<a href="../../../../../en/quantum-observable-universe/#prop:photon-vertex-cube-commutator">cube of the vertex</a>). On the two-dimensional block, it is an element of <code class="language-math math-inline">\mathrm{SL}_2</code>, the exponential of a real <code class="language-math math-inline">\mathfrak{sl}_2</code> element below the golden ratio (<a href="../../../../../en/quantum-observable-universe/#prop:photon-vertex-sl2">vertex in SL2</a>). Adding a spectral parameter by Baxterisation gives commuting transfer matrices in the integrable-systems sense (<a href="../../../../../en/quantum-observable-universe/#prop:baxterised-hecke-ybe">Baxterised generator</a>).</p>
+<p>The same pattern is classical. The Magnus expansion writes the transfer matrix of a linear system as the exponential of a series of iterated commutators <span class="cite" data-keys="blanes-casas-oteo-ros2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/blanes-casas-oteo-ros2009/">Blanes et al. 2009</a>]</span>. The universal <code class="language-math math-inline">R</code>-matrix of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> is a <code class="language-math math-inline">q</code>-exponential of <code class="language-math math-inline">E \otimes F</code>. In characteristic <code class="language-math math-inline">p</code>, Hasse–Schmidt derivations replace <code class="language-math math-inline">\exp(tD)</code> by its divided powers.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/lie-transfer-integrated.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/lie-transfer-integrated.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:lie-transfer-integrated</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Lie algebras, differential operators and difference equations in one filtered picture</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-transfer-matrix-difference-equation</li><li>papers/quantum-observable-universe/blocks/prop-kz-flat-every-n</li><li>papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-enveloping-algebra</li><li>papers/quantum-observable-universe/blocks/prop-photon-vertex-cube-commutator</li><li>papers/quantum-observable-universe/blocks/prop-photon-vertex-lie-invisible</li><li>papers/quantum-observable-universe/blocks/prop-photon-vertex-sl2</li><li>papers/quantum-observable-universe/blocks/prop-photon-augmentation-jet</li><li>papers/quantum-observable-universe/blocks/prop-baxterised-hecke-ybe</li><li>papers/quantum-observable-universe/blocks/prop-quantum-torus-q-difference-kernel</li><li>papers/quantum-observable-universe/blocks/prop-skew-poisson-integration</li><li>papers/quantum-observable-universe/blocks/rem-enveloping-algebra</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-enveloping-algebra</dd>
+<dt>cites</dt><dd><ul><li>references/kohno1987</li><li>references/drinfeld1991</li><li>references/blanes-casas-oteo-ros2009</li></ul></dd>
+<dt>tags</dt><dd><ul><li>lie-algebra</li><li>divided-powers</li><li>difference-equation</li><li>differential-operator</li><li>transfer-matrix</li><li>photon</li><li>drinfeld-kohno</li></ul></dd>
+<dt>text</dt><dd>lie-transfer-integrated.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

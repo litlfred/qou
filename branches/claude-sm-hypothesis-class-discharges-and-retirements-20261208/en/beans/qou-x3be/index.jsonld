@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x3be",
+  "dcterms:title": "Cite [bujack2022] at tbl:schrodinger-color-falsifiability-table3-data",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:06Z",
+  "dcterms:modified": "2026-10-04T15:17:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x3be--cite-bujack2022-at-tblschrodinger-color-falsifiabi.md"
+  },
+  "dcterms:description": "Soften 'proved' to match the source's own hedge (p. 5), and re-mark the Table 3 Weber–Fechner row as the source's conjecture rather than a confirmation (p. 8).\n\n**From the source**\n- p. 8, Discussion — The second-order Weber–Fechner law is stated as a conjecture requiring further validation, not as a finding.\n  Use here: The Table 3 '✓' in the Empirical status column must become 'conjectured by' / 'consistent with'.\n\nSource: `library/bujack-et-al-2022-the-non-riemannian-nature-of-perceptual-co/bujack-et-al-2022-the-non-riemannian-nature-of-perceptual-color-space.pdf` (`bujack2022`)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] key bujack2022 already present in tbl:schrodinger-color-falsifiability block files (grep)"
+}

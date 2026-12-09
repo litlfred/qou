@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tpjl",
+  "dcterms:title": "Jacobi triple product in Lean from the finite Rothe identity (F13)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-11-30T19:15:00Z",
+  "dcterms:modified": "2026-12-07T13:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx2/",
+    "dcterms:identifier": "qou-mfx2",
+    "dcterms:title": "EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpjl--jacobi-triple-product-lean.md"
+  },
+  "dcterms:description": "Source: owner evening paste 2026-11-30, claim register docs/external/2026-11-30-owner-paste-triage-steps-photon-charp.md (branch claude/mtower-paste-triage-2026-11-30), row P8. F10f T1 checked E(x)E(1/x)(q^-2;q^-2)_inf = theta(x) numerically (1e-66); F13 has the finite Rothe identity in Lean. First find the current Lean status of the triple product (paste says 'still a named hypothesis'; verify). Then prove it coefficientwise in Z[[p]][x,x^-1] by stabilisation, no Coev.\n\n## 2026-12-07 — completed (thread \"Fix the mass formula\", https://claude.ai/code/session_01Qmmkt68amx48GFd2QTgNiV)\n\nThe work landed on main in PR #10870 (ef0d0df727, 2026-12-02): MathlibExt/JacobiTripleProduct.lean proves formal_jacobi_triple_product_symmetric in (R[x,x⁻¹])[[u]] and formal_jacobi_triple_product_gw over any CommRing R by bilateral Rothe stabilisation, with no sorry and no custom axiom; blocks mtower-jacobi-triple-product-rothe(.md, -proof.md). The bean was not closed at merge."
+}

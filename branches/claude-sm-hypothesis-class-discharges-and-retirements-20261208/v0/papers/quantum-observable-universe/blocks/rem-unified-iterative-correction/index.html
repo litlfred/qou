@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:unified-iterative-correction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-unified-iterative-correction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:unified-iterative-correction",
+  "kind": "remark",
+  "title": "Unified iterative LP-dual correction: per-step Wedderburn projection over all partitions $\\lambda \\vdash k$ for $k = 2, \\ldots, K$, starting at $A = 1$ (no special cases)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-wigner-np-pairing",
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/def-q-resolvent"
+  ],
+  "cites": [
+    "references/kerov1996",
+    "references/feray-meliot2012",
+    "references/satula1997",
+    "references/ame2020"
+  ],
+  "tags": [
+    "wigner-energy",
+    "iterative-correction",
+    "partition-22",
+    "q-hook-walk",
+    "binding",
+    "restartable-witness"
+  ],
+  "leanRef": "qou:QOU.Archimedean.ConfinedKnotBinding.Unified.unified_iterative_correction",
+  "text": "unified-iterative-correction.md",
+  "leanSource": "unified-iterative-correction.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-unified-iterative-correction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:unified-iterative-correction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-unified-iterative-correction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:unified-iterative-correction">en/quantum-observable-universe/#rem:unified-iterative-correction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Unified iterative LP-dual correction: per-step Wedderburn projection over all partitions <code class="language-math math-inline">\lambda \vdash k</code> for <code class="language-math math-inline">k = 2, \ldots, K</code>, starting at <code class="language-math math-inline">A = 1</code> (no special cases).</strong> The unified iterative correction accumulates binding energy sequentially over the Young seminormal trace. It is a definition, and its comparison with measured binding energies is recorded separately; the one mathematical fact it rests on, the minimality of the subtrahend, is shown below. For a partition <code class="language-math math-inline">\lambda \vdash k</code> write</p>
+<pre><code class="language-math math-display">  u_\lambda \;=\; \frac{w_\lambda}{d_\lambda} \;-\; \frac{1}{[k]_q!},
+  \qquad
+  \varrho_\lambda(s) \;=\; \frac{1}{\mu_\lambda + s},
+  \qquad
+  s_\ast \;=\; \frac{q_0 - 1}{q_0},</code></pre>
+<p>where <code class="language-math math-inline">w_\lambda</code> is the <code class="language-math math-inline">q</code>-deformed Wedderburn weight, <code class="language-math math-inline">d_\lambda = \dim V_\lambda</code>, and <code class="language-math math-inline">\mu_\lambda = \sum_{\square \in \lambda} [c(\square)]_q\,[c(\square)+1]_q</code> is the Jucys–Murphy <code class="language-math math-inline">q</code>-Casimir eigenvalue on the <code class="language-math math-inline">\lambda</code>-block, so that <code class="language-math math-inline">\varrho_\lambda</code> is the <a href="../../../../../en/quantum-observable-universe/#def:q-resolvent"><code class="language-math math-inline">q</code>-resolvent</a> evaluated at the Planck-step Reeb frequency <code class="language-math math-inline">s_\ast</code>. The per-partition contribution is</p>
+<pre><code class="language-math math-display">  B_\lambda(Z, N)
+  = m_e \cdot H_q(\lambda) \cdot u_\lambda \cdot \varrho_\lambda(s_\ast) \cdot
+    \big( \ln\big| \mathrm{tr}\, \mathbf{M}_\lambda^{(0..A)} \big| -
+          \ln d_\lambda \big),</code></pre>
+<p>and the total unified correction is defined as the sum of <code class="language-math math-inline">B_\lambda(Z, N)</code> over every enumerated <code class="language-math math-inline">\lambda</code>.</p>
+<p>Only multi-dimensional mixing partitions carry a non-zero <code class="language-math math-inline">u_\lambda</code>: with <code class="language-math math-inline">w_\lambda = \dim_q(\lambda)^2/[k]_q!</code> and <code class="language-math math-inline">q > 0</code>, one has <code class="language-math math-inline">w_\lambda/d_\lambda \ge 1/[k]_q!</code> for every <code class="language-math math-inline">\lambda \vdash k</code>, with equality exactly when <code class="language-math math-inline">d_\lambda = 1</code>, that is at <code class="language-math math-inline">(k)</code> and <code class="language-math math-inline">(1^k)</code>. So <code class="language-math math-inline">u_\lambda \ge 0</code>, and the subtrahend annihilates the two one-dimensional blocks at every level and nothing else.</p>
+<p>The inequality holds because the quantum dimension <code class="language-math math-inline">\dim_q(\lambda) = [k]_q!/\prod_{\square}[h(\square)]_q</code> is a Laurent polynomial in <code class="language-math math-inline">q</code>, invariant under <code class="language-math math-inline">q \mapsto q^{-1}</code>, with non-negative integer coefficients summing to <code class="language-math math-inline">d_\lambda</code> (it counts the standard tableaux of shape <code class="language-math math-inline">\lambda</code> by a symmetric statistic). For <code class="language-math math-inline">q > 0</code>, pairing <code class="language-math math-inline">q^{e}</code> with <code class="language-math math-inline">q^{-e}</code> and using <code class="language-math math-inline">q^{e} + q^{-e} \ge 2</code> gives <code class="language-math math-inline">\dim_q(\lambda) \ge d_\lambda</code>, so</p>
+<pre><code class="language-math math-display">  \frac{w_\lambda}{d_\lambda} = \frac{\dim_q(\lambda)^2}{d_\lambda\,[k]_q!} \;\ge\; \frac{d_\lambda}{[k]_q!} \;\ge\; \frac{1}{[k]_q!},</code></pre>
+<p>with equality in the second step exactly when <code class="language-math math-inline">d_\lambda = 1</code>, and then <code class="language-math math-inline">\dim_q(\lambda) = 1</code> gives equality in the first.</p>
+<p>The formulation has no special cases. Each atomic step computes an energy increment from the transition trace difference, and the increments telescope, so the per-partition total depends on the running product only through its final trace. The same algebraic step is used for every value of <code class="language-math math-inline">A</code>.</p>
+<h2>No sign selection on blocks</h2>
+<p>The sum above is unrestricted. Restricting it to those <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\mathrm{tr}\, \mathbf{M}_\lambda^{(0..A)} \le 0</code> is not a consequence of the Frobenius positivity constraint, as the following shows.</p>
+<p>Complementary slackness for a Frobenius positivity constraint <code class="language-math math-inline">\langle \Phi, \pi_\lambda \rangle \ge 0</code> makes <em>tight</em> mean <code class="language-math math-inline">\mathrm{tr} = 0</code>, not <code class="language-math math-inline">\mathrm{tr} \le 0</code>. Under that reading every selected block contributes the same constant and the total reads nothing about the nucleus; the selected set also meets the domain of <code class="language-math math-inline">\ln|\cdot|</code> nowhere.</p>
+<p>The <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">operator-selection programme</a> is degenerate as well: its net-constraint dual vanishes identically and its minimiser set is a positive-dimensional face, so complementary slackness on that programme cannot single out a partition set at all.</p>
+<p>Nor was the restriction a perturbation. Summing over all <code class="language-math math-inline">\lambda</code> instead gives a total larger by a factor of <code class="language-math math-inline">1.93</code> at <code class="language-math math-inline">A = 2</code> and <code class="language-math math-inline">1.95</code> at <code class="language-math math-inline">A = 4</code>, evaluated at the production truncation <code class="language-math math-inline">k_{\mathrm{exact}} = 11</code>; at <code class="language-math math-inline">k_{\mathrm{exact}} = 4</code> the same two factors are <code class="language-math math-inline">4.60</code> and <code class="language-math math-inline">3.40</code>. The quantity is strongly truncation-dependent — the unrestricted <code class="language-math math-inline">A = 2</code> total spans a factor of <code class="language-math math-inline">43</code> across <code class="language-math math-inline">k_{\mathrm{exact}} = 4 \ldots 11</code> — so neither factor means anything quoted without its tier. The two readings coincide only when the excluded blocks happen to cancel exactly.</p>
+<p>Removing the restriction is not an accuracy improvement. At <code class="language-math math-inline">A = 2</code> the AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> binding is <code class="language-math math-inline">+2.2246\;\mathrm{MeV}</code>, and the restricted and unrestricted totals are both negative, the unrestricted one lying further from the measured value. What the removal discards is a selection step whose stated justification is false, not a term that was bringing the prediction closer to the data.</p>
+<p>The name <code class="language-math math-inline">u_\lambda</code> is a per-partition weight in closed form. It is <strong>not</strong> a shadow price of any programme — it is not the net-constraint dual, which vanishes, and at <code class="language-math math-inline">H_3</code> it is <code class="language-math math-inline">(0,\,0.16695,\,0)</code> against the partition-indexed Frobenius duals <code class="language-math math-inline">(1,\,1,\,0)</code> of <a href="../../../../../en/quantum-observable-universe/#conj:mass-coefficient-shadow-price">the mass-coefficient block</a>. It is written <code class="language-math math-inline">y_\lambda</code> in the compute, where it is evaluated by <code>hecke_core_legacy.lp_shadow_price</code>; that name is historical and is not the Markov partition weight of the same glyph.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/unified-iterative-correction.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/unified-iterative-correction.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:unified-iterative-correction</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Unified iterative LP-dual correction: per-step Wedderburn projection over all partitions $\lambda \vdash k$ for $k = 2, \ldots, K$, starting at $A = 1$ (no special cases)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-wigner-np-pairing</li><li>papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price</li><li>papers/quantum-observable-universe/blocks/def-q-resolvent</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kerov1996</li><li>references/feray-meliot2012</li><li>references/satula1997</li><li>references/ame2020</li></ul></dd>
+<dt>tags</dt><dd><ul><li>wigner-energy</li><li>iterative-correction</li><li>partition-22</li><li>q-hook-walk</li><li>binding</li><li>restartable-witness</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.ConfinedKnotBinding.Unified.unified_iterative_correction</dd>
+<dt>text</dt><dd>unified-iterative-correction.md</dd>
+<dt>leanSource</dt><dd>unified-iterative-correction.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

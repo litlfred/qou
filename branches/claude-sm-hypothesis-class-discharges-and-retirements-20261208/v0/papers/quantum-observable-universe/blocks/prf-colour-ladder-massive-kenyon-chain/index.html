@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:colour-ladder-massive-kenyon-chain</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-colour-ladder-massive-kenyon-chain",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:colour-ladder-massive-kenyon-chain",
+  "kind": "proof",
+  "title": "Proof that the colour ladder is a massive Kenyon chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
+    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.MassiveKenyonChain.casoratian",
+  "text": "colour-ladder-massive-kenyon-chain-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-colour-ladder-massive-kenyon-chain/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:colour-ladder-massive-kenyon-chain</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-colour-ladder-massive-kenyon-chain</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:colour-ladder-massive-kenyon-chain">en/quantum-observable-universe/#prf:colour-ladder-massive-kenyon-chain</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the colour ladder is a massive Kenyon chain.</strong> <em>Item 1.</em> The splitting <code class="language-math math-inline">[2] = 2 + ([2]-2)</code> is immediate, and <code class="language-math math-inline">q + q^{-1} - 2 = (q-1)^{2}/q = (e^{\lambda/2} - e^{-\lambda/2})^{2} = 4\sinh^{2}(\lambda/2)</code>; likewise <code class="language-math math-inline">[n] = (e^{n\lambda} - e^{-n\lambda})/(e^{\lambda} - e^{-\lambda}) = \sinh(n\lambda)/\sinh\lambda</code>. For the Green function, off the diagonal the rows of <code class="language-math math-inline">T G_N</code> vanish because <code class="language-math math-inline">i \mapsto [i]</code> and <code class="language-math math-inline">i \mapsto [N+1-i]</code> satisfy <code class="language-math math-inline">[2][k+1] - [k] - [k+2] = 0</code>, and both vanish at the Dirichlet ends. On the diagonal, with <code class="language-math math-inline">i = a+1</code> and <code class="language-math math-inline">N + 1 - i = b + 1</code>, the row is</p>
+<pre><code class="language-math math-display">\frac{[2][a+1][b+1] - [a][b+1] - [a+1][b]}{[a+b+2]} = 1 .</code></pre>
+<p>The numerator equals <code class="language-math math-inline">[a+1][b+2] - [a][b+1]</code> by the recurrence, and <code class="language-math math-inline">[a+1][b+2] - [a][b+1] = [a+b+2]</code> follows by induction on <code class="language-math math-inline">a</code> for all <code class="language-math math-inline">b</code>: at <code class="language-math math-inline">a = 0</code> both sides are <code class="language-math math-inline">[b+2]</code>, and the step from <code class="language-math math-inline">a</code> to <code class="language-math math-inline">a+1</code> is the case <code class="language-math math-inline">(a, b+1)</code> after rewriting <code class="language-math math-inline">[a+2] = [2][a+1] - [a]</code> and <code class="language-math math-inline">[b+3] = [2][b+2] - [b+1]</code>. On <code class="language-math math-inline">\mathbb Z</code>, <code class="language-math math-inline">[2]\,g(0) - 2g(1) = (q + q^{-1} - 2q^{-1})/h = 1</code> and <code class="language-math math-inline">[2]q^{-x-1} - q^{-x} - q^{-x-2} = 0</code> for <code class="language-math math-inline">x \ge 0</code>. Every other solution of the homogeneous equation is a combination of <code class="language-math math-inline">q^{x}</code> and <code class="language-math math-inline">q^{-x}</code>, so <code class="language-math math-inline">g</code> is the only decaying one.</p>
+<p><em>Item 2.</em> Put <code class="language-math math-inline">Q = q^{2}</code> and <code class="language-math math-inline">D_k = (Q+1)(Q^{k+1}-1)</code>. The cosine is <code class="language-math math-inline">N_k/D_k</code> with <code class="language-math math-inline">N_k = (Q-1)(Q^{k+1}+1)</code>, and it equals <code class="language-math math-inline">\tanh\lambda/\tanh((k+1)\lambda)</code> because <code class="language-math math-inline">\tanh(n\lambda) = (Q^{n}-1)/(Q^{n}+1)</code>. The polynomial identities</p>
+<pre><code class="language-math math-display">D_k - N_k = 2Q(Q^{k}-1), \qquad D_k + N_k = 2(Q^{k+2}-1)</code></pre>
+<p>hold in every commutative ring. The first is <code class="language-math math-inline">1 - 2\cos^{2}\alpha_k = \cos\beta_k</code> with <code class="language-math math-inline">\cos^{2}\alpha_k = Q(Q^{k}-1)/D_k = [k]/([2][k+1])</code>. From <code class="language-math math-inline">[n]\,(Q-1)\,q^{n} = q\,(Q^{n}-1)</code>,</p>
+<pre><code class="language-math math-display">\frac{1}{r_k r_{k+1}} = \frac{[k]}{[k+2]} = \frac{Q(Q^{k}-1)}{Q^{k+2}-1} = \frac{1 - \cos\beta_k}{1 + \cos\beta_k} = \tan^{2}\frac{\beta_k}{2},</code></pre>
+<pre><code class="language-math math-display">\frac{[2]}{r_k} = \frac{[2][k]}{[k+1]} = \frac{(Q+1)(Q^{k}-1)}{Q^{k+1}-1} = [2]^{2}\,\frac{1 - \cos\beta_k}{2} = [2]^{2}\sin^{2}\frac{\beta_k}{2},</code></pre>
+<p>using <code class="language-math math-inline">[2]^{2} = (Q+1)^{2}/Q</code>. Both sides of the first are positive, so the coupling is <code class="language-math math-inline">\tan(\beta_k/2)</code>.</p>
+<p><em>Item 3.</em> The two differences are rational identities in <code class="language-math math-inline">Q</code>. For <code class="language-math math-inline">Q > 1</code>, <code class="language-math math-inline">Q \le Q^{n}</code> gives <code class="language-math math-inline">(Q^{2}-1)\,Q^{n} \le (Q+1)\,Q\,(Q^{n}-1)</code>, since the difference of the two sides is <code class="language-math math-inline">(Q+1)(Q^{n} - Q) \ge 0</code>, and this is the stated bound with <code class="language-math math-inline">n = k+2</code> and <code class="language-math math-inline">n = k+1</code>. The limiting shunt is <code class="language-math math-inline">1 + q^{-2} - 2q^{-1} = (1 - q^{-1})^{2}</code>, and <code class="language-math math-inline">\cos\beta_k \to (Q-1)/(Q+1) = \tanh\lambda</code>, with <code class="language-math math-inline">\cos\beta_k - \tanh\lambda = 2(Q-1)/((Q+1)(Q^{k+1}-1))</code>.</p>
+<p><em>Item 4.</em> Star–mesh elimination of the hub <code class="language-math math-inline">u</code> replaces <code class="language-math math-inline">c_{ab}</code> by <code class="language-math math-inline">c_{ab} + c_{au}c_{ub}/d_u</code>. For non-adjacent rim vertices <code class="language-math math-inline">c_{ab} = 0</code>, and the added term is a product of nonzero factors.</p>
+<p><em>Item 5.</em> A kept vertex has two horizontal neighbours, joined by conductance <code class="language-math math-inline">\cot\theta</code>, and two vertical neighbours, joined by <code class="language-math math-inline">\tan\theta</code>. Its vertical neighbours, and its horizontal neighbour in an end column, are grounded. So <code class="language-math math-inline">L</code> has diagonal <code class="language-math math-inline">2\cot\theta + 2\tan\theta</code> and entry <code class="language-math math-inline">-\cot\theta</code> between horizontal neighbours. Hence <code class="language-math math-inline">\tan\theta\,L</code> has diagonal <code class="language-math math-inline">2 + 2\tan^{2}\theta = [2]</code> and off-diagonal <code class="language-math math-inline">-1</code>, which is <code class="language-math math-inline">T</code>. Next, <code class="language-math math-inline">\cos^{2}\theta = 1/(1 + \tan^{2}\theta) = 2/[2]</code>, and <code class="language-math math-inline">[2]/2 = \cosh\lambda</code>. Also <code class="language-math math-inline">\sin\Pi(\lambda) = \sqrt{1 - \tanh^{2}\lambda} = \operatorname{sech}\lambda</code>. In the isoradial embedding an edge of conductance <code class="language-math math-inline">\tan\phi</code> is a diagonal of a unit rhombus with angle <code class="language-math math-inline">2\phi</code> at its endpoints. Here <code class="language-math math-inline">\phi = \pi/2 - \theta</code> on the horizontal edges and <code class="language-math math-inline">\phi = \theta</code> on the vertical ones, and the four angles sum to <code class="language-math math-inline">2\pi</code>.</p>
+<p><em>Item 6.</em> For any graph with conductances, <code class="language-math math-inline">\sum_{y} L(x, y) = \sum_{z} c(x, z) - \sum_{y} c(x, y) = 0</code>. The Kron reduction is again such a graph, so its Laplacian has zero row sums, while the first row of <code class="language-math math-inline">T</code> sums to <code class="language-math math-inline">[2] - 1</code>, which exceeds <code class="language-math math-inline">1</code> for <code class="language-math math-inline">q > 0</code>. For a kept set <code class="language-math math-inline">S</code> and <code class="language-math math-inline">a \in S</code>, <code class="language-math math-inline">\sum_{y \in S} L(a, y) = \sum_{z \notin S} c(a, z)</code>. Applied to the reduction onto <code class="language-math math-inline">S \cup B</code>, this is the conductance from <code class="language-math math-inline">a</code> to <code class="language-math math-inline">B</code>.</p>
+<p><em>Item 7.</em> From <code class="language-math math-inline">\cos^{2}\alpha_k = [k]/([2][k+1])</code> and the recurrence, <code class="language-math math-inline">\tan^{2}\alpha_k = ([2][k+1] - [k])/[k] = [k+2]/[k]</code>. The three identities follow by expanding <code class="language-math math-inline">[n](q - q^{-1}) = q^{n} - q^{-n}</code>. For <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">n \ge 1</code>, <code class="language-math math-inline">[n] \ge 1</code>, so <code class="language-math math-inline">\tan^{2}\alpha_k \tan^{2}\alpha_{k+1} = [k+2][k+3]/([k][k+1]) > 1</code>. For <code class="language-math math-inline">a, b > 0</code>, <code class="language-math math-inline">\arctan a + \arctan b > \pi/2</code> exactly when <code class="language-math math-inline">ab > 1</code>, since <code class="language-math math-inline">\arctan(1/a) = \pi/2 - \arctan a</code>. Likewise <code class="language-math math-inline">[k+3][k] &#x3C; [k+2][k+1]</code> gives <code class="language-math math-inline">\tan\alpha_{k+1} &#x3C; \tan\alpha_k</code>. Finally <code class="language-math math-inline">[k+2]/[k] = q^{2} + [2]\,q^{-k}/[k] \to q^{2}</code>, and <code class="language-math math-inline">4\arctan q - \pi = 2(2\arctan e^{\lambda} - \pi/2) = 2\operatorname{gd}\lambda</code>, which is positive because <code class="language-math math-inline">\arctan q > \pi/4</code>.</p>
+<p><em>Item 8.</em> Take the triangular grid with conductance <code class="language-math math-inline">a</code> on the row edges, <code class="language-math math-inline">b</code> on the vertical edges and <code class="language-math math-inline">d</code> on the diagonals, and ground the two outer rows. A kept vertex then has two row neighbours, and each grounded row contains one vertical and one diagonal neighbour of it. The Dirichlet Laplacian on the middle row therefore has diagonal <code class="language-math math-inline">2(a + b + d)</code> and off-diagonal <code class="language-math math-inline">-a</code>, and <code class="language-math math-inline">a^{-1}L = T</code> exactly when <code class="language-math math-inline">2(b + d) = m^{2}a</code>. Kenyon's critical weights are <code class="language-math math-inline">b = x</code>, <code class="language-math math-inline">d = y</code> and <code class="language-math math-inline">a = \tan\theta_1</code>. The triangle faces close when <code class="language-math math-inline">\theta_1 + \theta_2 + \theta_3 = \pi/2</code>, that is, when <code class="language-math math-inline">\tan\theta_1 = \cot(\theta_2 + \theta_3) = (1 - xy)/(x + y)</code>. Substituting turns the matching condition into <code class="language-math math-inline">2(x + y)^{2} = m^{2}(1 - xy)</code>. In <code class="language-math math-inline">x</code> this is <code class="language-math math-inline">2x^{2} + (4 + m^{2})y\,x + (2y^{2} - m^{2}) = 0</code>. When <code class="language-math math-inline">2y^{2} &#x3C; m^{2}</code> the constant term is negative and the linear coefficient is nonnegative, so there is exactly one positive root. At <code class="language-math math-inline">y = 0</code> the condition is <code class="language-math math-inline">2x^{2} = m^{2}</code>, which is item 5. Setting <code class="language-math math-inline">x = y</code> gives <code class="language-math math-inline">8x^{2} = m^{2}(1 - x^{2})</code>, that is, <code class="language-math math-inline">x^{2}(8 + m^{2}) = m^{2}</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:colour-ladder-massive-kenyon-chain</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the colour ladder is a massive Kenyon chain</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain</li><li>papers/quantum-observable-universe/blocks/rem-colour-tower-ladder</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.MTower.MassiveKenyonChain.casoratian</dd>
+<dt>text</dt><dd>colour-ladder-massive-kenyon-chain-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

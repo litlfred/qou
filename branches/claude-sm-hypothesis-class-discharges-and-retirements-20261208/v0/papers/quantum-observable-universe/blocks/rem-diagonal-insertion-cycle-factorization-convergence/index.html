@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:diagonal-insertion-cycle-factorization-convergence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-diagonal-insertion-cycle-factorization-convergence",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:diagonal-insertion-cycle-factorization-convergence",
+  "kind": "remark",
+  "title": "Cycle-factorized complexity, pairwise-chain ratios, and analytic convergence at $q_0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-categorical-trace-is-the-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-diagonal-insertion-trace-expansion"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-diagonal-insertion-trace-expansion",
+  "cites": [
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "diagonal-insertion",
+    "cycle-factorization",
+    "convergence",
+    "pade-approximant",
+    "pairwise-chain"
+  ],
+  "leanRef": "qou:QOU.MassTheory.chain_over_atom_orders_two_and_three",
+  "text": "diagonal-insertion-cycle-factorization-convergence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-diagonal-insertion-cycle-factorization-convergence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:diagonal-insertion-cycle-factorization-convergence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-diagonal-insertion-cycle-factorization-convergence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:diagonal-insertion-cycle-factorization-convergence">en/quantum-observable-universe/#rem:diagonal-insertion-cycle-factorization-convergence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Cycle-factorized complexity, pairwise-chain ratios, and analytic convergence at <code class="language-math math-inline">q_0</code>.</strong> Three computational and analytic consequences follow directly from the <a href="../../../../../en/quantum-observable-universe/#prop:diagonal-insertion-trace-expansion">diagonal-insertion expansion</a> on <code class="language-math math-inline">n = 3A</code> strands:</p>
+<ol>
+<li>
+<p><strong>Elimination of the <code class="language-math math-inline">2^{3A}</code> strand exponential via cycle factorization.</strong> For a fixed deletion subset <code class="language-math math-inline">S \subseteq \{0, \dots, L-1\}</code> of cardinality <code class="language-math math-inline">m = |S| \le k</code>, every non-deleted position acts as an adjacent transposition <code class="language-math math-inline">s_{g_j} \in S_n</code>. A spin basis vector <code class="language-math math-inline">b \in \{0, 1\}^n</code> survives the cyclic trace if and only if <code class="language-math math-inline">b</code> is constant on every disjoint cycle <code class="language-math math-inline">C_1, \dots, C_c</code> of the composite permutation <code class="language-math math-inline">\sigma_S = \prod_{j \notin S} s_{g_j}</code>. Because <code class="language-math math-inline">m</code> two-strand diagonal insertions touch at most <code class="language-math math-inline">|T| \le 2m</code> cycles of <code class="language-math math-inline">\sigma_S</code>, every untouched cycle <code class="language-math math-inline">C_r</code> (<code class="language-math math-inline">r \notin T</code>) sums analytically over its two spin orientations to <code class="language-math math-inline">(1 + q^{2|C_r|})</code>, leaving at most <code class="language-math math-inline">2^{|T|} \le 4^m</code> spin configurations on <code class="language-math math-inline">T</code>. Precomputing contiguous swap blocks reduces per-subset evaluation to <code class="language-math math-inline">O(4^k)</code> independent of <code class="language-math math-inline">2^{3A}</code>, evaluating exact rational <code class="language-math math-inline">(c_0, c_1, c_2, b_3, c_3^{(\hbar)})</code> at <code class="language-math math-inline">A = 5</code> (<code class="language-math math-inline">n = 15</code>, <code class="language-math math-inline">L = 59</code>) and <code class="language-math math-inline">A = 6</code> (<code class="language-math math-inline">n = 18</code>, <code class="language-math math-inline">L = 71</code>) in order-unity seconds with zero factorisation assumed <span class="cite" data-keys="jones1987 wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>.</p>
+</li>
+<li>
+<p><strong>Signed pairwise chain ratios across orders <code class="language-math math-inline">1, 2, 3</code>.</strong> Because <a href="../../../../../en/quantum-observable-universe/#rem:categorical-trace-is-the-markov-trace">the Markov trace</a> of a chain word factorises multiplicatively over nucleon blocks and interface bond scalars <code class="language-math math-inline">z + d_{\mathrm{bond}}</code> (<code class="language-math math-inline">z = q^3/(q^2 + 1)</code>), the signed difference <code class="language-math math-inline">\Delta\mathrm{tr}</code> scales as <code class="language-math math-inline">2^{-A} - 2^{1-2A}</code>, whereas a pairwise sum over the <code class="language-math math-inline">A - 1</code> bonds scales linearly in <code class="language-math math-inline">A - 1</code>. Consequently, the pairwise-chain-to-atom ratio strictly exceeds <code class="language-math math-inline">1</code> across all three orders: <code class="language-math math-inline">(4,\, \tfrac{12}{11},\, \tfrac{194}{101})</code> on <code class="language-math math-inline">{}^{3}\mathrm{H}</code>, <code class="language-math math-inline">(\tfrac{3}{2},\, \tfrac{232}{157},\, \tfrac{1224}{839})</code> on <code class="language-math math-inline">{}^{3}\mathrm{He}</code>, <code class="language-math math-inline">(\tfrac{24}{7},\, \tfrac{960}{439},\, \tfrac{1392}{443})</code> on <code class="language-math math-inline">{}^{4}\mathrm{He}</code>, and <code class="language-math math-inline">(\tfrac{1280}{93},\, \tfrac{12160}{1489},\, \tfrac{446464}{38167})</code> on <code class="language-math math-inline">{}^{6}\mathrm{Li}</code>. Exact bond additivity holds in the logarithmic channel <code class="language-math math-inline">\ln(\mathrm{tr}_M(W_{\mathrm{free}})/\mathrm{tr}_M(W_{\mathrm{atom}})) = -\sum_{b} \ln(z + d_b)</code> rather than the signed difference channel.</p>
+</li>
+<li>
+<p><strong>Analytic convergence radius <code class="language-math math-inline">R_\varepsilon = 1</code> and Padé acceleration at <code class="language-math math-inline">q_0</code>.</strong> Since every letter entry lies in <code class="language-math math-inline">\mathbb{Q}[q, q^{-1}]</code> and the trace normaliser is <code class="language-math math-inline">(1 + q^2)^{-n}</code>, the rational function <code class="language-math math-inline">\mathrm{tr}_M(W(1 + \varepsilon)) \in \mathbb{Q}(\varepsilon)</code> is holomorphic away from <code class="language-math math-inline">q = 0</code> (<code class="language-math math-inline">\varepsilon = -1</code>, <code class="language-math math-inline">|\varepsilon| = 1</code>) and <code class="language-math math-inline">q = \pm i</code> (<code class="language-math math-inline">\varepsilon = -1 \pm i</code>, <code class="language-math math-inline">|\varepsilon| = \sqrt{2}</code>). Its Taylor series around <code class="language-math math-inline">\varepsilon = 0</code> therefore has exact convergence radius <code class="language-math math-inline">R_\varepsilon = 1</code> and converges unconditionally at <code class="language-math math-inline">\varepsilon_0 = q_0 - 1 \approx 0.10997858 &#x3C; 1</code>. High-order pole multiplicity at <code class="language-math math-inline">\varepsilon = -1</code> produces pre-asymptotic binomial ratios <code class="language-math math-inline">|a_{k+1}/a_k| \sim 5\text{--}15</code> at <code class="language-math math-inline">k \le 4</code> before geometric decay sets in (<code class="language-math math-inline">\approx 0.959</code> digits per order); at <code class="language-math math-inline">K = 24</code> in 95-decimal-place arithmetic, direct <code class="language-math math-inline">\varepsilon</code>-partial sums reach <code class="language-math math-inline">1.68 \times 10^{-15}</code> (<code class="language-math math-inline">{}^{2}\mathrm{H}</code>) to <code class="language-math math-inline">8.97 \times 10^{-13}</code> (<code class="language-math math-inline">{}^{6}\mathrm{Li}</code>), while diagonal <code class="language-math math-inline">[12/12]</code> Padé approximants resolve the multi-poles at <code class="language-math math-inline">\varepsilon = -1, -1 \pm i</code> to <code class="language-math math-inline">5.51 \times 10^{-20}</code> (<code class="language-math math-inline">{}^{2}\mathrm{H}</code>), <code class="language-math math-inline">2.10 \times 10^{-15}</code> (<code class="language-math math-inline">{}^{4}\mathrm{He}</code>), <code class="language-math math-inline">2.51 \times 10^{-16}</code> (<code class="language-math math-inline">{}^{5}\mathrm{He}</code>), and <code class="language-math math-inline">5.83 \times 10^{-15}</code> (<code class="language-math math-inline">{}^{6}\mathrm{Li}</code>).</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/diagonal-insertion-cycle-factorization-convergence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/diagonal-insertion-cycle-factorization-convergence.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:diagonal-insertion-cycle-factorization-convergence</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Cycle-factorized complexity, pairwise-chain ratios, and analytic convergence at $q_0$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-categorical-trace-is-the-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-diagonal-insertion-trace-expansion</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-diagonal-insertion-trace-expansion</dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988</li></ul></dd>
+<dt>tags</dt><dd><ul><li>diagonal-insertion</li><li>cycle-factorization</li><li>convergence</li><li>pade-approximant</li><li>pairwise-chain</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.chain_over_atom_orders_two_and_three</dd>
+<dt>text</dt><dd>diagonal-insertion-cycle-factorization-convergence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

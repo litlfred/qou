@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sdx13",
+  "dcterms:title": "b_over_a_evaluator fits the surface coefficient c_S to measured ⁴He B/A",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T20:15:00Z",
+  "dcterms:modified": "2026-12-04T22:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sdx0/",
+    "dcterms:identifier": "qou-sdx0",
+    "dcterms:title": "Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sdx13.md"
+  },
+  "dcterms:description": "computations/b_over_a_evaluator.py, fit_c_s_to_4he(): solves c_S so the predicted B/A equals AME2020 B/A(⁴He), i.e. it inverts a measured value into a parameter (c_S = −509.0027 after the AME2020 single-source change, −509.0026 before). The script header already calls it a \"single-isotope placeholder fit\" (class-a-acknowledged) pending the non-abelian Stokes derivation of c_S. Every other B/A it prints inherits the fitted c_S, so those rows are not predictions.\n\nNot refitted or changed here (owner: no fitting except CAL-1/2/3). To close: derive c_S (Stokes boundary term), or retire the script's B/A rows as predictions and keep them only as a labelled fit. Found by the AME2020 single-source rerun (PR 11495).\n\n2026-12-04 21:54Z owner card \"Label as fitted; derive later\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMWvVKrsigjEyH3E1bZvipCn): c_S (b_over_a_evaluator) labelled as a fitted input in code, paper prose, KG (tag fitted-input) and owner-rulings; no number moved. PR litlfred/qou#11576. This bean now tracks the DERIVATION of c_S from the non-abelian Stokes boundary term. Parent stays qou-sdx0 (exactness milestone); also listed under epic qou-myts. Do not close on the label PR."
+}

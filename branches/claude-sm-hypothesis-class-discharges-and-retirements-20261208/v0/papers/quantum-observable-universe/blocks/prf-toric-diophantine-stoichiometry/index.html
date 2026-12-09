@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:toric-diophantine-stoichiometry</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-toric-diophantine-stoichiometry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:toric-diophantine-stoichiometry",
+  "kind": "proof",
+  "title": "Proof of Diophantine reaction kernel, Hess's law, toric binomials, and canonical stoichiometric circuits",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-toric-diophantine-stoichiometry",
+    "papers/quantum-observable-universe/blocks/def-iterated-confinement-layer",
+    "papers/quantum-observable-universe/blocks/thm-adiabatic-confinement-gap-stability"
+  ],
+  "cites": [
+    "references/sturmfels-thomas1997"
+  ],
+  "text": "toric-diophantine-stoichiometry-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-toric-diophantine-stoichiometry/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:toric-diophantine-stoichiometry</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-toric-diophantine-stoichiometry</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:toric-diophantine-stoichiometry">en/quantum-observable-universe/#prf:toric-diophantine-stoichiometry</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Diophantine reaction kernel, Hess's law, toric binomials, and canonical stoichiometric circuits.</strong> Every part is linear algebra over <code class="language-math math-inline">\mathbb{Z}</code> applied to one matrix. Conservation of elements is the statement that the matrix <code class="language-math math-inline">A_{\mathrm{chem}}</code> kills the net change, so balanced reactions form a lattice; anything linear in the stoichiometric vector inherits that lattice's properties; and a kernel of rank one is generated by its shortest integer vector. Part 4 reads a basis off four coordinates in which the generators are triangular.</p>
+<p><strong>Part 1.</strong> For each element <code class="language-math math-inline">e</code>, the conservation condition <code class="language-math math-inline">\sum_j A_{\mathrm{chem},ej}\,\nu_{-,j} = \sum_j A_{\mathrm{chem},ej}\,\nu_{+,j}</code> is the vanishing of <code class="language-math math-inline">(A_{\mathrm{chem}}(\nu_+ - \nu_-))_e</code>, because matrix multiplication is linear; taking all <code class="language-math math-inline">e</code> together gives <code class="language-math math-inline">A_{\mathrm{chem}} v = 0</code>, and the argument reverses. Linearity also gives <code class="language-math math-inline">A_{\mathrm{chem}}(a v_1 + b v_2) = a A_{\mathrm{chem}} v_1 + b A_{\mathrm{chem}} v_2 = 0</code>, so <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_{\mathrm{chem}})</code> is closed under integer combinations. The enthalpy <code class="language-math math-inline">\Delta H(v) = \sum_j v_j h_{f,j}</code> is linear in <code class="language-math math-inline">v</code>, which is Hess's law. The chemical stoichiometry matrix and the formation enthalpies form a <a href="../../../../../en/quantum-observable-universe/#def:iterated-confinement-layer">confinement layer</a>, with elemental reference potentials <code class="language-math math-inline">y</code> in the role of shadow prices. For <code class="language-math math-inline">v</code> in the kernel, the fiber invariance of <a href="../../../../../en/quantum-observable-universe/#thm:adiabatic-confinement-gap-stability">Part 1 of the adiabatic theorem</a> gives <code class="language-math math-inline">\bar{h}_f(y)(v) = h_f(v)</code> for every <code class="language-math math-inline">y</code>: the reaction enthalpy does not depend on how the elements' reference energies are chosen. Finally, a sequence of reactions changes the inventory <code class="language-math math-inline">n</code> to <code class="language-math math-inline">n + \sum_r a_r v_r</code>, and <code class="language-math math-inline">A_{\mathrm{chem}}</code> annihilates each <code class="language-math math-inline">v_r</code>, so <code class="language-math math-inline">A_{\mathrm{chem}} n = b</code> is preserved at every step, by induction on the number of steps.</p>
+<p><strong>Part 2.</strong> Substituting the monomials <code class="language-math math-inline">x_j(t) = \prod_e t_e^{A_{\mathrm{chem},ej}}</code> into a monomial <code class="language-math math-inline">x^{\nu} = \prod_j x_j^{\nu_j}</code> and collecting the powers of each <code class="language-math math-inline">t_e</code> gives</p>
+<pre><code class="language-math math-display">  x(t)^{\nu} \;=\; \prod_{e} t_e^{(A_{\mathrm{chem}}\nu)_e} .</code></pre>
+<p>A monomial in the species evaluates to the product of elemental fugacities raised to its element counts. A balanced reaction has <code class="language-math math-inline">A_{\mathrm{chem}}\nu_+ = A_{\mathrm{chem}}\nu_-</code>, so its two sides evaluate to the same product and <code class="language-math math-inline">x(t)^{\nu_+} - x(t)^{\nu_-} = 0</code>. The binomials of balanced reactions are the generators of the toric ideal of <code class="language-math math-inline">A_{\mathrm{chem}}</code> <span class="cite" data-keys="sturmfels-thomas1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sturmfels-thomas1997/">Sturmfels and Thomas 1997</a>]</span>.</p>
+<p><strong>Part 3.</strong> Each of the four networks has one more species than the rank of its element matrix, so its rational kernel is a line. In each case the stated vector lies on that line, as direct substitution shows; for methane combustion <code class="language-math math-inline">(-1,-2,1,2)</code> on <code class="language-math math-inline">(\mathrm{CH_4}, \mathrm{O_2}, \mathrm{CO_2}, \mathrm{H_2O})</code> balances carbon <code class="language-math math-inline">-1+1</code>, hydrogen <code class="language-math math-inline">-4+4</code> and oxygen <code class="language-math math-inline">-4+2+2</code>. The ranks are full: in water synthesis the columns of <code class="language-math math-inline">\mathrm{H_2}</code> and <code class="language-math math-inline">\mathrm{O_2}</code> are independent, in Haber–Bosch those of <code class="language-math math-inline">\mathrm{N_2}</code> and <code class="language-math math-inline">\mathrm{H_2}</code>, and in methane combustion and glucose respiration those of <code class="language-math math-inline">\mathrm{O_2}</code>, <code class="language-math math-inline">\mathrm{CO_2}</code>, <code class="language-math math-inline">\mathrm{H_2O}</code>. The integer points of a rational line through a primitive vector <code class="language-math math-inline">p</code> are exactly its integer multiples. If <code class="language-math math-inline">rp</code> is an integer vector with <code class="language-math math-inline">r \in \mathbb{Q}</code>, choose integers <code class="language-math math-inline">a_j</code> with <code class="language-math math-inline">\sum_j a_j p_j = 1</code>, which exist because the entries of <code class="language-math math-inline">p</code> have greatest common divisor <code class="language-math math-inline">1</code>; then <code class="language-math math-inline">r = \sum_j a_j (r p_j)</code> is an integer. Each stated vector has coprime entries, so it generates <code class="language-math math-inline">\ker_{\mathbb{Z}}</code> as a free module of rank <code class="language-math math-inline">1</code>.</p>
+<p><strong>Part 4.</strong> Order the coordinates as <code class="language-math math-inline">(\mathrm{C}, \mathrm{H_2}, \mathrm{O_2}, \mathrm{CO}, \mathrm{CO_2}, \mathrm{H_2O}, \mathrm{CH_4})</code>. The element matrix has rank <code class="language-math math-inline">3</code>, so the kernel has rank <code class="language-math math-inline">4</code>, and each of the four reactions lies in it by substitution. The three conservation equations</p>
+<pre><code class="language-math math-display">  w_{\mathrm{C}} + w_{\mathrm{CO}} + w_{\mathrm{CO_2}} + w_{\mathrm{CH_4}} = 0,\qquad
+  2w_{\mathrm{H_2}} + 2w_{\mathrm{H_2O}} + 4w_{\mathrm{CH_4}} = 0,\qquad
+  2w_{\mathrm{O_2}} + w_{\mathrm{CO}} + 2w_{\mathrm{CO_2}} + w_{\mathrm{H_2O}} = 0</code></pre>
+<p>solve for <code class="language-math math-inline">w_{\mathrm{C}}</code>, <code class="language-math math-inline">w_{\mathrm{H_2}}</code> and <code class="language-math math-inline">w_{\mathrm{CO}}</code> in terms of the other four coordinates, so a kernel vector is determined by its <code class="language-math math-inline">\mathrm{O_2}</code>, <code class="language-math math-inline">\mathrm{CO_2}</code>, <code class="language-math math-inline">\mathrm{H_2O}</code> and <code class="language-math math-inline">\mathrm{CH_4}</code> entries. On these four coordinates the combination <code class="language-math math-inline">c_1\,(\text{water–gas shift}) + c_2\,(\text{Boudouard}) + c_3\,(\text{methanation}) + c_4\,(\text{carbon oxidation})</code> has entries</p>
+<pre><code class="language-math math-display">  \mathrm{O_2}: -c_4,\qquad \mathrm{CO_2}: c_1 + c_2 + c_4,\qquad \mathrm{H_2O}: -c_1 + c_3,\qquad \mathrm{CH_4}: c_3 .</code></pre>
+<p>Given a kernel vector <code class="language-math math-inline">w</code>, these equations have the integer solution <code class="language-math math-inline">c_3 = w_{\mathrm{CH_4}}</code>, <code class="language-math math-inline">c_1 = w_{\mathrm{CH_4}} - w_{\mathrm{H_2O}}</code>, <code class="language-math math-inline">c_4 = -w_{\mathrm{O_2}}</code>, <code class="language-math math-inline">c_2 = w_{\mathrm{CO_2}} - c_1 - c_4</code>, solved in that order with no division. The combination and <code class="language-math math-inline">w</code> are both kernel vectors with the same four free entries, so they are equal; the four reactions span <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_{\mathrm{CHO}})</code> over <code class="language-math math-inline">\mathbb{Z}</code>. If the combination is zero, the same four equations force <code class="language-math math-inline">c_3 = c_1 = c_4 = c_2 = 0</code>, so the reactions are independent and form a <code class="language-math math-inline">\mathbb{Z}</code>-basis, <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_{\mathrm{CHO}}) \cong \mathbb{Z}^4</code>. <code class="language-math math-inline">\qquad\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/toric-diophantine-stoichiometry-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/toric-diophantine-stoichiometry-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:toric-diophantine-stoichiometry</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Diophantine reaction kernel, Hess's law, toric binomials, and canonical stoichiometric circuits</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-toric-diophantine-stoichiometry</li><li>papers/quantum-observable-universe/blocks/def-iterated-confinement-layer</li><li>papers/quantum-observable-universe/blocks/thm-adiabatic-confinement-gap-stability</li></ul></dd>
+<dt>cites</dt><dd>references/sturmfels-thomas1997</dd>
+<dt>text</dt><dd>toric-diophantine-stoichiometry-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

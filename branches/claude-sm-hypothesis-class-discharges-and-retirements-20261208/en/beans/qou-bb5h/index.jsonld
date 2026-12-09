@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bb5h",
+  "dcterms:title": "Endpoint gamma-gamma pair-production confinement re-scoped onto two-layer q-dependent confinement & Hopf meson sigma_0^{+-2}",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-01T21:05:12Z",
+  "dcterms:modified": "2026-12-01T22:32:52Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ijm3/",
+    "dcterms:identifier": "qou-ijm3",
+    "dcterms:title": "Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bb5h--endpoint-gamma-gamma-pair-production-confinement-r.md"
+  },
+  "dcterms:description": "Tracks: **PR #10153 re-scope**\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Rulings / PRs: `#10685`, `#10702`, `#10809` (`qou-mfx2`).\n\n## Scope\nRe-scope `#10153` (endpoint $\\gamma\\gamma$ pair-production & rerouting confinement) onto:\n1. The ruled **two-layer $q$-dependent confinement** mechanism (`#10685`, `#10702`), and\n2. The ruled **Hopf-link meson carrier $\\sigma_0^{\\pm 2} \\in B_2$** (`n_0 = 2`, writhe $\\pm 2$, `PR #10809`) and photon $3$-strand $1+W$ carrier $\\gamma \\in H_3(q)$.\n\n\n- **2026-12-01T21:17Z:** Claimed (`in-progress`) by **`S06`** (`ws16-stalled-prs`) following `PR #10815` landing.\n\n\n- **2026-12-01T22:28Z (`merge-steward`):** Completed and landed on `origin/main` via **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**, `merge` — Child E: `GammaGammaEndpointSelection.lean` + `prop:gamma-gamma-endpoint-selection` endpoint $\\gamma\\gamma$ confinement & Hopf meson $\\sigma_0^{\\pm 2}$ (superseded draft `#10153` closed))."
+}

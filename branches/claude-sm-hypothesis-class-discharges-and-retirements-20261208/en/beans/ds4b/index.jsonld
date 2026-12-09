@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ds4b",
+  "dcterms:title": "Borromean stage 1b: literature check — AJ conjecture status for Borromean rings / links (A-ideal)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-04T00:09:23Z",
+  "dcterms:modified": "2026-07-06T18:11:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ds4b--borromean-stage-1b-literature-check-aj-conjecture.md"
+  },
+  "dcterms:description": ""
+}

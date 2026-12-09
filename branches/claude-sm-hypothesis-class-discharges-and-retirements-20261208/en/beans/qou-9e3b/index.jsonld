@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9e3b",
+  "dcterms:title": "Rivin/Farkas strong LP duality (Thm 3.2 full) — conditional on Mathlib Farkas",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-08-15T15:57:50Z",
+  "dcterms:modified": "2026-08-15T22:07:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lm6/",
+    "dcterms:identifier": "qou-5lm6",
+    "dcterms:title": "Rivin math/9907032 utilization + gap-closure workplan"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9e3b--rivinfarkas-strong-lp-duality-thm-32-full-conditio.md"
+  },
+  "dcterms:description": "Full duality (feasible<=>bounded, equal optima) needs a Farkas/separating-hyperplane input. Check Mathlib.Analysis.Convex / LinearAlgebra fillers; if absent, state strong-duality equality conditionally (honest 3b/sorry+Ref) so dual_obj=primal_obj is at least the stated real proposition. Follows LPDUAL."
+}

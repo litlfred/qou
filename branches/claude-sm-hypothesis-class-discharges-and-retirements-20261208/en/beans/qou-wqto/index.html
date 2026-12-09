@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V9: chirality grading u_L vs u_R -- no braid word distinguishes them (qou-wqto)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wqto",
+  "dcterms:title": "V9: chirality grading u_L vs u_R -- no braid word distinguishes them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T18:57:48Z",
+  "dcterms:modified": "2026-12-07T14:00:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wqto--v9-chirality-grading-u-l-vs-u-r-no-braid-word-dist.md"
+  },
+  "dcterms:description": "Y = B - L is a statement about the LEFT-HANDED sector\n(HyperchargeBatteryReduction.lean: LH is the only half with content; the RH half\nis entailed by Q). But the corpus has no braid word distinguishing u_L from u_R\n-- chirality is simply unrepresented. So 'the four LH rows come out right' is\ncurrently a statement about four fermions, not about their left-handed\nprojections. Without a chirality grading the LH/RH split cannot be expressed at\nall, and Y = B - L cannot be stated in the form the battery requires.\nNote AGENTS.md 7b suggests Type B folding / symmetric crystals as the\nchirality mechanism -- fixed points of the folded crystal = stable matter. That\nis the natural place to look for a chirality grading.\n\n\nSTATUS 2026-08-15 (reorientation pass): PARTIAL, still open. PR #4961 landed\nChiralityIndependentOfCrossing.lean (sorry-free, no class/axiom/instance, so the\nnew proof-no-axiom-class-laundering ban is satisfied by construction):\n\n  chirality_not_a_function_of_crossing      chirality CANNOT factor through the\n                                            crossing sign -- u_L and u_R are both\n                                            up quarks and share sigma_i\n  braid_element_cannot_separate_gen1        one bit cannot separate 8 states\n  gen1_determined_by_flavour_chirality_particle  three bits suffice\n  flavour_and_particle_alone_insufficient   ...and are MINIMAL (drop chirality ->\n  flavour_and_chirality_alone_insufficient      u_L collapses onto u_R)\n  no_chirality_on_reeb_fixed_state          a Reeb-ODD bit admits no fixed state\n                                            = archimedean-chirality's 'bosons are\n                                            chirality-blind', as a theorem\n\nThat is SCOPE-(a): it establishes which datum canNOT be chirality and how many\nindependent bits the sector needs. It does NOT construct the chirality datum and\nwires nothing. WHAT REMAINS is exactly the original ask -- build the grading. The\nReeb-involution reading (archimedean-chirality) is where it lives, NOT the\ncrossing sign, which V8 already spent on flavour. AGENTS.md 7b Type-B folding\nremains the suggested route.\n\n\n## V10 LANDED (2026-08-16, PR #5165): the grading is CONSTRUCTED\n\nV9 was scope-(a) -- which datum canNOT be chirality, and how many bits the sector\nneeds. V10 answers the question V9 left open, and answers it exactly.\n\nQOU/StandardModel/ChiralityGradingConstruction.lean (lean-direct exit 0, no\nwarnings; #print axioms clean on all ten decls).\n\n### V9's one positive result was weaker than it looked\n\n`reeb_moved_state_admits_chirality` builds `fun x => decide (x = s)`. That\nsatisfies the odd condition at the single pair (s, iota s) and says nothing\nanywhere else. A grading has to be odd EVERYWHERE. Asking for that turns the\nopen item into a question with an exact answer:\n\n  a globally iota-odd grading exists  <->  iota is FREE (no fixed point)\n\nNecessity is V9's boson clause read globally (`free_of_reeb_odd_grading`).\nSufficiency is the construction.\n\n### The construction\n\nAn iota-odd grading IS a choice of one element per orbit. `OrbitSection`\npackages that (rep lands in the orbit; rep is constant on the orbit), and\n\n    chirOf T s := decide (s = T.rep s)\n\nis odd whenever iota is free. Freeness is exactly what keeps the two cases\nexclusive. The section is a HYPOTHESIS -- that is where choice would enter for\nan infinite state space -- so the construction itself is choice-free, and the\naxiom audit confirms it: five decls depend on nothing, five on `propext` ONLY.\nNo Classical.choice, no Quot.sound.\n\n### The payoff: instantiated, it IS the corpus's bit\n\n`gen1_chirality_is_the_constructed_grading`: with `flipChirality` (u_L <-> u_R\netc.) and the transversal `repL` picking the left-handed member,\n`chirOf gen1Section = chirality` -- V9's hand-written function -- pointwise on\nall eight states, definitionally (cases x <;> rfl).\n\nSo this is not a parallel invention that resembles the labelling; it reproduces\nit. Plus `reeb_odd_grading_unique_up_to_flip`: no section could return anything\nelse up to the global flip.\n\nAlso `flavour_and_particle_even_under_flip` -- the other two bits are Reeb-EVEN,\nso the grading separates exactly its own datum and disturbs neither of the other\ntwo V9 showed independent. That is what makes the three bits compatible rather\nthan merely distinct.\n\n### STILL OPEN (this is scope-(a)-plus, NOT scope-(b))\n\nThe Reeb involution on the PHYSICAL state space is not identified. That is CR\ngeometry, and archimedean-chirality.md asserts rather than derives it. Every\ntheorem here is conditional on iota being whatever involution the Reeb field\ninduces; they say what follows ONCE it is one. Nothing is wired to compute and\nno observable is predicted. The SM labels still enter as the target to be\nreproduced, never as derived output.\n\nType-B folding (AGENTS.md 7b) remains untried -- it would be the route to\nDERIVING the involution rather than taking it as given.\n\nSo: 'the mechanism has the right shape' -> 'here is the grading, here is exactly\nwhen it exists, and it is the corpus's one'. Open on the geometric\nidentification.\n\n## V11 (2026-08-16): Type-B folding is NOT untried — and its own reading blocks it\n\nThis bean said twice that \"Type-B folding (AGENTS.md §7b) remains untried\". The\ncorpus-grep checklist says to check before declaring an item open, and doing so\nhere changes the answer. Type-B folding is already in the corpus:\n\n    folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.md\n    (+ .ts, .lean, .qa.json)\n\n`conj:type-b-folding-closure` states the folding with the involution\n`ι : α_i ↔ α_{n-i}` on the sl_n Cartan datum, and adds the clause that decides\nthe matter:\n\n  > Stable matter = fixed points of the folded crystal; antimatter = the\n  > ι-orbit complement.\n\nThat collides with V10's existence criterion, and the collision is a theorem,\nnot a preference. V10's `free_of_reeb_odd_grading` says a GLOBALLY ι-odd grading\nforces ι to have NO fixed point. The folding conjecture puts stable matter\nexactly AT the fixed points. One involution cannot do both.\n\n### Formalized: QOU/StandardModel/TypeBFoldingChiralityObstruction.lean\n\nlean-direct exit 0, no warnings. `#print axioms` on all four: \"does not depend\non any axioms\" (not even propext). No sorry, no axiom, no native_decide.\n\n  stable_matter_and_global_chirality_incompatible\n      the bare dilemma: no ι both fixes a state and carries a global odd grading\n  no_state_chirality_of_folding_fixed_point\n      the obstruction TRANSFERS along any intertwiner π (π ∘ foldι = stateι ∘ π).\n      One fixed point upstairs kills the grading downstairs. π need be neither\n      injective nor surjective — one point carries it.\n  global_chirality_forces_no_fixed_matter\n      contrapositive, the usable form\n  folding_inducing_gen1_chirality_is_free\n      instantiated: flipChirality is PROVED free (V10, by decide on 8 states),\n      so any folding inducing it is itself fixed-point free — no stable matter\n      in the conjecture's sense\n\nThe last one is the sharp form: the separation is not hypothetical. The corpus\nalready carries a chirality involution whose fixed-point structure is proved,\nand it is the OPPOSITE of the folding conjecture's.\n\n### Scope — (a), deliberately, per the refuted/ruled-out discipline\n\nEXCLUDED: the Type-B folding involution, read as the conjecture reads it\n(fixed points = stable matter), cannot itself be the chirality involution.\nBacked by a proved fixed-point/parity invariant, so structural FOR THAT\nIDENTIFICATION.\n\nNOT EXCLUDED — do not read this as killing the route: folding keeps every other\nrole the conjecture gives it (bar-invariance of GS normal forms, the C/P/T\ndecomposition, the crystal structure). Folding may still CONTAIN the chirality\ndatum — via an orbit map, a sub-crystal, or a SECOND involution on the folded\nobject — just not by its own fixed-point involution serving directly as ι.\n\n### What this does to the search\n\nThe bean pointed at Type-B folding as \"the natural place to look\". That pointer\nis now narrowed, not removed: whatever supplies ι must be fixed-point free on\nthe physical states, so it is NOT the folding's matter/antimatter involution.\nAnyone resuming should look for a free involution on the folded object (or an\norbit-level map), and should NOT try to read chirality off the matter-fixing ι.\n\nStill open, unchanged: the geometric identification of the Reeb involution on\nthe physical state space (CR geometry; archimedean-chirality asserts rather than\nderives it). Nothing here is wired to compute and no observable is predicted.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n---\n\n## 🛑 THIS BEAN'S TITLE IS STALE AGAINST ITS OWN BODY — and I repeated it four times before reading it (2026-10-11)\n\nThe title says *\"no braid word distinguishes them\"*. That is **V9's framing from\n2026-08-10**. The body already records V10 (2026-08-16) **constructing** the\ngrading and V11 **excluding** Type-B folding from that role. I propagated the\ntitle into four artifacts without opening the body:\n\n- the `qou-h0zz` append of 2026-10-10 (\"chirality is untouched\");\n- issue **#7711**, §\"What stays open\";\n- PR **#7712** body, §\"What this does NOT change\";\n- three chat reports naming `wqto` as the next item in those terms.\n\n**This is the second instance in two days of one pattern**, and that makes it a\npattern rather than a slip. The first was `htw2`, whose correction is appended\nto `qou-h0zz` and whose lesson I wrote into the epic `qou-8lxd` — *\"read the\nbeans a bean cites AND the beans that cite it\"* — and then did not apply here.\n\n**The sharper diagnosis, which the `htw2` note did not reach.** Both failures\ncame from reading a bean's **title out of a listing**, where the body is not\nvisible. `beans list` and the session-start sweep print title + status and\nnothing else, so a front's \"open items\" read as their titles by default. The\n`htw2` note blamed its `scrapped` status; that was only half of it — `wqto` is\n`todo` and failed identically. **The common cause is the listing, not the\nstatus.** Treat any claim about a bean sourced from a listing as unverified\nuntil its body is read.\n\n### Verification of what the body claims (measured, not carried)\n\nAll three carriers, `lean -DautoImplicit=false -s 65536`, exit status captured\ndirectly:\n\n    ChiralityIndependentOfCrossing.lean    rc=0  0 diagnostics  228 lines  11 decls\n    ChiralityGradingConstruction.lean      rc=0  0 diagnostics  295 lines  16 decls\n    TypeBFoldingChiralityObstruction.lean  rc=0  0 diagnostics  135 lines   5 decls\n\n0 `axiom`, 0 `native_decide` in all three. Six key declarations resolve by\nname: `chirOf`, `free_of_reeb_odd_grading`,\n`gen1_chirality_is_the_constructed_grading`,\n`reeb_odd_grading_unique_up_to_flip`,\n`stable_matter_and_global_chirality_incompatible`,\n`folding_inducing_gen1_chirality_is_free`.\n\n**One apparent discrepancy, resolved.** `grep -c '\\bsorry\\b'` on\n`ChiralityIndependentOfCrossing.lean` returns **1**, against this bean's claim\nthat it is sorry-free. The match is the module docstring heading\n`## What is proved (all sorry-free)` — the word inside prose asserting the\nopposite. The bean is right and the grep is not.\n\nThat is the **third** instance of this false positive in one session and the\n**second in a corpus file** (the other being a docstring I had just written\nmyself). So: **`grep -c '\\bsorry\\b'` is not a usable gate in this tree.** The\nhonest signals are `rc=0` with no `declaration uses 'sorry'` warning — Lean\nemits one for every real `sorry` — or a grep that excludes comment and\ndocstring regions.\n\n### The open item, scoped correctly\n\nNot the title's question. What remains is **the geometric identification of the\nReeb involution on the physical state space** — CR geometry. Its only corpus\nstatement is\n[`brings-surface/archimedean-chirality.md`](../folio/quantum-observable-universe/brings-surface/archimedean-chirality.md),\nwhich is a **single paragraph, one line of file**: the Reeb field `ξ` carries a\nnatural orientation, `Θ(ξ) = 1` picks a direction, and *\"chirality is encoded in\nthe ±-eigenspaces of the Reeb involution `ξ ↦ −ξ`\"*. It **asserts** the\ninvolution; nothing derives it, and the whole V10/V11 tower is conditional on\n`ι` being whatever that involution induces.\n\nV11's constraint narrows the search and should be carried by anyone resuming:\n`ι` must be **fixed-point free on the physical states**, so it is **not** the\nType-B folding's matter/antimatter involution (which fixes stable matter by\nconstruction). Look for a free involution on the folded object, or an\norbit-level map.\n\n### A point I checked and am NOT claiming as new\n\nThe obvious next thought is that the grading's domain must **exclude bosons** —\n`archimedean-chirality` says bosons are purely horizontal hence chirality-blind,\ni.e. Reeb-fixed, and V10 needs `ι` free, so the domain on which `ι` must be free\nis the fermionic sector. **The corpus already has this.**\n`ChiralityIndependentOfCrossing.no_chirality_on_reeb_fixed_state:209` states\nexactly it — an odd chirality admits no fixed state — and its own docstring\nnames the boson clause as the physical reading. V10's\n`free_of_reeb_odd_grading` is the global form. Recorded as checked-and-not-new\nrather than offered as a finding.\n\n### Nothing closed, nothing wired\n\nNo conjecture closes, no observable is predicted, no witness or dashboard row\nmoves. The SM labels still enter as the target to be reproduced. Per rule 13a\nthis bean stays `todo`.\n\n\n---\n\n## Measured: the involution is PARAMETERISED, never instantiated — and the corpus already holds a candidate (2026-10-11)\n\nThe scoping question from the previous append was whether the open item is\n*instantiate an existing object* or *build one from CR geometry*. Measured: it is\n**instantiate**, and the candidate was already on disk, unremarked.\n\n### The gap is an instantiation gap\n\nV10's `ChiralityGradingConstruction.lean` quantifies over `reeb : State → State`\nand `free_of_reeb_odd_grading` is a statement *about* such a map. **Nothing in\nthe corpus instantiates it.** Searched every `def`/`abbrev` whose name contains\n`reeb` (case-insensitive) across `folio/**/*.lean` excluding `.lake`: twelve\nhits, none of them an involution on a state space. They are a period\n(`reebPeriod`), vector fields (`qReebVectorField` ×2), a flow sector, a spectrum\nexample, a bundle-complement predicate, a horizontality predicate\n(`ReebDecomposition.isPurelyHorizontal`), a divisor predicate, a weight-\ndecomposition constructor — and the three **Reeb operators** on the Bring cone.\n\n### The candidate: the SQUARE of a Reeb operator IS negation\n\n`QOU/BringCone.lean` defines `BringCone R := Quaternion R` and\n`reebM_i p := p * ⟨0,1,0,0⟩`, right-multiplication by a quaternionic unit. Those\noperators have **order four**, and their square is negation:\n\n    reebM_i (reebM_i p) = p · i · i = p · (−1) = −p\n\nwhich is *literally* the `ξ ↦ −ξ` that\n[`brings-surface/archimedean-chirality.md`](../folio/quantum-observable-universe/brings-surface/archimedean-chirality.md)\nnames — and that block is one paragraph, one line of file, asserting it.\n\nHand-verified independently in exact rationals before writing any Lean, on\n`p = (2,3,5,7)`: all three squares return `(−2,−3,−5,−7) = −p`, and\n`reebM_i⁴ p = p`. So `reebM_i` itself is **not** the involution; its square is.\n\n**And negation satisfies V10's criterion where it matters.** `−p = p` iff\n`p + p = 0`, so on a cone where `2` is cancellable the only fixed point is the\norigin — negation is **fixed-point free on the punctured cone**, which is\nexactly the hypothesis `free_of_reeb_odd_grading` needs. V11's constraint (the\ninvolution must be free, so it is *not* the Type-B folding's matter-fixing one)\nis met by construction rather than by assumption.\n\n### Lean added to `QOU/BringCone.lean` (additive)\n\n| decl | statement |\n|---|---|\n| `reebM_i_sq` / `reebM_j_sq` / `reebM_k_sq` | `reebM_x (reebM_x p) = -p` |\n| `reebM_i_quartic` | `reebM_i⁴ = id` — order four, so `M_i` is not itself the involution |\n| `neg_involutive_cone` | `-(-p) = p` |\n| `neg_fixed_iff_add_self_eq_zero` | `-p = p ↔ p + p = 0` |\n| `neg_free_of_ne_zero` | `2` cancellable on the cone + `p ≠ 0` ⟹ `-p ≠ p` |\n\nOver generic `{R : Type*} [CommRing R]` per §7c — pure ring identities, no\nordering, no `Real`, no new import. The cancellation hypothesis is explicit\nrather than a typeclass for the same reason; it holds in any `R` of\ncharacteristic `≠ 2` without zero divisors, so in `ℝ` for the archimedean\nspecialisation.\n\n### Corpus-grep before writing\n\n`reebM_i (reebM_i`, `reebM_i ∘ reebM_i`, `reeb_square`, `reebM_sq`: **0 hits**.\nNegation-as-an-involution on the cone: **0 hits** — the `bar-involution.lean`\nand `spin-involution.lean` matches are a different statement (`bar(−x) =\n−bar(x)`, that an involution *commutes* with negation, not that negation *is*\none). `BringCone.lean` held exactly four declarations before this: the abbrev,\nthe three operators, and the three twist identities.\n\n### 🛑 THIS IS A CANDIDATE, NOT A DERIVATION — the gap, named\n\nProved: the **algebra**. That each Reeb operator squares to negation, that\nnegation is involutive, and exactly when it is free.\n\n**Not** proved, and not proved anywhere in the corpus:\n\n1. that the **Bring cone is the physical state space** — the cone is a\n   quaternionic model of the contact link, and V10's `State` is the eight-element\n   gen-1 label set in its instantiation; no map between them exists;\n2. that the involution the **Reeb field induces on physical states** is this\n   negation. `archimedean-chirality` asserts the eigenspace reading in one\n   paragraph; nothing derives it.\n\nSo this narrows the open item from *\"identify an involution\"* to *\"show the\nasserted Reeb involution on states is the cone's negation, or exhibit the map\nthat transports one to the other\"* — a smaller and better-posed question, with\nthe first concrete object to aim at. The whole V10/V11 tower stays conditional\non step 2. Nothing is wired, no observable is predicted, and\n`conj:sm-hypercharge-invariant` stays open; per rule 13a this bean stays `todo`.\n\n---\n\n## 2026-10-12 — negation is trivial on states; the Reeb operator itself has V10's shape (owner request \"1 2\")\n\n**Correction of the previous append.** `reebM_x² = −id` cannot be V10's `ι` on **states**. A state is a ray, and `−p = (−1)•p` (`neg_eq_unit_smul`), so negation fixes every state. `neg_free_of_ne_zero` is about vectors.\n\n**What does work, on the quaternionic model** (Lean in `QOU/BringCone.lean`, generic `[CommRing R]`):\n- `Γ p := i·p·i` combines left multiplication by `i` with `M_i`.\n- `Γ² = id` (`chiralGamma_sq`), and `Γ = −1` on span(1, i), `+1` on span(j, k) (`chiralGamma_apply`).\n- `M_i` commutes with `Γ`, and **`M_j` anticommutes** (`chiralGamma_anticomm_reebM_j`), so it swaps the eigenspaces (`reebM_j_flips_eigen`).\n- `M_j` has no eigen-ray unless `c² + 1 = 0` (`reebM_j_ray_free`).\n\nSo on rays, `M_j` is a fixed-point-free involution that flips `chir := Γ`, which is V10's shape on states, with `ι` the Reeb operator itself, not its square.\n\nVerification: lean-direct (`-DautoImplicit=false -s 65536`) exit 0 on BringCone and on its dependent BringConeSplit, the latter compiled against the new BringCone olean. `#print axioms` on all 7 new declarations gives `[propext, Quot.sound]`.\n\n**Krasnov (`library/arxiv-2104.01786v1`), read for the octonion question.** One generation is `S₊ = 𝕆 ⊗ 𝕆̃`, with two commuting complex structures:\n- Lorentz handedness = `±i` split of `J̃` on the split octonions (§3.4).\n- **Weak L vs R** (`SU(2)_L` vs `SU(2)_R` doublets, which is what `u_L` vs `u_R` means here) = `±i` split of `J = E⁴` on the **ordinary** octonions `𝕆` (§6.1: (1,0) = L ⊕ Q is (2,1), (0,1) = L̄ ⊕ Q̄ is (1,2)), and the map between them is conjugation relative to `J`.\n- So in that model `u_L`/`u_R` lives on the octonions that also carry colour (`OctonionComplexStructure.lean`, `Le_sq_eq_neg_id`).\n- V10's eight labels {u,d}×{L,R}×{particle,anti} are **not** the octonion's 8 (= 1 lepton + 3 colours, complex).\n\n**Still open (rule 13a, stays `todo`):**\n1. Nothing attaches `L_i` to the Reeb field.\n2. `BringCone` is the Hopf model, not Bring's cone (`qou-rydq`).\n3. There is no map from the `Gen1Quark` labels into these rays.\n\nSession: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n## 2026-10-12 — gap 1 narrowed: L_i is forced into the commutant of the Reeb triad (issue #7774)\n\nLean in `QOU/BringCone.lean` (generic `CommRing`, lean-direct exit 0, axioms propext + Quot.sound):\n- `leftMul_comm_reebM_{i,j,k}`: left multiplications commute with every Reeb operator.\n- `commutes_reeb_triad_iff_leftMul`: an R-linear map commuting with M_i, M_j, M_k is left multiplication by f(1).\n\nSo the operators commuting with the Reeb triad are exactly the left multiplications. The second complex structure in Γ = J·J′, if it commutes with the Reeb field, must be some L_u; the remaining freedom is the unit u, not the kind of map. This is the quaternionic shadow of Krasnov's two commuting complex structures.\n\nStill open (rule 13a, stays `todo`):\n1. Which u. The commutant does not pick one.\n2. Bring's own cone versus the Hopf model (`qou-rydq`).\n3. A map from V10's eight `Gen1Quark` labels into the rays.\n\nSession: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n## 2026-10-13 — which unit `u`: the shape is forced, the point is not (STOP per owner ordering)\n\nOwner's ordering, relayed: fix `u` from structure only, before testing anything about chirality; if nothing forces `u`, stop and do not move on to Bring's own cone or the `Gen1Quark` → rays map. **Nothing forces `u`, so this tranche stops at (a).**\n\nLean added to `QOU/BringCone.lean` (generic `CommRing`, sorry-free, lean-direct `-DautoImplicit=false -s 65536` exit 0 on it and on its dependent `BringConeSplit`; axioms ⊆ propext / Classical.choice / Quot.sound on all 21):\n\n| what | declaration |\n|---|---|\n| `L_u` is a complex structure iff `u·u = −1` | `leftMul_complex_iff` |\n| for pure `u`: iff `normSq u = 1` | `sq_eq_neg_one_iff_normSq_of_pure` |\n| over a domain, `2 ≠ 0`, `−1` not a square (e.g. ℝ): every root of `−1` is pure | `re_eq_zero_of_sq_eq_neg_one` |\n| `Γ_u := L_u ∘ M_i` is a grading for every such `u` | `chiralGammaU_sq` |\n| for EVERY `u`: `M_i` commutes, `M_j`, `M_k` anticommute with `Γ_u` | `chiralGammaU_comm_reebM_i`, `_anticomm_reebM_j`, `_anticomm_reebM_k` |\n| `L_{1−vu}` (commutes with the triad) carries `Γ_u` to `Γ_v` | `intertwiner_mul`, `leftMul_intertwines_chiralGammaU` |\n| `L_{q̄} ∘ L_q = normSq q •`, `normSq(1−vu) = 2(1+u·v)` | `leftMul_star_leftMul`, `normSq_intertwiner` |\n| `Γ_{−u} = −Γ_u` (the global L↔R flip) | `chiralGammaU_neg` |\n| radial unit `p` is a `Γ_u = −1` eigenvector iff `u = p·i·p̄` (Hopf image; pure, norm `normSq p²`) | `chiralGammaU_eigen_iff`, `re_hopf`, `normSq_hopf` |\n\n**Forced:** `u` is a pure unit quaternion (a point of `S²`). Over a ring where `−1` is a square (ℂ) the scalar `√−1` also qualifies; excluded by hypothesis, not hidden.\n\n**Free, exactly:** one point `u ∈ S²` of pure units.\n- No condition relating `Γ_u` to the Reeb triad distinguishes points: all commutation relations hold for every `u`.\n- Any two points with `1 + u·v` invertible (times 2) are conjugate by `L_{1−vu}`, an automorphism commuting with the whole triad. Antipodal points are related by the sign `Γ_{−u} = −Γ_u`, which only relabels L↔R (V10's `reeb_odd_grading_unique_up_to_flip`).\n- The one thing that does pick `u` is a base point: requiring a chosen radial direction `p` to be a chirality eigenvector gives `u = p·i·p̄`, the Hopf projection of `p`. That is choosing a point of the Hopf base, not deriving one.\n\nSo on the model cone the choice of `u` is inessential up to triad-commuting automorphisms plus the orientation sign — but it is still a choice, and nothing in the corpus makes it. Corpus-grep for a selecting structure (Lean: `leftMul`, `second complex structure`, `pure unit quaternion`, Hopf map; `docs/`, `beans/defs/`, `library/INDEX.md`, `library/*/ocr` for 3-Sasakian / quaternionic structure): no hit that selects a unit. That is a statement about those surfaces, not a proof that no selecting structure could exist.\n\n**Not attempted, by the owner's ordering:** (b) moving the Reeb involution onto Bring's own cone (link `UT(Σ₄)`, `qou-rydq`), and (c) a `Gen1Quark` → rays map. Note for whoever picks up (b): on Bring's cone the analogue of \"a point of the Hopf base\" would be a point (or section) over `Σ₄`, and the Euler number −6 of the link fibration (vs −1 for Hopf) is the known obstruction to a global quaternionic triad there.\n\nStays `todo` (rule 13a).\n\nSession: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n---\n\n## 2026-11-15 — owner ruling (option 1): `u` is a gauge choice; then (b) and (c) — PR #7820\n\n**(a) Covariance.** `QOU/BringConeGauge.lean`, generic `[CommRing R]`:\n- `exists_triad_equiv_conj_chiralGammaU`: let `u`, `v` be pure units, and suppose either `IsUnit (2(1+u·v))` or (`v = −u` and some pure `w ⊥ u` has unit norm). Then a linear automorphism `e` exists that commutes with `M_i, M_j, M_k` and satisfies `e ∘ Γ_u = Γ_v ∘ e`. The intertwiners are `L_{1−vu}` and `L_w`.\n- `exists_triad_equiv_conj_chiralGammaU_ordered`: the same with **no extra hypothesis** over a linearly ordered field (ℝ). WLOG `u = i` holds there.\n- `TriadGauge.eigen_iff` transports eigenvectors and eigenvalues. Every Γ-statement in BringCone.lean therefore holds for all admissible `u`. `reebM_{j,k}_flips_eigenU` and `reebM_i_preserves_eigenU` give the `u`-generic flips.\n- **NOT covariant:** `isUnit_two_of_triadGauge_i_j` shows that a triad gauge `Γ_i → Γ_j` forces `IsUnit 2`. Over ℤ the choice of `u` is not a gauge choice. `chiralGamma_apply` (coordinates) holds only in the gauge `u = i`.\n\n**(b) Bring's own cone.** `QOU/BringConeSplitChirality.lean`, split model `M₂(R)`, the sl₂ triad of `UT(Σ₄)`:\n- `M_j² = M_k² = id`. `M_j` fixes `1+j` (`M_j_not_ray_free`), so the Hopf flip `ι = M_j` fails here (V10 necessity).\n- `M_i` (fibre rotation) is the only ray-free Reeb operator (`M_i_ray_free`). It anticommutes with `M_j`, and `M_j` is itself a grading. That gives V10's shape from the triad alone.\n- `commutes_span_scalar`: if `L_u` commutes with a set whose span contains `i, j`, then `u` is scalar. So `L_u` does not descend to `SL₂/Γ₄`.\n- GAP 1: the spanning of `Γ₄` (Borel density) is a hypothesis; it is not in the corpus or the library.\n- GAP 2: on points of the link only `M_i` acts (norm +1); `M_j` and `M_k` are module operators. Which object the states are (rays, points of `UT(Σ₄)`, sections) is not fixed. Bean `qou-pu2x`.\n\n**(c) Gen1Quark → rays.** `QOU/StandardModel/Gen1QuarkRays.lean`:\n- `no_vector_equivariant_map`: the flip matches `M_j` only projectively.\n- `gen1Ray seed`: L goes to `Γ_u=−1` and R to `+1` (`gen1Ray_gamma`); the flip becomes `±M_j` (`gen1Ray_flip`); only the 4 left-handed values are free (`gen1Ray_unique`).\n- particle↔anti cannot be `M_j` or `M_k` (`reebM_{j,k}_not_chirality_preserving`).\n- **Flavour (and particle placement) are the free `seed`.** The constant seed collapses `uL`/`dL` (`constSeed_collapses_flavour`).\n\nLean-direct `-DautoImplicit=false -s 65536` exit 0 with 0 warnings on all three files and on `BringConeSplit`. `#print axioms` on all 38 new declarations ⊆ {propext, Classical.choice, Quot.sound}.\n\nStays `todo` (rule 13a). The physical identification of the Reeb involution on states is still open.\n\nSession: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n## 2026-11-15 — does Bring's S₅ single out `u`? No (owner ruling, option 2; PR #7818)\n\nPreregistered before measuring: `docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md` (commit `5b76d41e08`; results in §5, rules unchanged).\n\n- **Action leg — outcome (iii).** The corpus has no action of Bring's `S₅` or `A₅` on the model cone or its admissible units. Its `A₅`'s act on Klein's `ℙ(V)` and on `Σ₄`; the `S²` of `u` is the Hopf base of the model (`qou-rydq`). `S₅` has no faithful real 3-dim rep, so only `A₅` could act, and its two icosahedral embeddings (Galois `√5 ↦ −√5`, measured to have different characters) are swapped by `S₅`'s odd coset.\n- **Assuming the action through `2I` by left multiplication** (the only triad-respecting linear shape): it acts on `u` by conjugation (`leftMul_conj_chiralGammaU`). No `u` is fixed (R0 empty; Lean via `i, j ∈ 2I`, and exact compute). The maximal-stabiliser rule picks one orbit: the **12 vertex directions** (6 axes, stabiliser `C₅`); the other exceptional orbits are 20 (`C₃`) and 30 (`C₂`).\n- **And it cannot fix a handedness.** Each exceptional orbit contains `−u` for every `u` (moved there by 5 / 3 / 2 perpendicular half-turns), and `leftMul_flips_chiralGammaU` shows such a half-turn carries `Γ_u` to `−Γ_u`. So the `A₅` symmetry identifies L with R. The orbit also moves with the placement of `2I` inside the unit quaternions, which the triad does not fix.\n\nLean: `QOU/BringConeIcosahedral.lean`, 7 decls, sorry-free, lean-direct (`-DautoImplicit=false -s 65536`) exit 0, axioms ⊆ propext / Classical.choice / Quot.sound. Probe: `computations/probes/bring_cone_icosahedral_unit_orbits_probe.py` (exact ℚ(√5), 12/12). Gap opened as `qou-b5ic`. Stays `todo` (rule 13a).\n\nSession: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n## Progress (2026-11-16, PR #8200)\n- [x] Formalized `Gen1ChiralState`, `flipStateChirality`, `stateChiralitySign`, `dropChiralityBit`, and `gen1_chirality_involution_and_projection_collapse` in `folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean` + 50-dps mpmath witness (`qou_wqto_gen1_chirality_involution_and_projection_collapse`) in PR #8200 (`ec7070e7f1b47f4548cd7f98fc2a7948b28854b0`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8200, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — lean-build-red drain (issue #8817, session https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu)\n\n`QOU.BringConeGauge` and `QOU.BringConeIcosahedral` (both from this bean, 2026-11-15) each defined `QOU.Tetraplectic.unitJ`, so the library root `QOU.lean` failed with \"environment already contains 'QOU.Tetraplectic.unitJ'\". Minimal fix on branch `claude/lean-build-red-2026-11-21` (`d07507f2df`): `BringConeGauge` imports `BringConeIcosahedral` and drops its identical def. No statement changed; axioms clean.\n\n\n\n2026-11-27 (PR #9674): StrandSlotSeparatesGen1.lean, sorry-free. The strand slot (colour strand in 5̄; colour∧3, colour∧4, colour∧colour pair in Λ²5) plus a dual flag separates the 8 gen-1 quark states and reproduces their charges at α=1/6; the dual flag is the helicity (chirality xor particle). This supplies V9's open label, conditional on the Georgi-Glashow slot assignment (a definition, not derived). Why the slot assignment holds stays open.\n\n2026-12-04 (PR 11197 audit Addendum 3): with Bring's S5 on the hyperplane S^3 and the photon's Hopf dictionary (ChiralityPolarizationHopf), the global L/R bit equals the choice of basepoint S5-orbit: 4-simplex vertices (1,1,1,1,-4) vs antivertices. Derived; does not fix the bit.\n\n## 2026-12-07 — claimed (thread \"Derive the Standard Model scope\", owner: \"Work all including the three generations\")\n\n## 2026-12-07 — triage (thread \"Derive the Standard Model scope\")\nOn main: SlotFromEvenShape.slot_forced (the charges force the slot); MatterHalfFromParity (complement = antiparticle map; which half is matter is the sign convention N41; pair moves split ΛF into the two halves); ChiralityNeedsGmOrientation (any derivation needs an orientation of G_m). V9's open label is supplied. Residual: the Fock-space input (bean qou-qvpl) and the word → slot bridge (qou-h0zz). Close candidate; owner card.\n\n## 2026-12-07 — closed (owner, 13:59Z, thread \"Derive the Standard Model scope\": \"Can't you do all of those?\" in answer to the card offering to close this bean)\nV9's label is supplied on main (SlotFromEvenShape, MatterHalfFromParity, ChiralityNeedsGmOrientation). Residuals tracked in qou-qvpl (Fock-space input) and qou-h0zz (word → slot bridge)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wqto/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-wqto</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>V9: chirality grading u_L vs u_R -- no braid word distinguishes them</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-10T18:57:48Z">2026-08-10 18:57 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T14:00:26Z">2026-12-07 14:00 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wqto--v9-chirality-grading-u-l-vs-u-r-no-braid-word-dist.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wqto--v9-chirality-grading-u-l-vs-u-r-no-braid-word-dist.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-wqto</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-10T18:57:48Z">2026-08-10 18:57 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T14:00:26Z">2026-12-07 14:00 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Y = B - L is a statement about the LEFT-HANDED sector
+(HyperchargeBatteryReduction.lean: LH is the only half with content; the RH half
+is entailed by Q). But the corpus has no braid word distinguishing u_L from u_R
+-- chirality is simply unrepresented. So 'the four LH rows come out right' is
+currently a statement about four fermions, not about their left-handed
+projections. Without a chirality grading the LH/RH split cannot be expressed at
+all, and Y = B - L cannot be stated in the form the battery requires.
+Note AGENTS.md 7b suggests Type B folding / symmetric crystals as the
+chirality mechanism -- fixed points of the folded crystal = stable matter. That
+is the natural place to look for a chirality grading.</p>
+<p>STATUS 2026-08-15 (reorientation pass): PARTIAL, still open. <a href="https://github.com/litlfred/qou/pull/4961">PR #4961</a> landed
+ChiralityIndependentOfCrossing.lean (sorry-free, no class/axiom/instance, so the
+new proof-no-axiom-class-laundering ban is satisfied by construction):</p>
+<p>chirality_not_a_function_of_crossing      chirality CANNOT factor through the
+crossing sign -- u_L and u_R are both
+up quarks and share sigma_i
+braid_element_cannot_separate_gen1        one bit cannot separate 8 states
+gen1_determined_by_flavour_chirality_particle  three bits suffice
+flavour_and_particle_alone_insufficient   ...and are MINIMAL (drop chirality ->
+flavour_and_chirality_alone_insufficient      u_L collapses onto u_R)
+no_chirality_on_reeb_fixed_state          a Reeb-ODD bit admits no fixed state
+= archimedean-chirality's 'bosons are
+chirality-blind', as a theorem</p>
+<p>That is SCOPE-(a): it establishes which datum canNOT be chirality and how many
+independent bits the sector needs. It does NOT construct the chirality datum and
+wires nothing. WHAT REMAINS is exactly the original ask -- build the grading. The
+Reeb-involution reading (archimedean-chirality) is where it lives, NOT the
+crossing sign, which V8 already spent on flavour. AGENTS.md 7b Type-B folding
+remains the suggested route.</p>
+<h2>V10 LANDED (2026-08-16, <a href="https://github.com/litlfred/qou/pull/5165">PR #5165</a>): the grading is CONSTRUCTED</h2>
+<p>V9 was scope-(a) -- which datum canNOT be chirality, and how many bits the sector
+needs. V10 answers the question V9 left open, and answers it exactly.</p>
+<p>QOU/StandardModel/ChiralityGradingConstruction.lean (lean-direct exit 0, no
+warnings; #print axioms clean on all ten decls).</p>
+<h3>V9's one positive result was weaker than it looked</h3>
+<p><code>reeb_moved_state_admits_chirality</code> builds <code>fun x => decide (x = s)</code>. That
+satisfies the odd condition at the single pair (s, iota s) and says nothing
+anywhere else. A grading has to be odd EVERYWHERE. Asking for that turns the
+open item into a question with an exact answer:</p>
+<p>a globally iota-odd grading exists  &#x3C;->  iota is FREE (no fixed point)</p>
+<p>Necessity is V9's boson clause read globally (<code>free_of_reeb_odd_grading</code>).
+Sufficiency is the construction.</p>
+<h3>The construction</h3>
+<p>An iota-odd grading IS a choice of one element per orbit. <code>OrbitSection</code>
+packages that (rep lands in the orbit; rep is constant on the orbit), and</p>
+<pre><code>chirOf T s := decide (s = T.rep s)
+</code></pre>
+<p>is odd whenever iota is free. Freeness is exactly what keeps the two cases
+exclusive. The section is a HYPOTHESIS -- that is where choice would enter for
+an infinite state space -- so the construction itself is choice-free, and the
+axiom audit confirms it: five decls depend on nothing, five on <code>propext</code> ONLY.
+No Classical.choice, no Quot.sound.</p>
+<h3>The payoff: instantiated, it IS the corpus's bit</h3>
+<p><code>gen1_chirality_is_the_constructed_grading</code>: with <code>flipChirality</code> (u_L &#x3C;-> u_R
+etc.) and the transversal <code>repL</code> picking the left-handed member,
+<code>chirOf gen1Section = chirality</code> -- V9's hand-written function -- pointwise on
+all eight states, definitionally (cases x &#x3C;;> rfl).</p>
+<p>So this is not a parallel invention that resembles the labelling; it reproduces
+it. Plus <code>reeb_odd_grading_unique_up_to_flip</code>: no section could return anything
+else up to the global flip.</p>
+<p>Also <code>flavour_and_particle_even_under_flip</code> -- the other two bits are Reeb-EVEN,
+so the grading separates exactly its own datum and disturbs neither of the other
+two V9 showed independent. That is what makes the three bits compatible rather
+than merely distinct.</p>
+<h3>STILL OPEN (this is scope-(a)-plus, NOT scope-(b))</h3>
+<p>The Reeb involution on the PHYSICAL state space is not identified. That is CR
+geometry, and archimedean-chirality.md asserts rather than derives it. Every
+theorem here is conditional on iota being whatever involution the Reeb field
+induces; they say what follows ONCE it is one. Nothing is wired to compute and
+no observable is predicted. The SM labels still enter as the target to be
+reproduced, never as derived output.</p>
+<p>Type-B folding (AGENTS.md 7b) remains untried -- it would be the route to
+DERIVING the involution rather than taking it as given.</p>
+<p>So: 'the mechanism has the right shape' -> 'here is the grading, here is exactly
+when it exists, and it is the corpus's one'. Open on the geometric
+identification.</p>
+<h2>V11 (2026-08-16): Type-B folding is NOT untried — and its own reading blocks it</h2>
+<p>This bean said twice that "Type-B folding (AGENTS.md §7b) remains untried". The
+corpus-grep checklist says to check before declaring an item open, and doing so
+here changes the answer. Type-B folding is already in the corpus:</p>
+<pre><code>folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.md
+(+ .ts, .lean, .qa.json)
+</code></pre>
+<p><code>conj:type-b-folding-closure</code> states the folding with the involution
+<code>ι : α_i ↔ α_{n-i}</code> on the sl_n Cartan datum, and adds the clause that decides
+the matter:</p>
+<blockquote>
+<p>Stable matter = fixed points of the folded crystal; antimatter = the
+ι-orbit complement.</p>
+</blockquote>
+<p>That collides with V10's existence criterion, and the collision is a theorem,
+not a preference. V10's <code>free_of_reeb_odd_grading</code> says a GLOBALLY ι-odd grading
+forces ι to have NO fixed point. The folding conjecture puts stable matter
+exactly AT the fixed points. One involution cannot do both.</p>
+<h3>Formalized: QOU/StandardModel/TypeBFoldingChiralityObstruction.lean</h3>
+<p>lean-direct exit 0, no warnings. <code>#print axioms</code> on all four: "does not depend
+on any axioms" (not even propext). No sorry, no axiom, no native_decide.</p>
+<p>stable_matter_and_global_chirality_incompatible
+the bare dilemma: no ι both fixes a state and carries a global odd grading
+no_state_chirality_of_folding_fixed_point
+the obstruction TRANSFERS along any intertwiner π (π ∘ foldι = stateι ∘ π).
+One fixed point upstairs kills the grading downstairs. π need be neither
+injective nor surjective — one point carries it.
+global_chirality_forces_no_fixed_matter
+contrapositive, the usable form
+folding_inducing_gen1_chirality_is_free
+instantiated: flipChirality is PROVED free (V10, by decide on 8 states),
+so any folding inducing it is itself fixed-point free — no stable matter
+in the conjecture's sense</p>
+<p>The last one is the sharp form: the separation is not hypothetical. The corpus
+already carries a chirality involution whose fixed-point structure is proved,
+and it is the OPPOSITE of the folding conjecture's.</p>
+<h3>Scope — (a), deliberately, per the refuted/ruled-out discipline</h3>
+<p>EXCLUDED: the Type-B folding involution, read as the conjecture reads it
+(fixed points = stable matter), cannot itself be the chirality involution.
+Backed by a proved fixed-point/parity invariant, so structural FOR THAT
+IDENTIFICATION.</p>
+<p>NOT EXCLUDED — do not read this as killing the route: folding keeps every other
+role the conjecture gives it (bar-invariance of GS normal forms, the C/P/T
+decomposition, the crystal structure). Folding may still CONTAIN the chirality
+datum — via an orbit map, a sub-crystal, or a SECOND involution on the folded
+object — just not by its own fixed-point involution serving directly as ι.</p>
+<h3>What this does to the search</h3>
+<p>The bean pointed at Type-B folding as "the natural place to look". That pointer
+is now narrowed, not removed: whatever supplies ι must be fixed-point free on
+the physical states, so it is NOT the folding's matter/antimatter involution.
+Anyone resuming should look for a free involution on the folded object (or an
+orbit-level map), and should NOT try to read chirality off the matter-fixing ι.</p>
+<p>Still open, unchanged: the geometric identification of the Reeb involution on
+the physical state space (CR geometry; archimedean-chirality asserts rather than
+derives it). Nothing here is wired to compute and no observable is predicted.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<hr>
+<h2>🛑 THIS BEAN'S TITLE IS STALE AGAINST ITS OWN BODY — and I repeated it four times before reading it (2026-10-11)</h2>
+<p>The title says <em>"no braid word distinguishes them"</em>. That is <strong>V9's framing from
+2026-08-10</strong>. The body already records V10 (2026-08-16) <strong>constructing</strong> the
+grading and V11 <strong>excluding</strong> Type-B folding from that role. I propagated the
+title into four artifacts without opening the body:</p>
+<ul>
+<li>the <a href="../qou-h0zz/"><code>qou-h0zz</code></a> append of 2026-10-10 ("chirality is untouched");</li>
+<li>issue <strong><a href="https://github.com/litlfred/qou/issues/7711">#7711</a></strong>, §"What stays open";</li>
+<li>PR <strong><a href="https://github.com/litlfred/qou/issues/7712">#7712</a></strong> body, §"What this does NOT change";</li>
+<li>three chat reports naming <code>wqto</code> as the next item in those terms.</li>
+</ul>
+<p><strong>This is the second instance in two days of one pattern</strong>, and that makes it a
+pattern rather than a slip. The first was <a href="../htw2/"><code>htw2</code></a>, whose correction is appended
+to <a href="../qou-h0zz/"><code>qou-h0zz</code></a> and whose lesson I wrote into the epic <a href="../qou-8lxd/"><code>qou-8lxd</code></a> — <em>"read the
+beans a bean cites AND the beans that cite it"</em> — and then did not apply here.</p>
+<p><strong>The sharper diagnosis, which the <a href="../htw2/"><code>htw2</code></a> note did not reach.</strong> Both failures
+came from reading a bean's <strong>title out of a listing</strong>, where the body is not
+visible. <code>beans list</code> and the session-start sweep print title + status and
+nothing else, so a front's "open items" read as their titles by default. The
+<a href="../htw2/"><code>htw2</code></a> note blamed its <code>scrapped</code> status; that was only half of it — <code>wqto</code> is
+<code>todo</code> and failed identically. <strong>The common cause is the listing, not the
+status.</strong> Treat any claim about a bean sourced from a listing as unverified
+until its body is read.</p>
+<h3>Verification of what the body claims (measured, not carried)</h3>
+<p>All three carriers, <code>lean -DautoImplicit=false -s 65536</code>, exit status captured
+directly:</p>
+<pre><code>ChiralityIndependentOfCrossing.lean    rc=0  0 diagnostics  228 lines  11 decls
+ChiralityGradingConstruction.lean      rc=0  0 diagnostics  295 lines  16 decls
+TypeBFoldingChiralityObstruction.lean  rc=0  0 diagnostics  135 lines   5 decls
+</code></pre>
+<p>0 <code>axiom</code>, 0 <code>native_decide</code> in all three. Six key declarations resolve by
+name: <code>chirOf</code>, <code>free_of_reeb_odd_grading</code>,
+<code>gen1_chirality_is_the_constructed_grading</code>,
+<code>reeb_odd_grading_unique_up_to_flip</code>,
+<code>stable_matter_and_global_chirality_incompatible</code>,
+<code>folding_inducing_gen1_chirality_is_free</code>.</p>
+<p><strong>One apparent discrepancy, resolved.</strong> <code>grep -c '\bsorry\b'</code> on
+<code>ChiralityIndependentOfCrossing.lean</code> returns <strong>1</strong>, against this bean's claim
+that it is sorry-free. The match is the module docstring heading
+<code>## What is proved (all sorry-free)</code> — the word inside prose asserting the
+opposite. The bean is right and the grep is not.</p>
+<p>That is the <strong>third</strong> instance of this false positive in one session and the
+<strong>second in a corpus file</strong> (the other being a docstring I had just written
+myself). So: <strong><code>grep -c '\bsorry\b'</code> is not a usable gate in this tree.</strong> The
+honest signals are <code>rc=0</code> with no <code>declaration uses 'sorry'</code> warning — Lean
+emits one for every real <code>sorry</code> — or a grep that excludes comment and
+docstring regions.</p>
+<h3>The open item, scoped correctly</h3>
+<p>Not the title's question. What remains is <strong>the geometric identification of the
+Reeb involution on the physical state space</strong> — CR geometry. Its only corpus
+statement is
+<a href="../folio/quantum-observable-universe/brings-surface/archimedean-chirality.md"><code>brings-surface/archimedean-chirality.md</code></a>,
+which is a <strong>single paragraph, one line of file</strong>: the Reeb field <code>ξ</code> carries a
+natural orientation, <code>Θ(ξ) = 1</code> picks a direction, and <em>"chirality is encoded in
+the ±-eigenspaces of the Reeb involution <code>ξ ↦ −ξ</code>"</em>. It <strong>asserts</strong> the
+involution; nothing derives it, and the whole V10/V11 tower is conditional on
+<code>ι</code> being whatever that involution induces.</p>
+<p>V11's constraint narrows the search and should be carried by anyone resuming:
+<code>ι</code> must be <strong>fixed-point free on the physical states</strong>, so it is <strong>not</strong> the
+Type-B folding's matter/antimatter involution (which fixes stable matter by
+construction). Look for a free involution on the folded object, or an
+orbit-level map.</p>
+<h3>A point I checked and am NOT claiming as new</h3>
+<p>The obvious next thought is that the grading's domain must <strong>exclude bosons</strong> —
+<code>archimedean-chirality</code> says bosons are purely horizontal hence chirality-blind,
+i.e. Reeb-fixed, and V10 needs <code>ι</code> free, so the domain on which <code>ι</code> must be free
+is the fermionic sector. <strong>The corpus already has this.</strong>
+<code>ChiralityIndependentOfCrossing.no_chirality_on_reeb_fixed_state:209</code> states
+exactly it — an odd chirality admits no fixed state — and its own docstring
+names the boson clause as the physical reading. V10's
+<code>free_of_reeb_odd_grading</code> is the global form. Recorded as checked-and-not-new
+rather than offered as a finding.</p>
+<h3>Nothing closed, nothing wired</h3>
+<p>No conjecture closes, no observable is predicted, no witness or dashboard row
+moves. The SM labels still enter as the target to be reproduced. Per rule 13a
+this bean stays <code>todo</code>.</p>
+<hr>
+<h2>Measured: the involution is PARAMETERISED, never instantiated — and the corpus already holds a candidate (2026-10-11)</h2>
+<p>The scoping question from the previous append was whether the open item is
+<em>instantiate an existing object</em> or <em>build one from CR geometry</em>. Measured: it is
+<strong>instantiate</strong>, and the candidate was already on disk, unremarked.</p>
+<h3>The gap is an instantiation gap</h3>
+<p>V10's <code>ChiralityGradingConstruction.lean</code> quantifies over <code>reeb : State → State</code>
+and <code>free_of_reeb_odd_grading</code> is a statement <em>about</em> such a map. <strong>Nothing in
+the corpus instantiates it.</strong> Searched every <code>def</code>/<code>abbrev</code> whose name contains
+<code>reeb</code> (case-insensitive) across <code>folio/**/*.lean</code> excluding <code>.lake</code>: twelve
+hits, none of them an involution on a state space. They are a period
+(<code>reebPeriod</code>), vector fields (<code>qReebVectorField</code> ×2), a flow sector, a spectrum
+example, a bundle-complement predicate, a horizontality predicate
+(<code>ReebDecomposition.isPurelyHorizontal</code>), a divisor predicate, a weight-
+decomposition constructor — and the three <strong>Reeb operators</strong> on the Bring cone.</p>
+<h3>The candidate: the SQUARE of a Reeb operator IS negation</h3>
+<p><code>QOU/BringCone.lean</code> defines <code>BringCone R := Quaternion R</code> and
+<code>reebM_i p := p * ⟨0,1,0,0⟩</code>, right-multiplication by a quaternionic unit. Those
+operators have <strong>order four</strong>, and their square is negation:</p>
+<pre><code>reebM_i (reebM_i p) = p · i · i = p · (−1) = −p
+</code></pre>
+<p>which is <em>literally</em> the <code>ξ ↦ −ξ</code> that
+<a href="../folio/quantum-observable-universe/brings-surface/archimedean-chirality.md"><code>brings-surface/archimedean-chirality.md</code></a>
+names — and that block is one paragraph, one line of file, asserting it.</p>
+<p>Hand-verified independently in exact rationals before writing any Lean, on
+<code>p = (2,3,5,7)</code>: all three squares return <code>(−2,−3,−5,−7) = −p</code>, and
+<code>reebM_i⁴ p = p</code>. So <code>reebM_i</code> itself is <strong>not</strong> the involution; its square is.</p>
+<p><strong>And negation satisfies V10's criterion where it matters.</strong> <code>−p = p</code> iff
+<code>p + p = 0</code>, so on a cone where <code>2</code> is cancellable the only fixed point is the
+origin — negation is <strong>fixed-point free on the punctured cone</strong>, which is
+exactly the hypothesis <code>free_of_reeb_odd_grading</code> needs. V11's constraint (the
+involution must be free, so it is <em>not</em> the Type-B folding's matter-fixing one)
+is met by construction rather than by assumption.</p>
+<h3>Lean added to <code>QOU/BringCone.lean</code> (additive)</h3>
+<table>
+<thead>
+<tr>
+<th>decl</th>
+<th>statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reebM_i_sq</code> / <code>reebM_j_sq</code> / <code>reebM_k_sq</code></td>
+<td><code>reebM_x (reebM_x p) = -p</code></td>
+</tr>
+<tr>
+<td><code>reebM_i_quartic</code></td>
+<td><code>reebM_i⁴ = id</code> — order four, so <code>M_i</code> is not itself the involution</td>
+</tr>
+<tr>
+<td><code>neg_involutive_cone</code></td>
+<td><code>-(-p) = p</code></td>
+</tr>
+<tr>
+<td><code>neg_fixed_iff_add_self_eq_zero</code></td>
+<td><code>-p = p ↔ p + p = 0</code></td>
+</tr>
+<tr>
+<td><code>neg_free_of_ne_zero</code></td>
+<td><code>2</code> cancellable on the cone + <code>p ≠ 0</code> ⟹ <code>-p ≠ p</code></td>
+</tr>
+</tbody>
+</table>
+<p>Over generic <code>{R : Type*} [CommRing R]</code> per §7c — pure ring identities, no
+ordering, no <code>Real</code>, no new import. The cancellation hypothesis is explicit
+rather than a typeclass for the same reason; it holds in any <code>R</code> of
+characteristic <code>≠ 2</code> without zero divisors, so in <code>ℝ</code> for the archimedean
+specialisation.</p>
+<h3>Corpus-grep before writing</h3>
+<p><code>reebM_i (reebM_i</code>, <code>reebM_i ∘ reebM_i</code>, <code>reeb_square</code>, <code>reebM_sq</code>: <strong>0 hits</strong>.
+Negation-as-an-involution on the cone: <strong>0 hits</strong> — the <code>bar-involution.lean</code>
+and <code>spin-involution.lean</code> matches are a different statement (<code>bar(−x) = −bar(x)</code>, that an involution <em>commutes</em> with negation, not that negation <em>is</em>
+one). <code>BringCone.lean</code> held exactly four declarations before this: the abbrev,
+the three operators, and the three twist identities.</p>
+<h3>🛑 THIS IS A CANDIDATE, NOT A DERIVATION — the gap, named</h3>
+<p>Proved: the <strong>algebra</strong>. That each Reeb operator squares to negation, that
+negation is involutive, and exactly when it is free.</p>
+<p><strong>Not</strong> proved, and not proved anywhere in the corpus:</p>
+<ol>
+<li>that the <strong>Bring cone is the physical state space</strong> — the cone is a
+quaternionic model of the contact link, and V10's <code>State</code> is the eight-element
+gen-1 label set in its instantiation; no map between them exists;</li>
+<li>that the involution the <strong>Reeb field induces on physical states</strong> is this
+negation. <code>archimedean-chirality</code> asserts the eigenspace reading in one
+paragraph; nothing derives it.</li>
+</ol>
+<p>So this narrows the open item from <em>"identify an involution"</em> to <em>"show the
+asserted Reeb involution on states is the cone's negation, or exhibit the map
+that transports one to the other"</em> — a smaller and better-posed question, with
+the first concrete object to aim at. The whole V10/V11 tower stays conditional
+on step 2. Nothing is wired, no observable is predicted, and
+<code>conj:sm-hypercharge-invariant</code> stays open; per rule 13a this bean stays <code>todo</code>.</p>
+<hr>
+<h2>2026-10-12 — negation is trivial on states; the Reeb operator itself has V10's shape (owner request "1 2")</h2>
+<p><strong>Correction of the previous append.</strong> <code>reebM_x² = −id</code> cannot be V10's <code>ι</code> on <strong>states</strong>. A state is a ray, and <code>−p = (−1)•p</code> (<code>neg_eq_unit_smul</code>), so negation fixes every state. <code>neg_free_of_ne_zero</code> is about vectors.</p>
+<p><strong>What does work, on the quaternionic model</strong> (Lean in <code>QOU/BringCone.lean</code>, generic <code>[CommRing R]</code>):</p>
+<ul>
+<li><code>Γ p := i·p·i</code> combines left multiplication by <code>i</code> with <code>M_i</code>.</li>
+<li><code>Γ² = id</code> (<code>chiralGamma_sq</code>), and <code>Γ = −1</code> on span(1, i), <code>+1</code> on span(j, k) (<code>chiralGamma_apply</code>).</li>
+<li><code>M_i</code> commutes with <code>Γ</code>, and <strong><code>M_j</code> anticommutes</strong> (<code>chiralGamma_anticomm_reebM_j</code>), so it swaps the eigenspaces (<code>reebM_j_flips_eigen</code>).</li>
+<li><code>M_j</code> has no eigen-ray unless <code>c² + 1 = 0</code> (<code>reebM_j_ray_free</code>).</li>
+</ul>
+<p>So on rays, <code>M_j</code> is a fixed-point-free involution that flips <code>chir := Γ</code>, which is V10's shape on states, with <code>ι</code> the Reeb operator itself, not its square.</p>
+<p>Verification: lean-direct (<code>-DautoImplicit=false -s 65536</code>) exit 0 on BringCone and on its dependent BringConeSplit, the latter compiled against the new BringCone olean. <code>#print axioms</code> on all 7 new declarations gives <code>[propext, Quot.sound]</code>.</p>
+<p><strong>Krasnov (<a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2104.01786v1"><code>library/arxiv-2104.01786v1</code></a>), read for the octonion question.</strong> One generation is <code>S₊ = 𝕆 ⊗ 𝕆̃</code>, with two commuting complex structures:</p>
+<ul>
+<li>Lorentz handedness = <code>±i</code> split of <code>J̃</code> on the split octonions (§3.4).</li>
+<li><strong>Weak L vs R</strong> (<code>SU(2)_L</code> vs <code>SU(2)_R</code> doublets, which is what <code>u_L</code> vs <code>u_R</code> means here) = <code>±i</code> split of <code>J = E⁴</code> on the <strong>ordinary</strong> octonions <code>𝕆</code> (§6.1: (1,0) = L ⊕ Q is (2,1), (0,1) = L̄ ⊕ Q̄ is (1,2)), and the map between them is conjugation relative to <code>J</code>.</li>
+<li>So in that model <code>u_L</code>/<code>u_R</code> lives on the octonions that also carry colour (<code>OctonionComplexStructure.lean</code>, <code>Le_sq_eq_neg_id</code>).</li>
+<li>V10's eight labels {u,d}×{L,R}×{particle,anti} are <strong>not</strong> the octonion's 8 (= 1 lepton + 3 colours, complex).</li>
+</ul>
+<p><strong>Still open (rule 13a, stays <code>todo</code>):</strong></p>
+<ol>
+<li>Nothing attaches <code>L_i</code> to the Reeb field.</li>
+<li><code>BringCone</code> is the Hopf model, not Bring's cone (<a href="../qou-rydq/"><code>qou-rydq</code></a>).</li>
+<li>There is no map from the <code>Gen1Quark</code> labels into these rays.</li>
+</ol>
+<p>Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<h2>2026-10-12 — gap 1 narrowed: L_i is forced into the commutant of the Reeb triad (<a href="https://github.com/litlfred/qou/issues/7774">issue #7774</a>)</h2>
+<p>Lean in <code>QOU/BringCone.lean</code> (generic <code>CommRing</code>, lean-direct exit 0, axioms propext + Quot.sound):</p>
+<ul>
+<li><code>leftMul_comm_reebM_{i,j,k}</code>: left multiplications commute with every Reeb operator.</li>
+<li><code>commutes_reeb_triad_iff_leftMul</code>: an R-linear map commuting with M_i, M_j, M_k is left multiplication by f(1).</li>
+</ul>
+<p>So the operators commuting with the Reeb triad are exactly the left multiplications. The second complex structure in Γ = J·J′, if it commutes with the Reeb field, must be some L_u; the remaining freedom is the unit u, not the kind of map. This is the quaternionic shadow of Krasnov's two commuting complex structures.</p>
+<p>Still open (rule 13a, stays <code>todo</code>):</p>
+<ol>
+<li>Which u. The commutant does not pick one.</li>
+<li>Bring's own cone versus the Hopf model (<a href="../qou-rydq/"><code>qou-rydq</code></a>).</li>
+<li>A map from V10's eight <code>Gen1Quark</code> labels into the rays.</li>
+</ol>
+<p>Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<h2>2026-10-13 — which unit <code>u</code>: the shape is forced, the point is not (STOP per owner ordering)</h2>
+<p>Owner's ordering, relayed: fix <code>u</code> from structure only, before testing anything about chirality; if nothing forces <code>u</code>, stop and do not move on to Bring's own cone or the <code>Gen1Quark</code> → rays map. <strong>Nothing forces <code>u</code>, so this tranche stops at (a).</strong></p>
+<p>Lean added to <code>QOU/BringCone.lean</code> (generic <code>CommRing</code>, sorry-free, lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0 on it and on its dependent <code>BringConeSplit</code>; axioms ⊆ propext / Classical.choice / Quot.sound on all 21):</p>
+<table>
+<thead>
+<tr>
+<th>what</th>
+<th>declaration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L_u</code> is a complex structure iff <code>u·u = −1</code></td>
+<td><code>leftMul_complex_iff</code></td>
+</tr>
+<tr>
+<td>for pure <code>u</code>: iff <code>normSq u = 1</code></td>
+<td><code>sq_eq_neg_one_iff_normSq_of_pure</code></td>
+</tr>
+<tr>
+<td>over a domain, <code>2 ≠ 0</code>, <code>−1</code> not a square (e.g. ℝ): every root of <code>−1</code> is pure</td>
+<td><code>re_eq_zero_of_sq_eq_neg_one</code></td>
+</tr>
+<tr>
+<td><code>Γ_u := L_u ∘ M_i</code> is a grading for every such <code>u</code></td>
+<td><code>chiralGammaU_sq</code></td>
+</tr>
+<tr>
+<td>for EVERY <code>u</code>: <code>M_i</code> commutes, <code>M_j</code>, <code>M_k</code> anticommute with <code>Γ_u</code></td>
+<td><code>chiralGammaU_comm_reebM_i</code>, <code>_anticomm_reebM_j</code>, <code>_anticomm_reebM_k</code></td>
+</tr>
+<tr>
+<td><code>L_{1−vu}</code> (commutes with the triad) carries <code>Γ_u</code> to <code>Γ_v</code></td>
+<td><code>intertwiner_mul</code>, <code>leftMul_intertwines_chiralGammaU</code></td>
+</tr>
+<tr>
+<td><code>L_{q̄} ∘ L_q = normSq q •</code>, <code>normSq(1−vu) = 2(1+u·v)</code></td>
+<td><code>leftMul_star_leftMul</code>, <code>normSq_intertwiner</code></td>
+</tr>
+<tr>
+<td><code>Γ_{−u} = −Γ_u</code> (the global L↔R flip)</td>
+<td><code>chiralGammaU_neg</code></td>
+</tr>
+<tr>
+<td>radial unit <code>p</code> is a <code>Γ_u = −1</code> eigenvector iff <code>u = p·i·p̄</code> (Hopf image; pure, norm <code>normSq p²</code>)</td>
+<td><code>chiralGammaU_eigen_iff</code>, <code>re_hopf</code>, <code>normSq_hopf</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Forced:</strong> <code>u</code> is a pure unit quaternion (a point of <code>S²</code>). Over a ring where <code>−1</code> is a square (ℂ) the scalar <code>√−1</code> also qualifies; excluded by hypothesis, not hidden.</p>
+<p><strong>Free, exactly:</strong> one point <code>u ∈ S²</code> of pure units.</p>
+<ul>
+<li>No condition relating <code>Γ_u</code> to the Reeb triad distinguishes points: all commutation relations hold for every <code>u</code>.</li>
+<li>Any two points with <code>1 + u·v</code> invertible (times 2) are conjugate by <code>L_{1−vu}</code>, an automorphism commuting with the whole triad. Antipodal points are related by the sign <code>Γ_{−u} = −Γ_u</code>, which only relabels L↔R (V10's <code>reeb_odd_grading_unique_up_to_flip</code>).</li>
+<li>The one thing that does pick <code>u</code> is a base point: requiring a chosen radial direction <code>p</code> to be a chirality eigenvector gives <code>u = p·i·p̄</code>, the Hopf projection of <code>p</code>. That is choosing a point of the Hopf base, not deriving one.</li>
+</ul>
+<p>So on the model cone the choice of <code>u</code> is inessential up to triad-commuting automorphisms plus the orientation sign — but it is still a choice, and nothing in the corpus makes it. Corpus-grep for a selecting structure (Lean: <code>leftMul</code>, <code>second complex structure</code>, <code>pure unit quaternion</code>, Hopf map; <code>docs/</code>, <code>beans/defs/</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>, <code>library/*/ocr</code> for 3-Sasakian / quaternionic structure): no hit that selects a unit. That is a statement about those surfaces, not a proof that no selecting structure could exist.</p>
+<p><strong>Not attempted, by the owner's ordering:</strong> (b) moving the Reeb involution onto Bring's own cone (link <code>UT(Σ₄)</code>, <a href="../qou-rydq/"><code>qou-rydq</code></a>), and (c) a <code>Gen1Quark</code> → rays map. Note for whoever picks up (b): on Bring's cone the analogue of "a point of the Hopf base" would be a point (or section) over <code>Σ₄</code>, and the Euler number −6 of the link fibration (vs −1 for Hopf) is the known obstruction to a global quaternionic triad there.</p>
+<p>Stays <code>todo</code> (rule 13a).</p>
+<p>Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<hr>
+<h2>2026-11-15 — owner ruling (option 1): <code>u</code> is a gauge choice; then (b) and (c) — <a href="https://github.com/litlfred/qou/pull/7820">PR #7820</a></h2>
+<p><strong>(a) Covariance.</strong> <code>QOU/BringConeGauge.lean</code>, generic <code>[CommRing R]</code>:</p>
+<ul>
+<li><code>exists_triad_equiv_conj_chiralGammaU</code>: let <code>u</code>, <code>v</code> be pure units, and suppose either <code>IsUnit (2(1+u·v))</code> or (<code>v = −u</code> and some pure <code>w ⊥ u</code> has unit norm). Then a linear automorphism <code>e</code> exists that commutes with <code>M_i, M_j, M_k</code> and satisfies <code>e ∘ Γ_u = Γ_v ∘ e</code>. The intertwiners are <code>L_{1−vu}</code> and <code>L_w</code>.</li>
+<li><code>exists_triad_equiv_conj_chiralGammaU_ordered</code>: the same with <strong>no extra hypothesis</strong> over a linearly ordered field (ℝ). WLOG <code>u = i</code> holds there.</li>
+<li><code>TriadGauge.eigen_iff</code> transports eigenvectors and eigenvalues. Every Γ-statement in BringCone.lean therefore holds for all admissible <code>u</code>. <code>reebM_{j,k}_flips_eigenU</code> and <code>reebM_i_preserves_eigenU</code> give the <code>u</code>-generic flips.</li>
+<li><strong>NOT covariant:</strong> <code>isUnit_two_of_triadGauge_i_j</code> shows that a triad gauge <code>Γ_i → Γ_j</code> forces <code>IsUnit 2</code>. Over ℤ the choice of <code>u</code> is not a gauge choice. <code>chiralGamma_apply</code> (coordinates) holds only in the gauge <code>u = i</code>.</li>
+</ul>
+<p><strong>(b) Bring's own cone.</strong> <code>QOU/BringConeSplitChirality.lean</code>, split model <code>M₂(R)</code>, the sl₂ triad of <code>UT(Σ₄)</code>:</p>
+<ul>
+<li><code>M_j² = M_k² = id</code>. <code>M_j</code> fixes <code>1+j</code> (<code>M_j_not_ray_free</code>), so the Hopf flip <code>ι = M_j</code> fails here (V10 necessity).</li>
+<li><code>M_i</code> (fibre rotation) is the only ray-free Reeb operator (<code>M_i_ray_free</code>). It anticommutes with <code>M_j</code>, and <code>M_j</code> is itself a grading. That gives V10's shape from the triad alone.</li>
+<li><code>commutes_span_scalar</code>: if <code>L_u</code> commutes with a set whose span contains <code>i, j</code>, then <code>u</code> is scalar. So <code>L_u</code> does not descend to <code>SL₂/Γ₄</code>.</li>
+<li>GAP 1: the spanning of <code>Γ₄</code> (Borel density) is a hypothesis; it is not in the corpus or the library.</li>
+<li>GAP 2: on points of the link only <code>M_i</code> acts (norm +1); <code>M_j</code> and <code>M_k</code> are module operators. Which object the states are (rays, points of <code>UT(Σ₄)</code>, sections) is not fixed. Bean <a href="../qou-pu2x/"><code>qou-pu2x</code></a>.</li>
+</ul>
+<p><strong>(c) Gen1Quark → rays.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/Gen1QuarkRays.lean"><code>QOU/StandardModel/Gen1QuarkRays.lean</code></a>:</p>
+<ul>
+<li><code>no_vector_equivariant_map</code>: the flip matches <code>M_j</code> only projectively.</li>
+<li><code>gen1Ray seed</code>: L goes to <code>Γ_u=−1</code> and R to <code>+1</code> (<code>gen1Ray_gamma</code>); the flip becomes <code>±M_j</code> (<code>gen1Ray_flip</code>); only the 4 left-handed values are free (<code>gen1Ray_unique</code>).</li>
+<li>particle↔anti cannot be <code>M_j</code> or <code>M_k</code> (<code>reebM_{j,k}_not_chirality_preserving</code>).</li>
+<li><strong>Flavour (and particle placement) are the free <code>seed</code>.</strong> The constant seed collapses <code>uL</code>/<code>dL</code> (<code>constSeed_collapses_flavour</code>).</li>
+</ul>
+<p>Lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0 with 0 warnings on all three files and on <code>BringConeSplit</code>. <code>#print axioms</code> on all 38 new declarations ⊆ {propext, Classical.choice, Quot.sound}.</p>
+<p>Stays <code>todo</code> (rule 13a). The physical identification of the Reeb involution on states is still open.</p>
+<p>Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<h2>2026-11-15 — does Bring's S₅ single out <code>u</code>? No (owner ruling, option 2; <a href="https://github.com/litlfred/qou/pull/7818">PR #7818</a>)</h2>
+<p>Preregistered before measuring: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md"><code>docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md</code></a> (commit <a href="https://github.com/litlfred/qou/commit/5b76d41e08"><code>5b76d41e08</code></a>; results in §5, rules unchanged).</p>
+<ul>
+<li><strong>Action leg — outcome (iii).</strong> The corpus has no action of Bring's <code>S₅</code> or <code>A₅</code> on the model cone or its admissible units. Its <code>A₅</code>'s act on Klein's <code>ℙ(V)</code> and on <code>Σ₄</code>; the <code>S²</code> of <code>u</code> is the Hopf base of the model (<a href="../qou-rydq/"><code>qou-rydq</code></a>). <code>S₅</code> has no faithful real 3-dim rep, so only <code>A₅</code> could act, and its two icosahedral embeddings (Galois <code>√5 ↦ −√5</code>, measured to have different characters) are swapped by <code>S₅</code>'s odd coset.</li>
+<li><strong>Assuming the action through <code>2I</code> by left multiplication</strong> (the only triad-respecting linear shape): it acts on <code>u</code> by conjugation (<code>leftMul_conj_chiralGammaU</code>). No <code>u</code> is fixed (R0 empty; Lean via <code>i, j ∈ 2I</code>, and exact compute). The maximal-stabiliser rule picks one orbit: the <strong>12 vertex directions</strong> (6 axes, stabiliser <code>C₅</code>); the other exceptional orbits are 20 (<code>C₃</code>) and 30 (<code>C₂</code>).</li>
+<li><strong>And it cannot fix a handedness.</strong> Each exceptional orbit contains <code>−u</code> for every <code>u</code> (moved there by 5 / 3 / 2 perpendicular half-turns), and <code>leftMul_flips_chiralGammaU</code> shows such a half-turn carries <code>Γ_u</code> to <code>−Γ_u</code>. So the <code>A₅</code> symmetry identifies L with R. The orbit also moves with the placement of <code>2I</code> inside the unit quaternions, which the triad does not fix.</li>
+</ul>
+<p>Lean: <code>QOU/BringConeIcosahedral.lean</code>, 7 decls, sorry-free, lean-direct (<code>-DautoImplicit=false -s 65536</code>) exit 0, axioms ⊆ propext / Classical.choice / Quot.sound. Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bring_cone_icosahedral_unit_orbits_probe.py"><code>computations/probes/bring_cone_icosahedral_unit_orbits_probe.py</code></a> (exact ℚ(√5), 12/12). Gap opened as <a href="../qou-b5ic/"><code>qou-b5ic</code></a>. Stays <code>todo</code> (rule 13a).</p>
+<p>Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8200">PR #8200</a>)</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>Gen1ChiralState</code>, <code>flipStateChirality</code>, <code>stateChiralitySign</code>, <code>dropChiralityBit</code>, and <code>gen1_chirality_involution_and_projection_collapse</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean</code> + 50-dps mpmath witness (<code>qou_wqto_gen1_chirality_involution_and_projection_collapse</code>) in <a href="https://github.com/litlfred/qou/pull/8200">PR #8200</a> (<a href="https://github.com/litlfred/qou/commit/ec7070e7f1b47f4548cd7f98fc2a7948b28854b0"><code>ec7070e7f1b47f4548cd7f98fc2a7948b28854b0</code></a>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8200">#8200</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><code>QOU.BringConeGauge</code> and <code>QOU.BringConeIcosahedral</code> (both from this bean, 2026-11-15) each defined <code>QOU.Tetraplectic.unitJ</code>, so the library root <code>QOU.lean</code> failed with "environment already contains 'QOU.Tetraplectic.unitJ'". Minimal fix on branch <code>claude/lean-build-red-2026-11-21</code> (<a href="https://github.com/litlfred/qou/commit/d07507f2df"><code>d07507f2df</code></a>): <code>BringConeGauge</code> imports <code>BringConeIcosahedral</code> and drops its identical def. No statement changed; axioms clean.</p>
+<p>2026-11-27 (<a href="https://github.com/litlfred/qou/pull/9674">PR #9674</a>): StrandSlotSeparatesGen1.lean, sorry-free. The strand slot (colour strand in 5̄; colour∧3, colour∧4, colour∧colour pair in Λ²5) plus a dual flag separates the 8 gen-1 quark states and reproduces their charges at α=1/6; the dual flag is the helicity (chirality xor particle). This supplies V9's open label, conditional on the Georgi-Glashow slot assignment (a definition, not derived). Why the slot assignment holds stays open.</p>
+<p>2026-12-04 (<a href="https://github.com/litlfred/qou/pull/11197">PR 11197</a> audit Addendum 3): with Bring's S5 on the hyperplane S^3 and the photon's Hopf dictionary (ChiralityPolarizationHopf), the global L/R bit equals the choice of basepoint S5-orbit: 4-simplex vertices (1,1,1,1,-4) vs antivertices. Derived; does not fix the bit.</p>
+<h2>2026-12-07 — claimed (thread "Derive the Standard Model scope", owner: "Work all including the three generations")</h2>
+<h2>2026-12-07 — triage (thread "Derive the Standard Model scope")</h2>
+<p>On main: SlotFromEvenShape.slot_forced (the charges force the slot); MatterHalfFromParity (complement = antiparticle map; which half is matter is the sign convention N41; pair moves split ΛF into the two halves); ChiralityNeedsGmOrientation (any derivation needs an orientation of G_m). V9's open label is supplied. Residual: the Fock-space input (bean <a href="../qou-qvpl/">qou-qvpl</a>) and the word → slot bridge (<a href="../qou-h0zz/">qou-h0zz</a>). Close candidate; owner card.</p>
+<h2>2026-12-07 — closed (owner, 13:59Z, thread "Derive the Standard Model scope": "Can't you do all of those?" in answer to the card offering to close this bean)</h2>
+<p>V9's label is supplied on main (SlotFromEvenShape, MatterHalfFromParity, ChiralityNeedsGmOrientation). Residuals tracked in <a href="../qou-qvpl/">qou-qvpl</a> (Fock-space input) and <a href="../qou-h0zz/">qou-h0zz</a> (word → slot bridge).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

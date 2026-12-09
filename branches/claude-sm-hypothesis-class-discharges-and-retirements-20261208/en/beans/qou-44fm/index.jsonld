@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-44fm",
+  "dcterms:title": "Open PR after first commit; render-QA the .md edit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:12:15Z",
+  "dcterms:modified": "2026-07-13T15:54:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-44fm--open-pr-after-first-commit-render-qa-the-md-edit.md"
+  },
+  "dcterms:description": ""
+}

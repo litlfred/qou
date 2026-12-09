@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a2ea",
+  "dcterms:title": "DP-2 GmFormalExp: state exp(at) as hI.exp a over R, ℚ version second",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T14:24:41Z",
+  "dcterms:modified": "2026-12-02T06:10:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a2ea--dp-2-gmformalexp-state-expat-as-hiexp-a-over-r-%E2%84%9A.md"
+  },
+  "dcterms:description": "QOU/LiftingDescent/GmFormalExp.lean proves exp(a t) = Σ aⁿtⁿ/n! over a ℚ-algebra K. Restate over A with a PD ideal using exp_eq_rescale_exp. Small.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.\n\n\n- **2026-12-02T05:42Z (`merge-steward`):** Completed (DP-2 GmFormalExp `[CommRing A]` divided-power exponential) and landed on `origin/main` via **`PR #10832`** (`4a445a3f4d1b` -> **`869c505eb67fdef475dc571fdd69e68b6dddb8f7`**)."
+}

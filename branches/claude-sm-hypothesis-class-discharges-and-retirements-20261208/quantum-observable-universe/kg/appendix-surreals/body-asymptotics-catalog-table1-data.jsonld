@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-body-asymptotics-catalog-table1-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:body-asymptotics-catalog-table1-data",
+  "kind": "table",
+  "title": "Exponential Hecke and jet-tower bounds in $\\omega$-order form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-body-asymptotics-catalog"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "body-asymptotics-catalog-table1-data.md",
+  "provenance": "authored"
+}
