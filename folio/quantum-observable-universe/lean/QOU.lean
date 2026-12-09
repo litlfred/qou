@@ -3397,3 +3397,5 @@ import QOU.Transcendental.StandardModel.WeinbergAngleRgRunningReal
 import QOU.EightfoldWay.beta4_hook
 import QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge
 import QOU.StandardModel.StrongCPNearestNeighborSU3
+import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
+import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal

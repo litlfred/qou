@@ -4091,6 +4091,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ellis-gaillard1979" },
   { id: "vafa-witten1984" },
   { id: "jarlskog1985" },
+  // 2026-12-09: Relativistic elastic Born Cottingham formula & isovector magnetic polarizability subtraction (qou-w4m3).
+  { id: "gasser-leutwyler1975" },
+  { id: "walker-loud-carlson-miller2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
