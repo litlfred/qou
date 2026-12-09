@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "caswell1974",
+  "type": "article-journal",
+  "title": "Asymptotic Behavior of Non-Abelian Gauge Theories to Two-Loop Order",
+  "author": [
+    {
+      "family": "Caswell",
+      "given": "William E."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "volume": "33",
+  "issue": "4",
+  "page": "244-246",
+  "DOI": "10.1103/PhysRevLett.33.244",
+  "URL": "https://doi.org/10.1103/PhysRevLett.33.244"
+}

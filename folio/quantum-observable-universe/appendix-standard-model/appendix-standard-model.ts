@@ -33,6 +33,8 @@ export default chapter({
         "sm-hypercharge-invariant",
         "hypercharge-fermat-cubic",
         "hypercharge-fermat-cubic-proof",
+        "exact-two-loop-qcd-upward-compression",
+        "exact-two-loop-qcd-upward-compression-proof",
       ],
     }),
     section({
@@ -87,6 +89,7 @@ export default chapter({
         "two-stage-weinberg-chiral-threshold-rg-proof",
         "two-stage-weinberg-chiral-threshold-comparison",
         "two-stage-weinberg-chiral-threshold-conjecture",
+        "sm-params-strong-coupling",
         "sm-params-higgs",
         "weinberg-rg-and-strange-meson-channel",
         "weinberg-rg-and-strange-meson-channel-proof",
