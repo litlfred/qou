@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fe62d0b16b74",
+          "ts": "b6032cbab507",
+          "lean": "b07ebfee9655",
+          "proof_md": "02296d6cae03"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot05-w6s5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T07:38:00.000Z",
+        "reviewed_sha": "5e04a8b474df1354a6cb6b1f1e87310f6ca996ee",
+        "notes": "Verified 1-to-1 item-by-item equivalence between thm:complex-skew-cayley-full-ckm-jarlskog (Items 1-3) and prf:complex-skew-cayley-full-ckm-jarlskog against Stage-T2 QOU.StandardModel.ComplexSkewCayleyJarlskog (complex_skew_cayley_jarlskog_package, single_sector_cayley_unitarity_and_cube_det, CkmMat3.det3_mul, CkmMat3.det3_conjTranspose, two_sector_ckm_unitarity_and_real_cube_det, ckm_v12_and_v13_exact_entries, ckm_v12_v13_phase_interference_and_quadrature, jarlskog_plaquette_subblock_equality, ckm_offdiag_and_jarlskog_linear_in_sin_phi1, jarlskog_strict_max_at_orthogonal_complex_structure) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R] with 0 sorry, 0 [Field], 0 Matrix, 0 ModuleCat, 0 classical, and 0 Real/Complex imports."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T07:38:00.000Z"
+}
