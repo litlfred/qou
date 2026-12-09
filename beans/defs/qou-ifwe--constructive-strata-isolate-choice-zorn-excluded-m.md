@@ -1,6 +1,5 @@
 ---
 # qou-ifwe
-$schema: bean/1.0.0
 title: Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R
 status: in-progress
 type: milestone
@@ -9,7 +8,7 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-07T15:55:00Z
+updated_at: 2026-12-09T13:39:09Z
 ---
 
 Owner request (litlfred, 2026-11-29, dictated, verbatim): "Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate." (Read as: Zorn's lemma.)
@@ -61,3 +60,5 @@ Census: children qou-4ljd (722 local classical), qou-8h7w (1,794 noncomputable d
 
 ## 2026-12-07T17:30Z (session_01Qmmkt5JSL8XN7vNxhvt1L4) — thread "Make the constructive strata explicit"
 This thread now owns qou-4ljd, qou-8h7w, qou-zfhp and qou-b18u. PR #12969 does four things: it removes every remaining project axiom (the library had none; the 9 in content siblings were restated per the owner card of 2026-12-07), adds the local-classical ratchet, runs noncomputable batch 2, and adds the choice-in-data census column. qou-wb99 (Zorn) has no new slice: the owner ruled on 2026-12-05 that finrank stays the boundary, and the proof-only uses still need a reseeded census to list.
+
+- 2026-12-09T13:39Z (merge-steward): Shrank `docs/audits/local-classical-baseline.json` `560 -> 523` (`-37` files / `-55` hits; `24` Lean modules `GREEN`, `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13310 (`e6589352950d75d65e498e15073fd0e7a46d949f` -> `d383d7381f3329101ab34ffdb9a0a7f33bf473fc`).
