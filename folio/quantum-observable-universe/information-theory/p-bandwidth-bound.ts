@@ -20,6 +20,7 @@ export default conjecture({
   ],
   label: "conj:p-bandwidth-bound",
   renamedFrom: ["prop:p-bandwidth-bound"],
+  tracking: ["qou-wbtz", "qou-b1je"],
   lean: { ref: "qou:QOU.InformationTheory.p_bandwidth_bound", validation: "not_checked" },
   title: "Sub-horizon bandwidth characterization of polynomial skein extraction",
   tags: [
