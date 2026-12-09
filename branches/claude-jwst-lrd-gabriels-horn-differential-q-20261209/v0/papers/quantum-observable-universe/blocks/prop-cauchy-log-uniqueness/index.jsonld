@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cauchy-log-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cauchy-log-uniqueness",
+  "kind": "proposition",
+  "title": "A continuous function turning products into sums is a multiple of the logarithm",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cauchy-log-uniqueness"
+  ],
+  "tags": [
+    "classical",
+    "cauchy-functional-equation",
+    "binding-functional",
+    "extensivity"
+  ],
+  "leanRef": "qou:QOU.Interactions.CauchyLog.continuous_mul_to_add_eq_log",
+  "text": "cauchy-log-uniqueness.md",
+  "leanSource": "cauchy-log-uniqueness.lean",
+  "provenance": "authored"
+}

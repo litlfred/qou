@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zm89",
+  "dcterms:title": "Session: Q_β odd-channel cornering capstone + 5₂ σ3-pair anchor test",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-18T14:35:12Z",
+  "dcterms:modified": "2026-07-18T14:35:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zm89--session-q-%CE%B2-odd-channel-cornering-capstone-5-%CF%833.md"
+  },
+  "dcterms:description": ""
+}

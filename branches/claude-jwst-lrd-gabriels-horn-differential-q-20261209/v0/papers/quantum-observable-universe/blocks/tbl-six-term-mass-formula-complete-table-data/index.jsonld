@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-six-term-mass-formula-complete-table-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:six-term-mass-formula-complete-table-data",
+  "kind": "table",
+  "title": "Derivation sources, evaluation formalisms, and archimedean regularity of the six mass-formula terms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-six-term-mass-expression"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "six-term-mass-formula-complete-table-data.md",
+  "provenance": "authored"
+}

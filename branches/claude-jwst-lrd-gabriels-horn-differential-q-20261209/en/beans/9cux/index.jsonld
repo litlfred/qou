@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "9cux",
+  "dcterms:title": "Try: E_unit structural bridge — constraint ledger, predicted-first gate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T03:19:35Z",
+  "dcterms:modified": "2026-07-07T03:30:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../il97/",
+    "dcterms:identifier": "il97",
+    "dcterms:title": "Session: norm-mass-binding-gap — post-reset workplan 2026-07-06 (branch restarted from main)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/9cux--try-e-unit-structural-bridge-constraint-ledger-pre.md"
+  },
+  "dcterms:description": ""
+}

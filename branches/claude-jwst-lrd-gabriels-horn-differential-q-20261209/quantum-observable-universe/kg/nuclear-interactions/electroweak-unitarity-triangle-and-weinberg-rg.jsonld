@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:electroweak-unitarity-triangle-and-weinberg-rg",
+  "kind": "theorem",
+  "title": "Pre-fibre $3 \\times 3$ skew-Cayley CKM unitarity, correlated $(\\mathcal{F}t, \\tau_n)$ coupling cancellation, and projective two-coupling Georgi--Quinn--Weinberg running",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment",
+    "papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electroweak-unitarity-triangle-and-weinberg-rg"
+  ],
+  "cites": [
+    "references/kobayashi-maskawa1973",
+    "references/georgi-quinn-weinberg1974",
+    "references/sirlin1980",
+    "references/marciano-sirlin2006",
+    "references/hardy-towner2020"
+  ],
+  "tags": [
+    "ckm-unitarity",
+    "cayley-transform",
+    "weinberg-angle",
+    "renormalization-group",
+    "beta-decay",
+    "electroweak"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakTriangleAndWeinbergRG.electroweak_triangle_and_weinberg_rg_package",
+  "text": "electroweak-unitarity-triangle-and-weinberg-rg.md",
+  "leanSource": "electroweak-unitarity-triangle-and-weinberg-rg.lean",
+  "provenance": "authored"
+}

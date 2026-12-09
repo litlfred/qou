@@ -1,0 +1,1154 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1108.2164v2",
+  "title": "arxiv-1108.2164v2",
+  "variant": "pdf",
+  "pages": 16,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": null,
+      "confidence": 0.85,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Bravais Lattices",
+      "number": "1.1",
+      "page": 2,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-001-11-bravais-lattices"
+    },
+    {
+      "level": 2,
+      "title": "Random Walks",
+      "number": "1.2",
+      "page": 3,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-002-12-random-walks"
+    },
+    {
+      "level": 2,
+      "title": "Lattice Green’s Function",
+      "number": "1.3",
+      "page": 3,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-003-13-lattice-greens-function"
+    },
+    {
+      "level": 2,
+      "title": "The Diﬀerential Equation Detour",
+      "number": "1.4",
+      "page": 5,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-004-14-the-diﬀerential-equation-detour"
+    },
+    {
+      "level": 1,
+      "title": "An Experimental Mathematics Approach",
+      "number": "2",
+      "page": 6,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-005-2-an-experimental-mathematics-approach"
+    },
+    {
+      "level": 2,
+      "title": "Starting from the Integral Representation",
+      "number": "2.1",
+      "page": 7,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-006-21-starting-from-the-integral-representation"
+    },
+    {
+      "level": 2,
+      "title": "Counting the walks",
+      "number": "2.2",
+      "page": 7,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-007-22-counting-the-walks"
+    },
+    {
+      "level": 2,
+      "title": "Multi-Step guessing",
+      "number": "2.3",
+      "page": 8,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-008-23-multi-step-guessing"
+    },
+    {
+      "level": 1,
+      "title": "A Computer Algebra Approach",
+      "number": "3",
+      "page": 9,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-009-3-a-computer-algebra-approach"
+    },
+    {
+      "level": 2,
+      "title": "Creative Telescoping",
+      "number": "3.1",
+      "page": 9,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-010-31-creative-telescoping"
+    },
+    {
+      "level": 2,
+      "title": "Results",
+      "number": "3.2",
+      "page": 11,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-011-32-results"
+    },
+    {
+      "level": 1,
+      "title": "2. The full equation is too long to be printed here, but can be found in [14].",
+      "number": "1",
+      "page": 14,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-012-1-2-the-full-equation-is-too-long-to-be-printed"
+    },
+    {
+      "level": 1,
+      "title": "Outlook",
+      "number": "4",
+      "page": 15,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-013-4-outlook"
+    },
+    {
+      "level": 2,
+      "title": "Acknowledgments",
+      "number": null,
+      "page": 15,
+      "pageLabel": null,
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-014-acknowledgments"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 15,
+      "pageLabel": null,
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-015-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 164,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "face-centered cubic",
+          "heading": false
+        },
+        {
+          "term": "lattice green",
+          "heading": false
+        },
+        {
+          "term": "fcc",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "green function",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1108.2164v2 [math.CO] 11 Mar 2013 Lattice Green’s Functions of the Higher-Dimensional Face-Centered Cubic Lattices Christoph Koutschan Johann Radon Institute for Computational and Applied Mathematic s Austrian Academy of Sciences Altenberger Straße 69, A-4040 Linz, Austria August 18, 2018 Abstract We study the face-centered cubic lattice (fcc) in up to six di mensions. In particular, we are concerned with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 387,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "lattice green",
+          "heading": false
+        },
+        {
+          "term": "random walks",
+          "heading": false
+        },
+        {
+          "term": "lgfs",
+          "heading": false
+        },
+        {
+          "term": "ode",
+          "heading": false
+        },
+        {
+          "term": "green function",
+          "heading": false
+        },
+        {
+          "term": "processes",
+          "heading": false
+        }
+      ],
+      "extract": "Random walks on lattices, such as the face-centered cubic lattice, are an impor- tant concept in various applications in physics, chemistry, ecology, economics, and computer science, when lattice vibration problems (phonons), diﬀu sion models, lumi- nescence, Markov processes and other random processes are s tudied. A fundamental object to investigate is the probability generating function of a latt ice, called the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-11-bravais-lattices",
+      "number": "1.1",
+      "title": "Bravais Lattices",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 491,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bravais lattices",
+          "heading": true
+        },
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "cubic lattice",
+          "heading": false
+        },
+        {
+          "term": "square lattice",
+          "heading": false
+        },
+        {
+          "term": "atomic packing",
+          "heading": false
+        },
+        {
+          "term": "packing factor",
+          "heading": false
+        },
+        {
+          "term": "center points",
+          "heading": false
+        },
+        {
+          "term": "dimensions",
+          "heading": false
+        }
+      ],
+      "extract": "We consider lattices in /CA d that are given as inﬁnite sets of points { d∑ i=1 niai : n1, . . . , n d ∈ /CI } ⊆ /CA d for some linearly independent vectors a1, . . . , ad ∈ /CA d (throughout this paper, vectors are denoted by bold letters). In three dimensions such lattices are called Bravais lattices. The simplest instance of such a lattice is obtained by choosing ai = ei, the i-th unit vector; the result is the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-12-random-walks",
+      "number": "1.2",
+      "title": "Random Walks",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 345,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "nearest neighbors",
+          "heading": false
+        },
+        {
+          "term": "walks",
+          "heading": true
+        },
+        {
+          "term": "coordination number",
+          "heading": false
+        },
+        {
+          "term": "corner point",
+          "heading": false
+        },
+        {
+          "term": "cubes",
+          "heading": false
+        },
+        {
+          "term": "steps",
+          "heading": false
+        },
+        {
+          "term": "random",
+          "heading": true
+        }
+      ],
+      "extract": "For the sake of simplicity, the fcc lattice as introduced in the previou s section, is stretched by a factor of 2 in all coordinate directions so that all lat tice points have integral coordinates. This convention is kept throughout the pap er as it does not change the relevant quantities that we are interested in (e.g., the r eturn probability, see below). The aim of this paper is to study random walks on the fcc",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-13-lattice-greens-function",
+      "number": "1.3",
+      "title": "Lattice Green’s Function",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 5,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 698,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "return probability",
+          "heading": false
+        },
+        {
+          "term": "random walk",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "cos",
+          "heading": false
+        },
+        {
+          "term": "square lattice",
+          "heading": false
+        },
+        {
+          "term": "excursions",
+          "heading": false
+        },
+        {
+          "term": "dkd",
+          "heading": false
+        }
+      ],
+      "extract": "Let pn(x) denote the probability that a random walk which started at the orig in 0 ends at point x after n steps. Note that in our setting of unrestricted walks, cnpn(x) is an integer and gives the total number of walks that end at location x after n steps, where c is the coordination number of the lattice. In order to achieve information about random walks on the fcc lattic e, the follow- ing multivariate",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-14-the-diﬀerential-equation-detour",
+      "number": "1.4",
+      "title": "The Diﬀerential Equation Detour",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 648,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential",
+          "heading": true
+        },
+        {
+          "term": "diﬀerential equations",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "closed-form",
+          "heading": false
+        },
+        {
+          "term": "return",
+          "heading": false
+        },
+        {
+          "term": "probabilities",
+          "heading": false
+        },
+        {
+          "term": "three-dimensional",
+          "heading": false
+        }
+      ],
+      "extract": "The return probability in the fcc lattice in three dimensions was ﬁrst c omputed by Watson [7] as one of the three integrals which were later named afte r him, and which give the return probabilities in diﬀerent three-dimensional latt ices. These probabilities can be expressed in terms of algebraic numbers, π , and values of the Gamma function at rational arguments. For example, the probabilit y of returning to the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-2-an-experimental-mathematics-approach",
+      "number": "2",
+      "title": "An Experimental Mathematics Approach",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 179,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "reas",
+          "heading": false
+        },
+        {
+          "term": "ation",
+          "heading": false
+        },
+        {
+          "term": "taylor",
+          "heading": false
+        },
+        {
+          "term": "guessing",
+          "heading": false
+        },
+        {
+          "term": "mains",
+          "heading": false
+        }
+      ],
+      "extract": "This section presents some results that were obtained in a non-rigo rous way using the method of guessing [8]. That is, for ﬁnding a linear diﬀerential equ ation cm(x)f (m)(x) + · · · + c1(x)f ′(x) + c0(x)f (x) = 0 6 for a certain function f (x), one computes the ﬁrst terms of the Taylor expansion of f (x) and then makes an ansatz with undetermined polynomial coeﬃcient s cj(x). If the resulting linear system is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-21-starting-from-the-integral-representation",
+      "number": "2.1",
+      "title": "Starting from the Integral Representation",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 226,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "dimensional fcc",
+          "heading": false
+        },
+        {
+          "term": "lgf",
+          "heading": false
+        },
+        {
+          "term": "guttmann",
+          "heading": false
+        },
+        {
+          "term": "broadhurst",
+          "heading": false
+        },
+        {
+          "term": "fold sum",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we brieﬂy recapitulate some previous work done by Br oadhurst and Guttmann, who used the integral representation (3) of the LGF a s a starting point. Guttmann computed a diﬀerential equation for the LGF of the four -dimensional fcc lattice [2] (see also Theorem 1): for this purpose, the four-fo ld integral was rewrit- ten as a double integral whose integrand was expanded as a power s eries. Term-by-",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-22-counting-the-walks",
+      "number": "2.2",
+      "title": "Counting the walks",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 283,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "taylor coeﬃcients",
+          "heading": false
+        },
+        {
+          "term": "full array",
+          "heading": false
+        },
+        {
+          "term": "excursions",
+          "heading": false
+        },
+        {
+          "term": "walks",
+          "heading": true
+        },
+        {
+          "term": "currence",
+          "heading": false
+        }
+      ],
+      "extract": "A diﬀerent way to crank out as many Taylor coeﬃcients of the LGF as necessary is to explicitly count all possible excursions with a certain number of ste ps. Let an(x) be the number of walks from 0 to x with n steps and let c denote the coordination number of the lattice, then the lattice Green’s function P (0; z) = ∑ ∞ n=0 an(0)(z/c )n, as we have already remarked earlier. The values of the ( d + 1)-dimensional",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-23-multi-step-guessing",
+      "number": "2.3",
+      "title": "Multi-Step guessing",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 604,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "guessing",
+          "heading": true
+        },
+        {
+          "term": "guess recurrences",
+          "heading": false
+        },
+        {
+          "term": "multi-step",
+          "heading": true
+        },
+        {
+          "term": "minutes",
+          "heading": false
+        },
+        {
+          "term": "seconds",
+          "heading": false
+        },
+        {
+          "term": "step",
+          "heading": false
+        },
+        {
+          "term": "box",
+          "heading": false
+        }
+      ],
+      "extract": "How can the recurrence for an(0) be computed without calculating all the values of the multivariate sequence an(x) in the box [0 , n ]d+1 (or some slightly optimized version of it)? In the previous section, we ﬁrst computed lots of data, then t hrew away most of it, and did a single guessing step. But the guessing can be done in seve ral steps which we call multi-step guessing . The method is illustrated on the 5D",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-3-a-computer-algebra-approach",
+      "number": "3",
+      "title": "A Computer Algebra Approach",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 42,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "conﬁ",
+          "heading": false
+        },
+        {
+          "term": "prev",
+          "heading": false
+        },
+        {
+          "term": "ious",
+          "heading": false
+        }
+      ],
+      "extract": "Again, we want to emphasize that the results presented in the prev ious section are certainly nice, but lack mathematical rigor. To achieve ultimate conﬁ dence in their correctness we have to apply a diﬀerent method. One possible such method is called",
+      "extractCut": false
+    },
+    {
+      "id": "sec-010-31-creative-telescoping",
+      "number": "3.1",
+      "title": "Creative Telescoping",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 11,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1071,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "creative telescoping",
+          "heading": true
+        },
+        {
+          "term": "x1x2z",
+          "heading": false
+        },
+        {
+          "term": "linear ode",
+          "heading": false
+        },
+        {
+          "term": "telescoping operators",
+          "heading": false
+        },
+        {
+          "term": "x2z",
+          "heading": false
+        },
+        {
+          "term": "multiple integrals",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential equation",
+          "heading": false
+        },
+        {
+          "term": "x1x",
+          "heading": false
+        }
+      ],
+      "extract": "After that we are able to state our results in the form of theorems . 3.1 Creative Telescoping This method has been popularized by Zeilberger in his seminal paper [9]. Since then it has been applied to innumerable identities involving hypergeometric s ummations, multisums, integrals of special functions, and various other kinds o f problems. The basic idea is very simple and we illustrate it on the example of a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-32-results",
+      "number": "3.2",
+      "title": "Results",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 14,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1538,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ﬁve-dimensional fcc",
+          "heading": false
+        },
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "indicial equation",
+          "heading": false
+        },
+        {
+          "term": "return probability",
+          "heading": false
+        },
+        {
+          "term": "lattice green",
+          "heading": false
+        },
+        {
+          "term": "cos",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential equation",
+          "heading": false
+        },
+        {
+          "term": "cubic lattice",
+          "heading": false
+        }
+      ],
+      "extract": "Using the above methodology and software, we have computed diﬀe rential equations for the LGFs of the fcc lattices in four, ﬁve, and six dimensions, and rigorously proved their correctness. Additionally, this allows the computation of the return probabilities in the respective lattices up to very high precision. Theorem 1. The lattice Green’s function of the four-dimensional face- centered cubic lattice P (z) = 1 π",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-1-2-the-full-equation-is-too-long-to-be-printed",
+      "number": "1",
+      "title": "2. The full equation is too long to be printed here, but can be found in [14].",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 117,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fcc lattice",
+          "heading": false
+        },
+        {
+          "term": "return probability",
+          "heading": false
+        },
+        {
+          "term": "conc",
+          "heading": false
+        }
+      ],
+      "extract": "found in [14]. Proof. The proof is very analogous to that of Theorem 1 and is given in detail in the supplementary material [14]. As in the ﬁve-dimensional fcc lattice, the diﬀerential equation of Th eorem 5 lacks MUM and therefore is not Calabi-Yau. Corollary 6. The LGF of the six-dimensional fcc lattice, evaluated at z = 1 is P (1) ≈ 1. 02774910062749883985936367927396850209243990900114872425172, and therefore the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-4-outlook",
+      "number": "4",
+      "title": "Outlook",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 173,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hundred",
+          "heading": false
+        },
+        {
+          "term": "digits",
+          "heading": false
+        },
+        {
+          "term": "certiﬁcates",
+          "heading": false
+        },
+        {
+          "term": "eturn",
+          "heading": false
+        },
+        {
+          "term": "interestin",
+          "heading": false
+        }
+      ],
+      "extract": "While the calculations for Theorem 1 and Theorem 3 are performed in a few minutes respectively hours, it was a major eﬀort of several days to compu te the certiﬁcates that prove Theorem 5; they are several hundred MegaBytes in siz e. With the methods described in this paper and with the current hardware, it is complete ly out of the question to attack the fcc lattice in seven dimensions. An interestin g question is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-acknowledgments",
+      "number": null,
+      "title": "Acknowledgments",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 88,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "austria",
+          "heading": false
+        },
+        {
+          "term": "aroused",
+          "heading": false
+        },
+        {
+          "term": "suppo",
+          "heading": false
+        }
+      ],
+      "extract": "Anthony Guttmann aroused my interest in computing LGFs during his talk at the 65th S´ eminaire Lotharingien de Combinatoire in Strobl, Austria. I would like to thank him for his encouragement and advice. I am grateful to my colleague Manuel Kauers for interesting discussions and for pointing me to the trick of multi-s tep guessing. This research was carried out while the author was employed at the Rese arch",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 376,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "christoph koutschan",
+          "heading": false
+        },
+        {
+          "term": "risc report",
+          "heading": false
+        },
+        {
+          "term": "johannes kepler",
+          "heading": false
+        },
+        {
+          "term": "combinat software",
+          "heading": false
+        },
+        {
+          "term": "research combinat",
+          "heading": false
+        },
+        {
+          "term": "manuel kauers",
+          "heading": false
+        },
+        {
+          "term": "doron zeilberger",
+          "heading": false
+        },
+        {
+          "term": "kepler university",
+          "heading": false
+        }
+      ],
+      "extract": "[1] G. S. Joyce. On the cubic modular transformation and the cubic la ttice Green functions. Journal of Physics A: Mathematical and General , 31:5105–5115, 1998. [2] Anthony J. Guttmann. Lattice Green functions and Calabi-Yau d iﬀerential equations. Journal of Physics A: Mathematical and Theoretical , 42:232001 (6pp), 2009. [3] David Broadhurst. Bessel moments, random walks and Calabi-Ya u equations. Unpublished,",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "fcc lattice",
+      "heading": false
+    },
+    {
+      "term": "six-dimensional fcc",
+      "heading": false
+    },
+    {
+      "term": "ﬁve-dimensional fcc",
+      "heading": false
+    },
+    {
+      "term": "three-dimensional fcc",
+      "heading": false
+    },
+    {
+      "term": "fcc lat",
+      "heading": false
+    },
+    {
+      "term": "d-dimensional fcc",
+      "heading": false
+    },
+    {
+      "term": "data fcc",
+      "heading": false
+    },
+    {
+      "term": "dimensional fcc",
+      "heading": false
+    },
+    {
+      "term": "lattice green",
+      "heading": true
+    },
+    {
+      "term": "cubic lattice",
+      "heading": false
+    },
+    {
+      "term": "bravais lattice",
+      "heading": false
+    },
+    {
+      "term": "lattice points",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 16,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 17,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p15); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 17 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1108.2164v2"
+  }
+}

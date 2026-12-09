@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pv3a",
+  "dcterms:title": "BUILD-ENV: restored lake-cache lacks QIntegerCanonical.olean and carries a STALE QPartitionCombinatorics.olean — WenzlSchurElement red on main in-container; missing-module loops step over present-but-stale oleans",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T22:04:23Z",
+  "dcterms:modified": "2026-08-15T22:14:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pv3a--build-env-restored-lake-cache-lacks-qintegercanoni.md"
+  },
+  "dcterms:description": ""
+}

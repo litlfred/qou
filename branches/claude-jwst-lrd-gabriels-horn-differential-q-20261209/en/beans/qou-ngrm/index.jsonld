@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ngrm",
+  "dcterms:title": "gs-graded-markov-trace-existence contradicts the descent iff",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:54Z",
+  "dcterms:modified": "2026-11-29T16:33:54Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ngrm--gs-graded-markov-trace-existence-contradicts-the-d.md"
+  },
+  "dcterms:description": "prop:graded-markov-trace-from-gs-filtration now proves that tr_M|J^l descends to J^l/J^{l+1} iff tr_M(J^{l+1})=0, and that for a non-degenerate trace form (generic q) this happens iff J^{l+1}=0. thm-like block gs-graded-markov-trace-existence (and residue-at-root, which uses the prop) still asserts descent at every level l <= l(K,q). Restate it either as a graded functional that needs a choice of complement, or at a degenerate specialisation (root of unity) where the trace form has a radical.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

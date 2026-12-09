@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "jovu",
+  "dcterms:title": "Session: Fix QA flags in confinement-lp",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-29T11:29:06Z",
+  "dcterms:modified": "2026-06-29T11:58:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/jovu--session-fix-qa-flags-in-confinement-lp.md"
+  },
+  "dcterms:description": ""
+}

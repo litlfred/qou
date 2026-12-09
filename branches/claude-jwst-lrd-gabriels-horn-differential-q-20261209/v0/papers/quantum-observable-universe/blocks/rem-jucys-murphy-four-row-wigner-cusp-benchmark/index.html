@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:jucys-murphy-four-row-wigner-cusp-benchmark</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-jucys-murphy-four-row-wigner-cusp-benchmark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:jucys-murphy-four-row-wigner-cusp-benchmark",
+  "kind": "remark",
+  "title": "Empirical comparison of the $[k^4]$ $A = 16$ zero-crossing, $q$-Wigner $\\mathrm{SU}(4)$ isobar cusp, and $O(1)$ mass-table evaluation across $2{,}542$ nuclides",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/wigner1937",
+    "references/saito1969",
+    "references/okounkov-vershik1996",
+    "references/cherednik1992"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "wigner-su4",
+    "oxygen-16",
+    "alpha-clustering",
+    "ame2020",
+    "benchmark",
+    "pauli-exclusion"
+  ],
+  "text": "jucys-murphy-four-row-wigner-cusp-benchmark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-jucys-murphy-four-row-wigner-cusp-benchmark/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:jucys-murphy-four-row-wigner-cusp-benchmark</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-jucys-murphy-four-row-wigner-cusp-benchmark</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:jucys-murphy-four-row-wigner-cusp-benchmark">en/quantum-observable-universe/#rem:jucys-murphy-four-row-wigner-cusp-benchmark</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Empirical comparison of the <code class="language-math math-inline">[k^4]</code> <code class="language-math math-inline">A = 16</code> zero-crossing, <code class="language-math math-inline">q</code>-Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> isobar cusp, and <code class="language-math math-inline">O(1)</code> mass-table evaluation across <code class="language-math math-inline">2{,}542</code> nuclides.</strong> <em>Archimedean comparison boundary.</em> At the proton-anchored parameter <code class="language-math math-inline">q_0 \approx 1.10997858</code> (<code class="language-math math-inline">h_0 = q_0 - q_0^{-1} \approx 0.20906030</code>, <code class="language-math math-inline">\hbar_{q_0} = 1 - q_0^{-1} \approx 0.09908172</code>) [@codata2022; @pdg2024], <a href="../../../../../en/quantum-observable-universe/#prop:jucys-murphy-four-row-wigner-cusp">the four-row Jucys--Murphy and <code class="language-math math-inline">q</code>-Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> proposition</a> evaluates in <code class="language-math math-inline">O(1)</code> arithmetic operations per nuclide via the Okounkov--Vershik and Cherednik spectrum [@okounkov-vershik1996; @cherednik1992], sweeping all <code class="language-math math-inline">2{,}542</code> experimentally measured bound nuclides (<code class="language-math math-inline">A \ge 2</code>) of the 2020 Atomic Mass Evaluation [@ame2020] at high precision in under <code class="language-math math-inline">25\;\mathrm{ms}</code> with zero fitted nuclear parameters.</p>
+<ol>
+<li>
+<p><em>Pauli multiplicity sandwich and Coester floor.</em> At multiplicity <code class="language-math math-inline">d = 4</code> (<code class="language-math math-inline">A = 5</code> single-nucleon coupling to a closed <code class="language-math math-inline">{}^4\mathrm{He}</code> quartet), the antisymmetrizer ratio evaluates to <code class="language-math math-inline">f_4(q_0) = -(q_0^4 + q_0^{-4}) / (2[4]_{q_0}) \approx -0.264830</code>, exceeding the classical <code class="language-math math-inline">-1/4 = -0.25</code> Pauli weight by <code class="language-math math-inline">5.93\%</code>; at <code class="language-math math-inline">d = 16</code> (<code class="language-math math-inline">A = 17</code> coupling outside <code class="language-math math-inline">{}^{16}\mathrm{O}</code>), <code class="language-math math-inline">f_{16}(q_0) \approx -0.112220</code> exceeds <code class="language-math math-inline">-1/16 = -0.0625</code> by <code class="language-math math-inline">79.55\%</code>, converging strictly from below toward the nonzero asymptotic Coester floor <code class="language-math math-inline">-h_0 / 2 \approx -0.104530 &#x3C; 0</code>.</p>
+</li>
+<li>
+<p><em>Automatic <code class="language-math math-inline">[k^4]</code> zero-crossing at <code class="language-math math-inline">{}^{16}\mathrm{O}</code> and mid-shell repulsive turn.</em> Without imposing inter-shell <code class="language-math math-inline">\mathrm{SU}(16)</code> symmetry or Saito orthogonality projectors by hand [@saito1969], the cumulative four-row spin--isospin trace <code class="language-math math-inline">S_\alpha(k; q_0) = -\tfrac{1}{2}[4]_{q_0}[k]_{q_0}[k - 4]_{q_0}</code> is net attractive on the light <code class="language-math math-inline">\alpha</code>-conjugate nuclei <code class="language-math math-inline">A \in \{4, 8, 12\}</code>, vanishes identically at the closed tetrahedral <code class="language-math math-inline">p</code>-shell <code class="language-math math-inline">A = 16</code> (<code class="language-math math-inline">{}^{16}\mathrm{O}</code>), and turns strictly repulsive throughout the <code class="language-math math-inline">A = 20\text{--}56</code> mid-shell band:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="right"><code class="language-math math-inline">\alpha</code>-count <code class="language-math math-inline">k</code></th>
+<th>Nuclide (<code class="language-math math-inline">A = 4k</code>)</th>
+<th align="right">Step <code class="language-math math-inline">\Delta E_\alpha(k; q_0)</code></th>
+<th align="right">Cumulative <code class="language-math math-inline">S_\alpha(k; q_0)</code></th>
+<th align="right">Per-nucleon <code class="language-math math-inline">S_\alpha(k; q_0) / A</code></th>
+<th align="right">Isobar <code class="language-math math-inline">N_n = Z</code> prefactor <code class="language-math math-inline">\tfrac{1}{2}(q_0^{2k - 4} + q_0^{-(2k - 4)})</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><code>1</code></td>
+<td><code class="language-math math-inline">{}^4\mathrm{He}</code> (<code>4</code>)</td>
+<td align="right"><code>+6.2543</code></td>
+<td align="right"><code>+6.2543</code></td>
+<td align="right"><code>+1.5636</code></td>
+<td align="right"><code>1.0219</code></td>
+</tr>
+<tr>
+<td align="right"><code>2</code></td>
+<td><code class="language-math math-inline">{}^8\mathrm{Be}</code> (<code>8</code>)</td>
+<td align="right"><code>+2.0548</code></td>
+<td align="right"><code>+8.3092</code></td>
+<td align="right"><code>+1.0386</code></td>
+<td align="right"><code>1.0000</code></td>
+</tr>
+<tr>
+<td align="right"><code>3</code></td>
+<td><code class="language-math math-inline">{}^{12}\mathrm{C}</code> (<code>12</code>)</td>
+<td align="right"><code>-2.0548</code></td>
+<td align="right"><code>+6.2543</code></td>
+<td align="right"><code>+0.5212</code></td>
+<td align="right"><code>1.0219</code></td>
+</tr>
+<tr>
+<td align="right"><code>4</code></td>
+<td><code class="language-math math-inline">{}^{16}\mathrm{O}</code> (<code>16</code>)</td>
+<td align="right"><code>-6.2543</code></td>
+<td align="right"><code>0.0000</code></td>
+<td align="right"><code>0.0000</code></td>
+<td align="right"><code>1.0884</code></td>
+</tr>
+<tr>
+<td align="right"><code>5</code></td>
+<td><code class="language-math math-inline">{}^{20}\mathrm{Ne}</code> (<code>20</code>)</td>
+<td align="right"><code>-10.7272</code></td>
+<td align="right"><code>-10.7272</code></td>
+<td align="right"><code>-0.5364</code></td>
+<td align="right"><code>1.2025</code></td>
+</tr>
+<tr>
+<td align="right"><code>6</code></td>
+<td><code class="language-math math-inline">{}^{24}\mathrm{Mg}</code> (<code>24</code>)</td>
+<td align="right"><code>-15.6689</code></td>
+<td align="right"><code>-26.3960</code></td>
+<td align="right"><code>-1.0998</code></td>
+<td align="right"><code>1.3691</code></td>
+</tr>
+<tr>
+<td align="right"><code>7</code></td>
+<td><code class="language-math math-inline">{}^{28}\mathrm{Si}</code> (<code>28</code>)</td>
+<td align="right"><code>-21.2954</code></td>
+<td align="right"><code>-47.6914</code></td>
+<td align="right"><code>-1.7033</code></td>
+<td align="right"><code>1.5956</code></td>
+</tr>
+<tr>
+<td align="right"><code>10</code></td>
+<td><code class="language-math math-inline">{}^{40}\mathrm{Ca}</code> (<code>40</code>)</td>
+<td align="right"><code>-44.9589</code></td>
+<td align="right"><code>-156.1302</code></td>
+<td align="right"><code>-3.9033</code></td>
+<td align="right"><code>2.7488</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>
+<p><em>Linear Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> cusp and spatial coordination screening.</em> Across even-even <code class="language-math math-inline">A = 4k</code> isobars (<code class="language-math math-inline">N_n = 2(k + \delta)</code>, <code class="language-math math-inline">Z = 2(k - \delta)</code>, isospin <code class="language-math math-inline">T = \lvert N_n - Z \rvert / 2 = 2\lvert\delta\rvert</code>), the exact shift <code class="language-math math-inline">\Delta S_{\mathrm{iso}}(k, \delta; q_0) = -\tfrac{1}{2}[2]_{q_0}(q_0^{2k - 4} + q_0^{-(2k - 4)})[\lvert\delta\rvert]_{q_0}[\lvert\delta\rvert + 2]_{q_0}</code> reproduces Wigner's <code class="language-math math-inline">\mathrm{SU}(4)</code> supermultiplet cusp <code class="language-math math-inline">-\tfrac{1}{2}T(T + 4)</code> [@wigner1937] at <code class="language-math math-inline">q \to 1</code>, predicting an <code class="language-math math-inline">N_n = Z</code> discrete second-difference curvature larger than the adjacent <code class="language-math math-inline">\lvert\delta\rvert = 1</code> flank curvature (consistent with the measured AME2020 curvature enhancement ratios <code class="language-math math-inline">1.86</code> at <code class="language-math math-inline">A = 16</code>, <code class="language-math math-inline">1.98</code> at <code class="language-math math-inline">A = 24</code>, and <code class="language-math math-inline">2.07</code> at <code class="language-math math-inline">A = 40</code>). Because the unscreened all-pairs trace weights every nucleon pair equally regardless of spatial separation, <code class="language-math math-inline">S_{\mathrm{JM}} / A</code> grows super-linearly from a median of <code class="language-math math-inline">+0.15</code> on <code class="language-math math-inline">A \le 16</code> (<code class="language-math math-inline">65</code> nuclides) and <code class="language-math math-inline">-4.19</code> on <code class="language-math math-inline">A = 17\text{--}56</code> (<code class="language-math math-inline">327</code> nuclides) to <code class="language-math math-inline">-4{,}679.3</code> on <code class="language-math math-inline">A \ge 121</code> (<code class="language-math math-inline">1{,}446</code> nuclides); under a conditional finite-range coordination cap restricting inter-cell reflections on the three-dimensional <code class="language-math math-inline">q</code>-tetrahedral complex to a local five-cell tetrahedral neighborhood (<code class="language-math math-inline">z_{\mathrm{nn}} \le 12</code>), the per-nucleon trace remains <code class="language-math math-inline">O(1)</code> across the entire chart (<code class="language-math math-inline">+0.38</code> on <code class="language-math math-inline">A \le 16</code>, <code class="language-math math-inline">-0.65</code> on <code class="language-math math-inline">A = 17\text{--}56</code>, and <code class="language-math math-inline">-1.79</code> on <code class="language-math math-inline">A \ge 121</code>), while the local symmetry prefactor <code class="language-math math-inline">\tfrac{1}{2}(q_0^{2k_{\mathrm{loc}} - 4} + q_0^{-(2k_{\mathrm{loc}} - 4)})</code> rises monotonically from <code class="language-math math-inline">1.0000</code> (<code class="language-math math-inline">k_{\mathrm{loc}} = 2</code>) to <code class="language-math math-inline">1.0884</code> (<code class="language-math math-inline">k_{\mathrm{loc}} = 4</code>) and <code class="language-math math-inline">1.2025</code> (<code class="language-math math-inline">k_{\mathrm{loc}} = 5</code>).</p>
+</li>
+<li>
+<p><em>Light-cluster Betti cumulants and three-dimensional contact-volume density.</em> Grading <code class="language-math math-inline">{}^2\mathrm{H}</code>, <code class="language-math math-inline">{}^3\mathrm{H}</code>, and <code class="language-math math-inline">{}^4\mathrm{He}</code> by the edge-cycle-cavity ranks <code class="language-math math-inline">(E, b_1, b_2) = (1, 0, 0)</code>, <code class="language-math math-inline">(3, 1, 0)</code>, and <code class="language-math math-inline">(6, 3, 1)</code> on <code class="language-math math-inline">(K_2, \partial\Delta^2, \partial\Delta^3)</code> avoids edge double-counting on <code class="language-math math-inline">\Delta^3</code> and extracts from AME2020 comparison data the irreducible reference cumulants <code class="language-math math-inline">\varepsilon_{\mathrm{edge}} = B({}^2\mathrm{H}) \approx 2.2246\;\mathrm{MeV}</code>, <code class="language-math math-inline">\varepsilon_{\mathrm{loop}} = B({}^3\mathrm{H}) - 3 B({}^2\mathrm{H}) \approx 1.8081\;\mathrm{MeV}</code>, and <code class="language-math math-inline">\varepsilon_{\mathrm{cav}} = B({}^4\mathrm{He}) - 3 B({}^3\mathrm{H}) + 3 B({}^2\mathrm{H}) \approx 9.5240\;\mathrm{MeV}</code> (<code class="language-math math-inline">6 \varepsilon_{\mathrm{edge}} + 3 \varepsilon_{\mathrm{loop}} + \varepsilon_{\mathrm{cav}} = 28.2957\;\mathrm{MeV}</code>). As an untuned scale diagnostic at <code class="language-math math-inline">A = 2</code>, the inverse three-dimensional Jackson contact volume <code class="language-math math-inline">(\pi \hbar_{q_0}^3)^{-1} \approx 327.2424</code> lifts a <code class="language-math math-inline">6.84\;\mathrm{keV}</code> one-dimensional strand trace to <code class="language-math math-inline">2.2383\;\mathrm{MeV}</code> (<code class="language-math math-inline">+0.62\%</code> relative to <code class="language-math math-inline">2.2246\;\mathrm{MeV}</code>), while the reduced pion-recoil scale <code class="language-math math-inline">E_{\pi,\mathrm{red}} = m_{\pi^\pm}^2 / m_N \approx 20.7473\;\mathrm{MeV}</code> [@pdg2024] brackets <code class="language-math math-inline">B({}^2\mathrm{H})</code> between the parameter-free balanced step <code class="language-math math-inline">(q_0^{1/2} - q_0^{-1/2}) E_{\pi,\mathrm{red}} \approx 2.1658\;\mathrm{MeV}</code> (<code class="language-math math-inline">-2.64\%</code>) and forward step <code class="language-math math-inline">(q_0 - 1) E_{\pi,\mathrm{red}} \approx 2.2818\;\mathrm{MeV}</code> (<code class="language-math math-inline">+2.57\%</code>).</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/jucys-murphy-four-row-wigner-cusp-benchmark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/jucys-murphy-four-row-wigner-cusp-benchmark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:jucys-murphy-four-row-wigner-cusp-benchmark</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Empirical comparison of the $[k^4]$ $A = 16$ zero-crossing, $q$-Wigner $\mathrm{SU}(4)$ isobar cusp, and $O(1)$ mass-table evaluation across $2{,}542$ nuclides</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp</dd>
+<dt>cites</dt><dd><ul><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li><li>references/wigner1937</li><li>references/saito1969</li><li>references/okounkov-vershik1996</li><li>references/cherednik1992</li></ul></dd>
+<dt>tags</dt><dd><ul><li>jucys-murphy</li><li>wigner-su4</li><li>oxygen-16</li><li>alpha-clustering</li><li>ame2020</li><li>benchmark</li><li>pauli-exclusion</li></ul></dd>
+<dt>text</dt><dd>jucys-murphy-four-row-wigner-cusp-benchmark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

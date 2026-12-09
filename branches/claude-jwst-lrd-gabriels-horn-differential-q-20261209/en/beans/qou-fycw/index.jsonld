@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fycw",
+  "dcterms:title": "Conjecture conj:h2-lp-dual-binding: prove the LP-dual selects the interleaved H2 ordering",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:44:04Z",
+  "dcterms:modified": "2026-12-07T23:44:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fycw--conjecture-conjh2-lp-dual-binding-prove-the-lp-dua.md"
+  },
+  "dcterms:description": "Tracking bean for conj:h2-lp-dual-binding (molecular-construction/h2-lp-dual-binding). Open: that the Markov-trace minimiser over strand orderings is the interleaved ordering [p1,e2,p2,e1] and that y_cov* > 0. Conditional on conj:q-integer-mass-formula. Lean ref QOU.Observations.h2_lp_dual_binding. Computation status 'failed' (h2-integer-lp witness allPassed false). Resolve by a proof or a refutation; no fitted or measured inputs in a proof. Filed by qou-jaqj."
+}

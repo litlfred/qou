@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pq2p",
+  "dcterms:title": "Triage PR #8519: Paper PDF: LaTeX build, publish on merge, branch diff PDFs; fix bib + READMEs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-20T08:00:00Z",
+  "dcterms:modified": "2026-11-24T09:20:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c20n/",
+    "dcterms:identifier": "qou-c20n",
+    "dcterms:title": "Session: coordinator 2026-11-20 — consolidate stalled work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pq2p--triage-pr-8519-paper-pdf-latex-build-publish-on-me.md"
+  },
+  "dcterms:description": "Open PR #8519 (`claude/modest-heisenberg-k201yv`, opened 2026-11-18) had no bean: none named in its title or branch, none citing it.\nFound by the W6 session review (`docs/coordination/2026-11-20-session-review.md`).\n\n- Origin session(s): session_01EucfRmMzrEARLFNgZfhwsQ\n- Owner: W5\n- Task: give the PR a verdict (merge candidate / needs rework / port core / close as superseded) and record it here.\n- Nothing has been decided about its content.\n\nCreated by W6, https://claude.ai/code/session_01VQDpPgX3UVCddvq75ab4EV\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9182 (7238e88f72c)."
+}

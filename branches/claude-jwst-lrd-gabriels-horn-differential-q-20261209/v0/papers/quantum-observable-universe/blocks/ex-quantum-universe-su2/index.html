@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex:quantum-universe-su2</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:quantum-universe-su2",
+  "kind": "example",
+  "title": "$\\mathrm{SU}(2)$ as a quantum universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/ex-rigid-monoidal-vect"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
+    "papers/quantum-observable-universe/blocks/ex-su2-characters-and-quantum-dimension"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
+  "cites": [
+    "references/kassel1995"
+  ],
+  "tags": [
+    "su2",
+    "quantum"
+  ],
+  "leanRef": "qou:QOU.Examples.su2QuantumUniverse",
+  "text": "quantum-universe-su2.md",
+  "leanSource": "quantum-universe-su2.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-quantum-universe-su2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>ex:quantum-universe-su2</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-quantum-universe-su2</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:quantum-universe-su2">en/quantum-observable-universe/#ex:quantum-universe-su2</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example I.1.11</span> <strong><code class="language-math math-inline">\mathrm{SU}(2)</code> as a quantum universe.</strong> Continuing <a href="../../../../../en/quantum-observable-universe/#ex:rigid-monoidal-vect">rigid monoidal Vect</a>, the <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> axioms are checked here for <code class="language-math math-inline">G = \mathrm{SU}(2)</code>.</p>
+<p><strong>(i) Category.</strong> <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}(2))</code> is the category of finite-dimensional complex representations. This is a <code class="language-math math-inline">\mathbb{C}</code>-linear rigid <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-category">monoidal category</a>. The <code class="language-math math-inline">G</code>-action on tensor products is diagonal; on duals it is the contragredient.</p>
+<p><strong>(ii) Frobenius--Hopf object.</strong> <code class="language-math math-inline">A = \mathcal{O}(\mathrm{SU}(2))</code> is the coordinate ring. Its Hopf structure encodes the group operations (see <a href="../../../../../en/quantum-observable-universe/#tbl:quantum-universe-su2-table1-data">Table 1</a>). The <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> is positive definite.</p>
+<p><strong>(iii) Fibre functor.</strong> <code class="language-math math-inline">\tau \colon \mathrm{Rep}(\mathrm{SU}(2)) \to \mathrm{Vect}_{\mathbb{C}}</code> is the forgetful functor. It is exact, faithful, and monoidal. By Tannaka--Krein duality, <code class="language-math math-inline">G \cong \mathrm{Aut}^{\otimes}(\tau)</code>.</p>
+<p><strong>(iv) Differential calculus.</strong> The left-invariant calculus on <code class="language-math math-inline">\mathrm{SU}(2)</code> provides <code class="language-math math-inline">\Omega^1(A) = \mathrm{span}\{\omega_1, \omega_2, \omega_3\}</code>. The universal derivation <code class="language-math math-inline">d \colon A \to \Omega^1(A)</code> acts by <code class="language-math math-inline">df = \sum_i (\partial_i f) \omega_i</code>.</p>
+<p><strong>(v) Braiding.</strong> In <code class="language-math math-inline">\mathrm{Rep}(\mathrm{SU}(2))</code> the braiding is the flip <code class="language-math math-inline">c_{V,W}(v \otimes w) = w \otimes v</code>, which is symmetric: <code class="language-math math-inline">c_{W,V} \circ c_{V,W} = \mathrm{id}</code>. The first axiom asks for the ordering <code class="language-math math-inline">\prec_c</code> that a braiding induces on the basis indexed by braid words. That ordering is well-founded for any braiding, the flip included, as the statement on braiding-induced orderings in the next chapter makes precise; non-symmetry <code class="language-math math-inline">c_{V,V}^{2} \neq \mathrm{id}</code> is not used on words. So the example verifies all four axioms. What the flip lacks is non-symmetry on states: each crossing has order two, so exchange on states closes into chains. The example is the <em>symmetric point</em> of a one-parameter family whose braiding is not symmetric: the representation categories of the quantum deformation of <code class="language-math math-inline">\mathrm{SU}(2)</code>, constructed in the next chapter. On <code class="language-math math-inline">V \otimes V</code> the braiding of a member of that family acts on the symmetric and antisymmetric parts by two scalars with product <code class="language-math math-inline">-1</code> whose ratio is not <code class="language-math math-inline">-1</code>, so it satisfies a quadratic relation with two distinct roots and is not symmetric <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. Items (i)--(iv) deform to the family with the same simple objects and the same Clebsch--Gordan rule, the Haar state <code class="language-math math-inline">h_A</code> in place of the Haar measure, and the three-dimensional left-covariant calculus in place of the left-invariant forms; what changes away from the symmetric point is both the braiding, which for a generic member of the family has infinite order on states, and the trace symmetry on the quantised coordinate ring, where <code class="language-math math-inline">h_A</code> ceases to vanish on commutators and becomes twisted by Woronowicz's modular Nakayama automorphism <code class="language-math math-inline">\nu</code> (<code class="language-math math-inline">h_A(ab) = h_A(b\,\nu(a))</code>) while untwisted trace symmetry persists on the Cartan weight centralizer and on ribbon traces of representations. In a suitable normalisation the deformed braiding is the flip plus a diagonal correction that vanishes at the symmetric point, which is the sense in which the symmetric example is the limit of the braided ones.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/quantum-universe-su2.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/quantum-universe-su2.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>ex:quantum-universe-su2</dd>
+<dt>kind</dt><dd>example</dd>
+<dt>title</dt><dd>$\mathrm{SU}(2)$ as a quantum universe</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-frobenius-pairing</li><li>papers/quantum-observable-universe/blocks/ex-rigid-monoidal-vect</li></ul></dd>
+<dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering</li><li>papers/quantum-observable-universe/blocks/ex-su2-characters-and-quantum-dimension</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-universe</dd>
+<dt>cites</dt><dd>references/kassel1995</dd>
+<dt>tags</dt><dd><ul><li>su2</li><li>quantum</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Examples.su2QuantumUniverse</dd>
+<dt>text</dt><dd>quantum-universe-su2.md</dd>
+<dt>leanSource</dt><dd>quantum-universe-su2.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

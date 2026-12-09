@@ -1,0 +1,2201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyhecke.atom carries THREE inconsistent nucleon constructions (nets differ by 24%) and different consumers read different ones (qou-1qsw)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1qsw",
+  "dcterms:title": "pyhecke.atom carries THREE inconsistent nucleon constructions (nets differ by 24%) and different consumers read different ones",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:24:57Z",
+  "dcterms:modified": "2026-11-29T10:26:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1qsw--pyheckeatom-carries-three-inconsistent-nucleon-con.md"
+  },
+  "dcterms:description": "Surfaced by the `qou-cds1` takeover work (`74a52d3486`), which recorded it as\n**\"New, and it is a defect in the tree, not in this bean: ... Not filed as its\nown bean yet.\"** Filing it so it stops living inside another bean's history.\n\n## The defect\n\n`pyhecke.atom` carries three mutually inconsistent nucleon constructions, and\ntheir Markov-trace nets disagree by up to ~24 %:\n\n| constructor | crossings | net |\n|---|---|---|\n| `build_nucleon_nf` | 9 | `-0.1883216147` |\n| `build_atom_nf_exact` | 11, interleaved | `-0.2272041420` |\n| `nucleon_gen_chains` | 11, gen-grouped | `-0.2332458961` |\n\nThe two 11-crossing models carry the **same multiset of typed crossings** and\ndiffer only in ORDER — `build_atom_nf_exact` interleaves gen-0/gen-1,\n`nucleon_gen_chains` emits all gen-0 then all gen-1. `H_3(q)` is not commutative\nacross generators, so these are genuinely different elements; their nets differ\nby 2.6 %.\n\n## Why it bites — the consumers are split\n\nDifferent call sites read different constructions, so \"the nucleon\" is not one\nobject in this codebase:\n\n- the exact atom/mass path uses `build_atom_nf_exact`\n- the module constants `PROTON_NF` / `NEUTRON_NF` are `build_nucleon_nf`\n- the fork-pricing probe reads `_PROTON_G0` / `_G1`\n\nA result quoted from one path is not comparable with a result quoted from\nanother, and nothing in the tree marks which is which.\n\n## Prior art the fix must respect\n\n`build_nucleon_nf` omits the 2-`sigma_0` gluon dressing **deliberately** — its\nown docstring says *\"No separate gluon dressing — B_3 IS the gluon structure\"*.\nSo this is not simply \"one is missing crossings\"; the 9-crossing model is a\ndifferent physical convention, not a truncation bug. Any consolidation has to\ndecide which convention is canonical rather than assume the longest wins.\n\n`qou-bg3w`'s `Delta_L` (`-0.233198`) is the **gen-grouped** one, which the first\nversion of the cds1 exclusion probe never touched — an example of the confusion\nthis causes reaching a real analysis.\n\n## What is needed\n\n1. Determine which construction is canonical (owner call if the gluon-dressing\n   convention is genuinely open).\n2. Make the non-canonical ones either aliases, or explicitly-named variants that\n   a reader cannot pick up by accident.\n3. Re-point the split consumers; check whether any committed witness carries a\n   value from a now-non-canonical constructor.\n\nNot started. Filed from the cds1 takeover record, not re-measured here — the\nnumbers above are quoted from that probe's output, and step 1 should re-verify\nthem before acting.\n\n\n## 2026-08-29 — VERIFIED, and two corrections to the entry above\n\nThe entry above was written from the cds1 takeover's record and said so. Having\nnow re-measured, its verdict stands but **two of its statements were wrong**,\none of them mine.\n\n### Correction 1 — those are n-minus-p DIFFERENCES, not per-nucleon nets\n\nThe table above presents the three numbers as each construction's \"net\",\nwhich reads as a property of one nucleon. It is not. The probe computes\n`net = sum(delta(neutron, proton))` — the **Delta_L difference** between the\nneutron and proton NFs. A per-nucleon sum gives entirely different values\n(`build_nucleon_nf(['u','u','d'])` sums to `+0.9991251242`), so anyone\nchecking the table against a single nucleon would find it irreproducible and\nconclude the record was wrong.\n\n### Correction 2 — the consumer split is far wider than \"three call sites\"\n\nMeasured across `computations/`, `tools/` and `qou-mass/`, excluding\n`_deprecated/` and `pyhecke.atom` itself:\n\n| model | crossings | Delta_L (n - p) | in-repo readers |\n|---|---|---|---|\n| `build_nucleon_nf` | 9 | `-0.1883216147` | 10 direct, + 8 via `PROTON_NF`/`NEUTRON_NF` |\n| `build_atom_nf_exact` | 11, interleaved | `-0.2272041420` | 6 |\n| `nucleon_gen_chains` / `_PROTON_G0` | 11, gen-grouped | `-0.2332458961` | **53** |\n\nNot \"the fork-pricing probe\" — **53 files**, and they include canonical\nmass/binding producers: `binding_canonical.py`, `closed_form_tau_M.py`,\n`pn_alpha_lp_dual.py`, `tau_M_proton_closed_form_phase5l1.py`,\n`binding_multibond_wenzl.py`, `terms_2_3_atom_per_gen_mpfr_50dps.py`. The\ngen-grouped model is not a probe-local choice; it is what most of the compute\nsurface actually reads.\n\nSpreads: **23.85 %** between the extremes, **2.66 %** between the two\n11-crossing models (which differ only in generator ORDER, `H_3(q)` being\nnon-commutative across generators).\n\nAll three values reproduced exactly by re-running\n`computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py` on `main`.\n\n### New, and separable — `pyhecke.atom` computes in float64\n\nMeasured on import:\n\n    pyhecke.atom.h      -> float   0.20906029879563937\n    PROTON_NF[0]        -> float  -0.0996576539713873   (all six coords float)\n\n`build_nucleon_nf` seeds `nf = [1.0, 0, 0, 0, 0, 0]` and the module-level `h` is\na Python float, so `PROTON_NF` / `NEUTRON_NF` — module constants that 8 files\nread — are float64 objects. Under AGENTS.md §\"PROBES ARE NOT EXEMPT\" that is a\ndefect on its own, independent of which construction is canonical, and it is\nworth fixing first: it is mechanical, it does not require the convention ruling,\nand it makes the comparison between the three models trustworthy at more than\n~15 digits.\n\n### Still not patched, deliberately\n\nWhich construction is canonical is a convention question — the 9-crossing model\nomits gluon dressing **by design** — and re-pointing 53 readers on my own\njudgement would be exactly the kind of unilateral move the anti-laundering rules\nexist to prevent. The measurement is the deliverable here; the ruling is the\nowner's.\n\n\n## 2026-08-29 — the float64 half is DONE; the convention half is what remains\n\n`build_nucleon_nf_mp` added to `pyhecke.atom` (float-free, at the true 50-dps\n`q_0`), additive, no consumer moved.\n\n**The trap worth recording, because the one-line fix is the wrong one.** The\nmodule already has a float-free path — `hm_exact` over `Fraction` — and routing\nthis builder through it is a two-character change. It would have been a\nregression of about eleven orders of magnitude:\n\n    float64 builder vs mp at true q_0    1.4e-16 relative  (proton)\n    Fraction path  vs mp at true q_0     1.66e-5 relative  = 16.6 ppm\n\nbecause `_Q_FRAC = Fraction(111, 100)`, i.e. the Fraction path is exact\narithmetic at `q = 1.11`, not at `q_0 = 1.1099785827513808`. gram.py documents\nthe 1.93e-5 gap on `q` itself at `_Z_FRAC`; the 1.66e-5 above is what that\npropagates to on this builder's output, measured. **Float-free and correct are\ndifferent properties**, and a NO-FLOAT64 sweep that reaches for the nearest\nFraction path will silently trade 1e-16 for 1e-5. The docstring says this at\nthe site where the next person will reach for `hm_exact`.\n\nAlso checked rather than assumed: `_hm_mp` tests `nf[si] == 0` where the float\n`hm` tests `abs(nf[si]) < 1e-15`. Had the mp twin inherited that cutoff the\nwhole mp path would have been capped at float64 no matter the dps.\n\n**Nothing moved.** The float builder was already correct to its own precision,\nso this extends precision rather than fixing a value; `PROTON_NF`/`NEUTRON_NF`\nand all 53 readers are untouched.\n\n### What is left on this bean\n\nOnly the convention question, and it is unchanged: which of the three nucleon\nconstructions is canonical, given that the 9-crossing model omits gluon\ndressing by design. That needs the owner. When it is settled, the mp builder is\nthe precision-correct base to re-point onto — and the same warning applies to\nwhatever is done for the two 11-crossing models: build them on `hm_mp`, not on\n`hm_exact`.\n\n\n## 2026-08-29 — RESOLVED on the owner's criterion (gamma-gamma + SDP), and the split is worse than filed\n\nOwner: *\"what are the three? it should follow \\g\\g and SDP. investigate and\nresolve\"* — and, separately, *\"why would we omit gluon by design? i did not\ndesign that\"*.\n\n### RETRACTION: \"omits gluon dressing by design\" was never a design decision\n\nEvery prior entry on this bean, and two PR bodies, said the 9-crossing model\nomits the gluon term **by design**. That phrasing is mine. Its only source is\n`build_nucleon_nf`'s own docstring — *\"No separate gluon dressing — B_3 IS the\ngluon structure\"* — an unsourced assertion that cites no proposition, no ILP\nand no SDP. AGENTS.md is explicit that a source file's own status note is not\nauthoritative, and I treated one as a ruling and propagated it. Withdrawn.\n\n### The three, precisely\n\n| # | builder | word | crossings |\n|---|---|---|---|\n| 1 | `build_nucleon_nf` -> `PROTON_NF`/`NEUTRON_NF` | B_3(6) + quarks(3) | **9** |\n| 2 | `build_atom_nf` / `build_atom_nf_exact` | B_3(6) + quarks(3) + gluon 2.sigma_0(2), **in braid order** | **11** |\n| 3 | `nucleon_gen_chains` + `binding_canonical._nucleon_word` | the same 11, **re-sorted to all-gen-0 then all-gen-1** | **11** |\n\n### Resolution part 1 — the gluon term is derived, so 9 is excluded\n\n`computations/sdp_gamma_gamma_to_qqbar.py` decomposes the proton into FOUR SDP\ncomponents:\n\n    H_3 SDP for the inner Borromean braid B_3\n    H_3 SDP for each quark pair (uu, ud, dd)\n    H_2 SDP for the 2.sigma_0 gluon self-coupling      <-- separate component\n    LR cross-level embedding to combine into H_3\n\n6 + 3 + 2 = **11**. The gluon self-coupling is its own SDP, not something B_3\nalready contains, and `prop:mass-endomorphism-tower` carries its ILP\nderivation (cited at the gluon lines of `build_atom_nf`). So the 9-crossing\nmodel drops a derived component. **Excluded.** Docstring corrected in place.\n\n### Resolution part 2 — the re-sorting is NOT trace-preserving, and it is 82 %\n\nMeasured at 50 dps on the REAL module constants (`_PROTON_G0`/`_G1`), not a\nhand transcription. The two 11-crossing forms carry an **identical multiset**\nof (template, generator):\n\n    Counter({('sigma',0): 6, ('inv',1): 3, ('avg',0): 1, ('avg',1): 1})\n\nfor both. They differ only in ORDER. Yet:\n\n    tr_M braid-order  = 0.62932840220292191817\n    tr_M gen-grouped  = 1.1457596924573008697\n    relative diff     = 0.820607        <-- 82 %, not the 2.66 % filed above\n\n**The 2.66 % in the entry above is on `net`, not on `tr_M`.** `net` is a sum of\nNF coordinates; `tr_M` is what `binding_canonical` actually feeds into\n`closed_form_tau_M`. On the quantity that reaches the physics the disagreement\nis 82 %.\n\nsigma_0 and sigma_1 do not commute in H_3(q), so re-sorting a braid word is not\na re-parameterisation — it is a different element. Nothing in the SDP framework\nlicenses it: it says the components are solved separately and then **LR\ncross-level embedded**, which is not \"concatenate all gen-0 crossings then all\ngen-1\".\n\n### Where the fault actually lies — NOT in `nucleon_gen_chains`\n\n`nucleon_gen_chains` is legitimate **as a per-generator decomposition**. Its\nintended consumer is `_chain_V_full` / `atom_per_generator_volumes`, which\nmultiplies within ONE generator and ADDS the two — it never forms `g0 . g1`.\nUsed that way there is no defect.\n\nThe defect is `binding_canonical._nucleon_word(g0, g1)`, which concatenates\nthem into a word and hands it to `tr_M_via_wenzl_bridge_mpfr` as tau_p / tau_n.\nThat is the one step that is unlicensed, and it is on the canonical binding\npath.\n\n### Verdict\n\n**Canonical = #2, the 11-crossing braid-order word.** #1 drops a derived SDP\ncomponent; #3 is #2's crossings in an order no relation justifies, differing by\n82 % on the trace.\n\n### NOT executed — this needs sequencing, not a unilateral sweep\n\nCorrecting `_nucleon_word` moves canonical binding numbers by ~82 % on tau_p /\ntau_n. That is not a change to make in the same turn as the finding. What is\ndone here: the false docstring is corrected (no number moves), and the finding\nis recorded with its evidence. The remediation — and which of the 53 readers\nare on the volume path (fine) versus the word path (not) — is the next piece.\n\n\n## 2026-08-29 (later) — the reader split, and a fairness correction\n\nMeasured over the 53 readers of `_PROTON_G0`/`_NEUTRON_G0`/`nucleon_gen_chains`\n(excluding `_deprecated/` and `pyhecke.atom` itself), classifying each by\nwhether it CONCATENATES the chains into a `(c, d, gen)` word or feeds them to\nthe per-generator volume path:\n\n    WORD-PATH   18   (16 live + 2 in the generated qou-mass mirror)\n    volume/other 35\n\nThe 18 include the canonical mass/binding surface: `binding_canonical`,\n`closed_form_tau_M`, `binding_multibond_wenzl`, `binding_threebody_joint_trace`,\n`tau_M_proton_closed_form_phase5l1`, `mass_at_3A_proper`, `chi_4he_binding_lossless`.\nHeuristic classifier, spot-verified on two — see the correction below, which is\none of them.\n\n### FAIRNESS CORRECTION to the entry above: \"unlicensed\" overstates it\n\nThe previous entry called the concatenation a defect that \"no relation\nlicenses\". The mathematics is unchanged — sigma_0 and sigma_1 do not commute,\nso re-sorting is a different element, and tr_M differs by 82 %. But calling it\nan accident is wrong, and `closed_form_tau_M` says so in its own words:\n\n    # The chain is (c, d, gen) and MONOTONE (all gen 0, then all gen 1),\n\nThat is deliberate and documented. So the corpus does not contain one correct\nconvention and one slip; it contains **two deliberate, mutually incompatible\norderings** — braid order in `build_atom_nf`, monotone order in the tau_M /\nbinding path — and they disagree by 82 % on the quantity that reaches the\nphysics.\n\nThat changes what the remediation IS. It is not swatting a bug: it is\noverturning a documented convention on the strength of the gamma-gamma/SDP\ncriterion, which says the components are LR cross-level embedded rather than\nconcatenated monotonically. Whoever executes it should expect the monotone\nordering to have load-bearing justifications elsewhere that must be found and\nanswered, not merely edited around.\n\n### Sequencing, unexecuted\n\n1. Establish why monotone was chosen — `closed_form_tau_M`'s comment asserts\n   it without a citation, exactly as `build_nucleon_nf`'s gluon docstring did.\n   That parallel is a reason for caution, not for confidence.\n2. Only then re-point the 18, with tau_p/tau_n moving ~82 %.\n3. The 35 volume-path readers are unaffected: `_chain_V_full` multiplies within\n   ONE generator and `atom_per_generator_volumes` adds, so ordering across\n   generators never arises there.\n\n\n## 2026-08-29 — PROVENANCE OF THE MONOTONE CONVENTION: it is an algorithm's input\n## restriction, and one canonical consumer obeys it gratuitously\n\nOwner asked for the provenance. It is fully traced, and it is not physics.\n\n### The chain\n\n1. **The physics is interleaved.** `B_3 = (sigma_0 sigma_1^-1)^3` is the\n   Borromean confinement braid, interleaved by construction — the alternation\n   IS the Borromean structure. `computations/confinement-operator-selection.py`\n   carries it under exactly that name in the operator-selection candidate set,\n   i.e. it is the form the confinement SDP itself ranks.\n\n2. **`chi_all_lambda` accepts only monotone words**, and enforces it:\n\n       for d_mp, g in gens:                  # group + assert monotone\n           if g < last:\n               raise ValueError(f\"non-monotone word: gen {g} after {last}\")\n\n   This is structural, not a check that could be relaxed: it is a fine-Bratteli\n   transfer matrix that applies `O_g` once per generator in increasing order,\n   advancing the Young shape one box at a time (`for g in range(0, n-1)`).\n   There is no state for returning to gen 0 after gen 1.\n\n3. **So the word was re-sorted to fit the routine.** `closed_form_tau_M` says\n   so in the only justification either construction ever offers:\n\n       # The chain is (c, d, gen) and MONOTONE (all gen 0, then all gen 1),\n       # which is what `chi_all_lambda` requires.\n\n   `nucleon_gen_chains` exists to emit that shape.\n\n### What it costs: the monotone word is a DIFFERENT LINK\n\nMeasured at 50 dps, on `B_3` **alone**:\n\n    (s0 s1^-1)^3   tr_M = 0.99856216383678726595     <- Borromean\n    s0^3 s1^-3     tr_M = 0.18006453953550109830     <- monotone re-sort\n    relative diff       = 0.81967618\n\nThe full-nucleon discrepancy is 0.820607, so **essentially all of it is B_3**\n— the quark and gluon crossings contribute almost nothing to the gap. Flattening\nthe alternation does not perturb the Borromean braid; it replaces it with a\ndifferent link, and \"confinement\" is precisely what the alternation encodes.\n\n### The finding that makes this actionable NOW\n\n`binding_canonical` does **not** use `chi_all_lambda`. It uses\n`tr_M_via_wenzl_bridge_mpfr`, and that routine has **no monotonicity\nrestriction** — verified by feeding it the interleaved word directly:\n\n    interleaved -> 0.629328402202921918   (accepted, Borromean order)\n    monotone    -> 1.14575969245730087\n\nSo the canonical binding path is passing a distorted word **gratuitously**. It\ninherited the monotone shape from `nucleon_gen_chains` — whose shape exists for\na *different* routine — and nothing in its own trace path required it.\n\n### Verdict on provenance\n\nThe monotone convention has **no physics derivation**. Its entire justification\nis one routine's input precondition, and it is applied in at least one place\nwhere that routine is not even used. The earlier framing on this bean — \"two\ndeliberate incompatible conventions\" — is too generous: one is the SDP's own\ncandidate and the other is an artifact of a fast character algorithm's\nrestriction, propagated past its origin.\n\n### Consequence for the remediation\n\nThe 18 word-path readers split further, and the split matters:\n\n* **Consumers on `tr_M_via_wenzl_bridge_mpfr` or any non-monotone-restricted\n  trace** — fixable immediately by passing braid order. `binding_canonical` is\n  one, confirmed.\n* **Consumers genuinely on `chi_all_lambda`** — blocked on a character routine\n  that can take a non-monotone word. That is a real piece of work\n  (the fine-Bratteli transfer matrix does not generalise for free), and it is\n  the actual blocker behind the whole convention.\n\n\n## 2026-08-29 — RETRACTION: \"braid order is canonical\" is REFUTED by an independent route\n\nI attempted the gratuitous-consumer fix and it produced a result that refutes\nmy own verdict two entries up. Recording it rather than the fix.\n\n### What I did\n\nAdded `pyhecke.atom.nucleon_braid_word` (braid order, mp) and re-pointed\n`binding_canonical`'s closed-form path onto it. Deuteron, closed-form path:\n\n    BEFORE (monotone)     tr_M_atom = 0.575172243917772   B = 0.435403481607429\n    AFTER  (braid order)  tr_M_atom = 0.151968339204232   B = 0.115039528912109\n\n### Why it is reverted\n\n`binding_canonical`'s own comment says the monotone value is *\"exactly that\nbean's bridge/peel value\"* (qou-4e5k). Checked instead of taking it on trust —\nand the check goes against me. `binding_combiner_markov_peel_fallback.py`\nbuilds from **`atom_braid_word_3A`**, the 3A-strand word. It never passes\nthrough `nucleon_gen_chains`, so it shares no ordering assumption with the H_3\nform. Its committed witness carries\n\n    0.575172243917771870826535\n\ni.e. the **monotone** value, to 24 digits — not the braid-order one.\n\nSo an independent route agrees with monotone and disagrees with braid order.\nThe monotone form looks like the correct H_3 **reduction** of the 3A braid,\neven though it is demonstrably not the literal per-nucleon sub-braid.\n\n### What survives, and what does not\n\nSURVIVES:\n* The provenance. The monotone shape was chosen to satisfy `chi_all_lambda`'s\n  precondition; `closed_form_tau_M` says so and cites nothing else. That is\n  still the origin.\n* The measurement. The two orderings are different elements of H_3(q), 82 %\n  apart on tr_M, essentially all of it from B_3 (81.97 % on B_3 alone).\n* The 9-vs-11 finding, which is independent of ordering: the gamma-gamma SDP\n  decomposition has four components including the H_2 gluon self-coupling, so\n  the 9-crossing model drops a derived one.\n\nDOES NOT SURVIVE:\n* **\"Canonical = the braid-order word.\"** Retracted. Provenance being\n  algorithmic does not make the result wrong, and I treated it as if it did —\n  the inference \"chosen for convenience, therefore incorrect\" is exactly the\n  genetic fallacy, and an independent route now contradicts its conclusion.\n* **\"binding_canonical obeys the constraint gratuitously.\"** Half wrong for a\n  second reason: the path I patched is behind `use_closed_form`, and the\n  default run uses the TRANSFER path via `atom_braid_word_3A`. My first re-run\n  produced byte-identical output, which is how I found this. The default\n  binding numbers were never affected by the monotone question at all.\n\n### The real open question, restated\n\nNot \"which ordering is right\" but: **what is the correct H_3 reduction of the\n3A-strand nucleon, and why does the monotone form reproduce it?** The 3A word\ngives each nucleon its own strand triple, so the crossings may legitimately\ngroup by generator under the reduction. If that is so, the monotone shape is\nright for a structural reason and `chi_all_lambda`'s precondition merely\nhappened to coincide with it — which would be worth writing down, because\nnothing currently records the reason and the next reader will re-run this\nwhole investigation.\n\n`nucleon_braid_word` is kept as a comparison object, with a docstring that says\nplainly it is NOT established as the correct reduction and must not be swapped\nin.\n\n\n## 2026-08-29 — the \"next question\" was already answered on main, and my framing had a category error\n\nI proposed as the next open item: *\"what is the correct H_3 reduction of the 3A\nnucleon, and why does the monotone form reproduce it?\"* It is substantially\nanswered by work that landed 2026-08-25, four days before I posed it. I grepped\nthe ordering question but not the closure question, which is the corpus-grep\ndiscipline failing in the direction it always fails: I checked whether my\n*answer* was known and not whether my *question* was.\n\n### 1. Monotone is the 3A word's OWN convention\n\n`atom_braid_word_3A`'s docstring:\n\n    Matches the chain-walk convention of hecke_core.atom_per_generator_volumes:\n    for each nucleon k, apply intra g_0, intra g_1, then (if include_inter)\n    the appropriate pp/nn/pn crossing at gen 3k+2.\n\nSo the 3A word lays each nucleon down as all-g_0-then-all-g_1 at generators\n3k, 3k+1. `nucleon_gen_chains` mirrors that faithfully. The Markov peel\nagreeing with the monotone H_3 value is therefore **not** independent\ncorroboration of a coincidence — both express the same corpus-wide convention.\nThat is a better reason to keep monotone than \"an independent route agrees\",\nwhich is what I said in the retraction above; the retraction's conclusion was\nright and its stated reason was weaker than the real one.\n\n### 2. My \"different link\" framing was in the wrong category\n\nFrom `docs/audits/2026-08-25-atom-word-closures-are-not-hyperbolic.md`:\n\n    `atom_braid_word_3A` does not return a braid word. Each letter is a triple\n    (c, d, g) meaning c.sigma_g + d.1 — an element of H_n(q), not of the braid\n    group.\n\nThe averaged crossings are literally weight-1 averages over crossing sign\n(`sigma - (h/2).1 = ½sigma + ½sigma^-1`). For 2H there are 5 non-braid letters\n(= 2A+1 in general), so by linearity `tr_M(W)` is a weighted sum of **2^5 = 32**\nlink invariants. **There is no single closure to ask about.**\n\nSo \"the monotone re-sort substitutes a different link for the Borromean braid\"\nis a statement about an object the full nucleon word is not. What survives is\nthe narrower claim, which is a genuine braid comparison because both words are\npure sigma / sigma^-1 with no averaged letters:\n\n    (s0 s1^-1)^3  tr_M = 0.99856216383678726595\n    s0^3 s1^-3    tr_M = 0.18006453953550109830     81.97 % apart\n\nThat stands. Its extension to the full nucleon does not.\n\n### 3. And the consequence is already measured, not conjectural\n\nThe same audit reports, SnapPy-verified: **all 32 branch closures for 2H are\nnon-hyperbolic** — each branch braid is monotone, so its closure is a connected\nsum of (2,k) torus links — with **Vol = 0 for every one**. Beans qou-2pnv,\nqou-d5e8, qou-9ot5; the audit's own headline is that the volume route therefore\ncannot justify `B_sym`.\n\nThat is the real downstream consequence of the monotone convention, it is\nestablished, and it is a strictly bigger finding than the ordering question I\nopened here.\n\n### Where that leaves this bean\n\n* **9-vs-11 (the gluon term)** — still live, still unresolved, and untouched by\n  any of the above. The gamma-gamma SDP has four components; `build_nucleon_nf`\n  drops one. Docstring corrected; no consumer moved.\n* **The ordering question** — closed. Monotone is the corpus convention, applied\n  consistently from the 3A word down. Not a defect.\n* **What I added** — `build_nucleon_nf_mp` (float-free, true q_0) and\n  `nucleon_braid_word` (comparison object, marked not-canonical). Both additive.\n\n\n## 2026-08-29 — WHY the gluon component was dropped: it was not, on any stated\n## ground — and the term's own derivation is now stale\n\nOwner: *\"why was it one component dropped. it should not have been, i dont\nthink\"*. Traced, and the owner's instinct is right in the way that matters —\nbut the finding is larger than \"someone dropped it\".\n\n### The gluon term HAD a derivation, and it was a stability argument\n\n`computations/_deprecated/integer-lp-gluon.py`:\n\n    For each nucleon (proton uud, neutron udd), the 9-crossing element\n    B_3 x Delta_3(quarks) is LP UNSTABLE (Frobenius positivity Gx[gamma] < 0).\n    The integer LP enumerates all feasible gluon combinations from\n    {sigma_0, sigma_1, L+, L-} and selects the one with minimum |tr_M|\n    that is stable at every intermediate step.\n\n    Results:\n      Proton:  sigma_0 -> sigma_0  (2 crossings, 11 total), |tr_M| = 0.027\n      Neutron: L+ -> L-            (4 crossings, 13 total), |tr_M| = 0.112\n\nand the commit that validated it across 82 nuclides\n(`validate_isotope_nf_stability`) records the mechanism:\n\n    Path stability: 2/11 intermediate steps are unstable per nucleon —\n    the terminal gluon pair restores stability (this is by design per\n    integer-lp-gluon.py).\n\nSo the gluon pair is **load-bearing**: it is what makes the per-nucleon path\nLP-stable. Dropping it leaves the nucleon at an LP-infeasible object. That is\nthe sense in which it should not have been dropped, and `build_nucleon_nf`'s\n\"B_3 IS the gluon structure\" never engaged with any of it.\n\n### TWO further findings, and they cut the other way\n\n**(a) The neutron's ILP answer was never implemented.** The LP gives the\nneutron `L+ -> L-`, **4 crossings, 13 total** — a different gluon term from the\nproton's. Every live builder gives the neutron the proton's `2 sigma_0` instead:\n`nucleon_gen_chains` appends `(1,0)` twice unconditionally, and\n`build_atom_nf`'s neutron branch does the same. So the neutron has been carrying\nthe proton's gluon term since the beginning.\n\n**(b) The ILP's premise does not reproduce under convention D.** Measured at\n50 dps with the current D Gram, checking Frobenius positivity at EVERY\nintermediate step (the LP's own criterion, not just the endpoint):\n\n    proton  uud   9  (no gluon)      unstable steps: NONE\n    proton  uud   11 (2 sigma_0)     unstable steps: NONE\n    proton  uud   13 (L+ then L-)    unstable steps: NONE\n    neutron udd   9  (no gluon)      unstable steps: NONE\n    neutron udd   11 (2 sigma_0)     unstable steps: NONE\n    neutron udd   13 (L+ then L-)    unstable steps: NONE\n\nNothing is unstable, so **LP stability no longer selects a gluon term at all**.\n\nThe reason is visible in the ILP's own source. It is built on two things the\ncorpus has since retired:\n\n    line 29:  z = 1.0 / (q0**0.5 + qi0**0.5)     <- convention C\n    line 32:  # Corrected Gram matrix (tr_M(e-) = z^3)\n\nConvention C was excised 2026-08-15, and `tr_M(e-) = z^3` is exactly the trace\nrule `gram.py` marks `# fix 2026-05-19 (was _Z_FRAC ** 3)`. The file also sits\nin `_deprecated/` and computes in float64.\n\n### Where that leaves 9-vs-11\n\nThe honest position is neither \"9 is right\" nor \"11 is right\":\n\n* The gluon term is **derived**, not decorative — so dropping it silently, on a\n  docstring assertion, was wrong. The owner is right about that.\n* But its derivation is **stale in both conventions**: convention C and the\n  pre-2026-05-19 trace rule. Under D its selecting argument evaporates.\n* And the derivation's own neutron result (13 crossings, L+L-) was never\n  implemented, so even on its own terms the corpus does not follow it.\n\n**What is needed is a re-run of the integer LP under convention D with the\ncorrected trace rule.** Until then the gamma-gamma/SDP criterion cannot\nadjudicate 9 vs 11 — not because it is the wrong criterion, but because the\ncomputation that applied it is out of date. That is a bounded, well-specified\npiece of work: the LP is ~200 lines and the D Gram already exists\n(`gram_matrix_mp`).\n\nNot executed here: re-deriving it is a new compute artifact, not a correction,\nand it should be its own scoped piece rather than a tail on a review branch.\n\n\n## 2026-08-29 — the integer LP RE-RUN under convention D: the premise does not survive\n\nOwner: *\"rerun integer LP under convention D\"*. Done —\n`computations/qbeta/integer_lp_gluon_convention_d.py`, witness alongside.\n\nHeld fixed so the comparison isolates the convention: both 9-crossing base\nwords letter for letter, the op set `{s0, s1, L+ = s0.s1, L- = s1.s0}` (both\nL's are POSITIVE crossings, not inverses — I had this wrong in an earlier\nthrowaway check), the every-intermediate-step Frobenius criterion, the\nminimum-|tr_M| objective, `max_depth = 3`. Changed: convention D via\n`gram_matrix_mp` / `tr_m_mp` (so the corrected `tr_M(e-)` rule is used), mpmath\n50 dps, no float64.\n\n### The premise fails\n\n    proton   9-crossing base    LP stable under D?  True\n    neutron  9-crossing base    LP stable under D?  True   min(G.nf) = 0.2175\n\nThe convention-C LP added a gluon term BECAUSE the base was infeasible. Under D\nboth bases are feasible, so **there is no stability pressure to add any\ncrossings**.\n\n### And with the constraint slack, the objective selects on its own\n\n    proton   optimal under D:  s0   ->  1 crossing, 10 total\n    neutron  optimal under D:  s0   ->  1 crossing, 10 total\n\n(41 feasible solutions each.) So under D the LP supports **neither** the shipped\nconstruction (2 sigma_0, 11 crossings, for both nucleons) **nor** its own\nconvention-C answer (11 proton / 13 neutron).\n\n### What that means, stated carefully\n\nThis does not show the gluon term is wrong. It shows the argument that\n*selected* it is gone: minimising |tr_M| is a tie-breaker, and it was only ever\nmeant to choose among stability-feasible options. With stability non-binding the\nLP is answering a different question from the one it was written for, and a\nminimum-trace principle is not on its own a physical selection criterion.\n\n**So the gamma-gamma/SDP criterion still cannot adjudicate 9 vs 11** — not\nbecause it is the wrong criterion, but because under D the LP that applied it\nhas no constraint left to bite. Settling the crossing budget needs a selection\nprinciple that is binding under D. Candidates worth considering, none pursued\nhere: the H_2 SDP for the gluon vertex that `sdp_gamma_gamma_to_qqbar.py`\nactually names (as opposed to this LP's Frobenius-positivity proxy), or the LR\ncross-level embedding it lists as the fourth component.\n\n### Also fixed at source\n\nThe first run emitted an unstamped witness and tripped the **q0-anchor refill\nratchet** — a new red, and mine. That ratchet exists to drain exactly the\nbacklog of unstamped witnesses, so refilling it while investigating a staleness\nproblem would have been the wrong kind of irony. Stamped `q0Anchor`/`q0Value` at\nthe producer; not baselined.\n\n\n## 2026-08-29 — H_2 gluon-vertex SDP vs LR embedding: the H_2 route HAS a binding\n## constraint under D, and it is PARITY, not the normalisation\n\nOwner asked for the results and implications of the two candidate selection\nprinciples. Measured both.\n\n### Option 1 — the H_2 gluon-vertex SDP\n\n`sdp_gamma_gamma_to_qqbar.py` sets it up: `H_2(q)` has NF basis `{1, sigma_0}`,\n`T_w = c_1.1 + c_sigma.sigma_0`, and the Wedderburn projections are 1x1 blocks\n\n    sym  (2)    : c_1 + q.c_sigma      >= 0\n    alt  (1,1)  : c_1 - q^-1.c_sigma   >= 0\n\n**Its stated normalisation is the wrong thing to lean on.** With `tr_M(T_w) = 1`\nimposed, measured at D:\n\n    identity              PSD   tr_M = 1.0                  meets it\n    sigma_0               NOT PSD (alt = -0.900918)         tr_M = 0.6127\n    sigma_0^2 = h.s0 + 1  PSD   tr_M = 1.1280887441144      VIOLATES it\n\nso the feasible set under that constraint is the identity alone — the script's\nown comment says as much (*\"The minimal PSD T_w with tr_M = 1 is T_w =\nidentity\"*). Read that way the H_2 SDP selects nothing, exactly as the D re-run\nLP selected nothing.\n\n**But the PSD condition alone IS binding, and it is a parity rule.** The\nantisymmetric projection of `sigma^k` is exactly\n\n    alt(sigma_0^k) = (-1/q)^k\n\nso `alt >= 0 <=> k EVEN`. Measured, k = 0..6:\n\n     k    sym            alt              PSD?\n     0    1.0            1.0              PSD\n     1    1.10997858    -0.900918284      no\n     2    1.23205245     0.811653754      PSD\n     3    1.36755184    -0.731233708      no\n     4    1.51795325     0.658781817      PSD\n     5    1.68489560    -0.593508584      no\n     6    1.87019803     0.534702735      PSD\n\n**This is the constraint that survives convention D.** It is exact and\nalgebraic — no numerics, no anchor, no Gram — so unlike the Frobenius-positivity\nproxy in the deprecated LP it cannot go stale with a convention or a trace rule.\n\nImplications, and they are sharp:\n\n* It **rules out the D-LP's answer.** That re-run returned `s0` — ONE crossing,\n  10 total — for both nucleons. Odd, hence not PSD at the vertex. My own\n  re-run's optimum is excluded by this rule.\n* It **selects 2 sigma_0 over 1 and 3**, i.e. the shipped 11-crossing\n  construction, as the minimal NON-ZERO even option.\n* It is **consistent with the C-era neutron answer too**: `L+ -> L-` is 4\n  crossings, also even.\n* It does **not** by itself force k > 0 — `k = 0` is PSD. So parity narrows\n  {0, 2, 4, ...} and the remaining step, that the vertex is present at all, is a\n  physical input rather than a PSD consequence.\n\n### Option 2 — LR cross-level embedding\n\nMachinery exists and is live: `lr_coeff` implemented in three non-deprecated\nplaces (`meson/cut_entropy_is_A_independent_probe.py`,\n`probe_9b_perlambda_brane_tower.py`), plus `probes/lr_hecke_character_probe.py`\nand `computations/UNIVERSAL-BRANCHING-PLAN.md`. So this is not a from-scratch\nbuild.\n\nBut it is the wrong tool for THIS question. LR coefficients govern how\nrepresentations COMBINE across levels — how the H_2 vertex and the H_3 blocks\nfuse. They constrain the embedding, not the multiplicity of crossings at the\nvertex being embedded. Nothing in the LR data distinguishes 9 from 11: both are\nH_3 elements, and the embedding acts identically on either. LR becomes\nload-bearing at the NEXT step — assembling the four SDP components into the\nnucleon — which is a real open piece, just not the adjudicator here.\n\n### Recommendation (my judgement, not a finding)\n\n**Take the H_2 PSD parity rule as the selection principle, and drop the\ntr_M = 1 normalisation from that role.** It is the only candidate examined that\nis binding under D, it is exact rather than numerical, it excludes my own LP's\nanswer, and it independently reproduces the even crossing count both C-era\nanswers had. It leaves exactly one honest gap — why the vertex is present at all\n— which is a smaller and better-posed question than \"which of 9, 10, 11, 13\".\n\nDo NOT wire anything on this yet: it selects the parity, and the corpus should\ndecide whether \"gluon vertex present\" is an axiom or is itself derived before\nthe crossing budget is declared canonical.\n\n\n## The H₂ selector is PSD parity, not tr_M = 1 (owner ruling 2026-08-30)\n\nOwner: *\"H₂ PSD parity rule; drop tr_M = 1 from the selecting rol\"*. Adopted.\n\n**The rule, proved.** For the gluon vertex `σ₀^k` in `H₂(q)` the two Wedderburn\nprojections are one-dimensional and are ring homomorphisms, so they send\n`σ₀^k` to the `k`-th power of the generator's eigenvalue: sym `q^k`, alt\n`(−q⁻¹)^k`. With `0 < q` the sym block is positive at every `k` and is never\nthe binding constraint, so\n\n    σ₀^k is PSD  ⇔  k is even.\n\n`folio/quantum-observable-universe/lean/QOU/QBeta/GluonVertexPsdParity.lean`\n— seven declarations, `lean`-direct exit 0, `#print axioms` shows only\n`propext / Classical.choice / Quot.sound` on all seven. Stated over a generic\nordered field (`[Field R] [LinearOrder R] [IsStrictOrderedRing R]` — this\nMathlib has no `LinearOrderedField`); the algebraic half is over a bare\n`DivisionRing`.\n\n**Why this form and not a re-run.** The rule it replaces was a Frobenius\npositivity test against a Gram matrix in `_deprecated/integer-lp-gluon.py`,\nbuilt at convention C's Markov parameter and on the superseded `tr_M(e⁻) = z³`\nrule; under D its premise does not hold and it selects nothing\n(`computations/qbeta/integer_lp_gluon_convention_d.py`). The parity statement\nmentions no Markov parameter, no Gram matrix, no trace rule and no anchor, so\na convention change cannot invalidate it.\n\n**What it settles.** `σ₀²` — the shipped gluon term — is the minimal non-zero\nadmissible vertex. The single `σ₀` that the convention-D integer-LP re-run\nreturns as its optimum is EXCLUDED. The convention-C neutron answer\n(`L₊ → L₋`, four crossings) is even and admissible.\n\n**What it does not settle.** `k = 0` is PSD, so parity does not force the\nvertex to be present at all. That stays open and is not answered by this.\n\n## tr_M = 1 dropped from the selecting role\n\nRecorded in `computations/sdp_gamma_gamma_to_qqbar.py` at both sites.\n\nImposed as a constraint it admits only the identity, so it rejects `σ₀²` —\nwhich is PSD but has `tr_M = 1.128…` at the substrate. **A condition that\nrejects the construction the file ships cannot be what selected it.** It is a\nnormalisation of the trace, not a selection principle.\n\n**A second defect found while removing it.** The demo's printed reading argued\n`σ₀³` is not canonical because *\"tr_M ≈ 0.73 … is NOT 1\"*. `0.73` was never\nthe trace — the code prints `tr_M = 0.8485`, and `0.7312` is the **magnitude\nof the alt eigenvalue** sitting three lines above it. So the withdrawn\nargument was quoting the wrong quantity as well as using the wrong criterion.\nThe parity rule gives the stronger and correct replacement: `σ₀³` has `k = 3`\nodd, hence is not PSD — which is exactly what the file's own `psd_at_q_0`\nalready printed as `False`, an independent empirical check of the Lean.\n\n**Noted in passing, NOT acted on** (untouched producer; the pin migration is\nthe tracked sweep `qou-1c4y`, and the witness re-run would have *downgraded*\nthe environment record `sympy 1.14.0 -> 1.12` while moving no number, so it\nwas reverted): `sdp_gamma_gamma_to_qqbar.py` evaluates at\n`q₀ = 1.10997859564273903916…`, which is neither the proton pin nor the frozen\ncanonical muon pin — it is the **CODATA-2022 lepton-tower muon** value\n(`…5956427390…`), the third of the three values AGENTS.md warns are all called\n\"the muon q₀\". The parity rule is anchor-free, so nothing here depends on it.\n\n\n## 2026-08-30 — the 9-crossing model is RETIRED, and the measurement's answer was not the one I predicted\n\nOwner authorised \"measure first, then retire the 9-crossing\". Both done. Three\ncorrections to my own framing along the way, all recorded because each was a\ncounting or category error of the same kind.\n\n### The fix is ONE function, not a reader migration\n\n`build_nucleon_nf` now applies the σ₀² gluon self-coupling — two `hm(nf, 1, 0,\n0)` at generator 0, the same term `build_atom_nf` already applied. Every\nconsumer picks it up automatically, including `computations/substrate/\nhecke_core.py` and the **generated** `qou-mass/_internal/hecke_core.py`, both of\nwhich *import* from `pyhecke.atom` rather than defining their own copy — so the\nvendor mirror needs no hand-edit (which AGENTS.md forbids anyway).\n\nFraming it as \"re-point 13 readers\" was wrong. The model was defective; making\nit correct is a one-site change.\n\n### A third independent argument, and it is structural\n\n`shift_from_nf_basis.build_nucleon_nf_sym_atomic` documents\n`atomic_braid_to_crossings`'s convention as **\"7 at gen_idx 0 + 4 at gen_idx 1\n= 11 generators\"**, explicitly contrasted against \"the 9-generator\nhecke_core.build_nucleon_nf\". With the gluon term:\n\n    B₃ = (σ₀σ₁⁻¹)³      3 at gen 0, 3 at gen 1\n    quark pairs         2 at gen 0, 1 at gen 1\n    gluon σ₀²           2 at gen 0\n    ------------------------------------------\n                        7 at gen 0, 4 at gen 1  = 11\n\n**Exact match.** The gluon term is precisely what the 9-generator form was\nmissing, and this was not fitted for — the term was added on the γγ SDP\ndecomposition and `vertex_psd_iff_even`. The two conventions in this corpus\nnow agree, and that docstring's stated contrast is retired.\n\nΔ_L(n−p) goes **−0.18829060147138277044 → −0.22715971176556957097** at 50 dps,\nagainst `build_atom_nf_exact`'s recorded −0.2272041 — agreement to four\ndigits, a second cross-check.\n\n### The measurement result: ZERO published numbers move\n\nI predicted ~21 % movement across five publishers. Measured, re-running every\npublisher I could:\n\n| producer | result |\n|---|---|\n| `compound_shift_nf` | byte-identical |\n| `shift_from_nf_basis` | environment metadata only (`sympy 1.14.0 → 1.12`) |\n| `integer_lp_gluon_convention_d` | byte-identical |\n| `atom_mass_derived` | `scriptCommitSha` only; **10/10 assertions still pass** |\n| `hadron_knot_table` | NOT RUN — >50 min, does not finish (AGENTS.md) |\n\n**No number moved anywhere**, despite `PROTON_NF` net moving 20.9 % and Δ_L\n20.6 %. `pyhecke` suite: **222 passed / 13 skipped**, identical to before.\n\nThat is the useful finding, and it explains the defect's longevity: **the\n9-crossing model was wrong with no published consequence**, so nothing ever\nflagged it. It also means the change is safe to land — the one genuine unknown\nis `hadron_knot_table`, which cannot be run to completion here.\n\nWorth noting on its own: a 21 % change to a module constant passes 222 tests.\nNothing asserts on `PROTON_NF`.\n\n### Three counting errors of mine, for the record\n\n1. **Reader counts from the bean, quoted without re-measuring**: 18/6 stated,\n   13/30 actual.\n2. **grep counted docstrings and comments as consumers.** By AST the real\n   figure is **7 consumers, 6 text-only mentions** — `shift_from_nf_basis`\n   does not import the builder, it *reimplements* it.\n3. **A category error in the options I put to the owner**: `build_atom_nf(Z,\n   N)` is the ATOM-level builder and `nucleon_gen_chains(quarks)` is\n   per-nucleon. \"Retire #2 in favour of #3\" was not a coherent operation and\n   was **not executed**; the authorisation was given for something I had\n   described wrongly. Recorded in\n   `docs/audits/2026-08-30-nucleon-construction-reader-measurement.md`.\n\n### Also fixed\n\n`build_atom_nf`'s docstring still read *\"No separate gluon dressing — B₃ IS\nthe gluon structure\"* — the same unsourced claim, sitting directly above the\ncode that applies the gluon term. Corrected. Both builders now say the same\ntrue thing.\n\n\n## CORRECTION (same day) — \"zero published numbers move\" was FALSE\n\nA **fourth** counting error, same class as the other three, and this one\ninverted the conclusion.\n\n**What went wrong.** The AST scan that produced \"7 real consumers\" matched\n`ast.Name` nodes carrying the target identifiers — which matches **assignment\ntargets** as well as uses. `computations/atom_mass_derived.py` was counted as a\nconsumer when it in fact **defines its own**:\n\n```python\nPROTON_NF  = build_nucleon(['u', 'u', 'd'])   # line 271, its OWN build_nucleon\nNEUTRON_NF = build_nucleon(['u', 'd', 'd'])\n```\n\nIt never imports `pyhecke.atom`. Its witness not moving was *expected* and said\nnothing about the change — and I had reported it as the primary evidence that\nthe change was inert.\n\n**Corrected consumer set**, resolving by import rather than by name: **6 true\nconsumers**, 1 defining its own, 6 text-only. Layer-2 via `hecke_core` adds\nnothing new. **Of the six, exactly one publishes a witness —\n`hadron_knot_table` — and it is the one that could not be run.** So the \"five\npublishers, zero movement\" measurement covered five producers of which **none\nconsumed the changed function**.\n\n**The actual blast radius, measured directly** against the committed witness.\n`hadron_knot_table` calls `build_nucleon_nf` only for the rows passing\n`quarks` — `(\"proton\", 1, 0, \"uud\")` and `(\"neutron\", 0, 1, \"udd\")`; every\nother row goes through the untouched `build_atom_nf`:\n\n| assertion | committed (9×) | new (11×) | change | Frobenius |\n|---|---|---|---|---|\n| `tr_M(proton)` | 0.419562177934 | **0.629328402203** | **+50.00 %** | stable |\n| `tr_M(neutron)` | 0.301675079767 | **0.475133517156** | **+57.50 %** | stable |\n\n21 of 23 assertions unaffected.\n\n**And a third exact cross-check falls out of it.** The new `tr_M(proton) =\n0.629328402203` matches the braid-order value recorded further up this bean —\n`tr_M braid-order = 0.62932840220292191817` — to every printed digit. The\n11-crossing `build_nucleon_nf` reproduces the braid-order nucleon exactly.\nThat is what it *should* do, and it is a check the change was not tuned\nagainst.\n\n### Consequence — PR #6214 must not merge yet\n\nLanding the code makes `computations/hadron-knot-table.witness.json` stale by\n50 % on two assertions, and **the witness cannot be regenerated in this\ncontainer** (the producer does not finish; deuterium alone >50 min). Hand-\nediting the two numbers is forbidden; truncating the ATOMS list would produce a\n*different* witness rather than a regenerated one.\n\nCorrect sequencing: regenerate that witness in an environment that can run the\nproducer to completion, **in the same change as the code**.\n\n### The pattern, since this is now four for four\n\nEvery one of my four errors on this bean was a **proxy mistaken for the\nthing**: a bean's recorded count for a live count; a grep hit for a call site;\nan atom-level builder for a per-nucleon one; and an assignment target for a\nuse. The corrective in each case was to resolve to the actual object —\nre-measure, parse, read the signature, follow the import. Worth keeping as the\nmethod rather than as four separate embarrassments.\n\n\n\n## 🛑 CORRECTION 2026-09-12 (from PR #7212) — the net figures in this bean's tables are at q = 111/100\n\nBoth tables in this bean quote the three nucleon-model nets as\n\n  build_nucleon_nf     ( 9 crossings)  -0.1883216147\n  build_atom_nf_exact  (11, interl.)   -0.2272041420\n  nucleon_gen_chains   (11, gen-grp)   -0.2332458961\n\nEvery one of those matches **q = 111/100** to every digit quoted, and none\nmatches the substrate proton pin:\n\n  model                                q=111/100        substrate proton\n  build_nucleon_nf     ( 9 crossings)  -0.18832161472   -0.18829060147\n  build_atom_nf_exact  (11, interl.)   -0.22720414203   -0.22715971177\n  nucleon_gen_chains   (11, gen-grp)   -0.23324589607   -0.23319771132\n\nq = 111/100 is `pyhecke.gram._H_FRAC`'s exactness device, **185 ppm** off the\nsubstrate — roughly 16000x the 11.54 ppb mu-p tension. Diagnosed 2026-09-04 in\n`docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md` §(ii)\nand asserted in `qbeta_delta_candidate_census_probe`; the correction had not\nreached this bean.\n\nWHY IT MATTERS HERE SPECIFICALLY. This bean's second table gives CONSUMER\nCOUNTS against these figures — 53 files for the gen-grouped model, \"and they\ninclude canonical\" ones. Those counts are about the MODEL, not about the\nfigure, so they are unaffected; but any consumer that took the decimal from\nthis bean rather than recomputing has a 185 ppm error. I have NOT measured how\nmany did, and that is a distinct question from the 53.\n\nCross-check that fixes the figures: the gen-grouped substrate value is the\ncalibration constant `qbeta_option_e_order_dof_range_probe` (merged) asserts at\n1e-30, -0.23319771131565870204...\n\nNOT closing this bean; only recording the correction. Status left as the owning\nagent set it.\n\n\n## 2026-09-13 — ALL THREE constructors are excluded, so picking among them does not help\n\nFrom the `qou-99qc` parity work (`d6ca6af2f0d`, `c33e7d8914a`, both merged /\nopen on #7336). This does not resolve which constructor is canonical; it\nchanges what resolving it would buy.\n\n**The alternating character's sign is `(-1)^length`** over the corpus alphabet\n(`QOU.Mass.AltCharShiftMultiset.wordChar_sign`, sorry-free): every letter has\nstrictly negative character, so a product of them is decided in sign by nothing\nbut how many there are. Under the owner-selected SDP scope **(B) whole\nelement** (2026-09-13) the alternating block is one-dimensional, so PSD there\nis exactly `0 <= character`.\n\n**All three constructors in the table above have ODD crossing counts — 9, 11,\n11 — so all three are excluded.** The 24 % net disagreement this bean is about\nis real and still worth settling, but no choice among the three produces an\nelement admissible in the alternating block. They differ by 2, so they do not\neven differ in parity.\n\n**Where the obstruction actually sits:** core `B_3 = (sigma_0 sigma_1^-1)^3` is\n6 letters (EVEN), the quark block is 3 (ODD), the gluon dressing 2 (EVEN). Only\nthe quark block is odd, so `gluon_dressing_must_be_odd` — the whole question\nreduces to the dressing's parity, and every count the corpus proposes (2, and\nthe retracted 4) is even.\n\n**And the obvious repair is closed**: `even_dressing_cannot_repair` (sorry-free)\n— appending an even-length dressing preserves inadmissibility, and gamma-gamma\nwords are even by `GammaGammaWordSelection.length_even`. So **no amount of\ngamma-gamma pair-production can fix any of the three.** Whatever supplies the\nmissing odd letter is by that fact not gamma-gamma-produced.\n\nSwept confirmation: 364 dressings over the alphabet at lengths 0..5, uniformly\nadmissible at every odd length and uniformly excluded at every even one, no\nmixed length (`qbeta_crossing_budget_gluon_parity_probe.py`, 6/6).\n\n### 🛑 Separately — the net figures in the table above are SUPERSEDED\n\nThey are quoted at `q = 111/100`, not at the substrate pin.\n`qbeta_d1_eleven_crossing_exclusion_probe.py` corrected them on 2026-09-12 and\nrecords the correction explicitly; this bean still carries the pre-correction\nvalues:\n\n    constructor           this bean (q=111/100)   corrected (substrate pin)\n    build_nucleon_nf      -0.1883216147           -0.1882906015\n    build_atom_nf_exact   -0.2272041420           -0.2271597118\n    nucleon_gen_chains    -0.2332458961           -0.2331977113\n\n185 ppm, about 16000x the mu-p tension. The 24 % disagreement the bean is about\nis unaffected — it is far larger than this — so the defect stands exactly as\nfiled; only the three decimals are wrong. Flagged rather than edited in place,\nsince the table is this bean's own record of what it found.\n\n## Round 70 Formalization Progress (PR #8297)\n- Formalized `QOU.QBeta.GluonVertexPsdParity.four_crossings_psd_and_two_prod_one` (sorry-free, 0 advisories across all 6 static vacuity audits).\n- Verified at 80-dps `mpmath` (`computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py`, `scriptHash: 3ae4cba85e90`, Commit 1 `1f88e71305a6e71d41389edf2285daae1528f7d8`, Commit 2 / Witness `cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8`, PR `litlfred/qou#8297`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-1qsw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-1qsw</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>pyhecke.atom carries THREE inconsistent nucleon constructions (nets differ by 24%) and different consumers read different ones</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-29T16:24:57Z">2026-08-29 16:24 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:17Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1qsw--pyheckeatom-carries-three-inconsistent-nucleon-con.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-1qsw--pyheckeatom-carries-three-inconsistent-nucleon-con.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-1qsw</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-29T16:24:57Z">2026-08-29 16:24 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:17Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Surfaced by the <a href="../qou-cds1/"><code>qou-cds1</code></a> takeover work (<a href="https://github.com/litlfred/qou/commit/74a52d3486"><code>74a52d3486</code></a>), which recorded it as
+<strong>"New, and it is a defect in the tree, not in this bean: ... Not filed as its
+own bean yet."</strong> Filing it so it stops living inside another bean's history.</p>
+<h2>The defect</h2>
+<p><code>pyhecke.atom</code> carries three mutually inconsistent nucleon constructions, and
+their Markov-trace nets disagree by up to ~24 %:</p>
+<table>
+<thead>
+<tr>
+<th>constructor</th>
+<th>crossings</th>
+<th>net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_nucleon_nf</code></td>
+<td>9</td>
+<td><code>-0.1883216147</code></td>
+</tr>
+<tr>
+<td><code>build_atom_nf_exact</code></td>
+<td>11, interleaved</td>
+<td><code>-0.2272041420</code></td>
+</tr>
+<tr>
+<td><code>nucleon_gen_chains</code></td>
+<td>11, gen-grouped</td>
+<td><code>-0.2332458961</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two 11-crossing models carry the <strong>same multiset of typed crossings</strong> and
+differ only in ORDER — <code>build_atom_nf_exact</code> interleaves gen-0/gen-1,
+<code>nucleon_gen_chains</code> emits all gen-0 then all gen-1. <code>H_3(q)</code> is not commutative
+across generators, so these are genuinely different elements; their nets differ
+by 2.6 %.</p>
+<h2>Why it bites — the consumers are split</h2>
+<p>Different call sites read different constructions, so "the nucleon" is not one
+object in this codebase:</p>
+<ul>
+<li>the exact atom/mass path uses <code>build_atom_nf_exact</code></li>
+<li>the module constants <code>PROTON_NF</code> / <code>NEUTRON_NF</code> are <code>build_nucleon_nf</code></li>
+<li>the fork-pricing probe reads <code>_PROTON_G0</code> / <code>_G1</code></li>
+</ul>
+<p>A result quoted from one path is not comparable with a result quoted from
+another, and nothing in the tree marks which is which.</p>
+<h2>Prior art the fix must respect</h2>
+<p><code>build_nucleon_nf</code> omits the 2-<code>sigma_0</code> gluon dressing <strong>deliberately</strong> — its
+own docstring says <em>"No separate gluon dressing — B_3 IS the gluon structure"</em>.
+So this is not simply "one is missing crossings"; the 9-crossing model is a
+different physical convention, not a truncation bug. Any consolidation has to
+decide which convention is canonical rather than assume the longest wins.</p>
+<p><a href="../qou-bg3w/"><code>qou-bg3w</code></a>'s <code>Delta_L</code> (<code>-0.233198</code>) is the <strong>gen-grouped</strong> one, which the first
+version of the cds1 exclusion probe never touched — an example of the confusion
+this causes reaching a real analysis.</p>
+<h2>What is needed</h2>
+<ol>
+<li>Determine which construction is canonical (owner call if the gluon-dressing
+convention is genuinely open).</li>
+<li>Make the non-canonical ones either aliases, or explicitly-named variants that
+a reader cannot pick up by accident.</li>
+<li>Re-point the split consumers; check whether any committed witness carries a
+value from a now-non-canonical constructor.</li>
+</ol>
+<p>Not started. Filed from the cds1 takeover record, not re-measured here — the
+numbers above are quoted from that probe's output, and step 1 should re-verify
+them before acting.</p>
+<h2>2026-08-29 — VERIFIED, and two corrections to the entry above</h2>
+<p>The entry above was written from the cds1 takeover's record and said so. Having
+now re-measured, its verdict stands but <strong>two of its statements were wrong</strong>,
+one of them mine.</p>
+<h3>Correction 1 — those are n-minus-p DIFFERENCES, not per-nucleon nets</h3>
+<p>The table above presents the three numbers as each construction's "net",
+which reads as a property of one nucleon. It is not. The probe computes
+<code>net = sum(delta(neutron, proton))</code> — the <strong>Delta_L difference</strong> between the
+neutron and proton NFs. A per-nucleon sum gives entirely different values
+(<code>build_nucleon_nf(['u','u','d'])</code> sums to <code>+0.9991251242</code>), so anyone
+checking the table against a single nucleon would find it irreproducible and
+conclude the record was wrong.</p>
+<h3>Correction 2 — the consumer split is far wider than "three call sites"</h3>
+<p>Measured across <code>computations/</code>, <code>tools/</code> and <code>qou-mass/</code>, excluding
+<code>_deprecated/</code> and <code>pyhecke.atom</code> itself:</p>
+<table>
+<thead>
+<tr>
+<th>model</th>
+<th>crossings</th>
+<th>Delta_L (n - p)</th>
+<th>in-repo readers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_nucleon_nf</code></td>
+<td>9</td>
+<td><code>-0.1883216147</code></td>
+<td>10 direct, + 8 via <code>PROTON_NF</code>/<code>NEUTRON_NF</code></td>
+</tr>
+<tr>
+<td><code>build_atom_nf_exact</code></td>
+<td>11, interleaved</td>
+<td><code>-0.2272041420</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>nucleon_gen_chains</code> / <code>_PROTON_G0</code></td>
+<td>11, gen-grouped</td>
+<td><code>-0.2332458961</code></td>
+<td><strong>53</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Not "the fork-pricing probe" — <strong>53 files</strong>, and they include canonical
+mass/binding producers: <code>binding_canonical.py</code>, <code>closed_form_tau_M.py</code>,
+<code>pn_alpha_lp_dual.py</code>, <code>tau_M_proton_closed_form_phase5l1.py</code>,
+<code>binding_multibond_wenzl.py</code>, <code>terms_2_3_atom_per_gen_mpfr_50dps.py</code>. The
+gen-grouped model is not a probe-local choice; it is what most of the compute
+surface actually reads.</p>
+<p>Spreads: <strong>23.85 %</strong> between the extremes, <strong>2.66 %</strong> between the two
+11-crossing models (which differ only in generator ORDER, <code>H_3(q)</code> being
+non-commutative across generators).</p>
+<p>All three values reproduced exactly by re-running
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py"><code>computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py</code></a> on <code>main</code>.</p>
+<h3>New, and separable — <code>pyhecke.atom</code> computes in float64</h3>
+<p>Measured on import:</p>
+<pre><code>pyhecke.atom.h      -> float   0.20906029879563937
+PROTON_NF[0]        -> float  -0.0996576539713873   (all six coords float)
+</code></pre>
+<p><code>build_nucleon_nf</code> seeds <code>nf = [1.0, 0, 0, 0, 0, 0]</code> and the module-level <code>h</code> is
+a Python float, so <code>PROTON_NF</code> / <code>NEUTRON_NF</code> — module constants that 8 files
+read — are float64 objects. Under AGENTS.md §"PROBES ARE NOT EXEMPT" that is a
+defect on its own, independent of which construction is canonical, and it is
+worth fixing first: it is mechanical, it does not require the convention ruling,
+and it makes the comparison between the three models trustworthy at more than
+~15 digits.</p>
+<h3>Still not patched, deliberately</h3>
+<p>Which construction is canonical is a convention question — the 9-crossing model
+omits gluon dressing <strong>by design</strong> — and re-pointing 53 readers on my own
+judgement would be exactly the kind of unilateral move the anti-laundering rules
+exist to prevent. The measurement is the deliverable here; the ruling is the
+owner's.</p>
+<h2>2026-08-29 — the float64 half is DONE; the convention half is what remains</h2>
+<p><code>build_nucleon_nf_mp</code> added to <code>pyhecke.atom</code> (float-free, at the true 50-dps
+<code>q_0</code>), additive, no consumer moved.</p>
+<p><strong>The trap worth recording, because the one-line fix is the wrong one.</strong> The
+module already has a float-free path — <code>hm_exact</code> over <code>Fraction</code> — and routing
+this builder through it is a two-character change. It would have been a
+regression of about eleven orders of magnitude:</p>
+<pre><code>float64 builder vs mp at true q_0    1.4e-16 relative  (proton)
+Fraction path  vs mp at true q_0     1.66e-5 relative  = 16.6 ppm
+</code></pre>
+<p>because <code>_Q_FRAC = Fraction(111, 100)</code>, i.e. the Fraction path is exact
+arithmetic at <code>q = 1.11</code>, not at <code>q_0 = 1.1099785827513808</code>. gram.py documents
+the 1.93e-5 gap on <code>q</code> itself at <code>_Z_FRAC</code>; the 1.66e-5 above is what that
+propagates to on this builder's output, measured. <strong>Float-free and correct are
+different properties</strong>, and a NO-FLOAT64 sweep that reaches for the nearest
+Fraction path will silently trade 1e-16 for 1e-5. The docstring says this at
+the site where the next person will reach for <code>hm_exact</code>.</p>
+<p>Also checked rather than assumed: <code>_hm_mp</code> tests <code>nf[si] == 0</code> where the float
+<code>hm</code> tests <code>abs(nf[si]) &#x3C; 1e-15</code>. Had the mp twin inherited that cutoff the
+whole mp path would have been capped at float64 no matter the dps.</p>
+<p><strong>Nothing moved.</strong> The float builder was already correct to its own precision,
+so this extends precision rather than fixing a value; <code>PROTON_NF</code>/<code>NEUTRON_NF</code>
+and all 53 readers are untouched.</p>
+<h3>What is left on this bean</h3>
+<p>Only the convention question, and it is unchanged: which of the three nucleon
+constructions is canonical, given that the 9-crossing model omits gluon
+dressing by design. That needs the owner. When it is settled, the mp builder is
+the precision-correct base to re-point onto — and the same warning applies to
+whatever is done for the two 11-crossing models: build them on <code>hm_mp</code>, not on
+<code>hm_exact</code>.</p>
+<h2>2026-08-29 — RESOLVED on the owner's criterion (gamma-gamma + SDP), and the split is worse than filed</h2>
+<p>Owner: <em>"what are the three? it should follow \g\g and SDP. investigate and
+resolve"</em> — and, separately, <em>"why would we omit gluon by design? i did not
+design that"</em>.</p>
+<h3>RETRACTION: "omits gluon dressing by design" was never a design decision</h3>
+<p>Every prior entry on this bean, and two PR bodies, said the 9-crossing model
+omits the gluon term <strong>by design</strong>. That phrasing is mine. Its only source is
+<code>build_nucleon_nf</code>'s own docstring — <em>"No separate gluon dressing — B_3 IS the
+gluon structure"</em> — an unsourced assertion that cites no proposition, no ILP
+and no SDP. AGENTS.md is explicit that a source file's own status note is not
+authoritative, and I treated one as a ruling and propagated it. Withdrawn.</p>
+<h3>The three, precisely</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>builder</th>
+<th>word</th>
+<th>crossings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>build_nucleon_nf</code> -> <code>PROTON_NF</code>/<code>NEUTRON_NF</code></td>
+<td>B_3(6) + quarks(3)</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>build_atom_nf</code> / <code>build_atom_nf_exact</code></td>
+<td>B_3(6) + quarks(3) + gluon 2.sigma_0(2), <strong>in braid order</strong></td>
+<td><strong>11</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>nucleon_gen_chains</code> + <code>binding_canonical._nucleon_word</code></td>
+<td>the same 11, <strong>re-sorted to all-gen-0 then all-gen-1</strong></td>
+<td><strong>11</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Resolution part 1 — the gluon term is derived, so 9 is excluded</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sdp_gamma_gamma_to_qqbar.py"><code>computations/sdp_gamma_gamma_to_qqbar.py</code></a> decomposes the proton into FOUR SDP
+components:</p>
+<pre><code>H_3 SDP for the inner Borromean braid B_3
+H_3 SDP for each quark pair (uu, ud, dd)
+H_2 SDP for the 2.sigma_0 gluon self-coupling      &#x3C;-- separate component
+LR cross-level embedding to combine into H_3
+</code></pre>
+<p>6 + 3 + 2 = <strong>11</strong>. The gluon self-coupling is its own SDP, not something B_3
+already contains, and <code>prop:mass-endomorphism-tower</code> carries its ILP
+derivation (cited at the gluon lines of <code>build_atom_nf</code>). So the 9-crossing
+model drops a derived component. <strong>Excluded.</strong> Docstring corrected in place.</p>
+<h3>Resolution part 2 — the re-sorting is NOT trace-preserving, and it is 82 %</h3>
+<p>Measured at 50 dps on the REAL module constants (<code>_PROTON_G0</code>/<code>_G1</code>), not a
+hand transcription. The two 11-crossing forms carry an <strong>identical multiset</strong>
+of (template, generator):</p>
+<pre><code>Counter({('sigma',0): 6, ('inv',1): 3, ('avg',0): 1, ('avg',1): 1})
+</code></pre>
+<p>for both. They differ only in ORDER. Yet:</p>
+<pre><code>tr_M braid-order  = 0.62932840220292191817
+tr_M gen-grouped  = 1.1457596924573008697
+relative diff     = 0.820607        &#x3C;-- 82 %, not the 2.66 % filed above
+</code></pre>
+<p><strong>The 2.66 % in the entry above is on <code>net</code>, not on <code>tr_M</code>.</strong> <code>net</code> is a sum of
+NF coordinates; <code>tr_M</code> is what <code>binding_canonical</code> actually feeds into
+<code>closed_form_tau_M</code>. On the quantity that reaches the physics the disagreement
+is 82 %.</p>
+<p>sigma_0 and sigma_1 do not commute in H_3(q), so re-sorting a braid word is not
+a re-parameterisation — it is a different element. Nothing in the SDP framework
+licenses it: it says the components are solved separately and then <strong>LR
+cross-level embedded</strong>, which is not "concatenate all gen-0 crossings then all
+gen-1".</p>
+<h3>Where the fault actually lies — NOT in <code>nucleon_gen_chains</code></h3>
+<p><code>nucleon_gen_chains</code> is legitimate <strong>as a per-generator decomposition</strong>. Its
+intended consumer is <code>_chain_V_full</code> / <code>atom_per_generator_volumes</code>, which
+multiplies within ONE generator and ADDS the two — it never forms <code>g0 . g1</code>.
+Used that way there is no defect.</p>
+<p>The defect is <code>binding_canonical._nucleon_word(g0, g1)</code>, which concatenates
+them into a word and hands it to <code>tr_M_via_wenzl_bridge_mpfr</code> as tau_p / tau_n.
+That is the one step that is unlicensed, and it is on the canonical binding
+path.</p>
+<h3>Verdict</h3>
+<p><strong>Canonical = #2, the 11-crossing braid-order word.</strong> #1 drops a derived SDP
+component; #3 is #2's crossings in an order no relation justifies, differing by
+82 % on the trace.</p>
+<h3>NOT executed — this needs sequencing, not a unilateral sweep</h3>
+<p>Correcting <code>_nucleon_word</code> moves canonical binding numbers by ~82 % on tau_p /
+tau_n. That is not a change to make in the same turn as the finding. What is
+done here: the false docstring is corrected (no number moves), and the finding
+is recorded with its evidence. The remediation — and which of the 53 readers
+are on the volume path (fine) versus the word path (not) — is the next piece.</p>
+<h2>2026-08-29 (later) — the reader split, and a fairness correction</h2>
+<p>Measured over the 53 readers of <code>_PROTON_G0</code>/<code>_NEUTRON_G0</code>/<code>nucleon_gen_chains</code>
+(excluding <code>_deprecated/</code> and <code>pyhecke.atom</code> itself), classifying each by
+whether it CONCATENATES the chains into a <code>(c, d, gen)</code> word or feeds them to
+the per-generator volume path:</p>
+<pre><code>WORD-PATH   18   (16 live + 2 in the generated qou-mass mirror)
+volume/other 35
+</code></pre>
+<p>The 18 include the canonical mass/binding surface: <code>binding_canonical</code>,
+<code>closed_form_tau_M</code>, <code>binding_multibond_wenzl</code>, <code>binding_threebody_joint_trace</code>,
+<code>tau_M_proton_closed_form_phase5l1</code>, <code>mass_at_3A_proper</code>, <code>chi_4he_binding_lossless</code>.
+Heuristic classifier, spot-verified on two — see the correction below, which is
+one of them.</p>
+<h3>FAIRNESS CORRECTION to the entry above: "unlicensed" overstates it</h3>
+<p>The previous entry called the concatenation a defect that "no relation
+licenses". The mathematics is unchanged — sigma_0 and sigma_1 do not commute,
+so re-sorting is a different element, and tr_M differs by 82 %. But calling it
+an accident is wrong, and <code>closed_form_tau_M</code> says so in its own words:</p>
+<pre><code># The chain is (c, d, gen) and MONOTONE (all gen 0, then all gen 1),
+</code></pre>
+<p>That is deliberate and documented. So the corpus does not contain one correct
+convention and one slip; it contains <strong>two deliberate, mutually incompatible
+orderings</strong> — braid order in <code>build_atom_nf</code>, monotone order in the tau_M /
+binding path — and they disagree by 82 % on the quantity that reaches the
+physics.</p>
+<p>That changes what the remediation IS. It is not swatting a bug: it is
+overturning a documented convention on the strength of the gamma-gamma/SDP
+criterion, which says the components are LR cross-level embedded rather than
+concatenated monotonically. Whoever executes it should expect the monotone
+ordering to have load-bearing justifications elsewhere that must be found and
+answered, not merely edited around.</p>
+<h3>Sequencing, unexecuted</h3>
+<ol>
+<li>Establish why monotone was chosen — <code>closed_form_tau_M</code>'s comment asserts
+it without a citation, exactly as <code>build_nucleon_nf</code>'s gluon docstring did.
+That parallel is a reason for caution, not for confidence.</li>
+<li>Only then re-point the 18, with tau_p/tau_n moving ~82 %.</li>
+<li>The 35 volume-path readers are unaffected: <code>_chain_V_full</code> multiplies within
+ONE generator and <code>atom_per_generator_volumes</code> adds, so ordering across
+generators never arises there.</li>
+</ol>
+<h2>2026-08-29 — PROVENANCE OF THE MONOTONE CONVENTION: it is an algorithm's input</h2>
+<h2>restriction, and one canonical consumer obeys it gratuitously</h2>
+<p>Owner asked for the provenance. It is fully traced, and it is not physics.</p>
+<h3>The chain</h3>
+<ol>
+<li>
+<p><strong>The physics is interleaved.</strong> <code>B_3 = (sigma_0 sigma_1^-1)^3</code> is the
+Borromean confinement braid, interleaved by construction — the alternation
+IS the Borromean structure. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/confinement-operator-selection.py"><code>computations/confinement-operator-selection.py</code></a>
+carries it under exactly that name in the operator-selection candidate set,
+i.e. it is the form the confinement SDP itself ranks.</p>
+</li>
+<li>
+<p><strong><code>chi_all_lambda</code> accepts only monotone words</strong>, and enforces it:</p>
+<pre><code>for d_mp, g in gens:                  # group + assert monotone
+    if g &#x3C; last:
+        raise ValueError(f"non-monotone word: gen {g} after {last}")
+</code></pre>
+<p>This is structural, not a check that could be relaxed: it is a fine-Bratteli
+transfer matrix that applies <code>O_g</code> once per generator in increasing order,
+advancing the Young shape one box at a time (<code>for g in range(0, n-1)</code>).
+There is no state for returning to gen 0 after gen 1.</p>
+</li>
+<li>
+<p><strong>So the word was re-sorted to fit the routine.</strong> <code>closed_form_tau_M</code> says
+so in the only justification either construction ever offers:</p>
+<pre><code># The chain is (c, d, gen) and MONOTONE (all gen 0, then all gen 1),
+# which is what `chi_all_lambda` requires.
+</code></pre>
+<p><code>nucleon_gen_chains</code> exists to emit that shape.</p>
+</li>
+</ol>
+<h3>What it costs: the monotone word is a DIFFERENT LINK</h3>
+<p>Measured at 50 dps, on <code>B_3</code> <strong>alone</strong>:</p>
+<pre><code>(s0 s1^-1)^3   tr_M = 0.99856216383678726595     &#x3C;- Borromean
+s0^3 s1^-3     tr_M = 0.18006453953550109830     &#x3C;- monotone re-sort
+relative diff       = 0.81967618
+</code></pre>
+<p>The full-nucleon discrepancy is 0.820607, so <strong>essentially all of it is B_3</strong>
+— the quark and gluon crossings contribute almost nothing to the gap. Flattening
+the alternation does not perturb the Borromean braid; it replaces it with a
+different link, and "confinement" is precisely what the alternation encodes.</p>
+<h3>The finding that makes this actionable NOW</h3>
+<p><code>binding_canonical</code> does <strong>not</strong> use <code>chi_all_lambda</code>. It uses
+<code>tr_M_via_wenzl_bridge_mpfr</code>, and that routine has <strong>no monotonicity
+restriction</strong> — verified by feeding it the interleaved word directly:</p>
+<pre><code>interleaved -> 0.629328402202921918   (accepted, Borromean order)
+monotone    -> 1.14575969245730087
+</code></pre>
+<p>So the canonical binding path is passing a distorted word <strong>gratuitously</strong>. It
+inherited the monotone shape from <code>nucleon_gen_chains</code> — whose shape exists for
+a <em>different</em> routine — and nothing in its own trace path required it.</p>
+<h3>Verdict on provenance</h3>
+<p>The monotone convention has <strong>no physics derivation</strong>. Its entire justification
+is one routine's input precondition, and it is applied in at least one place
+where that routine is not even used. The earlier framing on this bean — "two
+deliberate incompatible conventions" — is too generous: one is the SDP's own
+candidate and the other is an artifact of a fast character algorithm's
+restriction, propagated past its origin.</p>
+<h3>Consequence for the remediation</h3>
+<p>The 18 word-path readers split further, and the split matters:</p>
+<ul>
+<li><strong>Consumers on <code>tr_M_via_wenzl_bridge_mpfr</code> or any non-monotone-restricted
+trace</strong> — fixable immediately by passing braid order. <code>binding_canonical</code> is
+one, confirmed.</li>
+<li><strong>Consumers genuinely on <code>chi_all_lambda</code></strong> — blocked on a character routine
+that can take a non-monotone word. That is a real piece of work
+(the fine-Bratteli transfer matrix does not generalise for free), and it is
+the actual blocker behind the whole convention.</li>
+</ul>
+<h2>2026-08-29 — RETRACTION: "braid order is canonical" is REFUTED by an independent route</h2>
+<p>I attempted the gratuitous-consumer fix and it produced a result that refutes
+my own verdict two entries up. Recording it rather than the fix.</p>
+<h3>What I did</h3>
+<p>Added <code>pyhecke.atom.nucleon_braid_word</code> (braid order, mp) and re-pointed
+<code>binding_canonical</code>'s closed-form path onto it. Deuteron, closed-form path:</p>
+<pre><code>BEFORE (monotone)     tr_M_atom = 0.575172243917772   B = 0.435403481607429
+AFTER  (braid order)  tr_M_atom = 0.151968339204232   B = 0.115039528912109
+</code></pre>
+<h3>Why it is reverted</h3>
+<p><code>binding_canonical</code>'s own comment says the monotone value is <em>"exactly that
+bean's bridge/peel value"</em> (<a href="../qou-4e5k/">qou-4e5k</a>). Checked instead of taking it on trust —
+and the check goes against me. <code>binding_combiner_markov_peel_fallback.py</code>
+builds from <strong><code>atom_braid_word_3A</code></strong>, the 3A-strand word. It never passes
+through <code>nucleon_gen_chains</code>, so it shares no ordering assumption with the H_3
+form. Its committed witness carries</p>
+<pre><code>0.575172243917771870826535
+</code></pre>
+<p>i.e. the <strong>monotone</strong> value, to 24 digits — not the braid-order one.</p>
+<p>So an independent route agrees with monotone and disagrees with braid order.
+The monotone form looks like the correct H_3 <strong>reduction</strong> of the 3A braid,
+even though it is demonstrably not the literal per-nucleon sub-braid.</p>
+<h3>What survives, and what does not</h3>
+<p>SURVIVES:</p>
+<ul>
+<li>The provenance. The monotone shape was chosen to satisfy <code>chi_all_lambda</code>'s
+precondition; <code>closed_form_tau_M</code> says so and cites nothing else. That is
+still the origin.</li>
+<li>The measurement. The two orderings are different elements of H_3(q), 82 %
+apart on tr_M, essentially all of it from B_3 (81.97 % on B_3 alone).</li>
+<li>The 9-vs-11 finding, which is independent of ordering: the gamma-gamma SDP
+decomposition has four components including the H_2 gluon self-coupling, so
+the 9-crossing model drops a derived one.</li>
+</ul>
+<p>DOES NOT SURVIVE:</p>
+<ul>
+<li><strong>"Canonical = the braid-order word."</strong> Retracted. Provenance being
+algorithmic does not make the result wrong, and I treated it as if it did —
+the inference "chosen for convenience, therefore incorrect" is exactly the
+genetic fallacy, and an independent route now contradicts its conclusion.</li>
+<li><strong>"binding_canonical obeys the constraint gratuitously."</strong> Half wrong for a
+second reason: the path I patched is behind <code>use_closed_form</code>, and the
+default run uses the TRANSFER path via <code>atom_braid_word_3A</code>. My first re-run
+produced byte-identical output, which is how I found this. The default
+binding numbers were never affected by the monotone question at all.</li>
+</ul>
+<h3>The real open question, restated</h3>
+<p>Not "which ordering is right" but: <strong>what is the correct H_3 reduction of the
+3A-strand nucleon, and why does the monotone form reproduce it?</strong> The 3A word
+gives each nucleon its own strand triple, so the crossings may legitimately
+group by generator under the reduction. If that is so, the monotone shape is
+right for a structural reason and <code>chi_all_lambda</code>'s precondition merely
+happened to coincide with it — which would be worth writing down, because
+nothing currently records the reason and the next reader will re-run this
+whole investigation.</p>
+<p><code>nucleon_braid_word</code> is kept as a comparison object, with a docstring that says
+plainly it is NOT established as the correct reduction and must not be swapped
+in.</p>
+<h2>2026-08-29 — the "next question" was already answered on main, and my framing had a category error</h2>
+<p>I proposed as the next open item: <em>"what is the correct H_3 reduction of the 3A
+nucleon, and why does the monotone form reproduce it?"</em> It is substantially
+answered by work that landed 2026-08-25, four days before I posed it. I grepped
+the ordering question but not the closure question, which is the corpus-grep
+discipline failing in the direction it always fails: I checked whether my
+<em>answer</em> was known and not whether my <em>question</em> was.</p>
+<h3>1. Monotone is the 3A word's OWN convention</h3>
+<p><code>atom_braid_word_3A</code>'s docstring:</p>
+<pre><code>Matches the chain-walk convention of hecke_core.atom_per_generator_volumes:
+for each nucleon k, apply intra g_0, intra g_1, then (if include_inter)
+the appropriate pp/nn/pn crossing at gen 3k+2.
+</code></pre>
+<p>So the 3A word lays each nucleon down as all-g_0-then-all-g_1 at generators
+3k, 3k+1. <code>nucleon_gen_chains</code> mirrors that faithfully. The Markov peel
+agreeing with the monotone H_3 value is therefore <strong>not</strong> independent
+corroboration of a coincidence — both express the same corpus-wide convention.
+That is a better reason to keep monotone than "an independent route agrees",
+which is what I said in the retraction above; the retraction's conclusion was
+right and its stated reason was weaker than the real one.</p>
+<h3>2. My "different link" framing was in the wrong category</h3>
+<p>From <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-atom-word-closures-are-not-hyperbolic.md"><code>docs/audits/2026-08-25-atom-word-closures-are-not-hyperbolic.md</code></a>:</p>
+<pre><code>`atom_braid_word_3A` does not return a braid word. Each letter is a triple
+(c, d, g) meaning c.sigma_g + d.1 — an element of H_n(q), not of the braid
+group.
+</code></pre>
+<p>The averaged crossings are literally weight-1 averages over crossing sign
+(<code>sigma - (h/2).1 = ½sigma + ½sigma^-1</code>). For 2H there are 5 non-braid letters
+(= 2A+1 in general), so by linearity <code>tr_M(W)</code> is a weighted sum of <strong>2^5 = 32</strong>
+link invariants. <strong>There is no single closure to ask about.</strong></p>
+<p>So "the monotone re-sort substitutes a different link for the Borromean braid"
+is a statement about an object the full nucleon word is not. What survives is
+the narrower claim, which is a genuine braid comparison because both words are
+pure sigma / sigma^-1 with no averaged letters:</p>
+<pre><code>(s0 s1^-1)^3  tr_M = 0.99856216383678726595
+s0^3 s1^-3    tr_M = 0.18006453953550109830     81.97 % apart
+</code></pre>
+<p>That stands. Its extension to the full nucleon does not.</p>
+<h3>3. And the consequence is already measured, not conjectural</h3>
+<p>The same audit reports, SnapPy-verified: <strong>all 32 branch closures for 2H are
+non-hyperbolic</strong> — each branch braid is monotone, so its closure is a connected
+sum of (2,k) torus links — with <strong>Vol = 0 for every one</strong>. Beans <a href="../qou-2pnv/">qou-2pnv</a>,
+<a href="../qou-d5e8/">qou-d5e8</a>, <a href="../qou-9ot5/">qou-9ot5</a>; the audit's own headline is that the volume route therefore
+cannot justify <code>B_sym</code>.</p>
+<p>That is the real downstream consequence of the monotone convention, it is
+established, and it is a strictly bigger finding than the ordering question I
+opened here.</p>
+<h3>Where that leaves this bean</h3>
+<ul>
+<li><strong>9-vs-11 (the gluon term)</strong> — still live, still unresolved, and untouched by
+any of the above. The gamma-gamma SDP has four components; <code>build_nucleon_nf</code>
+drops one. Docstring corrected; no consumer moved.</li>
+<li><strong>The ordering question</strong> — closed. Monotone is the corpus convention, applied
+consistently from the 3A word down. Not a defect.</li>
+<li><strong>What I added</strong> — <code>build_nucleon_nf_mp</code> (float-free, true q_0) and
+<code>nucleon_braid_word</code> (comparison object, marked not-canonical). Both additive.</li>
+</ul>
+<h2>2026-08-29 — WHY the gluon component was dropped: it was not, on any stated</h2>
+<h2>ground — and the term's own derivation is now stale</h2>
+<p>Owner: <em>"why was it one component dropped. it should not have been, i dont
+think"</em>. Traced, and the owner's instinct is right in the way that matters —
+but the finding is larger than "someone dropped it".</p>
+<h3>The gluon term HAD a derivation, and it was a stability argument</h3>
+<p><code>computations/_deprecated/integer-lp-gluon.py</code>:</p>
+<pre><code>For each nucleon (proton uud, neutron udd), the 9-crossing element
+B_3 x Delta_3(quarks) is LP UNSTABLE (Frobenius positivity Gx[gamma] &#x3C; 0).
+The integer LP enumerates all feasible gluon combinations from
+{sigma_0, sigma_1, L+, L-} and selects the one with minimum |tr_M|
+that is stable at every intermediate step.
+
+Results:
+  Proton:  sigma_0 -> sigma_0  (2 crossings, 11 total), |tr_M| = 0.027
+  Neutron: L+ -> L-            (4 crossings, 13 total), |tr_M| = 0.112
+</code></pre>
+<p>and the commit that validated it across 82 nuclides
+(<code>validate_isotope_nf_stability</code>) records the mechanism:</p>
+<pre><code>Path stability: 2/11 intermediate steps are unstable per nucleon —
+the terminal gluon pair restores stability (this is by design per
+integer-lp-gluon.py).
+</code></pre>
+<p>So the gluon pair is <strong>load-bearing</strong>: it is what makes the per-nucleon path
+LP-stable. Dropping it leaves the nucleon at an LP-infeasible object. That is
+the sense in which it should not have been dropped, and <code>build_nucleon_nf</code>'s
+"B_3 IS the gluon structure" never engaged with any of it.</p>
+<h3>TWO further findings, and they cut the other way</h3>
+<p><strong>(a) The neutron's ILP answer was never implemented.</strong> The LP gives the
+neutron <code>L+ -> L-</code>, <strong>4 crossings, 13 total</strong> — a different gluon term from the
+proton's. Every live builder gives the neutron the proton's <code>2 sigma_0</code> instead:
+<code>nucleon_gen_chains</code> appends <code>(1,0)</code> twice unconditionally, and
+<code>build_atom_nf</code>'s neutron branch does the same. So the neutron has been carrying
+the proton's gluon term since the beginning.</p>
+<p><strong>(b) The ILP's premise does not reproduce under convention D.</strong> Measured at
+50 dps with the current D Gram, checking Frobenius positivity at EVERY
+intermediate step (the LP's own criterion, not just the endpoint):</p>
+<pre><code>proton  uud   9  (no gluon)      unstable steps: NONE
+proton  uud   11 (2 sigma_0)     unstable steps: NONE
+proton  uud   13 (L+ then L-)    unstable steps: NONE
+neutron udd   9  (no gluon)      unstable steps: NONE
+neutron udd   11 (2 sigma_0)     unstable steps: NONE
+neutron udd   13 (L+ then L-)    unstable steps: NONE
+</code></pre>
+<p>Nothing is unstable, so <strong>LP stability no longer selects a gluon term at all</strong>.</p>
+<p>The reason is visible in the ILP's own source. It is built on two things the
+corpus has since retired:</p>
+<pre><code>line 29:  z = 1.0 / (q0**0.5 + qi0**0.5)     &#x3C;- convention C
+line 32:  # Corrected Gram matrix (tr_M(e-) = z^3)
+</code></pre>
+<p>Convention C was excised 2026-08-15, and <code>tr_M(e-) = z^3</code> is exactly the trace
+rule <code>gram.py</code> marks <code># fix 2026-05-19 (was _Z_FRAC ** 3)</code>. The file also sits
+in <code>_deprecated/</code> and computes in float64.</p>
+<h3>Where that leaves 9-vs-11</h3>
+<p>The honest position is neither "9 is right" nor "11 is right":</p>
+<ul>
+<li>The gluon term is <strong>derived</strong>, not decorative — so dropping it silently, on a
+docstring assertion, was wrong. The owner is right about that.</li>
+<li>But its derivation is <strong>stale in both conventions</strong>: convention C and the
+pre-2026-05-19 trace rule. Under D its selecting argument evaporates.</li>
+<li>And the derivation's own neutron result (13 crossings, L+L-) was never
+implemented, so even on its own terms the corpus does not follow it.</li>
+</ul>
+<p><strong>What is needed is a re-run of the integer LP under convention D with the
+corrected trace rule.</strong> Until then the gamma-gamma/SDP criterion cannot
+adjudicate 9 vs 11 — not because it is the wrong criterion, but because the
+computation that applied it is out of date. That is a bounded, well-specified
+piece of work: the LP is ~200 lines and the D Gram already exists
+(<code>gram_matrix_mp</code>).</p>
+<p>Not executed here: re-deriving it is a new compute artifact, not a correction,
+and it should be its own scoped piece rather than a tail on a review branch.</p>
+<h2>2026-08-29 — the integer LP RE-RUN under convention D: the premise does not survive</h2>
+<p>Owner: <em>"rerun integer LP under convention D"</em>. Done —
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/integer_lp_gluon_convention_d.py"><code>computations/qbeta/integer_lp_gluon_convention_d.py</code></a>, witness alongside.</p>
+<p>Held fixed so the comparison isolates the convention: both 9-crossing base
+words letter for letter, the op set <code>{s0, s1, L+ = s0.s1, L- = s1.s0}</code> (both
+L's are POSITIVE crossings, not inverses — I had this wrong in an earlier
+throwaway check), the every-intermediate-step Frobenius criterion, the
+minimum-|tr_M| objective, <code>max_depth = 3</code>. Changed: convention D via
+<code>gram_matrix_mp</code> / <code>tr_m_mp</code> (so the corrected <code>tr_M(e-)</code> rule is used), mpmath
+50 dps, no float64.</p>
+<h3>The premise fails</h3>
+<pre><code>proton   9-crossing base    LP stable under D?  True
+neutron  9-crossing base    LP stable under D?  True   min(G.nf) = 0.2175
+</code></pre>
+<p>The convention-C LP added a gluon term BECAUSE the base was infeasible. Under D
+both bases are feasible, so <strong>there is no stability pressure to add any
+crossings</strong>.</p>
+<h3>And with the constraint slack, the objective selects on its own</h3>
+<pre><code>proton   optimal under D:  s0   ->  1 crossing, 10 total
+neutron  optimal under D:  s0   ->  1 crossing, 10 total
+</code></pre>
+<p>(41 feasible solutions each.) So under D the LP supports <strong>neither</strong> the shipped
+construction (2 sigma_0, 11 crossings, for both nucleons) <strong>nor</strong> its own
+convention-C answer (11 proton / 13 neutron).</p>
+<h3>What that means, stated carefully</h3>
+<p>This does not show the gluon term is wrong. It shows the argument that
+<em>selected</em> it is gone: minimising |tr_M| is a tie-breaker, and it was only ever
+meant to choose among stability-feasible options. With stability non-binding the
+LP is answering a different question from the one it was written for, and a
+minimum-trace principle is not on its own a physical selection criterion.</p>
+<p><strong>So the gamma-gamma/SDP criterion still cannot adjudicate 9 vs 11</strong> — not
+because it is the wrong criterion, but because under D the LP that applied it
+has no constraint left to bite. Settling the crossing budget needs a selection
+principle that is binding under D. Candidates worth considering, none pursued
+here: the H_2 SDP for the gluon vertex that <code>sdp_gamma_gamma_to_qqbar.py</code>
+actually names (as opposed to this LP's Frobenius-positivity proxy), or the LR
+cross-level embedding it lists as the fourth component.</p>
+<h3>Also fixed at source</h3>
+<p>The first run emitted an unstamped witness and tripped the <strong>q0-anchor refill
+ratchet</strong> — a new red, and mine. That ratchet exists to drain exactly the
+backlog of unstamped witnesses, so refilling it while investigating a staleness
+problem would have been the wrong kind of irony. Stamped <code>q0Anchor</code>/<code>q0Value</code> at
+the producer; not baselined.</p>
+<h2>2026-08-29 — H_2 gluon-vertex SDP vs LR embedding: the H_2 route HAS a binding</h2>
+<h2>constraint under D, and it is PARITY, not the normalisation</h2>
+<p>Owner asked for the results and implications of the two candidate selection
+principles. Measured both.</p>
+<h3>Option 1 — the H_2 gluon-vertex SDP</h3>
+<p><code>sdp_gamma_gamma_to_qqbar.py</code> sets it up: <code>H_2(q)</code> has NF basis <code>{1, sigma_0}</code>,
+<code>T_w = c_1.1 + c_sigma.sigma_0</code>, and the Wedderburn projections are 1x1 blocks</p>
+<pre><code>sym  (2)    : c_1 + q.c_sigma      >= 0
+alt  (1,1)  : c_1 - q^-1.c_sigma   >= 0
+</code></pre>
+<p><strong>Its stated normalisation is the wrong thing to lean on.</strong> With <code>tr_M(T_w) = 1</code>
+imposed, measured at D:</p>
+<pre><code>identity              PSD   tr_M = 1.0                  meets it
+sigma_0               NOT PSD (alt = -0.900918)         tr_M = 0.6127
+sigma_0^2 = h.s0 + 1  PSD   tr_M = 1.1280887441144      VIOLATES it
+</code></pre>
+<p>so the feasible set under that constraint is the identity alone — the script's
+own comment says as much (<em>"The minimal PSD T_w with tr_M = 1 is T_w =
+identity"</em>). Read that way the H_2 SDP selects nothing, exactly as the D re-run
+LP selected nothing.</p>
+<p><strong>But the PSD condition alone IS binding, and it is a parity rule.</strong> The
+antisymmetric projection of <code>sigma^k</code> is exactly</p>
+<pre><code>alt(sigma_0^k) = (-1/q)^k
+</code></pre>
+<p>so <code>alt >= 0 &#x3C;=> k EVEN</code>. Measured, k = 0..6:</p>
+<pre><code> k    sym            alt              PSD?
+ 0    1.0            1.0              PSD
+ 1    1.10997858    -0.900918284      no
+ 2    1.23205245     0.811653754      PSD
+ 3    1.36755184    -0.731233708      no
+ 4    1.51795325     0.658781817      PSD
+ 5    1.68489560    -0.593508584      no
+ 6    1.87019803     0.534702735      PSD
+</code></pre>
+<p><strong>This is the constraint that survives convention D.</strong> It is exact and
+algebraic — no numerics, no anchor, no Gram — so unlike the Frobenius-positivity
+proxy in the deprecated LP it cannot go stale with a convention or a trace rule.</p>
+<p>Implications, and they are sharp:</p>
+<ul>
+<li>It <strong>rules out the D-LP's answer.</strong> That re-run returned <code>s0</code> — ONE crossing,
+10 total — for both nucleons. Odd, hence not PSD at the vertex. My own
+re-run's optimum is excluded by this rule.</li>
+<li>It <strong>selects 2 sigma_0 over 1 and 3</strong>, i.e. the shipped 11-crossing
+construction, as the minimal NON-ZERO even option.</li>
+<li>It is <strong>consistent with the C-era neutron answer too</strong>: <code>L+ -> L-</code> is 4
+crossings, also even.</li>
+<li>It does <strong>not</strong> by itself force k > 0 — <code>k = 0</code> is PSD. So parity narrows
+{0, 2, 4, ...} and the remaining step, that the vertex is present at all, is a
+physical input rather than a PSD consequence.</li>
+</ul>
+<h3>Option 2 — LR cross-level embedding</h3>
+<p>Machinery exists and is live: <code>lr_coeff</code> implemented in three non-deprecated
+places (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/meson/cut_entropy_is_A_independent_probe.py"><code>meson/cut_entropy_is_A_independent_probe.py</code></a>,
+<code>probe_9b_perlambda_brane_tower.py</code>), plus <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lr_hecke_character_probe.py"><code>probes/lr_hecke_character_probe.py</code></a>
+and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/UNIVERSAL-BRANCHING-PLAN.md"><code>computations/UNIVERSAL-BRANCHING-PLAN.md</code></a>. So this is not a from-scratch
+build.</p>
+<p>But it is the wrong tool for THIS question. LR coefficients govern how
+representations COMBINE across levels — how the H_2 vertex and the H_3 blocks
+fuse. They constrain the embedding, not the multiplicity of crossings at the
+vertex being embedded. Nothing in the LR data distinguishes 9 from 11: both are
+H_3 elements, and the embedding acts identically on either. LR becomes
+load-bearing at the NEXT step — assembling the four SDP components into the
+nucleon — which is a real open piece, just not the adjudicator here.</p>
+<h3>Recommendation (my judgement, not a finding)</h3>
+<p><strong>Take the H_2 PSD parity rule as the selection principle, and drop the
+tr_M = 1 normalisation from that role.</strong> It is the only candidate examined that
+is binding under D, it is exact rather than numerical, it excludes my own LP's
+answer, and it independently reproduces the even crossing count both C-era
+answers had. It leaves exactly one honest gap — why the vertex is present at all
+— which is a smaller and better-posed question than "which of 9, 10, 11, 13".</p>
+<p>Do NOT wire anything on this yet: it selects the parity, and the corpus should
+decide whether "gluon vertex present" is an axiom or is itself derived before
+the crossing budget is declared canonical.</p>
+<h2>The H₂ selector is PSD parity, not tr_M = 1 (owner ruling 2026-08-30)</h2>
+<p>Owner: <em>"H₂ PSD parity rule; drop tr_M = 1 from the selecting rol"</em>. Adopted.</p>
+<p><strong>The rule, proved.</strong> For the gluon vertex <code>σ₀^k</code> in <code>H₂(q)</code> the two Wedderburn
+projections are one-dimensional and are ring homomorphisms, so they send
+<code>σ₀^k</code> to the <code>k</code>-th power of the generator's eigenvalue: sym <code>q^k</code>, alt
+<code>(−q⁻¹)^k</code>. With <code>0 &#x3C; q</code> the sym block is positive at every <code>k</code> and is never
+the binding constraint, so</p>
+<pre><code>σ₀^k is PSD  ⇔  k is even.
+</code></pre>
+<p><code>folio/quantum-observable-universe/lean/QOU/QBeta/GluonVertexPsdParity.lean</code>
+— seven declarations, <code>lean</code>-direct exit 0, <code>#print axioms</code> shows only
+<code>propext / Classical.choice / Quot.sound</code> on all seven. Stated over a generic
+ordered field (<code>[Field R] [LinearOrder R] [IsStrictOrderedRing R]</code> — this
+Mathlib has no <code>LinearOrderedField</code>); the algebraic half is over a bare
+<code>DivisionRing</code>.</p>
+<p><strong>Why this form and not a re-run.</strong> The rule it replaces was a Frobenius
+positivity test against a Gram matrix in <code>_deprecated/integer-lp-gluon.py</code>,
+built at convention C's Markov parameter and on the superseded <code>tr_M(e⁻) = z³</code>
+rule; under D its premise does not hold and it selects nothing
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/integer_lp_gluon_convention_d.py"><code>computations/qbeta/integer_lp_gluon_convention_d.py</code></a>). The parity statement
+mentions no Markov parameter, no Gram matrix, no trace rule and no anchor, so
+a convention change cannot invalidate it.</p>
+<p><strong>What it settles.</strong> <code>σ₀²</code> — the shipped gluon term — is the minimal non-zero
+admissible vertex. The single <code>σ₀</code> that the convention-D integer-LP re-run
+returns as its optimum is EXCLUDED. The convention-C neutron answer
+(<code>L₊ → L₋</code>, four crossings) is even and admissible.</p>
+<p><strong>What it does not settle.</strong> <code>k = 0</code> is PSD, so parity does not force the
+vertex to be present at all. That stays open and is not answered by this.</p>
+<h2>tr_M = 1 dropped from the selecting role</h2>
+<p>Recorded in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/sdp_gamma_gamma_to_qqbar.py"><code>computations/sdp_gamma_gamma_to_qqbar.py</code></a> at both sites.</p>
+<p>Imposed as a constraint it admits only the identity, so it rejects <code>σ₀²</code> —
+which is PSD but has <code>tr_M = 1.128…</code> at the substrate. <strong>A condition that
+rejects the construction the file ships cannot be what selected it.</strong> It is a
+normalisation of the trace, not a selection principle.</p>
+<p><strong>A second defect found while removing it.</strong> The demo's printed reading argued
+<code>σ₀³</code> is not canonical because <em>"tr_M ≈ 0.73 … is NOT 1"</em>. <code>0.73</code> was never
+the trace — the code prints <code>tr_M = 0.8485</code>, and <code>0.7312</code> is the <strong>magnitude
+of the alt eigenvalue</strong> sitting three lines above it. So the withdrawn
+argument was quoting the wrong quantity as well as using the wrong criterion.
+The parity rule gives the stronger and correct replacement: <code>σ₀³</code> has <code>k = 3</code>
+odd, hence is not PSD — which is exactly what the file's own <code>psd_at_q_0</code>
+already printed as <code>False</code>, an independent empirical check of the Lean.</p>
+<p><strong>Noted in passing, NOT acted on</strong> (untouched producer; the pin migration is
+the tracked sweep <a href="../qou-1c4y/"><code>qou-1c4y</code></a>, and the witness re-run would have <em>downgraded</em>
+the environment record <code>sympy 1.14.0 -> 1.12</code> while moving no number, so it
+was reverted): <code>sdp_gamma_gamma_to_qqbar.py</code> evaluates at
+<code>q₀ = 1.10997859564273903916…</code>, which is neither the proton pin nor the frozen
+canonical muon pin — it is the <strong>CODATA-2022 lepton-tower muon</strong> value
+(<code>…5956427390…</code>), the third of the three values AGENTS.md warns are all called
+"the muon q₀". The parity rule is anchor-free, so nothing here depends on it.</p>
+<h2>2026-08-30 — the 9-crossing model is RETIRED, and the measurement's answer was not the one I predicted</h2>
+<p>Owner authorised "measure first, then retire the 9-crossing". Both done. Three
+corrections to my own framing along the way, all recorded because each was a
+counting or category error of the same kind.</p>
+<h3>The fix is ONE function, not a reader migration</h3>
+<p><code>build_nucleon_nf</code> now applies the σ₀² gluon self-coupling — two <code>hm(nf, 1, 0, 0)</code> at generator 0, the same term <code>build_atom_nf</code> already applied. Every
+consumer picks it up automatically, including <code>computations/substrate/ hecke_core.py</code> and the <strong>generated</strong> <code>qou-mass/_internal/hecke_core.py</code>, both of
+which <em>import</em> from <code>pyhecke.atom</code> rather than defining their own copy — so the
+vendor mirror needs no hand-edit (which AGENTS.md forbids anyway).</p>
+<p>Framing it as "re-point 13 readers" was wrong. The model was defective; making
+it correct is a one-site change.</p>
+<h3>A third independent argument, and it is structural</h3>
+<p><code>shift_from_nf_basis.build_nucleon_nf_sym_atomic</code> documents
+<code>atomic_braid_to_crossings</code>'s convention as <strong>"7 at gen_idx 0 + 4 at gen_idx 1
+= 11 generators"</strong>, explicitly contrasted against "the 9-generator
+hecke_core.build_nucleon_nf". With the gluon term:</p>
+<pre><code>B₃ = (σ₀σ₁⁻¹)³      3 at gen 0, 3 at gen 1
+quark pairs         2 at gen 0, 1 at gen 1
+gluon σ₀²           2 at gen 0
+------------------------------------------
+                    7 at gen 0, 4 at gen 1  = 11
+</code></pre>
+<p><strong>Exact match.</strong> The gluon term is precisely what the 9-generator form was
+missing, and this was not fitted for — the term was added on the γγ SDP
+decomposition and <code>vertex_psd_iff_even</code>. The two conventions in this corpus
+now agree, and that docstring's stated contrast is retired.</p>
+<p>Δ_L(n−p) goes <strong>−0.18829060147138277044 → −0.22715971176556957097</strong> at 50 dps,
+against <code>build_atom_nf_exact</code>'s recorded −0.2272041 — agreement to four
+digits, a second cross-check.</p>
+<h3>The measurement result: ZERO published numbers move</h3>
+<p>I predicted ~21 % movement across five publishers. Measured, re-running every
+publisher I could:</p>
+<table>
+<thead>
+<tr>
+<th>producer</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compound_shift_nf</code></td>
+<td>byte-identical</td>
+</tr>
+<tr>
+<td><code>shift_from_nf_basis</code></td>
+<td>environment metadata only (<code>sympy 1.14.0 → 1.12</code>)</td>
+</tr>
+<tr>
+<td><code>integer_lp_gluon_convention_d</code></td>
+<td>byte-identical</td>
+</tr>
+<tr>
+<td><code>atom_mass_derived</code></td>
+<td><code>scriptCommitSha</code> only; <strong>10/10 assertions still pass</strong></td>
+</tr>
+<tr>
+<td><code>hadron_knot_table</code></td>
+<td>NOT RUN — >50 min, does not finish (AGENTS.md)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No number moved anywhere</strong>, despite <code>PROTON_NF</code> net moving 20.9 % and Δ_L
+20.6 %. <code>pyhecke</code> suite: <strong>222 passed / 13 skipped</strong>, identical to before.</p>
+<p>That is the useful finding, and it explains the defect's longevity: <strong>the
+9-crossing model was wrong with no published consequence</strong>, so nothing ever
+flagged it. It also means the change is safe to land — the one genuine unknown
+is <code>hadron_knot_table</code>, which cannot be run to completion here.</p>
+<p>Worth noting on its own: a 21 % change to a module constant passes 222 tests.
+Nothing asserts on <code>PROTON_NF</code>.</p>
+<h3>Three counting errors of mine, for the record</h3>
+<ol>
+<li><strong>Reader counts from the bean, quoted without re-measuring</strong>: 18/6 stated,
+13/30 actual.</li>
+<li><strong>grep counted docstrings and comments as consumers.</strong> By AST the real
+figure is <strong>7 consumers, 6 text-only mentions</strong> — <code>shift_from_nf_basis</code>
+does not import the builder, it <em>reimplements</em> it.</li>
+<li><strong>A category error in the options I put to the owner</strong>: <code>build_atom_nf(Z, N)</code> is the ATOM-level builder and <code>nucleon_gen_chains(quarks)</code> is
+per-nucleon. "Retire #2 in favour of #3" was not a coherent operation and
+was <strong>not executed</strong>; the authorisation was given for something I had
+described wrongly. Recorded in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-nucleon-construction-reader-measurement.md"><code>docs/audits/2026-08-30-nucleon-construction-reader-measurement.md</code></a>.</li>
+</ol>
+<h3>Also fixed</h3>
+<p><code>build_atom_nf</code>'s docstring still read <em>"No separate gluon dressing — B₃ IS
+the gluon structure"</em> — the same unsourced claim, sitting directly above the
+code that applies the gluon term. Corrected. Both builders now say the same
+true thing.</p>
+<h2>CORRECTION (same day) — "zero published numbers move" was FALSE</h2>
+<p>A <strong>fourth</strong> counting error, same class as the other three, and this one
+inverted the conclusion.</p>
+<p><strong>What went wrong.</strong> The AST scan that produced "7 real consumers" matched
+<code>ast.Name</code> nodes carrying the target identifiers — which matches <strong>assignment
+targets</strong> as well as uses. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_mass_derived.py"><code>computations/atom_mass_derived.py</code></a> was counted as a
+consumer when it in fact <strong>defines its own</strong>:</p>
+<pre><code class="language-python">PROTON_NF  = build_nucleon(['u', 'u', 'd'])   # line 271, its OWN build_nucleon
+NEUTRON_NF = build_nucleon(['u', 'd', 'd'])
+</code></pre>
+<p>It never imports <code>pyhecke.atom</code>. Its witness not moving was <em>expected</em> and said
+nothing about the change — and I had reported it as the primary evidence that
+the change was inert.</p>
+<p><strong>Corrected consumer set</strong>, resolving by import rather than by name: <strong>6 true
+consumers</strong>, 1 defining its own, 6 text-only. Layer-2 via <code>hecke_core</code> adds
+nothing new. <strong>Of the six, exactly one publishes a witness —
+<code>hadron_knot_table</code> — and it is the one that could not be run.</strong> So the "five
+publishers, zero movement" measurement covered five producers of which <strong>none
+consumed the changed function</strong>.</p>
+<p><strong>The actual blast radius, measured directly</strong> against the committed witness.
+<code>hadron_knot_table</code> calls <code>build_nucleon_nf</code> only for the rows passing
+<code>quarks</code> — <code>("proton", 1, 0, "uud")</code> and <code>("neutron", 0, 1, "udd")</code>; every
+other row goes through the untouched <code>build_atom_nf</code>:</p>
+<table>
+<thead>
+<tr>
+<th>assertion</th>
+<th>committed (9×)</th>
+<th>new (11×)</th>
+<th>change</th>
+<th>Frobenius</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tr_M(proton)</code></td>
+<td>0.419562177934</td>
+<td><strong>0.629328402203</strong></td>
+<td><strong>+50.00 %</strong></td>
+<td>stable</td>
+</tr>
+<tr>
+<td><code>tr_M(neutron)</code></td>
+<td>0.301675079767</td>
+<td><strong>0.475133517156</strong></td>
+<td><strong>+57.50 %</strong></td>
+<td>stable</td>
+</tr>
+</tbody>
+</table>
+<p>21 of 23 assertions unaffected.</p>
+<p><strong>And a third exact cross-check falls out of it.</strong> The new <code>tr_M(proton) = 0.629328402203</code> matches the braid-order value recorded further up this bean —
+<code>tr_M braid-order = 0.62932840220292191817</code> — to every printed digit. The
+11-crossing <code>build_nucleon_nf</code> reproduces the braid-order nucleon exactly.
+That is what it <em>should</em> do, and it is a check the change was not tuned
+against.</p>
+<h3>Consequence — <a href="https://github.com/litlfred/qou/pull/6214">PR #6214</a> must not merge yet</h3>
+<p>Landing the code makes <code>computations/hadron-knot-table.witness.json</code> stale by
+50 % on two assertions, and <strong>the witness cannot be regenerated in this
+container</strong> (the producer does not finish; deuterium alone >50 min). Hand-
+editing the two numbers is forbidden; truncating the ATOMS list would produce a
+<em>different</em> witness rather than a regenerated one.</p>
+<p>Correct sequencing: regenerate that witness in an environment that can run the
+producer to completion, <strong>in the same change as the code</strong>.</p>
+<h3>The pattern, since this is now four for four</h3>
+<p>Every one of my four errors on this bean was a <strong>proxy mistaken for the
+thing</strong>: a bean's recorded count for a live count; a grep hit for a call site;
+an atom-level builder for a per-nucleon one; and an assignment target for a
+use. The corrective in each case was to resolve to the actual object —
+re-measure, parse, read the signature, follow the import. Worth keeping as the
+method rather than as four separate embarrassments.</p>
+<h2>🛑 CORRECTION 2026-09-12 (from <a href="https://github.com/litlfred/qou/pull/7212">PR #7212</a>) — the net figures in this bean's tables are at q = 111/100</h2>
+<p>Both tables in this bean quote the three nucleon-model nets as</p>
+<p>build_nucleon_nf     ( 9 crossings)  -0.1883216147
+build_atom_nf_exact  (11, interl.)   -0.2272041420
+nucleon_gen_chains   (11, gen-grp)   -0.2332458961</p>
+<p>Every one of those matches <strong>q = 111/100</strong> to every digit quoted, and none
+matches the substrate proton pin:</p>
+<p>model                                q=111/100        substrate proton
+build_nucleon_nf     ( 9 crossings)  -0.18832161472   -0.18829060147
+build_atom_nf_exact  (11, interl.)   -0.22720414203   -0.22715971177
+nucleon_gen_chains   (11, gen-grp)   -0.23324589607   -0.23319771132</p>
+<p>q = 111/100 is <code>pyhecke.gram._H_FRAC</code>'s exactness device, <strong>185 ppm</strong> off the
+substrate — roughly 16000x the 11.54 ppb mu-p tension. Diagnosed 2026-09-04 in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md"><code>docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md</code></a> §(ii)
+and asserted in <code>qbeta_delta_candidate_census_probe</code>; the correction had not
+reached this bean.</p>
+<p>WHY IT MATTERS HERE SPECIFICALLY. This bean's second table gives CONSUMER
+COUNTS against these figures — 53 files for the gen-grouped model, "and they
+include canonical" ones. Those counts are about the MODEL, not about the
+figure, so they are unaffected; but any consumer that took the decimal from
+this bean rather than recomputing has a 185 ppm error. I have NOT measured how
+many did, and that is a distinct question from the 53.</p>
+<p>Cross-check that fixes the figures: the gen-grouped substrate value is the
+calibration constant <code>qbeta_option_e_order_dof_range_probe</code> (merged) asserts at
+1e-30, -0.23319771131565870204...</p>
+<p>NOT closing this bean; only recording the correction. Status left as the owning
+agent set it.</p>
+<h2>2026-09-13 — ALL THREE constructors are excluded, so picking among them does not help</h2>
+<p>From the <a href="../qou-99qc/"><code>qou-99qc</code></a> parity work (<a href="https://github.com/litlfred/qou/commit/d6ca6af2f0d"><code>d6ca6af2f0d</code></a>, <a href="https://github.com/litlfred/qou/commit/c33e7d8914a"><code>c33e7d8914a</code></a>, both merged /
+open on <a href="https://github.com/litlfred/qou/issues/7336">#7336</a>). This does not resolve which constructor is canonical; it
+changes what resolving it would buy.</p>
+<p><strong>The alternating character's sign is <code>(-1)^length</code></strong> over the corpus alphabet
+(<code>QOU.Mass.AltCharShiftMultiset.wordChar_sign</code>, sorry-free): every letter has
+strictly negative character, so a product of them is decided in sign by nothing
+but how many there are. Under the owner-selected SDP scope <strong>(B) whole
+element</strong> (2026-09-13) the alternating block is one-dimensional, so PSD there
+is exactly <code>0 &#x3C;= character</code>.</p>
+<p><strong>All three constructors in the table above have ODD crossing counts — 9, 11,
+11 — so all three are excluded.</strong> The 24 % net disagreement this bean is about
+is real and still worth settling, but no choice among the three produces an
+element admissible in the alternating block. They differ by 2, so they do not
+even differ in parity.</p>
+<p><strong>Where the obstruction actually sits:</strong> core <code>B_3 = (sigma_0 sigma_1^-1)^3</code> is
+6 letters (EVEN), the quark block is 3 (ODD), the gluon dressing 2 (EVEN). Only
+the quark block is odd, so <code>gluon_dressing_must_be_odd</code> — the whole question
+reduces to the dressing's parity, and every count the corpus proposes (2, and
+the retracted 4) is even.</p>
+<p><strong>And the obvious repair is closed</strong>: <code>even_dressing_cannot_repair</code> (sorry-free)
+— appending an even-length dressing preserves inadmissibility, and gamma-gamma
+words are even by <code>GammaGammaWordSelection.length_even</code>. So <strong>no amount of
+gamma-gamma pair-production can fix any of the three.</strong> Whatever supplies the
+missing odd letter is by that fact not gamma-gamma-produced.</p>
+<p>Swept confirmation: 364 dressings over the alphabet at lengths 0..5, uniformly
+admissible at every odd length and uniformly excluded at every even one, no
+mixed length (<code>qbeta_crossing_budget_gluon_parity_probe.py</code>, 6/6).</p>
+<h3>🛑 Separately — the net figures in the table above are SUPERSEDED</h3>
+<p>They are quoted at <code>q = 111/100</code>, not at the substrate pin.
+<code>qbeta_d1_eleven_crossing_exclusion_probe.py</code> corrected them on 2026-09-12 and
+records the correction explicitly; this bean still carries the pre-correction
+values:</p>
+<pre><code>constructor           this bean (q=111/100)   corrected (substrate pin)
+build_nucleon_nf      -0.1883216147           -0.1882906015
+build_atom_nf_exact   -0.2272041420           -0.2271597118
+nucleon_gen_chains    -0.2332458961           -0.2331977113
+</code></pre>
+<p>185 ppm, about 16000x the mu-p tension. The 24 % disagreement the bean is about
+is unaffected — it is far larger than this — so the defect stands exactly as
+filed; only the three decimals are wrong. Flagged rather than edited in place,
+since the table is this bean's own record of what it found.</p>
+<h2>Round 70 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8297">PR #8297</a>)</h2>
+<ul>
+<li>Formalized <code>QOU.QBeta.GluonVertexPsdParity.four_crossings_psd_and_two_prod_one</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/1f88e71305a6e71d41389edf2285daae1528f7d8"><code>1f88e71305a6e71d41389edf2285daae1528f7d8</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8"><code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8297"><code>litlfred/qou#8297</code></a>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

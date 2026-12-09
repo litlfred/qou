@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-jet-stratified-benchmark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:jet-stratified-benchmark",
+  "kind": "remark",
+  "title": "Benchmark of the jet-stratified pair counts on the Hecke tower",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-jet-stratified-reduction"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-jet-stratified-reduction",
+  "tags": [
+    "groebner-basis",
+    "jet-tower",
+    "benchmark",
+    "complexity"
+  ],
+  "text": "jet-stratified-benchmark.md",
+  "provenance": "authored"
+}

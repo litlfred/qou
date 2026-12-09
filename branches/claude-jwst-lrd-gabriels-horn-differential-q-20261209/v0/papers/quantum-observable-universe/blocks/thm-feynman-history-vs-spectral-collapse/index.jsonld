@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:feynman-history-vs-spectral-collapse",
+  "kind": "theorem",
+  "title": "Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
+    "papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition",
+    "papers/quantum-observable-universe/blocks/def-feynman-trace-collapse",
+    "papers/quantum-observable-universe/blocks/lem-feynman-markov-identification",
+    "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-feynman-history-vs-spectral-collapse"
+  ],
+  "cites": [
+    "references/feynman1948",
+    "references/jones1987",
+    "references/wenzl1988",
+    "references/hoefsmit1974",
+    "references/okounkov-vershik1996",
+    "references/ram2006"
+  ],
+  "tags": [
+    "feynman",
+    "path-integral",
+    "hecke-algebra",
+    "markov-trace",
+    "schur-weyl",
+    "jucys-murphy",
+    "gelfand-tsetlin",
+    "hoefsmit"
+  ],
+  "leanRef": "qou:QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package",
+  "text": "feynman-history-vs-spectral-collapse.md",
+  "provenance": "authored"
+}

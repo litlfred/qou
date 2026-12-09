@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:transfer-matrix-operator-properties</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-transfer-matrix-operator-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:transfer-matrix-operator-properties",
+  "kind": "remark",
+  "title": "Action on the GS ideal, operator algebra, interaction catalogue, and composition rules",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+  "cites": [
+    "references/baez-fong2018"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "operator",
+    "hecke-algebra",
+    "groebner",
+    "hadron",
+    "knot",
+    "crossing",
+    "universal",
+    "interaction"
+  ],
+  "text": "transfer-matrix-operator-properties.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-transfer-matrix-operator-properties/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:transfer-matrix-operator-properties</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-transfer-matrix-operator-properties</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:transfer-matrix-operator-properties">en/quantum-observable-universe/#rem:transfer-matrix-operator-properties</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Action on the GS ideal, operator algebra, interaction catalogue, and composition rules.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">transfer matrix</a>
+<code class="language-math math-inline">T_{K_1, K_2}(q)</code> acts on the Gröbner--Shirshov-reduced Hecke chain,
+generates a non-commutative operator algebra under composition, and
+catalogues every particle interaction together with its <code class="language-math math-inline">\Delta</code>
+operator and composition rules.</p>
+<h2>Action on the Gröbner--Shirshov ideal</h2>
+<p>The transfer matrix acts on the Iwahori--Hecke algebra element
+<code class="language-math math-inline">a\sigma_i + b</code> (the Gröbner--Shirshov-reduced chain at generator
+<code class="language-math math-inline">\sigma_i</code>) by left multiplication followed by Hecke reduction:</p>
+<pre><code class="language-math math-display">  T_{K_1, K_2}  \cdot  (a\sigma + b)
+   := 
+  (c\sigma + d)(a\sigma + b)
+  \stackrel{T^2 = (q-q^{-1})T + 1}{\longrightarrow}
+  a'\sigma + b'</code></pre>
+<p>where:</p>
+<pre><code class="language-math math-display">  a' = ac(q - q^{-1}) + ad + bc,
+  \qquad
+  b' = ac + bd.</code></pre>
+<p>In matrix form:</p>
+<pre><code class="language-math math-display">  \begin{pmatrix} a' \\ b' \end{pmatrix}
+  = 
+  T_{K_1, K_2}(q)
+   \cdot 
+  \begin{pmatrix} a \\ b \end{pmatrix}</code></pre>
+<p>The product of <code class="language-math math-inline">k</code> transfer matrices at generator <code class="language-math math-inline">\sigma_i</code>
+gives the full chain reduction <code class="language-math math-inline">M_i = \prod_{j} T_j(q)</code>, and
+the Markov-traced volume is <code class="language-math math-inline">\hat{V}_i = z \cdot (M_i)_{11} + (M_i)_{21}</code>.</p>
+<h2>The operator algebra</h2>
+<p>Transfer matrices compose: if strands <code class="language-math math-inline">K_1</code>, <code class="language-math math-inline">K_2</code>, <code class="language-math math-inline">K_3</code>
+cross in sequence at generator <code class="language-math math-inline">\sigma_i</code>, the combined
+operator is:</p>
+<pre><code class="language-math math-display">  T_{K_1 K_3} \circ T_{K_1 K_2}
+  = 
+  T_{K_1, K_3}(q) \cdot T_{K_1, K_2}(q)</code></pre>
+<p>(matrix multiplication).  This is <strong>non-commutative</strong> — the
+order of crossings matters.</p>
+<p><strong>The Gröbner--Shirshov ideal is the kernel:</strong></p>
+<pre><code class="language-math math-display">  I_i =  \ker\!\left(
+    \prod_{j} T_j(q) - M_i(q)
+  \right)</code></pre>
+<p>The ideal <code class="language-math math-inline">I_i</code> at generator <code class="language-math math-inline">\sigma_i</code> absorbs the terms
+eliminated by the Hecke relation (<code class="language-math math-inline">T^2 = (q - q^{-1})T + 1</code>).
+The transfer matrix product <code class="language-math math-inline">M_i(q)</code> is the <strong>quotient</strong> — the
+element surviving after modding out <code class="language-math math-inline">I_i</code>.</p>
+<h2>Interaction catalogue</h2>
+<p>Every particle interaction corresponds to a transfer matrix.
+The <strong>interaction type</strong> is determined by the knot types of
+the two strands at the crossing:</p>
+<h3>Nuclear interactions (quark-level, Level 1)</h3>
+<p>Each quark is an unknot strand of <code class="language-math math-inline">\mathcal{B}_3</code> (<a href="../../../../../en/quantum-observable-universe/#def:up-quark">up quark</a>); the strands are distinguished by crossing orientation, not knot type.</p>
+<table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th><code class="language-math math-inline">K_1</code></th>
+<th><code class="language-math math-inline">K_2</code></th>
+<th><code class="language-math math-inline">T(q)</code></th>
+<th>Physical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\mathfrak{u}\mathfrak{u}</code></td>
+<td>unknot, <code class="language-math math-inline">\sigma_i</code></td>
+<td>unknot, <code class="language-math math-inline">\sigma_i</code></td>
+<td><code class="language-math math-inline">T_{pp}</code></td>
+<td>proton-proton repulsion</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathfrak{d}\mathfrak{d}</code></td>
+<td>unknot, <code class="language-math math-inline">\sigma_i^{-1}</code></td>
+<td>unknot, <code class="language-math math-inline">\sigma_i^{-1}</code></td>
+<td><code class="language-math math-inline">T_{nn}</code></td>
+<td>neutron-neutron</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathfrak{u}\mathfrak{d}</code></td>
+<td>unknot, <code class="language-math math-inline">\sigma_i</code></td>
+<td>unknot, <code class="language-math math-inline">\sigma_i^{-1}</code></td>
+<td><code class="language-math math-inline">T_{\mathrm{mix}}</code></td>
+<td>proton-neutron binding</td>
+</tr>
+</tbody>
+</table>
+<h3>Electromagnetic interactions (electron-level)</h3>
+<table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th><code class="language-math math-inline">K_1</code></th>
+<th><code class="language-math math-inline">K_2</code></th>
+<th>Physical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">e</code>-<code class="language-math math-inline">\mathfrak{p}</code></td>
+<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> (Hopf closure)</td>
+<td><code class="language-math math-inline">\mathcal{B}_3</code></td>
+<td>Electron-nucleus Coulomb</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">e</code>-<code class="language-math math-inline">e</code></td>
+<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code></td>
+<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code></td>
+<td>Electron-electron repulsion</td>
+</tr>
+<tr>
+<td>The photon is not a knot, so it has no row in this table: it is an element of <code class="language-math math-inline">H_3(q)</code>, treated in the next subsection.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>The photon acts by left multiplication on <code class="language-math math-inline">H_3(q)</code></h3>
+<p>The <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a> is <code class="language-math math-inline">\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}V</code> with vertex <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code>. It is a linear combination of four braid words on two generators, not a crossing of two knots. The <code class="language-math math-inline">2 \times 2</code> matrices <code class="language-math math-inline">T_{K_1, K_2}</code> above act on one generator at a time, so they cannot carry the vertex <code class="language-math math-inline">V</code>, which interleaves <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code> (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">factorization caveat</a>). The photon's transfer matrix is left multiplication <code class="language-math math-inline">L_\gamma</code> on all of <code class="language-math math-inline">H_3(q)</code>. Over a field with <code class="language-math math-inline">[2]_q[3]_q \neq 0</code>, <code class="language-math math-inline">H_3(q)</code> splits into the trivial block, the sign block and the two-dimensional block <code class="language-math math-inline">V_{(2,1)}</code>, and <code class="language-math math-inline">L_\gamma</code> acts on them by</p>
+<pre><code class="language-math math-display">  1 + q(\varphi_0 + \varphi_1) + \varphi_{01},
+  \qquad
+  1 - q^{-1}(\varphi_0 + \varphi_1) + \varphi_{01},
+  \qquad
+  1 + \varphi_0 S_0 + \varphi_1 S_1 + \varphi_{01}\,S_0 S_1^{-1},</code></pre>
+<p>where <code class="language-math math-inline">S_0, S_1</code> are the images of <code class="language-math math-inline">\sigma_0, \sigma_1</code> in <code class="language-math math-inline">V_{(2,1)}</code>. Both one-dimensional characters send <code class="language-math math-inline">V</code> to <code class="language-math math-inline">1</code>. On <code class="language-math math-inline">V_{(2,1)}</code>, <code class="language-math math-inline">\det V = 1</code> and <code class="language-math math-inline">\operatorname{tr} V = 2 - [3]_q</code> (<a href="../../../../../en/quantum-observable-universe/#prop:photon-vertex-sl2">vertex trace</a>).</p>
+<h3>Powers of a single generator</h3>
+<p>The matrix <code class="language-math math-inline">T_{pp}</code> is left multiplication by <code class="language-math math-inline">\sigma</code> on the basis <code class="language-math math-inline">(\sigma, 1)</code> of <code class="language-math math-inline">H_2(q)</code>. Its eigenvalues are the two Hecke eigenvalues,</p>
+<pre><code class="language-math math-display">  \lambda_{\pm} = \tfrac{1}{2}\bigl[(q - q^{-1}) \pm \sqrt{(q - q^{-1})^2 + 4}\,\bigr] \in \{\,q,\ -q^{-1}\,\},</code></pre>
+<p>because <code class="language-math math-inline">(q - q^{-1})^2 + 4 = (q + q^{-1})^2</code>. Its powers satisfy the second-order recurrence of the <a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-difference-equation">transfer-matrix difference equation</a>: <code class="language-math math-inline">\sigma^n = a_n\sigma + a_{n-1}</code> with <code class="language-math math-inline">a_n = \bigl(q^n - (-q^{-1})^n\bigr)/(q + q^{-1})</code>. For <code class="language-math math-inline">q > 1</code> the dominant growth is <code class="language-math math-inline">q^n</code>.</p>
+<h2>Interaction as Δ operator</h2>
+<p>Any interaction that changes the crossing type from
+<code class="language-math math-inline">(K_1, K_2) \to (K_1', K_2')</code> is encoded by the
+<strong>interaction operator</strong>:</p>
+<pre><code class="language-math math-display">  \Delta_{K_1 K_2 \to K_1' K_2'}(q)
+  = 
+  T_{K_1', K_2'}(q) - T_{K_1, K_2}(q)</code></pre>
+<p>This is a 2<code class="language-math math-inline">\times</code>2 matrix with polynomial entries in <code class="language-math math-inline">q</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th><code class="language-math math-inline">\Delta</code> operator</th>
+<th>Physical process</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\beta^-</code> decay</td>
+<td><code class="language-math math-inline">\Delta_\beta = T_{\mathrm{mix}} - T_{nn}</code></td>
+<td><code class="language-math math-inline">\mathfrak{d} \to \mathfrak{u}</code> crossing change</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\beta^+</code> decay</td>
+<td><code class="language-math math-inline">-\Delta_\beta = T_{\mathrm{mix}} - T_{pp}</code></td>
+<td><code class="language-math math-inline">\mathfrak{u} \to \mathfrak{d}</code> crossing change</td>
+</tr>
+<tr>
+<td>Photon absorption</td>
+<td><code class="language-math math-inline">L_\gamma</code>, left multiplication on <code class="language-math math-inline">H_3(q)</code></td>
+<td>photon word appended</td>
+</tr>
+<tr>
+<td>Pair creation</td>
+<td><code class="language-math math-inline">L_{\gamma(\varphi)} L_{\gamma(\psi)}</code> on <code class="language-math math-inline">H_3(q)</code></td>
+<td><code class="language-math math-inline">\gamma\gamma \to e^- e^+</code> (<a href="../../../../../en/quantum-observable-universe/#def:breit-wheeler-pair-production">Breit--Wheeler</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>For beta decay, <code class="language-math math-inline">\Delta_\beta</code> is <strong>universal</strong>
+(<a href="../../../../../en/quantum-observable-universe/#prop:beta-decay-transfer-matrix">beta decay matrix</a>):
+the same matrix for every nucleus.</p>
+<p>For photon absorption, the operator is not a difference but
+an <strong>extension</strong>: the photon <code class="language-math math-inline">\gamma(\varphi)</code> multiplies the word
+on the left. It is not a single <code class="language-math math-inline">2 \times 2</code> factor, because its
+vertex <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> involves two generators.</p>
+<h2>Composition rules</h2>
+<p><strong>Sequential interactions</strong> (two interactions in sequence at
+the same generator):</p>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{total}} = \Delta_2 \cdot T_{\mathrm{between}} \cdot \Delta_1 + \Delta_1 + \Delta_2</code></pre>
+<p><strong>Parallel interactions</strong> (interactions at different generators):</p>
+<pre><code class="language-math math-display">  \frac{P_{\mathrm{final}}}{P_{\mathrm{initial}}}
+  = 
+  \prod_{i \in \mathrm{affected}} \frac{\hat{V}_i^{\mathrm{final}}}{\hat{V}_i^{\mathrm{initial}}}</code></pre>
+<p>The generators factorize — each affected generator contributes
+independently to the Skein polynomial ratio. In the compositional network calculus of Baez and Fong <span class="cite" data-keys="baez-fong2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez-fong2018/">Baez and Fong 2018</a>]</span>, open passive linear two-ports form a dagger compact category of cospans whose black-box functor lands in Lagrangian Dirichlet--Neumann relations over a field, composing sequential stages by relational Schur elimination of internal boundary variables; here each stage acts over <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> on the two-dimensional Gröbner--Shirshov normal-form module without division, preserving the noncommutative Hecke generator order across sequential compositions.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:transfer-matrix-operator-properties</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Action on the GS ideal, operator algebra, interaction catalogue, and composition rules</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-transfer-matrix-operator</li><li>papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-transfer-matrix-operator</dd>
+<dt>cites</dt><dd>references/baez-fong2018</dd>
+<dt>tags</dt><dd><ul><li>transfer-matrix</li><li>operator</li><li>hecke-algebra</li><li>groebner</li><li>hadron</li><li>knot</li><li>crossing</li><li>universal</li><li>interaction</li></ul></dd>
+<dt>text</dt><dd>transfer-matrix-operator-properties.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

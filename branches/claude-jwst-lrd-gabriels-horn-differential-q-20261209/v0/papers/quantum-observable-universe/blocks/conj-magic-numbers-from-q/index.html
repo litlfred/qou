@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:magic-numbers-from-q</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:magic-numbers-from-q",
+  "kind": "conjecture",
+  "title": "Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure",
+  "tags": [
+    "magic-numbers",
+    "shell-closure",
+    "hoefsmit",
+    "wedderburn",
+    "seminormal-form",
+    "block-diagonal"
+  ],
+  "leanRef": "qou:QOU.AtomicMass.magic_numbers_from_q",
+  "text": "magic-numbers-from-q.md",
+  "leanSource": "magic-numbers-from-q.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:magic-numbers-from-q</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-magic-numbers-from-q</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:magic-numbers-from-q">en/quantum-observable-universe/#conj:magic-numbers-from-q</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Some functional of the Wedderburn-weighted Hoefsmit character data at <code class="language-math math-inline">q_0</code> carries nuclear shell structure.</strong> <em>The Wedderburn-weighted nuclear character signal <code class="language-math math-inline">\delta^2\Phi(Z)</code>, computed purely from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0</code> (per-partition Hoefsmit characters at Hecke levels <code class="language-math math-inline">k = 3\ldots 10</code>, with no empirical input), is <strong>conjectured</strong> to carry nuclear shell structure.</em></p>
+<p><em>For each partition <code class="language-math math-inline">\lambda \vdash k</code> with Wedderburn weight <code class="language-math math-inline">w_\lambda = \dim_q(\lambda)^2/[k]_q!</code>, the nuclear braid <code class="language-math math-inline">\mathcal{N}(Z, Z)</code> has character <code class="language-math math-inline">\chi_\lambda(Z)</code> computed from the Hoefsmit seminormal matrices. The cumulative Wedderburn-weighted signal</em></p>
+<pre><code class="language-math math-display">  \Phi(Z) = \sum_{k=3}^{K} \sum_{\lambda \vdash k} w_\lambda \, \ln|\chi_\lambda(Z)|</code></pre>
+<p><em>has forward second difference <code class="language-math math-inline">\delta^2 \Phi(Z) = \Phi(Z) - 2\Phi(Z{-}1) + \Phi(Z{-}2)</code>, which at <code class="language-math math-inline">K = 10</code> and <code class="language-math math-inline">q_0</code> takes the values</em></p>
+<table>
+<thead>
+<tr>
+<th align="right"><code class="language-math math-inline">Z</code></th>
+<th align="right"><code class="language-math math-inline">\delta^2 \Phi</code> (<code class="language-math math-inline">K{=}10</code>)</th>
+<th align="center">Magic?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><code class="language-math math-inline">8</code></td>
+<td align="right"><code class="language-math math-inline">+33.25</code></td>
+<td align="center"><code class="language-math math-inline">\star</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">20</code></td>
+<td align="right"><code class="language-math math-inline">+20.40</code></td>
+<td align="center"><code class="language-math math-inline">\star</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">28</code></td>
+<td align="right"><code class="language-math math-inline">+4.43</code></td>
+<td align="center"><code class="language-math math-inline">\star</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>These three values are reproducible from <code class="language-math math-inline">q_0</code> with no empirical input. What they do <strong>not</strong> establish is any relation between <code class="language-math math-inline">\delta^2\Phi</code> and the magic numbers; see the scope below.</em></p>
+<p><strong>Scope — this is a conjecture, and the tabulated values above are not evidence for it.</strong> <em>Three measured facts bound what the signal can support. Each was obtained by evaluating <code class="language-math math-inline">\delta^2\Phi(Z)</code> across the full range <code class="language-math math-inline">Z \le 32</code>, not by inspecting the three magic <code class="language-math math-inline">Z</code> alone.</em></p>
+<p><em>1. <strong>The sign of <code class="language-math math-inline">\delta^2\Phi</code> is a parity test.</strong> Over <code class="language-math math-inline">Z = 3 \ldots 31</code> at <code class="language-math math-inline">K = 10</code>, <code class="language-math math-inline">\delta^2\Phi(Z) > 0</code> holds precisely when <code class="language-math math-inline">Z</code> is even, with no exceptions. Every magic number is even, so the positivity property is satisfied by every even <code class="language-math math-inline">Z</code> and distinguishes none of them.</em></p>
+<p><em>2. <strong>The magic numbers are not maxima.</strong> Among even <code class="language-math math-inline">Z</code> at <code class="language-math math-inline">K = 10</code> the local maxima are <code class="language-math math-inline">Z \in \{4, 12, 16\}</code> — none magic — and the global maximum is <code class="language-math math-inline">Z = 12</code>. The magic <code class="language-math math-inline">Z = 8</code> ranks sixth of the fourteen even <code class="language-math math-inline">Z</code> in range, below the non-magic <code class="language-math math-inline">Z = 10</code> and <code class="language-math math-inline">Z = 12</code>. The earlier reading of the table above as showing elevation <strong>at</strong> the magic numbers came from tabulating only magic <code class="language-math math-inline">Z</code>; the non-magic contrast reverses it.</em></p>
+<p><em>3. <strong>No value of <code class="language-math math-inline">q</code> repairs this.</strong> Sweeping <code class="language-math math-inline">q</code> across <code class="language-math math-inline">1 &#x3C; q &#x3C; \varphi</code> (49 points, <code class="language-math math-inline">K = 8</code>) moves the peak monotonically downward through <code class="language-math math-inline">Z</code> — the global maximum runs <code class="language-math math-inline">12 \to 16 \to 14 \to 12 \to 10 \to 8</code> as <code class="language-math math-inline">q</code> rises — so the signal is genuinely <code class="language-math math-inline">q</code>-dependent. But <code class="language-math math-inline">Z = 20</code> and <code class="language-math math-inline">Z = 2</code> are local maxima at <strong>no</strong> sampled <code class="language-math math-inline">q</code>, and the best overlap with the magic set anywhere in the interval is two of four maxima. The parity property itself holds only for <code class="language-math math-inline">q \lesssim 1.16</code> and fails above.</em></p>
+<p><em>What survives is the construction and its <code class="language-math math-inline">q</code>-dependence, not the identification. Whether some other functional of the same Hoefsmit data carries shell structure is open; the second difference of the Wedderburn-weighted log-character, at any <code class="language-math math-inline">q</code> in the interval tested, does not. The selection principle remains open at <a href="../../../../../en/mass-endomorphism/homological-shell-condensation.md">Proposition (homological shell condensation): BB-stratified <code class="language-math math-inline">E_\infty^{p,>0}(n) = 0</code> at magic <code class="language-math math-inline">n</code></a>.</em></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/magic-numbers-from-q.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/magic-numbers-from-q.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:magic-numbers-from-q</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure</dd>
+<dt>tags</dt><dd><ul><li>magic-numbers</li><li>shell-closure</li><li>hoefsmit</li><li>wedderburn</li><li>seminormal-form</li><li>block-diagonal</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AtomicMass.magic_numbers_from_q</dd>
+<dt>text</dt><dd>magic-numbers-from-q.md</dd>
+<dt>leanSource</dt><dd>magic-numbers-from-q.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

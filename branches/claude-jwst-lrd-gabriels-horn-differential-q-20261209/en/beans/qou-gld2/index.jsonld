@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gld2",
+  "dcterms:title": "OWNER DECISION (G2): IsOcneanuWeightSystem single-Z field cannot carry normalised weights",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-15T12:00:00Z",
+  "dcterms:modified": "2026-11-29T10:26:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qs0e/",
+    "dcterms:identifier": "qou-qs0e",
+    "dcterms:title": "Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gld2--isocneanuweightsystem-normalisation.md"
+  },
+  "dcterms:description": "G2 of the qou-qs4c dispatch (2026-11-15).\n\nProved now:\n- `SchurWeyl.JimboGL.jimboTrace_eq_wenzl`: the normalised K-weighted trace of the gl_d Jimbo\n  action is wtraceW (wenzlWeight d (q²)), weights s_λ(1,q²,…,q^{2(d−1)}) / [d]_{q²}^{|λ|}.\n- `SchurWeyl.JimboGL.qtr_jimbo_blockIdempotent`: Tr(K^{⊗n} ρ(E_λ)) = s_λ(1,q²,…) for the\n  block idempotent E_λ (any char-0 field, q not a root of unity).\n\nNot discharged: `QBeta.WenzlWeight.IsOcneanuWeightSystem` asks for one normaliser Z for all\nsizes. The normalised weights cannot satisfy it (`SchurWeyl.not_isOcneanuWeightSystem`, d = 2).\nThe unnormalised ones satisfy it trivially (`isOcneanuWeightSystem_schurPrincipal`). Every\nconditional consumer (`ocneanuWeight_eq_zero_iff_of_wenzl`, the conventionD variants) already\nhas an unconditional twin (`wenzlWeight_eq_zero_iff`, `ocneanuWeight_conventionD_eq_zero_iff`).\n\nDecision for the owner: (A) index Z by size (Z_n = [r]_Q^n), then an instance for the actual\nMarkov weights is a few lines; (B) delete the class and point consumers at the unconditional\ntwins; (C) leave it. Default if nothing is said: C.\n\n## 2026-11-15 — owner ruling: delete the class, then normalise by size\n\n(b) The size-indexed normalisation is proved (#7846): `JimboGL.sum_card_mul_schurPrincipal`, `markov_tr_blockE`\nand `normaliser_eq`. Every Markov trace at the level-d parameter has weights s_λ/[d]_{q²}^n, and the\nnormaliser is forced. It is derived from G1/G2, `heckeProduct` bijectivity and Markov uniqueness; nothing is fitted.\n\n(a) Class deleted (PR on branch claude/delete-ocneanu-weight-class-2026-11-15). Consumers:\n- WenzlWeightVanishing: the class, plus ocneanuWeight_eq_zero_iff_of_wenzl,\n  conventionD_ocneanuWeight_eq_zero_iff_of_wenzl, conventionD_ocneanuWeight_ne_zero_of_two_rows_of_wenzl,\n  isOcneanuWeightSystem_schurPrincipal and not_isOcneanuWeightSystem_const_one. All removed. The unconditional\n  twins are SchurWeyl.wenzlWeight_eq_zero_iff, SchurWeyl.ocneanuWeight_conventionD_eq_zero_iff and\n  OcneanuWeightTwoRowNonzero.ocneanuWeight_conventionD_ne_zero_of_two_rows.\n- QBeta/VanishingSetUnderdetermines.lean: deleted. Every theorem in it was about the class.\n- SchurWeyl/OcneanuWeightSystemScope.lean: deleted. not_isOcneanuWeightSystem was the evidence for the ruling.\n- 6 files carried prose mentions; they are updated.\n- No imports, content blocks, witnesses or Python code used the class.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-qs0e`: old parent `qou-qs4c` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

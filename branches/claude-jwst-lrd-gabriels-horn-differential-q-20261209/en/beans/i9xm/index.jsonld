@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "i9xm",
+  "dcterms:title": "qou: install-beans.sh + bean-coordination stub fix + AGENTS.md beans wiring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-19T17:44:29Z",
+  "dcterms:modified": "2026-06-19T17:44:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../5gw5/",
+    "dcterms:identifier": "5gw5",
+    "dcterms:title": "Session: beans work-plan migration (qou side) + folio-asst handoff"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/i9xm--qou-install-beanssh-bean-coordination-stub-fix-cla.md"
+  },
+  "dcterms:description": "Done in PR #2495 (branch claude/modest-carson-xoqwps). Installer verified end-to-end (beans check passes). Addresses the broken scripts/install-beans.sh reference + the dead bean-coordination stub pointer + makes beans discoverable from AGENTS.md."
+}

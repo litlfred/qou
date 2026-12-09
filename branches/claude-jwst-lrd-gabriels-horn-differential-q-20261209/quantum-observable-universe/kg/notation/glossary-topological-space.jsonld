@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-topological-space",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-topological-space",
+  "kind": "remark",
+  "title": "Topological space",
+  "tags": [
+    "glossary",
+    "topology"
+  ],
+  "defines": [
+    "topological-space"
+  ],
+  "text": "glossary-topological-space.md",
+  "provenance": "authored"
+}

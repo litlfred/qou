@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:heavy-quark-pendleton-ross-georgi-jarlskog</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:heavy-quark-pendleton-ross-georgi-jarlskog",
+  "kind": "proposition",
+  "title": "Pre-fibre Pendleton--Ross gauge--Yukawa infrared focusing, Georgi--Jarlskog $B - L$ Clebsch reciprocity, and quadratic $\\Lambda^2 K^5$ charm-step identities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant",
+    "papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-heavy-quark-pendleton-ross-georgi-jarlskog"
+  ],
+  "cites": [
+    "references/baez-huerta2010",
+    "references/pendleton-ross1981",
+    "references/hill1981",
+    "references/georgi-jarlskog1979",
+    "references/fritzsch1979"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "quarks",
+    "yukawa-couplings",
+    "renormalization-group",
+    "georgi-jarlskog"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch.heavy_quark_georgi_jarlskog_clebsch_package",
+  "text": "heavy-quark-pendleton-ross-georgi-jarlskog.md",
+  "leanSource": "heavy-quark-pendleton-ross-georgi-jarlskog.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:heavy-quark-pendleton-ross-georgi-jarlskog</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:heavy-quark-pendleton-ross-georgi-jarlskog">en/quantum-observable-universe/#prop:heavy-quark-pendleton-ross-georgi-jarlskog</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Pre-fibre Pendleton--Ross gauge--Yukawa infrared focusing, Georgi--Jarlskog <code class="language-math math-inline">B - L</code> Clebsch reciprocity, and quadratic <code class="language-math math-inline">\Lambda^2 K^5</code> charm-step identities.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring in a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>) with <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>, without matrix coordinates or field inversion.</p>
+<ol>
+<li>
+<p><strong>Exterior generation dimension and cleared hypercharge Yukawa coefficients.</strong> For <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">the five-strand even exterior generation module</a> <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5 = \Lambda^0 K^5 \oplus \Lambda^2 K^5 \oplus \Lambda^4 K^5</code> <span class="cite" data-keys="baez-huerta2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez-huerta2010/">Baez and Huerta 2010</a>]</span>, the binomial rank sum satisfies <code class="language-math math-inline">\binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16</code>. With sixfold-cleared chiral hypercharges <code class="language-math math-inline">(s_Q, s_u, s_d, s_L, s_e) := (1, 4, -2, -3, -6)</code> in <code class="language-math math-inline">R</code> and twelvefold-cleared one-loop hypercharge Yukawa bilinear <code class="language-math math-inline">\mathcal{H}(a, b) := a^2 + b^2</code>,</p>
+<pre><code class="language-math math-display">\mathcal{H}(s_Q, s_u) = 17, \qquad \mathcal{H}(s_Q, s_d) = 5, \qquad \mathcal{H}(s_L, s_e) = 45,</code></pre>
+<p>and whenever <code class="language-math math-inline">5 g_Y^2 = 3 g_1^2</code> in <code class="language-math math-inline">R</code>, the down-minus-lepton hypercharge difference satisfies <code class="language-math math-inline">\bigl(\mathcal{H}(s_Q, s_d) - \mathcal{H}(s_L, s_e)\bigr) g_Y^2 = -24 g_1^2</code>.</p>
+</li>
+<li>
+<p><strong>Pendleton--Ross and Hill cleared fixed-point and Bernoulli ultraviolet-contraction laws.</strong> For any <code class="language-math math-inline">Y_t, G_3, G_2, G_Y, G_1 \in R</code> modelling squared top-Yukawa and gauge couplings on <a href="../../../../../en/quantum-observable-universe/#prop:quark-top-row-from-weight-symmetry">the generation-3 up-type weight line</a> <span class="cite" data-keys="pendleton-ross1981 hill1981">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pendleton-ross1981/">Pendleton and Ross 1981</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hill1981/">Hill 1981</a>]</span>:</p>
+<ul>
+<li>the pure-colour one-loop ratio balance satisfies <code class="language-math math-inline">9 Y_t - 16 G_3 + 14 G_3 = 0 \iff 9 Y_t = 2 G_3</code>;</li>
+<li>the twelvefold-cleared electroweak-corrected balance satisfies <code class="language-math math-inline">12(9 Y_t) = 12(2 G_3) + 3(9 G_2) + 17 G_Y \iff 108 Y_t = 24 G_3 + 27 G_2 + 17 G_Y</code>, and whenever <code class="language-math math-inline">5 G_Y = 3 G_1</code> and <code class="language-math math-inline">54 Y_t = 12 G_3 + 27 G_2 + 17 G_Y</code>, one has <code class="language-math math-inline">3(90 Y_t) = 3(20 G_3 + 45 G_2 + 17 G_1)</code>;</li>
+<li>for any integrating factor <code class="language-math math-inline">F \in R</code>, inhomogeneity integral <code class="language-math math-inline">I_F \in R</code>, and inverse-squared ultraviolet and infrared pairs <code class="language-math math-inline">(u_{0,1}, u_{\mathrm{IR},1}), (u_{0,2}, u_{\mathrm{IR},2}) \in R^2</code> satisfying <code class="language-math math-inline">F u_{\mathrm{IR},1} = u_{0,1} + I_F</code> and <code class="language-math math-inline">F u_{\mathrm{IR},2} = u_{0,2} + I_F</code>, the inhomogeneity <code class="language-math math-inline">I_F</code> cancels identically:
+<pre><code class="language-math math-display">F\,(u_{\mathrm{IR},1} - u_{\mathrm{IR},2}) = u_{0,1} - u_{0,2}.</code></pre>
+In particular, if <code class="language-math math-inline">R</code> is strictly linearly ordered with <code class="language-math math-inline">1 &#x3C; F</code> and <code class="language-math math-inline">0 &#x3C; u_{\mathrm{IR},1} - u_{\mathrm{IR},2}</code>, then <code class="language-math math-inline">u_{\mathrm{IR},1} - u_{\mathrm{IR},2} &#x3C; u_{0,1} - u_{0,2}</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Trace-free <code class="language-math math-inline">B - L</code> Georgi--Jarlskog Clebsch weights, Fritzsch determinant reciprocity, and common-scale colour cancellation.</strong> On the five-dimensional summand <code class="language-math math-inline">\Lambda^4 K^5 \cong \overline{\mathbf{5}}</code> decomposing into three down-quark colour lines and one charged-lepton line <span class="cite" data-keys="georgi-jarlskog1979 fritzsch1979">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/georgi-jarlskog1979/">Georgi and Jarlskog 1979</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/fritzsch1979/">Fritzsch 1979</a>]</span>:</p>
+<ul>
+<li>for every <code class="language-math math-inline">y \in R</code>, the <code class="language-math math-inline">B - L</code> diagonal weights <code class="language-math math-inline">(+1, +1, +1, -3)</code> sum to zero: <code class="language-math math-inline">1 \cdot y + 1 \cdot y + 1 \cdot y + (-3) \cdot y = 0</code>;</li>
+<li>for every <code class="language-math math-inline">A, B_d \in R</code>, rescaling the second-generation trace entry by <code class="language-math math-inline">3</code> preserves the nearest-neighbour two-generation determinant <a href="../../../../../en/quantum-observable-universe/#prop:quark-word-mass-determinant">underlying the quark-word mass determinant</a>: <code class="language-math math-inline">0 \cdot (3 B_d) - A^2 = 0 \cdot B_d - A^2</code>;</li>
+<li>for every <code class="language-math math-inline">y_\mu, y_s, y_d, y_e, R_q, R_\ell \in R</code>, if <code class="language-math math-inline">y_\mu = 3 y_s</code> and <code class="language-math math-inline">y_d = 3 y_e</code>, then <code class="language-math math-inline">y_\mu y_e = y_s y_d</code>, and the flavour-blind transported masses <code class="language-math math-inline">(m_s, m_d, m_\mu, m_e) := (R_q y_s, R_q y_d, R_\ell y_\mu, R_\ell y_e)</code> satisfy
+<pre><code class="language-math math-display">9\, m_s\, m_e = m_d\, m_\mu.</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Quadratic <code class="language-math math-inline">\Lambda^2 K^5 \times \Lambda^2 K^5</code> charm lock and closed-form top-integral elimination.</strong> For any <code class="language-math math-inline">y_t, y_c, y_b, y_s, y_\tau, y_\mu, c_{10} \in R</code>, if <code class="language-math math-inline">y_b = y_\tau</code>, <code class="language-math math-inline">y_\mu = 3 y_s</code>, and <code class="language-math math-inline">y_b^2 y_c = c_{10} y_s^2 y_t</code>, then</p>
+<pre><code class="language-math math-display">9\, y_\tau^2\, y_c = c_{10}\, y_\mu^2\, y_t.</code></pre>
+<p>Furthermore, for any logarithmic slopes and gauge combinations <code class="language-math math-inline">\delta_t, Y_t, C_{g,t}, \delta_r, c_{b\tau}, \Delta_g \in R</code> satisfying <code class="language-math math-inline">2 \delta_t = 9 Y_t - 2 C_{g,t}</code> and <code class="language-math math-inline">2 \delta_r = -c_{b\tau} Y_t + 2 \Delta_g</code>, the nonlinear self-coupling <code class="language-math math-inline">Y_t</code> eliminates identically:</p>
+<pre><code class="language-math math-display">9 (2 \delta_r) = -c_{b\tau} (2 \delta_t + 2 C_{g,t}) + 18 \Delta_g.</code></pre>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:heavy-quark-pendleton-ross-georgi-jarlskog</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Pre-fibre Pendleton--Ross gauge--Yukawa infrared focusing, Georgi--Jarlskog $B - L$ Clebsch reciprocity, and quadratic $\Lambda^2 K^5$ charm-step identities</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant</li><li>papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-heavy-quark-pendleton-ross-georgi-jarlskog</dd>
+<dt>cites</dt><dd><ul><li>references/baez-huerta2010</li><li>references/pendleton-ross1981</li><li>references/hill1981</li><li>references/georgi-jarlskog1979</li><li>references/fritzsch1979</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>quarks</li><li>yukawa-couplings</li><li>renormalization-group</li><li>georgi-jarlskog</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch.heavy_quark_georgi_jarlskog_clebsch_package</dd>
+<dt>text</dt><dd>heavy-quark-pendleton-ross-georgi-jarlskog.md</dd>
+<dt>leanSource</dt><dd>heavy-quark-pendleton-ross-georgi-jarlskog.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

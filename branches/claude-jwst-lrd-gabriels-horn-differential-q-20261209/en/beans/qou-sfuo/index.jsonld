@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sfuo",
+  "dcterms:title": "qou-ujmw G3 Stokes keystone: A_ω=3 DT-count — q→0 base case landed (PR #4534); internal categorical derivation still open",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-01T23:39:37Z",
+  "dcterms:modified": "2026-08-01T23:39:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sfuo--qou-ujmw-g3-stokes-keystone-a-%CF%893-dt-count-q0-base.md"
+  },
+  "dcterms:description": "## Status (PR #4534, 2026-08-01)\n\n**A_ω = 3 IS a DT/3d-index count — established, not assumed.** GGM 2012.00062\nConjecture 4 (a theorem for 4₁) identifies the Stokes constants with the\nrotated-3d-index / DT–BPS invariants of T[4₁]; the value is certified through\nq⁴⁰⁰ (`qbeta_g3_ggm_stokes_41.py`) and its distinguished reading is the exact\nsymmetry constant `(S₁₂+S₂₁)/S₁₁ = 3` (`StokesSymmetryConstant.lean`, conditional).\n\n**Landed this PR:** `QOU/QBeta/StokesQZeroDTCount.lean` (sorry-free) — the\nunconditional q→0 base case: `W₋₁(0)=[[0,-2],[1,1]]` (det=2, GGM Thm 9), sandwich\n`A·W₋₁·B·W₋₁ᵀ·C = -2·S⁺(0)`, `S⁺(0)=[[1,3],[0,1]]`, off-diagonal DT constant = 3.\nWitness `aomega-qzero-dt-count.witness.json`; audit\n`docs/audits/2026-08-01-ujmw-aomega-dt-index-derivation.md`.\n\n## Open (the two remaining legs — verdict: reduced-to-named-sub-obstruction)\n\n1. **Internal derivation of the integer 3** (parent gap `qou-qnnq`): derive the\n   symmetry constant 3 (= the 4₁ DT/BPS invariant) from the QOU categorical\n   drivers (Hecke H₃ / Bring / Wedderburn) rather than importing GGM's theorem.\n   The DT spectrum `{3,4}` (GGM eq 98) is the object; a `3 = disc`/`#connections`\n   shortcut is a single-knot coincidence (5₂ block is 3×3) — do NOT assert it.\n2. **Value normalization** `Im 𝔙_q → N_odd`, magnitude `A′ ≈ 2.37` (beans\n   `qou-2cvs`, `qou-q95i`; one-instanton map audit 2026-07-25).\n\nNote: parent bean `qou-ujmw` was created on a sibling branch and is not in this\nbranch's `.beans`; this bean tracks the same scope from PR #4534."
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:intro-physics-notation-translation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-physics-notation-translation",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-physics-notation-translation",
+  "kind": "prose",
+  "title": "Physics notation and partially applied slot operators",
+  "cites": [
+    "references/dirac1939",
+    "references/abramsky-coecke2004",
+    "references/selinger2007",
+    "references/coecke2017"
+  ],
+  "tags": [
+    "introduction",
+    "for-physicists",
+    "notation",
+    "bra-ket",
+    "slot-operators"
+  ],
+  "text": "intro-physics-notation-translation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-intro-physics-notation-translation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:intro-physics-notation-translation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-intro-physics-notation-translation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:intro-physics-notation-translation">en/quantum-observable-universe/#prose:intro-physics-notation-translation</a>.</p>
+<section class="fa-node-text">
+<p><strong>Physics notation and partially applied slot operators.</strong></p>
+<p>Across this monograph, <strong>standard mathematical notation is the default</strong>: module elements are written <code class="language-math math-inline">v_T \in S_\lambda</code>, algebra elements <code class="language-math math-inline">x \in A</code>, bilinear Frobenius forms in comma notation <code class="language-math math-inline">\langle x, \Phi y \rangle_F</code>, morphisms explicitly as <code class="language-math math-inline">f \colon X \to Y</code> in <code class="language-math math-inline">\mathbf{C}</code>, scalar multiples of the identity as <code class="language-math math-inline">c \cdot \mathrm{id}_X</code>, jet truncation orders as ideal membership <code class="language-math math-inline">\in (h_{\mathrm{A}})^k \triangleleft R</code>, and involutions or duals with distinct symbols (<code class="language-math math-inline">\bar{x}</code>, <code class="language-math math-inline">f^\dagger</code>, <code class="language-math math-inline">f^\vee</code>).</p>
+<p>In explicitly physical state-and-register contexts — multi-particle spin--isospin configurations, two-state site fibres in lattice or quantum-circuit registers, the vertex-operator vacuum, and direct comparisons with standard quantum-mechanical amplitudes — <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-bra-ket">categorical bra–ket notation</a> <span class="cite" data-keys="dirac1939 abramsky-coecke2004 selinger2007 coecke2017">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dirac1939/">Dirac 1939</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/abramsky-coecke2004/">Abramsky and Coecke 2004</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/selinger2007/">Selinger 2007</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/coecke2017/">Coecke and Kissinger 2017</a>]</span> and standard physics operator shorthands are admitted as <strong>formally grounded exceptions</strong>. Every such expression denotes a morphism in the ambient monoidal category <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbf{1})</code> with scalar ring <code class="language-math math-inline">R := \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code> (or its <code class="language-math math-inline">R</code>-module image under the fibre functor <code class="language-math math-inline">\tau</code>), requiring neither complex numbers nor a Hilbert space, provided the carrier object <code class="language-math math-inline">X \in \mathrm{Ob}(\mathbf{C})</code> and the costate convention (<code class="language-math math-inline">R</code>-bilinear Frobenius currying versus <code class="language-math math-inline">\bar{q}</code>-semilinear dagger) are specified by context.</p>
+<h3>Partially applied bra--ket slot operators</h3>
+<p>When physicists leave an empty slot <code>−</code> inside a bra--ket expression (such as <code class="language-math math-inline">\langle - \mid \psi \rangle</code> or <code class="language-math math-inline">\langle \phi \mid - \rangle</code>), the expression denotes a well-typed higher-order curried map on morphisms of <code class="language-math math-inline">\mathbf{C}</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Physics slot notation</th>
+<th>Domain and codomain</th>
+<th>Exact categorical morphism definition</th>
+<th>Linearity over <code class="language-math math-inline">R = \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\langle\phi \mid - \rangle</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code></td>
+<td>Covariant Hom post-composition <code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, \langle\phi\vert ) \colon \lvert\psi\rangle \mapsto \langle\phi\rvert \circ \lvert\psi\rangle</code></td>
+<td>Strictly <code class="language-math math-inline">R</code>-linear</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\langle - \mid \psi \rangle</code> <em>(on bras)</em></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1}) \to \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code></td>
+<td>Contravariant Hom pre-composition <code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\lvert\psi\rangle, \mathbf{1}) \colon \langle\phi\rvert \mapsto \langle\phi\rvert \circ \lvert\psi\rangle</code> (double-dual evaluation <code class="language-math math-inline">\mathrm{ev}_{\lvert\psi\rangle}</code>)</td>
+<td>Strictly <code class="language-math math-inline">R</code>-linear</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\langle - \mid \psi \rangle</code> <em>(on kets)</em></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code></td>
+<td>Composite <code class="language-math math-inline">(\mathrm{ev}_{\lvert\psi\rangle} \circ (-)^{\dagger}) \colon \lvert\phi\rangle \mapsto (\lvert\phi\rangle)^{\dagger} \circ \lvert\psi\rangle</code></td>
+<td><code class="language-math math-inline">\bar{q}</code>-semilinear (<code class="language-math math-inline">\bar{q} = q^{-1}</code>) via <code class="language-math math-inline">(-)^{\dagger}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\lvert\chi\rangle\langle\phi \mid - \rangle</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y)</code></td>
+<td>Action of rank-one morphism <code class="language-math math-inline">\lvert\chi\rangle \circ \langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, Y)</code>, sending <code class="language-math math-inline">\lvert\psi\rangle \mapsto \lvert\chi\rangle \circ \langle\phi \mid \psi\rangle</code></td>
+<td>Strictly <code class="language-math math-inline">R</code>-linear</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\langle\phi \mid - \mid \psi \rangle</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(X, Y) \to \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code></td>
+<td>Two-sided operator expectation <code class="language-math math-inline">f \mapsto \langle\phi\rvert \circ f \circ \lvert\psi\rangle</code> (vector state on <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(X)</code> when <code class="language-math math-inline">X = Y</code>, <code class="language-math math-inline">\langle\phi\rvert = (\lvert\psi\rangle)^{\dagger}</code>)</td>
+<td>Strictly <code class="language-math math-inline">R</code>-linear</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\langle\phi\rvert_X \otimes \mathrm{id}_Y</code></td>
+<td><code class="language-math math-inline">X \otimes Y \to Y</code> in <code class="language-math math-inline">\mathbf{C}</code></td>
+<td>Partial bra contraction <code class="language-math math-inline">\lambda_Y \circ (\langle\phi\rvert \otimes \mathrm{id}_Y)</code>, mapping <code class="language-math math-inline">\lvert\psi\chi\rangle \mapsto \lvert\chi\rangle \circ \langle\phi \mid \psi\rangle</code></td>
+<td>Morphism in <code class="language-math math-inline">\mathbf{C}</code> (<code class="language-math math-inline">R</code>-linear)</td>
+</tr>
+</tbody>
+</table>
+<p>The distinction between the second and third rows resolves a classic notational trap: <code class="language-math math-inline">\langle - \mid \psi \rangle</code> is strictly <code class="language-math math-inline">R</code>-linear as an evaluation functional on <em>bras</em> <code class="language-math math-inline">\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})</code>, and becomes <code class="language-math math-inline">\bar{q}</code>-semilinear when evaluated on <em>kets</em> <code class="language-math math-inline">\lvert\phi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)</code> solely because inserting a ket into a left bra slot implicitly applies the contravariant bar-dagger involution <code class="language-math math-inline">(-)^{\dagger}</code> first.</p>
+<h3>Translation of standard physics shorthands into pre-Archimedean mathematics</h3>
+<table>
+<thead>
+<tr>
+<th>Physics shorthand</th>
+<th>Default mathematical meaning in this monograph</th>
+<th>Collision guard and pre-Archimedean discipline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unary <code>(-)</code> vs binary <code>(-, -)</code></td>
+<td>Curried map <code class="language-math math-inline">x \mapsto F(x)</code> vs two-variable domain <code class="language-math math-inline">(x, y) \mapsto F(x, y)</code></td>
+<td>Repeated dashes <code>(-, -)</code> denote two independent arguments <code class="language-math math-inline">A \times A \to R</code>, never the diagonal <code class="language-math math-inline">x \mapsto F(x, x)</code></td>
+</tr>
+<tr>
+<td>Expectation <code class="language-math math-inline">\langle \mathcal{O} \rangle</code></td>
+<td>State functional <code class="language-math math-inline">\omega(\mathcal{O}) \in R</code> or normalized Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{O}) \in R</code></td>
+<td>Disambiguated from comma pairing <code class="language-math math-inline">\langle x, y \rangle_F</code>, Kauffman bracket <code class="language-math math-inline">\langle K \rangle(A)</code>, generated ideal <code class="language-math math-inline">\langle S \rangle</code>, and presentation <code class="language-math math-inline">\langle G \mid \mathcal{R} \rangle</code></td>
+</tr>
+<tr>
+<td>Local site operator <code class="language-math math-inline">A_i</code></td>
+<td>Monoidal whiskering <code class="language-math math-inline">\mathrm{id}_{V^{\otimes(i-1)}} \otimes A \otimes \mathrm{id}_{V^{\otimes(n-i)}} \in \operatorname{End}_{\mathbf{C}}(V^{\otimes n})</code></td>
+<td>Preferred explicitly whenever tensor factor position or non-adjacent commutation is proved</td>
+</tr>
+<tr>
+<td>Operator plus scalar <code class="language-math math-inline">f + c</code></td>
+<td><code class="language-math math-inline">f + c \cdot \mathrm{id}_X \in \operatorname{End}_{\mathbf{C}}(X)</code> via unit ring map <code class="language-math math-inline">R = \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \to \operatorname{End}_{\mathbf{C}}(X)</code></td>
+<td>Used in Hecke relations such as <code class="language-math math-inline">\sigma_i^2 = h_{\mathrm{A}}\sigma_i + \mathbf{1}</code> where <code class="language-math math-inline">1</code> denotes <code class="language-math math-inline">\mathrm{id}_X</code></td>
+</tr>
+<tr>
+<td>Four distinct "adjoints" <code class="language-math math-inline">\bar{x}</code>, <code class="language-math math-inline">f^{\dagger}</code>, <code class="language-math math-inline">f^{\vee}</code>, <code class="language-math math-inline">z^{*}</code></td>
+<td>Ring bar-involution <code class="language-math math-inline">\bar{q} = q^{-1}</code>; categorical dagger <code class="language-math math-inline">f^{\dagger} \colon Y \to X</code>; rigid dual transpose <code class="language-math math-inline">f^{\vee} \colon Y^{\vee} \to X^{\vee}</code>; complex conjugate <code class="language-math math-inline">z^{*} \in \mathbb{C}</code></td>
+<td>Never conflated: <code class="language-math math-inline">f^{\vee}</code> is <code class="language-math math-inline">R</code>-linear, <code class="language-math math-inline">f^{\dagger}</code> is <code class="language-math math-inline">\bar{q}</code>-semilinear when <code class="language-math math-inline">R</code>-enriched, and <code class="language-math math-inline">z^{*}</code> enters only past the Archimedean boundary</td>
+</tr>
+<tr>
+<td>Brackets <code class="language-math math-inline">[A,B]</code>, <code class="language-math math-inline">\{A,B\}</code>, <code class="language-math math-inline">[A,B]_q</code>, <code class="language-math math-inline">[n]_q</code>, <code class="language-math math-inline">[l_N, u_N]</code></td>
+<td>Commutator <code class="language-math math-inline">AB - BA</code>; anticommutator <code class="language-math math-inline">AB + BA</code>; <code class="language-math math-inline">q</code>-commutator <code class="language-math math-inline">AB - qBA</code>; balanced quantum integer <code class="language-math math-inline">(q^n - q^{-n})/(q - q^{-1})</code>; rational cut interval</td>
+<td>Subscript <code class="language-math math-inline">q</code> on a single integer <code class="language-math math-inline">[n]_q \in \mathbb{Z}[q, q^{-1}]</code> never denotes an equivalence class or commutator</td>
+</tr>
+<tr>
+<td>Perturbative order <code class="language-math math-inline">\mathcal{O}(h_{\mathrm{A}}^k)</code></td>
+<td>Exact ideal membership <code class="language-math math-inline">\in (h_{\mathrm{A}})^k \triangleleft R</code> (vanishing in the jet quotient <code class="language-math math-inline">R / (h_{\mathrm{A}}^k)</code>)</td>
+<td>Pre-Archimedean algebraic divisibility by <code class="language-math math-inline">h_{\mathrm{A}}^k</code>, requiring no metric topology or analytic limit <code class="language-math math-inline">h_{\mathrm{A}} \to 0</code></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:intro-physics-notation-translation</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Physics notation and partially applied slot operators</dd>
+<dt>cites</dt><dd><ul><li>references/dirac1939</li><li>references/abramsky-coecke2004</li><li>references/selinger2007</li><li>references/coecke2017</li></ul></dd>
+<dt>tags</dt><dd><ul><li>introduction</li><li>for-physicists</li><li>notation</li><li>bra-ket</li><li>slot-operators</li></ul></dd>
+<dt>text</dt><dd>intro-physics-notation-translation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

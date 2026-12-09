@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-omyv",
+  "dcterms:title": "EPIC: Colour W: derive Lambda^3 W ≅ 1",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T15:55:00Z",
+  "dcterms:modified": "2026-12-04T15:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-omyv--epic-colour-w-derive-lambda-3-w-1.md"
+  },
+  "dcterms:description": "Open item from the SM / eightfold-way hub thread \"Run the stability epic on SM and 8-fold gaps\" (Carl, 2026-12-04: \"make sure each is epic under milestone and siblings attacking\").\n\n**Owner thread:** S3 Derive colour SU(3) and strong CP.\n\nCarl's tap Dec 4 15:21Z: colour W with Λ³W ≅ 𝟙 stays a named hypothesis; no colour axiom datum; flavour W not reused. Attack a derivation of W or of Λ³W ≅ 𝟙 from existing structure; also hJM6 (n = 6 Jucys–Murphy eigenvalue, qou-c3kt). PR #11305.\n\n**Related beans:** qou-ni4b, qou-lxh5, qou-c3kt.\n\nRules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md."
+}

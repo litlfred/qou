@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-spr1",
+  "dcterms:title": "Sprint cycles: swarm manager, merge train, handover and a near-final build per sprint",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-29T19:40:00Z",
+  "dcterms:modified": "2026-12-03T14:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nu9d/",
+    "dcterms:identifier": "qou-nu9d",
+    "dcterms:title": "Agent-ops traps to move into skills"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-spr1--sprint-cycles-with-swarm-manager-and-handover.md"
+  },
+  "dcterms:description": "Owner, 2026-11-29 19:38Z: \"keep merging and i want a near final build on currnent sprint (add bean to create srpint cycles w/ swmar mananger, handover, etc.)\". Also: \"just make sure abrupt shutfowns are coming\" — sessions end without warning when budget runs out.\n\nMake the 2026-11-29 merge-train day a repeatable cycle:\n1. **Sprint open**: a swarm manager names the sprint goal, the threads, and one merge-train owner (owner rulings 2026-11-29 17:39Z \"Merged train so things don't collide\" and 18:24Z \"Open PR's merge when green and ready for anything that is incoming\").\n2. **During**: threads open PRs and mark them ready; only the train merges (sweep: `/mnt/project-files/merge-log/sweep.sh`); re-pin at most every 15 min (each qou main push restarts a ~40 min site build); after any references.bib conflict, check brace depth 0 and no duplicate keys (a dropped brace broke every PDF 17:28–18:31Z, fixed in qou#10422).\n3. **Sprint close**: one re-pin, one site + PDF build from that main, verified on gh-pages (\"Publish qou <sha>\" and \"paper PDFs at <sha>\" commits).\n4. **Handover, continuously** (abrupt shutdown is the normal case): append each merge and re-pin to the merge log as it happens; keep this bean and the log as the restart point; no state only in a session.\n\n## Handover state at 19:40Z\n- qou main after re-pin 21 (#10434, 4ecda46): pins cat-harness 5756e29, tools 233b871, core 16c7e31, sci 31cb0cb. folio-assistant keeps sci 8216256.\n- Log: /mnt/project-files/merge-log/merge-log-2026-11-28.md (passes 14–18).\n- Open drafts left alone: qou#10309, #10305, #10162, #10153, #10137, #10117, #9400; cat-harness#1442; sci#220.\n- Known QA debt: sci#255's model-estimates-with-error has no committed command (gen-skill-commands); BringSchwingerNormalizationDerivationReal has a duplicate declaration on main; site QA job fails on unresolved links (advisory).\n\n## Done when\nA sprint-cycle process (BPMN or skill) exists with the four phases above, names the swarm-manager and merge-train roles, and one sprint has been run through it ending in a verified site + PDF build.\n\n\n## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `(none)` -> `qou-nu9d`. It was an orphan; sprint cycles, merge train and handover are agent operations (`qou-nu9d`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change."
+}

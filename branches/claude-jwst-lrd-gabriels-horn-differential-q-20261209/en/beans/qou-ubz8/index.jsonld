@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ubz8",
+  "dcterms:title": "B3c: KEY LEMMA — symmetrizing form kills nilpotents: x in nilpotent ideal ⟹ B(x,y)=0 ∀y (trace of nilpotent = 0). Hardest sub-brick. [track3]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:34:38Z",
+  "dcterms:modified": "2026-07-24T16:42:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ubz8--b3c-key-lemma-symmetrizing-form-kills-nilpotents-x.md"
+  },
+  "dcterms:description": ""
+}

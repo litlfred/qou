@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:mtower-framed-colour-tower</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mtower-framed-colour-tower",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mtower-framed-colour-tower",
+  "kind": "proposition",
+  "title": "The framed colour tower: the ribbon bond lemma at every colour",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mtower-slot-ratio",
+    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder"
+  ],
+  "cites": [
+    "references/reshetikhin-turaev1990"
+  ],
+  "tags": [
+    "mass-tower",
+    "coloured-jones",
+    "framing"
+  ],
+  "leanRef": "qou:QOU.MTower.RibbonBondColour.ribbon_bond_colour_hecke",
+  "text": "mtower-framed-colour-tower.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-mtower-framed-colour-tower/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:mtower-framed-colour-tower</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-mtower-framed-colour-tower</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:mtower-framed-colour-tower">en/quantum-observable-universe/#prop:mtower-framed-colour-tower</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The framed colour tower: the ribbon bond lemma at every colour.</strong> <em>Let <code class="language-math math-inline">J^{\mathrm{fr}}_k(x) = [2]_q^{\,k\,n}\,W_k(x)</code> be the blackboard-framed spin-<code class="language-math math-inline">k/2</code> quantum trace of the closure of <code class="language-math math-inline">x \in B_n</code> at convention D <span class="cite" data-keys="reshetikhin-turaev1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/">Reshetikhin and Turaev 1990</a>]</span>, and let <code class="language-math math-inline">\theta_k = q^{k(k+1)}</code>. Let <code class="language-math math-inline">k \ge 1</code>. Suppose <code class="language-math math-inline">X</code> lies on the two lowest <code class="language-math math-inline">k</code>-cables and ends on the Jones–Wenzl projector of the upper one, the bond <code class="language-math math-inline">l = a\,\sigma + b\,\sigma^{-1}</code> is cabled to the crossing of that cable with the next one, and the upper piece <code class="language-math math-inline">Y</code>, closed over its top cable, is a multiple of the Jones–Wenzl projector of the cable it shares with the bond. Then</em></p>
+<pre><code class="language-math math-display">  J^{\mathrm{fr}}_k(X\,l\,Y) = J^{\mathrm{fr}}_k(X)\,J^{\mathrm{fr}}_k(Y)\,\frac{\beta_k}{[k+1]_q},
+  \qquad \beta_k = a\,\theta_k + b\,\theta_k^{-1}.</code></pre>
+<p><em>At <code class="language-math math-inline">k = 1</code> this is <code class="language-math math-inline">\beta_1 = a\,q^{2} + b\,q^{-2}</code> with <code class="language-math math-inline">\tau(\sigma) = z</code>, <code class="language-math math-inline">\tau(\sigma^{-1}) = \bar z</code>.</em> <em>For <code class="language-math math-inline">q^4 \neq 1</code>, the letters <code class="language-math math-inline">\sigma</code> (<code class="language-math math-inline">a=1, b=0</code>) and <code class="language-math math-inline">\sigma^{-1}</code> (<code class="language-math math-inline">a=0, b=1</code>) give different weights.</em></p>
+<p>So the framed traces distinguish the single-crossing letters <code class="language-math math-inline">\sigma</code>, <code class="language-math math-inline">\sigma^{-1}</code> and their average. These letters were superseded as nuclear bond words on 2026-11-21, so binding values computed on them are a bond-count diagnostic (superseded letters, 2026-11-21). The unframed link invariants cannot distinguish the letters at all: a single-crossing bond is a connected sum, and a flype turns <code class="language-math math-inline">\sigma</code> into <code class="language-math math-inline">\sigma^{-1}</code>, so every link invariant gives <code class="language-math math-inline">J_k(\text{nucleus}) = J_p^{\,Z}J_n^{\,N}/[k+1]_q^{\,A-1}</code> and the same value for every single-crossing bond. At colour <code class="language-math math-inline">1</code> the connected-sum formula is proved under the cut-factorisation hypotheses: the framed value of a word cut into pieces is the product of the piece values divided by <code class="language-math math-inline">[2]_q^{c}</code>, with <code class="language-math math-inline">c</code> cuts. The proof at every colour: closing the upper cable of the cabled crossing gives <code class="language-math math-inline">z^k(\sigma_{k-1}\cdots\sigma_1)^k</code> by braid moves and Markov steps alone, and the one-row projector turns this into <code class="language-math math-inline">[2]_q^{-k}\theta_k</code>, and <code class="language-math math-inline">\tau(P_k)\,[2]_q^{k} = [k+1]_q</code>. The following are computed but not proved: the invariance of the framed coloured traces under conjugation and framed Markov moves; the leading <code class="language-math math-inline">q</code>-degrees <code class="language-math math-inline">4k(k+1)</code> (proton) and <code class="language-math math-inline">6k(k+1)</code> (neutron); and the convergence of <code class="language-math math-inline">M = \sum_k f(1/r_k)</code>, <code class="language-math math-inline">r_k = J^{\mathrm{fr}}_k/J^{\mathrm{fr}}_{k-1}</code>, already stable at <code class="language-math math-inline">K = 6</code>, while the <code class="language-math math-inline">r</code> orientation diverges. The ratio <code class="language-math math-inline">r_k</code> obeys a three-term recurrence in <code class="language-math math-inline">k</code>, so it is a continued fraction (<a href="../../../../../en/quantum-observable-universe/#rem:colour-tower-ladder">the ladder remark</a>).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mtower-framed-colour-tower.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mtower-framed-colour-tower.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:mtower-framed-colour-tower</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The framed colour tower: the ribbon bond lemma at every colour</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-mtower-slot-ratio</li><li>papers/quantum-observable-universe/blocks/rem-colour-tower-ladder</li></ul></dd>
+<dt>cites</dt><dd>references/reshetikhin-turaev1990</dd>
+<dt>tags</dt><dd><ul><li>mass-tower</li><li>coloured-jones</li><li>framing</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MTower.RibbonBondColour.ribbon_bond_colour_hecke</dd>
+<dt>text</dt><dd>mtower-framed-colour-tower.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

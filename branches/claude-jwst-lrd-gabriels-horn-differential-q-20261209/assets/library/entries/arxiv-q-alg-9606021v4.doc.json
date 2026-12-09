@@ -1,0 +1,1292 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-q-alg-9606021v4",
+  "title": "arxiv-q-alg-9606021v4",
+  "variant": "pdf",
+  "pages": 25,
+  "tocSource": "inferred",
+  "tocMethod": "contents",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.55,
+      "evidence": [
+        "contents",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Reminders about quasi-triangular quasi-Hopf algebras",
+      "number": "1.1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.55,
+      "evidence": [
+        "contents",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-001-11-reminders-about-quasi-triangular-quasi-hopf-a"
+    },
+    {
+      "level": 2,
+      "title": "What we do",
+      "number": "1.2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.55,
+      "evidence": [
+        "contents",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-002-12-what-we-do"
+    },
+    {
+      "level": 2,
+      "title": "Acknowledgement",
+      "number": "1.3",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-003-13-acknowledgement"
+    },
+    {
+      "level": 1,
+      "title": "The basic deﬁnitions",
+      "number": "2",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-004-2-the-basic-deﬁnitions"
+    },
+    {
+      "level": 2,
+      "title": "Parenthesized braids and GT",
+      "number": "2.1",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-005-21-parenthesized-braids-and-gt"
+    },
+    {
+      "level": 2,
+      "title": "Parenthesized chord diagrams and GRT",
+      "number": "2.2",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-006-22-parenthesized-chord-diagrams-and-grt"
+    },
+    {
+      "level": 1,
+      "title": "Isomorphisms and associators",
+      "number": "3",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-007-3-isomorphisms-and-associators"
+    },
+    {
+      "level": 1,
+      "title": "The Main Theorem",
+      "number": "4",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-008-4-the-main-theorem"
+    },
+    {
+      "level": 2,
+      "title": "The statement, consequences, and ﬁrst reduction",
+      "number": "4.1",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-009-41-the-statement-consequences-and-ﬁrst-reduction"
+    },
+    {
+      "level": 2,
+      "title": "More on the group \\ GRT",
+      "number": "4.2",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-010-42-more-on-the-group-grt"
+    },
+    {
+      "level": 2,
+      "title": "The second reduction",
+      "number": "4.3",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-011-43-the-second-reduction"
+    },
+    {
+      "level": 2,
+      "title": "A cohomological interlude",
+      "number": "4.4",
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": 0.55,
+      "evidence": [
+        "contents",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-012-44-a-cohomological-interlude"
+    },
+    {
+      "level": 2,
+      "title": "Proof of the semi-classical hexagon equation",
+      "number": "4.5",
+      "page": 20,
+      "pageLabel": "20",
+      "confidence": 0.95,
+      "evidence": [
+        "contents",
+        "body",
+        "style",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-013-45-proof-of-the-semi-classical-hexagon-equation"
+    },
+    {
+      "level": 1,
+      "title": "Just for completeness",
+      "number": "5",
+      "page": 22,
+      "pageLabel": "22",
+      "confidence": 0.8,
+      "evidence": [
+        "contents",
+        "body",
+        "number"
+      ],
+      "source": "inferred",
+      "section": "sec-014-5-just-for-completeness"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 24,
+      "pageLabel": "24",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-015-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 92,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "grothendieck-teichmuller",
+          "heading": false
+        },
+        {
+          "term": "associators",
+          "heading": false
+        },
+        {
+          "term": "drinfel",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:q-alg/9606021v4 3 Jun 1999 ON ASSOCIATORS AND THE GROTHENDIECK-TEICHMULLER GROUP I DROR BAR-NATAN Appeared in Selecta Mathematica, New Series 4 (1998) 183–212 Abstract. We present a formalism within which the relationship (discovered by Drinfel’d in [Dr1, Dr2]) between associators (for quasi-triangular quasi-Hopf algebras) and (a variant of) the Grothendieck-Teichmuller group becomes simple and natural,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 2,
+      "summary": null,
+      "keywords": [],
+      "extract": "Introduction 1",
+      "extractCut": false
+    },
+    {
+      "id": "sec-001-11-reminders-about-quasi-triangular-quasi-hopf-a",
+      "number": "1.1",
+      "title": "Reminders about quasi-triangular quasi-Hopf algebras",
+      "level": 2,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 494,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quasi-triangular quasi-hopf",
+          "heading": true
+        },
+        {
+          "term": "reminders",
+          "heading": true
+        },
+        {
+          "term": "quasi-hopf algebras",
+          "heading": true
+        },
+        {
+          "term": "rkz",
+          "heading": false
+        },
+        {
+          "term": "grt",
+          "heading": false
+        },
+        {
+          "term": "φkz",
+          "heading": false
+        },
+        {
+          "term": "drinfel",
+          "heading": false
+        },
+        {
+          "term": "ass",
+          "heading": false
+        }
+      ],
+      "extract": "Reminders about quasi-triangular quasi-Hopf algebras 1 1.2. What we do 2 1.3. Acknowledgement 4 2. The basic deﬁnitions 4 2.1. Parenthesized braids and GT 4 2.2. Parenthesized chord diagrams and GRT 8 3. Isomorphisms and associators 11 4. The Main Theorem 15 4.1. The statement, consequences, and ﬁrst reduction 15 4.2. More on the group \\ GRT 15 4.3. The second reduction 18 4.4. A cohomological interlude 19 4.5.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-12-what-we-do",
+      "number": "1.2",
+      "title": "What we do",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 908,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pacd",
+          "heading": false
+        },
+        {
+          "term": "pab",
+          "heading": false
+        },
+        {
+          "term": "semi-classical hexagon",
+          "heading": false
+        },
+        {
+          "term": "grt",
+          "heading": false
+        },
+        {
+          "term": "classical hexagon",
+          "heading": false
+        },
+        {
+          "term": "vassiliev invariants",
+          "heading": false
+        },
+        {
+          "term": "ass",
+          "heading": false
+        },
+        {
+          "term": "associator",
+          "heading": false
+        }
+      ],
+      "extract": "set of associators [ ASS, the groups d GT and \\ GRT, and the relevant facts about them are natural. In fact, the mere fact that d GT and \\ GRT exist and act simply transitively on the right (for d GT) and on the left (for \\ GRT), with the two actions commuting, stems from the following basic principle (which I learned from M. Hutchings): Principle 1. If B is a mathematical structure (i.e., a set, a set with a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-13-acknowledgement",
+      "number": "1.3",
+      "title": "Acknowledgement",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 218,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "participants",
+          "heading": false
+        },
+        {
+          "term": "ourself",
+          "heading": false
+        },
+        {
+          "term": "haviv",
+          "heading": false
+        },
+        {
+          "term": "yael",
+          "heading": false
+        },
+        {
+          "term": "goren",
+          "heading": false
+        }
+      ],
+      "extract": "in the spring semester of 1995, titled “Knot Theory as an Excuse”. One of the advertised goals of that course was to “attempt to read together two papers by Drinfel’d [[Dr1, Dr2]]”3, where I admitted that “I have read about 20% of the material in these papers, understood about 20% of what I read, and got a lot out of it”. The idea was then to have “a discussion group in which everybody holds copies of the papers and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-2-the-basic-deﬁnitions",
+      "number": "2",
+      "title": "The basic deﬁnitions",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 60,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pacd",
+          "heading": false
+        },
+        {
+          "term": "pab",
+          "heading": false
+        },
+        {
+          "term": "q-algebra",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we introduce the two mathematical structures PaB and PaCD on which we will apply Principle 1. Let A be some ﬁxed commutative associative Q-algebra with unit (typically C or Q). Most objects that we will deﬁne below “have coeﬃcients” in A. We will mostly suppress A from the notation, except in the few places where it matters.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-005-21-parenthesized-braids-and-gt",
+      "number": "2.1",
+      "title": "Parenthesized braids and GT",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 8,
+      "labelStart": "4",
+      "labelEnd": "8",
+      "words": 1528,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "parenthesized braids",
+          "heading": true
+        },
+        {
+          "term": "pab pap",
+          "heading": false
+        },
+        {
+          "term": "let pab",
+          "heading": false
+        },
+        {
+          "term": "parenthesized permutations",
+          "heading": false
+        },
+        {
+          "term": "ﬁltered ﬁbered",
+          "heading": false
+        },
+        {
+          "term": "ﬁbered linear",
+          "heading": false
+        },
+        {
+          "term": "skeleton functor",
+          "heading": false
+        },
+        {
+          "term": "graded ﬁbered",
+          "heading": false
+        }
+      ],
+      "extract": "points ordered along a line) together with a parenthesization of its bottom end (the domain) and its top end (the range). A parenthesization of a sequence of points is a speciﬁcation of a way of “multiplying” them as if they were elements in a non-associative algebra. Rather then giving a formal deﬁnition, Figure 1 contains some examples. Parenthesized braids form a category in an obvious way. The objects of this",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-22-parenthesized-chord-diagrams-and-grt",
+      "number": "2.2",
+      "title": "Parenthesized chord diagrams and GRT",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 11,
+      "labelStart": "8",
+      "labelEnd": "11",
+      "words": 1313,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "parenthesized chord",
+          "heading": true
+        },
+        {
+          "term": "chord diagrams",
+          "heading": true
+        },
+        {
+          "term": "grt",
+          "heading": true
+        },
+        {
+          "term": "pacd",
+          "heading": false
+        },
+        {
+          "term": "let apb",
+          "heading": false
+        },
+        {
+          "term": "parenthesized braids",
+          "heading": false
+        },
+        {
+          "term": "ith strand",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite-type invariants",
+          "heading": false
+        }
+      ],
+      "extract": "dient of the mathematical object C on which we will apply Principle 1, can be viewed as natural in two (equivalent) ways. First, PaCD is natural because it is the associated graded of PaB, as will be proven in section 3. PaCD can also be viewed as the category of “chord diagrams for ﬁnite-type (Vassiliev) invariants [B-N1, B-N4, Bi, BL, Go1, Go2, Kon, Va1, Va2] of parenthesized braids”, and all the operations that",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-3-isomorphisms-and-associators",
+      "number": "3",
+      "title": "Isomorphisms and associators",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 15,
+      "labelStart": "11",
+      "labelEnd": "15",
+      "words": 1780,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "d4a d2a",
+          "heading": false
+        },
+        {
+          "term": "d1a d3a",
+          "heading": false
+        },
+        {
+          "term": "d0a d1a",
+          "heading": false
+        },
+        {
+          "term": "associators",
+          "heading": true
+        },
+        {
+          "term": "apb",
+          "heading": false
+        },
+        {
+          "term": "pab",
+          "heading": false
+        },
+        {
+          "term": "d0σ d3σ",
+          "heading": false
+        },
+        {
+          "term": "d1σ d0σ",
+          "heading": false
+        }
+      ],
+      "extract": "3. Isomorphisms and associators In this section we make the key observation that makes Principle 1 useful in our case: The fact that the set of all associators `a la Drinfel’d [Dr1, Dr2] can be identiﬁed with the set of all structure-preserving functors bZ : ˆB →ˆC. Recall that A is some ﬁxed commutative associative Q-algebra with unit. Deﬁnition 3.1. An associator is an invertible element Φ of ˆ Apb 3 (A)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-4-the-main-theorem",
+      "number": "4",
+      "title": "The Main Theorem",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 4,
+      "summary": null,
+      "keywords": [],
+      "extract": "4. The Main Theorem",
+      "extractCut": false
+    },
+    {
+      "id": "sec-009-41-the-statement-consequences-and-ﬁrst-reduction",
+      "number": "4.1",
+      "title": "The statement, consequences, and ﬁrst reduction",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 353,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ass",
+          "heading": false
+        },
+        {
+          "term": "even associators",
+          "heading": false
+        },
+        {
+          "term": "grt",
+          "heading": false
+        },
+        {
+          "term": "associators exist",
+          "heading": false
+        },
+        {
+          "term": "non-homogeneous linear",
+          "heading": false
+        },
+        {
+          "term": "tij",
+          "heading": false
+        },
+        {
+          "term": "rationals",
+          "heading": false
+        },
+        {
+          "term": "degree",
+          "heading": false
+        }
+      ],
+      "extract": "Theorem 4. (Proof on page 18) The natural map ASS(m)(C) →ASS(m−1)(C) is surjective. This theorem means that an associator can be constructed degree by degree. Furthermore, if Φm−1 ∈ASS(m−1) is an associator up to degree m −1 and Φm = Φm−1 + ϕm, with deg ϕm = m, then the equations6 that ϕm has to satisfy for Φm to be an associator up to degree m are non-homogeneous linear, with a constant term determined",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-42-more-on-the-group-grt",
+      "number": "4.2",
+      "title": "More on the group \\ GRT",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 18,
+      "labelStart": "15",
+      "labelEnd": "18",
+      "words": 1315,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "grt",
+          "heading": true
+        },
+        {
+          "term": "semi-classical hexagon",
+          "heading": false
+        },
+        {
+          "term": "d0x d3h",
+          "heading": false
+        },
+        {
+          "term": "d0x d3x",
+          "heading": false
+        },
+        {
+          "term": "locality relations",
+          "heading": false
+        },
+        {
+          "term": "classical hexagon",
+          "heading": false
+        },
+        {
+          "term": "pacd",
+          "heading": false
+        },
+        {
+          "term": "hexagon equation",
+          "heading": false
+        }
+      ],
+      "extract": "GRT. To prove the surjectivity of GRT(m)(A) →GRT(m−1)(A) for some ground algebra A, we need to know some more about GRT(m) = Aut C(m) and about the structure C(m) itself. Recall that the category PaCD is generated by the (re- peated) di images of the speciﬁc morphisms a±1, X and H. Proposition 4.5. The (repeated) di images of the relations below generate all the relations between generators of PaCD: • X is its own",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-43-the-second-reduction",
+      "number": "4.3",
+      "title": "The second reduction",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 19,
+      "labelStart": "18",
+      "labelEnd": "19",
+      "words": 451,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "grt",
+          "heading": false
+        },
+        {
+          "term": "classical hexagon",
+          "heading": false
+        },
+        {
+          "term": "cabling relation",
+          "heading": false
+        },
+        {
+          "term": "degree piece",
+          "heading": false
+        },
+        {
+          "term": "aﬃne group",
+          "heading": false
+        },
+        {
+          "term": "group schemes",
+          "heading": false
+        },
+        {
+          "term": "linearizations",
+          "heading": false
+        },
+        {
+          "term": "higher degrees",
+          "heading": false
+        }
+      ],
+      "extract": "Theorem 5. (Proof on page 20) The pentagon and classical hexagon equations for Γ ∈ Apb(m) 3 imply the semi-classical hexagon equation (and hence the cabling equation). Assuming Theorem 5, the proof of Theorem 4 reduces to an easy observation and some standard (but non-trivial) facts from the theory of aﬃne group schemes. Proof of Theorem 4. By Lemma 4.4, it is enough to show that the natural homomorphism π :",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-44-a-cohomological-interlude",
+      "number": "4.4",
+      "title": "A cohomological interlude",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 20,
+      "labelStart": "19",
+      "labelEnd": "20",
+      "words": 720,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "apb",
+          "heading": false
+        },
+        {
+          "term": "b-n",
+          "heading": false
+        },
+        {
+          "term": "tensor algebra",
+          "heading": false
+        },
+        {
+          "term": "unneth",
+          "heading": false
+        },
+        {
+          "term": "cosimplicial",
+          "heading": false
+        },
+        {
+          "term": "cohomology",
+          "heading": false
+        },
+        {
+          "term": "strand",
+          "heading": false
+        },
+        {
+          "term": "vector space",
+          "heading": false
+        }
+      ],
+      "extract": "bit about the second cohomology of Apb n . There are two relevant ways of turning the list Apb 2 , Apb 3 , . . . into a cochain complex. The ﬁrst is to deﬁne d = dn : Apb n →Apb n+1 by dn = Pn+1 i=0 (−1)idn i . The second is to deﬁne ˜d = ˜dn : Apb n+1 →Apb n+2 (notice the shift in dimension) by ˜dn = Pn+1 i=0 (−1)i ˜dn i , where ˜di = ˜dn i = dn+1 i for i ≤n, and ˜dn+1 = ˜dn n+1 = (dn+1 n+2)12...n(n+2)(n+1) is the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-45-proof-of-the-semi-classical-hexagon-equation",
+      "number": "4.5",
+      "title": "Proof of the semi-classical hexagon equation",
+      "level": 2,
+      "pageStart": 20,
+      "pageEnd": 22,
+      "labelStart": "20",
+      "labelEnd": "22",
+      "words": 579,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "semi-classical hexagon",
+          "heading": true
+        },
+        {
+          "term": "d0ψ d1ψ",
+          "heading": false
+        },
+        {
+          "term": "eǫt",
+          "heading": false
+        },
+        {
+          "term": "d1γ",
+          "heading": false
+        },
+        {
+          "term": "d2γ",
+          "heading": false
+        },
+        {
+          "term": "d3γ",
+          "heading": false
+        },
+        {
+          "term": "d4γ",
+          "heading": false
+        },
+        {
+          "term": "quantum hexagon",
+          "heading": false
+        }
+      ],
+      "extract": "Proof of Theorem 5. Assume that for some Γ ∈Apb(m) 3 the pentagon and the classical hexagon hold, but the semi-classical hexagon doesn’t. By Remark 4.11, we know that the quantum hexagon (6) has an error proportional to ǫ. Let ǫψ′ be that error: 1 + ǫψ′ = Γ · eǫt23 · (Γ−1)132 · eǫt13 · Γ312 · e−ǫ(t13+t23). By assumption, ψ′̸ = 0. Let ψ be the lowest degree piece of ψ′, and let k = deg ψ. Clearly, k ≥2. From this",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-5-just-for-completeness",
+      "number": "5",
+      "title": "Just for completeness",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 24,
+      "labelStart": "22",
+      "labelEnd": "24",
+      "words": 627,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "apb",
+          "heading": false
+        },
+        {
+          "term": "pacd",
+          "heading": false
+        },
+        {
+          "term": "grt",
+          "heading": false
+        },
+        {
+          "term": "ass",
+          "heading": false
+        },
+        {
+          "term": "d3h",
+          "heading": false
+        },
+        {
+          "term": "group law",
+          "heading": false
+        },
+        {
+          "term": "pure braids",
+          "heading": false
+        },
+        {
+          "term": "d0x",
+          "heading": false
+        }
+      ],
+      "extract": "For completeness, this section contains a description of the group law of \\ GRT, a descrip- tion of its action on [ ASS, and similar descriptions for the group d GT. This information is not needed in the main part of this paper. Throughout this section one can replace unipotent completions by unipotent quotients (GRT(m), ASS(m), Apb(m), etc.) with no change to the results. Proposition 5.1. The group law × of \\ GRT",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 24,
+      "pageEnd": 25,
+      "labelStart": "24",
+      "labelEnd": "25",
+      "words": 647,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "vassiliev invariants",
+          "heading": false
+        },
+        {
+          "term": "vassiliev knot",
+          "heading": false
+        },
+        {
+          "term": "universal vassiliev-kontsevich",
+          "heading": false
+        },
+        {
+          "term": "leningrad math",
+          "heading": false
+        },
+        {
+          "term": "springer-verlag gtm",
+          "heading": false
+        },
+        {
+          "term": "b-n",
+          "heading": false
+        },
+        {
+          "term": "grothendieck-teichmuller group",
+          "heading": false
+        },
+        {
+          "term": "braid groups",
+          "heading": false
+        }
+      ],
+      "extract": "[B-N1] D. Bar-Natan, On the Vassiliev knot invariants, Topology 34 423–472 (1995). [B-N2] , Vassiliev homotopy string link invariants, Jour. of Knot Theory and its Ramiﬁcations 4 (1995) 13–32. [B-N3] , Non-associative tangles, in Geometric topology (proceedings of the Georgia international topology conference), (W. H. Kazez, ed.), 139–183, Amer. Math. Soc. and International Press, Providence, 1997. [B-N4] ,",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 4,
+        "items": [
+          "Introduction",
+          "Reminders about quasi-triangular quasi-Hopf algebras",
+          "What we do",
+          "A cohomological interlude"
+        ]
+      },
+      "found_not_listed": {
+        "count": 2,
+        "items": [
+          "3 . A similar construction can be made in the case of B(m), C(m) and ASS(m), and the same statements hold.",
+          "2 The group law is given by"
+        ]
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "algebra apb",
+      "heading": false
+    },
+    {
+      "term": "let apb",
+      "heading": false
+    },
+    {
+      "term": "apb generated",
+      "heading": false
+    },
+    {
+      "term": "group grt",
+      "heading": true
+    },
+    {
+      "term": "pab pap",
+      "heading": true
+    },
+    {
+      "term": "category pacd",
+      "heading": false
+    },
+    {
+      "term": "parenthesized braids",
+      "heading": true
+    },
+    {
+      "term": "lim pacd",
+      "heading": false
+    },
+    {
+      "term": "parenthesized chord",
+      "heading": true
+    },
+    {
+      "term": "grothendieck-teichmuller group",
+      "heading": false
+    },
+    {
+      "term": "semi-classical hexagon",
+      "heading": true
+    },
+    {
+      "term": "dror bar-natan",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "A parenthesized braid whose domain is ((••)•) and whose range is (•(••)) (left), and a parenthesized braid whose domain is (((••)•)•) and whose range is ((••)(••)) (right)",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "A morphism B in PaB and its skeleton S(B) in PaP",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Elements of Apb",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "The composition of a morphism in morPaCD((•(••)), (•(••))) with a morphism in morPaCD((•(••)), ((••)•))",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "The proof of equation (9)",
+      "page": 21,
+      "pageLabel": "21",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 16,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 17,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p24); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 17 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-q-alg-9606021v4"
+  }
+}

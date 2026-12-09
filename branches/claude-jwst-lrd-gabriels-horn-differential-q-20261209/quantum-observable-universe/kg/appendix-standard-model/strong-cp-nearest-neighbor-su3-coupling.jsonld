@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:strong-cp-nearest-neighbor-su3-coupling",
+  "kind": "conjecture",
+  "title": "Bar-involution Yang--Mills parity, nearest-neighbor Bring-handle chiral quark mass factorization, and radiative Strong-CP stability without an axion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-strand-slot-separates-gen1"
+  ],
+  "cites": [
+    "references/ellis-gaillard1979",
+    "references/vafa-witten1984",
+    "references/jarlskog1985"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "strong-cp",
+    "su3",
+    "ckm"
+  ],
+  "text": "strong-cp-nearest-neighbor-su3-coupling.md",
+  "provenance": "authored"
+}

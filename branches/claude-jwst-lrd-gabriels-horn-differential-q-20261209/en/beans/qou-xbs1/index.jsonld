@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xbs1",
+  "dcterms:title": "BIB: references.ts is never typechecked, so a duplicate object key silently clobbered a note",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T22:36:29Z",
+  "dcterms:modified": "2026-10-04T15:16:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xbs1--bib-referencests-is-never-typechecked-so-a-duplica.md"
+  },
+  "dcterms:description": "## The defect, and how it was found\n\n`content/schema/references.ts` entry `yekutieli2008` (on `origin/main`,\nlines 1295-1296 before this fix) carried **two `note:` keys**:\n\n```ts\n    note: \"arXiv:0801.3233\",\n    note: \"PDF library/arxiv-0801.3233v4/0801.3233v4.pdf (ingested 2026-09-05, owner upload 8a730706). …\",\n```\n\nIn a JS/TS object literal the second wins, so the first was discarded at\nload. Verified, not assumed: `getRef(\"yekutieli2008\").note` returned the\nlong provenance string with no arXiv id in front.\n\n**It is reader-visible.** `export-bibtex.ts:236` emits `note` straight into\nBibTeX, so the printed bibliography for this entry carried a\n~400-character provenance paragraph — an ingest date, an owner upload id,\nand a bean number — in place of `arXiv:0801.3233`.\n\nFound by accident: `folio-assistant`'s `tsc --noEmit` picked the file up\nthrough the gitignored symlinks `content/schema/references.ts` and\n`schemas/references.ts` (`.gitignore:57`, `:69`) and reported **TS1117 —\n\"An object literal cannot have multiple properties with the same name\"**.\nNothing in qou's own gates reports it.\n\n## Why nothing caught it\n\n- **`validate-references.ts:101` passes by accident.** It asks\n  `entry.note?.toLowerCase().includes(\"arxiv\")` — and the *surviving* note\n  happens to contain \"arXiv:0905.0488\" and the string \"arxiv\" in a path. So\n  the one check that reads this field was satisfied by a different arXiv id\n  than the one that was lost.\n- **No typecheck runs over `content/schema/`.** TypeScript diagnoses this\n  class exactly (TS1117, compile-time, zero false positives) and is never\n  invoked on it here.\n\n## Scope — measured, not estimated\n\n`yekutieli2008` is the **only** entry in the file with a duplicated\ntop-level key. Measured by brace-depth scan over every `ref({ … })` block:\n1 of them, 1 duplicated key. So this is a single-instance fix, not a drain.\n\n## Fixed\n\nBoth facts kept, arXiv id first, matching the convention of the other **94**\nentries whose note is an arXiv id. Corpus-derived (AGENTS.md exemption 2):\nthe entry's own `library.arxiv: \"0801.3233v4\"` and `URL` already fix the\nvalue, and the 94 siblings fix the placement.\n\n## Open — the gate, which is what actually matters\n\nThe fix removes the instance; nothing stops the next one. Options, none\nenacted (§ASK THE OWNER):\n\n1. **Add `content/schema/` to a qou typecheck gate.** Catches TS1117 and\n   every other type error in the bibliography. Cost: a new gate and whatever\n   pre-existing errors it surfaces on first run — unmeasured.\n2. **Add a duplicate-key check to `validate-bib.ts`.** Narrow, cheap, no new\n   tooling; catches only this class.\n3. **Nothing.** The instance is fixed; the class recurs silently the next\n   time an ingest run appends a `note` to an entry that has one. Given ingest\n   *does* append notes (this one is dated 2026-09-05), this is the likely\n   recurrence path.\n\nRecommendation (judgement, not a finding): **2**. It is the cheap one, it\nlives where bibliography rules already live, and it needs no answer to the\nquestion option 1 opens."
+}

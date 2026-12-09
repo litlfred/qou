@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-ordering-jet-compatibility-time",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ordering-jet-compatibility-time",
+  "kind": "remark",
+  "title": "The temporal ordering through the jet tower",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
+  "tags": [
+    "time",
+    "physical-interpretation"
+  ],
+  "text": "ordering-jet-compatibility-time.md",
+  "provenance": "authored"
+}

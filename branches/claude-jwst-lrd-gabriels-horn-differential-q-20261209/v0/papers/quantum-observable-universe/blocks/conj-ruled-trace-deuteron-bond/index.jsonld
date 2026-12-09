@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-ruled-trace-deuteron-bond",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:ruled-trace-deuteron-bond",
+  "kind": "conjecture",
+  "title": "The ruled-trace deuteron bond",
+  "tags": [
+    "binding",
+    "deuteron",
+    "tower-unit"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
+  "text": "ruled-trace-deuteron-bond.md",
+  "provenance": "authored"
+}

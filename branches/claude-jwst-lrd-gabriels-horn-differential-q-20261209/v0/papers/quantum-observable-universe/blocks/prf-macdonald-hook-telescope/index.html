@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:macdonald-hook-telescope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-macdonald-hook-telescope",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:macdonald-hook-telescope",
+  "kind": "proof",
+  "title": "Proof of the Macdonald hook-content telescope for $Z_n$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope",
+    "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+  ],
+  "cites": [
+    "references/macdonald1995",
+    "references/stanley1999"
+  ],
+  "text": "macdonald-hook-telescope-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-macdonald-hook-telescope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:macdonald-hook-telescope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-macdonald-hook-telescope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:macdonald-hook-telescope">en/quantum-observable-universe/#prf:macdonald-hook-telescope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Macdonald hook-content telescope for <code class="language-math math-inline">Z_n</code>.</strong> <strong>Idea.</strong> The normaliser <code class="language-math math-inline">Z_n = \sum_{\mu \vdash n} f^\mu s_\mu</code> is the principal specialisation of a classical symmetric-function identity, <code class="language-math math-inline">\sum_{\mu \vdash n} f^\mu s_\mu = p_1^{\,n}</code>, which expresses the regular representation of <code class="language-math math-inline">S_n</code> as the sum of its irreducibles, each counted <code class="language-math math-inline">f^\mu</code> times. Specialising <code class="language-math math-inline">p_1 = x_1 + x_2 + \cdots</code> at the points <code class="language-math math-inline">1, Q, \dots, Q^{r-1}</code> turns it into a geometric sum, and the <code class="language-math math-inline">n</code>-th power of that sum is the right-hand side. Two classical facts are used and cited rather than proved here: the expansion <code class="language-math math-inline">p_1^{\,n} = \sum_\mu f^\mu s_\mu</code> <span class="cite" data-keys="stanley1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>]</span> and the hook-content formula for the principal specialisation of a Schur function <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>, I.3, Ex. 1]</span>.</p>
+<p><strong>Step 1: the level variable is <code class="language-math math-inline">X = Q^r</code>.</strong> In the <a href="../../../../../en/quantum-observable-universe/#prop:y-lambda-closed-form-wenzl-bridge">Wenzl-bridge closed form</a> the level <code class="language-math math-inline">r</code> is fixed by <code class="language-math math-inline">q z = Q^r(1 - Q)/(1 - Q^r)</code>. Substituting this into the definition of <code class="language-math math-inline">X</code>,</p>
+<pre><code class="language-math math-display">1 - Q + q z = (1 - Q)\Bigl(1 + \frac{Q^r}{1 - Q^r}\Bigr) = \frac{1 - Q}{1 - Q^r},
+\qquad
+X = \frac{q z}{1 - Q + q z} = \frac{Q^r (1 - Q)}{1 - Q^r}\cdot\frac{1 - Q^r}{1 - Q} = Q^r .</code></pre>
+<p>So <code class="language-math math-inline">X</code> is the variable that carries the level, and the bridge's Schur element is the hook-content product written in <code class="language-math math-inline">X</code>.</p>
+<p><strong>Step 2: each summand is a hook-content product.</strong> For a partition <code class="language-math math-inline">\mu</code> with cells <code class="language-math math-inline">x</code> of content <code class="language-math math-inline">c(x)</code> and hook length <code class="language-math math-inline">h(x)</code>, the hook-content formula gives</p>
+<pre><code class="language-math math-display">s_\mu(1, Q, \dots, Q^{r-1}) = Q^{n(\mu)} \prod_{x \in \mu} \frac{1 - Q^{\,r + c(x)}}{1 - Q^{h(x)}}
+= Q^{n(\mu)} \prod_{x \in \mu} \frac{1 - X Q^{c(x)}}{1 - Q^{h(x)}} =: s_{\mu, X}(Q).</code></pre>
+<p>The formula is valid for every <code class="language-math math-inline">r \ge 1</code>, including <code class="language-math math-inline">r</code> smaller than the number of rows of <code class="language-math math-inline">\mu</code>: then the cell in row <code class="language-math math-inline">r+1</code> of the first column has content <code class="language-math math-inline">-r</code>, its factor <code class="language-math math-inline">1 - Q^{0}</code> vanishes, and both sides are <code class="language-math math-inline">0</code>.</p>
+<p><strong>Step 3: the telescope at integer level.</strong> Specialising <code class="language-math math-inline">p_1^{\,n} = \sum_\mu f^\mu s_\mu</code> at <code class="language-math math-inline">(1, Q, \dots, Q^{r-1})</code> gives</p>
+<pre><code class="language-math math-display">Z_n\big|_{X = Q^r} = \sum_{\mu \vdash n} f^\mu s_{\mu, Q^r}(Q) = \bigl(1 + Q + \cdots + Q^{r-1}\bigr)^n = \Bigl(\frac{1 - Q^r}{1 - Q}\Bigr)^n .</code></pre>
+<p><strong>Step 4: from integer levels to all <code class="language-math math-inline">X</code>.</strong> Treat <code class="language-math math-inline">Q</code> as an indeterminate and work over the field <code class="language-math math-inline">\mathbb{Q}(Q)</code>. Both <code class="language-math math-inline">Z_n = \sum_\mu f^\mu s_{\mu, X}(Q)</code> and <code class="language-math math-inline">\bigl((1 - X)/(1 - Q)\bigr)^n</code> are polynomials in <code class="language-math math-inline">X</code> of degree at most <code class="language-math math-inline">n</code> with coefficients in <code class="language-math math-inline">\mathbb{Q}(Q)</code>, since each <code class="language-math math-inline">s_{\mu, X}(Q)</code> has exactly <code class="language-math math-inline">n</code> factors linear in <code class="language-math math-inline">X</code>. By Step 3 they agree at <code class="language-math math-inline">X = Q^r</code> for every <code class="language-math math-inline">r \ge 1</code>, and these values are pairwise distinct because <code class="language-math math-inline">Q</code> is transcendental. A polynomial of degree at most <code class="language-math math-inline">n</code> with infinitely many roots is zero, so</p>
+<pre><code class="language-math math-display">Z_n = \Bigl(\frac{1 - X}{1 - Q}\Bigr)^n</code></pre>
+<p>identically in <code class="language-math math-inline">X</code>. Specialising <code class="language-math math-inline">Q</code> afterwards is allowed at any value where the hook denominators <code class="language-math math-inline">1 - Q^{h}</code>, <code class="language-math math-inline">h \le n</code>, do not vanish.</p>
+<p><strong>Step 5: the closed form for <code class="language-math math-inline">y_\lambda</code>.</strong> The bridge gives <code class="language-math math-inline">y_\lambda = s_{\lambda, X}(Q)/Z_n</code>. When <code class="language-math math-inline">1 - X \ne 0</code>, Step 4 makes <code class="language-math math-inline">Z_n</code> invertible with inverse <code class="language-math math-inline">(1 - Q)^n/(1 - X)^n</code>, so dividing by it is multiplying by that geometric factor:</p>
+<pre><code class="language-math math-display">y_\lambda = Q^{n(\lambda)} \cdot \frac{(1 - Q)^n}{(1 - X)^n} \cdot \prod_{x \in \lambda} \frac{1 - X Q^{c(x)}}{1 - Q^{h(x)}} .</code></pre>
+<p>The normaliser, a sum over all <code class="language-math math-inline">p(n)</code> partitions, has become a single power, which is why the closed form costs one pass over the cells of <code class="language-math math-inline">\lambda</code>. ∎</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:macdonald-hook-telescope</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Macdonald hook-content telescope for $Z_n$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope</li><li>papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/macdonald1995</li><li>references/stanley1999</li></ul></dd>
+<dt>text</dt><dd>macdonald-hook-telescope-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

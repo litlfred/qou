@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tq6j",
+  "dcterms:title": "Selection rule: photon labels on two faces of a q-tetrahedron fix the admissible labels on the other two",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T18:40:00Z",
+  "dcterms:modified": "2026-11-29T18:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tq6j--qtet-photon-selection-rule.md"
+  },
+  "dcterms:description": "Options doc 5c. Use QOU.QTetrahedron.QTet, QTet.Admissible and FaceGlue from PR #10419 (photon thread), not local definitions. The mathematics only; the reading of gamma-gamma as a reaction at a tetrahedron is [S] and stays out of proofs."
+}

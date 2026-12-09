@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:aether-shunt-forced</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-aether-shunt-forced",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:aether-shunt-forced",
+  "kind": "proposition",
+  "title": "On a fusion graph the shunt to ground is forced: $m^2 = d_X - \\deg$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain"
+  ],
+  "cites": [
+    "references/lyons-peres2016",
+    "references/kenyon2002"
+  ],
+  "tags": [
+    "quantum-pressure",
+    "fluid-dynamics",
+    "electrical-network",
+    "fusion-graph",
+    "aether"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.AetherNetworkShunt.shunt_unique",
+  "text": "aether-shunt-forced.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-aether-shunt-forced/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:aether-shunt-forced</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-aether-shunt-forced</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:aether-shunt-forced">en/quantum-observable-universe/#prop:aether-shunt-forced</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition IV.1.12</span> <strong>On a fusion graph the shunt to ground is forced: <code class="language-math math-inline">m^2 = d_X - \deg</code>.</strong> Let <code class="language-math math-inline">V</code> be a finite set, <code class="language-math math-inline">K</code> a commutative ring, <code class="language-math math-inline">\kappa : V \times V \to K</code> edge weights, <code class="language-math math-inline">L = -\Delta</code> the graph Laplacian of <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">the discrete quantum pressure</a>, <code class="language-math math-inline">(La)_A = \sum_B \kappa_{AB}(a_A - a_B)</code>, and <code class="language-math math-inline">\deg A = \sum_B \kappa_{AB}</code>. A <em>shunt</em> <code class="language-math math-inline">m^2 \in K</code> grounds every vertex, giving the operator <code class="language-math math-inline">L + m^2</code>. Call <code class="language-math math-inline">a</code> <em>source-free at <code class="language-math math-inline">A</code></em> when <code class="language-math math-inline">((L + m^2)a)_A = 0</code>. Let <code class="language-math math-inline">\kappa_{AB} = N_{AB}</code> be the multiplicities of <code class="language-math math-inline">- \otimes X</code> on the simple objects of a tensor category and <code class="language-math math-inline">d</code> an amplitude obeying the fusion rule <code class="language-math math-inline">\sum_B N_{AB}\, d_B = d_X\, d_A</code>, as in part (e) of the discrete proposition.</p>
+<p><strong>Proposition.</strong></p>
+<p><em>(a)</em> For every shunt <code class="language-math math-inline">m^2</code> and every vertex <code class="language-math math-inline">A</code>,</p>
+<pre><code class="language-math math-display">  \bigl((L + m^2)\,d\bigr)_A = \bigl(\deg A + m^2 - d_X\bigr)\, d_A .</code></pre>
+<p><em>(b)</em> If <code class="language-math math-inline">d_A</code> is not a zero divisor, then <code class="language-math math-inline">d</code> is source-free at <code class="language-math math-inline">A</code> if and only if <code class="language-math math-inline">m^2 = d_X - \deg A</code>. One shunt makes <code class="language-math math-inline">d</code> source-free at two such vertices only if they have the same degree.</p>
+<p><em>(c)</em> Let <code class="language-math math-inline">q, t \in K</code> with <code class="language-math math-inline">qt = 1</code>, and take the fusion graph <code class="language-math math-inline">V_0 - V_1 - V_2 - \cdots</code> of <code class="language-math math-inline">X = V_1</code> for <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>, with <code class="language-math math-inline">d_0 = 1</code>, <code class="language-math math-inline">d_1 = [2]_q = q + t</code> and <code class="language-math math-inline">d_{n+2} = [2]_q\, d_{n+1} - d_n</code>. Every <code class="language-math math-inline">V_n</code> with <code class="language-math math-inline">n \geq 1</code> has degree <code class="language-math math-inline">2</code>, so the shunt that makes <code class="language-math math-inline">d</code> source-free there is</p>
+<pre><code class="language-math math-display">  m^2 = [2]_q - 2 = t\,(q - 1)^2 ,</code></pre>
+<p>and with it <code class="language-math math-inline">(L + m^2)\, d = -\,\delta_{V_0}</code>: the vacuum is the only source, with charge <code class="language-math math-inline">-1</code>.</p>
+<p><em>(d)</em> With the shunt of (c) and <code class="language-math math-inline">c\,(q - 1) = 1</code>, the profile <code class="language-math math-inline">g_n = c\, t^n</code> satisfies <code class="language-math math-inline">(L + m^2)\, g = \delta_{V_0}</code>. Its value at the vacuum is <code class="language-math math-inline">c = 1/(q - 1)</code>, and it falls by the factor <code class="language-math math-inline">t = q^{-1}</code> per colour step.</p>
+<p><strong>Proof.</strong> (a): <code class="language-math math-inline">(Ld)_A = \deg A \cdot d_A - \sum_B N_{AB} d_B = (\deg A - d_X)\, d_A</code>; add <code class="language-math math-inline">m^2 d_A</code>. (b): by (a), source-freeness at <code class="language-math math-inline">A</code> says <code class="language-math math-inline">(\deg A + m^2 - d_X)\, d_A = 0</code>, and <code class="language-math math-inline">d_A</code> is not a zero divisor. Two such vertices give <code class="language-math math-inline">m^2 = d_X - \deg A = d_X - \deg A'</code>. (c): <code class="language-math math-inline">d_X - 2 = q + t - 2</code>, and <code class="language-math math-inline">t(q - 1)^2 = q^2 t - 2qt + t = q - 2 + t</code> since <code class="language-math math-inline">qt = 1</code>. At <code class="language-math math-inline">V_0</code>, of degree <code class="language-math math-inline">1</code>, (a) gives <code class="language-math math-inline">(1 + m^2 - d_X)\, d_0 = -1</code>; at <code class="language-math math-inline">V_n</code>, <code class="language-math math-inline">n \geq 1</code>, it gives <code class="language-math math-inline">0</code>. (d): at <code class="language-math math-inline">V_0</code>, <code class="language-math math-inline">c - ct + (q + t - 2)\,c = c\,(q - 1) = 1</code>. At <code class="language-math math-inline">V_{n+1}</code> the row is <code class="language-math math-inline">c\,t^{n}\bigl(2t - 1 - t^2 + (q + t - 2)\,t\bigr) = c\,t^n (qt - 1) = 0</code>. <code class="language-math math-inline">\square</code></p>
+<p>The field-sum pressure of the aether is the solution of <code class="language-math math-inline">(L + m^2)P = J</code> for a source <code class="language-math math-inline">J</code> of particles, on a network and with a shunt that the definition leaves free. Part (b) removes the second freedom once the network is a fusion graph: the shunt is the unique one for which the categorical amplitude carries no source in empty aether. Equivalently, the Madelung pressure <code class="language-math math-inline">-m^2</code> of empty aether equals the bulk value <code class="language-math math-inline">\deg - d_X</code> of part (e) of the discrete proposition. For <code class="language-math math-inline">\mathfrak{sl}_2</code> this derives the mass term <code class="language-math math-inline">[2]_q - 2</code> of <a href="../../../../../en/quantum-observable-universe/#prop:colour-ladder-massive-kenyon-chain">the colour ladder</a>, which there is read off the ladder's diagonal. For the fusion graph of the fundamental representation of <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code>, the bulk degree is <code class="language-math math-inline">3</code> and <code class="language-math math-inline">d_X = [3]_q</code>, so the forced shunt is <code class="language-math math-inline">[3]_q - 3 = (q - q^{-1})^2</code>. There the vacuum is not the only source: each vertex on a wall of the Weyl chamber has degree <code class="language-math math-inline">2</code> and carries the charge <code class="language-math math-inline">-d_A</code>, and the vacuum, of degree <code class="language-math math-inline">1</code>, carries <code class="language-math math-inline">-2</code>.</p>
+<p>A hop of this network is one colour level, not a distance. Part (d) gives a decay per colour step, so the proposition fixes no spatial length. The colour ladder can be realised as a critical planar strip whose mass is the transverse conductance to grounded rows (item 5 of the colour-ladder proposition), but item 8 there shows that the lattice class of such a strip is a choice. So the corpus determines the shunt on the fusion graph and does not determine a spatial aether network.</p>
+<p>In the language of electrical networks <span class="cite" data-keys="lyons-peres2016">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lyons-peres2016/">Lyons and Peres 2016</a>]</span>, <code class="language-math math-inline">d</code> is the vector of potentials for which every vertex of the bulk draws no current once each vertex leaks to ground through <code class="language-math math-inline">m^2</code>. Dividing the walk on the fusion graph by <code class="language-math math-inline">d</code> is Doob's transform by this harmonic function. The value <code class="language-math math-inline">1/(q - 1)</code> in (d) is the driving-point resistance from the vacuum to ground.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/aether-shunt-forced.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/aether-shunt-forced.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:aether-shunt-forced</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>On a fusion graph the shunt to ground is forced: $m^2 = d_X - \deg$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/lyons-peres2016</li><li>references/kenyon2002</li></ul></dd>
+<dt>tags</dt><dd><ul><li>quantum-pressure</li><li>fluid-dynamics</li><li>electrical-network</li><li>fusion-graph</li><li>aether</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.AetherNetworkShunt.shunt_unique</dd>
+<dt>text</dt><dd>aether-shunt-forced.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
