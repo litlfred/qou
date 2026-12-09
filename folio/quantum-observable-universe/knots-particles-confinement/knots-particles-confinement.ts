@@ -416,7 +416,6 @@ export default chapter({
         "binding-knots-visual-inventory",
         "binding-knots-visual-inventory-table2-data",
         "binding-knots-visual-inventory-table1-data",
-        "figure-8-muon-mass-cross-check",
         "typed-crossing-operator-motivation",
         "colour-factor-nucleon-blind-remark",
         "nucleon-block-spectral-coordinates-remark",
