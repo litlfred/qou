@@ -51,11 +51,7 @@ the three zero differences contribute $0$ three times, of which one is the
 trace (singlet) and two remain in the adjoint, giving multiplicity $2$ at the
 origin.
 
-The Lean check (`a2_from_three_strands`) covers the matrix model of the
-relations in (1) (`hecke_braid_model`), the Cartan entries in (2), the
-characterisation of the roots by norm in (3) (`roots_A2`) and the
-$q$-integer identities in (4) (`quantum_killing_A2`); the cosine formula, the
-angles and the weight coordinates are the standard Lie theory used above. The labelling of irreducibles by dominant weights belongs to the
+The labelling of irreducibles by dominant weights belongs to the
 Schur--Weyl partner $U_q(\mathfrak{sl}_3)$, whose weights are the ones computed
 above; the irreducibles of $H_3(q)$ itself are labelled by the three partitions
 of $3$. $\square$

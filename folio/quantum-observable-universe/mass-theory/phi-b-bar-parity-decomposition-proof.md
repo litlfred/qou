@@ -12,6 +12,6 @@ $$
 $$
 2e = 2(f + \sigma f), \qquad 2o = 2(f - \sigma f).
 $$
-When $2$ is not a zero divisor, we can cancel the factor $2$ and get $e = f + \sigma f$ and $o = f - \sigma f$. So the decomposition is unique.
+When $2$ is not a zero divisor, cancelling the factor $2$ yields $e = f + \sigma f$ and $o = f - \sigma f$. So the decomposition is unique.
 
 Without that hypothesis it is not unique. Take $R = \mathbb{F}_2$, $\sigma = \mathrm{id}$ and $f = 0$. Then $e = o = 1$ satisfies $e + o = 0 = 2f$, $\sigma e = e$ and $\sigma o = 1 = -o$. But $f + \sigma f = 0 \neq 1$. In characteristic $2$, being fixed and being negated are the same condition, so the two parts cannot be told apart. ∎

@@ -16,8 +16,7 @@ $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 \hbar/P_{\mathrm{skew}}^{\beta}$. $m_\mathfrak{e}$ sets the unit, so the
 (dimensionless) modulus $q_0$ is pinned by the ratio $m_\mu/m_\mathfrak{e}$
 — the ideal proxy for CAL-2. The computed values take the numerical pin on
-the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead
-([which pin the numbers use](#rem:epistemic-status-of-calibrations)).
+the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead.
 
 $\mathfrak{Q}_\beta$ is the measured proxy for CAL-2, a calibration cross-check
 ([calibration inputs](#rem:calibration-inputs)). Because the modulus is overdetermined,
