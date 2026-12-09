@@ -4079,6 +4079,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-09: Finite-nuclear-size Behrens-Bühring 1u shape factors & Rose atomic screening in nuclear beta decay (qou-ac8h).
   { id: "behrens-buhring1971" },
   { id: "rose1936" },
+  // 2026-12-08: 1-loop electroweak Weinberg-angle renormalization-group running (qou-ac0w).
 ];
 
 export const references: Reference[] = assemble(ORDER);

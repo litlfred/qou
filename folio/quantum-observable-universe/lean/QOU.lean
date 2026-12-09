@@ -3390,3 +3390,5 @@ import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
 import QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb
 import QOU.Spacetime.OpenInterfaceClosures
 import QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade
+import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
+import QOU.Transcendental.StandardModel.WeinbergAngleRgRunningReal
