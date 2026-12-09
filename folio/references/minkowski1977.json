@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "minkowski1977",
+  "type": "article-journal",
+  "title": "$\\mu \\to e\\gamma$ at a rate of one out of $10^9$ muon decays?",
+  "author": [
+    {
+      "family": "Minkowski",
+      "given": "Peter"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "volume": "67",
+  "issue": "4",
+  "page": "421-428",
+  "DOI": "10.1016/0370-2693(77)90435-X",
+  "URL": "https://doi.org/10.1016/0370-2693(77)90435-X"
+}
