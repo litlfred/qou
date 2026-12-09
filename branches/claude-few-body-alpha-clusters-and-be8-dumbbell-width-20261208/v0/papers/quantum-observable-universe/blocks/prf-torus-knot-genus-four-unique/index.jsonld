@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-torus-knot-genus-four-unique",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-knot-genus-four-unique",
+  "kind": "proof",
+  "title": "Proof of Genus-$4$ torus knots: $\\{T_{2,9}, T_{3,5}\\}$ are the only solutions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-genus-four-unique"
+  ],
+  "text": "torus-knot-genus-four-unique-proof.md",
+  "provenance": "authored"
+}

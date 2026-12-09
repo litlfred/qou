@@ -1,0 +1,33 @@
+{
+  "branch": "claude/few-body-alpha-clusters-and-be8-dumbbell-width-20261208",
+  "sha": "2488a43",
+  "built": "2026-12-09T02:30:16Z (built locally by an agent)",
+  "pr": "13276",
+  "prUrl": "https://github.com/litlfred/qou/pull/13276",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/few-body-alpha-clusters-and-be8-dumbbell-width-20261208",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/2488a436cb87433153a87c65e0f0e7508090017c",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-ac5a/index.html",
+    "en/rust-api/hecke_engine/sdp_verifier/fn.solve_alpha_psd_from_blocks.html",
+    "en/rust-api/hecke_engine/wedderburn_psd/fn.karapetiants_samko_folded_eigenvalues.html",
+    "v0/papers/quantum-observable-universe/blocks/conj-star-homogenized-one-cell-kinetic-binding/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-alpha-cluster-dumbbell-and-halo-geometry/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-bar-involution-cosymmetry-folding/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-equatorial-polar-kinetic-and-simplicial-hodge/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-folded-walk-jet-cutoff-and-interval-pruner/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-alpha-cluster-dumbbell-and-halo-geometry-comparison/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-bar-involution-cosymmetry-folding-rostov/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-complements-folded-alcove-walks-weyl-chambers/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-equatorial-polar-kinetic-and-simplicial-hodge-benchmark/index.html",
+    "v0/papers/quantum-observable-universe/blocks/thm-bar-involution-cosymmetry-folding/index.html",
+    "v0/papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge/index.html",
+    "v0/papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner/index.html"
+  ]
+}

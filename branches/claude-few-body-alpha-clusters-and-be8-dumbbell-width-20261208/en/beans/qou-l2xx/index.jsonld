@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l2xx",
+  "dcterms:title": "PROVE(lean): elliptic_divisor_degree_zero — theorem elliptic_divisor_degree_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsElliptic f ω₁ ω₂) (hi [cited manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:06Z",
+  "dcterms:modified": "2026-10-04T15:22:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l2xx--provelean-elliptic-divisor-degree-zero-theorem-ell.md"
+  },
+  "dcterms:description": "**File:** `QOU/Mathlib/EllipticDivisorDegree.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/Mathlib/EllipticDivisorDegree.lean\n\n### `elliptic_divisor_degree_zero`  —  line 240  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem elliptic_divisor_degree_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsElliptic f ω₁ ω₂) (hindep : LinearIndependent ℝ ![ω₁, ω₂]) (hnc : ¬ ∃ c, ∀ z, f z = c) (S : Finset ℂ) (hS : (S : Set ℂ) = {z | z ∈ fundamentalParallelogram ω₁ ω₂ ∧ (MeromorphicOn.divisor f Set.univ) z ≠ 0}) : ∑ z ∈ S, (MeromorphicO`\n- **Cited:** `[manuscript]`\n  - [manuscript] Liouville's\n- **Tractability:** Σ of divisor orders of an elliptic function over a fundamental parallelogram = 0 (argument principle); Mathlib's contour/argument-principle infra is incomplete. Overlaps PR #4140.\n- **Next step:** Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.\n\n## Verdict CONFIRMED 2026-08-31 (audit: docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md)\n\nIndividuated with the other thirteen. For THIS item the boilerplate verdict is right: the named\ntheory is genuinely absent from Mathlib and is genuinely required. Kept as-is.\n\nRecorded because the same verdict was WRONG on several siblings; \"confirmed\" here means checked,\nnot merely un-revisited.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] elliptic_divisor_degree_zero theorem uncond, file 0 sorry"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d3nz",
+  "dcterms:title": "prove trefoil-is-canonical-mass-unit proposition lean (qou-tz5u)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T20:21:30Z",
+  "dcterms:modified": "2026-08-04T20:27:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d3nz--prove-trefoil-is-canonical-mass-unit-proposition-l.md"
+  },
+  "dcterms:description": ""
+}

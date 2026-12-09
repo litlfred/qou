@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/prf-pbw",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pbw",
+  "kind": "proof",
+  "title": "Proof of Corollary 9",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/cor-pbw",
+    "papers/unital-groebner-bases/blocks/thm-buchberger",
+    "papers/unital-groebner-bases/blocks/thm-ugb-main"
+  ],
+  "cites": [
+    "references/mora1994",
+    "references/degraaf2000"
+  ],
+  "text": "pbw-corollary-proof.md",
+  "provenance": "authored"
+}

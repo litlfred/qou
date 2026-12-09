@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zyov",
+  "dcterms:title": "one-voice-style-guide: clarify the primary audience (2nd-year grad, core courses, no derived/monoidal/sheaves)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T18:28:54Z",
+  "dcterms:modified": "2026-09-15T20:47:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dgce/",
+    "dcterms:identifier": "qou-dgce",
+    "dcterms:title": "Session: chi-as-term-of-ch + HH/HKR/trace exposition arc (claude/tender-pasteur-cpgkor)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zyov--one-voice-style-guide-clarify-the-primary-audience.md"
+  },
+  "dcterms:description": "Owner ask verbatim: Milnor one-voice = definitions general, examples concrete for 2nd-year grads; they had complex manifolds + group theory, undergrad physics only.\n\n2026-09-15: primary-reader section added to one-voice-style-guide.md (39b6054fdf)."
+}

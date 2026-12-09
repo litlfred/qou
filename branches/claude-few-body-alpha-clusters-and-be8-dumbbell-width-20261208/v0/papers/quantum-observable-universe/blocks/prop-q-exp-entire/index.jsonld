@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-exp-entire",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-exp-entire",
+  "kind": "proposition",
+  "title": "The $q$-exponential is entire",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-exp-entire"
+  ],
+  "tags": [
+    "q-exponential",
+    "wick-rotation",
+    "summability",
+    "categorical"
+  ],
+  "leanRef": "qou:QOU.QExp.qExpTerm_summable",
+  "text": "q-exp-entire.md",
+  "provenance": "authored"
+}

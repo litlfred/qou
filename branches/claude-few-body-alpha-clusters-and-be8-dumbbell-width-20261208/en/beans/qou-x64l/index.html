@@ -1,0 +1,2062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retire the ASCII H4 basis — it is the subscript basis relabelled, and the permutation is explicit (qou-x64l)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-x64l",
+  "dcterms:title": "Retire the ASCII H4 basis — it is the subscript basis relabelled, and the permutation is explicit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T17:21:10Z",
+  "dcterms:modified": "2026-08-11T10:05:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x64l--retire-the-ascii-h4-basis-it-is-the-subscript-basi.md"
+  },
+  "dcterms:description": "The tree carries **two** 24-word normal-form bases for `H₄(q)`:\n\n| | module | has | lacks |\n|---|---|---|---|\n| **ASCII** | `QOU/Machinery/MarkovTraceH4.lean` + `MarkovTraceH4Gram0..7` | `trM`, `gram_symm`, **`trM_cyclic`** (all sorry-free) | associativity, `Ring`, `Algebra` |\n| **subscript** | `HeckeH4StabilizationRung` + `HeckeH4AlgebraLaws` | the presentation, `mulNF₄_assoc`, `H4A` `Ring`/`Algebra`, `wedderburn₄`, semisimplicity, the `HeckeAlgebra` + `IsHeckeOfFullRank` instances | **cyclicity** |\n\n`HeckeH4AlgebraLaws` deliberately does not import `MarkovTraceH4`, so the two have\nnever been connected, and the only thing keeping the ASCII chain alive is that it\nowns cyclicity.\n\n## They are the same basis, relabelled\n\nChecked by mapping each reduced word to its `S₄` element (`s_k` = adjacent\ntransposition):\n\n* both word lists give **24 distinct** `S₄` elements, and **the same 24**;\n* the index permutation ASCII → subscript is\n  `[0,6,2,1,7,9,8,4,3,12,10,13,11,5,14,16,15,17,18,19,20,21,22,23]`;\n* the trace weights agree exactly under it — `TRM[i] = TRM4[perm i]` for all `i`;\n* only **6 of 24** words differ at all, and every difference is a single\n  far-commutation swap `σ₂σ₀ ↔ σ₀σ₂`:\n\n  | i | ASCII | subscript |\n  |---|---|---|\n  | 12 | `σ₁σ₂σ₀` | `σ₁σ₀σ₂` |\n  | 16 | `σ₀σ₁σ₂σ₀` | `σ₀σ₁σ₀σ₂` |\n  | 17 | `σ₁σ₂σ₀σ₁` | `σ₁σ₀σ₂σ₁` |\n  | 20 | `σ₀σ₁σ₂σ₀σ₁` | `σ₀σ₁σ₀σ₂σ₁` |\n  | 22 | `σ₁σ₂σ₀σ₁σ₀` | `σ₁σ₀σ₂σ₁σ₀` |\n  | 23 | `σ₀σ₁σ₂σ₀σ₁σ₀` | `σ₀σ₁σ₀σ₂σ₁σ₀` |\n\n  and `far_commute_σ₀σ₂` is proved, so those are equal *in the algebra*, not only\n  as group elements.\n\nTwo earlier readings of this comparison were wrong and are recorded so nobody\nrepeats them: comparing the word *tuples* says the sets differ (they do — 6\nentries — but the elements do not), and comparing the weight strings without\nnormalising whitespace says the multisets differ (the subscript `TRM4` literal is\nmulti-line, so its entries carry newlines).\n\n## The task\n\n1. Define the permutation `π : Fin 24 → Fin 24` above, prove it is a bijection,\n   and prove the two bases correspond under it — the 6 differing words need\n   `far_commute_σ₀σ₂`, the other 18 are `rfl`.\n2. Transport `QOU.Machinery.H4.trM_cyclic` along `π` to give cyclicity for\n   `trM4` on the subscript basis. **No second Gram closure.**\n3. That unblocks `QOU.Hecke.MarkovTrace 4 q (H4A K (q − q⁻¹))` and a\n   `MarkovTraceContext` at `n = 4` — the last open Hecke item below `n = 5`.\n4. Then retire the ASCII chain: `MarkovTraceH4.lean` and `MarkovTraceH4Gram0..7`,\n   ~6.5k generated lines. `QOU/Machinery/H4AsciiPresentation.lean` goes with it —\n   it is the Hecke presentation on the ASCII actions, and its subscript-basis\n   counterparts are already proved in `HeckeH4StabilizationRung`. (It replaced\n   `QOU/Hecke/InstanceH4.lean`, retired in qou-ti7p; `H4BasisBridge` imports it\n   for `mulσ_farcomm02`, so that import goes at the same time.)\n\n## Why this is worth doing beyond tidiness\n\nThe ASCII Gram chain is **the tree's build pole**: eight chained modules, ~4.3 GB\npeak, and the reason a full `lake build` takes ~55 minutes instead of ~5. Retiring\nit after the transport removes that cost permanently, and removes a standing\ndrift hazard — two hand-maintained tables for the same algebra, which is the\ndefect class this whole audit keeps turning up.\n\n## 2026-08-09 — `QOU/Machinery/H4BasisBridge.lean`: the correspondence is proved, one step short of cyclicity\n\nLanded and axiom-clean:\n\n| declaration | content |\n|---|---|\n| `piIdx`, `invIdx` | the index permutation, with both round-trips (`fin_cases`) |\n| `phi`, `psi`, `psi_phi`, `phi_psi` | the relabelling and its inverse |\n| `phi_mulσ0/1/2` | **`phi` intertwines all three generator actions** — depth 1 each |\n| `phi_word_0 … _23` | **every word action corresponds** — by rewriting, no coordinate expansion; the 18 identical words close on the intertwiners alone, the 6 far-commutation swaps on one `rw [far_commute_σ₀σ₂]` each |\n| `trM4_phi` | `trM4 z h (phi u) = trM z h u` |\n\nThat is the whole mathematical content of \"the two bases are one basis\": the\ngenerator actions correspond, hence every word action does, and the traces agree.\n\n## The one remaining step, and why it is stuck\n\n`phi_mulNF : phi (mulNF h u v) = mulNF₄ h (phi u) (phi v)`, from which\n\n```lean\ntheorem trM4_cyclic (z : R) (x y : Fin 24 → R) :\n    trM4 z h (mulNF₄ h x y) = trM4 z h (mulNF₄ h y x) := by\n  have hx : x = phi (psi x) := (phi_psi x).symm\n  have hy : y = phi (psi y) := (phi_psi y).symm\n  rw [hx, hy, ← phi_mulNF, ← phi_mulNF, trM4_phi, trM4_phi]\n  exact trM_cyclic z h (psi x) (psi y)\n```\n\n**The obstacle is mechanical, not mathematical.** `mulNF` and `mulNF₄` are\nliteral 24-term sums over exactly the word actions the `phi_word_*` lemmas relate,\nwith coefficients matching because `(phi v) (piIdx i) = v i`. What fails is\ngetting `simp` to apply `← phi_word_*` to the unfolded `mulNF₄`: the unused-simp-args\nlinter reports **all 24 as unused**, so the rewrites never fire and `ring` is then\nleft with two sums it cannot match.\n\nTried and rejected:\n* `phi` in the same `simp only` as the `←` rewrites — `phi` unfolds first and\n  destroys the patterns;\n* a two-pass split (`simp only [mulNF₄, ← phi_word_*]` then unfold) — the\n  rewrites still do not fire.\n\nCheapest things to try next: drop `phi_word_0` from the set (it is the degenerate\n`phi u = phi u` and may be poisoning it); use `conv` to target only the\nright-hand side; or abandon `simp` for an explicit `calc`/`rw` chain over the\nunfolded sum. The file carries this note inline so it is not rediscovered.\n\nNothing is retired yet — the ASCII chain stays until `trM4_cyclic` lands.\n\n## 2026-08-09 (later) — third approach, third failure mode; stop guessing at `simp`\n\n`mulσ_farcomm02` (far-commutation on the **ASCII** generators) is now proved in\n`H4BasisBridge.lean` — it is needed regardless, and it was the fix implied by the\nsecond failure. It does not close `phi_mulNF`.\n\nFailure modes so far, all recorded in the file:\n\n1. `phi` in the same `simp only` as `← phi_word_*` — `phi` unfolds first, patterns destroyed.\n2. Two-pass split — the linter reports **all 24 `phi_word_*` unused**. `simp`\n   rewrites innermost-first, so the single-generator rewrites collapse each\n   composite step by step into the *subscript* word shape; for the 6 differing\n   words that is not the ASCII word, so the longer lemmas never match.\n3. Adding `mulσ_farcomm02` to normalise those 6 — still fails, and the RHS now\n   comes out with **70 terms instead of 24**, with coefficients indexed by\n   `invIdx j` rather than by literals. `simp` is mangling the coefficient vector,\n   not just failing to rewrite.\n\n**Recommendation: abandon the unfold-and-`ring` route.** Three attempts have each\nbroken somewhere different, which is the signal that the shape is wrong rather\nthan the tactic call. The tree already has the structured accessors —\n`mulNF₄_e_right`, `mulNF₄_expand_right`, `mulNF₄_sum_left/right`,\n`basis_decomp₄` — and `MarkovTraceH4` has the ASCII counterparts. Express both\nproducts as a `Finset.sum` over the basis and reindex along `piIdx` with\n`Finset.sum_nbij` / `Equiv.sum_comp`, so the 24 terms are never written out and\n`simp` never sees a 70-term polynomial. The `phi_word_*` lemmas are exactly the\nper-term input such a proof needs.\n\n---\n\n## 2026-08-09 — `phi_mulNF` and `trM4_cyclic` are proved\n\nSteps 1–2 of the plan above are done, sorry-free and axiom-clean.\n\n### What closed it: reindex the sum, do not unfold it\n\nThe three recorded `simp` failures share a single cause, which was not obvious\nuntil the fourth attempt was framed differently. `mulNF` and `mulNF₄` are both\n24-term sums over word actions, but the terms correspond **under `piIdx`**, not\nposition by position. Any tactic that unfolds both sides and matches term\nagainst term therefore has to permute 24 terms *by rewriting* — which `simp`\nwill not do, and which `ring` cannot see through the generator actions. That is\nwhy attempt 3 produced 70 terms instead of 24: `simp` was not failing to\nrewrite, it was distributing across a mismatched pairing.\n\nReindexing does it in one step, and never writes the terms out:\n\n```lean\ntheorem phi_mulNF (u v : Fin 24 → R) :\n    phi (mulNF h u v) = mulNF₄ h (phi u) (phi v) := by\n  rw [mulNF_expand_right, mulNF₄_expand_right, phi_sum]\n  have step : ∀ k : Fin 24, phi (v k • wordActionA h k u)\n      = (fun j => phi v j • wordAction h j (phi u)) (piEquiv k) := fun k => by\n    rw [phi_smul, phi_wordActionA]; simp\n  rw [Finset.sum_congr rfl fun k _ => step k]\n  exact Equiv.sum_comp piEquiv (fun j => phi v j • wordAction h j (phi u))\n```\n\nThe coefficient bookkeeping is the single line `phi v (piIdx k) = v k`, which is\n`phi`'s definition composed with `invIdx_piIdx` — not a computation.\n\n### What had to be built first\n\nThe subscript basis already had its right basis action packaged\n(`HeckeH4AlgebraLaws.wordAction`, `mulNF₄_e_right`, `mulNF₄_expand_right`); the\nASCII basis did not. New in `QOU/Machinery/H4AsciiPresentation.lean`:\n`wordActionA`, `mulNF_zero_right`, `mulNF_sum_right`, `basis_decompA`,\n`mulNF_e_right`, `mulNF_expand_right` — the same five, on the other table.\n`wordActionA` is transcribed from `mulNF`'s own term list and cross-checked\nagainst it **and** against the 24 `phi_word_*` statements; all 24 agree.\n\nNew in the bridge: `piEquiv` (the relabelling as an `Equiv`, which is what makes\na sum reindexable), `phi_smul`, `phi_sum`, `phi_apply_piIdx`, and\n`phi_wordActionA` — the 24 `phi_word_*` lemmas packaged as one equation in the\nindex, which is the form a sum can be reindexed by. `fin_cases` + `exacts`;\nthe five `Matrix.cons_val_*` simp lemmas one expects to need are all reported\nunused, so `simp only [wordActionA, wordAction, piIdx]` suffices.\n\n### One `exact` needed its argument spelled out\n\n`exact Equiv.sum_comp piEquiv _` fails with \"typeclass instance problem is\nstuck\" — with `f` a metavariable the `AddCommMonoid` on the codomain cannot be\nfound. Passing `f` explicitly fixes it. Worth remembering: that error message\ndoes not mean the lemma is wrong for the goal.\n\n### Correction to step 4 of the plan above\n\n**Retiring the ASCII chain does not follow from the consumers moving across.**\nThe importers are now exactly: the chain itself, `H4AsciiPresentation`, and\n`H4BasisBridge`. Nothing else in the tree imports `MarkovTraceH4` or\n`MarkovTraceH4Gram*`. But the bridge is not a consumer that can be repointed —\n`trM4_cyclic`'s *proof* runs through `H4.trM_cyclic`, so the 576-entry Gram\nclosure is a dependency of the theorem, not merely of its users. Deleting the\nchain would delete the proof.\n\nWhat this does achieve is narrowing the target: the ASCII chain now has exactly\n**one** remaining job in the whole tree, and it is `trM_cyclic`. Retiring it\nrequires an independent proof of cyclicity on the subscript basis, and the route\nis already identified — `QOU.Machinery.BilinearTrace.gram_symm_of_rep_decomp`:\nif `trM4` decomposes as a finite weighted sum of representation traces, each\nmultiplicative on `mulNF₄`, Gram symmetry follows with no per-pair computation,\nand `HeckeH4Wedderburn.wedderburn₄` supplies exactly those five representations.\nWhat remains is identifying the Markov weights. Not attempted.\n\n### Step 3 done too: the Markov trace at `n = 4`\n\n`QOU/Hecke/MarkovTraceOnH4A.lean` — `markovTraceH4A : MarkovTrace 4 q (H4A K (q − q⁻¹))`\nand `contextH4 : QOU.Shared.MarkovTraceContext`. `cyclic` is `trM4_cyclic`; that\nwas the whole obstruction, and it is not free at `n = 4` because `H₄(q)` is\nnoncommutative.\n\nThe trace values cost nothing to evaluate, because every one of them is a basis\nvector and `trM4 z h (e₄ j) = TRM4 z h j` collapses the 24-term sum to a single\nweight (`trM4_e₄`, by `Pi.single_apply` + `Finset.sum_ite_eq'`). The generators\nare `b 1`, `b 2`, `b 6`; the three ordered products are\n\n| product | basis vector | via | weight |\n|---|---|---|---|\n| `σ₀σ₁` | `b 4` | `b_tree_4` | `z²` |\n| `σ₁σ₂` | `b 7` | `b_tree_7` | `z²` |\n| `σ₀σ₂` | `b 8` | `farcomm02`, then `b_tree_8` | `z²` |\n\nThe third is the one `n = 3` cannot ask — the far-commuting pair — and reaching\nits basis vector needs the *relation*, not just the word tree, since the tree\nonly gives `σ₂σ₀ = b 8`.\n\nSupporting: `trM4_add` / `trM4_smul` added next to `trM4` in\n`HeckeH4StabilizationRung` (the `trM4` counterparts of `MarkovTraceH4`'s\n`trM_add` / `trM_smul`, which existed only on the ASCII side).\n\n**Cost warning, measured.** Touching `HeckeH4StabilizationRung` invalidates\n`HeckeH4BlockMap211` and `HeckeH4BlockMap31`, which are the real build pole:\neach ran **>25 minutes of wall time at ~6 GB RSS** (both at once, ~12 GB), with\n`set_option maxHeartbeats` up to 16 000 000 and ten such settings per file — the\n`.olean` is 69 MB, against 36 MB for a Gram chunk. Any future edit to the rung\npays that again. If `trM4_add`/`trM4_smul` had gone in the leaf that uses them\ninstead, the rung would not have been touched at all; they are placed next to\n`trM4` deliberately, but the price is worth knowing before the next edit there.\n\n### One-line trap: `rw` against a `def`\n\n`s0 K q` is a `def` for `b K q 1`, so `rw [b_tree_4 K q]` fails on a goal\nmentioning `s0` — \"did not find an occurrence\" — even though the two are\ndefinitionally equal. `show traceMap K q z (b K q 1 * s1 K q) = z * z` first;\n`show` goes through `isDefEq`, `rw` does not. Cost me three identical errors.\n\n---\n\n## 2026-08-10 — step 4: the Markov weights are identified, in closed form\n\nThe blocker recorded above was *\"what remains is identifying the Markov weights.\nNot attempted.\"* They are now identified, exactly, and verified.\n\nProducer: [`computations/h4_markov_weights_closed_form.py`](../computations/h4_markov_weights_closed_form.py)\n→ `computations/h4-markov-weights-closed-form.witness.json`.\n\nWith `A = q²+1`, `B = q⁴+q²+1`, `C = q⁴+1`:\n\n| λ | d | w_λ |\n|---|---|---|\n| `(4)` | 1 | `(qz+1)(qAz+1)(qBz+1) / (A²BC)` |\n| `(3,1)` | 3 | `−q (z−q)(qz+1)(qAz+1) / (A²C)` |\n| `(2,2)` | 2 | `−q³(z−q)(qz+1) / (A²B)` |\n| `(2,1,1)` | 3 | `q²(z−q)(qz+1)(Az−q³) / (A²C)` |\n| `(1,1,1,1)` | 1 | `−q³(z−q)(Az−q³)(Bz−q⁵) / (A²BC)` |\n\n**A, B, C are exactly the `wedderburn₄` genericity hypotheses `h2`, `h3`, `h4`.**\nThe weights are singular precisely off that locus — which is the consistency\ncheck that they belong to that decomposition, not merely that they fit.\n\nEvery weight carries `(z−q)` except `(4)` and `(qz+1)` except `(1,1,1,1)`; `q`\nand `−q⁻¹` are the two Hecke eigenvalues.\n\n### What was verified, and how\n\nNothing here is fitted. The centre is computed as the nullspace of the\ncommutator system, a generic central element is diagonalised to give the five\ncentral primitive idempotents, and the characters are read off as\n`χ_λ(x) = tr(R_x·P_λ)/d_λ`, the weights as `w_λ = tr_M(z_λ)/d_λ`. The closed\nforms above were then *recognised* from those and re-checked. At each of\n`q = 2, 3, 5/2, 7/3, 4`, exactly:\n\n* block dims `1,1,2,3,3`, `Σd² = 24`;\n* all 5 closed forms match the spectral weights;\n* `χ_λ(1) = d_λ`;\n* **`tr_M(b_i) = Σ_λ w_λ χ_λ(b_i)` on all 24 basis elements** — this is\n  precisely the `hdecomp` hypothesis of `gram_symm_of_rep_decomp`.\n\nArithmetic is exact (sympy `Rational` + symbolic `z`); no float64 in the\nderivation.\n\n### Independent confirmation, and a label correction\n\n`computations/alpha-k-jones-markov-h4.witness.json` already carried these five\nweights as **floats** at the substrate anchor, from a different method (a\nnumerical constraint system, `status: exploratory`). The closed forms reproduce\nall five to ≤ 2.1e-14 relative, and `Σ_λ w_λ d_λ = 1 = tr_M(1)` exactly.\n\nThat cross-check also **fixed the partition labelling**, which the spectral\ncomputation alone does not determine — my first reading had the two `d=1` blocks\nand the two `d=3` blocks swapped. The table above is the corrected one.\n\n### Also established, independently of the weights\n\nThe same script's sibling probe verified **Gram symmetry on all 576 basis\npairs** of `trM4` symbolically in full generality (`h`, `z` free) — i.e.\n`trM4_cyclic` on the subscript basis is true and reachable by\n`cyclic_of_gram_symm` alone. That is a 576-entry closure, which is the thing the\nrep-decomposition route exists to avoid, but it is worth recording that the\ntarget theorem is confirmed independently of the ASCII chain.\n\nThe transcription of the three generator actions was checked by re-deriving the\nwhole Hecke presentation from them (both quadratics, both braid relations, far\ncommutation).\n\n### What remains for step 4\n\nThe Lean wiring. `gram_symm_of_rep_decomp` needs the five `ρ_λ` as maps\n`(Fin 24 → R) → Matrix (dim λ) (dim λ) R` with `ρ_λ (mulNF₄ h u v) = ρ_λ u * ρ_λ v`,\nplus `hdecomp`. `HeckeH4Wedderburn` supplies the `ρ_λ` (`chiNF₄ q`,\n`chiNF₄ (-q⁻¹)`, `blockOf22`, `blockOf31`, `blockOf211`) and `wedderburnHom₄`\nis already an `AlgHom`, so multiplicativity should come from that rather than\nfrom a fresh computation. `hdecomp` is the 24 equations verified above.\n\n**Cost warning, measured this session:** the H4 machinery is *absent from the\n`lake-cache/qou-v4-24-0-new` olean set* — `HeckeH4StabilizationRung`,\n`HeckeH4AlgebraLaws`, `HeckeH4Wedderburn`, `H4BasisBridge` and the three\n`HeckeH4BlockMap*` are all missing. So the Lean side of step 4 starts with a\nfrom-source build of that cone, and the bean's own measurement says\n`HeckeH4BlockMap211` and `HeckeH4BlockMap31` are >25 min each at ~6 GB. Budget\nfor that before starting, and seed the cache branch afterwards.\n\n## CLAIM 2026-08-10\n\n`in-progress`, branch `claude/x64l-retire-ascii-h4-chain`.\n\nSteps 1–3 are done and merged. **Step 4 only**: an independent proof of `trM4`\ncyclicity on the subscript basis, so the ASCII Gram chain stops being a\ndependency of the theorem and can be deleted. Route as recorded above —\n`gram_symm_of_rep_decomp` over `wedderburn₄`'s five representations; the open\npart is identifying the Markov weights.\n\n### Scoping, before any code: `hmul` is already proved — only `hdecomp` is open\n\n`gram_symm_of_rep_decomp` needs two hypotheses. Checking what the tree already\nhas, rather than assuming:\n\n* **`hmul` — done.** `ρ_λ (mulNF₄ u v) = ρ_λ u * ρ_λ v` exists for all three\n  matrix blocks, as the `map_mul'` field of the block algebra homs:\n\n      QOU/Machinery/HeckeH4BlockMap211.lean:518  blockOf211_mulNF₄\n      QOU/Machinery/HeckeH4BlockMap22.lean:343   blockOf22_mulNF₄\n      QOU/Machinery/HeckeH4BlockMap31.lean:518   blockOf31_mulNF₄\n\n  and `wedderburn₄` packages all five as\n  `H4A ≃ₐ[K] K × K × M₂ × M₃ × M₃`, so the two one-dimensional blocks come with\n  the same field. **Nothing has to be built for `hmul`.**\n\n* **`hdecomp` — the whole remaining task.**\n  `trM4 z h x = ∑_λ w_λ · (ρ_λ x).trace`.\n\n**Why that is smaller than it looks.** `trM4` is linear (`trM4_add`,\n`trM4_smul`, both already present), so `hdecomp` need only hold on the 24 basis\nvectors, and `trM4 z h (e₄ j) = TRM4 z h j` collapses each left side to a single\ntable entry (`trM4_e₄`, already proved). So the identity is 24 scalar equations\n\n    TRM4 z h j  =  ∑_λ w_λ · (ρ_λ (e₄ j)).trace       (j : Fin 24)\n\nin **five** unknowns. Five of them determine the weights; the other nineteen are\nthen checks, not solves. That is the shape of the \"identify the Markov weights\"\nstep, and it is finite and mechanical rather than open-ended.\n\n**And it does not touch the build pole.** All of this is downstream of\n`HeckeH4StabilizationRung`, so it goes in a new leaf module and does **not**\ninvalidate `HeckeH4BlockMap211`/`31` (>25 min each at ~6 GB RSS). The cost\nwarning recorded above applies to edits *in* the rung; this is not one.\n\n**Not yet checked:** whether the corpus already carries these five weights under\nthe `y_λ` name. They are not in `QOU/Mathlib/HeckeAlgebra.lean` under `y_`, so\neither they live elsewhere or they have to be computed from the block traces.\nDeriving them from the 24 equations needs no external formula either way.\n\n## 2026-08-10 — a better route than the one this bean recommends, and a cost measurement\n\n### The recommended route (representation decomposition) is not the cheapest\n\n`gram_symm_of_rep_decomp` works, and `hmul` is free (above). But `hdecomp` needs\nthe five Markov weights, and getting them means reading `tr(ρ_λ(e₄ j))` off\n`blockOf31` / `blockOf22` / `blockOf211` — whose diagonal entries are single\nlinear forms in `v 0 … v 23` running to **thousands of characters each**, with\n`(q⁴+q²+1)⁻¹` and `(q²+1)⁻¹` denominators throughout. Any Lean proof of\n`hdecomp` unfolds those 24 times. That plausibly costs more than the Gram chain\nbeing deleted.\n\n### The cheaper route: cyclicity only has to be checked on the generators\n\n`{y | ∀ x, tr(xy) = tr(yx)}` is a **subalgebra**, not merely a subspace:\n\n    tr(x·y₁y₂) = tr((x y₁)·y₂) = tr(y₂·(x y₁)) = tr((y₂ x)·y₁)\n               = tr(y₁·(y₂ x)) = tr(y₁y₂·x)\n\nIt contains `1`, is closed under `+` and `•`, and `mulNF₄_assoc` is already\nproved. So cyclicity follows from the **three generators**, and by linearity in\n`x` from basis vectors only:\n\n    ∀ g ∈ {1, 2, 6}, ∀ i : Fin 24,\n      trM4 z h (wordAction h g (e₄ i)) = trM4 z h (wordAction h i (e₄ g))\n\nusing `mulNF₄_e_right : mulNF₄ h u (e₄ j) = wordAction h j u` on both sides.\n\n**72 identities, not 576**, and none of them mentions Wedderburn, a block map,\nor a Markov weight. Everything needed is already in the tree:\n\n* `mulσ₀/₁/₂` and `wordAction` — `HeckeH4StabilizationRung`, `HeckeH4AlgebraLaws`\n* `mulNF₄_e_right`, `mulNF₄_sum_left`, `basis_decomp₄`, `mulNF₄_assoc`\n* `b_tree_1 … b_tree_23` — `QOU/Hecke/InstanceOnH4A.lean`, the complete word\n  tree: every basis vector is `b j' * s_g` for an earlier `j'`, so the induction\n  that lifts the generator cases to all 24 basis vectors is already written down.\n\n### Measured: the naive tactic script does not work\n\nTwo probes, both run to completion, neither of which should be repeated:\n\n1. `fin_cases i <;> simp [wordAction, mulσ₀, mulσ₁, mulσ₂, e₄, trM4, TRM4,\n   Fin.sum_univ_succ, Pi.single_apply] <;> ring` over all 24 `i` at once —\n   **4m16s, then `maximum recursion depth` on six goals and a heartbeat timeout\n   at 1 000 000 on another.** One `simp` set cannot simultaneously unfold\n   six-deep `mulσ` composites and expand a 24-term sum.\n2. Staged (`simp only` for the actions, then `simp only` for the sum), two\n   individual goals, `maxRecDepth 4000`, `maxHeartbeats 2000000` — **4m09s and\n   still open.** The residue shows exactly what is missing: `Pi.single_apply`\n   leaves `if (3 : ℕ) = 0 then 1 else 0` unresolved, and `![…] 2` applications\n   are not reduced. So it needs `Matrix.cons_val_succ` and a decision procedure\n   on the `Fin` literals, not more heartbeats.\n\n**~2 minutes per goal × 72 is not viable.** The fix is to stop expanding\n`trM4`'s sum at all:\n\n* `mulσ_g h (e₄ i)` has **at most two** non-zero entries — visible directly in\n  the tables, whose entries are `v k` or `v k + h * v k'`. So each action of a\n  generator on a basis vector is a two-term combination of basis vectors, and\n  `trM4` of it collapses through `trM4_e₄` to at most two table entries. Proving\n  those 72 small identities (`funext k; fin_cases k <;> simp`) never builds a\n  24-term sum.\n* The composite side (`wordAction h i (e₄ g)` for long words) should be reached\n  by *iterating* that lemma along the word, not by unfolding the composite.\n\n**Next**: build the 72 `mulσ_g (e₄ i) = <two-term combination>` lemmas first and\nmeasure one, before writing any of the cyclicity statement. If a single one is\nnot sub-second, this route is no better than the last and the bean should say so.\n\n### `QOU/Machinery/H4GeneratorAction.lean` — the 72 atomic facts, landed\n\nBuilt in 151 s inside a full `lake build` (5411 jobs green), warning-free,\naxiom-clean, no `sorry`. 73 theorems:\n\n    mulσ₀_e₄_0 … mulσ₂_e₄_23   e₄ j · σᵢ = e₄ k, or e₄ k + h • e₄ j\n    trM4_e₄'                    the CommRing form of trM4_e₄\n\n**Linearity was already there** — `mulσᵢ_add` / `mulσᵢ_smul` are in\n`HeckeH4AlgebraLaws:123,138`. My first draft re-derived them and Lean rejected\nthe duplicate; checked before assuming, which is what caught it.\n\n**One declaration per fact is not verbosity.** Stating the 72 as three\n`fin_cases i` lemmas *also* times out, and for a different reason than the\nearlier failures: heartbeats are budgeted **per declaration**, so 24 cases at\n~2.5 s each blow one 200 000-heartbeat budget even though each case is trivial.\nSplit, each fact sits inside its own budget and the file compiles in 2m22s\nstandalone.\n\n**Provenance.** The tables were generated by inverting `mulσᵢ`'s own definition\nand shape-checked — every `i` occurs in exactly one entry with coefficient `1`\nand at most one with coefficient `h`. That check *is* the \"at most two\" claim,\nso it is verified rather than assumed; and Lean re-checks each statement against\n`mulσᵢ`, so a transcription error could not have survived either.\n\n### What this leaves\n\n    [x] linearity of the generator actions        (already in the tree)\n    [x] σᵢ on a basis vector                      (this file)\n    [ ] wordAction h i (e₄ g), by iterating the above along the word tree\n        -- wordAction's definition IS the nested composite, so\n           `wordAction h 3 u = mulσ₀ h (wordAction h 2 u)` and friends are `rfl`\n    [ ] the 72 generator-cyclicity identities\n    [ ] Cyc is a subalgebra; b_tree_1..23 lifts it to all 24 basis vectors\n    [ ] trM4_cyclic without H4.trM_cyclic\n    [ ] delete MarkovTraceH4 + MarkovTraceH4Gram0..7 + H4AsciiPresentation\n\n### `H4WordAction` + `H4Cyclicity` — cyclicity landed, without the Gram chain\n\n`trM4_cyclic` is proved. `#print axioms QOU.Machinery.H4.trM4_cyclic` →\n`[propext, Classical.choice, Quot.sound]`; no `sorryAx`, no custom axiom, no\n`sorry`. Both files: `lean`-direct exit 0 on the real import cone, no errors,\n**no warnings**, 4 s and 6 s.\n\n**Correction to this bean's own claim.** The line above — *\"wordAction's\ndefinition IS the nested composite, so `wordAction h 3 u = mulσ₀ h\n(wordAction h 2 u)` and friends are `rfl`\"* — is true as mathematics and\nfalse as a proof tactic. `wordAction h j` is a `Matrix.cons` lookup, so\nforcing the peel by `show mulσᵢ h (wordAction h inner (e₄ g)) = _` makes the\nelaborator do that lookup against an already-applied argument: **50 of the 72\nfailed** — `maximum recursion depth`, `whnf` timeout, `isDefEq` timeout — and\nnot only at deep indices. Written generically in `u` the identical peel is\n`simp [wordAction]` and costs well under a second.\n\nSo the fix is to pay the index lookup **once per word** (24\n`wordAction_step_j`) instead of once per fact (72). That also collapsed the\ncost the previous session projected: 72 facts in **4 s total**, against the\n~16 s each (~19 min) measured with the `show` form. The `module` closer was\nnever needed — `simp only` with linearity plus the atomic facts closes all 27\ntwo-term cases.\n\n**The subalgebra step is where the win is, and it is cheap.** Trace-centrality\nclosed under `+`, `•`, `·` — the last from `mulNF₄_assoc` alone —\n`traceCentral_of_basis`, and the basis expansion together typecheck in **4 s**.\nThat is what replaces `gram_symm`'s 576 entries (~15 GB, >1 h as one module,\nthe reason the ASCII chain is 8 modules).\n\n**Checked before writing Lean.** All 72 identities were verified symbolically\nin sympy against the same parsed tables, so the Lean confirmed a known-true\nstatement. The emitter also verifies the fact the induction needs: every tree\nedge is a clean single-term product `σᵢ · b_inner = b_j`, no quadratic fold.\n\n    [x] wordAction h i (e₄ g)                     H4WordAction, 72 facts, 4 s\n    [x] the 72 generator-cyclicity identities     H4Cyclicity\n    [x] Cyc is a subalgebra; lifts to all 24      traceCentral_{mul,of_basis,all}\n    [x] trM4_cyclic without H4.trM_cyclic         axiom-clean\n    [ ] delete MarkovTraceH4 + MarkovTraceH4Gram0..7 + H4AsciiPresentation\n        -- `trM_cyclic` (ASCII) still has consumers; the deletion needs the\n           relabelling permutation above to carry them onto `trM4_cyclic`,\n           and that is a separate step from proving cyclicity.\n\n---\n\n## 2026-08-10 — the two step-4 routes converge, and re-verification on a moved main\n\nPR #4915 sat with `mergeable_state: dirty` against a `main` that had advanced\n**346 commits**. Rebased; the *only* conflict was this bean file, where two\nsections had been appended at the same place — #4911's weights section and this\nbranch's claim. Both kept, in date order.\n\n### The routes did not collide, and both stand\n\n[#4911](https://github.com/litlfred/qou/pull/4911) (merged) identified the five\nMarkov weights in exact closed form for `gram_symm_of_rep_decomp`, and recorded\nthat the remaining work was *\"the Lean wiring.\"* This branch closed the same\ntarget — `trM4_cyclic`, sorry-free, axiom-clean — by a different route that\nneeds **none** of it: the trace-central elements form a subalgebra, so cyclicity\nis a 72-fact check on generators. The overlap was productive rather than wasted:\n\n* #4911 verified **Gram symmetry on all 576 basis pairs** symbolically with `h`\n  and `z` free — an independent confirmation that the theorem this branch proves\n  in Lean is true, arrived at by an unrelated method.\n* The weights remain the input to `gram_symm_of_rep_decomp`, which is still the\n  route for anything else wanting the rep-decomposition; they are simply not\n  needed *for cyclicity*.\n\nSo the remaining open item is unchanged and unaffected by either: retiring the\nASCII chain still needs the relabelling permutation to carry `trM_cyclic`'s\nconsumers onto `trM4_cyclic`.\n\n### Re-verified against the rebased main — and the recorded timings were off\n\nThe cone is 3 QOU modules (`MarkovTraceOnHecke` → `HeckeH4StabilizationRung` →\n`HeckeH4AlgebraLaws`); **nothing under `Machinery/` changed on main**, and the\nwhole chain rebuilt clean. `lean`-direct, full Mathlib restored from\n`lake-cache/qou-v4-24-0` (6990 oleans — the *complete* set, not the partial one\nthe skill's cache-gap note describes):\n\n| module | this session | PR #4915 recorded |\n|---|---|---|\n| `HeckeH4StabilizationRung` | 47 s | — (not measured) |\n| `HeckeH4AlgebraLaws` | **341 s** | 456 s |\n| `H4GeneratorAction` | **188 s** | 146 s |\n| `H4WordAction` | 7 s | 4 s |\n| `H4Cyclicity` | 9 s | 6 s |\n\nAll exit 0. `#print axioms` on `trM4_cyclic`, `traceCentral_mul`,\n`traceCentral_all` → `[propext, Classical.choice, Quot.sound]`; no `sorryAx`.\nThe bean's own **\">25 min each at ~6 GB\"** cost warning is about\n`HeckeH4BlockMap211`/`31`, which this cone does not touch — worth stating\nplainly, because that warning reads as if any H4 Lean work pays it, and this\nroute's whole cone is under 10 minutes.\n\n### The emitter was never committed — the claim is now checkable again\n\n`H4Cyclicity`'s docstring and the PR both cite an emitter that reads the tables\nout of the Lean sources and checks the 72 identities in sympy. **That emitter is\nnot in the tree and is gone with its container**, so as landed the provenance\nclaim pointed at an artifact no reader could run.\n\nReplaced by [`computations/h4_cyclicity_generator_route_check.py`](../computations/h4_cyclicity_generator_route_check.py),\nwhich — unlike `h4_markov_weights_closed_form.py`, which says it *transcribes*\nthe same three generator actions — **parses** them, so it doubles as a drift\ncheck on that producer. Exact over `ℚ[z,h]`, all zero failures: presentation\nre-derived from the parsed actions; 72 cyclicity identities; 23 single-term\nword-tree edges; and the 72 committed `mulσᵢ_e₄_j` statements re-checked against\nthe tables.\n\nIts scope is worth being honest about: Lean already machine-checks every one of\nthose statements, so the script cannot make the theorem more true. It checks the\nlayer Lean cannot see — that the committed statements are *about* the tables\nthese modules claim to be about. A sorry-free file enumerating the wrong 72\nfacts is the only failure mode it closes.\n\n---\n\n## 2026-08-11 — the ASCII chain is deleted; the blocker was a direction, not a missing permutation\n\nPR #4915 merged (`8e94953`), and this bean's remaining step is done in\n[#4974](https://github.com/litlfred/qou/pull/4974).\n\n### Correction: the permutation was never missing\n\nBoth this bean and #4915 recorded the remaining work as *\"needs the ASCII↔subscript\nrelabelling permutation to carry the consumers onto `trM4_cyclic`.\"* **That\npermutation already existed** — `H4BasisBridge` has carried `piIdx`, `invIdx`,\n`piEquiv`, `phi`/`psi`, the 24 `phi_word_*`, `phi_mulNF` and `trM4_phi`, all\nsorry-free, since before this bean's step 4. Anyone re-reading the bean would\nhave gone off to rebuild machinery that was sitting in the tree.\n\nThe actual blocker was the bridge's **direction**. It ran ASCII → subscript:\n`trM4_cyclic` was *derived* by transporting the ASCII `trM_cyclic`, which rested\non `gram_symm`. So the bridge consumed the Gram chain rather than replacing it —\nwhich is exactly why the chain stayed load-bearing through every previous\nattempt to retire it.\n\nWith `H4.trM4_cyclic` proved independently (#4915), the arrow reverses and the\nchain is dead weight:\n\n    before   gram_symm (576 entries) → H4.trM_cyclic → transport → trM4_cyclic\n    after    3 generators + subalgebra → H4.trM4_cyclic → transport → H4.trM_cyclic\n\n### Deleted, and what the deletion actually cost\n\n`MarkovTraceH4Gram0..7` + `MarkovTraceH4Gram` — **6604 generated lines**, ~700 KB,\n~4.3 GB peak, the reason a full build was ~55 min rather than ~5. Single external\nconsumer (`H4BasisBridge`); `gram_symm` had no other use in the tree.\n\nThe replacement is 4 lines. `H4.trM_cyclic` keeps its fully-qualified name, so no\ndownstream reference had to move.\n\n**Measured:** the whole bridge cone now rebuilds in **48 s** — `BilinearTraceCyclicity`\n2 s, `MarkovTraceH4` 12 s, `H4AsciiPresentation` 24 s, `H4BasisBridge` 10 s, all\n`lean`-direct exit 0. `#print axioms` clean on `H4.trM_cyclic`, `H4.trM4_cyclic`,\n`phi_mulNF`, `trM4_phi`.\n\n### Kept, despite their names — do not \"finish the job\" by deleting these\n\n* **`MarkovTraceH4`** — owns `trM`, `TRM`, `mulσ0/1/2`, `mulNF`, linearity, `e`.\n  The bridge needs all of it. Only the Gram *closure* went.\n* **`trM_cyclic_of_gram_symm`** — the sorry-free reduction \"Gram symmetry ⇒\n  cyclicity\", still true, still the `Fin 24` instance of\n  `BilinearTraceCyclicity.cyclic_of_gram_symm`. Its *input* went away, not it.\n* **`BilinearTraceCyclicity`** — generic, also serves H₃/H₅.\n\n### One real call-site change\n\n`H4Bridge.trM4_cyclic` is dropped rather than left as a second proof of what `H4`\nnow proves. Its only consumer was `MarkovTraceOnH4A`'s `cyclic` field. **The\nargument orders differ** — `(h, z, …)` for the bridge's, `(z, h, …)` for `H4`'s —\nand that file `open`s both namespaces, so had both survived the bare name would\nhave gone ambiguous.\n\n### Cost note for whoever verifies the consumer\n\n`MarkovTraceOnH4A`'s cone pulls `HeckeH4BlockMap31`/`211` — the >25 min each at\n~6 GB modules this bean warns about. The bridge cone does **not**, which is why\nthe load-bearing verification above is 48 s. Budget for the consumer build\nseparately, and do not run it concurrently with another `lean` build against the\nsame olean tree: doing so killed the first attempt silently, 0-byte log, no OOM\n(15 GB free).\n\n### The rest of the ASCII side is now orphaned — and is kept deliberately\n\nWorth recording precisely, because this bean's *title* says \"retire the ASCII H₄\nbasis\" and a later agent will reasonably read that as unfinished work.\n\nAfter the arrow reversal, `MarkovTraceOnH4A` uses nothing from `H4BasisBridge` in\ncode — only two docstring mentions and a now-vestigial\n`open QOU.Machinery.H4Bridge`. The remainder of the ASCII side is a closed\ncluster:\n\n    MarkovTraceH4 ← H4AsciiPresentation ← H4BasisBridge ← MarkovTraceOnH4A\n\nso dropping that one import orphans all three, and they could be deleted. (The\nimport is not free to drop: the bridge also supplies the *subscript* side\ntransitively, so it must be replaced by `import QOU.Machinery.H4Cyclicity`.)\n\n**Decision: keep them.** The economics changed when the Gram chain went. What\nmade the ASCII side worth retiring was 6604 generated lines, ~700 KB and ~4.3 GB\npeak — the build pole — and that is already deleted. What remains is ~35 KB\ncarrying real content:\n\n* `H4BasisBridge` proves the two 24-word normal-form bases **are one basis**,\n  with an explicit isomorphism (`phi_mulNF`, `trM4_phi`, the 24 `phi_word_*`) —\n  a theorem, not scaffolding;\n* the ASCII `TRM` table is an independent cross-check on `TRM4`;\n* `H4.trM_cyclic` is a genuine statement about that basis, now cheap to hold.\n\nDeleting proved mathematics to satisfy a title, for no measurable build gain,\ncosts more than it returns. So the state to record is: **the ASCII side is\nretained by choice, not by necessity** — which is materially different from\nwhere this bean started, when it was retained because it held the only `n = 4`\ncyclicity proof.\n\nIf a future agent does want it gone, the move is exactly: swap\n`MarkovTraceOnH4A`'s bridge import for `H4Cyclicity`, drop the `open`, delete the\nthree modules. Nothing else blocks it.\n\n### Measured, for the cost table\n\n`HeckeH4BlockMap31` rebuilt from source in **1504 s** (25.1 min) — this bean's\n\">25 min each at ~6 GB\" figure is confirmed, not folklore. Peak RSS tracked ~7 GB\nof 15 GB.\n\n---\n\n## 2026-08-11 — CLOSED. End-to-end verification green.\n\nThe `MarkovTraceOnH4A` consumer cone finished: **11 modules, exit 0, `rc=0`**\n(~3 h 20 m wall, `lean`-direct, no `lake build`). The call site whose argument\norder moved compiles. Reported on\n[#4974](https://github.com/litlfred/qou/pull/4974#issuecomment-5251718416).\n\n    BlockMap31 1504s   BlockMap211 1987s   WedderburnCoord 796s\n    WedderburnMulA 1696s   MulB 1799s   MulC 2427s   Inv 8s\n    Wedderburn 4s   FullRankFromWedderburn 5s   InstanceOnH4A 186s\n    MarkovTraceOnH4A 4s\n\nAxiom-clean end to end, with the Gram closure gone:\n\n    QOU.Hecke.MarkovTraceOnH4A.markovTraceH4A  → [propext, Classical.choice, Quot.sound]\n    QOU.Machinery.H4.trM4_cyclic               → same\n    QOU.Machinery.H4.trM_cyclic                → same\n\n### Corrections to this bean's own cost table\n\n* `HeckeH4WedderburnMulC` at **2427 s** is the most expensive module in the\n  cone — more than either `BlockMap`. This bean warned only about\n  `BlockMap211`/`31`, so anyone budgeting from it would have under-estimated.\n* The \">25 min each at ~6 GB\" figure for the BlockMaps is otherwise\n  **confirmed** (1504 s / 1987 s, peak RSS ~7 GB of 15 GB).\n* The expensive modules are all upstream of `InstanceOnH4A` and were untouched\n  by this work. The cone this bean actually changed — the bridge — rebuilds in\n  **48 s**. Do not read the 3 h figure as the cost of touching cyclicity.\n\n### Process hazard worth carrying forward\n\nDo **not** run two `lean` builds concurrently against the same olean tree. It\nkilled the first consumer verification silently: 0-byte log, no error, no OOM\n(15 GB free). Cost ~20 min before the second attempt was launched serially.\n\n### Final state\n\n| | |\n|---|---|\n| `trM4_cyclic` | proved from the three generators, no Gram closure (#4915) |\n| `trM_cyclic` (ASCII) | corollary of it across the bridge, same qualified name |\n| `MarkovTraceH4Gram0..7` + `MarkovTraceH4Gram` | **deleted** — 6604 lines, the build pole |\n| `MarkovTraceH4` + `H4AsciiPresentation` + `H4BasisBridge` | kept **by choice** (see above), ~35 KB, orphan-able by one import swap |\n| `gen_gram_closure.py` | fenced with a header so it is not re-run |\n\nBean closed. The one deliberate non-goal — deleting the remaining ASCII side —\nis recorded above with its rationale and the exact recipe, so it is a decision\non the record rather than an unfinished step."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-x64l/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-x64l</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Retire the ASCII H4 basis — it is the subscript basis relabelled, and the permutation is explicit</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-09T17:21:10Z">2026-08-09 17:21 UTC</time></span>
+      <span>Updated <time datetime="2026-08-11T10:05:07Z">2026-08-11 10:05 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x64l--retire-the-ascii-h4-basis-it-is-the-subscript-basi.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-x64l--retire-the-ascii-h4-basis-it-is-the-subscript-basi.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-x64l</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-09T17:21:10Z">2026-08-09 17:21 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-11T10:05:07Z">2026-08-11 10:05 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>The tree carries <strong>two</strong> 24-word normal-form bases for <code>H₄(q)</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>module</th>
+<th>has</th>
+<th>lacks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ASCII</strong></td>
+<td><code>QOU/Machinery/MarkovTraceH4.lean</code> + <code>MarkovTraceH4Gram0..7</code></td>
+<td><code>trM</code>, <code>gram_symm</code>, <strong><code>trM_cyclic</code></strong> (all sorry-free)</td>
+<td>associativity, <code>Ring</code>, <code>Algebra</code></td>
+</tr>
+<tr>
+<td><strong>subscript</strong></td>
+<td><code>HeckeH4StabilizationRung</code> + <code>HeckeH4AlgebraLaws</code></td>
+<td>the presentation, <code>mulNF₄_assoc</code>, <code>H4A</code> <code>Ring</code>/<code>Algebra</code>, <code>wedderburn₄</code>, semisimplicity, the <code>HeckeAlgebra</code> + <code>IsHeckeOfFullRank</code> instances</td>
+<td><strong>cyclicity</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>HeckeH4AlgebraLaws</code> deliberately does not import <code>MarkovTraceH4</code>, so the two have
+never been connected, and the only thing keeping the ASCII chain alive is that it
+owns cyclicity.</p>
+<h2>They are the same basis, relabelled</h2>
+<p>Checked by mapping each reduced word to its <code>S₄</code> element (<code>s_k</code> = adjacent
+transposition):</p>
+<ul>
+<li>
+<p>both word lists give <strong>24 distinct</strong> <code>S₄</code> elements, and <strong>the same 24</strong>;</p>
+</li>
+<li>
+<p>the index permutation ASCII → subscript is
+<code>[0,6,2,1,7,9,8,4,3,12,10,13,11,5,14,16,15,17,18,19,20,21,22,23]</code>;</p>
+</li>
+<li>
+<p>the trace weights agree exactly under it — <code>TRM[i] = TRM4[perm i]</code> for all <code>i</code>;</p>
+</li>
+<li>
+<p>only <strong>6 of 24</strong> words differ at all, and every difference is a single
+far-commutation swap <code>σ₂σ₀ ↔ σ₀σ₂</code>:</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>ASCII</th>
+<th>subscript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td><code>σ₁σ₂σ₀</code></td>
+<td><code>σ₁σ₀σ₂</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>σ₀σ₁σ₂σ₀</code></td>
+<td><code>σ₀σ₁σ₀σ₂</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>σ₁σ₂σ₀σ₁</code></td>
+<td><code>σ₁σ₀σ₂σ₁</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>σ₀σ₁σ₂σ₀σ₁</code></td>
+<td><code>σ₀σ₁σ₀σ₂σ₁</code></td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>σ₁σ₂σ₀σ₁σ₀</code></td>
+<td><code>σ₁σ₀σ₂σ₁σ₀</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>σ₀σ₁σ₂σ₀σ₁σ₀</code></td>
+<td><code>σ₀σ₁σ₀σ₂σ₁σ₀</code></td>
+</tr>
+</tbody>
+</table>
+<p>and <code>far_commute_σ₀σ₂</code> is proved, so those are equal <em>in the algebra</em>, not only
+as group elements.</p>
+</li>
+</ul>
+<p>Two earlier readings of this comparison were wrong and are recorded so nobody
+repeats them: comparing the word <em>tuples</em> says the sets differ (they do — 6
+entries — but the elements do not), and comparing the weight strings without
+normalising whitespace says the multisets differ (the subscript <code>TRM4</code> literal is
+multi-line, so its entries carry newlines).</p>
+<h2>The task</h2>
+<ol>
+<li>Define the permutation <code>π : Fin 24 → Fin 24</code> above, prove it is a bijection,
+and prove the two bases correspond under it — the 6 differing words need
+<code>far_commute_σ₀σ₂</code>, the other 18 are <code>rfl</code>.</li>
+<li>Transport <code>QOU.Machinery.H4.trM_cyclic</code> along <code>π</code> to give cyclicity for
+<code>trM4</code> on the subscript basis. <strong>No second Gram closure.</strong></li>
+<li>That unblocks <code>QOU.Hecke.MarkovTrace 4 q (H4A K (q − q⁻¹))</code> and a
+<code>MarkovTraceContext</code> at <code>n = 4</code> — the last open Hecke item below <code>n = 5</code>.</li>
+<li>Then retire the ASCII chain: <code>MarkovTraceH4.lean</code> and <code>MarkovTraceH4Gram0..7</code>,
+~6.5k generated lines. <code>QOU/Machinery/H4AsciiPresentation.lean</code> goes with it —
+it is the Hecke presentation on the ASCII actions, and its subscript-basis
+counterparts are already proved in <code>HeckeH4StabilizationRung</code>. (It replaced
+<code>QOU/Hecke/InstanceH4.lean</code>, retired in <a href="../qou-ti7p/">qou-ti7p</a>; <code>H4BasisBridge</code> imports it
+for <code>mulσ_farcomm02</code>, so that import goes at the same time.)</li>
+</ol>
+<h2>Why this is worth doing beyond tidiness</h2>
+<p>The ASCII Gram chain is <strong>the tree's build pole</strong>: eight chained modules, ~4.3 GB
+peak, and the reason a full <code>lake build</code> takes ~55 minutes instead of ~5. Retiring
+it after the transport removes that cost permanently, and removes a standing
+drift hazard — two hand-maintained tables for the same algebra, which is the
+defect class this whole audit keeps turning up.</p>
+<h2>2026-08-09 — <code>QOU/Machinery/H4BasisBridge.lean</code>: the correspondence is proved, one step short of cyclicity</h2>
+<p>Landed and axiom-clean:</p>
+<table>
+<thead>
+<tr>
+<th>declaration</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>piIdx</code>, <code>invIdx</code></td>
+<td>the index permutation, with both round-trips (<code>fin_cases</code>)</td>
+</tr>
+<tr>
+<td><code>phi</code>, <code>psi</code>, <code>psi_phi</code>, <code>phi_psi</code></td>
+<td>the relabelling and its inverse</td>
+</tr>
+<tr>
+<td><code>phi_mulσ0/1/2</code></td>
+<td><strong><code>phi</code> intertwines all three generator actions</strong> — depth 1 each</td>
+</tr>
+<tr>
+<td><code>phi_word_0 … _23</code></td>
+<td><strong>every word action corresponds</strong> — by rewriting, no coordinate expansion; the 18 identical words close on the intertwiners alone, the 6 far-commutation swaps on one <code>rw [far_commute_σ₀σ₂]</code> each</td>
+</tr>
+<tr>
+<td><code>trM4_phi</code></td>
+<td><code>trM4 z h (phi u) = trM z h u</code></td>
+</tr>
+</tbody>
+</table>
+<p>That is the whole mathematical content of "the two bases are one basis": the
+generator actions correspond, hence every word action does, and the traces agree.</p>
+<h2>The one remaining step, and why it is stuck</h2>
+<p><code>phi_mulNF : phi (mulNF h u v) = mulNF₄ h (phi u) (phi v)</code>, from which</p>
+<pre><code class="language-lean">theorem trM4_cyclic (z : R) (x y : Fin 24 → R) :
+    trM4 z h (mulNF₄ h x y) = trM4 z h (mulNF₄ h y x) := by
+  have hx : x = phi (psi x) := (phi_psi x).symm
+  have hy : y = phi (psi y) := (phi_psi y).symm
+  rw [hx, hy, ← phi_mulNF, ← phi_mulNF, trM4_phi, trM4_phi]
+  exact trM_cyclic z h (psi x) (psi y)
+</code></pre>
+<p><strong>The obstacle is mechanical, not mathematical.</strong> <code>mulNF</code> and <code>mulNF₄</code> are
+literal 24-term sums over exactly the word actions the <code>phi_word_*</code> lemmas relate,
+with coefficients matching because <code>(phi v) (piIdx i) = v i</code>. What fails is
+getting <code>simp</code> to apply <code>← phi_word_*</code> to the unfolded <code>mulNF₄</code>: the unused-simp-args
+linter reports <strong>all 24 as unused</strong>, so the rewrites never fire and <code>ring</code> is then
+left with two sums it cannot match.</p>
+<p>Tried and rejected:</p>
+<ul>
+<li><code>phi</code> in the same <code>simp only</code> as the <code>←</code> rewrites — <code>phi</code> unfolds first and
+destroys the patterns;</li>
+<li>a two-pass split (<code>simp only [mulNF₄, ← phi_word_*]</code> then unfold) — the
+rewrites still do not fire.</li>
+</ul>
+<p>Cheapest things to try next: drop <code>phi_word_0</code> from the set (it is the degenerate
+<code>phi u = phi u</code> and may be poisoning it); use <code>conv</code> to target only the
+right-hand side; or abandon <code>simp</code> for an explicit <code>calc</code>/<code>rw</code> chain over the
+unfolded sum. The file carries this note inline so it is not rediscovered.</p>
+<p>Nothing is retired yet — the ASCII chain stays until <code>trM4_cyclic</code> lands.</p>
+<h2>2026-08-09 (later) — third approach, third failure mode; stop guessing at <code>simp</code></h2>
+<p><code>mulσ_farcomm02</code> (far-commutation on the <strong>ASCII</strong> generators) is now proved in
+<code>H4BasisBridge.lean</code> — it is needed regardless, and it was the fix implied by the
+second failure. It does not close <code>phi_mulNF</code>.</p>
+<p>Failure modes so far, all recorded in the file:</p>
+<ol>
+<li><code>phi</code> in the same <code>simp only</code> as <code>← phi_word_*</code> — <code>phi</code> unfolds first, patterns destroyed.</li>
+<li>Two-pass split — the linter reports <strong>all 24 <code>phi_word_*</code> unused</strong>. <code>simp</code>
+rewrites innermost-first, so the single-generator rewrites collapse each
+composite step by step into the <em>subscript</em> word shape; for the 6 differing
+words that is not the ASCII word, so the longer lemmas never match.</li>
+<li>Adding <code>mulσ_farcomm02</code> to normalise those 6 — still fails, and the RHS now
+comes out with <strong>70 terms instead of 24</strong>, with coefficients indexed by
+<code>invIdx j</code> rather than by literals. <code>simp</code> is mangling the coefficient vector,
+not just failing to rewrite.</li>
+</ol>
+<p><strong>Recommendation: abandon the unfold-and-<code>ring</code> route.</strong> Three attempts have each
+broken somewhere different, which is the signal that the shape is wrong rather
+than the tactic call. The tree already has the structured accessors —
+<code>mulNF₄_e_right</code>, <code>mulNF₄_expand_right</code>, <code>mulNF₄_sum_left/right</code>,
+<code>basis_decomp₄</code> — and <code>MarkovTraceH4</code> has the ASCII counterparts. Express both
+products as a <code>Finset.sum</code> over the basis and reindex along <code>piIdx</code> with
+<code>Finset.sum_nbij</code> / <code>Equiv.sum_comp</code>, so the 24 terms are never written out and
+<code>simp</code> never sees a 70-term polynomial. The <code>phi_word_*</code> lemmas are exactly the
+per-term input such a proof needs.</p>
+<hr>
+<h2>2026-08-09 — <code>phi_mulNF</code> and <code>trM4_cyclic</code> are proved</h2>
+<p>Steps 1–2 of the plan above are done, sorry-free and axiom-clean.</p>
+<h3>What closed it: reindex the sum, do not unfold it</h3>
+<p>The three recorded <code>simp</code> failures share a single cause, which was not obvious
+until the fourth attempt was framed differently. <code>mulNF</code> and <code>mulNF₄</code> are both
+24-term sums over word actions, but the terms correspond <strong>under <code>piIdx</code></strong>, not
+position by position. Any tactic that unfolds both sides and matches term
+against term therefore has to permute 24 terms <em>by rewriting</em> — which <code>simp</code>
+will not do, and which <code>ring</code> cannot see through the generator actions. That is
+why attempt 3 produced 70 terms instead of 24: <code>simp</code> was not failing to
+rewrite, it was distributing across a mismatched pairing.</p>
+<p>Reindexing does it in one step, and never writes the terms out:</p>
+<pre><code class="language-lean">theorem phi_mulNF (u v : Fin 24 → R) :
+    phi (mulNF h u v) = mulNF₄ h (phi u) (phi v) := by
+  rw [mulNF_expand_right, mulNF₄_expand_right, phi_sum]
+  have step : ∀ k : Fin 24, phi (v k • wordActionA h k u)
+      = (fun j => phi v j • wordAction h j (phi u)) (piEquiv k) := fun k => by
+    rw [phi_smul, phi_wordActionA]; simp
+  rw [Finset.sum_congr rfl fun k _ => step k]
+  exact Equiv.sum_comp piEquiv (fun j => phi v j • wordAction h j (phi u))
+</code></pre>
+<p>The coefficient bookkeeping is the single line <code>phi v (piIdx k) = v k</code>, which is
+<code>phi</code>'s definition composed with <code>invIdx_piIdx</code> — not a computation.</p>
+<h3>What had to be built first</h3>
+<p>The subscript basis already had its right basis action packaged
+(<code>HeckeH4AlgebraLaws.wordAction</code>, <code>mulNF₄_e_right</code>, <code>mulNF₄_expand_right</code>); the
+ASCII basis did not. New in <code>QOU/Machinery/H4AsciiPresentation.lean</code>:
+<code>wordActionA</code>, <code>mulNF_zero_right</code>, <code>mulNF_sum_right</code>, <code>basis_decompA</code>,
+<code>mulNF_e_right</code>, <code>mulNF_expand_right</code> — the same five, on the other table.
+<code>wordActionA</code> is transcribed from <code>mulNF</code>'s own term list and cross-checked
+against it <strong>and</strong> against the 24 <code>phi_word_*</code> statements; all 24 agree.</p>
+<p>New in the bridge: <code>piEquiv</code> (the relabelling as an <code>Equiv</code>, which is what makes
+a sum reindexable), <code>phi_smul</code>, <code>phi_sum</code>, <code>phi_apply_piIdx</code>, and
+<code>phi_wordActionA</code> — the 24 <code>phi_word_*</code> lemmas packaged as one equation in the
+index, which is the form a sum can be reindexed by. <code>fin_cases</code> + <code>exacts</code>;
+the five <code>Matrix.cons_val_*</code> simp lemmas one expects to need are all reported
+unused, so <code>simp only [wordActionA, wordAction, piIdx]</code> suffices.</p>
+<h3>One <code>exact</code> needed its argument spelled out</h3>
+<p><code>exact Equiv.sum_comp piEquiv _</code> fails with "typeclass instance problem is
+stuck" — with <code>f</code> a metavariable the <code>AddCommMonoid</code> on the codomain cannot be
+found. Passing <code>f</code> explicitly fixes it. Worth remembering: that error message
+does not mean the lemma is wrong for the goal.</p>
+<h3>Correction to step 4 of the plan above</h3>
+<p><strong>Retiring the ASCII chain does not follow from the consumers moving across.</strong>
+The importers are now exactly: the chain itself, <code>H4AsciiPresentation</code>, and
+<code>H4BasisBridge</code>. Nothing else in the tree imports <code>MarkovTraceH4</code> or
+<code>MarkovTraceH4Gram*</code>. But the bridge is not a consumer that can be repointed —
+<code>trM4_cyclic</code>'s <em>proof</em> runs through <code>H4.trM_cyclic</code>, so the 576-entry Gram
+closure is a dependency of the theorem, not merely of its users. Deleting the
+chain would delete the proof.</p>
+<p>What this does achieve is narrowing the target: the ASCII chain now has exactly
+<strong>one</strong> remaining job in the whole tree, and it is <code>trM_cyclic</code>. Retiring it
+requires an independent proof of cyclicity on the subscript basis, and the route
+is already identified — <code>QOU.Machinery.BilinearTrace.gram_symm_of_rep_decomp</code>:
+if <code>trM4</code> decomposes as a finite weighted sum of representation traces, each
+multiplicative on <code>mulNF₄</code>, Gram symmetry follows with no per-pair computation,
+and <code>HeckeH4Wedderburn.wedderburn₄</code> supplies exactly those five representations.
+What remains is identifying the Markov weights. Not attempted.</p>
+<h3>Step 3 done too: the Markov trace at <code>n = 4</code></h3>
+<p><code>QOU/Hecke/MarkovTraceOnH4A.lean</code> — <code>markovTraceH4A : MarkovTrace 4 q (H4A K (q − q⁻¹))</code>
+and <code>contextH4 : QOU.Shared.MarkovTraceContext</code>. <code>cyclic</code> is <code>trM4_cyclic</code>; that
+was the whole obstruction, and it is not free at <code>n = 4</code> because <code>H₄(q)</code> is
+noncommutative.</p>
+<p>The trace values cost nothing to evaluate, because every one of them is a basis
+vector and <code>trM4 z h (e₄ j) = TRM4 z h j</code> collapses the 24-term sum to a single
+weight (<code>trM4_e₄</code>, by <code>Pi.single_apply</code> + <code>Finset.sum_ite_eq'</code>). The generators
+are <code>b 1</code>, <code>b 2</code>, <code>b 6</code>; the three ordered products are</p>
+<table>
+<thead>
+<tr>
+<th>product</th>
+<th>basis vector</th>
+<th>via</th>
+<th>weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>σ₀σ₁</code></td>
+<td><code>b 4</code></td>
+<td><code>b_tree_4</code></td>
+<td><code>z²</code></td>
+</tr>
+<tr>
+<td><code>σ₁σ₂</code></td>
+<td><code>b 7</code></td>
+<td><code>b_tree_7</code></td>
+<td><code>z²</code></td>
+</tr>
+<tr>
+<td><code>σ₀σ₂</code></td>
+<td><code>b 8</code></td>
+<td><code>farcomm02</code>, then <code>b_tree_8</code></td>
+<td><code>z²</code></td>
+</tr>
+</tbody>
+</table>
+<p>The third is the one <code>n = 3</code> cannot ask — the far-commuting pair — and reaching
+its basis vector needs the <em>relation</em>, not just the word tree, since the tree
+only gives <code>σ₂σ₀ = b 8</code>.</p>
+<p>Supporting: <code>trM4_add</code> / <code>trM4_smul</code> added next to <code>trM4</code> in
+<code>HeckeH4StabilizationRung</code> (the <code>trM4</code> counterparts of <code>MarkovTraceH4</code>'s
+<code>trM_add</code> / <code>trM_smul</code>, which existed only on the ASCII side).</p>
+<p><strong>Cost warning, measured.</strong> Touching <code>HeckeH4StabilizationRung</code> invalidates
+<code>HeckeH4BlockMap211</code> and <code>HeckeH4BlockMap31</code>, which are the real build pole:
+each ran <strong>>25 minutes of wall time at ~6 GB RSS</strong> (both at once, ~12 GB), with
+<code>set_option maxHeartbeats</code> up to 16 000 000 and ten such settings per file — the
+<code>.olean</code> is 69 MB, against 36 MB for a Gram chunk. Any future edit to the rung
+pays that again. If <code>trM4_add</code>/<code>trM4_smul</code> had gone in the leaf that uses them
+instead, the rung would not have been touched at all; they are placed next to
+<code>trM4</code> deliberately, but the price is worth knowing before the next edit there.</p>
+<h3>One-line trap: <code>rw</code> against a <code>def</code></h3>
+<p><code>s0 K q</code> is a <code>def</code> for <code>b K q 1</code>, so <code>rw [b_tree_4 K q]</code> fails on a goal
+mentioning <code>s0</code> — "did not find an occurrence" — even though the two are
+definitionally equal. <code>show traceMap K q z (b K q 1 * s1 K q) = z * z</code> first;
+<code>show</code> goes through <code>isDefEq</code>, <code>rw</code> does not. Cost me three identical errors.</p>
+<hr>
+<h2>2026-08-10 — step 4: the Markov weights are identified, in closed form</h2>
+<p>The blocker recorded above was <em>"what remains is identifying the Markov weights.
+Not attempted."</em> They are now identified, exactly, and verified.</p>
+<p>Producer: <a href="../computations/h4_markov_weights_closed_form.py"><code>computations/h4_markov_weights_closed_form.py</code></a>
+→ <a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4-markov-weights-closed-form.witness.json"><code>computations/h4-markov-weights-closed-form.witness.json</code></a>.</p>
+<p>With <code>A = q²+1</code>, <code>B = q⁴+q²+1</code>, <code>C = q⁴+1</code>:</p>
+<table>
+<thead>
+<tr>
+<th>λ</th>
+<th>d</th>
+<th>w_λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(4)</code></td>
+<td>1</td>
+<td><code>(qz+1)(qAz+1)(qBz+1) / (A²BC)</code></td>
+</tr>
+<tr>
+<td><code>(3,1)</code></td>
+<td>3</td>
+<td><code>−q (z−q)(qz+1)(qAz+1) / (A²C)</code></td>
+</tr>
+<tr>
+<td><code>(2,2)</code></td>
+<td>2</td>
+<td><code>−q³(z−q)(qz+1) / (A²B)</code></td>
+</tr>
+<tr>
+<td><code>(2,1,1)</code></td>
+<td>3</td>
+<td><code>q²(z−q)(qz+1)(Az−q³) / (A²C)</code></td>
+</tr>
+<tr>
+<td><code>(1,1,1,1)</code></td>
+<td>1</td>
+<td><code>−q³(z−q)(Az−q³)(Bz−q⁵) / (A²BC)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>A, B, C are exactly the <code>wedderburn₄</code> genericity hypotheses <code>h2</code>, <code>h3</code>, <code>h4</code>.</strong>
+The weights are singular precisely off that locus — which is the consistency
+check that they belong to that decomposition, not merely that they fit.</p>
+<p>Every weight carries <code>(z−q)</code> except <code>(4)</code> and <code>(qz+1)</code> except <code>(1,1,1,1)</code>; <code>q</code>
+and <code>−q⁻¹</code> are the two Hecke eigenvalues.</p>
+<h3>What was verified, and how</h3>
+<p>Nothing here is fitted. The centre is computed as the nullspace of the
+commutator system, a generic central element is diagonalised to give the five
+central primitive idempotents, and the characters are read off as
+<code>χ_λ(x) = tr(R_x·P_λ)/d_λ</code>, the weights as <code>w_λ = tr_M(z_λ)/d_λ</code>. The closed
+forms above were then <em>recognised</em> from those and re-checked. At each of
+<code>q = 2, 3, 5/2, 7/3, 4</code>, exactly:</p>
+<ul>
+<li>block dims <code>1,1,2,3,3</code>, <code>Σd² = 24</code>;</li>
+<li>all 5 closed forms match the spectral weights;</li>
+<li><code>χ_λ(1) = d_λ</code>;</li>
+<li><strong><code>tr_M(b_i) = Σ_λ w_λ χ_λ(b_i)</code> on all 24 basis elements</strong> — this is
+precisely the <code>hdecomp</code> hypothesis of <code>gram_symm_of_rep_decomp</code>.</li>
+</ul>
+<p>Arithmetic is exact (sympy <code>Rational</code> + symbolic <code>z</code>); no float64 in the
+derivation.</p>
+<h3>Independent confirmation, and a label correction</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha-k-jones-markov-h4.witness.json"><code>computations/alpha-k-jones-markov-h4.witness.json</code></a> already carried these five
+weights as <strong>floats</strong> at the substrate anchor, from a different method (a
+numerical constraint system, <code>status: exploratory</code>). The closed forms reproduce
+all five to ≤ 2.1e-14 relative, and <code>Σ_λ w_λ d_λ = 1 = tr_M(1)</code> exactly.</p>
+<p>That cross-check also <strong>fixed the partition labelling</strong>, which the spectral
+computation alone does not determine — my first reading had the two <code>d=1</code> blocks
+and the two <code>d=3</code> blocks swapped. The table above is the corrected one.</p>
+<h3>Also established, independently of the weights</h3>
+<p>The same script's sibling probe verified <strong>Gram symmetry on all 576 basis
+pairs</strong> of <code>trM4</code> symbolically in full generality (<code>h</code>, <code>z</code> free) — i.e.
+<code>trM4_cyclic</code> on the subscript basis is true and reachable by
+<code>cyclic_of_gram_symm</code> alone. That is a 576-entry closure, which is the thing the
+rep-decomposition route exists to avoid, but it is worth recording that the
+target theorem is confirmed independently of the ASCII chain.</p>
+<p>The transcription of the three generator actions was checked by re-deriving the
+whole Hecke presentation from them (both quadratics, both braid relations, far
+commutation).</p>
+<h3>What remains for step 4</h3>
+<p>The Lean wiring. <code>gram_symm_of_rep_decomp</code> needs the five <code>ρ_λ</code> as maps
+<code>(Fin 24 → R) → Matrix (dim λ) (dim λ) R</code> with <code>ρ_λ (mulNF₄ h u v) = ρ_λ u * ρ_λ v</code>,
+plus <code>hdecomp</code>. <code>HeckeH4Wedderburn</code> supplies the <code>ρ_λ</code> (<code>chiNF₄ q</code>,
+<code>chiNF₄ (-q⁻¹)</code>, <code>blockOf22</code>, <code>blockOf31</code>, <code>blockOf211</code>) and <code>wedderburnHom₄</code>
+is already an <code>AlgHom</code>, so multiplicativity should come from that rather than
+from a fresh computation. <code>hdecomp</code> is the 24 equations verified above.</p>
+<p><strong>Cost warning, measured this session:</strong> the H4 machinery is <em>absent from the
+<code>lake-cache/qou-v4-24-0-new</code> olean set</em> — <code>HeckeH4StabilizationRung</code>,
+<code>HeckeH4AlgebraLaws</code>, <code>HeckeH4Wedderburn</code>, <code>H4BasisBridge</code> and the three
+<code>HeckeH4BlockMap*</code> are all missing. So the Lean side of step 4 starts with a
+from-source build of that cone, and the bean's own measurement says
+<code>HeckeH4BlockMap211</code> and <code>HeckeH4BlockMap31</code> are >25 min each at ~6 GB. Budget
+for that before starting, and seed the cache branch afterwards.</p>
+<h2>CLAIM 2026-08-10</h2>
+<p><code>in-progress</code>, branch <code>claude/x64l-retire-ascii-h4-chain</code>.</p>
+<p>Steps 1–3 are done and merged. <strong>Step 4 only</strong>: an independent proof of <code>trM4</code>
+cyclicity on the subscript basis, so the ASCII Gram chain stops being a
+dependency of the theorem and can be deleted. Route as recorded above —
+<code>gram_symm_of_rep_decomp</code> over <code>wedderburn₄</code>'s five representations; the open
+part is identifying the Markov weights.</p>
+<h3>Scoping, before any code: <code>hmul</code> is already proved — only <code>hdecomp</code> is open</h3>
+<p><code>gram_symm_of_rep_decomp</code> needs two hypotheses. Checking what the tree already
+has, rather than assuming:</p>
+<ul>
+<li>
+<p><strong><code>hmul</code> — done.</strong> <code>ρ_λ (mulNF₄ u v) = ρ_λ u * ρ_λ v</code> exists for all three
+matrix blocks, as the <code>map_mul'</code> field of the block algebra homs:</p>
+<pre><code>QOU/Machinery/HeckeH4BlockMap211.lean:518  blockOf211_mulNF₄
+QOU/Machinery/HeckeH4BlockMap22.lean:343   blockOf22_mulNF₄
+QOU/Machinery/HeckeH4BlockMap31.lean:518   blockOf31_mulNF₄
+</code></pre>
+<p>and <code>wedderburn₄</code> packages all five as
+<code>H4A ≃ₐ[K] K × K × M₂ × M₃ × M₃</code>, so the two one-dimensional blocks come with
+the same field. <strong>Nothing has to be built for <code>hmul</code>.</strong></p>
+</li>
+<li>
+<p><strong><code>hdecomp</code> — the whole remaining task.</strong>
+<code>trM4 z h x = ∑_λ w_λ · (ρ_λ x).trace</code>.</p>
+</li>
+</ul>
+<p><strong>Why that is smaller than it looks.</strong> <code>trM4</code> is linear (<code>trM4_add</code>,
+<code>trM4_smul</code>, both already present), so <code>hdecomp</code> need only hold on the 24 basis
+vectors, and <code>trM4 z h (e₄ j) = TRM4 z h j</code> collapses each left side to a single
+table entry (<code>trM4_e₄</code>, already proved). So the identity is 24 scalar equations</p>
+<pre><code>TRM4 z h j  =  ∑_λ w_λ · (ρ_λ (e₄ j)).trace       (j : Fin 24)
+</code></pre>
+<p>in <strong>five</strong> unknowns. Five of them determine the weights; the other nineteen are
+then checks, not solves. That is the shape of the "identify the Markov weights"
+step, and it is finite and mechanical rather than open-ended.</p>
+<p><strong>And it does not touch the build pole.</strong> All of this is downstream of
+<code>HeckeH4StabilizationRung</code>, so it goes in a new leaf module and does <strong>not</strong>
+invalidate <code>HeckeH4BlockMap211</code>/<code>31</code> (>25 min each at ~6 GB RSS). The cost
+warning recorded above applies to edits <em>in</em> the rung; this is not one.</p>
+<p><strong>Not yet checked:</strong> whether the corpus already carries these five weights under
+the <code>y_λ</code> name. They are not in <code>QOU/Mathlib/HeckeAlgebra.lean</code> under <code>y_</code>, so
+either they live elsewhere or they have to be computed from the block traces.
+Deriving them from the 24 equations needs no external formula either way.</p>
+<h2>2026-08-10 — a better route than the one this bean recommends, and a cost measurement</h2>
+<h3>The recommended route (representation decomposition) is not the cheapest</h3>
+<p><code>gram_symm_of_rep_decomp</code> works, and <code>hmul</code> is free (above). But <code>hdecomp</code> needs
+the five Markov weights, and getting them means reading <code>tr(ρ_λ(e₄ j))</code> off
+<code>blockOf31</code> / <code>blockOf22</code> / <code>blockOf211</code> — whose diagonal entries are single
+linear forms in <code>v 0 … v 23</code> running to <strong>thousands of characters each</strong>, with
+<code>(q⁴+q²+1)⁻¹</code> and <code>(q²+1)⁻¹</code> denominators throughout. Any Lean proof of
+<code>hdecomp</code> unfolds those 24 times. That plausibly costs more than the Gram chain
+being deleted.</p>
+<h3>The cheaper route: cyclicity only has to be checked on the generators</h3>
+<p><code>{y | ∀ x, tr(xy) = tr(yx)}</code> is a <strong>subalgebra</strong>, not merely a subspace:</p>
+<pre><code>tr(x·y₁y₂) = tr((x y₁)·y₂) = tr(y₂·(x y₁)) = tr((y₂ x)·y₁)
+           = tr(y₁·(y₂ x)) = tr(y₁y₂·x)
+</code></pre>
+<p>It contains <code>1</code>, is closed under <code>+</code> and <code>•</code>, and <code>mulNF₄_assoc</code> is already
+proved. So cyclicity follows from the <strong>three generators</strong>, and by linearity in
+<code>x</code> from basis vectors only:</p>
+<pre><code>∀ g ∈ {1, 2, 6}, ∀ i : Fin 24,
+  trM4 z h (wordAction h g (e₄ i)) = trM4 z h (wordAction h i (e₄ g))
+</code></pre>
+<p>using <code>mulNF₄_e_right : mulNF₄ h u (e₄ j) = wordAction h j u</code> on both sides.</p>
+<p><strong>72 identities, not 576</strong>, and none of them mentions Wedderburn, a block map,
+or a Markov weight. Everything needed is already in the tree:</p>
+<ul>
+<li><code>mulσ₀/₁/₂</code> and <code>wordAction</code> — <code>HeckeH4StabilizationRung</code>, <code>HeckeH4AlgebraLaws</code></li>
+<li><code>mulNF₄_e_right</code>, <code>mulNF₄_sum_left</code>, <code>basis_decomp₄</code>, <code>mulNF₄_assoc</code></li>
+<li><code>b_tree_1 … b_tree_23</code> — <code>QOU/Hecke/InstanceOnH4A.lean</code>, the complete word
+tree: every basis vector is <code>b j' * s_g</code> for an earlier <code>j'</code>, so the induction
+that lifts the generator cases to all 24 basis vectors is already written down.</li>
+</ul>
+<h3>Measured: the naive tactic script does not work</h3>
+<p>Two probes, both run to completion, neither of which should be repeated:</p>
+<ol>
+<li><code>fin_cases i &#x3C;;> simp [wordAction, mulσ₀, mulσ₁, mulσ₂, e₄, trM4, TRM4, Fin.sum_univ_succ, Pi.single_apply] &#x3C;;> ring</code> over all 24 <code>i</code> at once —
+<strong>4m16s, then <code>maximum recursion depth</code> on six goals and a heartbeat timeout
+at 1 000 000 on another.</strong> One <code>simp</code> set cannot simultaneously unfold
+six-deep <code>mulσ</code> composites and expand a 24-term sum.</li>
+<li>Staged (<code>simp only</code> for the actions, then <code>simp only</code> for the sum), two
+individual goals, <code>maxRecDepth 4000</code>, <code>maxHeartbeats 2000000</code> — <strong>4m09s and
+still open.</strong> The residue shows exactly what is missing: <code>Pi.single_apply</code>
+leaves <code>if (3 : ℕ) = 0 then 1 else 0</code> unresolved, and <code>![…] 2</code> applications
+are not reduced. So it needs <code>Matrix.cons_val_succ</code> and a decision procedure
+on the <code>Fin</code> literals, not more heartbeats.</li>
+</ol>
+<p><strong>~2 minutes per goal × 72 is not viable.</strong> The fix is to stop expanding
+<code>trM4</code>'s sum at all:</p>
+<ul>
+<li><code>mulσ_g h (e₄ i)</code> has <strong>at most two</strong> non-zero entries — visible directly in
+the tables, whose entries are <code>v k</code> or <code>v k + h * v k'</code>. So each action of a
+generator on a basis vector is a two-term combination of basis vectors, and
+<code>trM4</code> of it collapses through <code>trM4_e₄</code> to at most two table entries. Proving
+those 72 small identities (<code>funext k; fin_cases k &#x3C;;> simp</code>) never builds a
+24-term sum.</li>
+<li>The composite side (<code>wordAction h i (e₄ g)</code> for long words) should be reached
+by <em>iterating</em> that lemma along the word, not by unfolding the composite.</li>
+</ul>
+<p><strong>Next</strong>: build the 72 <code>mulσ_g (e₄ i) = &#x3C;two-term combination></code> lemmas first and
+measure one, before writing any of the cyclicity statement. If a single one is
+not sub-second, this route is no better than the last and the bean should say so.</p>
+<h3><code>QOU/Machinery/H4GeneratorAction.lean</code> — the 72 atomic facts, landed</h3>
+<p>Built in 151 s inside a full <code>lake build</code> (5411 jobs green), warning-free,
+axiom-clean, no <code>sorry</code>. 73 theorems:</p>
+<pre><code>mulσ₀_e₄_0 … mulσ₂_e₄_23   e₄ j · σᵢ = e₄ k, or e₄ k + h • e₄ j
+trM4_e₄'                    the CommRing form of trM4_e₄
+</code></pre>
+<p><strong>Linearity was already there</strong> — <code>mulσᵢ_add</code> / <code>mulσᵢ_smul</code> are in
+<code>HeckeH4AlgebraLaws:123,138</code>. My first draft re-derived them and Lean rejected
+the duplicate; checked before assuming, which is what caught it.</p>
+<p><strong>One declaration per fact is not verbosity.</strong> Stating the 72 as three
+<code>fin_cases i</code> lemmas <em>also</em> times out, and for a different reason than the
+earlier failures: heartbeats are budgeted <strong>per declaration</strong>, so 24 cases at
+~2.5 s each blow one 200 000-heartbeat budget even though each case is trivial.
+Split, each fact sits inside its own budget and the file compiles in 2m22s
+standalone.</p>
+<p><strong>Provenance.</strong> The tables were generated by inverting <code>mulσᵢ</code>'s own definition
+and shape-checked — every <code>i</code> occurs in exactly one entry with coefficient <code>1</code>
+and at most one with coefficient <code>h</code>. That check <em>is</em> the "at most two" claim,
+so it is verified rather than assumed; and Lean re-checks each statement against
+<code>mulσᵢ</code>, so a transcription error could not have survived either.</p>
+<h3>What this leaves</h3>
+<pre><code>[x] linearity of the generator actions        (already in the tree)
+[x] σᵢ on a basis vector                      (this file)
+[ ] wordAction h i (e₄ g), by iterating the above along the word tree
+    -- wordAction's definition IS the nested composite, so
+       `wordAction h 3 u = mulσ₀ h (wordAction h 2 u)` and friends are `rfl`
+[ ] the 72 generator-cyclicity identities
+[ ] Cyc is a subalgebra; b_tree_1..23 lifts it to all 24 basis vectors
+[ ] trM4_cyclic without H4.trM_cyclic
+[ ] delete MarkovTraceH4 + MarkovTraceH4Gram0..7 + H4AsciiPresentation
+</code></pre>
+<h3><code>H4WordAction</code> + <code>H4Cyclicity</code> — cyclicity landed, without the Gram chain</h3>
+<p><code>trM4_cyclic</code> is proved. <code>#print axioms QOU.Machinery.H4.trM4_cyclic</code> →
+<code>[propext, Classical.choice, Quot.sound]</code>; no <code>sorryAx</code>, no custom axiom, no
+<code>sorry</code>. Both files: <code>lean</code>-direct exit 0 on the real import cone, no errors,
+<strong>no warnings</strong>, 4 s and 6 s.</p>
+<p><strong>Correction to this bean's own claim.</strong> The line above — <em>"wordAction's
+definition IS the nested composite, so <code>wordAction h 3 u = mulσ₀ h (wordAction h 2 u)</code> and friends are <code>rfl</code>"</em> — is true as mathematics and
+false as a proof tactic. <code>wordAction h j</code> is a <code>Matrix.cons</code> lookup, so
+forcing the peel by <code>show mulσᵢ h (wordAction h inner (e₄ g)) = _</code> makes the
+elaborator do that lookup against an already-applied argument: <strong>50 of the 72
+failed</strong> — <code>maximum recursion depth</code>, <code>whnf</code> timeout, <code>isDefEq</code> timeout — and
+not only at deep indices. Written generically in <code>u</code> the identical peel is
+<code>simp [wordAction]</code> and costs well under a second.</p>
+<p>So the fix is to pay the index lookup <strong>once per word</strong> (24
+<code>wordAction_step_j</code>) instead of once per fact (72). That also collapsed the
+cost the previous session projected: 72 facts in <strong>4 s total</strong>, against the
+~16 s each (~19 min) measured with the <code>show</code> form. The <code>module</code> closer was
+never needed — <code>simp only</code> with linearity plus the atomic facts closes all 27
+two-term cases.</p>
+<p><strong>The subalgebra step is where the win is, and it is cheap.</strong> Trace-centrality
+closed under <code>+</code>, <code>•</code>, <code>·</code> — the last from <code>mulNF₄_assoc</code> alone —
+<code>traceCentral_of_basis</code>, and the basis expansion together typecheck in <strong>4 s</strong>.
+That is what replaces <code>gram_symm</code>'s 576 entries (~15 GB, >1 h as one module,
+the reason the ASCII chain is 8 modules).</p>
+<p><strong>Checked before writing Lean.</strong> All 72 identities were verified symbolically
+in sympy against the same parsed tables, so the Lean confirmed a known-true
+statement. The emitter also verifies the fact the induction needs: every tree
+edge is a clean single-term product <code>σᵢ · b_inner = b_j</code>, no quadratic fold.</p>
+<pre><code>[x] wordAction h i (e₄ g)                     H4WordAction, 72 facts, 4 s
+[x] the 72 generator-cyclicity identities     H4Cyclicity
+[x] Cyc is a subalgebra; lifts to all 24      traceCentral_{mul,of_basis,all}
+[x] trM4_cyclic without H4.trM_cyclic         axiom-clean
+[ ] delete MarkovTraceH4 + MarkovTraceH4Gram0..7 + H4AsciiPresentation
+    -- `trM_cyclic` (ASCII) still has consumers; the deletion needs the
+       relabelling permutation above to carry them onto `trM4_cyclic`,
+       and that is a separate step from proving cyclicity.
+</code></pre>
+<hr>
+<h2>2026-08-10 — the two step-4 routes converge, and re-verification on a moved main</h2>
+<p><a href="https://github.com/litlfred/qou/pull/4915">PR #4915</a> sat with <code>mergeable_state: dirty</code> against a <code>main</code> that had advanced
+<strong>346 commits</strong>. Rebased; the <em>only</em> conflict was this bean file, where two
+sections had been appended at the same place — <a href="https://github.com/litlfred/qou/issues/4911">#4911</a>'s weights section and this
+branch's claim. Both kept, in date order.</p>
+<h3>The routes did not collide, and both stand</h3>
+<p><a href="https://github.com/litlfred/qou/pull/4911">#4911</a> (merged) identified the five
+Markov weights in exact closed form for <code>gram_symm_of_rep_decomp</code>, and recorded
+that the remaining work was <em>"the Lean wiring."</em> This branch closed the same
+target — <code>trM4_cyclic</code>, sorry-free, axiom-clean — by a different route that
+needs <strong>none</strong> of it: the trace-central elements form a subalgebra, so cyclicity
+is a 72-fact check on generators. The overlap was productive rather than wasted:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/issues/4911">#4911</a> verified <strong>Gram symmetry on all 576 basis pairs</strong> symbolically with <code>h</code>
+and <code>z</code> free — an independent confirmation that the theorem this branch proves
+in Lean is true, arrived at by an unrelated method.</li>
+<li>The weights remain the input to <code>gram_symm_of_rep_decomp</code>, which is still the
+route for anything else wanting the rep-decomposition; they are simply not
+needed <em>for cyclicity</em>.</li>
+</ul>
+<p>So the remaining open item is unchanged and unaffected by either: retiring the
+ASCII chain still needs the relabelling permutation to carry <code>trM_cyclic</code>'s
+consumers onto <code>trM4_cyclic</code>.</p>
+<h3>Re-verified against the rebased main — and the recorded timings were off</h3>
+<p>The cone is 3 QOU modules (<code>MarkovTraceOnHecke</code> → <code>HeckeH4StabilizationRung</code> →
+<code>HeckeH4AlgebraLaws</code>); <strong>nothing under <code>Machinery/</code> changed on main</strong>, and the
+whole chain rebuilt clean. <code>lean</code>-direct, full Mathlib restored from
+<code>lake-cache/qou-v4-24-0</code> (6990 oleans — the <em>complete</em> set, not the partial one
+the skill's cache-gap note describes):</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>this session</th>
+<th><a href="https://github.com/litlfred/qou/pull/4915">PR #4915</a> recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HeckeH4StabilizationRung</code></td>
+<td>47 s</td>
+<td>— (not measured)</td>
+</tr>
+<tr>
+<td><code>HeckeH4AlgebraLaws</code></td>
+<td><strong>341 s</strong></td>
+<td>456 s</td>
+</tr>
+<tr>
+<td><code>H4GeneratorAction</code></td>
+<td><strong>188 s</strong></td>
+<td>146 s</td>
+</tr>
+<tr>
+<td><code>H4WordAction</code></td>
+<td>7 s</td>
+<td>4 s</td>
+</tr>
+<tr>
+<td><code>H4Cyclicity</code></td>
+<td>9 s</td>
+<td>6 s</td>
+</tr>
+</tbody>
+</table>
+<p>All exit 0. <code>#print axioms</code> on <code>trM4_cyclic</code>, <code>traceCentral_mul</code>,
+<code>traceCentral_all</code> → <code>[propext, Classical.choice, Quot.sound]</code>; no <code>sorryAx</code>.
+The bean's own <strong>">25 min each at ~6 GB"</strong> cost warning is about
+<code>HeckeH4BlockMap211</code>/<code>31</code>, which this cone does not touch — worth stating
+plainly, because that warning reads as if any H4 Lean work pays it, and this
+route's whole cone is under 10 minutes.</p>
+<h3>The emitter was never committed — the claim is now checkable again</h3>
+<p><code>H4Cyclicity</code>'s docstring and the PR both cite an emitter that reads the tables
+out of the Lean sources and checks the 72 identities in sympy. <strong>That emitter is
+not in the tree and is gone with its container</strong>, so as landed the provenance
+claim pointed at an artifact no reader could run.</p>
+<p>Replaced by <a href="../computations/h4_cyclicity_generator_route_check.py"><code>computations/h4_cyclicity_generator_route_check.py</code></a>,
+which — unlike <code>h4_markov_weights_closed_form.py</code>, which says it <em>transcribes</em>
+the same three generator actions — <strong>parses</strong> them, so it doubles as a drift
+check on that producer. Exact over <code>ℚ[z,h]</code>, all zero failures: presentation
+re-derived from the parsed actions; 72 cyclicity identities; 23 single-term
+word-tree edges; and the 72 committed <code>mulσᵢ_e₄_j</code> statements re-checked against
+the tables.</p>
+<p>Its scope is worth being honest about: Lean already machine-checks every one of
+those statements, so the script cannot make the theorem more true. It checks the
+layer Lean cannot see — that the committed statements are <em>about</em> the tables
+these modules claim to be about. A sorry-free file enumerating the wrong 72
+facts is the only failure mode it closes.</p>
+<hr>
+<h2>2026-08-11 — the ASCII chain is deleted; the blocker was a direction, not a missing permutation</h2>
+<p><a href="https://github.com/litlfred/qou/pull/4915">PR #4915</a> merged (<a href="https://github.com/litlfred/qou/commit/8e94953"><code>8e94953</code></a>), and this bean's remaining step is done in
+<a href="https://github.com/litlfred/qou/pull/4974">#4974</a>.</p>
+<h3>Correction: the permutation was never missing</h3>
+<p>Both this bean and <a href="https://github.com/litlfred/qou/issues/4915">#4915</a> recorded the remaining work as <em>"needs the ASCII↔subscript
+relabelling permutation to carry the consumers onto <code>trM4_cyclic</code>."</em> <strong>That
+permutation already existed</strong> — <code>H4BasisBridge</code> has carried <code>piIdx</code>, <code>invIdx</code>,
+<code>piEquiv</code>, <code>phi</code>/<code>psi</code>, the 24 <code>phi_word_*</code>, <code>phi_mulNF</code> and <code>trM4_phi</code>, all
+sorry-free, since before this bean's step 4. Anyone re-reading the bean would
+have gone off to rebuild machinery that was sitting in the tree.</p>
+<p>The actual blocker was the bridge's <strong>direction</strong>. It ran ASCII → subscript:
+<code>trM4_cyclic</code> was <em>derived</em> by transporting the ASCII <code>trM_cyclic</code>, which rested
+on <code>gram_symm</code>. So the bridge consumed the Gram chain rather than replacing it —
+which is exactly why the chain stayed load-bearing through every previous
+attempt to retire it.</p>
+<p>With <code>H4.trM4_cyclic</code> proved independently (<a href="https://github.com/litlfred/qou/issues/4915">#4915</a>), the arrow reverses and the
+chain is dead weight:</p>
+<pre><code>before   gram_symm (576 entries) → H4.trM_cyclic → transport → trM4_cyclic
+after    3 generators + subalgebra → H4.trM4_cyclic → transport → H4.trM_cyclic
+</code></pre>
+<h3>Deleted, and what the deletion actually cost</h3>
+<p><code>MarkovTraceH4Gram0..7</code> + <code>MarkovTraceH4Gram</code> — <strong>6604 generated lines</strong>, ~700 KB,
+~4.3 GB peak, the reason a full build was ~55 min rather than ~5. Single external
+consumer (<code>H4BasisBridge</code>); <code>gram_symm</code> had no other use in the tree.</p>
+<p>The replacement is 4 lines. <code>H4.trM_cyclic</code> keeps its fully-qualified name, so no
+downstream reference had to move.</p>
+<p><strong>Measured:</strong> the whole bridge cone now rebuilds in <strong>48 s</strong> — <code>BilinearTraceCyclicity</code>
+2 s, <code>MarkovTraceH4</code> 12 s, <code>H4AsciiPresentation</code> 24 s, <code>H4BasisBridge</code> 10 s, all
+<code>lean</code>-direct exit 0. <code>#print axioms</code> clean on <code>H4.trM_cyclic</code>, <code>H4.trM4_cyclic</code>,
+<code>phi_mulNF</code>, <code>trM4_phi</code>.</p>
+<h3>Kept, despite their names — do not "finish the job" by deleting these</h3>
+<ul>
+<li><strong><code>MarkovTraceH4</code></strong> — owns <code>trM</code>, <code>TRM</code>, <code>mulσ0/1/2</code>, <code>mulNF</code>, linearity, <code>e</code>.
+The bridge needs all of it. Only the Gram <em>closure</em> went.</li>
+<li><strong><code>trM_cyclic_of_gram_symm</code></strong> — the sorry-free reduction "Gram symmetry ⇒
+cyclicity", still true, still the <code>Fin 24</code> instance of
+<code>BilinearTraceCyclicity.cyclic_of_gram_symm</code>. Its <em>input</em> went away, not it.</li>
+<li><strong><code>BilinearTraceCyclicity</code></strong> — generic, also serves H₃/H₅.</li>
+</ul>
+<h3>One real call-site change</h3>
+<p><code>H4Bridge.trM4_cyclic</code> is dropped rather than left as a second proof of what <code>H4</code>
+now proves. Its only consumer was <code>MarkovTraceOnH4A</code>'s <code>cyclic</code> field. <strong>The
+argument orders differ</strong> — <code>(h, z, …)</code> for the bridge's, <code>(z, h, …)</code> for <code>H4</code>'s —
+and that file <code>open</code>s both namespaces, so had both survived the bare name would
+have gone ambiguous.</p>
+<h3>Cost note for whoever verifies the consumer</h3>
+<p><code>MarkovTraceOnH4A</code>'s cone pulls <code>HeckeH4BlockMap31</code>/<code>211</code> — the >25 min each at
+~6 GB modules this bean warns about. The bridge cone does <strong>not</strong>, which is why
+the load-bearing verification above is 48 s. Budget for the consumer build
+separately, and do not run it concurrently with another <code>lean</code> build against the
+same olean tree: doing so killed the first attempt silently, 0-byte log, no OOM
+(15 GB free).</p>
+<h3>The rest of the ASCII side is now orphaned — and is kept deliberately</h3>
+<p>Worth recording precisely, because this bean's <em>title</em> says "retire the ASCII H₄
+basis" and a later agent will reasonably read that as unfinished work.</p>
+<p>After the arrow reversal, <code>MarkovTraceOnH4A</code> uses nothing from <code>H4BasisBridge</code> in
+code — only two docstring mentions and a now-vestigial
+<code>open QOU.Machinery.H4Bridge</code>. The remainder of the ASCII side is a closed
+cluster:</p>
+<pre><code>MarkovTraceH4 ← H4AsciiPresentation ← H4BasisBridge ← MarkovTraceOnH4A
+</code></pre>
+<p>so dropping that one import orphans all three, and they could be deleted. (The
+import is not free to drop: the bridge also supplies the <em>subscript</em> side
+transitively, so it must be replaced by <code>import QOU.Machinery.H4Cyclicity</code>.)</p>
+<p><strong>Decision: keep them.</strong> The economics changed when the Gram chain went. What
+made the ASCII side worth retiring was 6604 generated lines, ~700 KB and ~4.3 GB
+peak — the build pole — and that is already deleted. What remains is ~35 KB
+carrying real content:</p>
+<ul>
+<li><code>H4BasisBridge</code> proves the two 24-word normal-form bases <strong>are one basis</strong>,
+with an explicit isomorphism (<code>phi_mulNF</code>, <code>trM4_phi</code>, the 24 <code>phi_word_*</code>) —
+a theorem, not scaffolding;</li>
+<li>the ASCII <code>TRM</code> table is an independent cross-check on <code>TRM4</code>;</li>
+<li><code>H4.trM_cyclic</code> is a genuine statement about that basis, now cheap to hold.</li>
+</ul>
+<p>Deleting proved mathematics to satisfy a title, for no measurable build gain,
+costs more than it returns. So the state to record is: <strong>the ASCII side is
+retained by choice, not by necessity</strong> — which is materially different from
+where this bean started, when it was retained because it held the only <code>n = 4</code>
+cyclicity proof.</p>
+<p>If a future agent does want it gone, the move is exactly: swap
+<code>MarkovTraceOnH4A</code>'s bridge import for <code>H4Cyclicity</code>, drop the <code>open</code>, delete the
+three modules. Nothing else blocks it.</p>
+<h3>Measured, for the cost table</h3>
+<p><code>HeckeH4BlockMap31</code> rebuilt from source in <strong>1504 s</strong> (25.1 min) — this bean's
+">25 min each at ~6 GB" figure is confirmed, not folklore. Peak RSS tracked ~7 GB
+of 15 GB.</p>
+<hr>
+<h2>2026-08-11 — CLOSED. End-to-end verification green.</h2>
+<p>The <code>MarkovTraceOnH4A</code> consumer cone finished: <strong>11 modules, exit 0, <code>rc=0</code></strong>
+(~3 h 20 m wall, <code>lean</code>-direct, no <code>lake build</code>). The call site whose argument
+order moved compiles. Reported on
+<a href="https://github.com/litlfred/qou/pull/4974#issuecomment-5251718416">#4974</a>.</p>
+<pre><code>BlockMap31 1504s   BlockMap211 1987s   WedderburnCoord 796s
+WedderburnMulA 1696s   MulB 1799s   MulC 2427s   Inv 8s
+Wedderburn 4s   FullRankFromWedderburn 5s   InstanceOnH4A 186s
+MarkovTraceOnH4A 4s
+</code></pre>
+<p>Axiom-clean end to end, with the Gram closure gone:</p>
+<pre><code>QOU.Hecke.MarkovTraceOnH4A.markovTraceH4A  → [propext, Classical.choice, Quot.sound]
+QOU.Machinery.H4.trM4_cyclic               → same
+QOU.Machinery.H4.trM_cyclic                → same
+</code></pre>
+<h3>Corrections to this bean's own cost table</h3>
+<ul>
+<li><code>HeckeH4WedderburnMulC</code> at <strong>2427 s</strong> is the most expensive module in the
+cone — more than either <code>BlockMap</code>. This bean warned only about
+<code>BlockMap211</code>/<code>31</code>, so anyone budgeting from it would have under-estimated.</li>
+<li>The ">25 min each at ~6 GB" figure for the BlockMaps is otherwise
+<strong>confirmed</strong> (1504 s / 1987 s, peak RSS ~7 GB of 15 GB).</li>
+<li>The expensive modules are all upstream of <code>InstanceOnH4A</code> and were untouched
+by this work. The cone this bean actually changed — the bridge — rebuilds in
+<strong>48 s</strong>. Do not read the 3 h figure as the cost of touching cyclicity.</li>
+</ul>
+<h3>Process hazard worth carrying forward</h3>
+<p>Do <strong>not</strong> run two <code>lean</code> builds concurrently against the same olean tree. It
+killed the first consumer verification silently: 0-byte log, no error, no OOM
+(15 GB free). Cost ~20 min before the second attempt was launched serially.</p>
+<h3>Final state</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trM4_cyclic</code></td>
+<td>proved from the three generators, no Gram closure (<a href="https://github.com/litlfred/qou/issues/4915">#4915</a>)</td>
+</tr>
+<tr>
+<td><code>trM_cyclic</code> (ASCII)</td>
+<td>corollary of it across the bridge, same qualified name</td>
+</tr>
+<tr>
+<td><code>MarkovTraceH4Gram0..7</code> + <code>MarkovTraceH4Gram</code></td>
+<td><strong>deleted</strong> — 6604 lines, the build pole</td>
+</tr>
+<tr>
+<td><code>MarkovTraceH4</code> + <code>H4AsciiPresentation</code> + <code>H4BasisBridge</code></td>
+<td>kept <strong>by choice</strong> (see above), ~35 KB, orphan-able by one import swap</td>
+</tr>
+<tr>
+<td><code>gen_gram_closure.py</code></td>
+<td>fenced with a header so it is not re-run</td>
+</tr>
+</tbody>
+</table>
+<p>Bean closed. The one deliberate non-goal — deleting the remaining ASCII side —
+is recorded above with its rationale and the exact recipe, so it is a decision
+on the record rather than an unfinished step.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

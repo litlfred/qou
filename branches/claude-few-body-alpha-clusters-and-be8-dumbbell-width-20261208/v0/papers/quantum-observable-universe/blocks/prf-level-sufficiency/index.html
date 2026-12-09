@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:level-sufficiency</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-level-sufficiency",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:level-sufficiency",
+  "kind": "proof",
+  "title": "Proof of Level sufficiency: Markov trace computable in the coarsest confinement algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-level-sufficiency",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/def-confinement-category"
+  ],
+  "text": "level-sufficiency-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-level-sufficiency/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:level-sufficiency</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-level-sufficiency</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:level-sufficiency">en/quantum-observable-universe/#prf:level-sufficiency</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Level sufficiency: Markov trace computable in the coarsest confinement algebra.</strong> The idea is that the Markov trace does not see how many strands an element is drawn on. Adding idle strands to a braid does not change it as an element of the smaller algebra, and the Markov trace is pinned down by properties that the smaller algebra already satisfies, so the trace computed after unfolding agrees with the trace computed before. The equality therefore comes from the uniqueness of the Markov trace.</p>
+<p><strong>Step 1. The Markov trace is compatible with the Hecke inclusion.</strong> By the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Ocneanu theorem</a>, for <code class="language-math math-inline">q</code> not a root of unity (in particular for <code class="language-math math-inline">q</code> an indeterminate, working over <code class="language-math math-inline">\mathbb{C}(q)</code>) there is on each <code class="language-math math-inline">H_n(q)</code> exactly one linear functional <code class="language-math math-inline">\mathrm{tr}_M</code> with <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, <code class="language-math math-inline">\mathrm{tr}_M(ab) = \mathrm{tr}_M(ba)</code>, and <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_m) = z\,\mathrm{tr}_M(x)</code> for <code class="language-math math-inline">x</code> in the subalgebra generated by the generators below <code class="language-math math-inline">\sigma_m</code>. Let <code class="language-math math-inline">\iota: H_{n_0}(q) \hookrightarrow H_{n_1}(q)</code> be the Hecke inclusion, which sends each generator to the generator of the same name and leaves the extra strands idle. Consider the functional <code class="language-math math-inline">x \mapsto \mathrm{tr}_M(\iota x)</code> on <code class="language-math math-inline">H_{n_0}(q)</code>. It takes the value <code class="language-math math-inline">1</code> on <code class="language-math math-inline">1</code>, because <code class="language-math math-inline">\iota(1) = 1</code>. It is a trace, because <code class="language-math math-inline">\iota</code> is an algebra map and <code class="language-math math-inline">\mathrm{tr}_M</code> is a trace on <code class="language-math math-inline">H_{n_1}(q)</code>. It has the Markov property, because <code class="language-math math-inline">\iota</code> sends <code class="language-math math-inline">x\sigma_m</code> to <code class="language-math math-inline">\iota(x)\sigma_m</code> and the Markov property holds in <code class="language-math math-inline">H_{n_1}(q)</code>. By uniqueness on <code class="language-math math-inline">H_{n_0}(q)</code>,</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\iota x) = \mathrm{tr}_M(x) \qquad \text{for every } x \in H_{n_0}(q).</code></pre>
+<p><strong>Step 2. The two normal forms name the same element.</strong> The fine particle <code class="language-math math-inline">P^{\uparrow}</code> carries the class <code class="language-math math-inline">[\iota(K)]_M</code>. Its Gröbner–Shirshov normal form <code class="language-math math-inline">T_w^{\uparrow}</code> is a particular way of writing the element <code class="language-math math-inline">\iota(T_w^{\downarrow})</code> of <code class="language-math math-inline">H_{n_1}(q)</code>, since normal forms are unique representatives of elements and <code class="language-math math-inline">\iota</code> is an algebra map. The trace depends on the element, not on how it is written, so</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(T_w^{\uparrow}) = \mathrm{tr}_M\bigl(\iota\,T_w^{\downarrow}\bigr) = \mathrm{tr}_M(T_w^{\downarrow}),</code></pre>
+<p>the second equality being Step 1. An unfolding through several levels is a composite of inclusions, and composing the equality of Step 1 along the chain gives the same conclusion for every composite morphism of the <a href="../../../../../en/quantum-observable-universe/#def:confinement-category">confinement category</a>.</p>
+<p><strong>Step 3. Trace-class invariants.</strong> A trace-class invariant <code class="language-math math-inline">\mathcal{F}</code> is one whose value on a confined particle is a function of the Markov trace of its normal form. Equal traces therefore give equal values, <code class="language-math math-inline">\mathcal{F}(P) = \mathcal{F}(P^{\uparrow})</code>, and computing <code class="language-math math-inline">\mathcal{F}</code> at the coarsest admissible level loses nothing. <code class="language-math math-inline">\square</code></p>
+<p>The argument uses only the inclusion <code class="language-math math-inline">\iota</code> and the uniqueness of the Markov trace, so the equality holds for every unfolding morphism. The coverage condition <code class="language-math math-inline">k_{\max}(P, q, n) \le n</code> enters only to say which level is the coarsest admissible one; the trace equality itself does not depend on it.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/level-sufficiency-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/level-sufficiency-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:level-sufficiency</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Level sufficiency: Markov trace computable in the coarsest confinement algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-level-sufficiency</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/def-confinement-category</li></ul></dd>
+<dt>text</dt><dd>level-sufficiency-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

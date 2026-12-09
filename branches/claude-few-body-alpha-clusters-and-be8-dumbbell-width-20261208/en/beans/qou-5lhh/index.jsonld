@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5lhh",
+  "dcterms:title": "Dilog Part-B W-P1 boundary seed: t*log t->0 + conditional boundary limit (q-1)log(1-xq^n)->0 under Diophantine/scaling hypothesis; unblock Real.negMulLog/sqrt oleans in sandbox",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T17:39:48Z",
+  "dcterms:modified": "2026-07-25T17:48:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5lhh--dilog-part-b-w-p1-boundary-seed-tlog-t-0-condition.md"
+  },
+  "dcterms:description": ""
+}

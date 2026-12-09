@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xt9z",
+  "dcterms:title": "PROVE(lean): instance:SingleVolumeIrrationality — noncomputable instance : SingleVolumeIrrationality  [cited manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:01Z",
+  "dcterms:modified": "2026-10-04T15:22:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xt9z--provelean-instancesinglevolumeirrationality-noncom.md"
+  },
+  "dcterms:description": "**File:** `QOU/Archimedean/SingleVolumeIrrationality.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/Archimedean/SingleVolumeIrrationality.lean\n\n### `instance:SingleVolumeIrrationality`  —  line 57  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `noncomputable instance : SingleVolumeIrrationality `\n- **Cited:** `[manuscript]`\n  - [manuscript] quantum-observable-universe/archimedean-universe/single-volume-irrationality.ts\n- **Tractability:** Irrationality of a single hyperbolic volume; transcendence result outside Mathlib's current reach.\n- **Next step:** Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.\n\n## Verdict CONFIRMED 2026-08-31 (audit: docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md)\n\nIndividuated with the other thirteen. For THIS item the boilerplate verdict is right: the named\ntheory is genuinely absent from Mathlib and is genuinely required. Kept as-is.\n\nRecorded because the same verdict was WRONG on several siblings; \"confirmed\" here means checked,\nnot merely un-revisited.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `cj21f` (work-plan reorganisation 2026-10-04). Evidence: [M] 'PROVE(lean): instance:SingleVolumeIrrationality' (under qou-k1mq) and 'Conjecture carrier: SingleVolumeIrrationality' (under b9cj, §3b) target the same Lean class; keep the §3b carrier as the P2 \nContent is untouched; only this work item is closed."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "4cd8",
+  "dcterms:title": "qou package.json scripts dangle at ../folio-assistant/content/pipeline/*.ts — folio-assistant extracted (miga) but source removed on main; repoint validate/build:content/export-json/test/lint after handoff",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-20T11:50:09Z",
+  "dcterms:modified": "2026-06-20T12:58:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/4cd8--qou-packagejson-scripts-dangle-at-folio-assistantc.md"
+  },
+  "dcterms:description": ""
+}

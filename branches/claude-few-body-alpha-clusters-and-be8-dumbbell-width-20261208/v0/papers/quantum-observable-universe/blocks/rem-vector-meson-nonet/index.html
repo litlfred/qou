@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:vector-meson-nonet</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-vector-meson-nonet",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vector-meson-nonet",
+  "kind": "remark",
+  "title": "The vector nonet: singlet–octet mixing is the content-bearing target",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+  "cites": [
+    "references/gellmann1962",
+    "references/pdg2024"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.NonetMixingUnconstrained.mixing_unconstrained",
+  "text": "vector-meson-nonet.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-vector-meson-nonet/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:vector-meson-nonet</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-vector-meson-nonet</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:vector-meson-nonet">en/quantum-observable-universe/#rem:vector-meson-nonet</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.5.7</span> <strong>The vector nonet: singlet–octet mixing is the content-bearing target.</strong> The pseudoscalar octet of <a href="../../../../../en/quantum-observable-universe/#prop:meson-octet-decomposition">the meson-octet
+proposition</a> is one of two nonets with
+identical <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> content.  The other is the vector nonet <code class="language-math math-inline">1^-</code> ---
+<code class="language-math math-inline">\rho</code>, <code class="language-math math-inline">K^*</code>, <code class="language-math math-inline">\omega</code>, <code class="language-math math-inline">\phi</code> --- obtained from the same
+<code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}</code> with the
+quark spins aligned rather than anti-aligned.  <strong>The two nonets mix their
+octet and singlet almost oppositely, and no <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code>-symmetric
+statement distinguishes them.</strong>  That makes the mixing the first
+eightfold-way quantity whose derivation would carry information.</p>
+<h2>The contrast</h2>
+<p>Reported as quark content rather than as a mixing angle: angle conventions
+differ across the literature (<code class="language-math math-inline">\theta_V \approx 39^\circ</code> and
+<code class="language-math math-inline">\approx 51^\circ</code> are the same physics read two ways), whereas the
+<code class="language-math math-inline">s\bar{s}</code> probability of the heavy state is convention-independent, and
+<em>ideal</em> mixing is exactly <code class="language-math math-inline">1</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Nonet</th>
+<th>Heavy state</th>
+<th><code class="language-math math-inline">s\bar{s}</code> purity</th>
+<th>Departure from ideal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pseudoscalar <code class="language-math math-inline">0^-</code></td>
+<td><code class="language-math math-inline">\eta'</code></td>
+<td><code class="language-math math-inline">50.3\%</code></td>
+<td><code class="language-math math-inline">49.7</code> pp</td>
+</tr>
+<tr>
+<td>vector <code class="language-math math-inline">1^-</code></td>
+<td><code class="language-math math-inline">\phi</code></td>
+<td><code class="language-math math-inline">\mathbf{99.5\%}</code></td>
+<td><code class="language-math math-inline">\mathbf{0.5}</code> pp</td>
+</tr>
+</tbody>
+</table>
+<p>The vector nonet is <strong>ideally mixed</strong> --- the <code class="language-math math-inline">\phi</code> is <code class="language-math math-inline">s\bar{s}</code> to within
+half a percentage point --- while the pseudoscalar nonet sits about as far
+from ideal as it can.  PDG <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span> central values are comparators, and nothing here is fitted.</p>
+<p>This is also why Gell-Mann--Okubo appears to <em>fail</em> on the vector nonet.
+Applied to the physical states, the relation deviates by <code class="language-math math-inline">\approx 6\%</code> for the
+pseudoscalar <code class="language-math math-inline">\eta</code> but by <code class="language-math math-inline">\approx 32\%</code> for the physical <code class="language-math math-inline">\omega</code>.  The
+discrepancy is not a failure of <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code>: it is that the physical
+<code class="language-math math-inline">\omega</code> is not the octet member at all, because the nonet is ideally mixed.</p>
+<h2>Why this target is different</h2>
+<p><a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">The GMO relation</a> is an <strong>identity</strong> of the
+first-order octet-breaking ansatz: it holds for every choice of the breaking
+parameters, so reproducing it is evidence for nothing.</p>
+<p>The mixing is the opposite case, and this too is a theorem
+.  Holding fixed the
+octet member <code class="language-math math-inline">m_8</code> that Gell-Mann--Okubo determines, <em>every</em> pair of physical
+masses is realisable by choosing the singlet entry and the octet--singlet
+mixing:</p>
+<pre><code class="language-math math-display">  m_1^2 = \lambda_1 + \lambda_2 - m_8^2,
+  \qquad
+  e^2 = (m_8^2 - \lambda_1)(\lambda_2 - m_8^2),</code></pre>
+<p>whereupon the characteristic polynomial is exactly
+<code class="language-math math-inline">(x - \lambda_1)(x - \lambda_2)</code>.  The ansatz therefore constrains the mixing
+<strong>not at all</strong>, and the observed value is genuinely extra data.  Setting
+<code class="language-math math-inline">e = 0</code> recovers the unmixed states, so the mixing is carried entirely by that
+one parameter --- the parameter on which the two nonets disagree.</p>
+<h2>Availability of the nonet in the framework</h2>
+<p><strong>Open, and not currently attemptable.</strong>  The nonet needs the singlet, which is
+unavailable at <code class="language-math math-inline">\dim V = 2</code>: the alternating channel vanishes below <code class="language-math math-inline">N = 3</code>
+, so the <code class="language-math math-inline">\eta'</code> and its vector counterpart do not
+exist framework-side.  The vector nonet therefore inherits the <code class="language-math math-inline">N = 3</code> problem
+of <a href="../../../../../en/quantum-observable-universe/#sec:eightfold-open-problems">the open-problems ledger</a> in full.</p>
+<p>What is recorded here is a statement about the <strong>target</strong>, not about prospects.
+Of the eightfold way's three headline quantitative successes, two are now proved
+content-free as derivation targets and this one is proved content-bearing, which
+makes its derivation the highest-value open item in this chapter.</p>
+<p>In QCD the near-ideal vector mixing is attributed to the OZI (quark-line) rule,
+and the pseudoscalar departure from it to the axial anomaly.  The framework has
+no account of either, and no candidate mechanism is proposed here.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/vector-meson-nonet.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/vector-meson-nonet.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:vector-meson-nonet</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The vector nonet: singlet–octet mixing is the content-bearing target</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</li><li>papers/quantum-observable-universe/blocks/rem-meson-mass-splitting</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</dd>
+<dt>cites</dt><dd><ul><li>references/gellmann1962</li><li>references/pdg2024</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.NonetMixingUnconstrained.mixing_unconstrained</dd>
+<dt>text</dt><dd>vector-meson-nonet.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "nnwp",
+  "dcterms:title": "clarity-defn-single: one definition per content block",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-26T03:38:08Z",
+  "dcterms:modified": "2026-06-26T11:17:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/nnwp--clarity-defn-single-one-definition-per-content-blo.md"
+  },
+  "dcterms:description": ""
+}

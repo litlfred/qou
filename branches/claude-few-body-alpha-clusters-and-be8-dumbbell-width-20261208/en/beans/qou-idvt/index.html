@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g) (qou-idvt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-idvt",
+  "dcterms:title": "MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T08:00:00Z",
+  "dcterms:modified": "2026-10-04T15:11:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-idvt--mathlib-gap-ideal-tetrahedron-hyperbolic-volume.md"
+  },
+  "dcterms:description": "Split out so two beans stop each carrying the same \"large Mathlib gap\" note.\n**This one piece of infrastructure is the sole remaining blocker on both.**\n\n## Who is blocked\n\n  * `qou-krvm` hypothesis **(iv)** — the hyperbolic volume functional is CONCAVE\n    and symmetry-INVARIANT on the angle-structure polytope (Rivin). With (i)-(iii)\n    now Lean-proved for both anchors (PR #4513 m004, PR #4725 L6a4), (iv) is the\n    ONLY thing between qou-krvm and closure.\n  * `qou-7y3g` — `Vol(4_1) = 2*Cl_2(pi/3)` and `Vol(B_3) = 8*Catalan` are\n    numerical only.\n\nBoth also feed `qou-skum`: if the volumes are FORCED by the cell decomposition\nrather than measured, they reclassify from untraceable literals to `structural`\nin the no-free-parameter certificate. That reclassification currently rests on\nnumerics.\n\n## What Mathlib actually has (VERIFY before scoping — do not trust this list)\n\nMathlib has no ideal-simplex volume, no Mostow rigidity. What it may have, and\nwhat makes the gap narrower than \"build hyperbolic geometry\":\n\n  * `QOU.Archimedean.ClausenFunctionMathlibFiller` ALREADY EXISTS in this tree\n    and is in the `FigureEightComplexVolume` import cone. **Start here.**\n  * `Mathlib.Analysis.SpecialFunctions` — check for Clausen / Lobachevsky.\n  * `FigureEightComplexVolume.V₄₁_zero_re` already states `V_41(0) = 2*Cl_2(pi/3)`\n    EXACTLY at the Lean level (exact because `a_2` is purely imaginary).\n\nSo the corpus already has the closed FORM. What is missing is the bridge from\n\"this closed form\" to \"the hyperbolic volume of the manifold\" — a much smaller,\nmuch better-posed target than \"hyperbolic volume theory\".\n\n## Suggested decomposition (tiered, so partial credit is real)\n\n  T1  Lobachevsky function `Lambda(x) = -int_0^x log|2 sin t| dt` and its basic\n      identities, on top of the existing Clausen filler.\n  T2  Ideal-tetrahedron volume `Vol(alpha,beta,gamma) = Lambda(alpha)+Lambda(beta)+Lambda(gamma)`\n      for a positive angle triple summing to pi.\n  T3  **Concavity of T2 in the angles** — this alone discharges `qou-krvm` (iv)\n      for the tetrahedral case, since invariance is immediate once the volume is\n      a symmetric function of the angle triple. T3 IS THE PRIZE; T1-T2 are means.\n  T4  The regular triple maximises T2 (gives `Vol(4_1) = 2*Lambda(pi/3)*...`\n      forms and feeds `qou-7y3g`).\n\nT3 is worth attempting on its own: concavity of a sum of `Lambda` over the\nsimplex `alpha+beta+gamma = pi` is a real-analysis statement, not a geometry one,\nand does not need any manifold theory.\n\n## GUARD — this bean exists BECAUSE of the laundering rule\n\nDo NOT axiomatise \"the volume functional is concave\" as a Lean class and consume\nit downstream to close `qou-krvm`. AGENTS.md: \"Axiomatization is NOT a Proof.\"\nA `class RivinConcavity` with a `sorry`-ed instance would make (iv) look\ndischarged while proving nothing. Either prove T3 or leave (iv) open and\nlabelled. `qou-7y3g` carries the same guard for the volume identity.\n\n## Note on scale\n\nThis is infra-scale, not session-scale, as `qou-7y3g` says. But T3 alone may be\nsession-scale, and it is the piece that actually unblocks a downstream result.\nAttack T3 first; do not start by building hyperbolic geometry.\n\n---\n\n## 2026-08-08 — T3's MATHEMATICAL CORE IS PROVED (sorry-free). Λ not needed.\n\n`QOU/Archimedean/IdealTetrahedronConcavity.lean`. This bean assumed T3 needed\nT1-T2 first (build Lobachevsky, then ideal-simplex volume, then concavity). **It\ndoes not.** The concavity reduces to two trigonometric identities, and `Λ` does\nnot appear in the file at all.\n\nWriting `f(α,β) = Λ(α)+Λ(β)+Λ(π−α−β)` with `Λ'' = −cot`, the Hessian is\n\n    f_αα = −(cot α + cot γ)    f_αβ = −cot γ    f_ββ = −(cot β + cot γ)\n\nand everything follows from:\n\n  * `cot_cyclic_sum_eq_one` — `cot α cot β + cot β cot γ + cot γ cot α = 1`\n    whenever `α+β+γ = π`. Hence `det H = 1` **exactly** (`hessian_det_eq_one`),\n    not merely positive.\n  * `cot_add_cot_pos` — `cot α + cot γ = sin β/(sin α sin γ) > 0`, so `f_αα < 0`.\n  * `hessian_neg_definite` — negative definite at EVERY interior point.\n\nBoth identities are elementary (sine addition formula after clearing\ndenominators). No geometry, no manifold theory, no Rivin paper — the literature\nwas not needed.\n\n**The awkward point is handled.** At `(π/4, π/4, π/2)` — L6a4's unique symmetric\npoint (`L6a4AngleStructure.unique_symmetric_point`) — `cot γ = 0`, the\noff-diagonal vanishes, and the matrix looks degenerate. `det_eq_one_at_octahedron`\nshows the determinant is still exactly 1 there. Since that is precisely the point\n`qou-krvm` cares about, it is the case that had to work.\n\n**Non-vacuity proved**: `regularTetrahedron` (m004's optimum) and\n`regularOctahedron` (L6a4's) are exhibited, so `AngleTriple` is inhabited and the\nuniversally-quantified theorems are not empty.\n\n## WHAT THIS DOES NOT DO — read before citing\n\nIt does **not** close `qou-krvm` (iv), and the file says so. What is missing:\n\n  1. `Λ` itself (T1) and `Vol = Λ(α)+Λ(β)+Λ(γ)` (T2). The corpus has `Cl_2` in\n     `ClausenFunctionMathlibFiller` but no Lobachevsky function.\n  2. `Λ'' = −cot`, which needs T1.\n  3. The second-derivative test: \"Hessian negative definite ⇒ strictly concave\"\n     needs Mathlib's `ContDiff`/`C²` machinery. Standard, but not free.\n\nSo the honest status is: **the part everyone assumed was hard is done; the\nremaining part is plumbing.** T3 was mis-scoped in this bean as depending on\nT1-T2 — it is the other way round for the *core*, though the plumbing does need\nthem.\n\nRevised tiering: T1 (Lobachevsky on top of `Cl_2`) → T2 (`Vol` as the sum) →\n**T3-core DONE** → T3-plumbing (second-derivative test) ⇒ `qou-krvm` (iv).\n\n---\n\n## 2026-08-08 (later) — T1 IS DONE. Two claims in this bean were stale.\n\n`QOU/Archimedean/LobachevskyDerivative.lean` + `IdealTetrahedronShapeBridge.lean`,\nboth sorry-free (`#print axioms` clean, cone-built).\n\n**Correction 1 — \"the corpus has `Cl_2` but no `Λ`\" was already false when\nwritten.** `BlochWignerLobachevsky` has carried `Lob t = Cl_2 (2*t)/2` plus\n`Lob_neg` / `Lob_zero` / `Lob_pi_div_two` / `Lob_pi` all along, and\n`QOU/Knot/Clausen.lean` has carried `hasDerivAt_Cl_2_series`\n(`Cl₂'(θ) = −log(2 sin(θ/2))` on `(0,2π)`). The same stale sentence is repeated\nin `IdealTetrahedronConcavity.lean`'s docstring; both are now corrected.\n\n**What was genuinely missing** was `Λ`'s OWN derivative — one chain rule away,\nand the thing that makes `Lob` the primitive `Λ(x) = −∫₀ˣ log|2 sin t| dt`\nrather than a rescaled `Cl₂`:\n\n  * `hasDerivAt_Lob` — `Λ'(t) = −log(2 sin t)` on `(0,π)`\n  * `hasDerivAt_deriv_Lob` / `deriv_deriv_Lob` — **`Λ''(t) = −cot t`**, which\n    `IdealTetrahedronConcavity` had only in prose while writing its Hessian in\n    `cot`. It is now a theorem, so that Hessian is the Hessian OF the\n    Lobachevsky volume sum.\n\n**Correction 2 — `Λ` is NOT concave on `(0,π)`.** `Λ'' = −cot` is negative only\non `(0,π/2)` and is POSITIVE on `(π/2,π)` (`deriv_deriv_Lob_neg` / `_pos`, both\nproved). Concavity of the tetrahedron volume comes from the SUM via\n`cot_add_cot_pos`, not from `Λ` termwise. Recorded because \"Λ''=−cot, so Λ is\nconcave\" is the plausible false next step, and the octahedral point\n`(π/4,π/4,π/2)` sits exactly at the sign change.\n\n**Bonus — the shape bridge.** `AngleTriple` is *precisely* what\n`tetAngles_sum_eq_pi` produces, so `BlochWignerLobachevsky` and\n`IdealTetrahedronConcavity` were describing one object from opposite ends with\nno link. `AngleTriple.ofShape (z) (hz : 0 < z.im)` is the missing constructor;\nconcavity and the exact `det = 1` now transport to shape coordinates.\n\nIts hypothesis is settled too:\n`computations/qbeta/descartes_lambda_shape_upper_half_plane.py` shows the\nDescartes cubic has NEGATIVE discriminant (−18.948) at both anchors, so\n`z_q = λ(𝓔_q)` is necessarily non-real — a sign fact, no fit. (Two side\nfindings there, both scope-(a) and unwired: `D(z_q) = 0.91496` sits 0.11% off\nCatalan — a near-match, not an identity — and `ξ = D/ℏ_q² = 93.2`, which\ncontradicts `conj:crossing-graded-mass-expansion`'s own \"perturbative /\n`ξ → 0`\" framing.)\n\n**Revised tiering — 2 of 4 closed:**\nT1 **DONE** → T2 (`Vol` = the Λ-sum; GEOMETRIC, still open) → T3-core **DONE**\n→ T3-plumbing (`C²` second-derivative test, still open) ⇒ `qou-krvm` (iv).\n\nStill NOT closed, and not axiomatised anywhere per this bean's GUARD: T2 and\nT3-plumbing. Bean stays open.\n\n\n\n--------\n\n## 2026-08-15 (PR #5142) — T2 packaged as a §3b-cond conditional class; STILL OPEN\n\nNew file QOU/Archimedean/MostowIdealTetVolume.lean (lean-direct exit 0,\n#print axioms = [propext, Classical.choice, Quot.sound], NO sorryAx).\nDoes NOT close T2 and does NOT close qou-krvm (iv). It records the exact\nremaining gap and packages it honestly.\n\n**Sharpened gap statement.** The bean's older notes framed T2 as \"Vol =\nthe Λ-sum (GEOMETRIC, still open)\". Measured against the corpus, the\ngap is narrower than that: the ANALYTIC identity is ALREADY PROVED,\nsorry-free, against the genuine dx dy dz/z³ measure —\n`hypVolume_chimney_inscribedTriangle` (OrthoschemeTiling):\n  hypVolume (chimney (inscribedTriangle R t α β γ) R) = ofReal(Λα+Λβ+Λγ).\nSo \"the Λ-sum IS the real hyperbolic volume of a concrete region\" is\ndone (Milnor circumcentre subdivision, OrthoschemeLambdaSum + Tiling).\nThe ONE remaining piece is Milnor's geometric identification: that the\nchimney over the inscribed triangle IS the ideal tetrahedron of dihedral\nangles (α,β,γ). Mathlib has no ideal simplices — that cannot yet be\nstated, let alone proved (qou-5gai H-tier).\n\n**What the class does (§3b-cond, non-laundering).**\n- class MostowIdealTetVolume — PRIMARY conjecture; content field\n  `region_eq_chimney` axiomatises the geometric INPUT (region = chimney),\n  NOT the volume conclusion.\n- idealTetVolume_eq_lambda_sum [MostowIdealTetVolume] — DERIVES\n  Vol = Λα+Λβ+Λγ by rw-ing the region identity and applying the PROVED\n  analytic theorem. Genuine derivation, not a self-assuming projection.\n- Non-vacuity is an `example : Nonempty ...` (region = a chimney,\n  shape-witness) — deliberately NOT a global instance, so the theorem\n  stays conditional and cannot fire on any real ideal tetrahedron.\n- NO instance for the framework's genuine ideal tetrahedron — the honest\n  open state. region_eq_chimney_is_restrictive gives §3b-tax non-degen.\n\n**qou-krvm (iv) is now conditional-on-class, not proved.** Its analytic\nhalf (concavity+invariance of the Λ-sum) was already done\n(tetVol_strictConcaveOn); T2 was the geometric half, now conditional.\n\nBean STAYS OPEN. The GUARD holds: no instance discharges the geometric\ninput; the class is the labelled open conjecture, not a close.\n\n--------\n\n## 2026-08-15 (PR #5157) — T2 attempt: region_eq_chimney NOT dischargeable; verdict OPEN. Unconditional volume bridge added.\n\nATTEMPT to discharge `MostowIdealTetVolume.region_eq_chimney` and provide the\nreal instance (which would close T2 + qou-krvm (iv)).\n\n**VERDICT: region_eq_chimney is NOT provable on main; NO genuine instance is\npossible.** Sharpened reason: *the subject does not exist as a defined object.*\n`tetRegion` is an ABSTRACT class field, so not even a single `⊆` containment is\nstatable, let alone `tetRegion = chimney`. There is no independent definition of\n\"the ideal tetrahedron of dihedral angles (α,β,γ) as a REGION of H³\" anywhere:\n\n- `IdealTetrahedronRegion.lean`: `chimney` is over an ARBITRARY base; the\n  region↔tetrahedron identification is explicitly \"not provable without\n  hyperbolic geometry Mathlib does not have\".\n- `MathlibExt/IdealTriangulation.lean`: `IdealTetrahedron` is only a shape\n  parameter z:ℂ; `IdealTetrahedron.volume := BlochWigner_lob z` is a NUMBER, not\n  a region (\"the identification with a hyperbolic volume in the metric sense is\n  not available\").\n- 0 hyperbolic-geometry modules: no ideal vertices of ∂H³, no geodesic\n  planes/half-spaces, no dihedral angle of an ideal simplex.\n\nThe §3b-cond conditional-class packaging in MostowIdealTetVolume is the correct\nhonest open state; the GUARD holds — no instance was fabricated.\n\n**EXACT remaining step:** DEFINE the region `T_{αβγ} ⊆ upperHalfSpace` as the\nintersection of four hyperbolic geodesic half-spaces (one hemisphere face + three\nvertical faces from the inscribed triangle's chords), whose bounding planes meet\nat IDEAL vertices on ∂H³ with dihedral angles (α,β,γ); then prove\n`T_{αβγ} = chimney(inscribedTriangle 1 t α β γ) 1`. The geodesic-plane primitive\nand the ideal-vertex/dihedral-angle notions are the missing Mathlib\ninfrastructure. NOTE: decomposing the chimney into its four bounding half-spaces\nis trivial unfolding and is NOT progress — calling those pieces \"geodesic\" is\nunbacked naming (that IS the missing metric content).\n\n**qou-krvm (iv): unchanged — conditional-on-class, NOT proved.** Analytic half\n(concavity+invariance of the Λ-sum) already done (`tetVol_strictConcaveOn`);\ngeometric half is T2, conditional via `idealTetVolume_eq_lambda_sum`.\n\n**GENUINE PARTIAL added** (PR #5157, `IdealTetVolumeChimneyBridge.lean`;\nlean-direct exit 0; `#print axioms` = [propext, Classical.choice, Quot.sound],\nNO sorryAx / NO added axiom): `blochWigner_lob_eq_hypVolume_chimney` — for acute\nshapes, `hypVolume(chimney(inscribedTriangle 1 t (α z)(β z)(γ z)) 1) =\nENNReal.ofReal (BlochWigner_lob z)`. The Bloch–Wigner ideal-tet volume D(z) (=\n`IdealTetrahedron.volume`) IS the genuine dx dy dz/z³ measure of the concrete\nnormalized chimney. Composes the proved `hypVolume_chimney_inscribedTriangle`\nwith the def of `BlochWigner_lob`; joins the Archimedean-measure and\nKnot/Bloch–Wigner subsystems and upgrades `IdealTetrahedron.volume`'s \"not a\nmetric volume\" apology for acute shapes.\n\n**GUARD on the partial: it is a VOLUME equality, NOT a REGION equality.** Equal\nvolume ≠ equal set — it does NOT prove the ideal tetrahedron IS the chimney;\nregion_eq_chimney (T2) stays OPEN; (iv) not discharged; no instance/axiom.\n\nBean STAYS OPEN.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-5gai` (work-plan reorganisation 2026-10-04). Evidence: [B 5gai] \"the single blocker behind qou-idvt T2\" — same gap | STALLED: in-progress, last update 2026-08-16\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-idvt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-idvt</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-scrapped">scrapped</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>MATHLIB GAP: ideal-tetrahedron hyperbolic volume theory (blocks qou-krvm (iv) + qou-7y3g)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T08:00:00Z">2026-08-08 08:00 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:11:02Z">2026-10-04 15:11 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-idvt--mathlib-gap-ideal-tetrahedron-hyperbolic-volume.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-idvt--mathlib-gap-ideal-tetrahedron-hyperbolic-volume.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-idvt</code></td></tr>
+      <tr><th scope="row">Status</th><td>scrapped</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T08:00:00Z">2026-08-08 08:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:11:02Z">2026-10-04 15:11 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Split out so two beans stop each carrying the same "large Mathlib gap" note.
+<strong>This one piece of infrastructure is the sole remaining blocker on both.</strong></p>
+<h2>Who is blocked</h2>
+<ul>
+<li><a href="../qou-krvm/"><code>qou-krvm</code></a> hypothesis <strong>(iv)</strong> — the hyperbolic volume functional is CONCAVE
+and symmetry-INVARIANT on the angle-structure polytope (Rivin). With (i)-(iii)
+now Lean-proved for both anchors (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a> m004, <a href="https://github.com/litlfred/qou/pull/4725">PR #4725</a> L6a4), (iv) is the
+ONLY thing between <a href="../qou-krvm/">qou-krvm</a> and closure.</li>
+<li><a href="../qou-7y3g/"><code>qou-7y3g</code></a> — <code>Vol(4_1) = 2*Cl_2(pi/3)</code> and <code>Vol(B_3) = 8*Catalan</code> are
+numerical only.</li>
+</ul>
+<p>Both also feed <a href="../qou-skum/"><code>qou-skum</code></a>: if the volumes are FORCED by the cell decomposition
+rather than measured, they reclassify from untraceable literals to <code>structural</code>
+in the no-free-parameter certificate. That reclassification currently rests on
+numerics.</p>
+<h2>What Mathlib actually has (VERIFY before scoping — do not trust this list)</h2>
+<p>Mathlib has no ideal-simplex volume, no Mostow rigidity. What it may have, and
+what makes the gap narrower than "build hyperbolic geometry":</p>
+<ul>
+<li><code>QOU.Archimedean.ClausenFunctionMathlibFiller</code> ALREADY EXISTS in this tree
+and is in the <code>FigureEightComplexVolume</code> import cone. <strong>Start here.</strong></li>
+<li><code>Mathlib.Analysis.SpecialFunctions</code> — check for Clausen / Lobachevsky.</li>
+<li><code>FigureEightComplexVolume.V₄₁_zero_re</code> already states <code>V_41(0) = 2*Cl_2(pi/3)</code>
+EXACTLY at the Lean level (exact because <code>a_2</code> is purely imaginary).</li>
+</ul>
+<p>So the corpus already has the closed FORM. What is missing is the bridge from
+"this closed form" to "the hyperbolic volume of the manifold" — a much smaller,
+much better-posed target than "hyperbolic volume theory".</p>
+<h2>Suggested decomposition (tiered, so partial credit is real)</h2>
+<p>T1  Lobachevsky function <code>Lambda(x) = -int_0^x log|2 sin t| dt</code> and its basic
+identities, on top of the existing Clausen filler.
+T2  Ideal-tetrahedron volume <code>Vol(alpha,beta,gamma) = Lambda(alpha)+Lambda(beta)+Lambda(gamma)</code>
+for a positive angle triple summing to pi.
+T3  <strong>Concavity of T2 in the angles</strong> — this alone discharges <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv)
+for the tetrahedral case, since invariance is immediate once the volume is
+a symmetric function of the angle triple. T3 IS THE PRIZE; T1-T2 are means.
+T4  The regular triple maximises T2 (gives <code>Vol(4_1) = 2*Lambda(pi/3)*...</code>
+forms and feeds <a href="../qou-7y3g/"><code>qou-7y3g</code></a>).</p>
+<p>T3 is worth attempting on its own: concavity of a sum of <code>Lambda</code> over the
+simplex <code>alpha+beta+gamma = pi</code> is a real-analysis statement, not a geometry one,
+and does not need any manifold theory.</p>
+<h2>GUARD — this bean exists BECAUSE of the laundering rule</h2>
+<p>Do NOT axiomatise "the volume functional is concave" as a Lean class and consume
+it downstream to close <a href="../qou-krvm/"><code>qou-krvm</code></a>. AGENTS.md: "Axiomatization is NOT a Proof."
+A <code>class RivinConcavity</code> with a <code>sorry</code>-ed instance would make (iv) look
+discharged while proving nothing. Either prove T3 or leave (iv) open and
+labelled. <a href="../qou-7y3g/"><code>qou-7y3g</code></a> carries the same guard for the volume identity.</p>
+<h2>Note on scale</h2>
+<p>This is infra-scale, not session-scale, as <a href="../qou-7y3g/"><code>qou-7y3g</code></a> says. But T3 alone may be
+session-scale, and it is the piece that actually unblocks a downstream result.
+Attack T3 first; do not start by building hyperbolic geometry.</p>
+<hr>
+<h2>2026-08-08 — T3's MATHEMATICAL CORE IS PROVED (sorry-free). Λ not needed.</h2>
+<p><code>QOU/Archimedean/IdealTetrahedronConcavity.lean</code>. This bean assumed T3 needed
+T1-T2 first (build Lobachevsky, then ideal-simplex volume, then concavity). <strong>It
+does not.</strong> The concavity reduces to two trigonometric identities, and <code>Λ</code> does
+not appear in the file at all.</p>
+<p>Writing <code>f(α,β) = Λ(α)+Λ(β)+Λ(π−α−β)</code> with <code>Λ'' = −cot</code>, the Hessian is</p>
+<pre><code>f_αα = −(cot α + cot γ)    f_αβ = −cot γ    f_ββ = −(cot β + cot γ)
+</code></pre>
+<p>and everything follows from:</p>
+<ul>
+<li><code>cot_cyclic_sum_eq_one</code> — <code>cot α cot β + cot β cot γ + cot γ cot α = 1</code>
+whenever <code>α+β+γ = π</code>. Hence <code>det H = 1</code> <strong>exactly</strong> (<code>hessian_det_eq_one</code>),
+not merely positive.</li>
+<li><code>cot_add_cot_pos</code> — <code>cot α + cot γ = sin β/(sin α sin γ) > 0</code>, so <code>f_αα &#x3C; 0</code>.</li>
+<li><code>hessian_neg_definite</code> — negative definite at EVERY interior point.</li>
+</ul>
+<p>Both identities are elementary (sine addition formula after clearing
+denominators). No geometry, no manifold theory, no Rivin paper — the literature
+was not needed.</p>
+<p><strong>The awkward point is handled.</strong> At <code>(π/4, π/4, π/2)</code> — L6a4's unique symmetric
+point (<code>L6a4AngleStructure.unique_symmetric_point</code>) — <code>cot γ = 0</code>, the
+off-diagonal vanishes, and the matrix looks degenerate. <code>det_eq_one_at_octahedron</code>
+shows the determinant is still exactly 1 there. Since that is precisely the point
+<a href="../qou-krvm/"><code>qou-krvm</code></a> cares about, it is the case that had to work.</p>
+<p><strong>Non-vacuity proved</strong>: <code>regularTetrahedron</code> (m004's optimum) and
+<code>regularOctahedron</code> (L6a4's) are exhibited, so <code>AngleTriple</code> is inhabited and the
+universally-quantified theorems are not empty.</p>
+<h2>WHAT THIS DOES NOT DO — read before citing</h2>
+<p>It does <strong>not</strong> close <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv), and the file says so. What is missing:</p>
+<ol>
+<li><code>Λ</code> itself (T1) and <code>Vol = Λ(α)+Λ(β)+Λ(γ)</code> (T2). The corpus has <code>Cl_2</code> in
+<code>ClausenFunctionMathlibFiller</code> but no Lobachevsky function.</li>
+<li><code>Λ'' = −cot</code>, which needs T1.</li>
+<li>The second-derivative test: "Hessian negative definite ⇒ strictly concave"
+needs Mathlib's <code>ContDiff</code>/<code>C²</code> machinery. Standard, but not free.</li>
+</ol>
+<p>So the honest status is: <strong>the part everyone assumed was hard is done; the
+remaining part is plumbing.</strong> T3 was mis-scoped in this bean as depending on
+T1-T2 — it is the other way round for the <em>core</em>, though the plumbing does need
+them.</p>
+<p>Revised tiering: T1 (Lobachevsky on top of <code>Cl_2</code>) → T2 (<code>Vol</code> as the sum) →
+<strong>T3-core DONE</strong> → T3-plumbing (second-derivative test) ⇒ <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv).</p>
+<hr>
+<h2>2026-08-08 (later) — T1 IS DONE. Two claims in this bean were stale.</h2>
+<p><code>QOU/Archimedean/LobachevskyDerivative.lean</code> + <code>IdealTetrahedronShapeBridge.lean</code>,
+both sorry-free (<code>#print axioms</code> clean, cone-built).</p>
+<p><strong>Correction 1 — "the corpus has <code>Cl_2</code> but no <code>Λ</code>" was already false when
+written.</strong> <code>BlochWignerLobachevsky</code> has carried <code>Lob t = Cl_2 (2*t)/2</code> plus
+<code>Lob_neg</code> / <code>Lob_zero</code> / <code>Lob_pi_div_two</code> / <code>Lob_pi</code> all along, and
+<code>QOU/Knot/Clausen.lean</code> has carried <code>hasDerivAt_Cl_2_series</code>
+(<code>Cl₂'(θ) = −log(2 sin(θ/2))</code> on <code>(0,2π)</code>). The same stale sentence is repeated
+in <code>IdealTetrahedronConcavity.lean</code>'s docstring; both are now corrected.</p>
+<p><strong>What was genuinely missing</strong> was <code>Λ</code>'s OWN derivative — one chain rule away,
+and the thing that makes <code>Lob</code> the primitive <code>Λ(x) = −∫₀ˣ log|2 sin t| dt</code>
+rather than a rescaled <code>Cl₂</code>:</p>
+<ul>
+<li><code>hasDerivAt_Lob</code> — <code>Λ'(t) = −log(2 sin t)</code> on <code>(0,π)</code></li>
+<li><code>hasDerivAt_deriv_Lob</code> / <code>deriv_deriv_Lob</code> — <strong><code>Λ''(t) = −cot t</code></strong>, which
+<code>IdealTetrahedronConcavity</code> had only in prose while writing its Hessian in
+<code>cot</code>. It is now a theorem, so that Hessian is the Hessian OF the
+Lobachevsky volume sum.</li>
+</ul>
+<p><strong>Correction 2 — <code>Λ</code> is NOT concave on <code>(0,π)</code>.</strong> <code>Λ'' = −cot</code> is negative only
+on <code>(0,π/2)</code> and is POSITIVE on <code>(π/2,π)</code> (<code>deriv_deriv_Lob_neg</code> / <code>_pos</code>, both
+proved). Concavity of the tetrahedron volume comes from the SUM via
+<code>cot_add_cot_pos</code>, not from <code>Λ</code> termwise. Recorded because "Λ''=−cot, so Λ is
+concave" is the plausible false next step, and the octahedral point
+<code>(π/4,π/4,π/2)</code> sits exactly at the sign change.</p>
+<p><strong>Bonus — the shape bridge.</strong> <code>AngleTriple</code> is <em>precisely</em> what
+<code>tetAngles_sum_eq_pi</code> produces, so <code>BlochWignerLobachevsky</code> and
+<code>IdealTetrahedronConcavity</code> were describing one object from opposite ends with
+no link. <code>AngleTriple.ofShape (z) (hz : 0 &#x3C; z.im)</code> is the missing constructor;
+concavity and the exact <code>det = 1</code> now transport to shape coordinates.</p>
+<p>Its hypothesis is settled too:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/descartes_lambda_shape_upper_half_plane.py"><code>computations/qbeta/descartes_lambda_shape_upper_half_plane.py</code></a> shows the
+Descartes cubic has NEGATIVE discriminant (−18.948) at both anchors, so
+<code>z_q = λ(𝓔_q)</code> is necessarily non-real — a sign fact, no fit. (Two side
+findings there, both scope-(a) and unwired: <code>D(z_q) = 0.91496</code> sits 0.11% off
+Catalan — a near-match, not an identity — and <code>ξ = D/ℏ_q² = 93.2</code>, which
+contradicts <code>conj:crossing-graded-mass-expansion</code>'s own "perturbative /
+<code>ξ → 0</code>" framing.)</p>
+<p><strong>Revised tiering — 2 of 4 closed:</strong>
+T1 <strong>DONE</strong> → T2 (<code>Vol</code> = the Λ-sum; GEOMETRIC, still open) → T3-core <strong>DONE</strong>
+→ T3-plumbing (<code>C²</code> second-derivative test, still open) ⇒ <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv).</p>
+<p>Still NOT closed, and not axiomatised anywhere per this bean's GUARD: T2 and
+T3-plumbing. Bean stays open.</p>
+<hr>
+<h2>2026-08-15 (<a href="https://github.com/litlfred/qou/pull/5142">PR #5142</a>) — T2 packaged as a §3b-cond conditional class; STILL OPEN</h2>
+<p>New file QOU/Archimedean/MostowIdealTetVolume.lean (lean-direct exit 0,
+#print axioms = [propext, Classical.choice, Quot.sound], NO sorryAx).
+Does NOT close T2 and does NOT close <a href="../qou-krvm/">qou-krvm</a> (iv). It records the exact
+remaining gap and packages it honestly.</p>
+<p><strong>Sharpened gap statement.</strong> The bean's older notes framed T2 as "Vol =
+the Λ-sum (GEOMETRIC, still open)". Measured against the corpus, the
+gap is narrower than that: the ANALYTIC identity is ALREADY PROVED,
+sorry-free, against the genuine dx dy dz/z³ measure —
+<code>hypVolume_chimney_inscribedTriangle</code> (OrthoschemeTiling):
+hypVolume (chimney (inscribedTriangle R t α β γ) R) = ofReal(Λα+Λβ+Λγ).
+So "the Λ-sum IS the real hyperbolic volume of a concrete region" is
+done (Milnor circumcentre subdivision, OrthoschemeLambdaSum + Tiling).
+The ONE remaining piece is Milnor's geometric identification: that the
+chimney over the inscribed triangle IS the ideal tetrahedron of dihedral
+angles (α,β,γ). Mathlib has no ideal simplices — that cannot yet be
+stated, let alone proved (<a href="../qou-5gai/">qou-5gai</a> H-tier).</p>
+<p><strong>What the class does (§3b-cond, non-laundering).</strong></p>
+<ul>
+<li>class MostowIdealTetVolume — PRIMARY conjecture; content field
+<code>region_eq_chimney</code> axiomatises the geometric INPUT (region = chimney),
+NOT the volume conclusion.</li>
+<li>idealTetVolume_eq_lambda_sum [MostowIdealTetVolume] — DERIVES
+Vol = Λα+Λβ+Λγ by rw-ing the region identity and applying the PROVED
+analytic theorem. Genuine derivation, not a self-assuming projection.</li>
+<li>Non-vacuity is an <code>example : Nonempty ...</code> (region = a chimney,
+shape-witness) — deliberately NOT a global instance, so the theorem
+stays conditional and cannot fire on any real ideal tetrahedron.</li>
+<li>NO instance for the framework's genuine ideal tetrahedron — the honest
+open state. region_eq_chimney_is_restrictive gives §3b-tax non-degen.</li>
+</ul>
+<p><strong><a href="../qou-krvm/">qou-krvm</a> (iv) is now conditional-on-class, not proved.</strong> Its analytic
+half (concavity+invariance of the Λ-sum) was already done
+(tetVol_strictConcaveOn); T2 was the geometric half, now conditional.</p>
+<p>Bean STAYS OPEN. The GUARD holds: no instance discharges the geometric
+input; the class is the labelled open conjecture, not a close.</p>
+<hr>
+<h2>2026-08-15 (<a href="https://github.com/litlfred/qou/pull/5157">PR #5157</a>) — T2 attempt: region_eq_chimney NOT dischargeable; verdict OPEN. Unconditional volume bridge added.</h2>
+<p>ATTEMPT to discharge <code>MostowIdealTetVolume.region_eq_chimney</code> and provide the
+real instance (which would close T2 + <a href="../qou-krvm/">qou-krvm</a> (iv)).</p>
+<p><strong>VERDICT: region_eq_chimney is NOT provable on main; NO genuine instance is
+possible.</strong> Sharpened reason: <em>the subject does not exist as a defined object.</em>
+<code>tetRegion</code> is an ABSTRACT class field, so not even a single <code>⊆</code> containment is
+statable, let alone <code>tetRegion = chimney</code>. There is no independent definition of
+"the ideal tetrahedron of dihedral angles (α,β,γ) as a REGION of H³" anywhere:</p>
+<ul>
+<li><code>IdealTetrahedronRegion.lean</code>: <code>chimney</code> is over an ARBITRARY base; the
+region↔tetrahedron identification is explicitly "not provable without
+hyperbolic geometry Mathlib does not have".</li>
+<li><code>MathlibExt/IdealTriangulation.lean</code>: <code>IdealTetrahedron</code> is only a shape
+parameter z:ℂ; <code>IdealTetrahedron.volume := BlochWigner_lob z</code> is a NUMBER, not
+a region ("the identification with a hyperbolic volume in the metric sense is
+not available").</li>
+<li>0 hyperbolic-geometry modules: no ideal vertices of ∂H³, no geodesic
+planes/half-spaces, no dihedral angle of an ideal simplex.</li>
+</ul>
+<p>The §3b-cond conditional-class packaging in MostowIdealTetVolume is the correct
+honest open state; the GUARD holds — no instance was fabricated.</p>
+<p><strong>EXACT remaining step:</strong> DEFINE the region <code>T_{αβγ} ⊆ upperHalfSpace</code> as the
+intersection of four hyperbolic geodesic half-spaces (one hemisphere face + three
+vertical faces from the inscribed triangle's chords), whose bounding planes meet
+at IDEAL vertices on ∂H³ with dihedral angles (α,β,γ); then prove
+<code>T_{αβγ} = chimney(inscribedTriangle 1 t α β γ) 1</code>. The geodesic-plane primitive
+and the ideal-vertex/dihedral-angle notions are the missing Mathlib
+infrastructure. NOTE: decomposing the chimney into its four bounding half-spaces
+is trivial unfolding and is NOT progress — calling those pieces "geodesic" is
+unbacked naming (that IS the missing metric content).</p>
+<p><strong><a href="../qou-krvm/">qou-krvm</a> (iv): unchanged — conditional-on-class, NOT proved.</strong> Analytic half
+(concavity+invariance of the Λ-sum) already done (<code>tetVol_strictConcaveOn</code>);
+geometric half is T2, conditional via <code>idealTetVolume_eq_lambda_sum</code>.</p>
+<p><strong>GENUINE PARTIAL added</strong> (<a href="https://github.com/litlfred/qou/pull/5157">PR #5157</a>, <code>IdealTetVolumeChimneyBridge.lean</code>;
+lean-direct exit 0; <code>#print axioms</code> = [propext, Classical.choice, Quot.sound],
+NO sorryAx / NO added axiom): <code>blochWigner_lob_eq_hypVolume_chimney</code> — for acute
+shapes, <code>hypVolume(chimney(inscribedTriangle 1 t (α z)(β z)(γ z)) 1) = ENNReal.ofReal (BlochWigner_lob z)</code>. The Bloch–Wigner ideal-tet volume D(z) (=
+<code>IdealTetrahedron.volume</code>) IS the genuine dx dy dz/z³ measure of the concrete
+normalized chimney. Composes the proved <code>hypVolume_chimney_inscribedTriangle</code>
+with the def of <code>BlochWigner_lob</code>; joins the Archimedean-measure and
+Knot/Bloch–Wigner subsystems and upgrades <code>IdealTetrahedron.volume</code>'s "not a
+metric volume" apology for acute shapes.</p>
+<p><strong>GUARD on the partial: it is a VOLUME equality, NOT a REGION equality.</strong> Equal
+volume ≠ equal set — it does NOT prove the ideal tetrahedron IS the chimney;
+region_eq_chimney (T2) stays OPEN; (iv) not discharged; no instance/axiom.</p>
+<p>Bean STAYS OPEN.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <a href="../qou-5gai/"><code>qou-5gai</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B 5gai] "the single blocker behind <a href="./">qou-idvt</a> T2" — same gap | STALLED: in-progress, last update 2026-08-16
+Content is untouched; only this work item is closed.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

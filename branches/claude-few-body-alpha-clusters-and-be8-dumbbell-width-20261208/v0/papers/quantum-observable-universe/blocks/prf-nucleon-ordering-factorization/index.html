@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:nucleon-ordering-factorization</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nucleon-ordering-factorization",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-ordering-factorization",
+  "kind": "proof",
+  "title": "Proof of Nucleon-level ordering factorization via jet-descended confinement",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-ordering-factorization",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "text": "nucleon-ordering-factorization-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-nucleon-ordering-factorization/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:nucleon-ordering-factorization</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-nucleon-ordering-factorization</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:nucleon-ordering-factorization">en/quantum-observable-universe/#prf:nucleon-ordering-factorization</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Nucleon-level ordering factorization via jet-descended confinement.</strong> The idea is to evaluate the nucleus in each irreducible representation of <code class="language-math math-inline">H_3(q)</code> separately. For generic <code class="language-math math-inline">q</code> the algebra is semisimple, and by the Wedderburn–Artin theorem it is a product of three matrix blocks: the symmetric and alternating representations, of dimension <code class="language-math math-inline">1</code>, and the standard representation, of dimension <code class="language-math math-inline">2</code>. A homomorphism sends the product <code class="language-math math-inline">\mathcal{N}(\pi) = \mathfrak{t}_1 \cdots \mathfrak{t}_A</code> of nucleon and crossing factors to the product of their images. In a one-dimensional block the images are scalars, which commute, so the ordering <code class="language-math math-inline">\pi</code> cannot matter; in the two-dimensional block the images are <code class="language-math math-inline">2\times 2</code> matrices, and the ordering enters only through their product. The proof makes this precise.</p>
+<p><strong>The Markov trace splits into channels.</strong> On a semisimple algebra every trace, meaning every linear functional with <code class="language-math math-inline">\mathrm{tr}(xy) = \mathrm{tr}(yx)</code>, is a linear combination of the irreducible characters. Applied to the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a> on <code class="language-math math-inline">H_3(q)</code> this gives weights <code class="language-math math-inline">W_{\mathrm{sym}}, W_{\mathrm{std}}, W_{\mathrm{alt}}</code> with</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(x) = W_{\mathrm{sym}}\,\chi_{\mathrm{sym}}(x) + W_{\mathrm{std}}\,\chi_{\mathrm{std}}(x) + W_{\mathrm{alt}}\,\chi_{\mathrm{alt}}(x)
+  \qquad\text{for all } x \in H_3(q).</code></pre>
+<p>At the paper's value <code class="language-math math-inline">z = q^3/(q^2+1)</code> the alternating weight is <code class="language-math math-inline">0</code>, because the Markov trace vanishes on partitions with three rows.</p>
+<p><strong>(i) The scalar channels do not depend on the ordering.</strong> The symmetric representation sends every <code class="language-math math-inline">\sigma_i</code> to <code class="language-math math-inline">q</code> and the alternating representation sends every <code class="language-math math-inline">\sigma_i</code> to <code class="language-math math-inline">-q^{-1}</code>, the two roots of <code class="language-math math-inline">x^2 = (q - q^{-1})x + 1</code>. A crossing <code class="language-math math-inline">c\,\sigma_i + d</code> therefore acts by the scalar <code class="language-math math-inline">cq + d</code> in the first and <code class="language-math math-inline">-cq^{-1} + d</code> in the second, and each nucleon factor acts by a scalar determined by its type. The value of <code class="language-math math-inline">\mathcal{N}(\pi)</code> in either channel is the product of these scalars, <code class="language-math math-inline">S(\pi)</code> or <code class="language-math math-inline">A(\pi)</code>. Multiplication of scalars is commutative, so a reordering of the factors leaves the product unchanged: for a fixed composition, <code class="language-math math-inline">S(\pi)</code> and <code class="language-math math-inline">A(\pi)</code> are independent of <code class="language-math math-inline">\pi</code>.</p>
+<p><strong>(ii) The standard channel is a <code class="language-math math-inline">2\times 2</code> matrix product.</strong> Let <code class="language-math math-inline">\rho_{\mathrm{std}}</code> be the standard representation. Since it is a homomorphism, <code class="language-math math-inline">\rho_{\mathrm{std}}(\mathcal{N}(\pi))</code> is the ordered product of the <code class="language-math math-inline">2\times 2</code> matrices <code class="language-math math-inline">\rho_{\mathrm{std}}(\mathfrak{t}_k)</code> and of the crossing matrices, and <code class="language-math math-inline">\chi_{\mathrm{std}}(\mathcal{N}(\pi))</code> is its trace. Matrices do not commute in general, so this is where the ordering enters.</p>
+<p><strong>(iii) The nucleon blocks are fixed matrices.</strong> A nucleon factor is a fixed element of <code class="language-math math-inline">H_3(q)</code>, its Gröbner–Shirshov normal form, which no rule of the basis rewrites further. Its image <code class="language-math math-inline">T^{\mathrm{std}}_{\mathfrak{p}}</code> or <code class="language-math math-inline">T^{\mathrm{std}}_{\mathfrak{n}}</code> under <code class="language-math math-inline">\rho_{\mathrm{std}}</code> is therefore one fixed <code class="language-math math-inline">2\times 2</code> matrix, the same wherever the nucleon sits in the nucleus, and it can be computed once.</p>
+<p><strong>(iv) The crossing matrices depend only on the pair type.</strong> The inter-nucleon crossings are <code class="language-math math-inline">\sigma_g</code> for <code class="language-math math-inline">\mathfrak{p}\mathfrak{p}</code> (<code class="language-math math-inline">c = 1</code>, <code class="language-math math-inline">d = 0</code>), <code class="language-math math-inline">\sigma_g^{-1} = \sigma_g - (q - q^{-1})</code> for <code class="language-math math-inline">\mathfrak{n}\mathfrak{n}</code> (<code class="language-math math-inline">c = 1</code>, <code class="language-math math-inline">d = -(q - q^{-1})</code>), and <code class="language-math math-inline">\tfrac12(\sigma_g + \sigma_g^{-1})</code> for <code class="language-math math-inline">\mathfrak{p}\mathfrak{n}</code> (<code class="language-math math-inline">c = 1</code>, <code class="language-math math-inline">d = -\tfrac12(q - q^{-1})</code>), the expressions for the inverse following from the Hecke relation. Each crossing acts in the standard channel by <code class="language-math math-inline">\rho_{\mathrm{std}}(c\,\sigma_g + d)</code>, a matrix fixed by the pair type and the generator <code class="language-math math-inline">\sigma_g</code>. In a basis in which <code class="language-math math-inline">\rho_{\mathrm{std}}(\sigma_g)</code> acts as multiplication by <code class="language-math math-inline">\sigma_g</code> on <code class="language-math math-inline">\mathrm{span}\{\sigma_g, 1\}</code>, this is</p>
+<pre><code class="language-math math-display">  T^{\mathrm{std}}(c, d) = \begin{pmatrix} c(q - q^{-1}) + d &#x26; c \\ c &#x26; d \end{pmatrix},</code></pre>
+<p>with eigenvalues <code class="language-math math-inline">cq + d</code> and <code class="language-math math-inline">-cq^{-1} + d</code>, using <code class="language-math math-inline">\sigma_g^2 = (q - q^{-1})\sigma_g + 1</code>. <code class="language-math math-inline">\square</code></p>
+<p><strong>The form of the standard term.</strong> Steps (i)–(iv) give the decomposition of <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{N})</code> into a symmetric term, an alternating term, and <code class="language-math math-inline">W_{\mathrm{std}}</code> times the trace of the ordered <code class="language-math math-inline">2\times 2</code> product, which is the displayed formula. A closed form <code class="language-math math-inline">z\,a_\pi + b_\pi</code> for that trace is not claimed. The matrix <code class="language-math math-inline">T^{\mathrm{std}}(c, d)</code> is written in a basis adapted to one generator; <code class="language-math math-inline">\rho_{\mathrm{std}}(\sigma_0)</code> and <code class="language-math math-inline">\rho_{\mathrm{std}}(\sigma_1)</code> are not simultaneously diagonal, so a product involving both generators has to be computed with the two in one common basis before its trace can be put in the form <code class="language-math math-inline">z\,a_\pi + b_\pi</code>. The ordering independence of the full trace then follows from (i) for any two orderings whose standard-channel values agree.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:nucleon-ordering-factorization</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Nucleon-level ordering factorization via jet-descended confinement</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-nucleon-ordering-factorization</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>text</dt><dd>nucleon-ordering-factorization-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

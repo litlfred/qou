@@ -1,0 +1,64 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2202.10298v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-2202.10298v2",
+  "contains": [
+    "library/arxiv-2202.10298v2/sections/sec-front-matter",
+    "library/arxiv-2202.10298v2/sections/sec-000",
+    "library/arxiv-2202.10298v2/sections/sec-001",
+    "library/arxiv-2202.10298v2/sections/sec-002",
+    "library/arxiv-2202.10298v2/sections/sec-003",
+    "library/arxiv-2202.10298v2/sections/sec-004",
+    "library/arxiv-2202.10298v2/sections/sec-005",
+    "library/arxiv-2202.10298v2/sections/sec-006",
+    "library/arxiv-2202.10298v2/sections/sec-007",
+    "library/arxiv-2202.10298v2/sections/sec-008",
+    "library/arxiv-2202.10298v2/sections/sec-009"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "STOKES PHENOMENA, POISSON–LIE GROUPS AND — Let g be a complex semisimple Lie algebra, b± ⊂g a pair of opposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the classical Yang–Baxter\n\n**STOKES PHENOMENA, POISSON–LIE GROUPS AND**\n\n*QUANTUM GROUPS*\n\n27 pp, 11 sections.\n\n**Abstract.** Let g be a complex semisimple Lie algebra, b± ⊂g a pair of opposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the classical Yang–Baxter equations. Let G be the simply–connected Poisson–Lie group corresponding to (g, r), H ⊂B± ⊂G the subgroups with Lie algebras h = b−∩b+ and b±, and G∗= B+ ×H B−the Poisson–Lie group dual of G. G–valued Stokes phenomena were used by Boalch [6, 7] to give a canonical, analytic linearisation of the Poisson–Lie group structure on G∗. Ug–valued Stokes phenomena were used by the ﬁrst author to construct a twist killing the KZ associator, and therefore give a transcendental construction of the Drinfeld–Jimbo quantum group Uℏg [29]. In the present paper, we show that the former construction can be obtained as semiclassical limit of the latter.\n\n**Outline.** Front matter; 1 Introduction; 2 Stokes phenomena and Poisson–Lie groups; 3 Stokes phenomena and quantum groups; 4 The R–matrix as a quantum Stokes matrix; 5 Quantum duality principle and semiclassical ; 6 Semiclassical limit of the dynamical KZ equa; 7 Formal linearisation via quantisation; 8 Analytic linearisation via Stokes data; 9 Isomonodromic deformations; References\n\n**Extracted claims (proposals, not verified).**\n- Theorem: The map S : g∗→G∗is a Poisson map, and generically a local com-\n- Theorem: Let r = R>0 · eιθ be an admissible ray. Then, there is a unique holo-\n- Theorem: The map S ◦ν∨: g∗→G∗is a Poisson map, and generically a local\n- Theorem: (1) J± kills the KZ associator ΦKZ ∈Ug⊗3[[ℏ]]o, that is\n- Theorem: (1) (Ug[[ℏ]], ∆+, R+) is a quantisation of (g, r).\n- Theorem: U′ is a topologically free k[[ℏ]]–module, and a sub Hopf algebra",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-12-01"
+    }
+  ],
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "basis": "arXiv abstract page (https://export.arxiv.org/abs/2202.10298v2), license link, read 2026-12-01. PDF fetched from https://export.arxiv.org/pdf/2202.10298v2 for ingestion and not committed anywhere (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\"); it is re-fetchable by its arXiv id.",
+    "written_by": "F12e ingest (session_01EucfRqbTahMRmJVKhaFcEe)"
+  },
+  "meta": {
+    "doc_id": "arxiv-2202.10298v2",
+    "title_source": "slug",
+    "source_file": "2202.10298v2.pdf",
+    "source_sha256": "dca0d4c435cc5baad5056f868e7ce4357216cd1f9efc3ef4538d00e2901d5928",
+    "pages": 27,
+    "arxiv": {
+      "id": "2202.10298",
+      "version": "2",
+      "primary_class": "math.QA",
+      "stamp_date": "11 Mar 2022"
+    },
+    "doi": null,
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:seniority-alpha-preformation-and-qalpha-split",
+  "kind": "proposition",
+  "title": "Self-consistent $Q_\\alpha$ error decomposition and Mayer--Jensen seniority-$0$ $\\alpha$-preformation algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-seniority-alpha-preformation-and-qalpha-split"
+  ],
+  "cites": [
+    "references/mayer1949",
+    "references/mayer1955",
+    "references/gamow1928"
+  ],
+  "tags": [
+    "alpha-decay",
+    "q-value",
+    "preformation",
+    "seniority",
+    "mayer-jensen",
+    "shell-closure",
+    "binding-slope"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SeniorityAlphaPreformation.seniority_alpha_preformation_and_qalpha_split_package",
+  "text": "seniority-alpha-preformation-and-qalpha-split.md",
+  "leanSource": "seniority-alpha-preformation-and-qalpha-split.lean",
+  "provenance": "authored"
+}

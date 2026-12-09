@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "mtxi",
+  "dcterms:title": "m_τ Path A → underdetermined; live framing is operator-valued ℓ=3 branching (conj:s5-so3-fiber-action)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-16T02:45:00Z",
+  "dcterms:modified": "2026-06-21T19:39:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qz9k/",
+    "dcterms:identifier": "qz9k",
+    "dcterms:title": "Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/mtxi--mtau-path-a-operator-branching.md"
+  },
+  "dcterms:description": "User pick (option 2): \"pursue m_τ Path A — derive ξ_ℓ(q) analytically (the non-Koide route)\".\n\n## Result (2026-06-16) — Path A underdetermined; redirected to the keystone; pending human close\n\nFinding: [`docs/audits/2026-06-16-mtau-and-binding-converge-on-s5so3-keystone.md`](../docs/audits/2026-06-16-mtau-and-binding-converge-on-s5so3-keystone.md).\n\n- **Path A (ξ_ℓ·Vol_q^tower) is structurally UNDERDETERMINED** (corpus-map this session):\n  lepton V̂_i unpublished; the witness `f-ell-derivation-via-per-braid-mass-tower` records\n  \"FAR >50% from CODATA — proton V̂ doesn't give muon mass\"; bar-symmetry + Kashaev\n  constraints don't uniquely fix ξ_ℓ (infinite bar-even subring; Kashaev pins only q→1).\n  No candidate functional form in the corpus. Only the forbidden Path-B fit would \"close\" it.\n- **Live framing instead:** operator-valued generation branching — electron ℓ=1→(3,1,1),\n  muon ℓ=2→(3,2), **tau = ℓ=3** — gated on `conj:s5-so3-fiber-action` (the open H₅→H₃\n  geometric fibre map / cross-algebra functor, formalized as scaffold + conditional class in\n  `S5SO3FiberAction.lean` / `GapA4MuonBranching.lean`).\n- Koide stays a fit (`k9td`); but QOU's real generation structure is the icosahedral ℓ-degree\n  branching (not Z/3) — a small refinement of the k9td \"no generation structure\" point.\n- **No probe run, no fit** — keystone is owner-gated multi-session research."
+}

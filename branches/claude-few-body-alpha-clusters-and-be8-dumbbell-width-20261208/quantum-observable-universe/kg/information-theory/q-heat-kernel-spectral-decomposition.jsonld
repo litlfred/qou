@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-q-heat-kernel-spectral-decomposition",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:q-heat-kernel-spectral-decomposition",
+  "kind": "conjecture",
+  "title": "Peter--Weyl spectral decomposition of the $q$-heat kernel",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl",
+    "papers/quantum-observable-universe/blocks/def-categorical-fourier",
+    "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat"
+  ],
+  "tags": [
+    "q-heat-equation",
+    "peter-weyl",
+    "heat-kernel",
+    "hecke",
+    "wedderburn",
+    "archimedean"
+  ],
+  "text": "q-heat-kernel-spectral-decomposition.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,420 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1211.7094v2",
+  "title": "arxiv-1211.7094v2",
+  "variant": "pdf",
+  "pages": 5,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 871,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "solid-state spin",
+          "heading": false
+        },
+        {
+          "term": "solid-state electronic",
+          "heading": false
+        },
+        {
+          "term": "spin coherence",
+          "heading": false
+        },
+        {
+          "term": "coherence time",
+          "heading": false
+        },
+        {
+          "term": "spin relaxation",
+          "heading": false
+        },
+        {
+          "term": "longitudinal spin",
+          "heading": false
+        },
+        {
+          "term": "pulse sequences",
+          "heading": false
+        },
+        {
+          "term": "diamond surface",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1211.7094v2 [quant-ph] 6 Dec 2012 Solid-state electronic spin coherence time approaching one second N. Bar-Gill,1, 2 L. M. Pham,3 A. Jarmola,4 D. Budker,4, 5 and R. L. Walsworth1, 2 1Harvard-Smithsonian Center for Astrophysics, Cambridge, MA 02138, USA 2Department of Physics, Harvard University, Cambridge MA 02138, USA 3School of Engineering and Applied Sciences, Harvard University, Cambridge, MA 02138, USA",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 715,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pumping pulse",
+          "heading": false
+        },
+        {
+          "term": "pulse sequence",
+          "heading": false
+        },
+        {
+          "term": "cpmg sequence",
+          "heading": false
+        },
+        {
+          "term": "spin relaxation",
+          "heading": false
+        },
+        {
+          "term": "spin coherence",
+          "heading": false
+        },
+        {
+          "term": "nitrogen temperature",
+          "heading": false
+        },
+        {
+          "term": "longitudinal spin",
+          "heading": false
+        },
+        {
+          "term": "liquid nitrogen",
+          "heading": false
+        }
+      ],
+      "extract": "|−1〉 E 3 A 3 2 532 nm MW singlet states |+1〉 |0〉 638-800 nm V N C (a) (b) (c) τ τ τ τ 2τ 2τ τ τ 2τ 2τ 532 nm Polarization Polarization Readout Readout x π 2( )x x -x MW (π)y (π)y (π)y (π)y (π)y (π)y (π)y (π)y τ τ Time Time π 2( ) π 2( ) π 2( ) FIG. 1. (a) Lattice structure of diamond with a nitrogen- vacancy (NV) color center. (b) Energy-level schematic of the negatively-charged NV center. (c) Measurement scheme:",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 852,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cpmg pulses",
+          "heading": false
+        },
+        {
+          "term": "coherence time",
+          "heading": false
+        },
+        {
+          "term": "thermoelectric cooling",
+          "heading": false
+        },
+        {
+          "term": "relaxation time",
+          "heading": false
+        },
+        {
+          "term": "induced decoherence",
+          "heading": false
+        },
+        {
+          "term": "abundance diamond",
+          "heading": false
+        },
+        {
+          "term": "spin bath",
+          "heading": false
+        },
+        {
+          "term": "nuclear spins",
+          "heading": false
+        }
+      ],
+      "extract": "sequences with larger n. At T = 160 K, a temperature that can be reached using thermoelectric cooling rather than cryogenic ﬂuids, we found T2 = 40(8) ms, which is an order of magnitude longer than any previous NV T2 measurement. Thus, combined dynamical decoupling and thermoelectric cooling provides a practical way to greatly increase the NV spin coherence time, which could beneﬁt many applications of NV ensembles,",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 937,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cpmg pulse",
+          "heading": false
+        },
+        {
+          "term": "spin coherence",
+          "heading": false
+        },
+        {
+          "term": "pulse sequences",
+          "heading": false
+        },
+        {
+          "term": "jelezko",
+          "heading": false
+        },
+        {
+          "term": "coherence time",
+          "heading": false
+        },
+        {
+          "term": "diamond samples",
+          "heading": false
+        },
+        {
+          "term": "wrachtrup",
+          "heading": false
+        },
+        {
+          "term": "lukin",
+          "heading": false
+        }
+      ],
+      "extract": "teractions, since CPMG pulse sequences aﬀect the NV spin and its NV spin-bath at the same time, thus can- celing the decoupling eﬀect. Other techniques, such as WAHUHA and MREV pulse sequences[23, 24], may be applied to address this issue. We note that achieving long NV spin coherence times in diamond samples with high impurity concentration (∼1 ppm) is a crucial step toward creating non-classical states of NV",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 286,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lukin",
+          "heading": false
+        },
+        {
+          "term": "cappellaro",
+          "heading": false
+        },
+        {
+          "term": "maze",
+          "heading": false
+        },
+        {
+          "term": "stanwix",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "walsworth",
+          "heading": false
+        }
+      ],
+      "extract": "[20] P. L. Stanwix, L. M. Pham, J. R. Maze, D. Le Sage, T. K. Yeung, P. Cappellaro, P. R. Hemmer, A. Yacoby, M. D. Lukin, and R. L. Walsworth, Phys. Rev. B 82, 201201 (2010). [21] J. R. Maze, J. M. Taylor, and M. D. Lukin, Phys. Rev. B 78, 094303 (2008). [22] V. M. Acosta, E. Bauch, M. P. Ledbetter, C. Santori, K.-M. C. Fu, P. E. Barclay, R. G. Beausoleil, H. Linget, J. F. Roch, F. Treussart, S. Chemerisov, W.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "spin coherence",
+      "heading": true
+    },
+    {
+      "term": "cpmg pulse",
+      "heading": false
+    },
+    {
+      "term": "coherence time",
+      "heading": true
+    },
+    {
+      "term": "spin relaxation",
+      "heading": true
+    },
+    {
+      "term": "spin decoherence",
+      "heading": false
+    },
+    {
+      "term": "solid-state spin",
+      "heading": false
+    },
+    {
+      "term": "pulse sequences",
+      "heading": false
+    },
+    {
+      "term": "longitudinal spin",
+      "heading": true
+    },
+    {
+      "term": "electronic spin",
+      "heading": false
+    },
+    {
+      "term": "pumping pulse",
+      "heading": false
+    },
+    {
+      "term": "spin bath",
+      "heading": false
+    },
+    {
+      "term": "control pulses",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "(a) Lattice structure of diamond with a nitrogenvacancy (NV) color center. (b) Energy-level schematic of the negatively-charged NV center. (c) Measurement scheme: initialization and readout using 532 nm light, between which Carr-Purcell-Meiboom-Gill (CPMG) dynamical decoupling",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Measured NV spin coherence decay used to determine T2 for n-pulse CPMG sequences (colored data points and solid line ﬁts to data), and longitudinal spin relaxation used to determine T1 (black data points and dashed line ﬁts to data), at (a) T = 300 K and (b) T = 160 K",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "(a) Measured coherence time T2 as a function of the number of pulses n in the applied CPMG sequence, for temperatures from 77 - 300 K. For T=160 K and above, the corresponding measured longitudinal relaxation time T1 is plotted as a dashed line",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 5,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 5 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1211.7094v2"
+  }
+}

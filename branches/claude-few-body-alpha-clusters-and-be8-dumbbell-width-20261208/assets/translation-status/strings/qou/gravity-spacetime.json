@@ -1,0 +1,136 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "gravity-spacetime",
+ "hashes": {
+  "ar": "f97a4d26f11f8256",
+  "es": "8a04884540703e99",
+  "fr": "077f7d862e38254e",
+  "ru": "3bb8e07348b91ac8",
+  "zh": "5bf14550ac8fc3c8"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Gravity and Spacetime Emergence",
+   "hash": "ffc94e4de3ed958f",
+   "sources": [
+    "folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجاذبية وانبثاق الزمكان",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Gravedad y emergencia del espacio-tiempo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Gravitation et émergence de l'espace-temps",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гравитация и возникновение пространства-времени",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "引力与时空的涌现",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Introduction",
+   "hash": "892cb66c940d53ee",
+   "sources": [
+    "folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مقدمة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Introducción",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Introduction",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Введение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "引言",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Positioning against canonical quantum-gravity programmes",
+   "hash": "d3e0fcc7a55d8a33",
+   "sources": [
+    "folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التموضع مقابل برامج الجاذبية الكمومية القانونية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Posicionamiento frente a los programas canónicos de gravedad cuántica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Positionnement par rapport aux programmes canoniques de gravitation quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Позиционирование относительно канонических программ квантовой гравитации",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "与正则量子引力纲领的比较定位",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

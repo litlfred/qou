@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bring M3: G-equivariant cell structure of a compact Riemann surface, with chi = 2 - 2g (discharges hX/hY of genus_eq_four_of_cellular) (qou-m3tr)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m3tr",
+  "dcterms:title": "Bring M3: G-equivariant cell structure of a compact Riemann surface, with chi = 2 - 2g (discharges hX/hY of genus_eq_four_of_cellular)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-18T19:26:09Z",
+  "dcterms:modified": "2026-11-28T22:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m3tr--bring-m3-equivariant-triangulation-chi-2-2g.md"
+  },
+  "dcterms:description": "**For agy.** Written 2026-11-18 by the Bring-foundations thread at ofri's request (\"bean up for agy to do: C + A\"). Parent bean `qou-qhcr` must never be closed.\n\n## Context\n\nBranch `claude/bring-foundations-handover-2026-11-17` (draft PR litlfred/qou#8365, issue #8364) proves genus 4 for the QOU surface from:\nan A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irreducible.\n\n- `folio/quantum-observable-universe/lean/QOU/BringsSurface/IrreducibleH1ForcesGenusFour.lean` — the Riemann–Hurwitz arithmetic (core Lean, sorry-free).\n- `folio/quantum-observable-universe/lean/QOU/BringsSurface/RiemannHurwitzCellular.lean` — Riemann–Hurwitz proved from orbit–stabilizer (`riemann_hurwitz_cellular`, `rh_of_cellular`), and the capstone `genus_eq_four_of_cellular`. Sorry-free; axioms propext, Classical.choice, Quot.sound.\n\nThe capstone still takes these as **hypotheses** (they are named in its signature):\n- the cell data `V E F` with `MulAction G` on each;\n- `hEA hFA hES hFS`: G acts freely on edges and faces;\n- `hXA hXS`: χ(X) = |V| − |E| + |F| = 2 − 2g;\n- `hYA hYS`: the quotient orbit counts give χ(X/G) = 2 − 2h.\n\n## Task\n\nDischarge those hypotheses. That means: a compact Riemann surface X of genus g with a finite group G acting holomorphically admits a G-equivariant cell structure with all branch points among the vertices, free action on edges and faces, χ = 2 − 2g, and the quotient complex has χ = 2 − 2h.\n\nThis is a large Mathlib gap: Mathlib has no compact Riemann surfaces, no triangulations of surfaces, and no Euler characteristic of a surface. Realistic sub-steps, in order:\n\n1. **Combinatorial surface model first.** Define a finite combinatorial surface (e.g. a rotation system / ribbon graph, or a finite simplicial 2-complex whose links are cycles) with a G-action. Prove that the quotient by a free-on-edges-and-faces action is again such a complex, with orbit sets as its cells. This alone makes `hY` a consequence of `hX` plus the model, and is achievable now.\n2. **Genus of the model.** Define genus combinatorially, g := (2 − χ)/2 for a connected orientable model, and prove χ is even. Then `hX` becomes a definition.\n3. **Bridge to analysis (open, large).** Show a compact Riemann surface with a holomorphic G-action has such a model. This needs triangulation of compact surfaces, which is not in Mathlib. Treat it as a conditional class (AGENTS.md §3b-cond) carrying the triangulation as a hypothesis, NOT as an axiom, and say so in its name and docstring.\n\n## Rules\n\n- No `sorry` without `-- Ref:` (use `[farkas-kra1992]` §V.1 or `[leitner2026]`). No `: True`, no self-assuming projection. Generic `R`/types where possible (§7c).\n- Step 3 must not be counted as \"proved\". Report what is proved and what stays a hypothesis.\n- Ask ofri before opening a math PR in qou. Merge only on his tap.\n\n## How to verify\n\nLean is not installable via elan here (release.lean-lang.org 403). Download the GitHub release `lean-4.24.0-linux.tar.zst`, decompress it with python `zstandard`, restore Mathlib oleans from branch `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`, and run\n`lean -DautoImplicit=false -s 65536 <file>` with LEAN_PATH set to the restored olean dirs. Then run `#print axioms` on new declarations. Do not run `lake build`: it evicts the restored cache.\n\n## 2026-11-20 — W9 (session_01VQDpPcjxVSqN8ELUBjiBHk): not attempted this session\n\nSession time went to M1b (#8532). No M3 progress. Sizing for the next agent:\n- Step 1 (the quotient of a combinatorial map / rotation system by a dart-free action is a map whose cells are the orbits) is medium-sized.\n- Step 2 (`χ` even for a connected orientable map) is the genus formula and is hard.\n- Step 3 (triangulation) is a Mathlib gap. Keep it as a §3b-cond class, never an axiom.\n\n## 2026-11-20 — W9: step 1 done, PR #8570\n\n`QOU/RiemannSurface/CombinatorialMapQuotient.lean`, sorry-free; `lean -DautoImplicit=false -s 65536` exit 0.\n- `cycleOrbitsEquiv`: the G-orbits of the cycles of an equivariant dart permutation are in bijection with the cycles of the induced permutation on D/G. Applied to sigma, alpha and sigma*alpha, this gives the V/E/F of the quotient map.\n- `quotPerm_involutive` and `quotAlpha_fixedPointFree`: the quotient is again a map when G acts freely on edges.\n\nOpen:\n- step 2: chi is even, i.e. the genus formula;\n- step 3: triangulation of a compact Riemann surface (Mathlib gap);\n- hX/hY remain hypotheses of the capstone.\n\n## 2026-11-20 — W9: step 2 parity done, PR #8650\n\n`QOU/RiemannSurface/CombinatorialMapEuler.lean`, sorry-free.\n- `euler_even` / `exists_genus`: chi = c(sigma) - c(alpha) + c(sigma alpha) is even, so chi = 2 - 2g with g : Z.\n- Proof: the sign homomorphism, via `sign_eq_neg_one_pow` (sign pi = (-1)^(|D| + c(pi))) and `card_cycles`.\n- No connectivity is needed.\n\n**Still open in step 2:** g >= 0 for a connected map. In permutation form: if <sigma, alpha> is transitive on D, then c(sigma) + c(alpha) + c(sigma alpha) <= |D| + 2. This is the Riemann–Hurwitz / Euler inequality for maps.\n- Triangle inequality plus connectivity gives only N(sigma) + N(alpha) >= n - 1, with N = n - c. That is not enough.\n- Needs an edge-deletion induction. Estimate: multi-session.\n\n**Step 3** (triangulation) is unchanged: a Mathlib gap.\n\n## 2026-11-20 — W9: proof plan for g >= 0 (not formalised)\n\n**Target.** If σ, α ∈ Perm D, α is a fixed-point-free involution, and ⟨σ, α⟩ is transitive on D ≠ ∅, then c(σ) + c(α) + c(σα) ≤ |D| + 2.\n\n**Paper proof.**\n1. Write α = t₁⋯t_k as k = |D|/2 = c(α) disjoint transpositions, and let σⱼ = σ·t₁⋯tⱼ.\n2. **Lemma S:** multiplying by a transposition (a b) changes c by exactly ±1. It is +1 (a split) if a and b are in the same cycle, and −1 (a merge) otherwise.\n3. Track the orbit count of ⟨σ, t₁, …, tⱼ⟩:\n   - it starts at c(σ) and ends at 1 (transitivity);\n   - a split step does not change it, since a and b are already in one orbit;\n   - a merge step lowers it by at most 1.\n4. So the number of merges is m ≥ c(σ) − 1.\n5. Then c(σα) = c(σ) + k − 2m ≤ k − c(σ) + 2, which is the target.\n\n**Mathlib status (searched the olean name strings of `Perm/*`).** There is no Lemma S. The closest results are `card_support_swap_mul` and `support_swap_mul_eq`, which are about supports, not cycle counts. Lemma S must be built from SameCycle(π·swap a b) versus SameCycle π, which is the bulk of the work.\n\n## 2026-11-20 — W9: Lemma S proved, PR #8657\n\n`QOU/RiemannSurface/CycleCountSwap.lean`, sorry-free.\n- `numCycles_mul_swap_of_sameCycle` (+1, split) and `numCycles_mul_swap_of_not_sameCycle` (-1, merge).\n- Proof: cycles avoiding {a,b} coincide; the cycles meeting {a,b} number 1 or 2; the sign forces an odd change.\n\n#8650 (`euler_even`) merged as `50d2e86bc1`.\n\n**Remaining for g >= 0:**\n1. Decompose alpha into disjoint swaps.\n2. Track the class count O_j of the equivalence generated by SameCycle sigma plus the pairs added so far. Need: adding a pair lowers O by at most 1, and SameCycle sigma_j is contained in R_j.\n3. Invariant: c(sigma_j) <= j - c(sigma) + 2 O_j.\n\n## 2026-11-21 — W9: step 2 complete, PR #8715\n\n#8657 (Lemma S) was merged as `213aef6da0`.\n\n`QOU/RiemannSurface/MapGenusNonneg.lean`, sorry-free:\n- `ree_inequality`: c(s)+c(t)+c(st) <= |D| + 2 O(s,t);\n- `map_euler_le_two`: a connected map has chi <= 2;\n- `exists_genus_nonneg`: chi = 2 - 2g with g : N.\n\nCombinatorial M3 is now steps 1+2. **Open:** step 3, triangulation of a compact Riemann surface (Mathlib gap).\n\n## 2026-11-21 — W9: step 3 interface, PR #8719\n\n#8715 (Ree / g >= 0) was merged as `52f65d5c35`.\n\n`QOU/BringsSurface/GenusFourFromEquivariantMap.lean`, sorry-free:\n- hX and hY of the capstone are derived from a connected combinatorial map with G-actions;\n- `chi_eq_neg_six_of_equivariant_map` gives chi = -6 for an A5/S5-equivariant map with cyclic stabilisers and chi in the H^1 = 2W window.\n\n**The only topological gap left in M3:** existence of a G-equivariant map (triangulation with branch points at vertices) for a compact Riemann surface with a holomorphic G-action. This is Rado plus an equivariant refinement. It is a large Mathlib gap and not attempted.\n\nBean stays open.\n\n## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)\n\nAPPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Step 2 (cyclic stabilisers) is now hypothesis-free via #9133; the only gap left is the equivariant triangulation (qou-yslf). Stays in-progress.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-6qbv`: old parent `qou-qhcr` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.\n\n## 2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)\n\nPR #9726 adds `chi_le_neg_six_of_A5_map`, which uses the same map interface (`exists_genus_nonneg`, `quotient_genus`) for the A₅ action alone. The triangulation gap (`qou-yslf`) is unchanged.\n\n\n\n2026-11-27: step 3 narrowed. See qou-yslf,  and ; the lift step is proved in MathlibExt/VoltageLift.lean.\n\n Split-out beans: , .\n\n (Beans: qou-gu23, qou-0nr6.)\n\n\n\n2026-11-27: owner ruling (map-first, docs/coordination/owner-rulings.md). The chain is restated on the finite Bring map: QOU/BringsSurface/BringMapChain.lean proves chi = 30 - 60 + 24 = -6 by counting cosets, plus connectedness, free S5 action on darts (cyclic stabilisers), free A5 action on edges, and agreement with BringRegularMap and HeckeMapFaceSize.bring_VEF (dual convention). Content block lem:bring-map-euler-characteristic. Radó/monodromy (qou-0nr6, qou-gu23) are now backup. Still open: why QOU selects this map (no axiom gives the extremality yet), and A5 is not free on faces of this map.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 7 (`d24ec6e1`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`\n- **Branch:** `claude/drain-m3tr-yslf-equivariant-triangulation-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10187 (`EquivariantSurfaceAndBranchedPullback.lean` 1,341 lines; `qou-0nr6`/`gu23`/`qhcr` stay open) (`b60c4dd21aaf636ffd5a8859af8ddc34b7316619`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-m3tr/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-m3tr</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Bring M3: G-equivariant cell structure of a compact Riemann surface, with chi = 2 - 2g (discharges hX/hY of genus_eq_four_of_cellular)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-11-18T19:26:09Z">2026-11-18 19:26 UTC</time></span>
+      <span>Updated <time datetime="2026-11-28T22:15:00Z">2026-11-28 22:15 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m3tr--bring-m3-equivariant-triangulation-chi-2-2g.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-m3tr--bring-m3-equivariant-triangulation-chi-2-2g.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-m3tr</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-11-18T19:26:09Z">2026-11-18 19:26 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:15:00Z">2026-11-28 22:15 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p><strong>For agy.</strong> Written 2026-11-18 by the Bring-foundations thread at ofri's request ("bean up for agy to do: C + A"). Parent bean <a href="../qou-qhcr/"><code>qou-qhcr</code></a> must never be closed.</p>
+<h2>Context</h2>
+<p>Branch <code>claude/bring-foundations-handover-2026-11-17</code> (draft PR <a href="https://github.com/litlfred/qou/issues/8365">litlfred/qou#8365</a>, <a href="https://github.com/litlfred/qou/issues/8364">issue #8364</a>) proves genus 4 for the QOU surface from:
+an A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irreducible.</p>
+<ul>
+<li><code>folio/quantum-observable-universe/lean/QOU/BringsSurface/IrreducibleH1ForcesGenusFour.lean</code> — the Riemann–Hurwitz arithmetic (core Lean, sorry-free).</li>
+<li><code>folio/quantum-observable-universe/lean/QOU/BringsSurface/RiemannHurwitzCellular.lean</code> — Riemann–Hurwitz proved from orbit–stabilizer (<code>riemann_hurwitz_cellular</code>, <code>rh_of_cellular</code>), and the capstone <code>genus_eq_four_of_cellular</code>. Sorry-free; axioms propext, Classical.choice, Quot.sound.</li>
+</ul>
+<p>The capstone still takes these as <strong>hypotheses</strong> (they are named in its signature):</p>
+<ul>
+<li>the cell data <code>V E F</code> with <code>MulAction G</code> on each;</li>
+<li><code>hEA hFA hES hFS</code>: G acts freely on edges and faces;</li>
+<li><code>hXA hXS</code>: χ(X) = |V| − |E| + |F| = 2 − 2g;</li>
+<li><code>hYA hYS</code>: the quotient orbit counts give χ(X/G) = 2 − 2h.</li>
+</ul>
+<h2>Task</h2>
+<p>Discharge those hypotheses. That means: a compact Riemann surface X of genus g with a finite group G acting holomorphically admits a G-equivariant cell structure with all branch points among the vertices, free action on edges and faces, χ = 2 − 2g, and the quotient complex has χ = 2 − 2h.</p>
+<p>This is a large Mathlib gap: Mathlib has no compact Riemann surfaces, no triangulations of surfaces, and no Euler characteristic of a surface. Realistic sub-steps, in order:</p>
+<ol>
+<li><strong>Combinatorial surface model first.</strong> Define a finite combinatorial surface (e.g. a rotation system / ribbon graph, or a finite simplicial 2-complex whose links are cycles) with a G-action. Prove that the quotient by a free-on-edges-and-faces action is again such a complex, with orbit sets as its cells. This alone makes <code>hY</code> a consequence of <code>hX</code> plus the model, and is achievable now.</li>
+<li><strong>Genus of the model.</strong> Define genus combinatorially, g := (2 − χ)/2 for a connected orientable model, and prove χ is even. Then <code>hX</code> becomes a definition.</li>
+<li><strong>Bridge to analysis (open, large).</strong> Show a compact Riemann surface with a holomorphic G-action has such a model. This needs triangulation of compact surfaces, which is not in Mathlib. Treat it as a conditional class (AGENTS.md §3b-cond) carrying the triangulation as a hypothesis, NOT as an axiom, and say so in its name and docstring.</li>
+</ol>
+<h2>Rules</h2>
+<ul>
+<li>No <code>sorry</code> without <code>-- Ref:</code> (use <code>[farkas-kra1992]</code> §V.1 or <code>[leitner2026]</code>). No <code>: True</code>, no self-assuming projection. Generic <code>R</code>/types where possible (§7c).</li>
+<li>Step 3 must not be counted as "proved". Report what is proved and what stays a hypothesis.</li>
+<li>Ask ofri before opening a math PR in qou. Merge only on his tap.</li>
+</ul>
+<h2>How to verify</h2>
+<p>Lean is not installable via elan here (release.lean-lang.org 403). Download the GitHub release <code>lean-4.24.0-linux.tar.zst</code>, decompress it with python <code>zstandard</code>, restore Mathlib oleans from branch <code>cat/folio-assistant-sci/lake-cache/qou-v4-24-0</code>, and run
+<code>lean -DautoImplicit=false -s 65536 &#x3C;file></code> with LEAN_PATH set to the restored olean dirs. Then run <code>#print axioms</code> on new declarations. Do not run <code>lake build</code>: it evicts the restored cache.</p>
+<h2>2026-11-20 — W9 (session_01VQDpPcjxVSqN8ELUBjiBHk): not attempted this session</h2>
+<p>Session time went to M1b (<a href="https://github.com/litlfred/qou/issues/8532">#8532</a>). No M3 progress. Sizing for the next agent:</p>
+<ul>
+<li>Step 1 (the quotient of a combinatorial map / rotation system by a dart-free action is a map whose cells are the orbits) is medium-sized.</li>
+<li>Step 2 (<code>χ</code> even for a connected orientable map) is the genus formula and is hard.</li>
+<li>Step 3 (triangulation) is a Mathlib gap. Keep it as a §3b-cond class, never an axiom.</li>
+</ul>
+<h2>2026-11-20 — W9: step 1 done, <a href="https://github.com/litlfred/qou/pull/8570">PR #8570</a></h2>
+<p><code>QOU/RiemannSurface/CombinatorialMapQuotient.lean</code>, sorry-free; <code>lean -DautoImplicit=false -s 65536</code> exit 0.</p>
+<ul>
+<li><code>cycleOrbitsEquiv</code>: the G-orbits of the cycles of an equivariant dart permutation are in bijection with the cycles of the induced permutation on D/G. Applied to sigma, alpha and sigma*alpha, this gives the V/E/F of the quotient map.</li>
+<li><code>quotPerm_involutive</code> and <code>quotAlpha_fixedPointFree</code>: the quotient is again a map when G acts freely on edges.</li>
+</ul>
+<p>Open:</p>
+<ul>
+<li>step 2: chi is even, i.e. the genus formula;</li>
+<li>step 3: triangulation of a compact Riemann surface (Mathlib gap);</li>
+<li>hX/hY remain hypotheses of the capstone.</li>
+</ul>
+<h2>2026-11-20 — W9: step 2 parity done, <a href="https://github.com/litlfred/qou/pull/8650">PR #8650</a></h2>
+<p><code>QOU/RiemannSurface/CombinatorialMapEuler.lean</code>, sorry-free.</p>
+<ul>
+<li><code>euler_even</code> / <code>exists_genus</code>: chi = c(sigma) - c(alpha) + c(sigma alpha) is even, so chi = 2 - 2g with g : Z.</li>
+<li>Proof: the sign homomorphism, via <code>sign_eq_neg_one_pow</code> (sign pi = (-1)^(|D| + c(pi))) and <code>card_cycles</code>.</li>
+<li>No connectivity is needed.</li>
+</ul>
+<p><strong>Still open in step 2:</strong> g >= 0 for a connected map. In permutation form: if &#x3C;sigma, alpha> is transitive on D, then c(sigma) + c(alpha) + c(sigma alpha) &#x3C;= |D| + 2. This is the Riemann–Hurwitz / Euler inequality for maps.</p>
+<ul>
+<li>Triangle inequality plus connectivity gives only N(sigma) + N(alpha) >= n - 1, with N = n - c. That is not enough.</li>
+<li>Needs an edge-deletion induction. Estimate: multi-session.</li>
+</ul>
+<p><strong>Step 3</strong> (triangulation) is unchanged: a Mathlib gap.</p>
+<h2>2026-11-20 — W9: proof plan for g >= 0 (not formalised)</h2>
+<p><strong>Target.</strong> If σ, α ∈ Perm D, α is a fixed-point-free involution, and ⟨σ, α⟩ is transitive on D ≠ ∅, then c(σ) + c(α) + c(σα) ≤ |D| + 2.</p>
+<p><strong>Paper proof.</strong></p>
+<ol>
+<li>Write α = t₁⋯t_k as k = |D|/2 = c(α) disjoint transpositions, and let σⱼ = σ·t₁⋯tⱼ.</li>
+<li><strong>Lemma S:</strong> multiplying by a transposition (a b) changes c by exactly ±1. It is +1 (a split) if a and b are in the same cycle, and −1 (a merge) otherwise.</li>
+<li>Track the orbit count of ⟨σ, t₁, …, tⱼ⟩:
+<ul>
+<li>it starts at c(σ) and ends at 1 (transitivity);</li>
+<li>a split step does not change it, since a and b are already in one orbit;</li>
+<li>a merge step lowers it by at most 1.</li>
+</ul>
+</li>
+<li>So the number of merges is m ≥ c(σ) − 1.</li>
+<li>Then c(σα) = c(σ) + k − 2m ≤ k − c(σ) + 2, which is the target.</li>
+</ol>
+<p><strong>Mathlib status (searched the olean name strings of <code>Perm/*</code>).</strong> There is no Lemma S. The closest results are <code>card_support_swap_mul</code> and <code>support_swap_mul_eq</code>, which are about supports, not cycle counts. Lemma S must be built from SameCycle(π·swap a b) versus SameCycle π, which is the bulk of the work.</p>
+<h2>2026-11-20 — W9: Lemma S proved, <a href="https://github.com/litlfred/qou/pull/8657">PR #8657</a></h2>
+<p><code>QOU/RiemannSurface/CycleCountSwap.lean</code>, sorry-free.</p>
+<ul>
+<li><code>numCycles_mul_swap_of_sameCycle</code> (+1, split) and <code>numCycles_mul_swap_of_not_sameCycle</code> (-1, merge).</li>
+<li>Proof: cycles avoiding {a,b} coincide; the cycles meeting {a,b} number 1 or 2; the sign forces an odd change.</li>
+</ul>
+<p><a href="https://github.com/litlfred/qou/issues/8650">#8650</a> (<code>euler_even</code>) merged as <a href="https://github.com/litlfred/qou/commit/50d2e86bc1"><code>50d2e86bc1</code></a>.</p>
+<p><strong>Remaining for g >= 0:</strong></p>
+<ol>
+<li>Decompose alpha into disjoint swaps.</li>
+<li>Track the class count O_j of the equivalence generated by SameCycle sigma plus the pairs added so far. Need: adding a pair lowers O by at most 1, and SameCycle sigma_j is contained in R_j.</li>
+<li>Invariant: c(sigma_j) &#x3C;= j - c(sigma) + 2 O_j.</li>
+</ol>
+<h2>2026-11-21 — W9: step 2 complete, <a href="https://github.com/litlfred/qou/pull/8715">PR #8715</a></h2>
+<p><a href="https://github.com/litlfred/qou/issues/8657">#8657</a> (Lemma S) was merged as <a href="https://github.com/litlfred/qou/commit/213aef6da0"><code>213aef6da0</code></a>.</p>
+<p><code>QOU/RiemannSurface/MapGenusNonneg.lean</code>, sorry-free:</p>
+<ul>
+<li><code>ree_inequality</code>: c(s)+c(t)+c(st) &#x3C;= |D| + 2 O(s,t);</li>
+<li><code>map_euler_le_two</code>: a connected map has chi &#x3C;= 2;</li>
+<li><code>exists_genus_nonneg</code>: chi = 2 - 2g with g : N.</li>
+</ul>
+<p>Combinatorial M3 is now steps 1+2. <strong>Open:</strong> step 3, triangulation of a compact Riemann surface (Mathlib gap).</p>
+<h2>2026-11-21 — W9: step 3 interface, <a href="https://github.com/litlfred/qou/pull/8719">PR #8719</a></h2>
+<p><a href="https://github.com/litlfred/qou/issues/8715">#8715</a> (Ree / g >= 0) was merged as <a href="https://github.com/litlfred/qou/commit/52f65d5c35"><code>52f65d5c35</code></a>.</p>
+<p><code>QOU/BringsSurface/GenusFourFromEquivariantMap.lean</code>, sorry-free:</p>
+<ul>
+<li>hX and hY of the capstone are derived from a connected combinatorial map with G-actions;</li>
+<li><code>chi_eq_neg_six_of_equivariant_map</code> gives chi = -6 for an A5/S5-equivariant map with cyclic stabilisers and chi in the H^1 = 2W window.</li>
+</ul>
+<p><strong>The only topological gap left in M3:</strong> existence of a G-equivariant map (triangulation with branch points at vertices) for a compact Riemann surface with a holomorphic G-action. This is Rado plus an equivariant refinement. It is a large Mathlib gap and not attempted.</p>
+<p>Bean stays open.</p>
+<h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Step 2 (cyclic stabilisers) is now hypothesis-free via <a href="https://github.com/litlfred/qou/issues/9133">#9133</a>; the only gap left is the equivariant triangulation (<a href="../qou-yslf/">qou-yslf</a>). Stays in-progress.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-6qbv/"><code>qou-6qbv</code></a>: old parent <a href="../qou-qhcr/"><code>qou-qhcr</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, <a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a> adds <code>chi_le_neg_six_of_A5_map</code>, which uses the same map interface (<code>exists_genus_nonneg</code>, <code>quotient_genus</code>) for the A₅ action alone. The triangulation gap (<a href="../qou-yslf/"><code>qou-yslf</code></a>) is unchanged.</p>
+<p>2026-11-27: step 3 narrowed. See <a href="../qou-yslf/">qou-yslf</a>,  and ; the lift step is proved in MathlibExt/VoltageLift.lean.</p>
+<p>Split-out beans: , .</p>
+<p>(Beans: <a href="../qou-gu23/">qou-gu23</a>, <a href="../qou-0nr6/">qou-0nr6</a>.)</p>
+<p>2026-11-27: owner ruling (map-first, docs/coordination/owner-rulings.md). The chain is restated on the finite Bring map: QOU/BringsSurface/BringMapChain.lean proves chi = 30 - 60 + 24 = -6 by counting cosets, plus connectedness, free S5 action on darts (cyclic stabilisers), free A5 action on edges, and agreement with BringRegularMap and HeckeMapFaceSize.bring_VEF (dual convention). Content block lem:bring-map-euler-characteristic. Radó/monodromy (<a href="../qou-0nr6/">qou-0nr6</a>, <a href="../qou-gu23/">qou-gu23</a>) are now backup. Still open: why QOU selects this map (no axiom gives the extremality yet), and A5 is not free on faces of this map.</p>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 7 (<a href="https://github.com/litlfred/qou/commit/d24ec6e1"><code>d24ec6e1</code></a>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws3-l2-physics</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-m3tr-yslf-equivariant-triangulation-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10187">PR #10187</a> (<code>EquivariantSurfaceAndBranchedPullback.lean</code> 1,341 lines; <a href="../qou-0nr6/"><code>qou-0nr6</code></a>/<code>gu23</code>/<code>qhcr</code> stay open) (<a href="https://github.com/litlfred/qou/commit/b60c4dd21aaf636ffd5a8859af8ddc34b7316619"><code>b60c4dd21aaf636ffd5a8859af8ddc34b7316619</code></a>).</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

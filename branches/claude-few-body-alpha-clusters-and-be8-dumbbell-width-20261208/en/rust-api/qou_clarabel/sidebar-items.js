@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["certify_all_h3_rows","fmt_mpfr_dps","parse_mpfr_str","solve_lp_mpfr"],"mod":["batch"],"struct":["HadronRowLpCertificate","NfGramLpCertificate","RawClarabelLpSolve","WedderburnLpCertificate","WedderburnPartitionDual"],"type":["T"]};

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "4big",
+  "dcterms:title": "Session: Bekenstein/VSL literature review vs QOU",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-02T16:47:10Z",
+  "dcterms:modified": "2026-07-02T16:47:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/4big--session-bekensteinvsl-literature-review-vs-qou.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,1024 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "nist-1086-walls1995",
+  "title": "nist-1086-walls1995",
+  "variant": "pdf",
+  "pages": 20,
+  "tocSource": "undetermined",
+  "tocMethod": "font",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 563,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sustaining amplifier",
+          "heading": false
+        },
+        {
+          "term": "baw quartz",
+          "heading": false
+        },
+        {
+          "term": "quartz resonator",
+          "heading": false
+        },
+        {
+          "term": "quartz oscillators",
+          "heading": false
+        },
+        {
+          "term": "resonator quality",
+          "heading": false
+        },
+        {
+          "term": "amplifier coupled",
+          "heading": false
+        },
+        {
+          "term": "frequency stability",
+          "heading": false
+        },
+        {
+          "term": "leeson model",
+          "heading": false
+        }
+      ],
+      "extract": "THE QUEST TO UNDERSTAND AND REDUCE l/f NOISE IN AMPLIFIERS AND BAW QUARTZ OSCILLATORS Fred L. Walls National Institute of Standards and Technology Boulder, CO 80303 USA ABSTRACT This paper attempts to trace the highlights in the development of precision oscillators from a historical point of View and speculates on further improvements in their 1Kperformance. Using Lason's model the closed loop phase modulation",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 533,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "frequency stabiity",
+          "heading": false
+        },
+        {
+          "term": "loop bandwidth",
+          "heading": false
+        },
+        {
+          "term": "timedomain frequency",
+          "heading": false
+        },
+        {
+          "term": "flicker",
+          "heading": false
+        },
+        {
+          "term": "frequency stability",
+          "heading": false
+        },
+        {
+          "term": "noise",
+          "heading": false
+        },
+        {
+          "term": "fourier frequencies",
+          "heading": false
+        },
+        {
+          "term": "resonators",
+          "heading": false
+        }
+      ],
+      "extract": "resonator. Squaring both sides and taking the Fourier transform of both sides yields S,\"(f)=-s 1 , ( f ) 44: * where SYo\"(f) is the PSD ofdractional frequency fluctuations of the oscillator due to PM noise of s,+loop(f), within the loop. sy<f, can be expressed in terms of the PM noise ofthe oscillator as Equations 1-3 allows us to finally obtain the PM noise of the oscillator within the bandwidth of the resonator as",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 403,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fiequency stability",
+          "heading": false
+        },
+        {
+          "term": "oscillators",
+          "heading": false
+        },
+        {
+          "term": "equency",
+          "heading": false
+        },
+        {
+          "term": "mhz",
+          "heading": false
+        },
+        {
+          "term": "warner",
+          "heading": false
+        },
+        {
+          "term": "fiom",
+          "heading": false
+        },
+        {
+          "term": "resonator",
+          "heading": false
+        },
+        {
+          "term": "overtone",
+          "heading": false
+        }
+      ],
+      "extract": "Most probable internal friction wrves foc quartz: exdudii mounting loss '. 20 10 1 .o 0.5 0.2 I I I I I I l l I 0.2 0.5 1.0 2 5 10 20 50 100 Resonator Frequency (MHz) Fig. 2 Resonator Q factor versusfi.equency for 15,30, and 90 mm guar& plates in vacuum. The dashed line shows the product of Q v where vis the resonance Pequenq. Adnptedfiom Warner, 1960 [9]. a. BW = 1d KZ b. BW = Id Hz . 1 d 10\" 10\" T(S) Fig. 3",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 472,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sulzer oscillator",
+          "heading": false
+        },
+        {
+          "term": "fiom sulzer",
+          "heading": false
+        },
+        {
+          "term": "mhz oscillators",
+          "heading": false
+        },
+        {
+          "term": "quartz oscillators",
+          "heading": false
+        },
+        {
+          "term": "curve fiom",
+          "heading": false
+        },
+        {
+          "term": "curve dfiom",
+          "heading": false
+        },
+        {
+          "term": "curve afiom",
+          "heading": false
+        },
+        {
+          "term": "fractionalfiequency stability",
+          "heading": false
+        }
+      ],
+      "extract": "and many present day oscillators are their size, power, and higher PM flicker noise. The pioneering work of Don W o r d and Art Wainwright [ 191, who introduced an unbypassed resistor in the emitter leg of a transistor to reduce the phase modulation, was incorporated into an oscillator by Helmut Brandenberger [20]. The major advantage over the Sulzer oscillator was that the phase noise from approximately 0.5 Hi to 1",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 312,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mounting structure",
+          "heading": false
+        },
+        {
+          "term": "resonators",
+          "heading": false
+        },
+        {
+          "term": "electrodes",
+          "heading": false
+        },
+        {
+          "term": "oscillators",
+          "heading": false
+        },
+        {
+          "term": "noise",
+          "heading": false
+        },
+        {
+          "term": "fiom",
+          "heading": false
+        },
+        {
+          "term": "mhz",
+          "heading": false
+        },
+        {
+          "term": "quartz",
+          "heading": false
+        }
+      ],
+      "extract": "This challenge of producing oscillators with reduced wide band PM noise was first taken up by Charles Stone around 1975. Over the course of the next several years he produced a series of oscillators fiom 5 h4Hz to 100 MHz using A T a t resonators in which the flicker FM noise of the resonator dominated to much higher fiequencies. Typically these oscillators had PM noise floors of lower than previous oscillators and",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 525,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bva resonator",
+          "heading": false
+        },
+        {
+          "term": "norton oscillators",
+          "heading": false
+        },
+        {
+          "term": "frequency stability",
+          "heading": false
+        },
+        {
+          "term": "fractional frequency",
+          "heading": false
+        },
+        {
+          "term": "achieve fractional",
+          "heading": false
+        },
+        {
+          "term": "quartz",
+          "heading": false
+        },
+        {
+          "term": "stability below",
+          "heading": false
+        },
+        {
+          "term": "mhz",
+          "heading": false
+        }
+      ],
+      "extract": "I 0.' r v 0\" 1 0 \" '......I ' . '......I ' . . . . * . . I ' '.A I u3 .t (SI 1 0' Fig. 13 Fractional frequency stabilig of quartz oscillators in a 1 k f h bandwidth. Curve afrom Warner, 1960 [9] is for a 2.5MHz oscillator. Curve b from Pustar$, 1966 [17], curve cfiom Sulzer, 1968 [18J curve dpom Brandenberger, 1971 [20], and curve e from Stone, 1989 [22J are 5 MHz oscillators. In 1978 we were SUM at NBS in",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 600,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "thermal stability",
+          "heading": false
+        },
+        {
+          "term": "frequency stability",
+          "heading": false
+        },
+        {
+          "term": "dynamic temperature",
+          "heading": false
+        },
+        {
+          "term": "resonators",
+          "heading": false
+        },
+        {
+          "term": "noise",
+          "heading": false
+        },
+        {
+          "term": "q-factor",
+          "heading": false
+        },
+        {
+          "term": "primary mode",
+          "heading": false
+        },
+        {
+          "term": "less sensitive",
+          "heading": false
+        }
+      ],
+      "extract": "h v 8\" -110 -120 -im s -140 -1% -im 1 IO 100 IQX) 1\" I\" f (H4 Fig. 16 Frequency stability ofBVA quart2 oscillators. From Norton, 1994 [28]. Table XI shows the approximate fiequency offsets because of temperature cycling of the oven due to the static thermal sensitivity of A T a t resonators versus temperature offset of the oven from turnover. Unfortunately the dynamic temperature coefficient dominates these static",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 341,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "versus q-factor",
+          "heading": false
+        },
+        {
+          "term": "unloaded",
+          "heading": false
+        },
+        {
+          "term": "resonators",
+          "heading": false
+        },
+        {
+          "term": "noise",
+          "heading": false
+        },
+        {
+          "term": "quartz",
+          "heading": false
+        },
+        {
+          "term": "mhz",
+          "heading": false
+        },
+        {
+          "term": "mode",
+          "heading": false
+        }
+      ],
+      "extract": "suggested that the l/f noise in all quartz ranaton could be explained by S 4 0 = WQ4. (12) where K+ is a phenomenological constant that would need to be explained by a theory of llf noise. S Fig. 19 [a]. In this case, sycf, should scaleasv. Y Our work with Peter Handel in 1992 suggested that the intrinsic noise in the resonator might be due to the loss of phonons out of the main mode due to scattering 141). This",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 668,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "electroded resonators",
+          "heading": false
+        },
+        {
+          "term": "electrode areas",
+          "heading": false
+        },
+        {
+          "term": "mounting stress",
+          "heading": false
+        },
+        {
+          "term": "carrier frequency",
+          "heading": false
+        },
+        {
+          "term": "noise",
+          "heading": false
+        },
+        {
+          "term": "acoustic volume",
+          "heading": false
+        },
+        {
+          "term": "driscoll",
+          "heading": false
+        },
+        {
+          "term": "volume dependence",
+          "heading": false
+        }
+      ],
+      "extract": "( . M a l.M.04 1.0EWX 1.0EIQ) 1 . m 7 a Fig. 20 Fitting parameters for three proposed models of BA W par& resonator noise versus unloaded Qyactor. From Walls, et. a1 [41]. AT- and SCcuts. It is very interesting that the data seems to fit the volume dependence model much better than any of the other models. This is in direct contrast to the results of Parker who found that the I/f noise in SAW devices scaled as",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 584,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "voltage noise",
+          "heading": false
+        },
+        {
+          "term": "amplifiers",
+          "heading": false
+        },
+        {
+          "term": "common emitter",
+          "heading": false
+        },
+        {
+          "term": "oscillation frequencies",
+          "heading": false
+        },
+        {
+          "term": "circuit configuration",
+          "heading": false
+        },
+        {
+          "term": "pmnoise",
+          "heading": false
+        },
+        {
+          "term": "transistors",
+          "heading": false
+        },
+        {
+          "term": "bjt",
+          "heading": false
+        }
+      ],
+      "extract": "The bottom Line at this point is that although there is some uncertainty, we can still ass&\" that in generaI the l/f noise improves as Q and that the l/f noise is better at lower oscillation frequencies than at higher oscillation frequencies. We do not understand the origin of llf noise in quartz crystal resonators, nor do we even understand how the l/f noise should scale with frequency. We do, however, have a",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 677,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sustaining amplifier",
+          "heading": false
+        },
+        {
+          "term": "thermal noise",
+          "heading": false
+        },
+        {
+          "term": "sustaining stage",
+          "heading": false
+        },
+        {
+          "term": "measurement noise",
+          "heading": false
+        },
+        {
+          "term": "lower noise",
+          "heading": false
+        },
+        {
+          "term": "flicker",
+          "heading": false
+        },
+        {
+          "term": "baw crystal",
+          "heading": false
+        },
+        {
+          "term": "frequency stability",
+          "heading": false
+        }
+      ],
+      "extract": "modulation of the impedance at various terminals generates the PM noise. We find that the PM noise has a dependence on carrier frequency that is often higher than that of the AM noise. 5 MHz AM and PM Noise -*l------- 1 - 7 - - 7 - - . 1 --- Fig. 26 AMand PMnoise ofa jhh% oscillator. From Nelson, et. al.. 1994 [46]. Using this new model for PM and AM noise, we have modified a 5 channel distribution amplifier and",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 618,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quartz oscillators",
+          "heading": false
+        },
+        {
+          "term": "quartz crystal",
+          "heading": false
+        },
+        {
+          "term": "frequency standards",
+          "heading": false
+        },
+        {
+          "term": "oscillator noise",
+          "heading": false
+        },
+        {
+          "term": "ieee trans",
+          "heading": false
+        },
+        {
+          "term": "eva ferre-pikal",
+          "heading": false
+        },
+        {
+          "term": "atomic frequency",
+          "heading": false
+        },
+        {
+          "term": "primary frequency",
+          "heading": false
+        }
+      ],
+      "extract": "A breakthrough in understanding llf noise in resonators will, in my opinion, require a reexamination of the effects of stress and nonlinear coupling to the various modes of the resonator. Thermal effects limit the ffequenq stability of many oscillators; however, the technology to remove temperature effects on quartz oscillators in benign environments is presently available [6,30- 321. 1 0 1 4 1 ' .....*I ' ' ' '",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 723,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quartz resonators",
+          "heading": false
+        },
+        {
+          "term": "quartz oscillators",
+          "heading": false
+        },
+        {
+          "term": "quartz crystal",
+          "heading": false
+        },
+        {
+          "term": "quality quartz",
+          "heading": false
+        },
+        {
+          "term": "freq",
+          "heading": false
+        },
+        {
+          "term": "ieee trans",
+          "heading": false
+        },
+        {
+          "term": "contr",
+          "heading": false
+        },
+        {
+          "term": "symp",
+          "heading": false
+        }
+      ],
+      "extract": "[18] D.J. Glaze, \"Improvements in atomic cesium beam frequency standards at the National Bureau of Standards,\" IEEE Trans. Instrum. Meas., vol. LM-19, pp. 156-160, 1970. [I91 D. Halford, A.E. Wainwright, and J.A Barnes, \"Flicker noise of the phase in rf amplifiers and frequency multipliers: characterization, cause, and cure,\" hoc. 22nd Ann. Symp. Freq. Contr, [20] H. Brandenberger, F. Hadorn, D. Word, and J.H.",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 147,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "contr",
+          "heading": false
+        },
+        {
+          "term": "nelson",
+          "heading": false
+        },
+        {
+          "term": "ieee",
+          "heading": false
+        },
+        {
+          "term": "walls",
+          "heading": false
+        }
+      ],
+      "extract": "[46] L.M. Nelson, C.W. Nelson, and F.L. Walls, \"Relationship of Ah4 and PM noise in selected rf oscillators, Roc. IEEE Trans. UFFC, vol. 41, 1994, pp. 680684. [47] F.L. Walls, E.S. Ferre-Pikal and S.R Jeffers, \"The origin of l/f PM and AM noise in bipolar junction transistor amplifiers,\" Prw. 1995 IEEE Freq. Contr. Symp., 1995, to be published. (481 E.S. Ferre-Pilral, FL. Walls and C.W. Nelson, \"Design criteria for",
+      "extractCut": true
+    },
+    {
+      "id": "page-015",
+      "number": null,
+      "title": "Page 15",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 5,
+      "summary": null,
+      "keywords": [],
+      "extract": "_(no text on this page)_",
+      "extractCut": false
+    },
+    {
+      "id": "page-016",
+      "number": null,
+      "title": "Page 16",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 214,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oven offset",
+          "heading": false
+        },
+        {
+          "term": "oven parameters",
+          "heading": false
+        },
+        {
+          "term": "oven change",
+          "heading": false
+        },
+        {
+          "term": "turnover temperature",
+          "heading": false
+        }
+      ],
+      "extract": "Table II. Typical frequency versus temperature coefficients for an A T a t resonator with a turnover temperature of 85 * C as a function of oven parameters. Frequency stability of 1 x AT/dt < 10 nK/s. requires Avlv z 3 x 10' A? + 10\" dTIdtx Oven Offset mK 0 1 10 100 Oven Change fl00 +mK f 10 mK f l m K M.1 mK 3x lo-'' 3x10-\" 3x 3 ~ 1 0 - l ~ 3x lo-\" 5x10-\" 2x10-13 6x10-\" 5x 2x 10\" 6x 6x 2x 6x IO-\" 6x lo-'' 6x10'\"",
+      "extractCut": true
+    },
+    {
+      "id": "page-017",
+      "number": null,
+      "title": "Page 17",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 17,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 59,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "crystal flicker-of-frequency",
+          "heading": false
+        },
+        {
+          "term": "vhf crystal",
+          "heading": false
+        },
+        {
+          "term": "flicker-of-frequency noise",
+          "heading": false
+        }
+      ],
+      "extract": "Table V. VHF Crystal Flicker-of-Frequency Noise: Best Measured Results in Comparison to Walls’ Volume Model Predictions Using Electroded Volume * ** Including contribution of 4-crystal reference oscillator Removing contribution of 4crystal reference oscillator Table VI. VHF Crystal Flicker-of-Frequency Noise: Best Measured Results in Comparison to Walls’ Volume Model Predictions Using Acoustic Energy Volume I I I I",
+      "extractCut": true
+    },
+    {
+      "id": "page-018",
+      "number": null,
+      "title": "Page 18",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 5,
+      "summary": null,
+      "keywords": [],
+      "extract": "_(no text on this page)_",
+      "extractCut": false
+    },
+    {
+      "id": "page-019",
+      "number": null,
+      "title": "Page 19",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 19,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 45,
+      "summary": null,
+      "keywords": [],
+      "extract": "Table E. Typical frequency versus temperature coefficients for an AT-cut resonator With a turnover temperature of 85 C as a function of oven parameters. Frequency stability of 1 x lo-” requires ATldt < 10 ms. Avlv E 3 x lo4 A F + lo5 dT/dt",
+      "extractCut": false
+    },
+    {
+      "id": "page-020",
+      "number": null,
+      "title": "Page 20",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 20,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 53,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "flicker-of-frequency noise",
+          "heading": false
+        },
+        {
+          "term": "reference oscillator",
+          "heading": false
+        },
+        {
+          "term": "model predictions",
+          "heading": false
+        }
+      ],
+      "extract": "Table V. VHF Crystal Flicker-of-Frequency Noise: Best Measured Results in Comparison to Walls’ Volume Model Predictions Using Electrodd Volume * Including contribution of J-crystal reference oscillator ** Removing contribution of 4crystal reference oscillator Table VI. W Ctystal Flicker-of-Frequency Noise: Best Measused Results in Comparison to Walls’ Volume Model Predictions Using Acoustic Energy Volume",
+      "extractCut": false
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "resonator noise",
+      "heading": false
+    },
+    {
+      "term": "noise mhz",
+      "heading": false
+    },
+    {
+      "term": "oscillator noise",
+      "heading": false
+    },
+    {
+      "term": "quartz resonators",
+      "heading": false
+    },
+    {
+      "term": "flicker noise",
+      "heading": false
+    },
+    {
+      "term": "resonator frequency",
+      "heading": false
+    },
+    {
+      "term": "thermal noise",
+      "heading": false
+    },
+    {
+      "term": "llf noise",
+      "heading": false
+    },
+    {
+      "term": "phase noise",
+      "heading": false
+    },
+    {
+      "term": "measurement noise",
+      "heading": false
+    },
+    {
+      "term": "flicker-of-frequency noise",
+      "heading": false
+    },
+    {
+      "term": "crystal resonators",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 20,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p12); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 20 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/nist-1086-walls1995"
+  }
+}

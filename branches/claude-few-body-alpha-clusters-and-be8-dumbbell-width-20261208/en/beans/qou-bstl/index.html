@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open beans whose work has already landed — measured, and it cost this session three times (qou-bstl)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bstl",
+  "dcterms:title": "Open beans whose work has already landed — measured, and it cost this session three times",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T08:40:00Z",
+  "dcterms:modified": "2026-12-03T14:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bstl--open-beans-whose-work-has-already-landed.md"
+  },
+  "dcterms:description": "## The finding\n\nA bean left at `status: todo` after its work has landed is not a bookkeeping\nlapse. AGENTS.md §\"Agent work-plan policy\" makes the bean list the agent's\nsource of truth for \"what next\", so a stale high-priority `todo` sends the next\nagent to re-derive something the corpus already holds.\n\n**It is the corpus-grep failure one level up**, and it defeats the checklist by\nconstruction: paths 1-6 come back clean *because the work is done*, and the only\nthing that disagrees is the tracker the agent trusted enough not to grep.\n\n## Measured, not asserted\n\nOf the first three high-priority `todo` beans this session picked up:\n\n  * `qou-e4eu` — already `completed` by a sibling at 02:12 the same day.\n  * `qou-w2vy` — fixed by `d943f2acfac`, *\"fix(qou-w2vy): port the COO object\n    fallback to atom_character_raw\"*, landed after the bean's own `updated_at`.\n  * `qou-1ucq` — headline claim fixed four days earlier by `df719b5baf1` and\n    `9b00d47036a`, neither absorbed.\n\nTwo of three were done; the third was two-thirds done. Each cost several steps\nof re-derivation before `git log` stopped it.\n\nCorpus-wide, `scripts/bean-completion-candidates.py` reports **82 open beans\n(12 high-priority) whose ID appears in a later commit SUBJECT carrying a\ncompletion verb.**\n\n## The number NOT to quote\n\n**784** open beans have *some* commit naming them after their `updated_at`.\nThat is an upper bound on staleness and nothing more — it catches progress,\nmentions and scope-widening alike. Do not report it as a staleness count; the\nscript deliberately does not print it.\n\n## The candidate list is ~40 % false positives, and both classes are structural\n\nMeasured on the 12 high-priority candidates, at least 5 are visibly not done\nfrom the subject alone:\n\n  * **Partial completion.** *\"ITEM 4 CLOSED\"* closes one item of a queue;\n    *\"named failures drained, but the cascade class recurred\"* says outright the\n    bean survives; *\"item 3 fully closed; the remaining item is …\"* names what\n    is left.\n  * **The verb governs a DIFFERENT bean.** *\"qou-mfst is fixed on main — close\n    it, and name the pattern it shares with qou-lkrd\"* matches on `qou-lkrd`\n    while the verb governs `qou-mfst`. The script flags a multi-id subject\n    rather than guessing.\n\n  * **The verb is QUOTED or NEGATED — the commit reports a REOPENING.** The\n    worst class, because it inverts the meaning. `qou-hok7`'s later subject is\n    *\"resurgence(qou-hok7): deuteron-wall 'resummation closed' is a\n    wrong-transform artifact\"* — `closed` appears **in scare quotes**, inside a\n    subject whose whole point is that the closure was an artifact, and that\n    commit **reopened** the bean. A regex over a subject cannot see quotation\n    marks.\n\nSo this is a READ QUEUE, not a close list. **Do not bulk-close from it.**\n\n## Reading the BODIES raises the rate — measured on four\n\nThe ~40 % above is what is visible from subjects alone. Four high-priority\ncandidates were then opened and read:\n\n| bean | verdict from its own body |\n|---|---|\n| `qou-hok7` | **open** — *\"REOPENED. OPEN next step: q-Borel-Laplace resummation\"* |\n| `qou-54g5` | **open** — *\"Bean stays open on (1)-(4)\"* |\n| `qou-qspc` | **open** — the later commit records a finding, not a closure |\n| `qou-c1ln` | arguably done — *\"the axis is finished as far as anything needs it\"*; the rows still open are explicitly recorded as having **no downstream consumer** |\n\n**Three of four survived the read.** n = 4 is small and I am not turning it into\na rate, but it points one way: expect most of the print-out to survive. The\ntool's value is that it tells you which beans are worth OPENING — not which are\nfinished.\n\n`qou-c1ln` is left for its owner to close. Its remaining rows are open-but-\nconsumerless, which is a scope judgement, and making that call on someone else's\nbean is exactly the bulk-closing this bean warns against.\n\n## Independently corroborated, months earlier, by another agent\n\n`qou-c1ln`'s own body already reached this finding from the other direction:\n\n> *\"Third instance of the same staleness failure in two days … Both are\n> summaries that went stale against work recorded elsewhere in the same corpus,\n> and both were read as current by a later agent … the pattern is worth a\n> systemic look — **a stale-summary check has no owner today**.\"*\n\nThat is this bean's thesis, written by a different agent before this session,\nsitting inside one of the very beans the audit flagged. It went unowned until\nnow. `scripts/bean-completion-candidates.py` is the owner it asked for.\n\n## The audit caught one of mine\n\n`qou-vtau` — I did the work this session, merged it to `main`\n(`3bd8b7689c3`, `711a163a8c1`), and left the bean `todo`. It was found by the\naudit written in the same session to catch this in *other people's* beans.\n\nThat is the argument for the audit rather than for resolving to be more careful:\nan agent that has just spent a session on backlog hygiene will still drop the\nclose. `qou-vtau` is now closed.\n\n## 🛑 CORRECTION — the detector's precision is 2 in 12, not 6 in 10\n\n**I published a false-positive rate of \"~4 in 10\". Having now read all twelve\nhigh-priority candidates, it is 10 in 12.** That overstates the tool's precision\nby roughly 3.5x and it is my error, made by estimating from commit subjects\ninstead of opening the beans.\n\n| verdict | n | beans |\n|---|---|---|\n| **TRUE positive** — work landed, bean stale | **2** | `qou-vtau`, `qou-w2vy` |\n| arguable | 1 | `qou-c1ln` (open rows have no consumer) |\n| **FALSE positive** | **9** | `qou-rstq`, `qou-lkrd`, `qou-mln9`, `qou-f8lit`, `qou-j3w6`, `qou-hok7`, `qou-54g5`, `qou-qspc`, `qou-9iwt` |\n\nEvery one of the nine says it is open, in its own words: *\"Closing it does not\nclose the sum rule\"*; *\"What blocks end-to-end verification now is not a proof\nfailure\"*; *\"REOPENED. OPEN next step\"*; *\"Bean stays open on (1)-(4)\"*;\n*\"What remains of item 1: ...\"*. `qou-9iwt` proposes **three** renames and the\ncommit did **one**.\n\n### A FOURTH false-positive class: deliberately parked\n\n`qou-mln9` reads *\"**Left `todo` deliberately.** ... #5761 is a draft awaiting an\nowner merge decision — until it lands, main stays validate-RED ... **Closing is\nthe author's call.**\"* That bean is not stale; it is correctly parked, with the\nreason stated. No commit-message heuristic can tell a parked bean from a\nforgotten one, because the difference is intent and lives in the body.\n\n### What survives, and what does not\n\n**The phenomenon is real and is NOT weakened by this.** It rests on four\ninstances established by DIRECT inspection — `git log` on a named file, a\nsibling's `completed` status, my own merge commits — not by this tool:\n`qou-e4eu`, `qou-w2vy`, `qou-1ucq`, `qou-vtau`. Two of those four the tool found;\n`qou-e4eu` it correctly excluded (already `completed`), and `qou-1ucq` I found by\nhand.\n\n**The detector does not do what I named it for.** It is not a staleness list. At\n2-in-12 it is a \"beans with related recent activity, worth opening\" list — which\nis still worth 12 reads if it prevents one re-derivation, and today it would have\nprevented two. But that is a much smaller claim than the one this bean shipped\nwith, and the earlier wording is corrected rather than softened.\n\n**A better detector cannot be built from commit messages.** All four\nfalse-positive classes — partial completion, verb-governs-another-bean, quoted\nor negated verb, deliberately parked — are semantic and live in the bean body or\nin the author's intent. The check that works is an agent reading the bean, which\nis what produced this table.\n\n## Next\n\nDone: all 12 read, see the correction above. Two were genuinely stale and\nare closed (`qou-vtau` here; `qou-w2vy` needs its owner). Nothing further is\nqueued on this bean.\n\n\n## A THIRD pathology — duplicates — and a detector for it that DOES NOT WORK\n\nReported as a measured negative. I built a second heuristic this session and it\nfailed in both directions; shipping it would have been worse than not having it.\n\n### The pathology is real\n\n`qou-3v8h` (2026-08-26, 158 lines) and `qou-eu0r` (2026-08-30, 70 lines) are\n**the same defect filed twice, four days apart**: `authorNotes` silently dropped\non `prose` / `table` / `equation` / `diagram`. The later, thinner one does not\nknow what the earlier one records — that a fix **exists on a folio-assistant\nbranch** (`affcec4`, suite green) and has not landed on that repo's `main`. An\nagent who picked `qou-eu0r` would reimplement a fix that exists, which commit\n`8dfba1fa820` explicitly warns against.\n\n`qou-3v8h` itself is **exemplary** and is correctly left open: *\"NOT closing: the\ndefect is fixed on a branch, not in the product. Closing on 'someone has a fix\nsomewhere' is the failure mode this corpus keeps paying for.\"*\n\n### The detector fails on precision AND recall\n\nTitle-token Jaccard over open beans, threshold 0.45:\n\n  * **It MISSED the one pair I had found by reading.** `qou-3v8h` /\n    `qou-eu0r` score **0.375** — below threshold — because one says\n    *\"authorNotes is silently dropped on ...\"* and the other\n    *\"Schema silently drops authorNotes on ...\"*. Same defect, different verbs.\n  * **Nine of its top hits are TITLE TEMPLATES, not duplicates.** Seven\n    `cj*` *\"Conjecture carrier: X (X.lean) — §3b, famous-open\"* beans differ\n    only in the declaration (`QCollatz`, `ClassicalRiemannHypothesis`,\n    `SingleVolumeIrrationality`, …); two more are *\"Remark interpreting\n    [madison2000]\"* vs *\"[gauthier2019]\"*. Boilerplate dominates the token set.\n  * **A 1.00 title match was still a FALSE POSITIVE.** `qou-r3vt` and\n    `qou-ty08` have byte-identical titles — *\"PROVE(lean):\n    instance:archimedean_agreement\"* — and are **different Lean files**:\n    `.../protonExample/archimedean_agreement.lean` vs\n    `.../HabiroResidueSumEquivalence/archimedean_agreement.lean`. The only\n    distinguishing field is the path, which the title omits.\n\nOf three pairs verified by reading: **one likely genuine** (`qou-ii3w`, a 9-line\nstub, vs `qou-csdp`, 85 lines, same audit), **one borderline** (`qou-uea1` /\n`qou-6n93` — the same PDF ingested twice under `…(1).pdf`, but targeting\ndifferent blocks and different sections), **one false positive**.\n\n### Not shipped, deliberately\n\nNo `--dupes` mode was added. A detector with poor precision *and* poor recall is\nworse than none: it would be quoted, and it would both mislead and reassure.\nRecorded here so the next agent does not rebuild it.\n\n**Same shape as the completion heuristic above, which is the durable lesson of\nthis bean:** what makes two beans the same, or one bean finished, lives in their\nbodies and in their authors' intent. Neither is recoverable from titles or\ncommit subjects. The signal that *does* work — `--active` — works precisely\nbecause it asks only WHEN.\n\n\n## Worked 2026-09-05 — the queue read, plus a NEW class this bean does not carry\n\n### The tool's own precision line is now the authority, and it is worse than this bean's tentative note\n\nThe body above says *\"Three of four survived the read ... n = 4 is small and I am not\nturning it into a rate.\"* The script now prints, from a full read of all twelve\nhigh-priority bodies: **MEASURED PRECISION 2 IN 12** — only `qou-vtau` and `qou-w2vy`\nwere genuinely stale. Quote the 2/12, not the 3-of-4.\n\n### Independently reproduced on the SEVEN candidates that postdate that read\n\nThe high-priority list has grown past the twelve; these were unread. Bodies opened:\n\n| bean | verdict from its own body |\n|---|---|\n| `qou-56qy` | **open** — a numbered \"What is still open\" list of 4 items |\n| `qou-cite` | **open** — *\"Latent, and deliberately not fixed here\"* (cause 4, parked) |\n| `qou-f8lit` | **open** — *\"What remains of item 1\"*, a witness description needing a producer re-run |\n| `qou-z9fx` | **open** — records *\"do not ship this detector\"*, a recommendation, not a closure |\n| `qou-keu7` | reads complete; left for its owner |\n| `qou-i7ju` | body says UNBLOCKED; later commit claims CLOSED — left for its owner |\n| `qou-74ns` | **CLOSED by this session** — all three of its \"next steps\" measured individually |\n\nSo **1 of 7 closed**, against a 2-of-12 prior. The two figures agree: this print-out is a\n*worth-opening* list and most of it survives the read. That is now measured twice, by two\nagents, on disjoint samples.\n\n### NEW CLASS — the bean's own REMEDIATION LIST can be stale on arrival\n\nThis bean's taxonomy has four causes, all about the *commit subject* misleading the\nmatcher. `qou-74ns` supplies a fifth, one level in: **the bean body's own \"next honest\nstep\" list can name work that is already done.**\n\n`qou-74ns` item 2 read *\"Decide what `hecke_character_symbolic.py` was meant to name. The\nHoefsmit character route does exist in the corpus under other filenames.\"* Measured: the\nfile exists at `computations/hecke/hecke_character_symbolic.py`, landed by merge\n`b831ff34c3d` on **2026-08-29**, i.e. **six days before that bean's own updated_at of\n2026-09-04T11:15:59Z** — and all five citing derivation chains already write exactly that\npath. An agent following the remediation list would have hunted for a phantom that had\nexisted for a week.\n\nThis is strictly worse than a stale status, because a status says *\"maybe done\"* while a\nnext-step list says *\"do this\"*. `scripts/bean-completion-candidates.py` cannot see it:\nit matches bean IDs in commit subjects, and nothing about that merge names `qou-74ns`.\n\nItem 1 of the same bean carried a **wrong count** in the same way — it says *\"the three\n`T_w(Z,N)` steps\"*; measured across every `computations/*.derivation.json` there are\n**five** without a `script:` note, and all five are correct as they stand (their own text\nsays *\"Pure algebra\"*, and this bean's item 1 already allows dropping the citation when\nthe step is not script-backed).\n\n### Four more instances of the headline pattern, from this session\n\nBeans picked up this session that turned out already resolved by sibling work, none of\nwhich the tracker showed:\n\n* `qou-2ht2` — the bare-array tolerance was already retired.\n* `qou-1b9c` — four \"stale\" witnesses: all three producers re-run, 0 substantive diff,\n  committed values already matching the bean's own post-fix targets.\n* `qou-74ns` — closed above.\n* `qou-3v8h` / `qou-eu0r` — the four-schema zod gap, fixed upstream by folio-assistant\n  `a117daa` and verified by parse; both closed.\n\n**And this bean's own lesson reproduced on me.** I verified `qou-74ns` green early in the\nsession, wrote *\"cheap honest closeout available\"*, and then did not close it — in the\nsame session in which I had read this bean's sentence *\"an agent that has just spent a\nsession on backlog hygiene will still drop the close.\"* It took running the audit to\ncatch it. That is the second recorded instance of the audit catching its own author's\nmiss, after `qou-vtau`.\n\n\n---\n\n## 2026-09-05 — the NORMAL-priority tier has a ~4× higher true-positive rate than the high tier\n\nThe caveat block in `bean-completion-candidates.py` reports **MEASURED PRECISION\n2 IN 12**, and that figure is stamped *\"on the full high-priority list\"*. It has\nsince been read as the tool's precision. It is not — it is the precision **of one\ntier**, and the tier it does not describe behaves very differently.\n\n**Measured 2026-09-05 on the normal/unset-priority tail** (PRs #6804, this\nbranch). Eight candidates read in full; **six closed on evidence**:\n\n| bean | verdict | why |\n|---|---|---|\n| `qou-jgew` | **CLOSED** | both gates cleared; all 6 producers re-run, 0 substantive diffs |\n| `qou-tean` | **CLOSED** | all three freeze mechanisms verified live |\n| `qou-0a0z` | **CLOSED** | WALL-2 sorry-free on main, 6 days after the bean's last update |\n| `qou-jtc6` | **CLOSED** | fix live; and 4 sibling instances surveyed |\n| `qou-rjuj` | **CLOSED** | fix live, probe re-run ASSERTIONS PASS |\n| `qou-y82a` | **CLOSED** | producer hardening + 3 self-corrections all live |\n| `qou-f9th` | open | cause 3, sharply — see below |\n| `qou-myk3` | open | cause 1: 1 of 41 scanners fixed, 40 explicitly \"candidates, NOT a work order\" |\n\n**6 of 8 (75 %) against 2 of 12 (17 %).** Small sample and not a claim about the\nwhole tail, but the direction is large and has a mechanism behind it, below.\n\n### Why the tiers differ — and it is not about the beans\n\nA high-priority bean is one an agent flagged as *important*, so it gets picked up,\nargued with, partially closed, reopened, and superseded — accreting exactly the\nfour structural causes this tool documents. A normal-priority bean is more often\n**one defect, fixed once, status never moved**. The tool is measuring the *shape\nof the bean's history*, not its priority, and priority correlates with how much\nhistory a bean has.\n\n**Practical consequence: read the tail, not the head.** The high tier is where\nthe false positives concentrate, and it is also the tier every prior pass has\nalready read. The ~70 untouched normal-priority candidates are the cheaper half.\n\n### `qou-f9th` is cause 3 in its purest form, and worth naming\n\nThe matched \"later\" commit is `4d86daa3eab` — *\"the certificate corpus is not\nreproducible — closed question, do not retry\"* — which is **precisely the claim\nthe bean's own retraction says was wrong**. The bean was reopened by its author\nas a scope-(b) over-narrowing (*\"I turned a failed probe into a structural\nexclusion and told the next agent not to look\"*). So the completion verb here is\nattached to a *withdrawn* conclusion.\n\nThat is worse than a neutral false positive: acting on it would re-close a bean\nwhose entire current content is the retraction of the thing the commit asserts.\nWhat actually remains in it is an **owner call** — `--write` on 22 re-anchorable\ncertificates rewrites committed published data — not agent work.\n\nGeneralisation for the tool's caveat block: **a completion verb over a claim the\nbean later retracted looks identical to a completion verb over work the bean\nlater absorbed.** Only the body separates them, which is the argument for the\nread queue rather than a filter.\n\nIn-progress in Round 101 PR litlfred/qou#8450.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nRead queue worked again on beans at e19a785 (main shallow since 2026-11-15).\n\n- `bean-completion-candidates.py --all --since 2026-11-15`: 5 candidates (qou-frso, qou-f64g, qou-lz8f, qou-p6tm, qou-7g4i). **0 closed.** qou-p6tm says Markov II is still open; qou-frso says the scale is not derived; qou-7g4i's Lean landed sorry-free in #10864 but was not compiled in this check; qou-f64g and qou-lz8f look done by #10867 (both gates blocking on main) but are owned by the thread fixing the red precision gates.\n- Second pass, by close condition: 119 open beans whose tail says \"close when / awaiting merge / pending PR\". Of the PRs they name, 11 merged; most were the 81xx-83xx batch PRs closed unmerged (#8531). **4 closed**, each on its own stated condition: qou-kb8t (#10909), qou-zspc (#10925), qou-syit (#9469), qou-lww5 (#10915).\n- Read and left open: qou-5lib, qou-y7o7, qou-iiz4 (derivation still open), qou-wg3c, qou-2k68, qou-lpio (needs a check whether #8058 drained all 9), vvcw (Lean sorry-free on main but conditional on a sign-structure class), qou-pn77 (Lean on main, one owner card on choice routing pending).\n\nPrecision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queue, not a close list."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bstl/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-bstl</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Open beans whose work has already landed — measured, and it cost this session three times</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-04T08:40:00Z">2026-09-04 08:40 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bstl--open-beans-whose-work-has-already-landed.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bstl--open-beans-whose-work-has-already-landed.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-bstl</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-04T08:40:00Z">2026-09-04 08:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The finding</h2>
+<p>A bean left at <code>status: todo</code> after its work has landed is not a bookkeeping
+lapse. AGENTS.md §"Agent work-plan policy" makes the bean list the agent's
+source of truth for "what next", so a stale high-priority <code>todo</code> sends the next
+agent to re-derive something the corpus already holds.</p>
+<p><strong>It is the corpus-grep failure one level up</strong>, and it defeats the checklist by
+construction: paths 1-6 come back clean <em>because the work is done</em>, and the only
+thing that disagrees is the tracker the agent trusted enough not to grep.</p>
+<h2>Measured, not asserted</h2>
+<p>Of the first three high-priority <code>todo</code> beans this session picked up:</p>
+<ul>
+<li><a href="../qou-e4eu/"><code>qou-e4eu</code></a> — already <code>completed</code> by a sibling at 02:12 the same day.</li>
+<li><a href="../qou-w2vy/"><code>qou-w2vy</code></a> — fixed by <a href="https://github.com/litlfred/qou/commit/d943f2acfac"><code>d943f2acfac</code></a>, <em>"fix(<a href="../qou-w2vy/">qou-w2vy</a>): port the COO object
+fallback to atom_character_raw"</em>, landed after the bean's own <code>updated_at</code>.</li>
+<li><a href="../qou-1ucq/"><code>qou-1ucq</code></a> — headline claim fixed four days earlier by <a href="https://github.com/litlfred/qou/commit/df719b5baf1"><code>df719b5baf1</code></a> and
+<a href="https://github.com/litlfred/qou/commit/9b00d47036a"><code>9b00d47036a</code></a>, neither absorbed.</li>
+</ul>
+<p>Two of three were done; the third was two-thirds done. Each cost several steps
+of re-derivation before <code>git log</code> stopped it.</p>
+<p>Corpus-wide, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> reports <strong>82 open beans
+(12 high-priority) whose ID appears in a later commit SUBJECT carrying a
+completion verb.</strong></p>
+<h2>The number NOT to quote</h2>
+<p><strong>784</strong> open beans have <em>some</em> commit naming them after their <code>updated_at</code>.
+That is an upper bound on staleness and nothing more — it catches progress,
+mentions and scope-widening alike. Do not report it as a staleness count; the
+script deliberately does not print it.</p>
+<h2>The candidate list is ~40 % false positives, and both classes are structural</h2>
+<p>Measured on the 12 high-priority candidates, at least 5 are visibly not done
+from the subject alone:</p>
+<ul>
+<li>
+<p><strong>Partial completion.</strong> <em>"ITEM 4 CLOSED"</em> closes one item of a queue;
+<em>"named failures drained, but the cascade class recurred"</em> says outright the
+bean survives; <em>"item 3 fully closed; the remaining item is …"</em> names what
+is left.</p>
+</li>
+<li>
+<p><strong>The verb governs a DIFFERENT bean.</strong> <em>"<a href="../qou-mfst/">qou-mfst</a> is fixed on main — close
+it, and name the pattern it shares with <a href="../qou-lkrd/">qou-lkrd</a>"</em> matches on <a href="../qou-lkrd/"><code>qou-lkrd</code></a>
+while the verb governs <a href="../qou-mfst/"><code>qou-mfst</code></a>. The script flags a multi-id subject
+rather than guessing.</p>
+</li>
+<li>
+<p><strong>The verb is QUOTED or NEGATED — the commit reports a REOPENING.</strong> The
+worst class, because it inverts the meaning. <a href="../qou-hok7/"><code>qou-hok7</code></a>'s later subject is
+<em>"resurgence(<a href="../qou-hok7/">qou-hok7</a>): deuteron-wall 'resummation closed' is a
+wrong-transform artifact"</em> — <code>closed</code> appears <strong>in scare quotes</strong>, inside a
+subject whose whole point is that the closure was an artifact, and that
+commit <strong>reopened</strong> the bean. A regex over a subject cannot see quotation
+marks.</p>
+</li>
+</ul>
+<p>So this is a READ QUEUE, not a close list. <strong>Do not bulk-close from it.</strong></p>
+<h2>Reading the BODIES raises the rate — measured on four</h2>
+<p>The ~40 % above is what is visible from subjects alone. Four high-priority
+candidates were then opened and read:</p>
+<table>
+<thead>
+<tr>
+<th>bean</th>
+<th>verdict from its own body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../qou-hok7/"><code>qou-hok7</code></a></td>
+<td><strong>open</strong> — <em>"REOPENED. OPEN next step: q-Borel-Laplace resummation"</em></td>
+</tr>
+<tr>
+<td><a href="../qou-54g5/"><code>qou-54g5</code></a></td>
+<td><strong>open</strong> — <em>"Bean stays open on (1)-(4)"</em></td>
+</tr>
+<tr>
+<td><a href="../qou-qspc/"><code>qou-qspc</code></a></td>
+<td><strong>open</strong> — the later commit records a finding, not a closure</td>
+</tr>
+<tr>
+<td><a href="../qou-c1ln/"><code>qou-c1ln</code></a></td>
+<td>arguably done — <em>"the axis is finished as far as anything needs it"</em>; the rows still open are explicitly recorded as having <strong>no downstream consumer</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three of four survived the read.</strong> n = 4 is small and I am not turning it into
+a rate, but it points one way: expect most of the print-out to survive. The
+tool's value is that it tells you which beans are worth OPENING — not which are
+finished.</p>
+<p><a href="../qou-c1ln/"><code>qou-c1ln</code></a> is left for its owner to close. Its remaining rows are open-but-
+consumerless, which is a scope judgement, and making that call on someone else's
+bean is exactly the bulk-closing this bean warns against.</p>
+<h2>Independently corroborated, months earlier, by another agent</h2>
+<p><a href="../qou-c1ln/"><code>qou-c1ln</code></a>'s own body already reached this finding from the other direction:</p>
+<blockquote>
+<p><em>"Third instance of the same staleness failure in two days … Both are
+summaries that went stale against work recorded elsewhere in the same corpus,
+and both were read as current by a later agent … the pattern is worth a
+systemic look — <strong>a stale-summary check has no owner today</strong>."</em></p>
+</blockquote>
+<p>That is this bean's thesis, written by a different agent before this session,
+sitting inside one of the very beans the audit flagged. It went unowned until
+now. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> is the owner it asked for.</p>
+<h2>The audit caught one of mine</h2>
+<p><a href="../qou-vtau/"><code>qou-vtau</code></a> — I did the work this session, merged it to <code>main</code>
+(<a href="https://github.com/litlfred/qou/commit/3bd8b7689c3"><code>3bd8b7689c3</code></a>, <a href="https://github.com/litlfred/qou/commit/711a163a8c1"><code>711a163a8c1</code></a>), and left the bean <code>todo</code>. It was found by the
+audit written in the same session to catch this in <em>other people's</em> beans.</p>
+<p>That is the argument for the audit rather than for resolving to be more careful:
+an agent that has just spent a session on backlog hygiene will still drop the
+close. <a href="../qou-vtau/"><code>qou-vtau</code></a> is now closed.</p>
+<h2>🛑 CORRECTION — the detector's precision is 2 in 12, not 6 in 10</h2>
+<p><strong>I published a false-positive rate of "~4 in 10". Having now read all twelve
+high-priority candidates, it is 10 in 12.</strong> That overstates the tool's precision
+by roughly 3.5x and it is my error, made by estimating from commit subjects
+instead of opening the beans.</p>
+<table>
+<thead>
+<tr>
+<th>verdict</th>
+<th>n</th>
+<th>beans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TRUE positive</strong> — work landed, bean stale</td>
+<td><strong>2</strong></td>
+<td><a href="../qou-vtau/"><code>qou-vtau</code></a>, <a href="../qou-w2vy/"><code>qou-w2vy</code></a></td>
+</tr>
+<tr>
+<td>arguable</td>
+<td>1</td>
+<td><a href="../qou-c1ln/"><code>qou-c1ln</code></a> (open rows have no consumer)</td>
+</tr>
+<tr>
+<td><strong>FALSE positive</strong></td>
+<td><strong>9</strong></td>
+<td><a href="../qou-rstq/"><code>qou-rstq</code></a>, <a href="../qou-lkrd/"><code>qou-lkrd</code></a>, <a href="../qou-mln9/"><code>qou-mln9</code></a>, <a href="../qou-f8lit/"><code>qou-f8lit</code></a>, <a href="../qou-j3w6/"><code>qou-j3w6</code></a>, <a href="../qou-hok7/"><code>qou-hok7</code></a>, <a href="../qou-54g5/"><code>qou-54g5</code></a>, <a href="../qou-qspc/"><code>qou-qspc</code></a>, <a href="../qou-9iwt/"><code>qou-9iwt</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Every one of the nine says it is open, in its own words: <em>"Closing it does not
+close the sum rule"</em>; <em>"What blocks end-to-end verification now is not a proof
+failure"</em>; <em>"REOPENED. OPEN next step"</em>; <em>"Bean stays open on (1)-(4)"</em>;
+<em>"What remains of item 1: ..."</em>. <a href="../qou-9iwt/"><code>qou-9iwt</code></a> proposes <strong>three</strong> renames and the
+commit did <strong>one</strong>.</p>
+<h3>A FOURTH false-positive class: deliberately parked</h3>
+<p><a href="../qou-mln9/"><code>qou-mln9</code></a> reads <em>"<strong>Left <code>todo</code> deliberately.</strong> ... <a href="https://github.com/litlfred/qou/issues/5761">#5761</a> is a draft awaiting an
+owner merge decision — until it lands, main stays validate-RED ... <strong>Closing is
+the author's call.</strong>"</em> That bean is not stale; it is correctly parked, with the
+reason stated. No commit-message heuristic can tell a parked bean from a
+forgotten one, because the difference is intent and lives in the body.</p>
+<h3>What survives, and what does not</h3>
+<p><strong>The phenomenon is real and is NOT weakened by this.</strong> It rests on four
+instances established by DIRECT inspection — <code>git log</code> on a named file, a
+sibling's <code>completed</code> status, my own merge commits — not by this tool:
+<a href="../qou-e4eu/"><code>qou-e4eu</code></a>, <a href="../qou-w2vy/"><code>qou-w2vy</code></a>, <a href="../qou-1ucq/"><code>qou-1ucq</code></a>, <a href="../qou-vtau/"><code>qou-vtau</code></a>. Two of those four the tool found;
+<a href="../qou-e4eu/"><code>qou-e4eu</code></a> it correctly excluded (already <code>completed</code>), and <a href="../qou-1ucq/"><code>qou-1ucq</code></a> I found by
+hand.</p>
+<p><strong>The detector does not do what I named it for.</strong> It is not a staleness list. At
+2-in-12 it is a "beans with related recent activity, worth opening" list — which
+is still worth 12 reads if it prevents one re-derivation, and today it would have
+prevented two. But that is a much smaller claim than the one this bean shipped
+with, and the earlier wording is corrected rather than softened.</p>
+<p><strong>A better detector cannot be built from commit messages.</strong> All four
+false-positive classes — partial completion, verb-governs-another-bean, quoted
+or negated verb, deliberately parked — are semantic and live in the bean body or
+in the author's intent. The check that works is an agent reading the bean, which
+is what produced this table.</p>
+<h2>Next</h2>
+<p>Done: all 12 read, see the correction above. Two were genuinely stale and
+are closed (<a href="../qou-vtau/"><code>qou-vtau</code></a> here; <a href="../qou-w2vy/"><code>qou-w2vy</code></a> needs its owner). Nothing further is
+queued on this bean.</p>
+<h2>A THIRD pathology — duplicates — and a detector for it that DOES NOT WORK</h2>
+<p>Reported as a measured negative. I built a second heuristic this session and it
+failed in both directions; shipping it would have been worse than not having it.</p>
+<h3>The pathology is real</h3>
+<p><a href="../qou-3v8h/"><code>qou-3v8h</code></a> (2026-08-26, 158 lines) and <a href="../qou-eu0r/"><code>qou-eu0r</code></a> (2026-08-30, 70 lines) are
+<strong>the same defect filed twice, four days apart</strong>: <code>authorNotes</code> silently dropped
+on <code>prose</code> / <code>table</code> / <code>equation</code> / <code>diagram</code>. The later, thinner one does not
+know what the earlier one records — that a fix <strong>exists on a folio-assistant
+branch</strong> (<a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>, suite green) and has not landed on that repo's <code>main</code>. An
+agent who picked <a href="../qou-eu0r/"><code>qou-eu0r</code></a> would reimplement a fix that exists, which commit
+<a href="https://github.com/litlfred/qou/commit/8dfba1fa820"><code>8dfba1fa820</code></a> explicitly warns against.</p>
+<p><a href="../qou-3v8h/"><code>qou-3v8h</code></a> itself is <strong>exemplary</strong> and is correctly left open: <em>"NOT closing: the
+defect is fixed on a branch, not in the product. Closing on 'someone has a fix
+somewhere' is the failure mode this corpus keeps paying for."</em></p>
+<h3>The detector fails on precision AND recall</h3>
+<p>Title-token Jaccard over open beans, threshold 0.45:</p>
+<ul>
+<li><strong>It MISSED the one pair I had found by reading.</strong> <a href="../qou-3v8h/"><code>qou-3v8h</code></a> /
+<a href="../qou-eu0r/"><code>qou-eu0r</code></a> score <strong>0.375</strong> — below threshold — because one says
+<em>"authorNotes is silently dropped on ..."</em> and the other
+<em>"Schema silently drops authorNotes on ..."</em>. Same defect, different verbs.</li>
+<li><strong>Nine of its top hits are TITLE TEMPLATES, not duplicates.</strong> Seven
+<code>cj*</code> <em>"Conjecture carrier: X (X.lean) — §3b, famous-open"</em> beans differ
+only in the declaration (<code>QCollatz</code>, <code>ClassicalRiemannHypothesis</code>,
+<code>SingleVolumeIrrationality</code>, …); two more are <em>"Remark interpreting
+[madison2000]"</em> vs <em>"[gauthier2019]"</em>. Boilerplate dominates the token set.</li>
+<li><strong>A 1.00 title match was still a FALSE POSITIVE.</strong> <a href="../qou-r3vt/"><code>qou-r3vt</code></a> and
+<a href="../qou-ty08/"><code>qou-ty08</code></a> have byte-identical titles — <em>"PROVE(lean):
+instance:archimedean_agreement"</em> — and are <strong>different Lean files</strong>:
+<code>.../protonExample/archimedean_agreement.lean</code> vs
+<code>.../HabiroResidueSumEquivalence/archimedean_agreement.lean</code>. The only
+distinguishing field is the path, which the title omits.</li>
+</ul>
+<p>Of three pairs verified by reading: <strong>one likely genuine</strong> (<a href="../qou-ii3w/"><code>qou-ii3w</code></a>, a 9-line
+stub, vs <a href="../qou-csdp/"><code>qou-csdp</code></a>, 85 lines, same audit), <strong>one borderline</strong> (<a href="../qou-uea1/"><code>qou-uea1</code></a> /
+<a href="../qou-6n93/"><code>qou-6n93</code></a> — the same PDF ingested twice under <code>…(1).pdf</code>, but targeting
+different blocks and different sections), <strong>one false positive</strong>.</p>
+<h3>Not shipped, deliberately</h3>
+<p>No <code>--dupes</code> mode was added. A detector with poor precision <em>and</em> poor recall is
+worse than none: it would be quoted, and it would both mislead and reassure.
+Recorded here so the next agent does not rebuild it.</p>
+<p><strong>Same shape as the completion heuristic above, which is the durable lesson of
+this bean:</strong> what makes two beans the same, or one bean finished, lives in their
+bodies and in their authors' intent. Neither is recoverable from titles or
+commit subjects. The signal that <em>does</em> work — <code>--active</code> — works precisely
+because it asks only WHEN.</p>
+<h2>Worked 2026-09-05 — the queue read, plus a NEW class this bean does not carry</h2>
+<h3>The tool's own precision line is now the authority, and it is worse than this bean's tentative note</h3>
+<p>The body above says <em>"Three of four survived the read ... n = 4 is small and I am not
+turning it into a rate."</em> The script now prints, from a full read of all twelve
+high-priority bodies: <strong>MEASURED PRECISION 2 IN 12</strong> — only <a href="../qou-vtau/"><code>qou-vtau</code></a> and <a href="../qou-w2vy/"><code>qou-w2vy</code></a>
+were genuinely stale. Quote the 2/12, not the 3-of-4.</p>
+<h3>Independently reproduced on the SEVEN candidates that postdate that read</h3>
+<p>The high-priority list has grown past the twelve; these were unread. Bodies opened:</p>
+<table>
+<thead>
+<tr>
+<th>bean</th>
+<th>verdict from its own body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../qou-56qy/"><code>qou-56qy</code></a></td>
+<td><strong>open</strong> — a numbered "What is still open" list of 4 items</td>
+</tr>
+<tr>
+<td><a href="../qou-cite/"><code>qou-cite</code></a></td>
+<td><strong>open</strong> — <em>"Latent, and deliberately not fixed here"</em> (cause 4, parked)</td>
+</tr>
+<tr>
+<td><a href="../qou-f8lit/"><code>qou-f8lit</code></a></td>
+<td><strong>open</strong> — <em>"What remains of item 1"</em>, a witness description needing a producer re-run</td>
+</tr>
+<tr>
+<td><a href="../qou-z9fx/"><code>qou-z9fx</code></a></td>
+<td><strong>open</strong> — records <em>"do not ship this detector"</em>, a recommendation, not a closure</td>
+</tr>
+<tr>
+<td><a href="../qou-keu7/"><code>qou-keu7</code></a></td>
+<td>reads complete; left for its owner</td>
+</tr>
+<tr>
+<td><a href="../qou-i7ju/"><code>qou-i7ju</code></a></td>
+<td>body says UNBLOCKED; later commit claims CLOSED — left for its owner</td>
+</tr>
+<tr>
+<td><a href="../qou-74ns/"><code>qou-74ns</code></a></td>
+<td><strong>CLOSED by this session</strong> — all three of its "next steps" measured individually</td>
+</tr>
+</tbody>
+</table>
+<p>So <strong>1 of 7 closed</strong>, against a 2-of-12 prior. The two figures agree: this print-out is a
+<em>worth-opening</em> list and most of it survives the read. That is now measured twice, by two
+agents, on disjoint samples.</p>
+<h3>NEW CLASS — the bean's own REMEDIATION LIST can be stale on arrival</h3>
+<p>This bean's taxonomy has four causes, all about the <em>commit subject</em> misleading the
+matcher. <a href="../qou-74ns/"><code>qou-74ns</code></a> supplies a fifth, one level in: <strong>the bean body's own "next honest
+step" list can name work that is already done.</strong></p>
+<p><a href="../qou-74ns/"><code>qou-74ns</code></a> item 2 read <em>"Decide what <code>hecke_character_symbolic.py</code> was meant to name. The
+Hoefsmit character route does exist in the corpus under other filenames."</em> Measured: the
+file exists at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_character_symbolic.py"><code>computations/hecke/hecke_character_symbolic.py</code></a>, landed by merge
+<a href="https://github.com/litlfred/qou/commit/b831ff34c3d"><code>b831ff34c3d</code></a> on <strong>2026-08-29</strong>, i.e. <strong>six days before that bean's own updated_at of
+2026-09-04T11:15:59Z</strong> — and all five citing derivation chains already write exactly that
+path. An agent following the remediation list would have hunted for a phantom that had
+existed for a week.</p>
+<p>This is strictly worse than a stale status, because a status says <em>"maybe done"</em> while a
+next-step list says <em>"do this"</em>. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> cannot see it:
+it matches bean IDs in commit subjects, and nothing about that merge names <a href="../qou-74ns/"><code>qou-74ns</code></a>.</p>
+<p>Item 1 of the same bean carried a <strong>wrong count</strong> in the same way — it says <em>"the three
+<code>T_w(Z,N)</code> steps"</em>; measured across every <code>computations/*.derivation.json</code> there are
+<strong>five</strong> without a <code>script:</code> note, and all five are correct as they stand (their own text
+says <em>"Pure algebra"</em>, and this bean's item 1 already allows dropping the citation when
+the step is not script-backed).</p>
+<h3>Four more instances of the headline pattern, from this session</h3>
+<p>Beans picked up this session that turned out already resolved by sibling work, none of
+which the tracker showed:</p>
+<ul>
+<li><a href="../qou-2ht2/"><code>qou-2ht2</code></a> — the bare-array tolerance was already retired.</li>
+<li><a href="../qou-1b9c/"><code>qou-1b9c</code></a> — four "stale" witnesses: all three producers re-run, 0 substantive diff,
+committed values already matching the bean's own post-fix targets.</li>
+<li><a href="../qou-74ns/"><code>qou-74ns</code></a> — closed above.</li>
+<li><a href="../qou-3v8h/"><code>qou-3v8h</code></a> / <a href="../qou-eu0r/"><code>qou-eu0r</code></a> — the four-schema zod gap, fixed upstream by folio-assistant
+<a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a> and verified by parse; both closed.</li>
+</ul>
+<p><strong>And this bean's own lesson reproduced on me.</strong> I verified <a href="../qou-74ns/"><code>qou-74ns</code></a> green early in the
+session, wrote <em>"cheap honest closeout available"</em>, and then did not close it — in the
+same session in which I had read this bean's sentence <em>"an agent that has just spent a
+session on backlog hygiene will still drop the close."</em> It took running the audit to
+catch it. That is the second recorded instance of the audit catching its own author's
+miss, after <a href="../qou-vtau/"><code>qou-vtau</code></a>.</p>
+<hr>
+<h2>2026-09-05 — the NORMAL-priority tier has a ~4× higher true-positive rate than the high tier</h2>
+<p>The caveat block in <code>bean-completion-candidates.py</code> reports <strong>MEASURED PRECISION
+2 IN 12</strong>, and that figure is stamped <em>"on the full high-priority list"</em>. It has
+since been read as the tool's precision. It is not — it is the precision <strong>of one
+tier</strong>, and the tier it does not describe behaves very differently.</p>
+<p><strong>Measured 2026-09-05 on the normal/unset-priority tail</strong> (<a href="https://github.com/litlfred/qou/pull/6804">PRs #6804</a>, this
+branch). Eight candidates read in full; <strong>six closed on evidence</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>bean</th>
+<th>verdict</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../qou-jgew/"><code>qou-jgew</code></a></td>
+<td><strong>CLOSED</strong></td>
+<td>both gates cleared; all 6 producers re-run, 0 substantive diffs</td>
+</tr>
+<tr>
+<td><a href="../qou-tean/"><code>qou-tean</code></a></td>
+<td><strong>CLOSED</strong></td>
+<td>all three freeze mechanisms verified live</td>
+</tr>
+<tr>
+<td><a href="../qou-0a0z/"><code>qou-0a0z</code></a></td>
+<td><strong>CLOSED</strong></td>
+<td>WALL-2 sorry-free on main, 6 days after the bean's last update</td>
+</tr>
+<tr>
+<td><a href="../qou-jtc6/"><code>qou-jtc6</code></a></td>
+<td><strong>CLOSED</strong></td>
+<td>fix live; and 4 sibling instances surveyed</td>
+</tr>
+<tr>
+<td><a href="../qou-rjuj/"><code>qou-rjuj</code></a></td>
+<td><strong>CLOSED</strong></td>
+<td>fix live, probe re-run ASSERTIONS PASS</td>
+</tr>
+<tr>
+<td><a href="../qou-y82a/"><code>qou-y82a</code></a></td>
+<td><strong>CLOSED</strong></td>
+<td>producer hardening + 3 self-corrections all live</td>
+</tr>
+<tr>
+<td><a href="../qou-f9th/"><code>qou-f9th</code></a></td>
+<td>open</td>
+<td>cause 3, sharply — see below</td>
+</tr>
+<tr>
+<td><a href="../qou-myk3/"><code>qou-myk3</code></a></td>
+<td>open</td>
+<td>cause 1: 1 of 41 scanners fixed, 40 explicitly "candidates, NOT a work order"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6 of 8 (75 %) against 2 of 12 (17 %).</strong> Small sample and not a claim about the
+whole tail, but the direction is large and has a mechanism behind it, below.</p>
+<h3>Why the tiers differ — and it is not about the beans</h3>
+<p>A high-priority bean is one an agent flagged as <em>important</em>, so it gets picked up,
+argued with, partially closed, reopened, and superseded — accreting exactly the
+four structural causes this tool documents. A normal-priority bean is more often
+<strong>one defect, fixed once, status never moved</strong>. The tool is measuring the <em>shape
+of the bean's history</em>, not its priority, and priority correlates with how much
+history a bean has.</p>
+<p><strong>Practical consequence: read the tail, not the head.</strong> The high tier is where
+the false positives concentrate, and it is also the tier every prior pass has
+already read. The ~70 untouched normal-priority candidates are the cheaper half.</p>
+<h3><a href="../qou-f9th/"><code>qou-f9th</code></a> is cause 3 in its purest form, and worth naming</h3>
+<p>The matched "later" commit is <a href="https://github.com/litlfred/qou/commit/4d86daa3eab"><code>4d86daa3eab</code></a> — <em>"the certificate corpus is not
+reproducible — closed question, do not retry"</em> — which is <strong>precisely the claim
+the bean's own retraction says was wrong</strong>. The bean was reopened by its author
+as a scope-(b) over-narrowing (<em>"I turned a failed probe into a structural
+exclusion and told the next agent not to look"</em>). So the completion verb here is
+attached to a <em>withdrawn</em> conclusion.</p>
+<p>That is worse than a neutral false positive: acting on it would re-close a bean
+whose entire current content is the retraction of the thing the commit asserts.
+What actually remains in it is an <strong>owner call</strong> — <code>--write</code> on 22 re-anchorable
+certificates rewrites committed published data — not agent work.</p>
+<p>Generalisation for the tool's caveat block: <strong>a completion verb over a claim the
+bean later retracted looks identical to a completion verb over work the bean
+later absorbed.</strong> Only the body separates them, which is the argument for the
+read queue rather than a filter.</p>
+<p>In-progress in Round 101 PR <a href="https://github.com/litlfred/qou/issues/8450">litlfred/qou#8450</a>.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
+<p>Read queue worked again on beans at e19a785 (main shallow since 2026-11-15).</p>
+<ul>
+<li><code>bean-completion-candidates.py --all --since 2026-11-15</code>: 5 candidates (<a href="../qou-frso/">qou-frso</a>, <a href="../qou-f64g/">qou-f64g</a>, <a href="../qou-lz8f/">qou-lz8f</a>, <a href="../qou-p6tm/">qou-p6tm</a>, <a href="../qou-7g4i/">qou-7g4i</a>). <strong>0 closed.</strong> <a href="../qou-p6tm/">qou-p6tm</a> says Markov II is still open; <a href="../qou-frso/">qou-frso</a> says the scale is not derived; <a href="../qou-7g4i/">qou-7g4i</a>'s Lean landed sorry-free in <a href="https://github.com/litlfred/qou/issues/10864">#10864</a> but was not compiled in this check; <a href="../qou-f64g/">qou-f64g</a> and <a href="../qou-lz8f/">qou-lz8f</a> look done by <a href="https://github.com/litlfred/qou/issues/10867">#10867</a> (both gates blocking on main) but are owned by the thread fixing the red precision gates.</li>
+<li>Second pass, by close condition: 119 open beans whose tail says "close when / awaiting merge / pending PR". Of the PRs they name, 11 merged; most were the 81xx-83xx batch PRs closed unmerged (<a href="https://github.com/litlfred/qou/issues/8531">#8531</a>). <strong>4 closed</strong>, each on its own stated condition: <a href="../qou-kb8t/">qou-kb8t</a> (<a href="https://github.com/litlfred/qou/issues/10909">#10909</a>), <a href="../qou-zspc/">qou-zspc</a> (<a href="https://github.com/litlfred/qou/issues/10925">#10925</a>), <a href="../qou-syit/">qou-syit</a> (<a href="https://github.com/litlfred/qou/issues/9469">#9469</a>), <a href="../qou-lww5/">qou-lww5</a> (<a href="https://github.com/litlfred/qou/issues/10915">#10915</a>).</li>
+<li>Read and left open: <a href="../qou-5lib/">qou-5lib</a>, <a href="../qou-y7o7/">qou-y7o7</a>, <a href="../qou-iiz4/">qou-iiz4</a> (derivation still open), <a href="../qou-wg3c/">qou-wg3c</a>, <a href="../qou-2k68/">qou-2k68</a>, <a href="../qou-lpio/">qou-lpio</a> (needs a check whether <a href="https://github.com/litlfred/qou/issues/8058">#8058</a> drained all 9), vvcw (Lean sorry-free on main but conditional on a sign-structure class), <a href="../qou-pn77/">qou-pn77</a> (Lean on main, one owner card on choice routing pending).</li>
+</ul>
+<p>Precision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queue, not a close list.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

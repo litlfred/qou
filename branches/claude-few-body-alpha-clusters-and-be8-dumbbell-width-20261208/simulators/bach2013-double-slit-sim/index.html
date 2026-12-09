@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-slit simulation</title>
+<style>
+:root { --bg:#fbfbf9; --fg:#1d1d1b; --mute:#6b6b66; --line:#d9d8d2; --card:#ffffff;
+        --model:#2f6fb3; --hits:#c7682b; --data:#2b8a57; --mask:#8a8a84; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+        --bg:#161615; --fg:#ecebe6; --mute:#a3a29c; --line:#3a3a37; --card:#1f1f1d;
+        --model:#6fa8e6; --hits:#e8955c; --data:#5cc48d; --mask:#77776f; } }
+:root[data-theme="dark"] { --bg:#161615; --fg:#ecebe6; --mute:#a3a29c; --line:#3a3a37; --card:#1f1f1d;
+        --model:#6fa8e6; --hits:#e8955c; --data:#5cc48d; --mask:#77776f; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, sans-serif; }
+main { max-width:980px; margin:0 auto; padding:20px 16px 40px; }
+h1 { font-size:1.35rem; margin:0 0 4px; }
+.sub { color:var(--mute); margin:0 0 16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+canvas { width:100%; display:block; border-radius:6px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+.row label { min-width:150px; color:var(--mute); }
+input[type=range] { flex:1; min-width:160px; }
+button { font:inherit; padding:4px 10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:6px; cursor:pointer; }
+button.on { border-color:var(--model); }
+.legend span { margin-right:14px; display:inline-block; }
+.sw { display:inline-block; width:12px; height:3px; vertical-align:middle; margin-right:5px; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+td, th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--mute); font-weight:500; }
+code { font-size:.85em; word-break:break-all; }
+.stat { font-variant-numeric:tabular-nums; }
+#err { color:#c0392b; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+@media (max-width:640px) { .pair { grid-template-columns:1fr; } }
+.pair figure { margin:0; }
+.pair img { width:100%; display:block; border-radius:6px; border:1px solid var(--line); background:#fff; }
+.pair h3, .card h2 { font-size:.95rem; margin:0 0 6px; }
+.card h2 { font-size:1.05rem; }
+figcaption, .note { color:var(--mute); font-size:.82rem; margin-top:6px; }
+.tag { display:inline-block; font-size:.75rem; padding:0 6px; border-radius:4px; border:1px solid var(--line); color:var(--mute); }
+.ok { color:var(--data); } .miss { color:var(--hits); }
+.scroll { overflow-x:auto; }
+/* Simulator: plots and controls side by side, so it fits in one screen. */
+.simgrid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr); gap:14px; align-items:start; }
+@media (max-width:760px) { .simgrid { grid-template-columns:1fr; } }
+.ctl { margin:0 0 10px; }
+.ctl > label, .ctl > .lab { display:flex; justify-content:space-between; color:var(--mute); font-size:.85rem; margin-bottom:2px; }
+.ctl input[type=range] { width:100%; min-width:0; }
+.chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.chips button, .ctl button { font-size:.8rem; padding:2px 7px; }
+.simgrid .legend { font-size:.8rem; }
+/* Measured beside model: one grid row per panel pair, so the rows line up by construction. */
+.cmpgrid { display:grid; grid-template-columns:6.6em minmax(0,1fr) minmax(0,1fr); gap:5px 10px; align-items:center; max-width:820px; }
+.cmpgrid .hd { font-weight:600; font-size:.9rem; align-self:end; }
+.cmpgrid .lbl { font-size:.78rem; color:var(--mute); line-height:1.25; font-variant-numeric:tabular-nums; }
+.cmpgrid .lbl b { color:var(--fg); font-weight:600; }
+.cmpgrid canvas { width:100%; height:auto; border-radius:3px; background:#000; }
+.cmpgrid.build { max-width:700px; }
+@media (max-width:560px) { .cmpgrid { grid-template-columns:4.6em minmax(0,1fr) minmax(0,1fr); gap:4px 6px; } }
+.fallback img { width:100%; border-radius:6px; background:#fff; }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/simulators/bach2013-double-slit-sim/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+<h1>Double-slit simulation</h1>
+<p class="sub">Electrons through two slits, one at a time, with a movable mask. Every apparatus number is read at load time from the knowledge-graph entry of the ingested source. Below the simulation, the source's extracted figures sit beside the model's own, with a table of measured against predicted numbers.</p>
+<p class="sub" id="cite"></p>
+<p class="sub">See also the <a href="../photon-double-slit/">photon double-slit simulator</a>.</p>
+
+<div class="card">
+ <div class="simgrid">
+  <div>
+   <canvas id="hits" height="90"></canvas>
+   <canvas id="profile" height="170" style="margin-top:6px"></canvas>
+   <div class="legend" style="margin-top:4px">
+    <span><i class="sw" style="background:var(--model)"></i>model intensity</span>
+    <span><i class="sw" style="background:var(--hits)"></i>simulated hits</span>
+    <span id="lgData"><i class="sw" style="background:var(--data)"></i>measured profile (both slits open)</span>
+   </div>
+   <p class="stat" id="stats" style="color:var(--mute);margin:4px 0 0;font-size:.8rem"></p>
+   <p id="simErr" class="note" style="color:#c0392b" hidden></p>
+  </div>
+  <div>
+   <div class="ctl"><label for="mask"><span>Mask centre</span><span class="stat" id="maskv"></span></label><input id="mask" type="range" min="-3000" max="3000" step="10" value="-140">
+    <div class="chips" id="maskPresets" aria-label="Measured mask positions"></div></div>
+   <div class="ctl"><label for="n"><span>Electrons</span><span class="stat" id="nv"></span></label><input id="n" type="range" min="1" max="10000" step="1" value="6235">
+    <div class="chips" id="nPresets" aria-label="Measured build-up counts"></div></div>
+   <div class="ctl"><div class="chips"><button id="tData" class="on">Measured profile</button><button id="reseed">New electrons</button></div></div>
+   <p class="note" style="margin:0">Buttons set the measured mask positions (nm) and electron counts from the source.</p>
+  </div>
+ </div>
+</div>
+
+<div class="card">
+  <h2>Build-up: measured beside model</h2>
+  <div class="cmpgrid build" id="buildGrid">
+    <div></div><div class="hd">Measured <span class="tag">figure 3</span></div><div class="hd">Model <span class="tag">same counts</span></div>
+  </div>
+  <p class="note">Each row pairs one panel of the extracted figure 3 with the model at the same electron count, drawn at the same size. Model: ideal two-slit pattern at the P12 mask position, central five orders; each electron lands at random from the model intensity, vertical position random as on a detector. <button id="reseed3">New electrons</button> <a id="fig3full" href="#">full extracted figure</a></p>
+  <p class="note" id="fig3cap"></p>
+</div>
+
+<div class="card">
+  <h2>Mask scan: measured beside model</h2>
+  <div class="cmpgrid" id="scanGrid">
+    <div></div><div class="hd">Measured <span class="tag">figure 2</span></div><div class="hd">Model <span class="tag">same position</span></div>
+  </div>
+  <p class="note">Each row pairs one panel of the extracted figure 2 with the model intensity at that row's measured mask position, at the same size. Model rows span ±1.2 mrad and share one brightness scale (square root of intensity, as a camera compresses it); the label gives the model's reading of the row. <a id="fig2full" href="#">full extracted figure</a></p>
+  <p class="note" id="fig2cap"></p>
+</div>
+
+<div class="card">
+  <h2>Fig. 3e profile: measured against model</h2>
+  <canvas id="cmp" height="240"></canvas>
+  <div class="legend" style="margin-top:6px">
+    <span><i class="sw" style="background:var(--data)"></i>measured (digitised, 6235 electrons)</span>
+    <span><i class="sw" style="background:var(--model)"></i>model, ideal, no fit</span>
+  </div>
+  <canvas id="bars" height="190" style="margin-top:10px"></canvas>
+  <p class="note">Peak heights of the five orders, each divided by the central peak. Measured left and right peaks differ; the model's are equal. The measured profile is drawn at θ = θ<sub>sim</sub>/5, because the source prints no angle scale for this panel.</p>
+</div>
+
+<div class="card">
+  <h2>Measured against predicted</h2>
+  <div class="scroll"><table id="cmpTable"><tr><th>quantity</th><th>source says or measured</th><th>model predicts</th><th>agrees?</th></tr></table></div>
+  <h3 style="font-size:.95rem;margin:14px 0 6px">Mask scan, panel by panel</h3>
+  <div class="scroll"><table id="scanTable"><tr><th>panel</th><th>mask centre (nm)</th><th>label in the source</th><th>model reads it as</th></tr></table></div>
+  <h3 style="font-size:.95rem;margin:14px 0 6px">When does the pattern show? (build-up)</h3>
+  <div class="scroll"><table id="buildTable"><tr><th>panel</th><th>electrons</th><th>chance a 3σ fringe test passes: ideal contrast 1</th><th>same, at the measured contrast 0.31</th></tr></table></div>
+  <p class="note" id="cmpNote"></p>
+</div>
+
+<div class="card">
+  <strong>What the model is</strong>
+  <p style="margin:6px 0">Ideal Fraunhofer two-slit diffraction: each open slit contributes amplitude sinc(πaθ/λ)·e<sup>±iπdθ/λ</sup>, with λ the relativistic de Broglie wavelength at the beam energy. The mask is an opening of the stated width, the stated distance behind the slits; a ray from slit <i>j</i> at angle θ passes when it lands inside the opening. Hits are drawn one at a time from the resulting intensity. Nothing is fitted. The measured profile is drawn at θ = θ<sub>sim</sub>/5, the axis scale the corpus's crosscheck uses.</p>
+  <p style="margin:6px 0;color:var(--mute)">Known misses, measured in <code>computations/observations/bach2013_double_slit_reproduction.py</code>: the measured fringe contrast is about 0.31 against the model's 1, and the measured peaks are lopsided left to right. The model has no term for either.</p>
+</div>
+
+<div class="card">
+  <strong>Values read from the knowledge graph</strong>
+  <table id="facts" style="margin-top:6px"><tr><th>quantity</th><th>value</th><th>source row</th></tr></table>
+  <p id="err"></p>
+</div>
+</main>
+<script>
+// The whole script is one closure: the site chrome loads its own scripts into this page,
+// and top-level names here (draw, setup, mask, n, ...) would otherwise share the global
+// scope with them, so one script could redefine another's function.
+(() => {
+"use strict";
+// Display-only arithmetic (browser doubles). The precision-carrying reproduction is the
+// mpmath script named on the page; this page only draws.
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let F = null, P = {}, data = null, seed = 20131210, showData = true, BASE = location.href;
+const errBox = () => document.getElementById("err");
+function report(where, e){
+  console.error(where, e);
+  const el = document.getElementById("simErr");
+  if (el) { el.textContent = `The ${where} failed to draw: ${e && e.message || e}. Reload to retry.`; el.hidden = false; }
+}
+function safe(where, fn){ return (...a) => { try { return fn(...a); } catch (e) { report(where, e); } }; }
+const TH = 1.2e-3;            // plotted half-range, rad
+const NB = 600;               // model grid points
+const NH = 120;               // histogram bins
+
+function rng(s){ return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function num(k){ return Number(F.apparatus[k].value); }
+function unitScale(u){ return {eV:1, nm:1e-9, um:1e-6, cm:1e-2, m:1}[u]; }
+
+function setup(){
+  const eV = num("energy"), mc2 = 510998.95, hc = 1239.84198e-9;          // eV, eV·m
+  P.lambda = hc / Math.sqrt(eV * (eV + 2 * mc2));
+  for (const k of ["slit_width","slit_separation","mask_width","mask_distance"])
+    P[k] = num(k) * unitScale(F.apparatus[k].unit);
+  const tb = document.getElementById("facts");
+  const names = {energy:"beam energy", slit_width:"slit width a", slit_separation:"slit separation d",
+                 mask_width:"mask opening", mask_distance:"mask distance behind slits"};
+  for (const [k, v] of Object.entries(F.apparatus))
+    tb.insertAdjacentHTML("beforeend", `<tr><td>${names[k]}</td><td>${v.value} ${v.unit}</td><td><code>${v.source}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>mask positions</td><td>${F.mask_positions.length} panels</td><td><code>${F.mask_positions[0].source.split("#")[0]}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>build-up counts</td><td>${F.buildup.map(b=>b.electrons).join(", ")}</td><td><code>${F.buildup[0].source.split("#")[0]}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>measured profile</td><td>${F.profile.intensity.length} bins</td><td><code>${F.profile.source}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>derived: λ</td><td>${(P.lambda*1e12).toFixed(3)} pm</td><td>relativistic, from the beam energy</td></tr>`);
+  const mp = document.getElementById("maskPresets");
+  for (const m of F.mask_positions) {
+    const b = document.createElement("button");
+    b.textContent = m.label ? `${m.position_nm} ${m.label}` : m.position_nm;
+    b.title = `mask centre ${m.position_nm} nm${m.label ? " (" + m.label + ")" : ""}`;
+    b.onclick = safe("simulation", () => { mask.value = m.position_nm; draw(); });
+    mp.appendChild(b);
+  }
+  const np = document.getElementById("nPresets");
+  for (const r of F.buildup) {
+    const b = document.createElement("button"); b.textContent = `${r.panel}: ${r.electrons}`;
+    b.onclick = safe("simulation", () => { n.value = r.electrons; draw(); }); np.appendChild(b);
+  }
+  const xs = F.profile.theta_sim_mrad.map(Number), ys = F.profile.intensity.map(Number);
+  const ym = Math.max(...ys);
+  data = xs.map((x, i) => [x * 1e-3 / 5, ys[i] / ym]);
+}
+
+function sinc(x){ return Math.abs(x) < 1e-12 ? 1 : Math.sin(x) / x; }
+function passes(theta, c, xm){
+  const x = c + theta * P.mask_distance, h = P.mask_width / 2;
+  return x >= xm - h && x <= xm + h;
+}
+function model(xm){
+  const a = P.slit_width, d = P.slit_separation, L = P.lambda, out = [];
+  for (let i = 0; i < NB; i++) {
+    const t = -TH + 2 * TH * i / (NB - 1), env = sinc(Math.PI * a * t / L), ph = Math.PI * d * t / L;
+    let re = 0, im = 0;
+    if (passes(t,  d/2, xm)) { re += env * Math.cos(ph); im += env * Math.sin(ph); }
+    if (passes(t, -d/2, xm)) { re += env * Math.cos(ph); im -= env * Math.sin(ph); }
+    out.push([t, re*re + im*im]);
+  }
+  return out;
+}
+function sample(I, N){
+  const cdf = []; let s = 0; for (const [, v] of I) { s += v; cdf.push(s); }
+  if (s === 0) return [];
+  const r = rng(seed), hits = [];
+  for (let k = 0; k < N; k++) {
+    const u = r() * s; let lo = 0, hi = cdf.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cdf[m] < u) lo = m + 1; else hi = m; }
+    hits.push([I[lo][0] + (r() - .5) * 2 * TH / NB, r()]);
+  }
+  return hits;
+}
+function canvasCtx(id){
+  const c = document.getElementById(id), dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = Number(c.getAttribute("height"));
+  c.width = w * dpr; c.height = h * dpr; c.style.height = h + "px";
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, w, h];
+}
+const mask = document.getElementById("mask"), n = document.getElementById("n");
+function draw(){
+  if (!F) return;
+  const xm = Number(mask.value) * 1e-9, N = Number(n.value);
+  document.getElementById("simErr").hidden = true;
+  document.getElementById("maskv").textContent = `${mask.value} nm`;
+  document.getElementById("nv").textContent = N;
+  const I = model(xm), Imax = Math.max(...I.map(p => p[1]), 1e-30), hits = sample(I, N);
+  const fg = css("--fg"), mute = css("--mute"), line = css("--line");
+  // hits
+  let [g, w, h] = canvasCtx("hits"); g.clearRect(0,0,w,h);
+  g.fillStyle = css("--hits"); const rad = N > 2000 ? 0.9 : N > 300 ? 1.3 : 2.2;
+  for (const [t, y] of hits) { g.beginPath(); g.arc((t + TH) / (2*TH) * w, 6 + y * (h - 12), rad, 0, 7); g.fill(); }
+  // profile
+  [g, w, h] = canvasCtx("profile"); g.clearRect(0,0,w,h);
+  const pad = 28, X = t => (t + TH) / (2*TH) * w, Y = v => h - pad - v * (h - pad - 10);
+  g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.stroke();
+  g.fillStyle = mute; g.font = "12px system-ui"; g.textAlign = "center";
+  for (let m = -1; m <= 1; m += 0.5) { g.fillText(`${m} mrad`, X(m * 1e-3), h - 8); }
+  const bins = new Array(NH).fill(0);
+  for (const [t] of hits) { const b = Math.floor((t + TH) / (2*TH) * NH); if (b >= 0 && b < NH) bins[b]++; }
+  const bmax = Math.max(...bins, 1);
+  g.fillStyle = css("--hits"); g.globalAlpha = .45;
+  for (let b = 0; b < NH; b++) { const x0 = b / NH * w, v = bins[b] / bmax; g.fillRect(x0, Y(v), w / NH - 1, Y(0) - Y(v)); }
+  g.globalAlpha = 1;
+  g.strokeStyle = css("--model"); g.lineWidth = 2; g.beginPath();
+  I.forEach(([t, v], i) => { const x = X(t), y = Y(v / Imax); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  const bothOpen = passes(0, P.slit_separation/2, xm) && passes(0, -P.slit_separation/2, xm);
+  document.getElementById("lgData").style.opacity = showData && bothOpen ? 1 : .4;
+  if (showData && bothOpen) {
+    g.strokeStyle = css("--data"); g.lineWidth = 1.5; g.beginPath();
+    data.forEach(([t, v], i) => { const x = X(t), y = Y(v); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  }
+  const open = ["+d/2", "−d/2"].filter((_, j) => I.some(([t]) => passes(t, j ? -P.slit_separation/2 : P.slit_separation/2, xm)));
+  document.getElementById("stats").textContent =
+    `open in the plotted range: ${open.length ? open.join(" and ") : "neither slit"} · fringe spacing λ/d = ${(P.lambda / P.slit_separation * 1e3).toFixed(4)} mrad · ${N} electrons`;
+}
+// ---- comparison: paper figures beside model figures ----
+const fmt = (x, p = 3) => Number(x).toPrecision(p);
+const PANEL_TH = 2.6;   // fringes either side of centre: the five central orders
+let seed3 = 7;
+function setupCompare(){
+  const c = F.paper;
+  document.getElementById("cite").innerHTML =
+    `Source: ${c.authors.join(", ")}, “${c.title}”, <i>${c.journal}</i> <b>${c.volume}</b>, ${c.page} (${c.year}). ` +
+    `<a href="${c.url}">doi:${c.doi}</a> · <a href="${c.arxiv}">arXiv</a>. ` +
+    `The figures below are extracted from the ingested arXiv copy and are shown under the licence the entry records: ` +
+    `<a href="${c.licence}">arXiv non-exclusive distribution licence</a>, © the authors.`;
+  for (const k of ["fig2", "fig3"]) {
+    // Resolve against the URL facts.json came from, not the page URL, so the figure
+    // loads however the page was reached (with or without a trailing slash, or embedded).
+    const url = new URL(F.figures[k].file, BASE).href;
+    document.getElementById(k + "full").href = url;
+    document.getElementById(k + "cap").textContent = F.figures[k].caption || "";
+    const img = new Image();
+    img.onload = safe("comparison", () => { FIG[k] = { img, runs: findPanels(img) }; buildGrids(); drawCompare(); });
+    img.onerror = () => { FIG[k] = { failed: url }; buildGrids(); };
+    img.src = url;
+  }
+  const pr = F.predicted, k = pr.kinematics, pf = pr.profile, cl = F.claims;
+  const rows = [];
+  const orders = ["−2", "−1", "0", "+1", "+2"];
+  orders.forEach((m, i) => {
+    if (m === "0") return;
+    const o = Number(pf.envelope_ratio_observed[i]), md = Number(pf.envelope_ratio_model[i]);
+    rows.push([`Fig. 3e peak height, order ${m} (÷ central)`, fmt(o), fmt(md), Math.abs(o / md - 1) < 0.06 ? "yes" : `no (${fmt(o / md)}×)`]);
+  });
+  for (const [lab, a, b] of [["±1", 1, 3], ["±2", 0, 4]]) {
+    const o = (Number(pf.envelope_ratio_observed[a]) + Number(pf.envelope_ratio_observed[b])) / 2, md = Number(pf.envelope_ratio_model[a]);
+    rows.push([`Fig. 3e peak height, order ${lab}, left and right averaged`, fmt(o), fmt(md), Math.abs(o / md - 1) < 0.06 ? `yes (${fmt(Math.abs(o / md - 1) * 100, 2)} % off)` : "no"]);
+  }
+  rows.push(["central fringe contrast", fmt(pf.visibility_central_observed), fmt(pf.visibility_central_model, 2), "no"]);
+  rows.push(["left/right balance, order 1", fmt(pf.left_right_ratio_m1), "1", "no"]);
+  rows.push(["left/right balance, order 2", fmt(pf.left_right_ratio_m2), "1", "no"]);
+  rows.push([`mask edge reaches order`, `“${cl.mask_edge.quote}”`, `${fmt(k.edge_order_from_centre)} (centre), ${fmt(k.edge_order_from_near_slit)} (near slit)`, "yes"]);
+  const p1 = pr.mask_scan.find(r => r.paper_label === "P1");
+  rows.push(["P1: where the other slit leaks in", `“${cl.p1_side.quote}”`, `beyond ${fmt(Math.abs(Number(p1.other_slit_cut_angle_mrad)), 2)} mrad on one side, inside the first side lobe (1–2 mrad)`, "yes (which side is a sign convention)"]);
+  rows.push(["build-up time at 1 Hz", `“${cl.buildup_time.quote}”`, `${fmt(k.buildup_hours_at_1Hz)} h`, "yes"]);
+  rows.push(["electron spacing at 1 Hz", `${fmt(k.electron_spacing_paper_m, 2)} m`, `${fmt(k.electron_spacing_at_1Hz_m)} m (beam speed × 1 s)`, `no (${fmt(Number(k.electron_spacing_at_1Hz_m) / Number(k.electron_spacing_paper_m), 2)}×)`]);
+  rows.push(["fringe spacing λ/d", "no angle scale printed", `${fmt(Number(k.fringe_rad) * 1e3, 4)} mrad`, "not testable"]);
+  const t = document.getElementById("cmpTable");
+  for (const r of rows) {
+    const cls = r[3].startsWith("yes") ? "ok" : /^no\b/.test(r[3]) && !r[3].startsWith("not") ? "miss" : "";
+    t.insertAdjacentHTML("beforeend", `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="stat">${r[2]}</td><td class="${cls}">${r[3]}</td></tr>`);
+  }
+  const st = document.getElementById("scanTable");
+  pr.mask_scan.forEach((r, i) => st.insertAdjacentHTML("beforeend",
+    `<tr><td>${i + 1}</td><td class="stat">${fmt(r.mask_centre_nm, 4)}</td><td>${r.paper_label || "—"}</td><td>${r.model_class}</td></tr>`));
+  const bt = document.getElementById("buildTable"), L = "abcde";
+  pr.buildup_ideal.forEach((r, i) => bt.insertAdjacentHTML("beforeend",
+    `<tr><td>${L[i]}</td><td class="stat">${r.N}</td><td class="stat">${Math.round(Number(r.fraction_detected_3sigma) * 100)} %</td><td class="stat">${Math.round(Number(pr.buildup_observed_contrast[i].fraction_detected_3sigma) * 100)} %</td></tr>`));
+  document.getElementById("cmpNote").innerHTML =
+    `The source says: “${cl.buildup_look.quote}” (panels a–c random, d discernible). That matches the right-hand column only: with the measured contrast the pattern first shows near 1004 electrons, while the ideal model already shows it at 209. ` +
+    `Model numbers are from <code>${pr.source}</code> (mpmath, computed ${pr.computedAt.slice(0, 10)}); quotes are from <code>${cl.mask_edge.source}</code>.`;
+}
+function intensityAt(theta, xm){
+  const a = P.slit_width, d = P.slit_separation, L = P.lambda;
+  const env = sinc(Math.PI * a * theta / L), ph = Math.PI * d * theta / L;
+  let re = 0, im = 0;
+  if (passes(theta,  d/2, xm)) { re += env * Math.cos(ph); im += env * Math.sin(ph); }
+  if (passes(theta, -d/2, xm)) { re += env * Math.cos(ph); im -= env * Math.sin(ph); }
+  return re*re + im*im;
+}
+// ---- measured beside model, one grid row per panel ----
+// The extracted figures are single images with their panels stacked top to bottom.
+// findPanels() finds the panels as runs of dark rows between the white gaps, so each
+// measured panel can sit in its own grid row beside the model panel it matches.
+const FIG = {};
+function findPanels(img){
+  const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement("canvas");
+  c.width = W; c.height = H; const g = c.getContext("2d"); g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, W, H).data, x0 = Math.floor(W * .3), x1 = Math.floor(W * .9);
+  const runs = []; let start = -1;
+  for (let y = 0; y <= H; y++) {
+    let light = true;
+    if (y < H) { let sum = 0, k = 0; for (let x = x0; x < x1; x += 2) { const i = (y * W + x) * 4; sum += d[i] + d[i + 1] + d[i + 2]; k++; } light = sum / (3 * k) > 180; }
+    if (!light && start < 0) start = y;
+    if (light && start >= 0) {
+      // a thin light line inside a panel (figure 3's zoom box) is not a gap: merge it
+      const last = runs[runs.length - 1];
+      if (last && start - last[1] < 6) last[1] = y; else runs.push([start, y]);
+      start = -1;
+    }
+  }
+  return runs.filter(([a, b]) => b - a >= 20);
+}
+// Crop boxes: figure 2 widens each dark run to the middle of the gaps around it, which
+// keeps the mask icon printed above each panel; figure 3's panels are cropped exactly.
+function crops(runs, H, widen){
+  if (!widen) return runs;
+  return runs.map(([a, b], i) => [i ? Math.round((runs[i - 1][1] + a) / 2) : 0,
+                                   i < runs.length - 1 ? Math.round((b + runs[i + 1][0]) / 2) : H]);
+}
+function cell(cls, html){ const e = document.createElement("div"); e.className = cls; e.innerHTML = html; return e; }
+function fallback(grid, k, why){
+  grid.appendChild(cell("lbl", ""));
+  const f = cell("fallback", why);
+  f.style.gridColumn = "2 / span 2"; grid.appendChild(f);
+}
+let gridsBuilt = { fig2: false, fig3: false };
+function buildGrids(){
+  if (!F) return;
+  const spec = {
+    fig3: { grid: "buildGrid", expect: F.buildup.length + 1, widen: false },
+    fig2: { grid: "scanGrid", expect: F.mask_positions.length, widen: true },
+  };
+  for (const [k, sp] of Object.entries(spec)) {
+    const fig = FIG[k]; if (!fig || gridsBuilt[k]) continue;
+    gridsBuilt[k] = true;
+    const grid = document.getElementById(sp.grid);
+    if (fig.failed) { fallback(grid, k, `The extracted figure did not load (<code>${fig.failed}</code>).`); continue; }
+    if (fig.runs.length !== sp.expect) {
+      fallback(grid, k, `<img src="${fig.img.src}" alt="extracted figure"><span class="note">The panels of this figure could not be separated (found ${fig.runs.length}, expected ${sp.expect}), so it is shown whole.</span>`);
+      continue;
+    }
+    fig.boxes = crops(fig.runs, fig.img.naturalHeight, sp.widen);
+    fig.rows = fig.boxes.map((box, j) => {
+      let label;
+      if (k === "fig2") {
+        const m = F.mask_positions[j], cls = F.predicted.mask_scan[j].model_class.replace(/ \(.*\)/, "");
+        label = `<b>${m.position_nm} nm</b>${m.label ? " · " + m.label : ""}<br>model: ${cls}`;
+      } else if (j === 0) {
+        label = `<b>P12</b><br>strip from fig. 2`;
+      } else {
+        const b = F.buildup[j - 1]; label = `<b>${b.panel}</b> · ${b.electrons}<br>electrons`;
+      }
+      grid.appendChild(cell("lbl", label));
+      const meas = document.createElement("canvas"), mod = document.createElement("canvas");
+      const ratio = `${fig.img.naturalWidth} / ${box[1] - box[0]}`;
+      meas.style.aspectRatio = ratio; mod.style.aspectRatio = ratio;
+      meas.setAttribute("role", "img"); mod.setAttribute("role", "img");
+      meas.setAttribute("aria-label", "measured panel"); mod.setAttribute("aria-label", "model panel");
+      grid.appendChild(meas); grid.appendChild(mod);
+      return { meas, mod, box };
+    });
+  }
+}
+function sized(c){
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr));
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, w, h];
+}
+function stripRow(g, w, h, xm, th, gmax){
+  const cols = Math.max(60, Math.min(360, Math.round(w)));
+  g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.fillStyle = "#f3f1ea";
+  const cw = w / cols;
+  for (let i = 0; i < cols; i++) {
+    g.globalAlpha = Math.sqrt(intensityAt(-th + 2 * th * (i + .5) / cols, xm) / gmax);
+    g.fillRect(i * cw, 0, cw + .5, h);
+  }
+  g.globalAlpha = 1;
+}
+function drawPairs(fringe, xmP12){
+  // measured panels: crops of the extracted figures
+  for (const k of ["fig2", "fig3"]) {
+    const fig = FIG[k]; if (!fig || !fig.rows) continue;
+    for (const r of fig.rows) {
+      const [g, w, h] = sized(r.meas), [a, b] = r.box;
+      g.drawImage(fig.img, 0, a, fig.img.naturalWidth, b - a, 0, 0, w, h);
+    }
+  }
+  // model, mask scan: one intensity strip per measured position, one shared scale
+  const f2 = FIG.fig2;
+  if (f2 && f2.rows) {
+    let gmax = 1e-30;
+    const xs = F.mask_positions.map(m => Number(m.position_nm) * 1e-9);
+    for (const xm of xs) for (let i = 0; i < 360; i++) gmax = Math.max(gmax, intensityAt(-TH + 2 * TH * (i + .5) / 360, xm));
+    f2.rows.forEach((r, j) => { const [g, w, h] = sized(r.mod); stripRow(g, w, h, xs[j], TH, gmax); });
+  }
+  // model, build-up: the P12 strip, then the electrons at each measured count
+  const f3 = FIG.fig3;
+  if (f3 && f3.rows) {
+    const th = PANEL_TH * fringe, grid = [];
+    for (let i = 0; i < NB; i++) { const t = -th + 2 * th * i / (NB - 1); grid.push([t, intensityAt(t, xmP12)]); }
+    const cdf = []; let s = 0; for (const [, v] of grid) { s += v; cdf.push(s); }
+    f3.rows.forEach((r, j) => {
+      const [g, w, h] = sized(r.mod);
+      if (j === 0) { stripRow(g, w, h, xmP12, TH, intensityAt(0, xmP12)); return; }
+      g.fillStyle = "#000"; g.fillRect(0, 0, w, h);
+      const rnd = rng(seed3 * 101 + j - 1), N = Number(F.buildup[j - 1].electrons);
+      const rad = Math.max(.6, w / 420) * (N > 2000 ? 1 : N > 300 ? 1.2 : 1.8);
+      g.fillStyle = "#f3f1ea";
+      for (let q = 0; q < N; q++) {
+        const u = rnd() * s; let lo = 0, hi = cdf.length - 1;
+        while (lo < hi) { const m = (lo + hi) >> 1; if (cdf[m] < u) lo = m + 1; else hi = m; }
+        const t = grid[lo][0] + (rnd() - .5) * 2 * th / NB;
+        g.beginPath(); g.arc((t + th) / (2 * th) * w, 3 + rnd() * (h - 6), rad, 0, 7); g.fill();
+      }
+    });
+  }
+}
+function drawCompare(){
+  if (!F) return;
+  const fringe = P.lambda / P.slit_separation, xmP12 = Number(F.mask_positions.find(m => m.label === "P12").position_nm) * 1e-9;
+  const mute = css("--mute"), line = css("--line"), bg = css("--card");
+  drawPairs(fringe, xmP12);
+  let g, w, h;
+  // profile comparison
+  [g, w, h] = canvasCtx("cmp"); g.clearRect(0, 0, w, h);
+  const R = 0.55e-3, pad = 26, X = t => (t + R) / (2 * R) * w, Y = v => h - pad - v * (h - pad - 10);
+  g.strokeStyle = line; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.stroke();
+  g.fillStyle = mute; g.font = "12px system-ui"; g.textAlign = "center";
+  for (let m = -0.5; m <= 0.5; m += 0.25) g.fillText(`${m} mrad`, X(m * 1e-3), h - 7);
+  const I0 = intensityAt(0, xmP12);
+  g.strokeStyle = css("--model"); g.lineWidth = 2; g.beginPath();
+  for (let i = 0; i < NB; i++) { const t = -R + 2 * R * i / (NB - 1), x = X(t), y = Y(intensityAt(t, xmP12) / I0); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  g.strokeStyle = css("--data"); g.lineWidth = 1.5; g.beginPath();
+  data.filter(([t]) => Math.abs(t) <= R).forEach(([t, v], i) => { const x = X(t), y = Y(v); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+  g.stroke();
+  // peak-height bars
+  [g, w, h] = canvasCtx("bars"); g.clearRect(0, 0, w, h);
+  const obs = F.predicted.profile.envelope_ratio_observed.map(Number), mod = F.predicted.profile.envelope_ratio_model.map(Number);
+  const gw = w / 5, bw = Math.min(28, gw / 4), base = h - 24, top = 12, BY = v => base - v * (base - top);
+  g.strokeStyle = line; g.beginPath(); g.moveTo(0, base); g.lineTo(w, base); g.stroke();
+  ["−2", "−1", "0", "+1", "+2"].forEach((lab, i) => {
+    const cx = gw * (i + .5);
+    g.fillStyle = css("--data"); g.fillRect(cx - bw - 2, BY(obs[i]), bw, base - BY(obs[i]));
+    g.fillStyle = css("--model"); g.fillRect(cx + 2, BY(mod[i]), bw, base - BY(mod[i]));
+    g.fillStyle = mute; g.textAlign = "center"; g.font = "12px system-ui";
+    g.fillText(`order ${lab}`, cx, h - 7);
+    g.fillText(obs[i].toFixed(2), cx - bw / 2 - 2, BY(obs[i]) - 3);
+    g.fillText(mod[i].toFixed(2), cx + bw / 2 + 2, BY(mod[i]) - 3);
+  });
+}
+document.getElementById("reseed3").onclick = safe("comparison", () => { seed3++; drawCompare(); });
+mask.oninput = safe("simulation", draw); n.oninput = safe("simulation", draw);
+document.getElementById("tData").onclick = safe("simulation", e => { showData = !showData; e.currentTarget.classList.toggle("on", showData); draw(); });
+document.getElementById("reseed").onclick = safe("simulation", () => { seed = (seed * 7 + 13) >>> 0; draw(); });
+let rz = 0;
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(safe("page", () => { draw(); drawCompare(); }), 120); });
+fetch("facts.json").then(r => { if (!r.ok) throw new Error(`facts.json: HTTP ${r.status}`); BASE = r.url || BASE; return r.json(); })
+  .then(j => { F = j; setup(); setupCompare(); draw(); drawCompare(); })
+  .catch(e => { errBox().textContent = `Could not load the knowledge-graph values: ${e.message}`; });
+})();
+</script>
+</body>
+</html>

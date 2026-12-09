@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jbfx",
+  "dcterms:title": "Provable once infra exists: the LES results and what each would buy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-08-24T14:14:28Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-de7r/",
+      "dcterms:identifier": "qou-de7r",
+      "dcterms:title": "Fibration LES infra: homotopy lifting property + pi_n functoriality + middle exactness"
+    },
+    {
+      "@id": "../qou-fwah/",
+      "dcterms:identifier": "qou-fwah",
+      "dcterms:title": "Fibration LES: the connecting map delta, and the cube-pair bridge"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jbfx--provable-once-infra-exists-the-les-results-and-wha.md"
+  },
+  "dcterms:description": "Blocked on `qou-pan0`. Recorded now so the payoff is costed **before** anyone\nbuilds infrastructure, not after.\n\n## 1. GB-filtration spectral sequence collapses at E₂  — needs algebraic SS\n\nThe one the corpus actually claims (`S-GB-spectral-collapse`). Once `E_r` pages\nexist over `HomologicalComplex`, `CollapsesAt 2` becomes a theorem about the\nGröbner filtration rather than a class hypothesis discharged by `PUnit`\n(`qou-fngs`).\n\n**What it buys:** `E_2 = E_∞` means the associated graded of the filtration\n*is* the answer — the Wedderburn block decomposition computes the thing with no\nhigher corrections. Every \"vanishing\" claim downstream becomes \"the differential\nout of this bidegree is zero\", which is checkable per cell.\n\n## 2. Homotopy LES of `SU(2) → SU(3) → S⁵`  — needs fibration LES\n\n**What it buys, honestly: less than it looks.** `qou-ko4g` shows `SU(2)` is not\nnormal in `SU(3)`, so there is no extension to compute; the fibration is a\nstatement about *spaces*, and gives `π₃SU(3) ≅ π₃SU(2) ≅ ℤ` and `π₅SU(3) ≅ ℤ`.\nUseful for instanton number / Chern–Simons level bookkeeping, **not** for\ngetting colour out of the tetraplectic triad. Costed low deliberately.\n\n## 3. Seidel-style exact triangle for the twist  — needs symplectic topology\n\nThe real prize and the one that is decades away. `library/arxiv-math-0105186v2/0105186v2.pdf`\n(Seidel, *A long exact sequence for symplectic Floer cohomology*) gives\n\n    HF(L₀,L₁) → HF(L₀, τ_L L₁) → HF(L₀,L) ⊗ HF(L,L₁) → [1]\n\nfor `τ_L` the Dehn twist along a Lagrangian sphere.\n\n**What it buys:** the error term is **supported on the sphere**. That is\nlocalised obstruction control — twisting changes cohomology by something you\ncan compute at one place, and if `HF(L₀,L) = 0` the twist acts invertibly.\nThat is the shape the framework wants for its own twist `[M_i,M_j] = 2M_k`.\n\n**The usable half is available today**: item 5 of `qou-ko4g` is the abstract\nexact-triangle vanishing lemma — same bookkeeping, pure homological algebra, no\nFloer theory. Build the reasoning pattern there; swap in real Floer cohomology\nif it ever exists.\n\n## 4. `G₂/SO(4)` and `G₂/SU(3) = S⁶` in one frame  — needs octonions/G₂\n\n**What it buys:** the two structures the corpus juggles are the two subgroups of\nG₂ giving its two homogeneous spaces, with `8 + 6 = 14`. That dimension count is\nprovable today (`qou-ko4g`); the *geometry* needs G₂. The corpus has `S⁶` and\n**no mention of `G₂/SO(4)`** — so this is the missing half of the picture, not a\nrefinement of it.\n\n## Round 90 Lean 4 + 80-dps Witness Formalization (PR #8481)\n- Module: `QOU.Foundations.MachineryConjectureCarrierRegistryThreeBatchDefectDrainDoubleCentralizerBalanceLongExactSequencePayoffParallelogramArgumentPrinciple`\n- Commit 1 (code + probe): `a9f0f1224d140032ab84905edb79a825b0ec07fe`\n- Commit 2 (`.witness.json`): `2e6c78442e063cad6ad9aa9c49b55c365f4be789`\n- PR: https://github.com/litlfred/qou/pull/8481\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via origin/main 08a2 verified (`65f0ae8b0e9234b65b1a9ff883fee1026614fc08`)."
+}

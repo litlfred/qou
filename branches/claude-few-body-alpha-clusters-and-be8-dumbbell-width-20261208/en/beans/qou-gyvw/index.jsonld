@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gyvw",
+  "dcterms:title": "W1: I_B3 -> F_Bor bridge (per-cusp graded index + derived-bridge invariant; no fit)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:53:19Z",
+  "dcterms:modified": "2026-07-24T17:32:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gyvw--w1-i-b3-f-bor-bridge-per-cusp-graded-index-derived.md"
+  },
+  "dcterms:description": ""
+}

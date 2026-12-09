@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-im4m",
+  "dcterms:title": "Nucleon crossing counts: the corpus derives a 13-crossing neutron, hecke_core implements 11",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T01:37:42Z",
+  "dcterms:modified": "2026-11-29T10:25:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-im4m--nucleon-crossing-counts-the-corpus-derives-a-13-cr.md"
+  },
+  "dcterms:description": "## Measured (scope-(a)), `qbeta_nucleon_crossing_count_contradiction_probe.py`, 7/7\n\n`Delta_L = neutron_word - proton_word`, both from `hecke_core`, so the crossing\ncontent of those words is load-bearing for the Delta fork (`qou-bg3w`).\n\n| source | proton | neutron |\n|---|---|---|\n| `categorical-proton-properties.md:10` — bare 9 (6 B_3 + 3 quark) + one Hopf link | **11** | — |\n| `categorical-neutron-properties.md:11` — \"**a total of 13 crossings** (6 from B_3, 3 from quarks, 4 from gluons)\" | — | **13** |\n| `q-beta-gamma-gamma-canonical-derivation.md:33` — \"B_p and B_n have 11 typed crossings **each**\" | 11 | **11** |\n| `hecke_core._PROTON_G0/G1`, `_NEUTRON_G0/G1` | **11** | **11** |\n\n**The proton is consistent everywhere at 11.** The neutron is not: the corpus\nDERIVES 13 — the LP dual \"selects L_+ -> L_- (two Hopf links, 4 gluon\ncrossings)... the neutron requires more gluon crossings than the proton (4\nversus 2) because the dd crossing creates a deeper instability (tr_M = -0.132\nversus -0.006)\" — while the code implements 11.\n\n**And the citation does not say what it is cited for.**\n`q-beta-gamma-gamma-canonical-derivation.md:33` names `def:categorical-proton`\nand `def:categorical-neutron` as its authority for \"11 typed crossings each\".\nRight for the proton, wrong for the neutron: that definition's own properties\nblock derives 13. Same stale-citation class as the convention-C citations\ndrained in PR #5892.\n\n## Two corrections to my own earlier claims (PR #5892)\n\n1. **\"The 11-crossing count is asserted at three prose sites, derived at\n   none.\"** Wrong on both halves. It IS derived — bare 9-crossing element plus\n   the LP-selected Hopf stabiliser — and the derivation yields **13 for the\n   neutron**, not 11.\n\n2. **\"One prose count is wrong regardless:\n   `c5-...-interpretation.md:18` gives the proton two averaged crossings while\n   its own proof sibling gives it one; the arithmetic settles it, since a\n   two-averaged proton would carry an h^2 term and net(p) = 1 - h/2 has\n   none.\"** Also wrong. Measured, `hecke_core`'s proton has **exactly** the\n   decomposition that block states — 7 gen-0 (6 pure + 1 averaged), 4 gen-1\n   (3 inverted + 1 averaged), i.e. 6 pure / 3 inverted / **2 averaged**. The\n   block describes the **long** model faithfully; `net(p) = 1 - h/2` is the\n   **short** model. Two different objects, not a contradiction — the\n   object-conflation failure AGENTS.md §\"Grep the claim SHAPE\" warns about,\n   committed while cataloguing other people's detector errors.\n\n## Not adjudicated\n\nWhether the neutron should carry 13 crossings or 11 moves every number\n`Delta_L` enters. That is an owner call of the same class as the fork itself\n(`qou-bg3w`). `hecke_core` is untouched.\n\nMeasurement note worth keeping: the stored shifts are full-precision `mpf`.\nA first pass compared them via `str(d)`, which round-trips through a 17-digit\nrepr and put all 22 crossings in \"other\". Compare the `mpf` directly.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

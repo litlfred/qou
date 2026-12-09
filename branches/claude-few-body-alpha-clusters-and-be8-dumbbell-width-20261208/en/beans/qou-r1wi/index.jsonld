@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r1wi",
+  "dcterms:title": "GAP: discharge sorry in qGaussianSolvesQHeat and decide the δ0 limit form",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T16:33:46Z",
+  "dcterms:modified": "2026-11-29T16:41:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r1wi--gap-discharge-sorry-in-qgaussiansolvesqheat-and-de.md"
+  },
+  "dcterms:description": "q-gaussian-solves-q-heat.lean states ∂_t G_q = q^{-2} Σ ∂_i² G_q with a cited sorry. Discharge by direct differentiation (chain rule through Real.rpow and Real.exp along coordinate lines in EuclideanSpace). Separately decide whether lim_{t↓0} G_q = δ0 should be stated as weak convergence of the measures G_q(t,x)dx to the Dirac measure, and formalise it.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\nDischarged 2026-11-29 (no hypotheses added); axioms propext, Classical.choice, Quot.sound only."
+}

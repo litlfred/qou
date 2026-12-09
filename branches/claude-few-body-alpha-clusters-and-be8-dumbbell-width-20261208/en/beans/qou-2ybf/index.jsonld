@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2ybf",
+  "dcterms:title": "A=3 magnitude ROUTE 4: Habiro-ring fibre element",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:38:34Z",
+  "dcterms:modified": "2026-08-01T23:56:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2ybf--a3-magnitude-route-4-habiro-ring-fibre-element.md"
+  },
+  "dcterms:description": ""
+}

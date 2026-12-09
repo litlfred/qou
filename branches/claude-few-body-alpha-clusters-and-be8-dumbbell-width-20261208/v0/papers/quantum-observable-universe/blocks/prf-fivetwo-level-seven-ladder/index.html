@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fivetwo-level-seven-ladder</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fivetwo-level-seven-ladder",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fivetwo-level-seven-ladder",
+  "kind": "proof",
+  "title": "Proof of the level-seven ladder",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-level-seven-ladder"
+  ],
+  "tags": [
+    "five-two",
+    "level-seven",
+    "five-term-relation",
+    "linear-algebra"
+  ],
+  "text": "fivetwo-level-seven-ladder-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fivetwo-level-seven-ladder/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fivetwo-level-seven-ladder</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fivetwo-level-seven-ladder</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fivetwo-level-seven-ladder">en/quantum-observable-universe/#prf:fivetwo-level-seven-ladder</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the level-seven ladder.</strong> After reflection, the three five-term instances become three linear equations in four unknown dilogarithm values. Three of the unknowns can be solved for in terms of the fourth, and the determinant of that <code class="language-math math-inline">3 \times 3</code> system is <code class="language-math math-inline">7</code>. The three targets are exactly the combinations in which the fourth unknown cancels, so each target is a rational multiple of <code class="language-math math-inline">L_1</code> with denominator <code class="language-math math-inline">7</code>. Clearing the denominator gives the stated certificate, and the <code class="language-math math-inline">7</code> in front of each <code class="language-math math-inline">T_k</code> is that determinant.</p>
+<p><strong>The data.</strong> Write <code class="language-math math-inline">L_w = L(w_2)</code>, <code class="language-math math-inline">L_q = L(q)</code>, <code class="language-math math-inline">L_r = L(r)</code>, <code class="language-math math-inline">L_s = L(s)</code>. The three targets are</p>
+<pre><code class="language-math math-display">T_1 = 2L_1 + 2L_w - L_q, \qquad
+T_2 = 2L_w - L_r, \qquad
+T_3 = -2L_1 + 2L_w + L_s ,</code></pre>
+<p>and the three five-term instances, at the points <code class="language-math math-inline">(w_2, w_2)</code>, <code class="language-math math-inline">(1 - w_2, q)</code> and <code class="language-math math-inline">(w_2, s)</code>, are</p>
+<pre><code class="language-math math-display">h_A:\ 2L_w - L(1-q) - 2L_r = 0, \qquad
+h_B:\ L(1-w_2) + L_q - L(1-q) - L(1-s) - L_w = 0,</code></pre>
+<pre><code class="language-math math-display">h_C:\ L_w + L_s - L(1-w_2) - L(1-s) - L(1-r) = 0 .</code></pre>
+<p><strong>Step 1: reflection makes the system linear in four unknowns.</strong> Each hypothesis <code class="language-math math-inline">L(1-x) = L_1 - L(x)</code> replaces a value at <code class="language-math math-inline">1 - x</code> by a value at <code class="language-math math-inline">x</code>. After the four substitutions the instances read</p>
+<pre><code class="language-math math-display">h_A:\ L_q - 2L_r = L_1 - 2L_w, \qquad
+h_B:\ 2L_q + L_s = L_1 + 2L_w, \qquad
+h_C:\ L_r + 2L_s = 3L_1 - 2L_w .</code></pre>
+<p>Nothing about <code class="language-math math-inline">L</code> is used beyond these equalities, which is why <code class="language-math math-inline">L</code> may be an arbitrary function and <code class="language-math math-inline">R</code> an arbitrary commutative ring.</p>
+<p><strong>Step 2: the determinant is <code class="language-math math-inline">7</code>.</strong> As a system in <code class="language-math math-inline">(L_q, L_r, L_s)</code> the coefficient matrix is</p>
+<pre><code class="language-math math-display">M = \begin{pmatrix} 1 &#x26; -2 &#x26; 0 \\ 2 &#x26; 0 &#x26; 1 \\ 0 &#x26; 1 &#x26; 2 \end{pmatrix},
+\qquad \det M = 1\cdot(0 - 1) + 2\cdot(4 - 0) = 7 .</code></pre>
+<p>Multiplying by the adjugate of <code class="language-math math-inline">M</code> (Cramer's rule in the form that needs no division) gives</p>
+<pre><code class="language-math math-display">7L_q = 14L_w - 3L_1, \qquad 7L_r = 14L_w - 5L_1, \qquad 7L_s = 13L_1 - 14L_w .</code></pre>
+<p><strong>Step 3: the targets are the combinations free of <code class="language-math math-inline">L_w</code>.</strong> Substituting,</p>
+<pre><code class="language-math math-display">7T_1 = 14L_1 + 14L_w - (14L_w - 3L_1) = 17L_1, \qquad
+7T_2 = 14L_w - (14L_w - 5L_1) = 5L_1,</code></pre>
+<pre><code class="language-math math-display">7T_3 = -14L_1 + 14L_w + (13L_1 - 14L_w) = -L_1 .</code></pre>
+<p>In each case the coefficient <code class="language-math math-inline">2</code> of <code class="language-math math-inline">L_w</code> in <code class="language-math math-inline">T_k</code> is what makes the <code class="language-math math-inline">14L_w</code> terms cancel, so the free unknown drops out. Tracing the adjugate rows back to the original instances gives the explicit certificate of the statement,</p>
+<pre><code class="language-math math-display">7T_1 = h_A - 4h_B + 2h_C, \qquad
+7T_2 = 4h_A - 2h_B + h_C, \qquad
+7T_3 = 2h_A - h_B + 4h_C ,</code></pre>
+<p>each an integer combination, which can be checked by expanding the right-hand sides after Step 1. In every row the absolute values of the coefficients are <code class="language-math math-inline">1</code>, <code class="language-math math-inline">2</code> and <code class="language-math math-inline">4</code>, the quadratic residues modulo <code class="language-math math-inline">7</code>, each used once.</p>
+<p><strong>Step 4: the sum.</strong> Adding the three numerators, <code class="language-math math-inline">7(T_1 + T_2 + T_3) = (17 + 5 - 1)L_1 = 21L_1</code>. <code class="language-math math-inline">\blacksquare</code></p>
+<p><strong>Why the statement keeps the factor <code class="language-math math-inline">7</code>.</strong> Every step multiplies by integers and never divides, so the conclusion holds over any commutative ring. Dividing by <code class="language-math math-inline">7</code> would need <code class="language-math math-inline">7</code> to be invertible. In characteristic <code class="language-math math-inline">7</code> the combination <code class="language-math math-inline">h_A - 4h_B + 2h_C</code> reduces to <code class="language-math math-inline">-3L_1 = 0</code>, so the hypotheses force <code class="language-math math-inline">L_1 = 0</code> and every target becomes <code class="language-math math-inline">0 = 0</code>; the cleared form has content exactly where <code class="language-math math-inline">7</code> is invertible.</p>
+<p><strong>What the proof assumes.</strong> The five-term relation, the reflection relation, and the reduction of the original values <code class="language-math math-inline">2L(w_k) + L(-w_k)</code> to the interval <code class="language-math math-inline">(0,1)</code> by inversion and Landen enter as hypotheses. The proof derives the three numerators from them and proves none of them.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fivetwo-level-seven-ladder</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the level-seven ladder</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-fivetwo-level-seven-ladder</dd>
+<dt>tags</dt><dd><ul><li>five-two</li><li>level-seven</li><li>five-term-relation</li><li>linear-algebra</li></ul></dd>
+<dt>text</dt><dd>fivetwo-level-seven-ladder-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

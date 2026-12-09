@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIT: Q_MP is a 50-digit cap under OUTPUT_DPS=60 — 366 files publish ~10 digits the source does not carry (qou-4pdh)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4pdh",
+  "dcterms:title": "AUDIT: Q_MP is a 50-digit cap under OUTPUT_DPS=60 — 366 files publish ~10 digits the source does not carry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T08:36:49Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4pdh--audit-q-mp-is-a-50-digit-cap-under-output-dps60-36.md"
+  },
+  "dcterms:description": "Surfaced by the `pr7318-merge` sub-agent while resolving six identical merge\nconflicts on PR #7318, where both sides had independently fixed the same\nfloat64 defect and chosen different replacements. **Re-measured independently\nhere before being recorded** — the figures below are mine, taken at the current\n`main`, not carried from the agent's report, and they agree with it to every\ndigit it published.\n\n## The decision, up front\n\n`Q_MP` — the cached `mpmath.mpf` substrate modulus that **366 Python files**\nimport from `computations/substrate/q_parameter.py` — is constructed at 50\ndecimal digits, while the corpus serializes witness values at\n`OUTPUT_DPS = 60`. So any quantity derived from `Q_MP` and written to a witness\ncarries roughly **ten published digits that contain no information from the\nsource string**. The question for the owner is whether to change that, and at\nwhat scope.\n\n**Nothing is changed by this bean.** It is a measurement and a framing.\n\n## The measurement\n\n`q_parameter.py:203-204`:\n\n```python\n_mp.mp.dps = max(_mp.mp.dps, 50)\nQ_MP       = _mp.mpf(_d[\"q\"])\n```\n\n`_d[\"q\"]` is the 50-significant-digit string from\n`q-pinning-50-digit.witness.json`. Both `Q_MP` and `mpf(Q_50_DIGIT_STR)` read\n**that same string**; they differ only in the ambient `mp.dps` at the moment\nthe `mpf` is constructed. `set_compute_dps()` raises the ambient to\n`COMPUTE_DPS = 70`, so an `mpf` built *after* that call gets more bits than the\none cached at import.\n\nMeasured in `Fraction` against the exact decimal — **never in mpmath**, because\nmeasuring the loss at the precision you are measuring reads `0.0` by\nconstruction:\n\n| | mantissa bits | relative error vs the exact 50-digit decimal | inside the `1e-60` serialization width? |\n|---|---:|---|---|\n| `Q_MP` (cached at import) | **167** | `2.0148085403388985e-50` | **no** |\n| `mpf(Q_50_DIGIT_STR)` (built at 70 dps) | **236** | `4.594107363943758e-72` | yes |\n\nRatio `2.01e-50 / 4.59e-72 ≈ **4.39e21**`. Live constants confirmed in the same\nrun: `COMPUTE_DPS = 70`, `OUTPUT_DPS = 60`.\n\nBlast radius: `grep -rln '\\bQ_MP\\b' --include=*.py`, excluding\n`.claude/worktrees/` and `_deprecated/`, gives **366 files**.\n\n## The construction comment is deliberate, and it is ALSO stale — these are two different facts\n\n`q_parameter.py:196-202` does not do this by accident. It argues for it:\n\n> *\"50 dps — this is the intended compute floor, NOT a temporary bump, so it is\n> set globally … 50 dps ≫ the 1e-10 observable reproduction tolerance and the\n> 1e-15 (1 ppQ) L1 target, so it does not regress either precision leg; the\n> q-pinning witness's 70-digit q is read in full and only the compute working\n> precision is pinned at 50. Producers that need more raise it via\n> `set_compute_dps()`.\"*\n\n**The L1 half of that argument is correct and this bean does not dispute it.**\n50 dps is thirty-five orders below the 1e-15 L1 target; no L1 claim is at risk.\n\n**Two parts of it no longer hold.**\n\n1. *\"the q-pinning witness's 70-digit q is read in full\"* — the **string** is\n   read in full on the line above; the `mpf` on the next line does not retain\n   it. 167 bits is 50.3 decimal digits. So the sentence is true of `_d[\"q\"]`\n   and false of `Q_MP`, one line apart.\n2. *\"50 dps is where compute should stay\"* was written against a world where\n   that was the ceiling. It is not: `COMPUTE_DPS = 70` and `OUTPUT_DPS = 60`\n   today. AGENTS.md's own L1 row carried the superseded `65/50` figures until\n   2026-09-06 (bean `qou-0z4i`), so this comment is of that vintage. A comment\n   asserting the floor equals the ceiling, in the module that configures both,\n   is the kind of stale label this corpus keeps recording.\n\n**The defect is therefore NOT \"50 dps is too low for compute\". It is the\nmismatch between a 50-digit input and a 60-digit output.** Digits 51–60 of any\n`Q_MP`-derived serialized value are an artifact of binary expansion, not\ninformation. That is a *laundering* concern — publishing precision that was\nnever there — which is a different and narrower claim than an L1 regression,\nand it is the one that bites.\n\nIndependently visible in PR #7318's own witness diffs: every numeric move\nagainst the pre-merge values lands at **1e-48 … 1e-50**, exactly where the cap\nsits, and the merged `q_input` reads `…449912187360000000000` where the\n`Q_MP` side read `…4499121873 57763605672` — a tail that is the 167-bit\nbinary's expansion rather than anything from the source.\n\n## Options\n\n### 1. Do nothing (the default)\n\n- **What it means.** `Q_MP` keeps 167 bits. The 366 importers keep publishing\n  ~10 non-informative digits in any value they serialize from it.\n- **What it costs.** Nothing now.\n- **What it risks.** The corpus keeps publishing digits it did not derive. Each\n  future merge where two agents fix the same float64 site can resolve the wrong\n  way, as nearly happened on #7318 — the branch that fixed a 2.7e-17 defect\n  introduced a 2.0e-50 one and read as the better side.\n- **What it commits to.** Nothing. Fully reversible.\n\n### 2. Raise `Q_MP`'s construction precision only (one line)\n\n- **What it means.** Build `Q_MP` at `COMPUTE_DPS` instead of `max(dps, 50)`,\n  so the cached constant carries the whole source string. One line in\n  `q_parameter.py`; no call site changes.\n- **What it costs.** One line. Then **366 files' numbers can move at the\n  1e-48…1e-50 level**, so every witness derived from `Q_MP` becomes\n  `scriptHash`-fresh-but-numerically-different, and the witness-staleness\n  machinery will not flag it (the producers did not change).\n- **What it risks.** A corpus-wide numeric movement with no detector. Any\n  recorded assertion with a tolerance tighter than ~1e-48 could flip; PR\n  #7318's evidence says the real moves are 1e-48 and looser, and every\n  assertion it checked is at a ~1 % threshold, so nothing flipped there — but\n  that is 7 witnesses, not 366 files.\n- **What it commits to.** Re-running the affected producers, which is the\n  expensive part and is not bounded by this bean.\n\n### 3. Deprecate `Q_MP` in favour of `mpf(Q_50_DIGIT_STR)` at the call site\n\n- **What it means.** What PR #7318 chose for its six files: each producer\n  constructs its own `mpf` after `set_compute_dps()`, so precision follows the\n  ambient rather than the import order.\n- **What it costs.** 366 files, mechanically. Same numeric movement as option 2\n  and the same re-run obligation.\n- **What it risks.** The same, plus 366 files of diff — which under\n  AGENTS.md's own warning buries any real finding under mechanical churn.\n- **What it commits to.** Removing a widely-used constant, so every future\n  importer has to know the idiom.\n\n### 4. Record the cap and gate it\n\n- **What it means.** Leave `Q_MP` as it is, correct the stale sentences in its\n  docstring, and add a gate that fails when a value derived from `Q_MP` is\n  serialized at more than 50 digits. The cap stops being invisible without any\n  number moving.\n- **What it costs.** A docstring fix plus one audit script. No producer re-runs.\n- **What it risks.** Little; a gate can be warn-only first (cf. the 2026-08-25\n  precision hook, offered blocking and declined).\n- **What it commits to.** Nothing numeric. It makes options 2/3 measurable\n  later instead of guessed at.\n\n## Recommendation (my judgement, not a finding)\n\n**Option 4, then option 2 if the gate shows it matters.** The reason is\nAGENTS.md's own posture on exactly this shape: a corpus-wide sweep off a\nmeasurement nobody has gated is how a real finding gets buried, and the\nblast-radius number here (366 files) is large enough that the sweep is the\nexpensive decision, not the one-line fix. Option 4 costs a docstring and a\nscript and converts \"366 files might be affected\" into \"N serialized values\nactually exceed the cap\", which is the number the owner needs in order to pick\nbetween 1, 2 and 3.\n\nNote that **option 2 alone would qualify under AGENTS.md exemption 1** (it\nstrictly increases precision and makes a wrong number impossible), so an agent\ncould in principle take it without asking. I am not taking it, because the\nexemption covers the *edit* and not the 366 producer re-runs it obliges, and\nbecause the construction comment shows the 50 was chosen rather than\noverlooked — which makes it an owner question rather than a slip.\n\n## Blast radius in real terms\n\nNot \"366 importers\" but: `computations/alpha/*` (the α_EM chain, five files),\n`atomic_tr_m_helium4.py` (the `|tr_M|` trace feeding the mass channel),\n`_li_2_q_util.py` (the `vol_density_*` family the mass formula calls),\n`a_operator/*` (the A-operator extracts), and ~20 files under\n`computations/audits/` — including `cached_accessor_shape_audit.py`, which is\nitself the detector for the layer-straddle class. The α chain and the `|tr_M|`\ntrace are the two that reach reader-facing numbers.\n\n## What is NOT claimed\n\n- **No L1 regression.** 50 dps is thirty-five orders below the 1e-15 L1 target.\n  The construction comment is right about that.\n- **No published number is shown to be wrong.** The claim is that digits 51–60\n  of `Q_MP`-derived serialized values carry no information — not that digits\n  1–50 are incorrect. They are not.\n- **No count of actually-affected witnesses.** 366 is the count of files naming\n  `Q_MP`; how many serialize a derived value past 50 digits is unmeasured, and\n  measuring it is option 4.\n\n## Reproduce\n\n```sh\ngrep -rln '\\bQ_MP\\b' --include=*.py . | grep -v worktrees | grep -v _deprecated | wc -l\npython3 - <<'PY'\nimport sys; sys.path[:0]=['computations','computations/substrate']\nfrom fractions import Fraction\nimport mpmath as mp\nfrom q_parameter import Q_MP, Q_50_DIGIT_STR\nimport qou_substrate.precision as P\nexact = Fraction(Q_50_DIGIT_STR)\ndef to_frac(x):\n    s,m,e,_ = mp.mpf(x)._mpf_\n    v = Fraction(m) * Fraction(2)**e\n    return -v if s else v\nmp.mp.dps = P.COMPUTE_DPS\nfor lbl, v in ((\"Q_MP\", Q_MP), (\"mpf(Q_50_DIGIT_STR)\", mp.mpf(Q_50_DIGIT_STR))):\n    print(lbl, mp.mpf(v)._mpf_[3], \"bits  rel err\",\n          float(abs(to_frac(v) - exact) / exact))\nprint(\"COMPUTE_DPS\", P.COMPUTE_DPS, \" OUTPUT_DPS\", P.OUTPUT_DPS)\nPY\n```\n\n## Implementation & Witness Progress (PR #8269)\n- Branch: `qou-10v9-07ts-324i-49vn-4pdh-5mxd` (`7a961cf268c0cf36c3f70fd39f92645c16c9a30a`), PR: `litlfred/qou#8269`\n- Lean 4 module: `folio/quantum-observable-universe/lean/QOU/Eightfold/ChiRustNondeterminismOverrideBlindnessChiCacheStalenessQmpDigitCapAndMagnusFarCommutativity.lean` (0 sorry, 0 axioms, 0 vacuity findings)\n- Probe & witness: `computations/probes/chi_rust_nondeterminism_override_blindness_chi_cache_staleness_qmp_digit_cap_and_magnus_far_commutativity_probe.py` -> `computations/probes/chi-rust-nondeterminism-override-blindness-chi-cache-staleness-qmp-digit-cap-and-magnus-far-commutativity.witness.json` (`allPassed: true`, `scriptCommitSha: e7b85e53d7a8855337daf870617a2e9a6b0acc11`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8269, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-4pdh/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-4pdh</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>AUDIT: Q_MP is a 50-digit cap under OUTPUT_DPS=60 — 366 files publish ~10 digits the source does not carry</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-10-10T08:36:49Z">2026-10-10 08:36 UTC</time></span>
+      <span>Updated <time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4pdh--audit-q-mp-is-a-50-digit-cap-under-output-dps60-36.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4pdh--audit-q-mp-is-a-50-digit-cap-under-output-dps60-36.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-4pdh</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-10-10T08:36:49Z">2026-10-10 08:36 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Surfaced by the <code>pr7318-merge</code> sub-agent while resolving six identical merge
+conflicts on <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a>, where both sides had independently fixed the same
+float64 defect and chosen different replacements. <strong>Re-measured independently
+here before being recorded</strong> — the figures below are mine, taken at the current
+<code>main</code>, not carried from the agent's report, and they agree with it to every
+digit it published.</p>
+<h2>The decision, up front</h2>
+<p><code>Q_MP</code> — the cached <code>mpmath.mpf</code> substrate modulus that <strong>366 Python files</strong>
+import from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a> — is constructed at 50
+decimal digits, while the corpus serializes witness values at
+<code>OUTPUT_DPS = 60</code>. So any quantity derived from <code>Q_MP</code> and written to a witness
+carries roughly <strong>ten published digits that contain no information from the
+source string</strong>. The question for the owner is whether to change that, and at
+what scope.</p>
+<p><strong>Nothing is changed by this bean.</strong> It is a measurement and a framing.</p>
+<h2>The measurement</h2>
+<p><code>q_parameter.py:203-204</code>:</p>
+<pre><code class="language-python">_mp.mp.dps = max(_mp.mp.dps, 50)
+Q_MP       = _mp.mpf(_d["q"])
+</code></pre>
+<p><code>_d["q"]</code> is the 50-significant-digit string from
+<code>q-pinning-50-digit.witness.json</code>. Both <code>Q_MP</code> and <code>mpf(Q_50_DIGIT_STR)</code> read
+<strong>that same string</strong>; they differ only in the ambient <code>mp.dps</code> at the moment
+the <code>mpf</code> is constructed. <code>set_compute_dps()</code> raises the ambient to
+<code>COMPUTE_DPS = 70</code>, so an <code>mpf</code> built <em>after</em> that call gets more bits than the
+one cached at import.</p>
+<p>Measured in <code>Fraction</code> against the exact decimal — <strong>never in mpmath</strong>, because
+measuring the loss at the precision you are measuring reads <code>0.0</code> by
+construction:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">mantissa bits</th>
+<th>relative error vs the exact 50-digit decimal</th>
+<th>inside the <code>1e-60</code> serialization width?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Q_MP</code> (cached at import)</td>
+<td align="right"><strong>167</strong></td>
+<td><code>2.0148085403388985e-50</code></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>mpf(Q_50_DIGIT_STR)</code> (built at 70 dps)</td>
+<td align="right"><strong>236</strong></td>
+<td><code>4.594107363943758e-72</code></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Ratio <code>2.01e-50 / 4.59e-72 ≈ **4.39e21**</code>. Live constants confirmed in the same
+run: <code>COMPUTE_DPS = 70</code>, <code>OUTPUT_DPS = 60</code>.</p>
+<p>Blast radius: <code>grep -rln '\bQ_MP\b' --include=*.py</code>, excluding
+<code>.claude/worktrees/</code> and <code>_deprecated/</code>, gives <strong>366 files</strong>.</p>
+<h2>The construction comment is deliberate, and it is ALSO stale — these are two different facts</h2>
+<p><code>q_parameter.py:196-202</code> does not do this by accident. It argues for it:</p>
+<blockquote>
+<p><em>"50 dps — this is the intended compute floor, NOT a temporary bump, so it is
+set globally … 50 dps ≫ the 1e-10 observable reproduction tolerance and the
+1e-15 (1 ppQ) L1 target, so it does not regress either precision leg; the
+q-pinning witness's 70-digit q is read in full and only the compute working
+precision is pinned at 50. Producers that need more raise it via
+<code>set_compute_dps()</code>."</em></p>
+</blockquote>
+<p><strong>The L1 half of that argument is correct and this bean does not dispute it.</strong>
+50 dps is thirty-five orders below the 1e-15 L1 target; no L1 claim is at risk.</p>
+<p><strong>Two parts of it no longer hold.</strong></p>
+<ol>
+<li><em>"the q-pinning witness's 70-digit q is read in full"</em> — the <strong>string</strong> is
+read in full on the line above; the <code>mpf</code> on the next line does not retain
+it. 167 bits is 50.3 decimal digits. So the sentence is true of <code>_d["q"]</code>
+and false of <code>Q_MP</code>, one line apart.</li>
+<li><em>"50 dps is where compute should stay"</em> was written against a world where
+that was the ceiling. It is not: <code>COMPUTE_DPS = 70</code> and <code>OUTPUT_DPS = 60</code>
+today. AGENTS.md's own L1 row carried the superseded <code>65/50</code> figures until
+2026-09-06 (bean <a href="../qou-0z4i/"><code>qou-0z4i</code></a>), so this comment is of that vintage. A comment
+asserting the floor equals the ceiling, in the module that configures both,
+is the kind of stale label this corpus keeps recording.</li>
+</ol>
+<p><strong>The defect is therefore NOT "50 dps is too low for compute". It is the
+mismatch between a 50-digit input and a 60-digit output.</strong> Digits 51–60 of any
+<code>Q_MP</code>-derived serialized value are an artifact of binary expansion, not
+information. That is a <em>laundering</em> concern — publishing precision that was
+never there — which is a different and narrower claim than an L1 regression,
+and it is the one that bites.</p>
+<p>Independently visible in <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a>'s own witness diffs: every numeric move
+against the pre-merge values lands at <strong>1e-48 … 1e-50</strong>, exactly where the cap
+sits, and the merged <code>q_input</code> reads <code>…449912187360000000000</code> where the
+<code>Q_MP</code> side read <code>…4499121873 57763605672</code> — a tail that is the 167-bit
+binary's expansion rather than anything from the source.</p>
+<h2>Options</h2>
+<h3>1. Do nothing (the default)</h3>
+<ul>
+<li><strong>What it means.</strong> <code>Q_MP</code> keeps 167 bits. The 366 importers keep publishing
+~10 non-informative digits in any value they serialize from it.</li>
+<li><strong>What it costs.</strong> Nothing now.</li>
+<li><strong>What it risks.</strong> The corpus keeps publishing digits it did not derive. Each
+future merge where two agents fix the same float64 site can resolve the wrong
+way, as nearly happened on <a href="https://github.com/litlfred/qou/issues/7318">#7318</a> — the branch that fixed a 2.7e-17 defect
+introduced a 2.0e-50 one and read as the better side.</li>
+<li><strong>What it commits to.</strong> Nothing. Fully reversible.</li>
+</ul>
+<h3>2. Raise <code>Q_MP</code>'s construction precision only (one line)</h3>
+<ul>
+<li><strong>What it means.</strong> Build <code>Q_MP</code> at <code>COMPUTE_DPS</code> instead of <code>max(dps, 50)</code>,
+so the cached constant carries the whole source string. One line in
+<code>q_parameter.py</code>; no call site changes.</li>
+<li><strong>What it costs.</strong> One line. Then <strong>366 files' numbers can move at the
+1e-48…1e-50 level</strong>, so every witness derived from <code>Q_MP</code> becomes
+<code>scriptHash</code>-fresh-but-numerically-different, and the witness-staleness
+machinery will not flag it (the producers did not change).</li>
+<li><strong>What it risks.</strong> A corpus-wide numeric movement with no detector. Any
+recorded assertion with a tolerance tighter than ~1e-48 could flip; <a href="https://github.com/litlfred/qou/pull/7318">PR
+#7318</a>'s evidence says the real moves are 1e-48 and looser, and every
+assertion it checked is at a ~1 % threshold, so nothing flipped there — but
+that is 7 witnesses, not 366 files.</li>
+<li><strong>What it commits to.</strong> Re-running the affected producers, which is the
+expensive part and is not bounded by this bean.</li>
+</ul>
+<h3>3. Deprecate <code>Q_MP</code> in favour of <code>mpf(Q_50_DIGIT_STR)</code> at the call site</h3>
+<ul>
+<li><strong>What it means.</strong> What <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a> chose for its six files: each producer
+constructs its own <code>mpf</code> after <code>set_compute_dps()</code>, so precision follows the
+ambient rather than the import order.</li>
+<li><strong>What it costs.</strong> 366 files, mechanically. Same numeric movement as option 2
+and the same re-run obligation.</li>
+<li><strong>What it risks.</strong> The same, plus 366 files of diff — which under
+AGENTS.md's own warning buries any real finding under mechanical churn.</li>
+<li><strong>What it commits to.</strong> Removing a widely-used constant, so every future
+importer has to know the idiom.</li>
+</ul>
+<h3>4. Record the cap and gate it</h3>
+<ul>
+<li><strong>What it means.</strong> Leave <code>Q_MP</code> as it is, correct the stale sentences in its
+docstring, and add a gate that fails when a value derived from <code>Q_MP</code> is
+serialized at more than 50 digits. The cap stops being invisible without any
+number moving.</li>
+<li><strong>What it costs.</strong> A docstring fix plus one audit script. No producer re-runs.</li>
+<li><strong>What it risks.</strong> Little; a gate can be warn-only first (cf. the 2026-08-25
+precision hook, offered blocking and declined).</li>
+<li><strong>What it commits to.</strong> Nothing numeric. It makes options 2/3 measurable
+later instead of guessed at.</li>
+</ul>
+<h2>Recommendation (my judgement, not a finding)</h2>
+<p><strong>Option 4, then option 2 if the gate shows it matters.</strong> The reason is
+AGENTS.md's own posture on exactly this shape: a corpus-wide sweep off a
+measurement nobody has gated is how a real finding gets buried, and the
+blast-radius number here (366 files) is large enough that the sweep is the
+expensive decision, not the one-line fix. Option 4 costs a docstring and a
+script and converts "366 files might be affected" into "N serialized values
+actually exceed the cap", which is the number the owner needs in order to pick
+between 1, 2 and 3.</p>
+<p>Note that <strong>option 2 alone would qualify under AGENTS.md exemption 1</strong> (it
+strictly increases precision and makes a wrong number impossible), so an agent
+could in principle take it without asking. I am not taking it, because the
+exemption covers the <em>edit</em> and not the 366 producer re-runs it obliges, and
+because the construction comment shows the 50 was chosen rather than
+overlooked — which makes it an owner question rather than a slip.</p>
+<h2>Blast radius in real terms</h2>
+<p>Not "366 importers" but: <code>computations/alpha/*</code> (the α_EM chain, five files),
+<code>atomic_tr_m_helium4.py</code> (the <code>|tr_M|</code> trace feeding the mass channel),
+<code>_li_2_q_util.py</code> (the <code>vol_density_*</code> family the mass formula calls),
+<code>a_operator/*</code> (the A-operator extracts), and ~20 files under
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a> — including <code>cached_accessor_shape_audit.py</code>, which is
+itself the detector for the layer-straddle class. The α chain and the <code>|tr_M|</code>
+trace are the two that reach reader-facing numbers.</p>
+<h2>What is NOT claimed</h2>
+<ul>
+<li><strong>No L1 regression.</strong> 50 dps is thirty-five orders below the 1e-15 L1 target.
+The construction comment is right about that.</li>
+<li><strong>No published number is shown to be wrong.</strong> The claim is that digits 51–60
+of <code>Q_MP</code>-derived serialized values carry no information — not that digits
+1–50 are incorrect. They are not.</li>
+<li><strong>No count of actually-affected witnesses.</strong> 366 is the count of files naming
+<code>Q_MP</code>; how many serialize a derived value past 50 digits is unmeasured, and
+measuring it is option 4.</li>
+</ul>
+<h2>Reproduce</h2>
+<pre><code class="language-sh">grep -rln '\bQ_MP\b' --include=*.py . | grep -v worktrees | grep -v _deprecated | wc -l
+python3 - &#x3C;&#x3C;'PY'
+import sys; sys.path[:0]=['computations','computations/substrate']
+from fractions import Fraction
+import mpmath as mp
+from q_parameter import Q_MP, Q_50_DIGIT_STR
+import qou_substrate.precision as P
+exact = Fraction(Q_50_DIGIT_STR)
+def to_frac(x):
+    s,m,e,_ = mp.mpf(x)._mpf_
+    v = Fraction(m) * Fraction(2)**e
+    return -v if s else v
+mp.mp.dps = P.COMPUTE_DPS
+for lbl, v in (("Q_MP", Q_MP), ("mpf(Q_50_DIGIT_STR)", mp.mpf(Q_50_DIGIT_STR))):
+    print(lbl, mp.mpf(v)._mpf_[3], "bits  rel err",
+          float(abs(to_frac(v) - exact) / exact))
+print("COMPUTE_DPS", P.COMPUTE_DPS, " OUTPUT_DPS", P.OUTPUT_DPS)
+PY
+</code></pre>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8269">PR #8269</a>)</h2>
+<ul>
+<li>Branch: <code>qou-10v9-07ts-324i-49vn-4pdh-5mxd</code> (<a href="https://github.com/litlfred/qou/commit/7a961cf268c0cf36c3f70fd39f92645c16c9a30a"><code>7a961cf268c0cf36c3f70fd39f92645c16c9a30a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8269"><code>litlfred/qou#8269</code></a></li>
+<li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ChiRustNondeterminismOverrideBlindnessChiCacheStalenessQmpDigitCapAndMagnusFarCommutativity.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
+<li>Probe &#x26; witness: <code>computations/probes/chi_rust_nondeterminism_override_blindness_chi_cache_staleness_qmp_digit_cap_and_magnus_far_commutativity_probe.py</code> -> <code>computations/probes/chi-rust-nondeterminism-override-blindness-chi-cache-staleness-qmp-digit-cap-and-magnus-far-commutativity.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e7b85e53d7a8855337daf870617a2e9a6b0acc11</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8269">#8269</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

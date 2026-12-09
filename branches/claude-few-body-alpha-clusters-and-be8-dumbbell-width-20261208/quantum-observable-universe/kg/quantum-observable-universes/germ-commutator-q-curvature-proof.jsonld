@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-germ-commutator-q-curvature",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:germ-commutator-q-curvature",
+  "kind": "proof",
+  "title": "Proof that the germ commutator is the q-curvature",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-germ-commutator-q-curvature",
+    "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram",
+    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-q-flat-connection"
+  ],
+  "text": "germ-commutator-q-curvature-proof.md",
+  "provenance": "authored"
+}

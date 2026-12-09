@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:intro-functor-boundary-architecture</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-functor-boundary-architecture",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-functor-boundary-architecture",
+  "kind": "prose",
+  "title": "Six-stage functor-boundary architecture",
+  "cites": [
+    "references/lawvere1963",
+    "references/doplicher-haag-roberts1971",
+    "references/parthasarathy1972",
+    "references/lawvere1973",
+    "references/conway1976",
+    "references/piron1976",
+    "references/manin1988",
+    "references/doplicher-roberts1989",
+    "references/doplicher-roberts1990",
+    "references/ulbrich1990",
+    "references/lakshmibai-seshadri1991",
+    "references/littelmann1995",
+    "references/kostant1999",
+    "references/bruguieres2000",
+    "references/bressler-nest-tsygan2002a",
+    "references/bichon2003",
+    "references/habiro2004cyclotomic",
+    "references/habiro2002",
+    "references/bressler-gorokhovsky-nest-tsygan2007",
+    "references/bruguieres-virelizier2008",
+    "references/goswami2009",
+    "references/bressler-gorokhovsky-nest-tsygan2008",
+    "references/bruguieres-natale2011",
+    "references/schappi2011"
+  ],
+  "text": "intro-functor-boundary-architecture.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-intro-functor-boundary-architecture/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:intro-functor-boundary-architecture</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-intro-functor-boundary-architecture</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:intro-functor-boundary-architecture">en/quantum-observable-universe/#prose:intro-functor-boundary-architecture</a>.</p>
+<section class="fa-node-text">
+<p><strong>Six-stage functor-boundary architecture.</strong></p>
+<p>Transcribing a categorical <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> into an <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">observable universe</a> and ultimately comparing model cuts with experiment is not a single jump from abstract morphisms to real numbers. Rather, additional algebraic and analytical structure enters only across five explicit functor boundaries separating six stages <code class="language-math math-inline">T_0 \to T_1 \to T_2 \to T_3 \to T_4 \to T_5</code>:</p>
+<pre><code class="language-math math-display">  (\mathbf{C}, \mathcal{A})
+  \;\xrightarrow{\;\pi_\tau\;}\;
+  \mathbf{C}_\tau
+  \;\xrightarrow{\;\bar{\tau}\;}\;
+  \mathbf{D}_R
+  \;\xrightarrow{\;\omega\;}\;
+  R\text{-}\mathbf{Mod}
+  \;\xrightarrow{\;\text{basis}\;}\;
+  \mathrm{Mat}_n(R)
+  \;\xrightarrow{\;\text{cut}\;}\;
+  \mathrm{Cut}(\mathbb{Q}).</code></pre>
+<p>Each stage retains strictly the structure required by its theorems and withholds structure belonging to later stages (<a href="../../../../../en/quantum-observable-universe/#rem:commring-constructivist-trust-boundary">constructivist transcription boundary</a>).</p>
+<p><strong>Stage <code class="language-math math-inline">T_0</code>: Ring-free braided monoidal aether <code class="language-math math-inline">(\mathbf{C}, \mathcal{A})</code>.</strong> Prior to introducing any ground ring, addition of morphisms, module elements, or coordinates, <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbb{I}, \beta)</code> is a braided monoidal category equipped with an internal Hopf--Haar coordinate object <code class="language-math math-inline">\mathcal{A}</code> and universal coaction <code class="language-math math-inline">\delta_X \colon X \to \mathcal{A} \otimes X</code>. This level mirrors functorial semantics without underlying carrier sets in the sense of Lawvere <span class="cite" data-keys="lawvere1963">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawvere1963/">Lawvere 1963</a>]</span>, universal quantum symmetry coactions without classical point manifolds in the sense of Manin <span class="cite" data-keys="manin1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/manin1988/">Manin 1988</a>]</span> and Goswami <span class="cite" data-keys="goswami2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/goswami2009/">Goswami 2009</a>]</span>, and purely combinatorial crystal and path models prior to linear specialization in the sense of Lakshmibai and Seshadri <span class="cite" data-keys="lakshmibai-seshadri1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lakshmibai-seshadri1991/">Lakshmibai and Seshadri 1991</a>]</span> and Littelmann <span class="cite" data-keys="littelmann1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/littelmann1995/">Littelmann 1995</a>]</span>. Left-invariant coalgebra shifts <code class="language-math math-inline">X_\varphi := \rho_{\mathcal{A}} \circ (\mathrm{id}_{\mathcal{A}} \otimes \varphi) \circ \Delta</code>, dual functional convolution <code class="language-math math-inline">\psi \star \varphi</code>, costate sections, and Haar-dual convolution actions are already defined and natural at Stage <code class="language-math math-inline">T_0</code>.</p>
+<p><strong>Stage <code class="language-math math-inline">T_1</code>: Ring-free observable quotient and modularization <code class="language-math math-inline">\mathbf{C} \twoheadrightarrow \mathbf{C}_\tau</code>.</strong> Any functor <code class="language-math math-inline">\tau \colon \mathbf{C} \to \mathbf{D}</code> identifies observationally indistinguishable processes via the hom-set congruence <code class="language-math math-inline">f \sim_\tau g \iff \tau(f) = \tau(g)</code>, factoring canonically into a full identity-on-objects projection <code class="language-math math-inline">\pi_\tau \colon \mathbf{C} \twoheadrightarrow \mathbf{C}_\tau</code> followed by a faithful functor <code class="language-math math-inline">\bar{\tau} \colon \mathbf{C}_\tau \hookrightarrow \mathbf{D}</code>, paralleling operational observable equivalence in the lattice framework of Piron <span class="cite" data-keys="piron1976">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/piron1976/">Piron 1976</a>]</span>. When <code class="language-math math-inline">\sim</code> is a monoidal tensor congruence, passing to the quotient trivializes double braidings <code class="language-math math-inline">\beta_{X,T} \circ \beta_{T,X}</code> on transparent centralizer objects <code class="language-math math-inline">T</code>, following the modularization criteria of Bruguières <span class="cite" data-keys="bruguieres2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bruguieres2000/">Bruguières 2000</a>]</span>, Bruguières and Virelizier <span class="cite" data-keys="bruguieres-virelizier2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bruguieres-virelizier2008/">Bruguières and Virelizier</a>]</span>, and Bruguières and Natale <span class="cite" data-keys="bruguieres-natale2011">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bruguieres-natale2011/">Bruguières and Natale 2011</a>]</span>.</p>
+<p><strong>Stage <code class="language-math math-inline">T_2</code>: Pre-fibre <code class="language-math math-inline">R</code>-linear chiral braided target <code class="language-math math-inline">\mathbf{D}_R</code> and cyclotomic counting tower.</strong> Linear combinations enter at Stage <code class="language-math math-inline">T_2</code> by enriching morphism spaces over a commutative counting ring <code class="language-math math-inline">R</code> inside an <code class="language-math math-inline">R</code>-linear braided monoidal category <code class="language-math math-inline">\mathbf{D}_R</code>, still without choosing an underlying module fibre functor. The primary quantum-topological prototype for the projective counting tower <code class="language-math math-inline">\varprojlim_N R_N</code> is the cyclotomic completion <code class="language-math math-inline">\widehat{\mathbb{Z}[q]} = \varprojlim_N \mathbb{Z}[q]/((q;q)_N)</code> introduced by Habiro <span class="cite" data-keys="habiro2004cyclotomic habiro2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2004cyclotomic/">Habiro 2004</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2002/">Habiro 2006</a>]</span>, where <code class="language-math math-inline">(q;q)_N = \prod_{k=1}^N (1 - q^k)</code> furnishes exact descending principal ideals over any commutative base ring without complex analytic continuation. In sharp contrast to the symmetric boson--fermion superselection sectors reconstructed as compact group representations by Doplicher, Haag, and Roberts <span class="cite" data-keys="doplicher-haag-roberts1971">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/doplicher-haag-roberts1971/">Doplicher et al. 1971</a>]</span> and Doplicher and Roberts <span class="cite" data-keys="doplicher-roberts1989 doplicher-roberts1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/doplicher-roberts1989/">Doplicher and Roberts 1989</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/doplicher-roberts1990/">Doplicher and Roberts 1990</a>]</span>, any chiral object <code class="language-math math-inline">V \in \mathbf{D}_R</code> with non-involutive self-braiding <code class="language-math math-inline">\beta_{V,V}^2 \neq \mathrm{id}_{V \otimes V}</code> admits no faithful braided monoidal fibre functor into a symmetric monoidal category; pre-fibre targets with chiral braiding are intrinsically gerbe- or stack-valued in the sense of Bressler, Nest, and Tsygan <span class="cite" data-keys="bressler-nest-tsygan2002a">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bressler-nest-tsygan2002a/">Bressler et al. 2002</a>]</span> and Bressler, Gorokhovsky, Nest, and Tsygan <span class="cite" data-keys="bressler-gorokhovsky-nest-tsygan2007 bressler-gorokhovsky-nest-tsygan2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bressler-gorokhovsky-nest-tsygan2007/">Bressler et al. 2007</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bressler-gorokhovsky-nest-tsygan2008/">Bressler et al. 2011</a>]</span>. First-order differential forms <code class="language-math math-inline">\Omega^1(\mathcal{A}_R) = \ker(\mu)</code>, horizontal--vertical Dirac weight splittings, binary-biproduct odd Dolbeault--Dirac squares (analogous to the algebraic Dirac squares of Parthasarathy <span class="cite" data-keys="parthasarathy1972">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/parthasarathy1972/">Parthasarathy 1972</a>]</span> and Kostant <span class="cite" data-keys="kostant1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kostant1999/">Kostant 1999</a>]</span>), and Woronowicz--Hecke <code class="language-math math-inline">q</code>-antisymmetrizers <code class="language-math math-inline">P_{\wedge_q} = [2]_q^{-1}(q\,\mathrm{id} - \beta)</code> all live natively in <code class="language-math math-inline">\mathbf{D}_R</code> at Stage <code class="language-math math-inline">T_2</code>.</p>
+<p><strong>Stages <code class="language-math math-inline">T_3</code>, <code class="language-math math-inline">T_4</code>, and <code class="language-math math-inline">T_5</code>: Module fibre, coordinate matrices, and archimedean cuts.</strong> Stage <code class="language-math math-inline">T_3</code> applies an <code class="language-math math-inline">R</code>-linear monoidal fibre functor <code class="language-math math-inline">\omega \colon \mathbf{D}_R \to R\text{-}\mathbf{Mod}</code> (necessarily forgetting chiral braiding compatibility onto the symmetric target <code class="language-math math-inline">R\text{-}\mathbf{Mod}</code>), realizing objects as basis-free <code class="language-math math-inline">R</code>-modules and recovering the coacting symmetry bialgebra via Tannakian reconstruction in the sense of Ulbrich <span class="cite" data-keys="ulbrich1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ulbrich1990/">Ulbrich 1990</a>]</span> and Schäppi <span class="cite" data-keys="schappi2011">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/schappi2011/">Schäppi 2013</a>]</span>. Stage <code class="language-math math-inline">T_4</code> selects explicit bases on free modules to obtain matrix representations and classifies <code class="language-math math-inline">\mathrm{SL}_q(2)</code> fibre functors by non-degenerate bilinear forms <code class="language-math math-inline">E \in \mathrm{GL}_n</code> satisfying <code class="language-math math-inline">\mathrm{tr}(E^{-1}E^{\mathsf{T}}) = -q - q^{-1}</code> following Bichon <span class="cite" data-keys="bichon2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>. Finally, Stage <code class="language-math math-inline">T_5</code> crosses the archimedean comparison boundary, evaluating algebraic quantities as located rational cuts in the enriched categorical sense of Lawvere <span class="cite" data-keys="lawvere1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawvere1973/">Lawvere 1973</a>]</span> or surreal standard parts after Conway <span class="cite" data-keys="conway1976">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>]</span> strictly where model predictions meet experimental intervals.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:intro-functor-boundary-architecture</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Six-stage functor-boundary architecture</dd>
+<dt>cites</dt><dd><ul><li>references/lawvere1963</li><li>references/doplicher-haag-roberts1971</li><li>references/parthasarathy1972</li><li>references/lawvere1973</li><li>references/conway1976</li><li>references/piron1976</li><li>references/manin1988</li><li>references/doplicher-roberts1989</li><li>references/doplicher-roberts1990</li><li>references/ulbrich1990</li><li>references/lakshmibai-seshadri1991</li><li>references/littelmann1995</li><li>references/kostant1999</li><li>references/bruguieres2000</li><li>references/bressler-nest-tsygan2002a</li><li>references/bichon2003</li><li>references/habiro2004cyclotomic</li><li>references/habiro2002</li><li>references/bressler-gorokhovsky-nest-tsygan2007</li><li>references/bruguieres-virelizier2008</li><li>references/goswami2009</li><li>references/bressler-gorokhovsky-nest-tsygan2008</li><li>references/bruguieres-natale2011</li><li>references/schappi2011</li></ul></dd>
+<dt>text</dt><dd>intro-functor-boundary-architecture.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

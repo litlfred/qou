@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:explicit-central-idempotent-cross-checks</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:explicit-central-idempotent-cross-checks",
+  "kind": "proof",
+  "title": "Proof of The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "text": "explicit-central-idempotent-cross-checks-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:explicit-central-idempotent-cross-checks</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:explicit-central-idempotent-cross-checks">en/quantum-observable-universe/#prf:explicit-central-idempotent-cross-checks</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of The Murphy–Lagrange elements <code class="language-math math-inline">e_\lambda</code> are the central primitive idempotents of <code class="language-math math-inline">H_n(q)</code>.</strong> <strong>Proof.</strong> The idea is that every element of the formula is a polynomial in the commuting Jucys–Murphy elements, and these act diagonally on the seminormal basis. A polynomial in them is therefore determined by the function it induces on standard tableaux, and each of the four cross-checks becomes a statement about that function.</p>
+<p><em>The projectors.</em> Fix the Hoefsmit seminormal basis <code class="language-math math-inline">\{v_S\}</code> of each irreducible <code class="language-math math-inline">V_\mu</code>, <code class="language-math math-inline">\mu \vdash n</code> (<a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">Hoefsmit seminormal form</a>). By the <a href="../../../../../en/quantum-observable-universe/#prop:jucys-murphy-central-elements-qou">Jucys–Murphy proposition</a>, <code class="language-math math-inline">J_k v_S = q^{2 c_S(k)} v_S</code>. For a standard tableau <code class="language-math math-inline">T</code> put</p>
+<pre><code class="language-math math-display">  \pi_T \;=\; \prod_{k=1}^{n} \prod_{\substack{|d| \le n-1 \\ d \ne c_T(k)}} \frac{J_k - q^{2d}}{q^{2c_T(k)} - q^{2d}} .</code></pre>
+<p>The denominators are non-zero because <code class="language-math math-inline">q</code> is not a root of unity. On <code class="language-math math-inline">v_S</code> the <code class="language-math math-inline">k</code>-th factor acts by the scalar <code class="language-math math-inline">\prod_{d} (q^{2c_S(k)} - q^{2d})/(q^{2c_T(k)} - q^{2d})</code>. If <code class="language-math math-inline">c_S(k) \ne c_T(k)</code>, the index <code class="language-math math-inline">d = c_S(k)</code> occurs in the product and the scalar is <code class="language-math math-inline">0</code>; if <code class="language-math math-inline">c_S(k) = c_T(k)</code>, every quotient is <code class="language-math math-inline">1</code>. So <code class="language-math math-inline">\pi_T v_S = v_S</code> when <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code> have the same content vector and <code class="language-math math-inline">\pi_T v_S = 0</code> otherwise.</p>
+<p><em>The content vector determines the tableau.</em> Reading <code class="language-math math-inline">1, 2, \dots, n</code> in order, the box holding <code class="language-math math-inline">k</code> is an addable box of the shape filled so far, and a shape has at most one addable box on each diagonal <code class="language-math math-inline">j - i = d</code>. So the contents <code class="language-math math-inline">c_T(1), \dots, c_T(n)</code> fix the boxes one at a time, and <code class="language-math math-inline">S = T</code> is the only tableau with the content vector of <code class="language-math math-inline">T</code>. Hence <code class="language-math math-inline">\pi_T</code> acts as the diagonal matrix unit <code class="language-math math-inline">E_{TT}</code> in the block of the shape of <code class="language-math math-inline">T</code> and as <code class="language-math math-inline">0</code> in every other block.</p>
+<p><em>Cross-checks 1 and 2, and centrality.</em> At generic <code class="language-math math-inline">q</code> the seminormal representations give an algebra isomorphism <code class="language-math math-inline">H_n(q) \cong \prod_\mu M_{f^\mu}(K)</code>. Under it <code class="language-math math-inline">e_\lambda = \sum_{T \in \mathrm{SYT}(\lambda)} \pi_T</code> goes to <code class="language-math math-inline">\sum_T E_{TT} = 1_\lambda</code>, the identity of the <code class="language-math math-inline">\lambda</code>-block. The identities <code class="language-math math-inline">1_\lambda 1_\mu = \delta_{\lambda\mu} 1_\lambda</code> and <code class="language-math math-inline">\sum_\lambda 1_\lambda = 1</code> hold in the product of matrix algebras, and <code class="language-math math-inline">1_\lambda</code> is central there, so they hold for <code class="language-math math-inline">e_\lambda</code> in <code class="language-math math-inline">H_n(q)</code>. Since the centre of a product of matrix algebras is spanned by the block identities, the <code class="language-math math-inline">e_\lambda</code> are exactly the central primitive idempotents.</p>
+<p><em>Cross-check 3 (bar-invariance).</em> The bar map is a ring automorphism with <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> and <code class="language-math math-inline">q \mapsto q^{-1}</code>. From <code class="language-math math-inline">J_1 = 1</code> and <code class="language-math math-inline">J_{k+1} = \sigma_k J_k \sigma_k</code> it sends <code class="language-math math-inline">J_k</code> to <code class="language-math math-inline">J_k^{-1}</code>, so it sends <code class="language-math math-inline">\pi_T</code> to</p>
+<pre><code class="language-math math-display">  \overline{\pi_T} \;=\; \prod_{k} \prod_{d \ne c_T(k)} \frac{J_k^{-1} - q^{-2d}}{q^{-2c_T(k)} - q^{-2d}} .</code></pre>
+<p>On <code class="language-math math-inline">v_S</code>, <code class="language-math math-inline">J_k^{-1}</code> acts by <code class="language-math math-inline">q^{-2c_S(k)}</code>, and the same argument as above, with every exponent negated, shows that <code class="language-math math-inline">\overline{\pi_T}</code> is <code class="language-math math-inline">1</code> on <code class="language-math math-inline">v_T</code> and <code class="language-math math-inline">0</code> on every other <code class="language-math math-inline">v_S</code>. Two elements with the same action in every block are equal, so <code class="language-math math-inline">\overline{\pi_T} = \pi_T</code>, and summing over <code class="language-math math-inline">T</code> gives <code class="language-math math-inline">\overline{e_\lambda} = e_\lambda</code>. The argument applies to any map with these properties; such a map exists when <code class="language-math math-inline">K</code> has a field automorphism with <code class="language-math math-inline">q \mapsto q^{-1}</code>, as <code class="language-math math-inline">\mathbb{Q}(q)</code> does.</p>
+<p><em>Cross-check 4 (conjugate pairing).</em> The sign twist <code class="language-math math-inline">\#</code> is <code class="language-math math-inline">K</code>-linear with <code class="language-math math-inline">\sigma_i \mapsto -\sigma_i^{-1}</code>. It is an algebra automorphism: <code class="language-math math-inline">-\sigma_i^{-1}</code> satisfies the braid relations, and multiplying <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code> by <code class="language-math math-inline">\sigma_i^{-2}</code> gives <code class="language-math math-inline">(-\sigma_i^{-1})^2 = h(-\sigma_i^{-1}) + 1</code>. The two signs cancel in <code class="language-math math-inline">J_{k+1} = \sigma_k J_k \sigma_k</code>, so again <code class="language-math math-inline">\#(J_k) = J_k^{-1}</code>, but now <code class="language-math math-inline">q</code> is fixed:</p>
+<pre><code class="language-math math-display">  \#(\pi_T) \;=\; \prod_{k} \prod_{d \ne c_T(k)} \frac{J_k^{-1} - q^{2d}}{q^{2c_T(k)} - q^{2d}} .</code></pre>
+<p>On <code class="language-math math-inline">v_S</code> this is non-zero only if <code class="language-math math-inline">q^{-2c_S(k)} = q^{2c_T(k)}</code> for every <code class="language-math math-inline">k</code>, that is <code class="language-math math-inline">c_S = -c_T</code>, and then it equals <code class="language-math math-inline">1</code>. The transpose <code class="language-math math-inline">T'</code> of <code class="language-math math-inline">T</code> is standard and has the negated contents, so <code class="language-math math-inline">\#(\pi_T) = \pi_{T'}</code>. Transposition is a bijection <code class="language-math math-inline">\mathrm{SYT}(\lambda) \to \mathrm{SYT}(\lambda')</code>, hence <code class="language-math math-inline">\#(e_\lambda) = e_{\lambda'}</code>, and <code class="language-math math-inline">\#</code> fixes <code class="language-math math-inline">e_\lambda</code> exactly when <code class="language-math math-inline">\lambda = \lambda'</code>.</p>
+<p>Cross-checks 3 and 4 differ only in whether <code class="language-math math-inline">q</code> is inverted along with <code class="language-math math-inline">J_k</code>. Inverting both returns the same eigenvalue pattern, so the bar map fixes each block; inverting <code class="language-math math-inline">J_k</code> alone negates the contents, so the sign twist transposes the shape. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:explicit-central-idempotent-cross-checks</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of The Murphy–Lagrange elements $e_\lambda$ are the central primitive idempotents of $H_n(q)$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks</li><li>papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>text</dt><dd>explicit-central-idempotent-cross-checks-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

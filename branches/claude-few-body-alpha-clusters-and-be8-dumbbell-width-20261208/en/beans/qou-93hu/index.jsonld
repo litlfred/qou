@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-93hu",
+  "dcterms:title": "Conjecture carrier: CriticalExponent — fabricated trivial-zero instance, asserts nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:46:35Z",
+  "dcterms:modified": "2026-08-30T03:33:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rq9n/",
+    "dcterms:identifier": "qou-rq9n",
+    "dcterms:title": "Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-93hu--conjecture-carrier-criticalexponent-fabricated-tri.md"
+  },
+  "dcterms:description": "Carrier at ConditionalClasses.lean:68; instance `critical_exponent_canonical` at :110, discharged `rfl`.\nField, in full: `alpha_three_eq_four : (3 * 4 : N) = 12`.\n\nThe entire content of a class named for the q-NS critical exponent is the\nnumeral identity 3*4=12. **No exponent variable occurs in it.** The docstring\nclaims the field is \"the scaling-exponent identity 3 * alpha_num = 4 (cleared\nform of alpha = 4/3)\" -- but the numerals are already substituted in, so\nnothing constrains alpha. A class whose field is a closed true numeral\nstatement cannot constrain anything; `rfl` proves it and would prove it\nwhatever the physics.\n\nOf the five this is the least defensible, because unlike the other four it is\nnot even the right SHAPE -- there is no quantifier and no free variable.\n\nBound as `[CriticalExponent]` in 5 files. Ledger entries: 0.\nParent: qou-rq9n.\n\n\n\n## RESOLVED 2026-08-30 (PR #6068)\n\n    class CriticalExponent (alpha : R) : Prop where\n      alpha_eq : alpha = 4 / 3\n\nTranscription of the class's own docstring, not new mathematics. A Prop class\ncannot carry data, so alpha is a PARAMETER.\n\n**Content verified, not asserted** -- the old field was 'the right shape' too:\n- `example : CriticalExponent (4/3) := <rfl>` — inhabitable at the value\n- `example : not (CriticalExponent 2)` — **refutable elsewhere**, which the old\n  `(3*4 : N) = 12` could never be: it excluded no alpha at all\n- `example (a : R) [h : CriticalExponent a] : a = 4/3 := h.alpha_eq` — the\n  hypothesis is real, not free\n\n**The fix created a second defect, caught on the next detector run.** Once the\nfield is typed `alpha = 4/3`, a theorem concluding it and proving it by\n`h.alpha_eq` is a §3b-cond item 5 self-assuming projection —\n`proof-no-self-assuming-projection` flagged `critical_exponent_identity` and\n`qNS_critical_exponent_with_compactness` as NEW. Note what that means: the\n**vacuous version was invisible to the projection detector precisely by being\nvacuous**, since a closed numeral is not character-identical to any field type.\n\nResolved by the cleared form the original docstring already promised:\n`3 * alpha = 4`, proved `rw [h.alpha_eq]; norm_num`. Conclusion is not the\nfield's type; the proof does arithmetic. Both flags clear.\n\n**Left the vacuous population.** Probe baseline 23 -> 22; the carrier 'no longer\nmatches the filter' — the first in this arc to leave by being fixed rather than\nby being re-adjudicated.\n\n**Still NOT encoded, so do not over-read this**: nothing ties this alpha to the\nq-NS scaling regime. That needs the scaling definition, which is open. This is\nthe conjecture's VALUE claim conditional on naming the exponent, not the whole\nconjecture. Stated in the class docstring.\n\n**Flagged, deliberately not fixed here**: `qNS_enstrophy_cube_bound` proves\n`0 <= Z^3` by `pow_nonneg h_Z 3` and uses NONE of its five class\nhypotheses; `qNS_reeb_period_bound` and `qNS_rogue_zero_cost_nonneg` are the\nsame shape. Decorative hypotheses on an unconditionally-true claim — a\ndifferent defect, noted at the site.\n\n**Same defect, different carrier, still open**: `fluid-dynamics/core-levi-form.lean:59`\ndeclares a SEPARATE `CriticalExponent` still carrying `alpha_three_eq_four :\n(3 * 4 : N) = 12`. Content sibling, different namespace, its own baseline\nentry. Not covered by this bean."
+}

@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cross-check-trM-1ppb committed witness is stale on main — C/D straddle across its four methods (qou-3zby)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3zby",
+  "dcterms:title": "cross-check-trM-1ppb committed witness is stale on main — C/D straddle across its four methods",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T13:23:15Z",
+  "dcterms:modified": "2026-11-29T10:24:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3zby--cross-check-trm-1ppb-committed-witness-is-stale-on.md"
+  },
+  "dcterms:description": "Found during /prepare-merge on PR #5199 (provenance triage). NOT that branch's regression -- cross_check_trM_1ppb.py reads none of its files (inputs are atomic-tr-m-mpfr-50dps, canonical-tr-m-via-chi-cache, habiro-coefficients-extended, markov-peel-atomic-tr-m-muon, q-pinning-50-digit). Confirmed inherited: a pristine origin/main worktree (cbb49a1a35) exits 1 on the same gate.\n\nThe regenerated numbers show a C/D straddle ACROSS the four methods -- the chi path moved to D while peel and habiro stayed on C:\n\n  metric            committed        fresh\n  hoef_vs_chi         0.481        1.45e-07   <- improved 7 orders\n  hoef_vs_peel      0.000182         0.325    <- degraded\n  hoef_vs_habiro     6.02e-49        0.325    <- degraded\n  rel_delta_max        0.4813        0.4810\n\n6/6 atoms DIVERGE, 0 certified at 1 ppQ. hoef_vs_chi collapsing to 1e-7 is the tell that Hoefsmit and chi are now on the same convention; peel and habiro are not.\n\nThe regenerated witness was deliberately NOT committed on #5199: draining another arc's witnesses is that arc's work, and burying a substantive physics-gate change in an unrelated provenance PR hides the signal. This belongs to the convention-D cascade.\n\nL1 impact: this IS the L1 compute-precision gate (AGENTS.md Precision goals). While it is red, 'L1 compute met' is not supportable by this cross-check.\n\n\n## DIAGNOSED 2026-08-21 — it is TWO defects, and only one was in this bean\n\nProbe: computations/qbeta/qbeta_trm_crosscheck_convention_pin_split_probe.py (4/4).\nDeuteron |tr_M|, the atom all four methods cover, at the muon runtime pin:\n\n  method       convention   pin      recorded q0\n  Hoefsmit         D        muon         NO\n  chi-cache        D        muon         yes\n  markov_peel      C        muon         yes\n  Habiro           C       PROTON        NO\n\nClassified from RATIOS alone, no external reference needed:\n  Hoefsmit vs chi-cache  3.22e-09   same convention, same pin\n  peel     vs Habiro     1.821e-04  same convention, DIFFERENT pin\n  Hoefsmit / peel        1.4810393  the C->D ratio\n\nDEFECT 1 (this bean already had it): the C/D straddle, the 1.481 factor.\n\nDEFECT 2 (NEW): a PIN straddle. Habiro matches convention C at the PROTON\npin to 2.71e-13 -- exact, not near -- inside a gate that raises SystemExit\nunless the RUNTIME pin is muon. The runtime guard gives FALSE ASSURANCE:\nrefusing to start off-muon makes the run look pin-uniform while a committed\ninput sits at the other pin.\n\nWhy it survived: the guard checked ONE of its four inputs. Its own comment\nsaid so ('the peel witness's recorded q0'). Habiro records no q0Value to\ncompare -- it is q0Anchor=ambiguous, a state the q0-anchor audit explicitly\ntolerates -- and Hoefsmit records no anchor at all. 1966 of 2681 witnesses\n(73%) carry no q0Anchor, so 'no recorded pin' is the normal case.\n\nFIXED HERE: the guard now checks EVERY input that records a q0, and NAMES\nthe ones that do not instead of skipping them. Self-tested both directions\n-- silent when correct, SystemExit on a planted proton q0 in chi-cache.\n\nNOT a corpus-wide class: exactly ONE script in computations/ enforces a\nruntime pin. Stated because the 73% invites the over-claim.\n\n## Incidental: habiro-coefficients-extended exists TWICE\n\ncomputations/ and computations/habiro/ -- identical payload and scriptHash,\nDIFFERENT q0Anchor (ambiguous vs absent). The gate loads the top-level one\nvia _path_bridge.witness_path. My first probe used rglob, read the OTHER\ncopy, and reported the wrong anchor for its headline input until I caught\nit. A diagnosis of a gate must read the gate's own files. Worth its own\nbean.\n\n## What remains, and to whom\n\n  the PIN straddle    -> regenerate habiro-coefficients-extended under\n                         QOU_Q0_ANCHOR=ideal and stamp its anchor\n  the CONVENTION split -> the convention-D cascade\n\nNeither is drained here. The gate is still red at 6/6 divergent, correctly:\nthis makes the reason legible, it does not make the number green.\n\n\n## RETRACTED — my 2026-08-23 framing was wrong (never merged)\n\nI appended a section here claiming this bean and `qou-dau6` were **competing\nhypotheses with no adjudication between them**, and offered a **third**\ncandidate (import-cone drift). Both claims are false. This replaces it.\n\n**Precision about \"never reached main\" — my first retraction said that, and\nit is wrong.** The correction was made before #5514 merged, but the merge is\na REBASE, so the false commit `b9d0c5bfb9` replayed onto `main` and sits in\nits history. No revision of this file on `main` asserts the false claim, and\nthe final state is clean — but the commit is there, and `git log -p` will\nshow it. Recorded because a retraction that misstates its own blast radius\nis the same defect one level down.\n\n### 1. The adjudication EXISTS, and predates my append by two days\n\n`667c9ab3f6` on `main` (2026-08-21) — *\"the tr_M cross-check is red for TWO\nreasons; the guard saw one\"*. I did not grep for it. That is the corpus-grep\nchecklist, skipped.\n\n### 2. The two beans are BOTH RIGHT — the red has two simultaneous causes\n\nClassified from ratios alone, no external reference value needed:\n\n    method       convention   pin      recorded q0\n    Hoefsmit         D        muon         NO\n    chi-cache        D        muon         yes\n    markov_peel      C        muon         yes\n    Habiro           C       PROTON        NO\n\n    Hoefsmit vs chi-cache  3.22e-09   same convention, same pin\n    peel     vs Habiro     1.821e-04  same convention, DIFFERENT pin\n    Hoefsmit / peel        1.4810393  the C->D ratio\n\nSo: a **C/D convention straddle** (this bean) AND a **muon/proton pin\nmismatch** (`qou-dau6`). Not either/or. My \"pick one\" framing was the defect.\n\n### 3. My third hypothesis is WITHDRAWN — it was cause (1) all along\n\nI cited `hoefsmit_50dps` moving `0.388 -> 0.575` on a bare re-run as evidence\nof import-cone drift, because AGENTS.md uses those exact digits as its\ncanonical import-cone example. Measured:\n\n    0.575 / 0.388            = 1.48196\n    C->D ratio (above)       = 1.4810393\n    3-sig-fig band of inputs = [1.47876, 1.48516]   contains it\n\n**The move IS the convention change.** I pattern-matched the digits instead\nof dividing them, which took one line. Note the failure mode: the append was\ncorrectly hedged as \"HYPOTHESIS not a finding\", and the reviewing agent\npassed it on that hedge. **A well-labelled claim is not a true one**, and the\nlabel is not a substitute for the check.\n\n### What is actually open (from `667c9ab3f6`, which drained none of it)\n\nThe gate stays red at 6/6 **correctly** — that commit made the reason\nlegible, not the number green. Two independent fixes, neither done:\n\n1. **Pin straddle** — regenerate `habiro-coefficients-extended` under\n   `QOU_Q0_ANCHOR=ideal`. Blocked: see `qou-iayk`.\n2. **C->D split** — belongs to the convention-D cascade (`qou-cds1`), not\n   here.\n\n`cross-check-trM-1ppb.witness.json` is deliberately NOT regenerated. Do not\n\"fix\" this red by re-running and committing: until both causes are drained, a\nre-run records the straddle rather than resolving it.\n\n## Independently reproduced 2026-08-23 (prepare-merge, PR #5494)\n\nReproduced on the #5494 branch rebased onto main (eadcb02e08), container\nsympy 1.14.0 / pyhecke_native 0.9.0. Regenerating cross_check_trM_1ppb\ngives numbers matching this bean's table exactly:\n\n  hoef_vs_peel   0.00018212626385904026 -> 0.324798555527689657\n  hoefsmit_50dps 0.38828647155940888    -> 0.57517233101788385\n  rel_delta_max  0.48130900224209445    -> 0.48103926609393223\n\n--strict exits 1; 6/6 atoms diverge. Confirms inherited: PR #5494 touches\nneither that producer nor its cone, and main's committed witness already\ncarries allPassed: false.\n\nSame disposition as #5199 — regenerated witness NOT committed; reverted and\nstated in the PR instead.\n\nCorrection to my own first reading: I initially attributed the move to the\nsympy 1.12 -> 1.14 gap between this container and the witness's recorded\nenvironment. The environment stamp does differ, but this bean's probe already\ndiagnosed the mechanism as the convention C/D straddle, and the numbers\nlanding on this bean's values to full precision says the straddle is the\ncause, not the sympy bump. An environment difference was the easier\nexplanation, not the right one.\n\n## Live confirmation, 2026-08-23: the Hoefsmit leg has ALREADY moved C -> D\n\nRan the gate on `main` (df9e1f3a95) and diffed the fresh witness against the\ncommitted one. **Regeneration reverted, not committed** — the gate is still red\nand this bean's own instruction is that the witness stays as recorded until\nboth causes are drained.\n\n    leg (deuteron)    committed        fresh run\n    hoefsmit_50dps    0.38828647...    0.57517233...\n    hoef_vs_chi       0.4813           1.482e-7      <- collapsed 7 orders\n    hoef_vs_peel      1.8213e-4        0.3248        <- partner swapped\n\nSo the *\"hoef_vs_chi collapsing 7 orders is the tell\"* recorded above is not a\nprediction any more — it is **live on main**, and the direction is now\nexplicit: the Hoefsmit leg's committed value sits on the **peel/C** side\n(agreeing with peel to 1.82e-4), while today's producer puts it on the\n**chi/D** side (agreeing with chi to 1.48e-7). The committed witness predates\nthat migration.\n\n### Two measurements that constrain the diagnosis\n\n- **peel_vs_habiro = 0.0001820930999, identical to 11.5 digits across all four\n  atoms** (deuteron, He-3, He-4, tritium). A per-atom-varying quantity cannot\n  do that; whatever produces it is a global scale.\n- **hoef_vs_chi varies 6.91e-8 .. 2.46e-7, a 3.56x spread across atoms.** That\n  one is *not* a global scale.\n\n### 🛑 An unresolved collision — do not repeat my error\n\nI first read that constant 1.82e-4 as the **muon/proton pin separation**, per\nthis bean's own table. But `cross_check_trM_1ppb.py`'s docstring explains the\nsame number as the **colour-weighting amount** `δ·h/4 ~ 1.8e-4`, citing\n`docs/audits/2026-06-23-trM-crosscheck-colorweighting-split-at-C.md`, and its\n`cw_pairs`/`colorblind_max` split groups the legs on that axis instead.\n\n**These are different axes and my data does not distinguish them** — both\npredict a constant. Anyone reasoning about the 1.82e-4 must resolve which it\nis first. A discriminating test: the pin reading predicts the constant scales\nwith the muon/proton q₀ separation (11.5 ppb) and vanishes if both legs are\nre-run at one pin; the colour-weighting reading predicts it is\nq₀-independent and vanishes only if both legs use the same `pn_convention`.\nRun one leg at the other pin and see whether 1.82e-4 moves.\n\n### And a correction about what the gate tests\n\nThe gate does **not** verdict on `|Δ|max` (that column is display only). Its\nonly gating pair is `cw_pairs = {peel_vs_chi}`; Hoefsmit and Habiro are\nalready documented as informational, non-gating. So the red is\n`peel_vs_chi` = 0.481 / 0.955 / 1.20 — an order-1 disagreement between the two\ncolour-weighted exact methods. That is a **convention** failure, not a\nprecision one, and closing it needs peel and chi on one convention\n(`qou-cds2`, blocked on the Gram singularity under D). No amount of work on\nthis bean's other legs will make the gate green.\n\n---\n\n**Independently corroborated on PR #5519** (/prepare-merge, 2026-08-23,\nbase 6e16716558). Same inherited exit 1, reached from a different branch\nand a different container: `cross_check_trM_1ppb.py --strict` reports\n6 atoms compared, 0 certified at 1 ppQ, 6 divergent. `origin/main`'s\ncommitted copy already records `allPassed: false`, and the regenerated\nassertions are byte-identical to it -- only computedAt / commitSha /\ndurationMs moved. So the gate is red on main, not on either branch, and\nthe numbers have not drifted further since qou-3zby was opened.\n\n**Second, separable point for whoever drains this** -- prepare-merge\n§1·a runs this producer with `--strict` and then stages the witness.\nThat flag is recorded: `invocation.argv` gains `\"--strict\"` and\n`invocation.reproduce` becomes\n`python3 -u computations/cross_check_trM_1ppb.py --strict`, which is not\nhow the committed copy was produced. Following the loop verbatim\ntherefore commits a provenance change nobody intended, on a witness\nwhose substantive fields did not move. I reverted it here rather than\ncommit it. `precision-gates.sh` already treats `invocation` as ephemeral\nand auto-reverts on that basis, so the two disagree about whether the\nfield is worth committing; worth reconciling when this bean is worked.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — independent corroboration from a CONSUMER (bean `qou-am5t` / `qou-46ab`)\n\nReached this bean from the other end while draining `qou-46ab`'s recorded-constant\nclass, which is worth recording because it is a second, independent route to the\nsame defect.\n\n`computations/habiro/habiro_coefficients_atomic.py` cited\n`cross-check-trM-1ppb.witness.json` as the source of its cross-check targets and\npublished two **convention-C** numbers as those targets. Checking the witness to\ncorrect them established, directly:\n\n- it contains **neither** C literal (`1.06530622861316`, `0.92323329718615`);\n- it carries `markov_peel` and `chi_cache_canonical` =\n  `1.1457597828869253187149279265985273678220205972661`;\n- `q0Anchor: \"muon\"`, `q0Value: 1.10997859564273904668179512938000175270…`.\n\nSo the straddle this bean names has a live **consumer-side** consequence: a\nproducer was pointing readers at this witness for a verification target while\npublishing C values, and the witness is on the ideal/CAL-2 muon layer while\nproduction compute defaults to the proton pin.\n\nAlso surfaced: its `1.1457597828869253187…` is one of **three** D-frame proton\n|tr_M| values in the corpus, in two families ~79 ppb apart (the dominant one is\n`1.1457596924573008697…`, ~90 occurrences). The μ–p tension is ~11.6 ppb, so the\npin accounts for under a tenth of that gap — this witness being muon-pinned does\nNOT explain the spread. Full table on `qou-46ab`.\n\nNot actioned here — the consumer docstring is corrected and this bean's own\nsubject (the witness's staleness) is untouched.\n\n\n## 2026-10-13 — the exact-method legs are GREEN: 6/6 certified at 1 ppQ (PR #7795)\n\nOwner-authorised \"owning deuteron tr_M\" tranche. The red this bean tracks had\nthree live causes on 2026-10-13, none of them the C/D split recorded above\n(that one was drained by the convention-D cascade):\n\n1. **Word ordering.** The committed witness (2026-09-07) read `allPassed True`\n   only because its peel and chi-cache legs were BOTH the grouped intra-nucleon\n   word (deuteron 0.57517233159876), superseded by the 2026-09-05 ruling\n   (`qou-hu1f`). When the peel witness was regenerated borromean (2026-09-13)\n   and `canonical-tr-m-via-chi-cache-muon` was not, a fresh run went 6/6\n   DIVERGE. The aggregate ratios are exactly R_quark: 1.8206 / 2.0789 /\n   3.7848 / 7.8682 / 6.8907 / 14.3248.\n2. **Bridge pin straddle.** `tr_m_wenzl_bridge_mpfr._load_y_lambda` keyed the\n   muon layer on the retired pin-A prefix, so a live-muon caller got PROTON\n   y_lambda (and the cache key had no q). Hoefsmit vs peel: 1.19e-8 at muon,\n   exact at proton. Fixed.\n3. **Env-suffix mismatch.** `QOU_Q0_ANCHOR=ideal` wrote/looked for `-ideal`\n   chi caches while the committed ones are `-muon`; the consumer fell back to\n   proton chi (T/3He/4He) or grouped symbolic caches (p/n/D). Normalised\n   through `resolve_q0_anchor`; p/n/D muon caches added.\n\nAfter: deuteron 0.1519683457609422 on Hoefsmit, peel and chi-cache; worst\nexact-method |delta| 1.7e-50; 6 compared, 6 certified, 0 divergent.\n\n**Still open here: the Habiro leg** (`habiro-coefficients-extended`) is still\nthe grouped word (0.5751723316 at D). It is informational, not gating, and its\nregeneration is the `qou-iayk` item. Status left `todo` for that reason.\n\n\n## Progress Update — 2026-11-16 (PR litlfred/qou#8176)\n\n- **Lean 4 Formalization (`0` `sorry`, `0` vacuity audit hits/advisories)**:\n  - `folio/quantum-observable-universe/lean/QOU/MassTheory/MuonAnchorInversionAndStraddleClassification.lean` (wired into `QOU.lean`) proves:\n    - `cal2MuonQ_roundtrip_and_excess`, `cal2MuonQ_secant_and_rel_shift`, and `cal2MuonQ_strict_three_value_ordering` (`qou-5op4`)\n    - `crossAnchor_drift_magnification_and_inv_hbar_sq_secant` (`qou-72rd`)\n    - `habiroSymbolicPayload_stamp_independent_and_secant` (`qou-mha1`)\n    - `markovZD_over_markovZC_and_diff` and `fourMethod_straddle_cross_ratio_and_rel_delta` (`qou-3zby`, `qou-dau6`)\n- **50-dps Verification Probe & Witness (`0` raw `float64` fields)**:\n  - `computations/probes/muon_anchor_inversion_and_straddle_classification_probe.py` -> `computations/probes/muon-anchor-inversion-and-straddle-classification-probe.witness.json` (`allPassed: true`, 4/4 assertions, `scriptHash: 3b8c800c79a2`, `scriptCommitSha: 80719a03fb31a87a5718702e605db5cbed1f57ce`).\n- **PR**: `litlfred/qou#8176` (`0e75c0ddb6a55fd2ce17a4041ac822379106c89c`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3zby/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-3zby</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>cross-check-trM-1ppb committed witness is stale on main — C/D straddle across its four methods</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-16T13:23:15Z">2026-08-16 13:23 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:14Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3zby--cross-check-trm-1ppb-committed-witness-is-stale-on.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3zby--cross-check-trm-1ppb-committed-witness-is-stale-on.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-3zby</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:23:15Z">2026-08-16 13:23 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:14Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found during /prepare-merge on <a href="https://github.com/litlfred/qou/pull/5199">PR #5199</a> (provenance triage). NOT that branch's regression -- cross_check_trM_1ppb.py reads none of its files (inputs are atomic-tr-m-mpfr-50dps, canonical-tr-m-via-chi-cache, habiro-coefficients-extended, markov-peel-atomic-tr-m-muon, q-pinning-50-digit). Confirmed inherited: a pristine origin/main worktree (cbb49a1a35) exits 1 on the same gate.</p>
+<p>The regenerated numbers show a C/D straddle ACROSS the four methods -- the chi path moved to D while peel and habiro stayed on C:</p>
+<p>metric            committed        fresh
+hoef_vs_chi         0.481        1.45e-07   &#x3C;- improved 7 orders
+hoef_vs_peel      0.000182         0.325    &#x3C;- degraded
+hoef_vs_habiro     6.02e-49        0.325    &#x3C;- degraded
+rel_delta_max        0.4813        0.4810</p>
+<p>6/6 atoms DIVERGE, 0 certified at 1 ppQ. hoef_vs_chi collapsing to 1e-7 is the tell that Hoefsmit and chi are now on the same convention; peel and habiro are not.</p>
+<p>The regenerated witness was deliberately NOT committed on <a href="https://github.com/litlfred/qou/issues/5199">#5199</a>: draining another arc's witnesses is that arc's work, and burying a substantive physics-gate change in an unrelated provenance PR hides the signal. This belongs to the convention-D cascade.</p>
+<p>L1 impact: this IS the L1 compute-precision gate (AGENTS.md Precision goals). While it is red, 'L1 compute met' is not supportable by this cross-check.</p>
+<h2>DIAGNOSED 2026-08-21 — it is TWO defects, and only one was in this bean</h2>
+<p>Probe: computations/qbeta/qbeta_trm_crosscheck_convention_pin_split_probe.py (4/4).
+Deuteron |tr_M|, the atom all four methods cover, at the muon runtime pin:</p>
+<p>method       convention   pin      recorded q0
+Hoefsmit         D        muon         NO
+chi-cache        D        muon         yes
+markov_peel      C        muon         yes
+Habiro           C       PROTON        NO</p>
+<p>Classified from RATIOS alone, no external reference needed:
+Hoefsmit vs chi-cache  3.22e-09   same convention, same pin
+peel     vs Habiro     1.821e-04  same convention, DIFFERENT pin
+Hoefsmit / peel        1.4810393  the C->D ratio</p>
+<p>DEFECT 1 (this bean already had it): the C/D straddle, the 1.481 factor.</p>
+<p>DEFECT 2 (NEW): a PIN straddle. Habiro matches convention C at the PROTON
+pin to 2.71e-13 -- exact, not near -- inside a gate that raises SystemExit
+unless the RUNTIME pin is muon. The runtime guard gives FALSE ASSURANCE:
+refusing to start off-muon makes the run look pin-uniform while a committed
+input sits at the other pin.</p>
+<p>Why it survived: the guard checked ONE of its four inputs. Its own comment
+said so ('the peel witness's recorded q0'). Habiro records no q0Value to
+compare -- it is q0Anchor=ambiguous, a state the q0-anchor audit explicitly
+tolerates -- and Hoefsmit records no anchor at all. 1966 of 2681 witnesses
+(73%) carry no q0Anchor, so 'no recorded pin' is the normal case.</p>
+<p>FIXED HERE: the guard now checks EVERY input that records a q0, and NAMES
+the ones that do not instead of skipping them. Self-tested both directions
+-- silent when correct, SystemExit on a planted proton q0 in chi-cache.</p>
+<p>NOT a corpus-wide class: exactly ONE script in computations/ enforces a
+runtime pin. Stated because the 73% invites the over-claim.</p>
+<h2>Incidental: habiro-coefficients-extended exists TWICE</h2>
+<p>computations/ and computations/habiro/ -- identical payload and scriptHash,
+DIFFERENT q0Anchor (ambiguous vs absent). The gate loads the top-level one
+via _path_bridge.witness_path. My first probe used rglob, read the OTHER
+copy, and reported the wrong anchor for its headline input until I caught
+it. A diagnosis of a gate must read the gate's own files. Worth its own
+bean.</p>
+<h2>What remains, and to whom</h2>
+<p>the PIN straddle    -> regenerate habiro-coefficients-extended under
+QOU_Q0_ANCHOR=ideal and stamp its anchor
+the CONVENTION split -> the convention-D cascade</p>
+<p>Neither is drained here. The gate is still red at 6/6 divergent, correctly:
+this makes the reason legible, it does not make the number green.</p>
+<h2>RETRACTED — my 2026-08-23 framing was wrong (never merged)</h2>
+<p>I appended a section here claiming this bean and <a href="../qou-dau6/"><code>qou-dau6</code></a> were <strong>competing
+hypotheses with no adjudication between them</strong>, and offered a <strong>third</strong>
+candidate (import-cone drift). Both claims are false. This replaces it.</p>
+<p><strong>Precision about "never reached main" — my first retraction said that, and
+it is wrong.</strong> The correction was made before <a href="https://github.com/litlfred/qou/issues/5514">#5514</a> merged, but the merge is
+a REBASE, so the false commit <a href="https://github.com/litlfred/qou/commit/b9d0c5bfb9"><code>b9d0c5bfb9</code></a> replayed onto <code>main</code> and sits in
+its history. No revision of this file on <code>main</code> asserts the false claim, and
+the final state is clean — but the commit is there, and <code>git log -p</code> will
+show it. Recorded because a retraction that misstates its own blast radius
+is the same defect one level down.</p>
+<h3>1. The adjudication EXISTS, and predates my append by two days</h3>
+<p><a href="https://github.com/litlfred/qou/commit/667c9ab3f6"><code>667c9ab3f6</code></a> on <code>main</code> (2026-08-21) — <em>"the tr_M cross-check is red for TWO
+reasons; the guard saw one"</em>. I did not grep for it. That is the corpus-grep
+checklist, skipped.</p>
+<h3>2. The two beans are BOTH RIGHT — the red has two simultaneous causes</h3>
+<p>Classified from ratios alone, no external reference value needed:</p>
+<pre><code>method       convention   pin      recorded q0
+Hoefsmit         D        muon         NO
+chi-cache        D        muon         yes
+markov_peel      C        muon         yes
+Habiro           C       PROTON        NO
+
+Hoefsmit vs chi-cache  3.22e-09   same convention, same pin
+peel     vs Habiro     1.821e-04  same convention, DIFFERENT pin
+Hoefsmit / peel        1.4810393  the C->D ratio
+</code></pre>
+<p>So: a <strong>C/D convention straddle</strong> (this bean) AND a <strong>muon/proton pin
+mismatch</strong> (<a href="../qou-dau6/"><code>qou-dau6</code></a>). Not either/or. My "pick one" framing was the defect.</p>
+<h3>3. My third hypothesis is WITHDRAWN — it was cause (1) all along</h3>
+<p>I cited <code>hoefsmit_50dps</code> moving <code>0.388 -> 0.575</code> on a bare re-run as evidence
+of import-cone drift, because AGENTS.md uses those exact digits as its
+canonical import-cone example. Measured:</p>
+<pre><code>0.575 / 0.388            = 1.48196
+C->D ratio (above)       = 1.4810393
+3-sig-fig band of inputs = [1.47876, 1.48516]   contains it
+</code></pre>
+<p><strong>The move IS the convention change.</strong> I pattern-matched the digits instead
+of dividing them, which took one line. Note the failure mode: the append was
+correctly hedged as "HYPOTHESIS not a finding", and the reviewing agent
+passed it on that hedge. <strong>A well-labelled claim is not a true one</strong>, and the
+label is not a substitute for the check.</p>
+<h3>What is actually open (from <a href="https://github.com/litlfred/qou/commit/667c9ab3f6"><code>667c9ab3f6</code></a>, which drained none of it)</h3>
+<p>The gate stays red at 6/6 <strong>correctly</strong> — that commit made the reason
+legible, not the number green. Two independent fixes, neither done:</p>
+<ol>
+<li><strong>Pin straddle</strong> — regenerate <code>habiro-coefficients-extended</code> under
+<code>QOU_Q0_ANCHOR=ideal</code>. Blocked: see <a href="../qou-iayk/"><code>qou-iayk</code></a>.</li>
+<li><strong>C->D split</strong> — belongs to the convention-D cascade (<a href="../qou-cds1/"><code>qou-cds1</code></a>), not
+here.</li>
+</ol>
+<p><code>cross-check-trM-1ppb.witness.json</code> is deliberately NOT regenerated. Do not
+"fix" this red by re-running and committing: until both causes are drained, a
+re-run records the straddle rather than resolving it.</p>
+<h2>Independently reproduced 2026-08-23 (prepare-merge, <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>)</h2>
+<p>Reproduced on the <a href="https://github.com/litlfred/qou/issues/5494">#5494</a> branch rebased onto main (eadcb02e08), container
+sympy 1.14.0 / pyhecke_native 0.9.0. Regenerating cross_check_trM_1ppb
+gives numbers matching this bean's table exactly:</p>
+<p>hoef_vs_peel   0.00018212626385904026 -> 0.324798555527689657
+hoefsmit_50dps 0.38828647155940888    -> 0.57517233101788385
+rel_delta_max  0.48130900224209445    -> 0.48103926609393223</p>
+<p>--strict exits 1; 6/6 atoms diverge. Confirms inherited: <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a> touches
+neither that producer nor its cone, and main's committed witness already
+carries allPassed: false.</p>
+<p>Same disposition as <a href="https://github.com/litlfred/qou/issues/5199">#5199</a> — regenerated witness NOT committed; reverted and
+stated in the PR instead.</p>
+<p>Correction to my own first reading: I initially attributed the move to the
+sympy 1.12 -> 1.14 gap between this container and the witness's recorded
+environment. The environment stamp does differ, but this bean's probe already
+diagnosed the mechanism as the convention C/D straddle, and the numbers
+landing on this bean's values to full precision says the straddle is the
+cause, not the sympy bump. An environment difference was the easier
+explanation, not the right one.</p>
+<h2>Live confirmation, 2026-08-23: the Hoefsmit leg has ALREADY moved C -> D</h2>
+<p>Ran the gate on <code>main</code> (df9e1f3a95) and diffed the fresh witness against the
+committed one. <strong>Regeneration reverted, not committed</strong> — the gate is still red
+and this bean's own instruction is that the witness stays as recorded until
+both causes are drained.</p>
+<pre><code>leg (deuteron)    committed        fresh run
+hoefsmit_50dps    0.38828647...    0.57517233...
+hoef_vs_chi       0.4813           1.482e-7      &#x3C;- collapsed 7 orders
+hoef_vs_peel      1.8213e-4        0.3248        &#x3C;- partner swapped
+</code></pre>
+<p>So the <em>"hoef_vs_chi collapsing 7 orders is the tell"</em> recorded above is not a
+prediction any more — it is <strong>live on main</strong>, and the direction is now
+explicit: the Hoefsmit leg's committed value sits on the <strong>peel/C</strong> side
+(agreeing with peel to 1.82e-4), while today's producer puts it on the
+<strong>chi/D</strong> side (agreeing with chi to 1.48e-7). The committed witness predates
+that migration.</p>
+<h3>Two measurements that constrain the diagnosis</h3>
+<ul>
+<li><strong>peel_vs_habiro = 0.0001820930999, identical to 11.5 digits across all four
+atoms</strong> (deuteron, He-3, He-4, tritium). A per-atom-varying quantity cannot
+do that; whatever produces it is a global scale.</li>
+<li><strong>hoef_vs_chi varies 6.91e-8 .. 2.46e-7, a 3.56x spread across atoms.</strong> That
+one is <em>not</em> a global scale.</li>
+</ul>
+<h3>🛑 An unresolved collision — do not repeat my error</h3>
+<p>I first read that constant 1.82e-4 as the <strong>muon/proton pin separation</strong>, per
+this bean's own table. But <code>cross_check_trM_1ppb.py</code>'s docstring explains the
+same number as the <strong>colour-weighting amount</strong> <code>δ·h/4 ~ 1.8e-4</code>, citing
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-23-trM-crosscheck-colorweighting-split-at-C.md"><code>docs/audits/2026-06-23-trM-crosscheck-colorweighting-split-at-C.md</code></a>, and its
+<code>cw_pairs</code>/<code>colorblind_max</code> split groups the legs on that axis instead.</p>
+<p><strong>These are different axes and my data does not distinguish them</strong> — both
+predict a constant. Anyone reasoning about the 1.82e-4 must resolve which it
+is first. A discriminating test: the pin reading predicts the constant scales
+with the muon/proton q₀ separation (11.5 ppb) and vanishes if both legs are
+re-run at one pin; the colour-weighting reading predicts it is
+q₀-independent and vanishes only if both legs use the same <code>pn_convention</code>.
+Run one leg at the other pin and see whether 1.82e-4 moves.</p>
+<h3>And a correction about what the gate tests</h3>
+<p>The gate does <strong>not</strong> verdict on <code>|Δ|max</code> (that column is display only). Its
+only gating pair is <code>cw_pairs = {peel_vs_chi}</code>; Hoefsmit and Habiro are
+already documented as informational, non-gating. So the red is
+<code>peel_vs_chi</code> = 0.481 / 0.955 / 1.20 — an order-1 disagreement between the two
+colour-weighted exact methods. That is a <strong>convention</strong> failure, not a
+precision one, and closing it needs peel and chi on one convention
+(<a href="../qou-cds2/"><code>qou-cds2</code></a>, blocked on the Gram singularity under D). No amount of work on
+this bean's other legs will make the gate green.</p>
+<hr>
+<p><strong>Independently corroborated on <a href="https://github.com/litlfred/qou/pull/5519">PR #5519</a></strong> (/prepare-merge, 2026-08-23,
+base 6e16716558). Same inherited exit 1, reached from a different branch
+and a different container: <code>cross_check_trM_1ppb.py --strict</code> reports
+6 atoms compared, 0 certified at 1 ppQ, 6 divergent. <code>origin/main</code>'s
+committed copy already records <code>allPassed: false</code>, and the regenerated
+assertions are byte-identical to it -- only computedAt / commitSha /
+durationMs moved. So the gate is red on main, not on either branch, and
+the numbers have not drifted further since <a href="./">qou-3zby</a> was opened.</p>
+<p><strong>Second, separable point for whoever drains this</strong> -- prepare-merge
+§1·a runs this producer with <code>--strict</code> and then stages the witness.
+That flag is recorded: <code>invocation.argv</code> gains <code>"--strict"</code> and
+<code>invocation.reproduce</code> becomes
+<code>python3 -u computations/cross_check_trM_1ppb.py --strict</code>, which is not
+how the committed copy was produced. Following the loop verbatim
+therefore commits a provenance change nobody intended, on a witness
+whose substantive fields did not move. I reverted it here rather than
+commit it. <code>precision-gates.sh</code> already treats <code>invocation</code> as ephemeral
+and auto-reverts on that basis, so the two disagree about whether the
+field is worth committing; worth reconciling when this bean is worked.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — independent corroboration from a CONSUMER (bean <a href="../qou-am5t/"><code>qou-am5t</code></a> / <a href="../qou-46ab/"><code>qou-46ab</code></a>)</h2>
+<p>Reached this bean from the other end while draining <a href="../qou-46ab/"><code>qou-46ab</code></a>'s recorded-constant
+class, which is worth recording because it is a second, independent route to the
+same defect.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py"><code>computations/habiro/habiro_coefficients_atomic.py</code></a> cited
+<code>cross-check-trM-1ppb.witness.json</code> as the source of its cross-check targets and
+published two <strong>convention-C</strong> numbers as those targets. Checking the witness to
+correct them established, directly:</p>
+<ul>
+<li>it contains <strong>neither</strong> C literal (<code>1.06530622861316</code>, <code>0.92323329718615</code>);</li>
+<li>it carries <code>markov_peel</code> and <code>chi_cache_canonical</code> =
+<code>1.1457597828869253187149279265985273678220205972661</code>;</li>
+<li><code>q0Anchor: "muon"</code>, <code>q0Value: 1.10997859564273904668179512938000175270…</code>.</li>
+</ul>
+<p>So the straddle this bean names has a live <strong>consumer-side</strong> consequence: a
+producer was pointing readers at this witness for a verification target while
+publishing C values, and the witness is on the ideal/CAL-2 muon layer while
+production compute defaults to the proton pin.</p>
+<p>Also surfaced: its <code>1.1457597828869253187…</code> is one of <strong>three</strong> D-frame proton
+|tr_M| values in the corpus, in two families ~79 ppb apart (the dominant one is
+<code>1.1457596924573008697…</code>, ~90 occurrences). The μ–p tension is ~11.6 ppb, so the
+pin accounts for under a tenth of that gap — this witness being muon-pinned does
+NOT explain the spread. Full table on <a href="../qou-46ab/"><code>qou-46ab</code></a>.</p>
+<p>Not actioned here — the consumer docstring is corrected and this bean's own
+subject (the witness's staleness) is untouched.</p>
+<h2>2026-10-13 — the exact-method legs are GREEN: 6/6 certified at 1 ppQ (<a href="https://github.com/litlfred/qou/pull/7795">PR #7795</a>)</h2>
+<p>Owner-authorised "owning deuteron tr_M" tranche. The red this bean tracks had
+three live causes on 2026-10-13, none of them the C/D split recorded above
+(that one was drained by the convention-D cascade):</p>
+<ol>
+<li><strong>Word ordering.</strong> The committed witness (2026-09-07) read <code>allPassed True</code>
+only because its peel and chi-cache legs were BOTH the grouped intra-nucleon
+word (deuteron 0.57517233159876), superseded by the 2026-09-05 ruling
+(<a href="../qou-hu1f/"><code>qou-hu1f</code></a>). When the peel witness was regenerated borromean (2026-09-13)
+and <code>canonical-tr-m-via-chi-cache-muon</code> was not, a fresh run went 6/6
+DIVERGE. The aggregate ratios are exactly R_quark: 1.8206 / 2.0789 /
+3.7848 / 7.8682 / 6.8907 / 14.3248.</li>
+<li><strong>Bridge pin straddle.</strong> <code>tr_m_wenzl_bridge_mpfr._load_y_lambda</code> keyed the
+muon layer on the retired pin-A prefix, so a live-muon caller got PROTON
+y_lambda (and the cache key had no q). Hoefsmit vs peel: 1.19e-8 at muon,
+exact at proton. Fixed.</li>
+<li><strong>Env-suffix mismatch.</strong> <code>QOU_Q0_ANCHOR=ideal</code> wrote/looked for <code>-ideal</code>
+chi caches while the committed ones are <code>-muon</code>; the consumer fell back to
+proton chi (T/3He/4He) or grouped symbolic caches (p/n/D). Normalised
+through <code>resolve_q0_anchor</code>; p/n/D muon caches added.</li>
+</ol>
+<p>After: deuteron 0.1519683457609422 on Hoefsmit, peel and chi-cache; worst
+exact-method |delta| 1.7e-50; 6 compared, 6 certified, 0 divergent.</p>
+<p><strong>Still open here: the Habiro leg</strong> (<code>habiro-coefficients-extended</code>) is still
+the grouped word (0.5751723316 at D). It is informational, not gating, and its
+regeneration is the <a href="../qou-iayk/"><code>qou-iayk</code></a> item. Status left <code>todo</code> for that reason.</p>
+<h2>Progress Update — 2026-11-16 (PR <a href="https://github.com/litlfred/qou/issues/8176">litlfred/qou#8176</a>)</h2>
+<ul>
+<li><strong>Lean 4 Formalization (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit hits/advisories)</strong>:
+<ul>
+<li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/MuonAnchorInversionAndStraddleClassification.lean</code> (wired into <code>QOU.lean</code>) proves:
+<ul>
+<li><code>cal2MuonQ_roundtrip_and_excess</code>, <code>cal2MuonQ_secant_and_rel_shift</code>, and <code>cal2MuonQ_strict_three_value_ordering</code> (<a href="../qou-5op4/"><code>qou-5op4</code></a>)</li>
+<li><code>crossAnchor_drift_magnification_and_inv_hbar_sq_secant</code> (<a href="../qou-72rd/"><code>qou-72rd</code></a>)</li>
+<li><code>habiroSymbolicPayload_stamp_independent_and_secant</code> (<a href="../qou-mha1/"><code>qou-mha1</code></a>)</li>
+<li><code>markovZD_over_markovZC_and_diff</code> and <code>fourMethod_straddle_cross_ratio_and_rel_delta</code> (<a href="./"><code>qou-3zby</code></a>, <a href="../qou-dau6/"><code>qou-dau6</code></a>)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>50-dps Verification Probe &#x26; Witness (<code>0</code> raw <code>float64</code> fields)</strong>:
+<ul>
+<li><code>computations/probes/muon_anchor_inversion_and_straddle_classification_probe.py</code> -> <code>computations/probes/muon-anchor-inversion-and-straddle-classification-probe.witness.json</code> (<code>allPassed: true</code>, 4/4 assertions, <code>scriptHash: 3b8c800c79a2</code>, <code>scriptCommitSha: 80719a03fb31a87a5718702e605db5cbed1f57ce</code>).</li>
+</ul>
+</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/issues/8176"><code>litlfred/qou#8176</code></a> (<a href="https://github.com/litlfred/qou/commit/0e75c0ddb6a55fd2ce17a4041ac822379106c89c"><code>0e75c0ddb6a55fd2ce17a4041ac822379106c89c</code></a>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

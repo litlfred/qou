@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-double-slit-simulator.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/few-body-alpha-clusters-and-be8-dumbbell-width-20261208",
+    "sha": "2488a436cb87433153a87c65e0f0e7508090017c",
+    "pr": "claude/few-body-alpha-clusters-and-be8-dumbbell-width-20261208",
+    "run": "48204519214"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-double-slit-simulator",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-double-slit-simulator",
+      "path": "simulators/double_slit_simulator.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

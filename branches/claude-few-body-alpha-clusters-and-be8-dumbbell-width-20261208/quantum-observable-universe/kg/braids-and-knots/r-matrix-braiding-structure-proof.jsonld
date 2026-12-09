@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-r-matrix-braiding-structure",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:r-matrix-braiding-structure",
+  "kind": "proof",
+  "title": "Proof of the Yang–Baxter equation and the braid representation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
+    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
+  ],
+  "cites": [
+    "references/drinfeld1985",
+    "references/kassel1995",
+    "references/jimbo1986"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.r_matrix_braiding_structure",
+  "text": "r-matrix-braiding-structure-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7jbz",
+  "dcterms:title": "Instantiate Domination on the Ohtsuki tower (direct route to qou-7jok)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T01:21:26Z",
+  "dcterms:modified": "2026-08-10T01:29:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7jbz--instantiate-domination-on-the-ohtsuki-tower-direct.md"
+  },
+  "dcterms:description": ""
+}

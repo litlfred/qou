@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i5wd",
+  "dcterms:title": "GAP: items-1-2-3-mw-strongforce witness stale by +1.350 ppb after the m_e drain (PR #4975)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T10:47:29Z",
+  "dcterms:modified": "2026-08-18T21:09:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i5wd--gap-items-1-2-3-mw-strongforce-witness-stale-by-13.md"
+  },
+  "dcterms:description": "## What is open\n\n`computations/items_1_2_3_mw_strongforce_anchor_asymmetry.py` was swapped from\nthe truncated literal `M_E_MEV = mpf(\"0.510998950\")` to the registry import\n`from codata_constants import M_E_MEV` (PR #4975, commit `91fea71f5`, one of\nthe 9 m_e sites). The registry value is `0.51099895069`, so the swap moves any\nm_e-scaled output by **+1.350 ppb** (`0.51099895069 / 0.510998950 =\n1.000000001350`).\n\n`M_E_MEV` reaches the committed witness at line 145:\n\n```python\n\"T29_naive_mass_MeV\": float(M_E_MEV * abs(tr_T29)),\n```\n\n`computations/items-1-2-3-mw-strongforce-anchor-asymmetry.witness.json`\ncurrently records\n\n```\nitem_2_strong_force_torus.T29_naive_mass_MeV = 0.6318874949446431\n```\n\nwhich is the **pre-swap** value. It should shift by +1.350 ppb. The witness is\ntherefore genuinely stale on the branch — this is a real gap, not drift.\n\n## Why it was not closed in PR #4975\n\nThe producer cannot run in the prepare-merge sandbox:\n\n```\nFile \"computations/markov/markov_trace_for_knot.py\", line 83, in <module>\n    import pyhecke_native as pn\nModuleNotFoundError: No module named 'pyhecke_native'\n```\n\n`tr_T29` comes from the Rust Markov-trace kernel (`pyhecke-native`), which is\nnot installed. This is an **environment** limitation, distinct from the two\nproducers on the same PR that are broken on pristine `main`\n(`pentagon_rt_torus_knot_higgs_probe.py` — `TypeError: Object of type mpf is\nnot JSON serializable`; `per_knot_density_borromean_q_locality_probe.py` —\n`ImportError: cannot import name 'per_knot_density_borromean'`). Those two fail\nidentically on `main` and are not this branch's doing; this one would run fine\nin an environment that has the kernel.\n\n## Next honest step\n\nIn an environment with `pyhecke-native` installed (`maturin build` in\n`tools/pyhecke-native/`, per the kernel's own error message):\n\n1. `python3 -u computations/items_1_2_3_mw_strongforce_anchor_asymmetry.py 2>&1 | tee /tmp/items123.log`\n2. Confirm `T29_naive_mass_MeV` moved by ≈ +1.350 ppb from `0.6318874949446431`\n   and that nothing else in the witness moved beyond provenance.\n3. Commit the regenerated witness naming the ppb shift.\n\nNote the field is serialized through `float(...)`, so it is a raw float64 in\nthe witness — pre-existing, and a separate concern from this staleness."
+}
