@@ -15,9 +15,7 @@ and nothing here establishes it. The stronger, zero-dimensional form,
 in which the only solution is the zero map, would make the argument
 shorter but is not available: the evaluation map of every
 $q$-dilogarithm structure is itself a solution, so that form would
-force every evaluation map to vanish. The Lean theorem
-`eval_unique_of_pentagon_rigid` takes that zero-dimensional form as a
-hypothesis, which is why it is not a proof of the conjecture.
+force every evaluation map to vanish.
 
 The conclusion reaches the evaluation map only: the pentagon identity
 constrains that map and not the level-2 element $\mathrm{Li}_2^q$

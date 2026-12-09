@@ -14,6 +14,4 @@ $$
 $$
 which is $(a - b + 1)\,(a + b + 2)!$, the claimed value at $(a + 1, b + 1)$. When $b + 1 = a + 2$ instead, the recursion gives $0$ and so does the factor $a - b + 1$.
 
-*Back to the natural numbers.* For $b \leq a$ the factor $a - b + 1$ is a positive natural number, so the identity proved in the integers is the stated identity of natural numbers. Substituting $a = \tfrac n2 + j$ and $b = \tfrac n2 - j$ gives the displayed formula for $\mathrm{ballot}\bigl(\tfrac n2 + j, \tfrac n2 - j\bigr)$.
-
-The Lean theorem `ballot_hook` is this induction over the integers, its inductive step closed by the linear combination above, and `pawLei_dim` is the restriction to $b \leq a$. $\square$
+*Back to the natural numbers.* For $b \leq a$ the factor $a - b + 1$ is a positive natural number, so the identity proved in the integers is the stated identity of natural numbers. Substituting $a = \tfrac n2 + j$ and $b = \tfrac n2 - j$ gives the displayed formula for $\mathrm{ballot}\bigl(\tfrac n2 + j, \tfrac n2 - j\bigr)$. $\square$

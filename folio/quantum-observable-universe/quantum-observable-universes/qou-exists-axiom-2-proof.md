@@ -18,4 +18,4 @@ and its vanishing gives $b = 0$. So all entries of $x$ are zero.
 
 Conversely $0$ is invariant, so the invariant vectors form the zero submodule. A module map $\mathbf{1} \to \mathfrak{sl}_2(K)$ is determined by the image of $1$, which must be an invariant vector; hence $\mathrm{Hom}(\mathbf{1}, \mathfrak{sl}_2(K)) = 0$.
 
-The hypothesis $2 \neq 0$ is where the argument uses the characteristic: in characteristic $2$ the identity matrix is traceless and central, hence a non-zero invariant vector, and the step $2a = 0 \Rightarrow a = 0$ fails exactly there. The Lean theorem `exists_axiom_2_observability` states the result as `maxTrivSubmodule = ⊥` (the largest submodule on which $\mathfrak{sl}_2$ acts trivially is zero) and proves it by this entrywise test against $E_{01}$ and $E_{10}$, cancelling the factor $2$ with the trace condition. $\square$
+The hypothesis $2 \neq 0$ is where the argument uses the characteristic: in characteristic $2$ the identity matrix is traceless and central, hence a non-zero invariant vector, and the step $2a = 0 \Rightarrow a = 0$ fails exactly there. $\square$

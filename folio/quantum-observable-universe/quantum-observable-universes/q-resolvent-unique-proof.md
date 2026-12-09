@@ -8,6 +8,4 @@ $$
   R = \bigl(R_q(s) \circ (s + \widehat{\Delta_q})\bigr) \circ R = R_q(s) \circ \bigl((s + \widehat{\Delta_q}) \circ R\bigr) = R_q(s).
 $$
 
-The left inverse property of $R_q(s)$ is what makes this work; without invertibility of $s + \widehat{\Delta_q}$ a right inverse need not be unique.
-
-In Lean, `q_resolvent_unique` is the displayed computation and `q_resolvent_existsUnique` packages existence and uniqueness for a unit of a monoid. $\square$
+The left inverse property of $R_q(s)$ is what makes this work; without invertibility of $s + \widehat{\Delta_q}$ a right inverse need not be unique. $\square$

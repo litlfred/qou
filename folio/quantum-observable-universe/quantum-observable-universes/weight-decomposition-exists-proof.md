@@ -2,6 +2,4 @@
 
 *$\mathrm{wt}_0$ is idempotent.* On a form $\alpha = \sum_\lambda \alpha_\lambda$, the projector $\mathrm{wt}_0$ extracts the component $\alpha_0$ and includes it back as a form of pure weight zero. Applied again, it extracts the weight-zero component of $\alpha_0$, which is $\alpha_0$ itself. A linear map on a direct sum is determined by its values on each summand, so it suffices to check this on each $\Omega^k(A)_\lambda$, where both sides are the inclusion for $\lambda = 0$ and zero otherwise.
 
-*The complement.* With $\mathrm{wt}_{\neq 0} = \mathrm{id} - \mathrm{wt}_0$, the sum $\mathrm{wt}_0 + \mathrm{wt}_{\neq 0}$ is $\mathrm{id}$ by definition. Expanding, $(\mathrm{id} - \mathrm{wt}_0)^2 = \mathrm{id} - 2\,\mathrm{wt}_0 + \mathrm{wt}_0^2 = \mathrm{id} - \mathrm{wt}_0$, and $\mathrm{wt}_0(\mathrm{id} - \mathrm{wt}_0) = \mathrm{wt}_0 - \mathrm{wt}_0^2 = 0$, both by the idempotency of $\mathrm{wt}_0$.
-
-The Lean theorem `weight_decomposition_exists` proves these four identities for any $\mathbb{Z}$-graded direct sum of modules over a ring, through `wt0_idem`, `wt_sum`, `wtNe0_idem` and `wt0_wtNe0`. $\square$
+*The complement.* With $\mathrm{wt}_{\neq 0} = \mathrm{id} - \mathrm{wt}_0$, the sum $\mathrm{wt}_0 + \mathrm{wt}_{\neq 0}$ is $\mathrm{id}$ by definition. Expanding, $(\mathrm{id} - \mathrm{wt}_0)^2 = \mathrm{id} - 2\,\mathrm{wt}_0 + \mathrm{wt}_0^2 = \mathrm{id} - \mathrm{wt}_0$, and $\mathrm{wt}_0(\mathrm{id} - \mathrm{wt}_0) = \mathrm{wt}_0 - \mathrm{wt}_0^2 = 0$, both by the idempotency of $\mathrm{wt}_0$. $\square$

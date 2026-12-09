@@ -8,6 +8,4 @@ $$
 $$
 The two products differ only in where $x$ sits. Grouping $x\,a\,y\,b = x \cdot (a\,y\,b)$ and applying symmetry $\lambda(uv) = \lambda(vu)$ with $u = x$, $v = a\,y\,b$ moves $x$ to the end, giving $\lambda(a\,y\,b\,x)$. So the two functionals agree on every $b$, and $\varphi(x\,a\,y) = x \cdot \varphi(a) \cdot y$.
 
-This is the only place symmetry is used. Without it, $\lambda(ab) = \lambda(b\,\nu(a))$ for the Nakayama automorphism $\nu$, and the same computation moves $x$ to the end only at the cost of replacing it by $\nu(x)$: $\varphi(x\,a)(b) = \varphi(a)(b\,\nu(x))$, so $\varphi$ intertwines the left action on $A$ with a twisted action on $A^*$.
-
-In Lean, the linear isomorphism is `selfDual` (Mathlib's passage from a non-degenerate bilinear form on a finite-dimensional space to its dual), the bimodule identity is `selfDual_bimodule`, proved by the reassociation and the single use of symmetry above, and the twisted form is `selfDual_nakayama`. $\square$
+This is the only place symmetry is used. Without it, $\lambda(ab) = \lambda(b\,\nu(a))$ for the Nakayama automorphism $\nu$, and the same computation moves $x$ to the end only at the cost of replacing it by $\nu(x)$: $\varphi(x\,a)(b) = \varphi(a)(b\,\nu(x))$, so $\varphi$ intertwines the left action on $A$ with a twisted action on $A^*$. $\square$

@@ -11,6 +11,4 @@ $$
   z\,w = x\,(y^{-1}x^{-1})\,y = q^{-1}\, x\,x^{-1}\,y^{-1}\,y = q^{-1} .
 $$
 
-*The commuting case.* When $xy = yx$, the relation holds with $q = 1$, and the same computation gives $zw = 1$.
-
-In Lean, `spectral_chart_correspondence` is this computation, with the inverted relation as its intermediate step, and `spectral_chart_classical` is the specialisation to $q = 1$. $\square$
+*The commuting case.* When $xy = yx$, the relation holds with $q = 1$, and the same computation gives $zw = 1$. $\square$

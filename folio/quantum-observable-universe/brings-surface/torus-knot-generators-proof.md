@@ -10,4 +10,4 @@ $$
 $$
 With $m = 2$ the bound reads $n \le 9$ and coprimality keeps the odd $n$. With $m = 3$ it reads $n \le 5$. With $m \ge 4$ the smallest admissible product is already $3 \cdot 4 > 8$. The unknot $T_{1,0}$ is not of the form $2 \le m < n$, so adjoining it gives a seventh generator and $|\mathcal{G}| = 7$.
 
-The bounds in Steps 1 and 2 are checked in Lean as `torus_knot_bounds_of_seifertGenus_le`, and finiteness for every $g$ as `torus_knot_generators_finite`. The enumeration in Step 3 is a finite check over the box (`brings_torus_knot_generators_eq`, by `decide`). The bundled statement is `torus_knot_generators`. The "only if" direction of the embedding condition is the criterion the statement imposes. The proof shows which pairs it admits and does not derive the criterion from the geometry of $M_0$.
+The "only if" direction of the embedding condition is the criterion the statement imposes. The proof shows which pairs it admits and does not derive the criterion from the geometry of $M_0$.

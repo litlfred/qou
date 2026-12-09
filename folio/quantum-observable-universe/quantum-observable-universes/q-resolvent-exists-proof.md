@@ -11,6 +11,4 @@ $$
 
 *The scalar is diagonal too.* Because the idempotents sum to $1$, the scalar $s$ (that is, $s \cdot 1$ in $\mathcal{A}$) equals $\sum_j s\, \pi_j$. Hence $s + \widehat{\Delta_q} = \sum_j (s + \lambda_j)\, \pi_j$, a diagonal element.
 
-*The inverse.* Multiplying $\sum_j (s + \lambda_j)\pi_j$ by $\sum_j (s + \lambda_j)^{-1}\pi_j$ on either side gives, by the first step, $\sum_j \pi_j$, which is $1$. So the diagonal element with coefficients $(s + \lambda_j)^{-1}$, which exist because each $s + \lambda_j$ is a unit, is a two-sided inverse.
-
-The Lean theorem `q_resolvent_exists` follows these steps, with `diag_mul` for the product rule and `scalar_eq_diag` for the scalar. $\square$
+*The inverse.* Multiplying $\sum_j (s + \lambda_j)\pi_j$ by $\sum_j (s + \lambda_j)^{-1}\pi_j$ on either side gives, by the first step, $\sum_j \pi_j$, which is $1$. So the diagonal element with coefficients $(s + \lambda_j)^{-1}$, which exist because each $s + \lambda_j$ is a unit, is a two-sided inverse. $\square$
