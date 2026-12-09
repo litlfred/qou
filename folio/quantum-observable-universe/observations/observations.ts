@@ -143,6 +143,7 @@ export default chapter({
         "fcc-discrete-poisson-coulomb",
         "alpha-em-two-loop-bloch-schwinger",
         "electroweak-vev-fixed-point",
+        "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
