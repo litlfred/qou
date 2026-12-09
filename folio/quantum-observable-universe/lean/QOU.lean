@@ -3378,3 +3378,4 @@ import QOU.PreTranscription.FoldedWalkJetCutoff
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.PreTranscription.BarInvolutionCosymmetryFolding
+import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb

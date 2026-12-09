@@ -4047,6 +4047,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "doplicher-fredenhagen-roberts1995" },
   { id: "frohlich-grandjean-recknagel1998" },
   { id: "frohlich2019" },
+  // 2026-12-08: Prolate spheroidal / deformed-nucleus alpha-decay WKB barrier penetration (qou-ac5a).
+  { id: "rasmussen-segall1956" },
+  { id: "froman1957" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

@@ -313,6 +313,10 @@ export default chapter({
         "seniority-alpha-preformation-and-qalpha-split",
         "seniority-alpha-preformation-and-qalpha-split-proof",
         "seniority-alpha-preformation-and-qalpha-split-benchmark",
+        "radial-star-self-consistent-qalpha-and-prolate-wkb",
+        "radial-star-self-consistent-qalpha-and-prolate-wkb-proof",
+        "prolate-fcc-quadrupole-wkb",
+        "radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark",
       ],
     }),
 
