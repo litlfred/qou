@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sirlin1978",
+  "type": "article-journal",
+  "title": "Current algebra formulation of radiative corrections in gauge theories and the universality of the weak interactions",
+  "author": [
+    {
+      "family": "Sirlin",
+      "given": "Alberto"
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "volume": "50",
+  "issue": "3",
+  "page": "573-591",
+  "DOI": "10.1103/RevModPhys.50.573",
+  "URL": "https://doi.org/10.1103/RevModPhys.50.573"
+}

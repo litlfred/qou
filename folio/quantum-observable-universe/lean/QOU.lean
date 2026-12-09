@@ -3380,3 +3380,4 @@ import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.PreTranscription.BarInvolutionCosymmetryFolding
 import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb
 import QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry
+import QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift

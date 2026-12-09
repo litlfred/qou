@@ -4054,6 +4054,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ikeda-takigawa-horiuchi1968" },
   { id: "teichmann-wigner1952" },
   { id: "lane-thomas1958" },
+  // 2026-12-08: Sirlin outer & current-algebra inner electroweak radiative corrections to beta decay (qou-ac1r).
+  { id: "sirlin1967" },
+  { id: "sirlin1978" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
