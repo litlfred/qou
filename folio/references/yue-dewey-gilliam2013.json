@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yue-dewey-gilliam2013",
+  "type": "article-journal",
+  "title": "Improved determination of the neutron lifetime",
+  "author": [
+    {
+      "family": "Yue",
+      "given": "A. T."
+    },
+    {
+      "family": "Dewey",
+      "given": "M. S."
+    },
+    {
+      "family": "Gilliam",
+      "given": "D. M."
+    },
+    {
+      "family": "Greene",
+      "given": "G. L."
+    },
+    {
+      "family": "Laptev",
+      "given": "A. B."
+    },
+    {
+      "family": "Nico",
+      "given": "J. S."
+    },
+    {
+      "family": "Snow",
+      "given": "W. M."
+    },
+    {
+      "family": "Wietfeldt",
+      "given": "F. E."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "volume": "111",
+  "issue": "22",
+  "page": "222501",
+  "DOI": "10.1103/PhysRevLett.111.222501",
+  "URL": "https://doi.org/10.1103/PhysRevLett.111.222501"
+}

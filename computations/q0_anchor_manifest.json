@@ -1754,6 +1754,7 @@
     "wlambda_q0_continuation",
     "wlambda_transfer_matrix_connected_probe",
     "wlambda_wstd_growth_bound_probe",
+    "weinberg_two_stage_chiral_threshold_probe",
     "word_level_epsilon_probe",
     "xq_habiro_element_search_probe",
     "y_lambda_at_q0_cache",

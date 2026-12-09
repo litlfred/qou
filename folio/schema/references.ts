@@ -4028,6 +4028,13 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-08: Melvin-Morton-Rozansky higher-order colored Jones expansion & Manin-Marcolli hyperbolic modular-symbol cat-map dynamics (qou-5p4m).
   { id: "rozansky1997" },
   { id: "manin-marcolli2002" },
+  // 2026-12-09: Two-stage Left-Right symmetric Weinberg threshold RG & bottle-vs-beam neutron lifetime experiments (qou-w5e5).
+  { id: "amaldi-deboer-furstenau1991" },
+  { id: "pati-salam1974" },
+  { id: "senjanovic-mohapatra1975" },
+  { id: "mohapatra-senjanovic1980" },
+  { id: "yue-dewey-gilliam2013" },
+  { id: "gonzalez-ucntau2021" },
   // 2026-12-08: Folded Hecke alcove walks & Weyl-chamber polyhedral fusion pre-filtering (qou-ca4f).
   { id: "ram2006" },
   { id: "schwer2006" },
