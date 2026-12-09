@@ -174,11 +174,13 @@ theorem spectrahedral_phase_collapse_statement :
     (∀ u : ℝ, (gramMatrix u).det = 0 → ∃ v : Fin 6 → ℝ, v ≠ 0 ∧ (gramMatrix u).mulVec v = 0) ∧
     (∀ u : ℝ, 1 < u → (gramMatrix u).det ≠ 0) ∧
     (∀ q : ℝ, (gramMatrixD q).mulVec (gramRadicalD q) = 0 ∧ gramRadicalD q ≠ 0 ∧
-      (gramMatrixD q).det = 0) := by
+      (gramMatrixD q).det = 0) ∧
+    (∀ u : ℝ, 0 < detFactor5 u ∧ 0 < detFactor6 u) ∧
+    (∀ u ψ : ℝ, ψ ^ 3 - ψ ^ 2 - 1 = 0 → (u ^ 3 + u ^ 2 + 1 = 0 ↔ u = -ψ)) := by
   refine ⟨fun u hu => ⟨?_, gram_cofactor_pos u hu⟩, fun u hu => ⟨by positivity, ?_⟩,
     by norm_num, ?_, fun u ψ h => ?_, fun u h => ?_, gramMatrix_det_ne_zero,
     fun q => ⟨gramMatrixD_mulVec_radical q, gramRadicalD_ne_zero q,
-      gramMatrixD_det_eq_zero q⟩⟩
+      gramMatrixD_det_eq_zero q⟩, fun u => ⟨?_, ?_⟩, fun u ψ hψ => ?_⟩
   · rw [gramMatrix_det_eq_factorization u]
     have hD : u ^ 10 * (u ^ 2 + 1) ^ 12 ≠ 0 := (gram_det_denominator_pos u hu).ne'
     rw [mul_div_cancel₀ _ hD]
@@ -204,5 +206,37 @@ theorem spectrahedral_phase_collapse_statement :
       linear_combination (-(u ^ 3)) * hp + (u ^ 2 * ψ ^ 2 + u * ψ + 1 - u ^ 2 * ψ - u) * h
   · obtain ⟨v, hv, hmv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h
     exact ⟨v, hv, hmv⟩
+  · unfold detFactor5
+    have hs : u ^ 6 - u ^ 5 + u ^ 4 - u ^ 3 + 2 * u ^ 2 - u + 1 =
+        (u ^ 3 - u ^ 2 / 2) ^ 2 + (3 / 4 : ℝ) * (u ^ 2 - (2 / 3 : ℝ) * u) ^ 2 +
+          (5 / 3 : ℝ) * (u - 3 / 10) ^ 2 + 17 / 20 := by ring
+    rw [hs]; positivity
+  · unfold detFactor6
+    have hs : u ^ 6 + u ^ 5 + 2 * u ^ 4 + u ^ 3 + u ^ 2 + u + 1 =
+        (u ^ 3 + u ^ 2 / 2) ^ 2 + (7 / 4 : ℝ) * (u ^ 2 + (2 / 7 : ℝ) * u) ^ 2 +
+          (6 / 7 : ℝ) * (u + 7 / 12) ^ 2 + 17 / 24 := by ring
+    rw [hs]; positivity
+  · constructor
+    · intro hu
+      have hψ1 : 1 < ψ := by
+        have hmul : ψ ^ 2 * (ψ - 1) = 1 := by linear_combination hψ
+        have hpos : 0 < ψ ^ 2 * (ψ - 1) := by linarith
+        by_contra hle; push_neg at hle
+        have : ψ ^ 2 * (ψ - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg ψ) (by linarith)
+        linarith
+      have hdiff : (u + ψ) * (u ^ 2 - u * ψ + ψ ^ 2 + u - ψ) = 0 := by
+        linear_combination hu + hψ
+      rcases mul_eq_zero.mp hdiff with h1 | h2
+      · linarith
+      · have hq : u ^ 2 - u * ψ + ψ ^ 2 + u - ψ =
+            (u - (ψ - 1) / 2) ^ 2 + (3 * ψ + 1) * (ψ - 1) / 4 := by ring
+        rw [hq] at h2
+        have hpos : 0 < (3 * ψ + 1) * (ψ - 1) / 4 := by
+          have : 0 < 3 * ψ + 1 := by linarith
+          have : 0 < ψ - 1 := by linarith
+          positivity
+        nlinarith [sq_nonneg (u - (ψ - 1) / 2)]
+    · rintro rfl
+      linear_combination -hψ
 
 end QOU.Archimedean

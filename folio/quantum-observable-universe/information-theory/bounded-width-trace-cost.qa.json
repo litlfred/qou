@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5f9d37613bb8",
+          "ts": "b225a4e192ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:54.367Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Information.WordEval.bounded_width_trace_cost (QOU/InformationTheory/WordEvalCost.lean:70, sorry-free over [CommSemiring K]): traceCost returns Matrix.trace l.prod, counts d * c * d^2 <= d^3 * c multiplications, and is not SuperPolynomial at fixed d."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:26:54.367Z"
+}

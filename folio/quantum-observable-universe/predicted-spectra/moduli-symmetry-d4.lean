@@ -261,7 +261,11 @@ theorem moduli_symmetry_d4_statement :
       (z * I⁻¹) ^ 4 - 3 * (z * I⁻¹) ^ 2 + 1 = z ^ 4 + 3 * z ^ 2 + 1) ∧
     (∀ (k : Fin 4) (e : Bool),
       (d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ^ 8
-        - 7 * (d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ^ 4 + 1 = 0) := by
+        - 7 * (d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ^ 4 + 1 = 0) ∧
+    (∀ z : ℂ,
+      z ^ 8 - 7 * z ^ 4 + 1 = 0 ↔
+        ∃ (k : Fin 4) (e : Bool),
+          z = d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) := by
   set φ : ℝ := (1 + Real.sqrt 5) / 2 with hφ
   have h5 : 1 < Real.sqrt 5 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
@@ -269,16 +273,61 @@ theorem moduli_symmetry_d4_statement :
   have hφ0 : φ ≠ 0 := by rw [hφ]; intro h; linarith
   have hφc : (φ : ℂ) ≠ 0 := by exact_mod_cast hφ0
   have hI : I * I = -1 := Complex.I_mul_I
-  refine ⟨moduli_symmetry_d4_faithful.1, d4Act_eq, moduli_symmetry_d4_faithful.2,
-    fun k => d4Act_rows k _, fun k e => d4Act_real_imag φ hφ0 k e,
-    fun z => ⟨by ring, ?_⟩, fun k e => ?_⟩
-  · rw [I_inv]
-    linear_combination (z ^ 4 * (I * I - 1) - 3 * z ^ 2) * hI
-  · have hsq : (φ : ℂ) ^ 2 = (φ : ℂ) + 1 := by
-      rw [hφ]; exact_mod_cast golden_sq
+  have hsq : (φ : ℂ) ^ 2 = (φ : ℂ) + 1 := by
+    rw [hφ]; exact_mod_cast golden_sq
+  have hroots : ∀ (k : Fin 4) (e : Bool),
+      (d4Act k e (φ : ℂ)) ^ 8 - 7 * (d4Act k e (φ : ℂ)) ^ 4 + 1 = 0 := by
+    intro k e
     obtain ⟨hx, hy⟩ := golden_quartic (φ : ℂ) (φ : ℂ)⁻¹ hsq (mul_inv_cancel₀ hφc)
     cases e
     · simpa [d4Act] using octic_of_quartic I (φ : ℂ) hI hx k
     · simpa [d4Act] using octic_of_quartic I (φ : ℂ)⁻¹ hI hy k
+  refine ⟨moduli_symmetry_d4_faithful.1, d4Act_eq, moduli_symmetry_d4_faithful.2,
+    fun k => d4Act_rows k _, fun k e => d4Act_real_imag φ hφ0 k e,
+    fun z => ⟨by ring, ?_⟩, hroots, fun z => ⟨?_, ?_⟩⟩
+  · rw [I_inv]
+    linear_combination (z ^ 4 * (I * I - 1) - 3 * z ^ 2) * hI
+  · intro hz
+    set x : ℂ := (φ : ℂ)
+    set y : ℂ := (φ : ℂ)⁻¹
+    have hxy : x * y = 1 := mul_inv_cancel₀ hφc
+    have hx0 : x ^ 2 - x - 1 = 0 := by linear_combination hsq
+    have hy0 : y ^ 2 + y - 1 = 0 := by
+      linear_combination (-(y ^ 2)) * hx0 + (x * y + 1 - y) * hxy
+    have hsub : x - y - 1 = 0 := by
+      linear_combination y * hx0 - (x - 1) * hxy
+    have hsum : x ^ 2 + y ^ 2 = 3 := by
+      linear_combination hx0 + hy0 + hsub
+    have hf1 : z ^ 4 - 3 * z ^ 2 + 1 = (z - x) * (z + x) * (z - y) * (z + y) := by
+      linear_combination (z ^ 2) * hsum - (x * y + 1) * hxy
+    have hf2 : z ^ 4 + 3 * z ^ 2 + 1 =
+        (z - I * x) * (z + I * x) * (z - I * y) * (z + I * y) := by
+      have hIsq : I ^ 2 = -1 := Complex.I_sq
+      calc z ^ 4 + 3 * z ^ 2 + 1
+          = (z ^ 2 + x ^ 2) * (z ^ 2 + y ^ 2) := by
+            linear_combination (-(z ^ 2)) * hsum - (x * y + 1) * hxy
+        _ = (z ^ 2 - I ^ 2 * x ^ 2) * (z ^ 2 - I ^ 2 * y ^ 2) := by rw [hIsq]; ring
+        _ = (z - I * x) * (z + I * x) * (z - I * y) * (z + I * y) := by ring
+    have hprod : (z ^ 4 - 3 * z ^ 2 + 1) * (z ^ 4 + 3 * z ^ 2 + 1) = 0 := by
+      linear_combination hz
+    rcases mul_eq_zero.mp hprod with h1 | h2
+    · rw [hf1] at h1
+      rcases mul_eq_zero.mp h1 with h1a | h4
+      · rcases mul_eq_zero.mp h1a with h1b | h3
+        · rcases mul_eq_zero.mp h1b with h1c | h2c
+          · exact ⟨0, false, by simp [d4Act]; linear_combination h1c⟩
+          · exact ⟨2, false, by simp [d4Act, pow_succ, hI]; linear_combination h2c⟩
+        · exact ⟨0, true, by simp [d4Act]; linear_combination h3⟩
+      · exact ⟨2, true, by simp [d4Act, pow_succ, hI]; linear_combination h4⟩
+    · rw [hf2] at h2
+      rcases mul_eq_zero.mp h2 with h2a | h4
+      · rcases mul_eq_zero.mp h2a with h2b | h3
+        · rcases mul_eq_zero.mp h2b with h1c | h2c
+          · exact ⟨1, false, by simp [d4Act]; linear_combination h1c⟩
+          · exact ⟨3, false, by simp [d4Act, pow_succ, hI]; linear_combination h2c⟩
+        · exact ⟨1, true, by simp [d4Act]; linear_combination h3⟩
+      · exact ⟨3, true, by simp [d4Act, pow_succ, hI]; linear_combination h4⟩
+  · rintro ⟨k, e, rfl⟩
+    exact hroots k e
 
 end QOU.Archimedean.ModuliSymmetryD4

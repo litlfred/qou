@@ -425,15 +425,37 @@ theorem shell_structure_eigenvalues_statement (z : R) (q : Rˣ) :
     (∀ n : ℕ, shellVolumeD z q (n + 2)
         = ((q : R) - ((q⁻¹ : Rˣ) : R)) * shellVolumeD z q (n + 1)
           + shellVolumeD z q n) ∧
-    (∀ r : ℝ, 1 < r → |-(r⁻¹)| < 1 ∧ 1 < |r|) := by
+    (∀ r : ℝ, 1 < r → |-(r⁻¹)| < 1 ∧ 1 < |r|) ∧
+    (∀ (r zᵣ : ℝ) (hr : 1 < r),
+      let uᵣ : ℝˣ := Units.mk0 r (by linarith)
+      (∀ n : ℕ,
+        |(r + r⁻¹) * shellVolumeD zᵣ uᵣ n - (zᵣ * r + 1) * r ^ n|
+          = |zᵣ * (-r⁻¹) + 1| * (r⁻¹) ^ n) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → (r⁻¹) ^ n < ε)) := by
   refine ⟨fun l => ?_, transfer_discriminant q, transfer_eigen q,
     fun n => ⟨(transfer_pow_binet q n).2, (transfer_pow_binet q n).1⟩,
     fun i x hi hx n => transfer_pow_chebyshev q i x hi hx n,
     shellVolumeD_closed z q, shellVolumeD_zero z q, shellVolumeD_one z q,
-    shellVolumeD_rec z q, fun r hr => ?_⟩
+    shellVolumeD_rec z q, fun r hr => ?_, fun r zᵣ hr => ⟨fun n => ?_, fun ε hε => ?_⟩⟩
   · rw [(transfer_charpoly q l).1, (transfer_charpoly q l).2]
   · have hr0 : 0 < r := by linarith
     rw [abs_neg, abs_of_pos (inv_pos.mpr hr0), abs_of_pos hr0]
     exact ⟨inv_lt_one_of_one_lt₀ hr, hr⟩
+  · have hr0 : (0 : ℝ) < r := lt_trans zero_lt_one hr
+    set uᵣ : ℝˣ := Units.mk0 r hr0.ne'
+    have hcl := shellVolumeD_closed zᵣ uᵣ n
+    have hval : (uᵣ : ℝ) = r := rfl
+    have hinv : ((uᵣ⁻¹ : ℝˣ) : ℝ) = r⁻¹ := by
+      apply eq_inv_of_mul_eq_one_right
+      exact_mod_cast Units.mul_inv uᵣ
+    rw [hval, hinv] at hcl
+    have herr : (r + r⁻¹) * shellVolumeD zᵣ uᵣ n - (zᵣ * r + 1) * r ^ n
+        = -((zᵣ * (-r⁻¹) + 1) * (-r⁻¹) ^ n) := by linarith
+    rw [herr, abs_neg, abs_mul, abs_pow, abs_neg, abs_of_pos (inv_pos.mpr hr0)]
+  · have hr0 : 0 ≤ r⁻¹ := inv_nonneg.mpr (by linarith)
+    have hr1 : r⁻¹ < 1 := inv_lt_one_of_one_lt₀ hr
+    obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hr1
+    refine ⟨N, fun n hn => ?_⟩
+    exact lt_of_le_of_lt (pow_le_pow_of_le_one hr0 hr1.le hn) hN
 
 end QOU.Archimedean.ShellEigenvaluesRing
