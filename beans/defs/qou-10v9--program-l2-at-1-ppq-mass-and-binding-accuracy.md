@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T04:57:20Z
+updated_at: 2026-12-09T06:34:14Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -86,3 +86,20 @@ Owner-approved Wave-4 Zero-Fit Algebraic & Scorecard Closures (2026-12-09, v2.0 
 - [ ] `qou-w4s4`: Wave-4 Phase 1C — Closing Spacetime `[OPEN]` Interfaces: `TL_3`/`H_3` `(2,1)` `AW(3)` `q`-Heun Accessory Map, Unimodular `T_d` Cometric `O(h)` Viscosity Cancellation, & `2 ↔ 3` Pachner Regge Cocycle (`RT-06, RT-07`);
 - [ ] `qou-w4m3`: Wave-4 Phase 2A — First-Principles `Δm_np` Closure: Corrected Relativistic Elastic Born Cottingham `(I_0, I_2)` + `SU(6)` Diquark `Q_iso` + `#13260` Type-B Strong Split (`RT-04, RT-05`);
 - [ ] `qou-w4d5`: Wave-4 Phase 2B — Unsaturated Pre-α (`A = 2, 3`) Dipole-Regularized Coupled `³S₁–³D₁` Deuteron System (`G = diag(8,1)` Self-Adjoint) & Hall–Post `K_3` Triton Identity (`RT-08, RT-09, RT-10`).
+
+Owner-approved Wave-5 Post-Wave-4 Gap-Closure Rollout (2026-12-09, `/tmp/qou6.md`, linked under `qou-spz0` / `qou-5vkl` / `qou-10v9`):
+- [ ] `qou-w5n1` (`in-progress`): Davies–Nix Yukawa-folded `1/r` Maxwell Coulomb + FCC droplet surface-symmetry stiffening + Nilsson–Strutinsky prolate `ΔB_def(β₂)` (`QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean`);
+- [ ] `qou-w5n2` (`todo`): Proved topological simplicial + 4-row Jucys–Murphy `[k⁴]` `2k(k-4)` zero-crossing (`A = 16`) regime splice for `A = 2..16` (`QOU/Nuclear/SimplicialRegimeBoundary.lean`);
+- [ ] `qou-w5n3` (`todo`): Zero-fit Otsuka monopole tensor (`1f_{7/2}` iron-peak) spin-saturation law + `T = 0` `N ≈ Z` deuteron condensate (`QOU/Nuclear/OtsukaMonopoleTensor.lean`);
+- [ ] `qou-w5m4` (`todo`): Dispersive inelastic `T₁(0, Q²)` magnetic-polarizability subtraction & Breit–Darwin recoil closing `Δm_np < 2.5 keV` (`< 0.20%`) and `Q_{β⁻}(n) < 0.30%`;
+- [ ] `qou-w5e5` (`todo`): Two-stage projective GQW electroweak threshold RG (`N_H = 2` Type-B Higgs & bar-chiral `M_R(q₀)`) + bottle-vs-beam `τ_n(q₀)` discriminator (`QOU/StandardModel/TwoStageWeinbergThresholdRG.lean`);
+- [ ] `qou-w5l6` (`in-progress`): Unconditional Stage-`T2` `[CommRing R]` `N_c = 3` `ℤ/3ℤ` color-singlet equipartition discharge of `TypeBMuonCountertermClass` (`+211.21 ppb -> -1.025 ppb` `[Derived]`, `QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean`);
+- [ ] `qou-w5c7` (`todo`): Row-2 lack-of-`1p`-core Coulson–Bent `2s–2p` VSEPR rehybridization (`NH₃, H₂O ±0.05°`) & BCS Kramers `u_m² v_m²` `α`-preformation (`< 0.08 dex`, `QOU/Chemistry/CoulsonBentRow2Hybridization.lean`).
+
+Owner-approved Wave-6 Standard Model Full 27-Monomial `L_SM` Closure Rollout (2026-12-09, `/tmp/qou7.md`, sequenced right after Wave-5, linked under `qou-spz0` / `qou-5vkl` / `qou-10v9`):
+- [ ] `qou-w6s1` (`todo`): Sector I Op `#4` — Strong CP (`θ̄_tree = 0` eliminating `θ = π`) coexisting with `J_CP ≠ 0` via complex nearest-neighbor (`z₁₃ = 0`) skew-Cayley `SU(3)` over `GaussPair R` (`QOU/StandardModel/StrongCPNearestNeighborSU3.lean`);
+- [ ] `qou-w6s2` (`todo`): Sector III Ops `#3, #11–#13` — `α_s(M_Z)` via upward IR→UV 2-loop confinement flow from `m_p/[3]_{q₀}` across `N_f = 3 → 4 → 5` (`QOU/StandardModel/StrongCouplingBetaCascade.lean`);
+- [ ] `qou-w6s3` (`todo`): Sector IV Ops `#22–#23` — Higgs mass `m_H` & quartic `λ` via `U_{q₀}(su₂)` spin-1 Plancherel ratio `[3]_{q₀}/6 = 1/2 + h_A²/6` (`124.903 GeV`) & 2-loop Coleman–Weinberg criticality at `M_R(q₀)` (`QOU/StandardModel/HiggsPlancherelAndSpectralTrace.lean`);
+- [ ] `qou-w6s4` (`todo`): Sector V Ops `#25–#26A` — Heavy quark masses `(m_t, m_b, m_c)` via `Λ^{even} K⁵` gauge–Yukawa Pendleton–Ross IR focusing (`y_t = g_U`), `5̄` `y_b = y_τ` lock, & trace-free `B - L` Georgi–Jarlskog Clebsch `3(+1) + 1(-3) = 0` (`QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean`);
+- [ ] `qou-w6s5` (`todo`): Sector V Ops `#25–#26B` — Heavy CKM `(|V_cb|, |V_ub|)`, `δ_CKM`, & Jarlskog `J_CP ≠ 0` from common-scale complex nearest-neighbor skew-Cayley `U_u† U_d ∈ SU(3)` with `θ̄_QCD = 0` (`QOU/StandardModel/ComplexSkewCayleyJarlskog.lean`);
+- [ ] `qou-w6s6` (`todo`): Sector V Op `#27` — Sub-eV neutrino splittings `(Δm²₃₁, Δm²₂₁)` & `U_PMNS` (`θ₁₂, θ₂₃, θ₁₃, δ_CP`) locking Majorana `M_R` strictly to `qou-w5e5`'s Weinberg `B - L` scale `M_R(q₀)` + `A₄ ⊂ Aut(Σ₄)` TBM frame dressed by `U_e†` (`QOU/StandardModel/BringA4SeesawPMNS.lean`).
