@@ -20,7 +20,8 @@
 | `organic-chemistry` headless sections | `0` | **`0`** (`4/4` `prose`/`introduction`) | `0` |
 | Lab-log / orphan-reconnect / shim blocks retired to `fsh-guts` | `0` | **`6`** (`24` files) | **`-6`** |
 | New Milnor lecturer-cadence opening `prose` leads | `0` | **`+11`** (+2 promoted mid-section leads) | **`+11`** |
-| `QOU.Nuclear` modules wired into `QOU.lean` root closure | `279 / 535` (`256` missing) | **`339 / 535`** (`196` missing) | **`+60`** |
+| `QOU.Nuclear` modules wired into `QOU.lean` root closure | `280 / 535` (`255` missing) | **`340 / 535`** (`195` missing) | **`+60`** |
+| `QOU.lean` transitive root closure (`lean-root-coverage-audit.py`) | `4,447` (`2,126` missing) | **`4,507`** (`2,066` missing) | **`+60`** |
 
 ---
 
