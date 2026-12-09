@@ -144,6 +144,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json", "§2, §3.4b, §3.5b, §4 (shared-A isobaric operator + Cottingham Q_n + Wigner SU(4) + Lipkin-Nogami + TFS Delta B_e: 9.986% med / 596.38 keV mean Q_beta across 1,009 transitions, conditional)"),
     ("computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json", "§3.3b, §3.4a, §4 (triton D-state + Delta(1232) axial MEC half-life +0.33% & zero-fit Slater/Clementi-Raimondi/Wedderburn H2O L_vap, conditional)"),
     ("computations/cosmology/jwst-lrd-q-throat.witness.json", "§3.7c, §4 (JWST Little Red Dots differential-q redshift & Gabriel's-horn throat co-spatial lever arm +23.2855, conditional)"),
+    ("computations/chemistry/organic-toolbox-95dps.witness.json", "§3.3b, §4 (zero-fit 95-dps Organic GB Confinement Toolbox NIST B1-B8: C-C/C=C/C#C 378.07/718.67/968.45 kJ/mol, CH2 -20.49 kJ/mol, C3/C4/C6 strain 115.07/103.36/0.0, benzene ASE 142.41, D(C=O) 753.57 kJ/mol, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1120,6 +1121,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     iqwt = loaded["computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json"]["data"]
     tamh = loaded["computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json"]["data"]
     jlrd = loaded["computations/cosmology/jwst-lrd-q-throat.witness.json"]["data"]
+    octb = loaded["computations/chemistry/organic-toolbox-95dps.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -2431,6 +2433,86 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(tr_lv_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(tr_lv_rf)}` | "
         f"`{_fmt_ppq(tr_lv_rf)}` | `{_fmt_fixed(tr_lv_pl, 2, signed=True)}σ` |"
     )
+    oc_conj = "[`conj:organic-gb-confinement-toolbox-hypothesis`](folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-conjecture.md)"
+    oc_b1 = octb["oc1_tl4_catalan_and_b1_hybridization"]["arm_A1_tl4_jones_wenzl"]
+    oc_b1_re = octb["oc1_tl4_catalan_and_b1_hybridization"]["slater_hybrid_bond_lengths_Angstrom"]
+    oc_b2 = octb["b2_homologous_alkanes_and_crt_folding"]
+    oc_b3 = octb["b3_isodesmic_alkane_branching"]
+    oc_b4 = octb["b4_cycloalkane_ring_strain"]
+    oc_b5 = octb["b5_conjugation_and_huckel_aromaticity"]
+    oc_b6 = octb["b6_functional_groups_and_amide_planarity"]
+    oc_b7 = octb["b7_woodward_hoffmann_pericyclic"]
+    oc_b8 = octb["b8_gb_cascade_acceleration_scaling"]
+    oc_cc1 = _m(oc_b1["D0_CC_single_kJmol"])
+    oc_cc2 = _m(oc_b1["D0_CC_double_kJmol"])
+    oc_cc3 = _m(oc_b1["D0_CC_triple_kJmol"])
+    oc_cc1_exp = mpf("377")
+    oc_cc1_res = oc_cc1 - oc_cc1_exp
+    oc_cc1_rf = oc_cc1_res / oc_cc1_exp
+    oc_ch2_step = _m(oc_b2["series"][4]["E_chain_kJmol"]) - _m(oc_b2["series"][3]["E_chain_kJmol"])
+    oc_ch2_asym = _m(oc_b2["dfH_CH2_asymptotic_pred_kJmol"])
+    oc_ch2_exp = _m(oc_b2["dfH_CH2_NIST_kJmol"])
+    oc_ch2_res = oc_ch2_step - oc_ch2_exp
+    oc_ch2_rf = oc_ch2_res / abs(oc_ch2_exp)
+    oc_ch2_pull = oc_ch2_res / mpf("0.3")
+    oc_b3_iso4 = _m(oc_b3["dH_iso_isobutane_vs_nbutane_kJmol"])
+    oc_b3_iso5 = _m(oc_b3["dH_iso_isopentane_vs_npentane_kJmol"])
+    oc_b3_neo5 = _m(oc_b3["dH_iso_neopentane_vs_npentane_kJmol"])
+    oc_c3_str = _m(oc_b4["strain_C3_coulson_dewar_kJmol"])
+    oc_c4_str = _m(oc_b4["strain_C4_pred_kJmol"])
+    oc_c6_str = _m(oc_b4["strain_C6_chair_kJmol"])
+    oc_c3_exp = mpf("115")
+    oc_c3_res = oc_c3_str - oc_c3_exp
+    oc_c3_rf = oc_c3_res / oc_c3_exp
+    oc_ase = _m(oc_b5["benzene_ASE_pred_kJmol"])
+    oc_co = _m(oc_b6["D_CO_carbonyl_pred_kJmol"])
+    oc_co_exp = mpf("749")
+    oc_co_res = oc_co - oc_co_exp
+    oc_co_rf = oc_co_res / oc_co_exp
+    oc_amide = _m(oc_b6["amide_planar_rotational_barrier_kJmol"])
+    oc_da = _m(oc_b7["diels_alder_dH_pred_kJmol"])
+    oc_c20_ms = _m(oc_b8["n_C20H42_elapsed_ms"])
+    oc_r4_kcal = _m(oc_b8["r4_jet_cutoff_bound_kcalmol"])
+    mol_rows.extend([
+        (
+            f"| $D_0(\\mathrm{{C{{-}}C}})$ & $\\mathrm{{TL}}_4$ $\\mathrm{{C{{=}}C}}/\\mathrm{{C{{\\equiv}}C}}$ multiplicity (`B1`, `0` fit) | "
+            f"**[Conditional]({gl_rel})** on {oc_conj} (`thm:organic-gb-confinement-toolbox`): $14$-state Catalan $\\mathrm{{TL}}_4$ "
+            f"(`{_fmt_fixed(oc_cc1, 2)} / {_fmt_fixed(oc_cc2, 2)} / {_fmt_fixed(oc_cc3, 2)} kJ/mol` vs NIST `377 / 728 / 965`, "
+            f"`+0.28% / -1.28% / +0.36%`; $R_e$: `{_fmt_fixed(_m(oc_b1_re['Re_CC_single_A']), 4)} / {_fmt_fixed(_m(oc_b1_re['Re_CC_double_A']), 4)} / {_fmt_fixed(_m(oc_b1_re['Re_CC_triple_A']), 4)} Å`; "
+            f"$2E(1)-E(2) = +{_fmt_fixed(_m(oc_b1['alkene_polymerization_exotherm_kJmol']), 2)}\\;\\mathrm{{kJ/mol}}$, no arm selected) | "
+            f"`{_fmt_fixed(oc_cc1, 4)} kJ/mol` | `{_fmt_fixed(oc_cc1_exp, 4)} kJ/mol` | "
+            f"`{_fmt_fixed(oc_cc1_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(oc_cc1_rf)}` | "
+            f"`{_fmt_ppq(oc_cc1_rf)}` | `—` |"
+        ),
+        (
+            f"| Homologous $\\Delta_f H^\\circ(\\mathrm{{CH_2}})$, alkane branching & CRT folding (`B2–B3`, `B8`) | "
+            f"**[Conditional]({gl_rel})** on {oc_conj}: $\\mathrm{{C_5}}-\\mathrm{{C_4}}$ `{_fmt_fixed(oc_ch2_step, 2)} kJ/mol` "
+            f"(asymptotic `{_fmt_fixed(oc_ch2_asym, 2)}`); isodesmic branching `{_fmt_fixed(oc_b3_iso4, 2)} / {_fmt_fixed(oc_b3_iso5, 2)} / {_fmt_fixed(oc_b3_neo5, 2)} kJ/mol` "
+            f"vs `-8.4 / -8.0 / -20.6` (max residual `{_fmt_fixed(_m(oc_b3['max_abs_resid_vs_NIST_kJmol']), 2)} kJ/mol`); "
+            f"$n$-$\\mathrm{{C_{{20}}H_{{42}}}}$ CRT `{_fmt_fixed(oc_c20_ms, 3)} ms` (`0` diff), $r=4$ jet `{_fmt_fixed(oc_r4_kcal, 4)} kcal/mol` | "
+            f"`{_fmt_fixed(oc_ch2_step, 4)} kJ/mol` | `-20.6000 ± 0.3000 kJ/mol` | "
+            f"`{_fmt_fixed(oc_ch2_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(oc_ch2_rf)}` | "
+            f"`{_fmt_ppq(oc_ch2_rf)}` | `{_fmt_fixed(oc_ch2_pull, 2, signed=True)}σ` |"
+        ),
+        (
+            f"| Cycloalkane ring strain $\\mathrm{{C_3}}/\\mathrm{{C_4}}/\\mathrm{{C_6}}$ & benzene $6\\pi$ ASE (`B4–B5`) | "
+            f"**[Conditional]({gl_rel})** on {oc_conj}: Coulson–Dewar $\\mathrm{{C_3}}$ `{_fmt_fixed(oc_c3_str, 2)}`, $\\mathrm{{C_4}}$ `{_fmt_fixed(oc_c4_str, 2)}`, "
+            f"chair $\\mathrm{{C_6}}$ `{_fmt_fixed(oc_c6_str, 1)} kJ/mol` vs NIST `115 / 110 / 0.0` (exact $\\mathbb{{Z}}^3$ zero defect); "
+            f"Hückel $4m+2$ benzene ASE `{_fmt_fixed(oc_ase, 2)} kJ/mol` vs `140–150`, Peierls floor `{_fmt_fixed(_m(oc_b5['peierls_gap_floor_kJmol']), 2)} kJ/mol` | "
+            f"`{_fmt_fixed(oc_c3_str, 4)} kJ/mol` | `{_fmt_fixed(oc_c3_exp, 4)} kJ/mol` | "
+            f"`{_fmt_fixed(oc_c3_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(oc_c3_rf)}` | "
+            f"`{_fmt_ppq(oc_c3_rf)}` | `—` |"
+        ),
+        (
+            f"| Carbonyl $D(\\mathrm{{C{{=}}O}})$, amide planarity barrier & $[4+2]$ parity (`B6–B7`) | "
+            f"**[Conditional]({gl_rel})** on {oc_conj}: Jucys–Murphy $\\delta_8 = 2h_{{q_0}}, \\delta_7 = h_{{q_0}}$ gives $D(\\mathrm{{C{{=}}O}}) = {_fmt_fixed(oc_co, 2)}\\;\\mathrm{{kJ/mol}}$ (`>{_fmt_fixed(oc_cc2, 2)}` $\\mathrm{{C{{=}}C}}$), "
+            f"$n\\to\\pi^*$ `{_fmt_fixed(_m(oc_b6['n_to_pi_star_lambda_nm']), 1)} nm` (vs `290 nm`), amide barrier `{_fmt_fixed(oc_amide, 2)} kJ/mol` (vs `75–82`), "
+            f"Woodward–Hoffmann $[4+2]$ allowed (`{_fmt_fixed(oc_da, 1)} kJ/mol`) vs $[2+2]$ forbidden | "
+            f"`{_fmt_fixed(oc_co, 4)} kJ/mol` | `{_fmt_fixed(oc_co_exp, 4)} kJ/mol` | "
+            f"`{_fmt_fixed(oc_co_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(oc_co_rf)}` | "
+            f"`{_fmt_ppq(oc_co_rf)}` | `—` |"
+        ),
+    ])
 
     # ── Category 4: Beta-decay benchmarks & 1,010 transitions ─────────────────
     qbeta_base = _m(obs["q_beta_base_MeV"]["pred"])
@@ -4120,6 +4202,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{{-5}}${_src('pdg2024')} | $\\delta z_{{\\mathrm{{H}}}}/\\delta z_{{\\mathrm{{B}}}} = {_fmt_fixed(jw_slope, 4)}$ | "
             f"{_ref('conditional', 'conditional')} on [three-phase-balmer-cutoff](#conj:three-phase-balmer-cutoff) | {_ref('not compared', 'not-compared')} |"
         ),
+        (
+            f"| Organic $\\mathrm{{C\\text{{-}}C}}/\\mathrm{{C{{=}}C}}/\\mathrm{{C{{\\equiv}}C}}$ bond energies & homologous $\\mathrm{{CH_2}}$ increment ($\\mathrm{{kJ/mol}}$) | "
+            f"${_fmt_fixed(oc_cc1, 2)} / {_fmt_fixed(oc_cc2, 2)} / {_fmt_fixed(oc_cc3, 2)}$ ($\\mathrm{{CH_2}}: {_fmt_fixed(oc_ch2_step, 2)}$) | "
+            f"$377 / 728 / 965$ ($-20.6 \\pm 0.3$){_src('pauling1931')} | "
+            f"$+0.28\\% / -1.28\\% / +0.36\\%$ (${_fmt_fixed(oc_ase, 2)}$ benzene stabilization, ${_fmt_fixed(oc_co, 2)}$ $\\mathrm{{C{{=}}O}}$) | "
+            f"{_ref('conditional', 'conditional')} on [organic-gb-confinement-toolbox-hypothesis](#conj:organic-gb-confinement-toolbox-hypothesis) | {_agree(None, oc_ch2_pull)} |"
+        ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
         _bind_row("Deuteron binding, counit skein through $\\sigma^3$ (MeV)", b2_skein, b2_ame, 5,
@@ -4244,6 +4333,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "triton_halflife_hall_post_mec_rel_pct": _hv(_m(tr_hp["rel_err_pct"])),
         "water_lvap_clementi_raimondi_polar_kJmol": _hv(tr_lv_pred),
         "jwst_lrd_hecke_minus_rydberg_lever_arm": _hv(jw_lev),
+        "organic_cc_single_bde_kJmol": _hv(oc_cc1),
+        "organic_cc_double_bde_kJmol": _hv(oc_cc2),
+        "organic_cc_triple_bde_kJmol": _hv(oc_cc3),
+        "organic_ch2_increment_kJmol": _hv(oc_ch2_step),
+        "organic_benzene_ase_kJmol": _hv(oc_ase),
+        "organic_carbonyl_bde_kJmol": _hv(oc_co),
     })
 
     return rendered, dashboard, errors
