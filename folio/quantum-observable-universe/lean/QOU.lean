@@ -2366,6 +2366,7 @@ import QOU.StandardModel.ColourStrandCount
 import QOU.StandardModel.ColourTripletCommutant
 import QOU.StandardModel.ComplexSkewCayleyJarlskog
 import QOU.StandardModel.ComplexVolumeSignPlacement
+import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.ElectronTwoOneInvolution
