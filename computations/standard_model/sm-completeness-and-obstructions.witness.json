@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T23:03:26.116910+00:00",
-  "commitSha": "5c3eb549d7f82da481c423f650c33de09a10d482",
+  "computedAt": "2026-12-09T23:13:45.324989+00:00",
+  "commitSha": "af3113fbf90327212538ee739a9b0f1396d059ed",
   "assertions": [
     {
       "name": "even_exterior_k5_weyl_count_16",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 16,
   "computation": "sm-completeness-and-obstructions",
   "scriptFile": "sm_completeness_and_obstructions_probe.py",
-  "scriptHash": "be58a648f4b7",
-  "scriptCommitSha": "c506d7be5160a0035e2ff22c085880e989e3e079",
+  "scriptHash": "b5f22c052faf",
+  "scriptCommitSha": "2061aa95ac0de66466a8c358718295fb37864f4f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -454,7 +454,7 @@
         "multi_index": "K[3; A_3]",
         "class_name": "brunnianThreeBodyMilnorAndMiyazawaContact",
         "math_classification": "Arity-3 Mobius/Milnor mu_bar_123 K_4 cumulant & G-even 2pi projector",
-        "physics_classification": "q-tetrahedral star-mesh coupling (3-nucleon Borromean force & Miyazawa 2pi magnetic exchange)",
+        "physics_classification": "Quantum star-mesh coupling (3-nucleon Borromean force & Miyazawa 2pi magnetic exchange)",
         "lagrangian_form": "Irreducible 3-body Brunnian K_4 cumulant & 2-pion G-parity Miyazawa isovector MEC",
         "lean_theorem": "row32_brunnian_cumulant_and_miyazawa_isovector",
         "two_pion_G_parity": 1,
