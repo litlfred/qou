@@ -438,6 +438,10 @@ export default chapter({
         "droplet-isobaric-and-davies-nix-slope-laws-proof",
         "droplet-isobaric-and-davies-nix-slope",
         "droplet-isobaric-and-davies-nix-slope-comparison",
+        "unified-2548-nuclide-topological-atlas-weld",
+        "unified-2548-nuclide-topological-atlas-weld-proof",
+        "unified-2548-nuclide-topological-atlas-weld-conjecture",
+        "unified-2548-nuclide-topological-atlas-weld-comparison",
       ],
     }),
 
