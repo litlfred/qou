@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1899c99abff",
+          "ts": "0bc9e1680e61",
+          "lean": "20c334e5c45a",
+          "lean_statement": "27d0d1ee09d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot07-ws2-bridge-hecke",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:46:55.218Z",
+        "reviewed_sha": "7558df31cd8c98a95b1537e493e7e8907d9adacf",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:type-b-muon-equipartition-discharge (and prf:type-b-muon-equipartition-discharge) and the four conjuncts of QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package at Stage T2 over [CommRing R] (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat/LinearMap, 0 [Field], 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T05:46:55.218Z"
+}
