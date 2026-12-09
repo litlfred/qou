@@ -183,30 +183,14 @@ export default chapter({
       ],
     }),
 
-    // ── Localized knots (trimmed — hadrons/particles moved out) ────────
+    // ── Localized knots & Archimedean specialisations ─────────────────
     section({
-      title: "Localized Knots",
-      label: "sec:localized-knots",
+      title: "Localized knots and Archimedean specialisations",
+      label: "sec:archimedean-lifting-foundations",
+      renamedFrom: ["sec:localized-knots"],
       blocks: [
         "localized-knot-intro",
         "localized-knot",
-      ],
-    }),
-
-    // ── Archimedean specialisations ──────────────────────────────────
-    // Detangler P4 split (2026-05-23): 25-block sec:archimedean-lifting
-    // split 3-way into foundations + topological-mass-formula +
-    // topological-mass-variants.
-    // Reading-order drain L4 (2026-11-21): conj:quantum-dilogarithm and its
-    // proof moved to mass-endomorphism after prop:topological-mass-upper-bound;
-    // the two topological-mass sections, left holding only their (stale)
-    // intros, were removed and the outro now closes the foundations section.
-    // mass-identity-C, mass-identity-C-proof, mass-geometric-drag moved to
-    // mass-theory (2026-05-27).
-    section({
-      title: "Archimedean specialisations: foundations",
-      label: "sec:archimedean-lifting-foundations",
-      blocks: [
         "archimedean-lifting-intro",
         "jet-prolongation-C",
         "jet-prolongation-C-proof",
@@ -242,10 +226,8 @@ export default chapter({
       label: "sec:lifting-complements",
       blocks: [
         "prolongation-categorical",
-        "brane-tower-terminology",
         "arc-space-brane-tower",
         "reeb-primes-as-orbits",
-        "quantum-characteristic-classes-remark",
         "yekutieli-setting-explicit",
         "kummer-filtration-obstruction",
         "hkr-theorem",
