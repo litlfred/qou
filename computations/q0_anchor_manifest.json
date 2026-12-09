@@ -983,6 +983,7 @@
     "muon_pin_A_residual_surface_audit",
     "muon_pin_lepton_ladder_rederivation_probe",
     "muon_pin_migration_stage1_inventory",
+    "muon_type_b_discharge_verify",
     "n_sym_numerical_anchor",
     "nastokes_germ_gauge_covariance_probe",
     "nastokes_germ_root_vector_gauge_probe",
