@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T05:37:30.589275+00:00",
-  "commitSha": "7558df31cd8c98a95b1537e493e7e8907d9adacf",
+  "computedAt": "2026-12-09T13:22:24.743289+00:00",
+  "commitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "assertions": [
     {
       "name": "exact_rational_type_b_21_reflection_and_h3_borromean_factorization",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 6,
   "computation": "muon-type-b-discharge-verify",
   "scriptFile": "muon_type_b_discharge_verify.py",
-  "scriptHash": "e323f181eabb",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c7d119f1cfc7",
+  "scriptCommitSha": "e4c27f22c5fcd6984341efbc998448fc686472c6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
