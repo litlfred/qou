@@ -10,6 +10,4 @@ $$
 $$
 and in a star-ordered ring every $\overline{x}\,x$ is non-negative, so the sum is non-negative. It vanishes only if every term does: in a star-ordered ring a sum of terms $\overline{x}\,x$ is zero only when each one is, and without zero divisors $\overline{x}\,x = 0$ forces $x = 0$. So $\langle \phi, \phi \rangle_{\mathrm{PL}} = 0$ exactly when every entry of $\phi$ is zero. Over $\mathbb{C}$ this is the familiar $\sum_{k,i} |\phi_{ki}|^2$. Since this holds for every matrix, it holds in particular on the subspace of intertwiners.
 
-*Orthogonal families (part 2).* The hypothesis gives $T_{\lambda}^{\dagger} T_{\mu}$ outright: it is the identity of $V_j$ when $\lambda = \mu$ and zero otherwise. Taking the trace, $\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}}$ is $\mathrm{tr}(\mathrm{id}_{V_j}) = \dim V_j = 2j+1$ in the first case and $0$ in the second.
-
-In Lean, `pl_conj`, `pl_nonneg` with `pl_eq_zero_iff`, and `pl_gt` are these three steps for matrices $N \times m$ with $m$ of size $2j+1$, and `pawLei_pos_def` bundles them. $\square$
+*Orthogonal families (part 2).* The hypothesis gives $T_{\lambda}^{\dagger} T_{\mu}$ outright: it is the identity of $V_j$ when $\lambda = \mu$ and zero otherwise. Taking the trace, $\langle T_{\lambda}, T_{\mu} \rangle_{\mathrm{PL}}$ is $\mathrm{tr}(\mathrm{id}_{V_j}) = \dim V_j = 2j+1$ in the first case and $0$ in the second. $\square$

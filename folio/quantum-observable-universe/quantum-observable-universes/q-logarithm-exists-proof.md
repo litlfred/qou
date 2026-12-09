@@ -17,5 +17,3 @@ $$
 Hence $\ell \circ e = \ell \circ f = \mathrm{id}$, which is $\log_q(\exp_q(x)) = x$.
 
 **The first coefficients.** At order $2$ the condition reads $\ell_2 + e_2 = 0$, so $\ell_2 = -1/[2]_q$. At order $3$ the square $\ell(y)^2$ contributes $2\ell_2$ and the cube contributes $1$, so $\ell_3 + 2 e_2 \ell_2 + e_3 = 0$ and $\ell_3 = 2/[2]_q^2 - 1/([2]_q [3]_q)$. With $[2]_q = (q^2 + 1)/q$ and $[3]_q = (q^4 + q^2 + 1)/q^2$ this is the displayed cubic coefficient. At $q = 1$ it equals $\tfrac12 - \tfrac16 = \tfrac13$, the classical value; for generic $q$ it differs from the coefficient $1/[3]_q$ of the naive series $\sum (-1)^{n-1} y^n/[n]_q$.
-
-The Lean declaration `QLogarithm.exists_in_shuffle_hopf` proves only that the record `QLogarithm` is inhabited, by a degenerate witness; the inverse series constructed here is not formalised. The argument is complete; the statement stays a conjecture until it is formalised.

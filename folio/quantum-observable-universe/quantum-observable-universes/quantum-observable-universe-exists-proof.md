@@ -8,9 +8,7 @@ With $q$ as in the statement, take for $\mathbf{C}$ the category of finite free 
 - *Haar object.* Let $A = \mathrm{End}(U) \cong M_2(R)$, the $2 \times 2$ matrices on a second doublet $U$ placed at weights $\pm(1,1)$. It is free of rank $4$, hence rigid, and its Frobenius pairing is non-degenerate. The antipode is the adjugate involution $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \mapsto \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, which squares to the identity.
 - *Observability.* The reduced adjoint object sits in weights $\pm(2,2)$. A morphism from the unit picks out a vector of weight $(0,0)$, and there is none, so $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.
 
-The placement of $U$ on the null directions $\pm(1,1)$, where $B$ vanishes, is what lets the matrix algebra carry an involutive antipode compatible with the braiding, while the pairing $B\bigl((1,0),(2,2)\bigr) = 2$ keeps the adjoint object braiding non-trivially with $V$. This witness is checked in Lean with every step proved, and the four conditions it verifies are the ones the statement names; measurability is the subject of the first remark: if the adjoint object is realised as the adjoint bundle of a principal bundle, its Chern classes are those of the bundle, which vanish when $c_1 = c_2 = 0$ ([axiom 3](#lem:qou-exists-axiom-3)).
-
-In Lean, `QuantumObservableUniverse.exists_instance` takes exactly the hypotheses of the statement and obtains the model from this construction (`nonempty_qFaithfulQOU`).
+The placement of $U$ on the null directions $\pm(1,1)$, where $B$ vanishes, is what lets the matrix algebra carry an involutive antipode compatible with the braiding, while the pairing $B\bigl((1,0),(2,2)\bigr) = 2$ keeps the adjoint object braiding non-trivially with $V$. The four conditions this witness verifies are the ones the statement names; measurability is the subject of the first remark: if the adjoint object is realised as the adjoint bundle of a principal bundle, its Chern classes are those of the bundle, which vanish when $c_1 = c_2 = 0$ ([axiom 3](#lem:qou-exists-axiom-3)).
 
 ### The quantum-group triple of the second remark
 

@@ -8,6 +8,4 @@
 
 *Grouplike (item 2).* The coefficient of $x^a \otimes x^b$ in $\Delta_q(\exp_q)$ is $a_{a+b}\binom{a+b}{a}_q$, and in $\exp_q \otimes \exp_q$ it is $a_a\, a_b$. Multiply the claimed equality $a_{a+b}\binom{a+b}{a}_q = a_a a_b$ by $[a]_q!\,[b]_q!\,[a+b]_q!$: the left becomes $(a_{a+b}[a+b]_q!)\bigl(\binom{a+b}{a}_q [a]_q!\,[b]_q!\bigr) = [a+b]_q!$ by the factorial identity, and the right becomes $(a_a [a]_q!)(a_b[b]_q!)[a+b]_q! = [a+b]_q!$. Since $[a]_q!$, $[b]_q!$ and $[a+b]_q!$ are units, the two coefficients agree.
 
-*Uniqueness (item 3).* Let $f = \sum f_n x^n$ satisfy $D_q f = f$ and $f_0 = 1$. Comparing coefficients of $x^n$ in $D_q f = f$ gives $[n+1]_q f_{n+1} = f_n$, so $f_{n+1} = w_n f_n$ because $[n+1]_q$ is a unit. With $f_0 = 1 = a_0$ this is the recursion defining $a_n$, so $f_n = a_n$ for every $n$ and $f = \exp_q$.
-
-The Lean theorem `q_exponential_exists` proves the three items in this form, as four conjuncts (item 1 split into the flow equation and the counit), with `coef_mul_fac` for the relation $a_n[n]_q! = 1$ and `qbinom_mul_fac` with `qint_add` for the factorial identity; it takes $q$ and $q^{-1}$ as two elements of $R$ and never uses their product, so the argument holds for any pair. $\square$
+*Uniqueness (item 3).* Let $f = \sum f_n x^n$ satisfy $D_q f = f$ and $f_0 = 1$. Comparing coefficients of $x^n$ in $D_q f = f$ gives $[n+1]_q f_{n+1} = f_n$, so $f_{n+1} = w_n f_n$ because $[n+1]_q$ is a unit. With $f_0 = 1 = a_0$ this is the recursion defining $a_n$, so $f_n = a_n$ for every $n$ and $f = \exp_q$. $\square$

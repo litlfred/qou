@@ -8,5 +8,6 @@ export default remark({
   tags: ["partial-results", "conjecture-support"],
   authorNotes: [
     { kind: "status", date: "2026-12-08", body: "Was prf:q-dilogarithm-unique, the proof of the former prop:q-dilogarithm-unique. The block is now conj:q-dilogarithm-unique (bean qou-4vnx) because its Lean is vacuous, so this text is kept as a remark: the argument towards the conjecture, not a proof of it." },
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): The Lean theorem `eval_unique_of_pentagon_rigid` takes the zero-dimensional form as a hypothesis, which is why it is not a proof of the conjecture." },
   ],
 });

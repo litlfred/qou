@@ -10,6 +10,4 @@ $$
 $$
 the cross terms in $g_{00}g_{10}$ and $g_{01}g_{11}$ cancel in pairs, and what survives factors as the product of the two determinants.
 
-*Invariance.* For $g \in \mathrm{SL}_2(R)$ the factor $\det g$ is $1$, so $\epsilon(gv, gw) = \epsilon(v, w)$, that is $\epsilon \circ \Lambda^2(g) = \epsilon$.
-
-The three properties are `volumeForm_self`, `volumeForm_basis` and `volumeForm_mulVec` (the last closed by `ring` after expanding the matrix–vector products); `exists_axiom_4_volume` rewrites with the scaling identity and $\det g = 1$, and `exists_axiom_4_volume_statement` conjoins the three. $\square$
+*Invariance.* For $g \in \mathrm{SL}_2(R)$ the factor $\det g$ is $1$, so $\epsilon(gv, gw) = \epsilon(v, w)$, that is $\epsilon \circ \Lambda^2(g) = \epsilon$. $\square$
