@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/e4c27f22c5fcd6984341efbc998448fc686472c6}{\texttt{e4c27f22c}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/520360756dc6c9b403860e4e2106835bb31c97a8}{\texttt{520360756}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/e4c27f22c5fcd6984341efbc998448fc686472c6}{\texttt{e4c27f22c}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/520360756dc6c9b403860e4e2106835bb31c97a8}{\texttt{520360756}})}
 \end{center}
 
 \vspace{0.8em}
@@ -22375,7 +22375,72 @@ $c^{2N}$. The condition $c^{2N} q^2 = 1$ with $c > 0$ forces $c = q^{-1/N}$.
 $\square$
 \end{proposition}
 
-\phantomsection\label{rem:sl-n-color-frame-scope}\phantomsection\label{sec:knot-particle-force-dictionary}\phantomsection\label{rem:dictionary-flavor-layer}\phantomsection\label{rem:torus-knot-flavour-labels-prior-art}\phantomsection\label{sec:eightfold-open-problems}\phantomsection\label{rem:eightfold-open-problems} \clearpage
+\phantomsection\label{rem:sl-n-color-frame-scope}\section{The knot–particle–force dictionary}
+\label{sec:knot-particle-force-dictionary}
+\sectionannot{sec:knot-particle-force-dictionary}
+\phantomsection\label{rem:dictionary-flavor-layer}\phantomsection\label{rem:torus-knot-flavour-labels-prior-art}\begin{proposition}[{Natural-unit $(\hbar c)^3$ magnetic-polarizability Cottingham subtraction, spin-2 Compton cancellation, $\mathrm{SU}(6)$ Breit--Darwin hyperfine mass-recoil, and relativistic Foldy--Darwin finite-radius dilution}]
+  \label{prop:cottingham-inelastic-breit-darwin}
+  \blockannot[compiled]{prop:cottingham-inelastic-breit-darwin}{QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin.cottingham_inelastic_and_breit_darwin_package}{quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin.md}
+  \uses{def:constituent-magnetic-moment}
+Let $R$ be a strictly ordered commutative ring in a \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[def:quantum-observable-universe]{Quantum Observable Universe}), and let $\pi_{\mathrm{sym}}, \hbar c, \Lambda_{\mathrm{in}}, \Delta\beta_M, I_4, I_3, \Delta m_{\mathrm{pol}}^{(4)}, \Delta m_{\mathrm{pol}}^{(3)}, T_1^{(0)}, T_2^{(0)}, c_2, W_2, \mathcal{C}, m_u, \delta m, M_q, \Delta E_{\mathrm{HF}}, \Delta m_{\mathrm{HF}}, p_0^2, q, \Delta m_{\mathrm{static}} \in R$ satisfy $12 I_4 = \Lambda_{\mathrm{in}}^4$, $4 I_3 = \Lambda_{\mathrm{in}}^4$, $4\pi_{\mathrm{sym}}(\hbar c)^3\Delta m_{\mathrm{pol}}^{(4)} =\allowbreak{} -3 I_4 \Delta\beta_M$, $4\pi_{\mathrm{sym}}(\hbar c)^3\Delta m_{\mathrm{pol}}^{(3)} =\allowbreak{} -3 I_3 \Delta\beta_M$, $3\mathcal{C} =\allowbreak{} 2 M_q^2 \Delta E_{\mathrm{HF}}$, $4 M_q^4 \Delta m_{\mathrm{HF}} =\allowbreak{} -\mathcal{C}\,\delta m\,(2 M_q)$, $0 < \Delta m_{\mathrm{static}}$, and $1 \le q^2$:
+
+\begin{enumerate}
+  \item \emph{Natural-unit $(\hbar c)^3$ magnetic-polarizability Cottingham subtraction without electromagnetic double-counting.} Because the magnetic polarizability $\beta_M$ in Compton volume units already incorporates one factor of $\alpha_{\mathrm{EM}} = e^2/(4\pi)$ through $e^2 T_1^{\mathrm{inel}}(0, -Q^2) =\allowbreak{} 4\pi Q^2 \beta_M +\allowbreak{} O(Q^4)$, clearing the dipole-4 ($I_4$) and dipole-3 ($I_3$) Euclidean radial integrals \cite{cottingham1963,walker-loud-carlson-miller-2012} over $R$ yields
+\end{enumerate}
+
+\[
+16\pi_{\mathrm{sym}}(\hbar c)^3 \Delta m_{\mathrm{pol}}^{(4)} = -\Lambda_{\mathrm{in}}^4 \Delta\beta_M, \qquad 16\pi_{\mathrm{sym}}(\hbar c)^3 \Delta m_{\mathrm{pol}}^{(3)} = -3\Lambda_{\mathrm{in}}^4 \Delta\beta_M, \qquad 16\pi_{\mathrm{sym}}(\hbar c)^3\bigl(\Delta m_{\mathrm{pol}}^{(3)} - 3\Delta m_{\mathrm{pol}}^{(4)}\bigr) = 0.
+\]
+
+\begin{enumerate}
+  \item \emph{Spin-2 short-distance Compton cancellation.} For forward off-shell Compton amplitudes $T_1 = T_1^{(0)} + c_2 W_2$ and $T_2 = T_2^{(0)} - 2c_2 W_2$ whose leading spin-2 Wilson operator $W_2$ enters in the ratio $1 : (-2)$ \cite{gasser-leutwyler-rusetsky-2020-epjc,gasser-leutwyler-rusetsky2021-plb}, the subtracted combination $2\bar T := 2T_1 + T_2$ eliminates $W_2$ identically over $R$:
+\end{enumerate}
+
+\[
+2(T_1^{(0)} + c_2 W_2) + (T_2^{(0)} - 2c_2 W_2) = 2T_1^{(0)} + T_2^{(0)}.
+\]
+
+\begin{enumerate}
+  \item \emph{$\mathrm{SU}(6)$ Fermi--Breit hyperfine unlike-pair cancellation, one-photon electromagnetic Breit contrast, and constituent kinetic recoil.} For the cleared three-quark $J^P = \frac{1}{2}^+$ \hyperref[def:constituent-magnetic-moment]{constituent magnetic-moment} hyperfine functional $H_{\mathrm{cl}}(\mathcal{C}, m_{\mathrm{like}}, m_{\mathrm{unlike}}) :=\allowbreak{} \mathcal{C}(m_{\mathrm{unlike}}^2 -\allowbreak{} 4 m_{\mathrm{like}} m_{\mathrm{unlike}})$ and one-photon electromagnetic contact functional $B_{\mathrm{cl}}(u_{\mathrm{like}}, u_{\mathrm{unlike}}, m_{\mathrm{like}}, m_{\mathrm{unlike}}) :=\allowbreak{} u_{\mathrm{like}}^2 m_{\mathrm{unlike}}^2 -\allowbreak{} 4 u_{\mathrm{like}} u_{\mathrm{unlike}} m_{\mathrm{like}} m_{\mathrm{unlike}}$ \cite{de-rujula-georgi-glashow1975} with $m_d := m_u + \delta m$ and cleared quark charges $(u_u, u_d) = (2, -1) \in R^2$,
+\end{enumerate}
+
+\[
+H_{\mathrm{cl}}(\mathcal{C}, m_u + \delta m, m_u) - H_{\mathrm{cl}}(\mathcal{C}, m_u, m_u + \delta m) = -\mathcal{C}\,\delta m\,(2m_u + \delta m), \qquad 12 M_q^4 \Delta m_{\mathrm{HF}} = -4 M_q^3\,\delta m\,\Delta E_{\mathrm{HF}},
+\]
+
+\[
+B_{\mathrm{cl}}(-1, 2, 1, 1) - B_{\mathrm{cl}}(2, -1, 1, 1) = -3, \qquad p_0^2\bigl((2m_u + m_d) - (2m_d + m_u)\bigr) = -p_0^2\,\delta m.
+\]
+
+\begin{enumerate}
+  \item \emph{Relativistic Foldy--Darwin finite-radius recoil bounds.} Under $0 < \Delta m_{\mathrm{static}}$ and $1 \le q^2$, the cleared four-Compton ($8\cdot 4^2 = 128$) and Reeb-dipole ($8\cdot 12 q^2 = 96 q^2$) Foldy--Darwin dilutions satisfy
+\end{enumerate}
+
+\[
+0 < 127\,\Delta m_{\mathrm{static}} < 128\,\Delta m_{\mathrm{static}}, \qquad 0 < (96q^2 - 1)\,\Delta m_{\mathrm{static}} < 96q^2\,\Delta m_{\mathrm{static}}.
+\]
+\end{proposition}
+
+\begin{proof}[{Proof of the natural-unit $(\hbar c)^3$ magnetic-polarizability Cottingham subtraction, spin-2 Compton cancellation, $\mathrm{SU}(6)$ Breit--Darwin hyperfine mass-recoil, and relativistic Foldy--Darwin finite-radius dilution}]
+  \label{prf:cottingham-inelastic-breit-darwin}
+  \blockannot[compiled]{prf:cottingham-inelastic-breit-darwin}{QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin.cottingham_inelastic_and_breit_darwin_package}{quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin-proof.md}
+  \uses{prop:cottingham-inelastic-breit-darwin, def:constituent-magnetic-moment}
+\emph{Item 1.} Multiplying $4\pi_{\mathrm{sym}}(\hbar c)^3 \Delta m_{\mathrm{pol}}^{(4)} =\allowbreak{} -3 I_4 \Delta\beta_M$ by $4$ over $R$ gives $16\pi_{\mathrm{sym}}(\hbar c)^3 \Delta m_{\mathrm{pol}}^{(4)} =\allowbreak{} -(12 I_4)\Delta\beta_M =\allowbreak{} -\Lambda_{\mathrm{in}}^4 \Delta\beta_M$ by $12 I_4 = \Lambda_{\mathrm{in}}^4$. Multiplying $4\pi_{\mathrm{sym}}(\hbar c)^3 \Delta m_{\mathrm{pol}}^{(3)} =\allowbreak{} -3 I_3 \Delta\beta_M$ by $4$ likewise gives $16\pi_{\mathrm{sym}}(\hbar c)^3 \Delta m_{\mathrm{pol}}^{(3)} =\allowbreak{} -3(4 I_3)\Delta\beta_M =\allowbreak{} -3\Lambda_{\mathrm{in}}^4 \Delta\beta_M$ by $4 I_3 = \Lambda_{\mathrm{in}}^4$. Subtracting three times the first relation from the second yields $16\pi_{\mathrm{sym}}(\hbar c)^3(\Delta m_{\mathrm{pol}}^{(3)} -\allowbreak{} 3\Delta m_{\mathrm{pol}}^{(4)}) =\allowbreak{} (-3 +\allowbreak{} 3)\Lambda_{\mathrm{in}}^4 \Delta\beta_M =\allowbreak{} 0$.
+
+\emph{Item 2.} Expanding $2(T_1^{(0)} +\allowbreak{} c_2 W_2) +\allowbreak{} (T_2^{(0)} -\allowbreak{} 2c_2 W_2) =\allowbreak{} 2T_1^{(0)} +\allowbreak{} T_2^{(0)} +\allowbreak{} (2c_2 -\allowbreak{} 2c_2)W_2 =\allowbreak{} 2T_1^{(0)} +\allowbreak{} T_2^{(0)}$ cancels $W_2$ identically in $R$.
+
+\emph{Item 3.} In $H_{\mathrm{cl}}(\mathcal{C}, m_{\mathrm{like}}, m_{\mathrm{unlike}}) =\allowbreak{} \mathcal{C}(m_{\mathrm{unlike}}^2 -\allowbreak{} 4 m_{\mathrm{like}} m_{\mathrm{unlike}})$, the unlike-pair product $4(m_u +\allowbreak{} \delta m)m_u =\allowbreak{} 4 m_u(m_u +\allowbreak{} \delta m)$ is symmetric under exchanging $(m_u, m_u + \delta m)$, so subtracting proton from neutron leaves
+
+\[
+\mathcal{C}\bigl(m_u^2 - (m_u + \delta m)^2\bigr) = -\mathcal{C}\,\delta m\,(2m_u + \delta m).
+\]
+
+Multiplying $4 M_q^4 \Delta m_{\mathrm{HF}} =\allowbreak{} -2\mathcal{C}\,M_q\,\delta m$ by $3$ and substituting $3\mathcal{C} =\allowbreak{} 2 M_q^2 \Delta E_{\mathrm{HF}}$ gives $12 M_q^4 \Delta m_{\mathrm{HF}} =\allowbreak{} -2(3\mathcal{C})M_q\,\delta m =\allowbreak{} -4 M_q^3\,\delta m\,\Delta E_{\mathrm{HF}}$. For the one-photon electromagnetic contact functional at equal constituent mass $1$, $B_{\mathrm{cl}}(-1, 2, 1, 1) =\allowbreak{} (-1)^2 -\allowbreak{} 4(-1)(2) =\allowbreak{} 1 +\allowbreak{} 8 =\allowbreak{} 9$ and $B_{\mathrm{cl}}(2, -1, 1, 1) =\allowbreak{} 2^2 -\allowbreak{} 4(2)(-1) =\allowbreak{} 4 +\allowbreak{} 8 =\allowbreak{} 12$, giving $9 - 12 = -3$; similarly $(2m_u +\allowbreak{} m_u +\allowbreak{} \delta m) -\allowbreak{} (2(m_u +\allowbreak{} \delta m) +\allowbreak{} m_u) =\allowbreak{} -\delta m$, which multiplied by $p_0^2$ equals $-p_0^2\,\delta m$.
+
+\emph{Item 4.} Since $127 > 0$ and $\Delta m_{\mathrm{static}} > 0$, $0 < 127\,\Delta m_{\mathrm{static}}$, and $128\,\Delta m_{\mathrm{static}} -\allowbreak{} 127\,\Delta m_{\mathrm{static}} =\allowbreak{} \Delta m_{\mathrm{static}} >\allowbreak{} 0$. Likewise, $1 \le q^2$ implies $96q^2 - 1 \ge 95 > 0$, whence $0 <\allowbreak{} (96q^2 -\allowbreak{} 1)\Delta m_{\mathrm{static}}$ and $96q^2 \Delta m_{\mathrm{static}} -\allowbreak{} (96q^2 -\allowbreak{} 1)\Delta m_{\mathrm{static}} =\allowbreak{} \Delta m_{\mathrm{static}} >\allowbreak{} 0$.
+\end{proof}
+
+\phantomsection\label{rem:cottingham-inelastic-breit-darwin-comparison}\phantomsection\label{sec:eightfold-open-problems}\phantomsection\label{rem:eightfold-open-problems} \clearpage
 \chapter{The Mass Endomorphism}
 \label{chap:mass-endomorphism}
 
@@ -59190,7 +59255,79 @@ For Item 3, inducting on $n_r$ along row $r$ via $[n +\allowbreak{} 1]_q\,[n +\a
 For Item 4, direct coordinate expansion verifies $\partial_1(\partial_2 f) = 0$ on $\partial\Delta^3$. Solving the linear homogeneous equations $\partial_1(e_{01}) =\allowbreak{} (-e_{01}, e_{01}) =\allowbreak{} 0$ on $K_2$ gives $e_{01} = 0$; $\partial_1(c_{01}, c_{02}, c_{12}) =\allowbreak{} 0$ on $\partial\Delta^2$ expresses $c_{02} = -c_{01}$ and $c_{12} = c_{01}$; $\partial_1 c = 0$ on $K_4$ expresses $(c_0, c_1, c_2) =\allowbreak{} (c_3 +\allowbreak{} c_4, -c_3 +\allowbreak{} c_5, -c_4 -\allowbreak{} c_5)$ freely in terms of $(c_3, c_4, c_5) \in R^3$; and $\partial_2 f = 0$ on $\partial\Delta^3$ forces $(f_0, f_1, f_2, f_3) =\allowbreak{} (f_0, -f_0, f_0, -f_0)$. Evaluating $\binom{A}{2}$ and $\binom{A - 1}{2}$ at $A \in \{2, 3, 4\}$ gives $(1, 0, 0)$, $(3, 1, 0)$, and $(6, 3, 1)$, and substituting $(\varepsilon_{\mathrm{edge}}, \varepsilon_{\mathrm{loop}}, \varepsilon_{\mathrm{cav}}) =\allowbreak{} (B_2, B_3 -\allowbreak{} 3 B_2, B_4 -\allowbreak{} 3 B_3 +\allowbreak{} 3 B_2)$ recovers $(B_2, B_3, B_4)$ identically in $R$.
 \end{proof}
 
-\phantomsection\label{rem:jucys-murphy-four-row-wigner-cusp-benchmark}\begin{conjecture}[{Weinberg angle $\theta_W$ as Hecke-eigenvalue ratio on the EW Hoefsmit projectors}]
+\phantomsection\label{rem:jucys-murphy-four-row-wigner-cusp-benchmark}\begin{proposition}[{Pre-fibre Otsuka monopole tensor spin-saturation cancellation, $2 \times 2$ doublet matrix factorisation, and cleared Wigner $T = 0$ quasideuteron pair decomposition across $A = 17\dots 56$}]
+  \label{prop:otsuka-monopole-tensor-iron-peak}
+  \blockannot[compiled]{prop:otsuka-monopole-tensor-iron-peak}{QOU.Nuclear.OtsukaMonopoleTensor.otsuka_monopole_tensor_iron_peak_package}{quantum-observable-universe/nuclear-interactions/otsuka-monopole-tensor-iron-peak.md}
+  \uses{conj:wigner-su4-from-spin-isospin, prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb, prop:jucys-murphy-four-row-wigner-cusp}
+Let $R$ be a commutative ring. For an orbital angular momentum quantum number $l \in R$ and spin--orbit partner occupancies $(n_>, n_<) \in R^2$ on the aligned subshell $j_> = l + \tfrac{1}{2}$ (cleared degeneracy $\Omega_>(l) := 2l + 2$) and antialigned subshell $j_< = l - \tfrac{1}{2}$ (cleared degeneracy $\Omega_<(l) := 2l$), define the cleared Otsuka spin-unsaturated polarization functional [@otsuka2005]
+
+\[
+  \mathcal{P}_{\mathrm{Ots}}(l, n_>, n_<)
+  \;:=\;
+  (2l)\,n_> \;-\; (2l + 2)\,n_<,
+\]
+and for nucleon count $A \in R$ and cleared ground-state isospin excess $I_{\mathrm{abs}} = 2T \in R$ define the cleared Wigner isospin Casimir $\mathcal{C}_4(I_{\mathrm{abs}}) :=\allowbreak{} I_{\mathrm{abs}}^2 +\allowbreak{} 2 I_{\mathrm{abs}}$ together with the cleared isoscalar ($T = 0$ quasideuteron) and isovector ($T = 1$) pair counts $N_8^{(T=0)}(A, I_{\mathrm{abs}}) :=\allowbreak{} A(A +\allowbreak{} 2) -\allowbreak{} \mathcal{C}_4(I_{\mathrm{abs}})$ and $N_8^{(T=1)}(A, I_{\mathrm{abs}}) :=\allowbreak{} 3A(A -\allowbreak{} 2) +\allowbreak{} \mathcal{C}_4(I_{\mathrm{abs}})$ (\hyperref[conj:wigner-su4-from-spin-isospin]{Wigner supermultiplet symmetry}; \hyperref[prop:jucys-murphy-four-row-wigner-cusp]{four-row Jucys--Murphy Wigner cusp}):
+
+\begin{enumerate}
+  \item (Empty-shell, $s$-wave, and $LS$-spin-saturation vanishing versus $jj$-magic peaking.) \emph{For every $l, n_s, h_>, h_< \in R$,}
+\[
+  \mathcal{P}_{\mathrm{Ots}}(l, 0, 0) = 0, \qquad
+  \mathcal{P}_{\mathrm{Ots}}(0, n_s, 0) = 0, \qquad
+  \mathcal{P}_{\mathrm{Ots}}(l, 2l + 2, 2l) = 0, \qquad
+  \mathcal{P}_{\mathrm{Ots}}(l, 2l + 2, 0) = 2l(2l + 2),
+\]
+\emph{and particle--hole conjugation across the $(4l + 2)$-state $LS$ multiplet obeys $\mathcal{P}_{\mathrm{Ots}}(l, (2l +\allowbreak{} 2) -\allowbreak{} h_>\allowbreak{}, 2l -\allowbreak{} h_<\allowbreak{}) =\allowbreak{} -\mathcal{P}_{\mathrm{Ots}}(l, h_>\allowbreak{}, h_<\allowbreak{})$. In particular, $\mathcal{P}_{\mathrm{Ots}}$ vanishes identically on every spin-saturated $LS$-closed shell (${}^4\mathrm{He}$ at $l = 0$, ${}^{16}\mathrm{O}$ at $l = 1$, ${}^{40}\mathrm{Ca}$ at $l = 2$, and the full $pf$ closure at $N, Z = 40$), while peaking at $+8$ ($1p_{3/2}$), $+24$ ($1d_{5/2}$, ${}^{28}\mathrm{Si}$), $+36$ at $n_> = 6$ in $1f_{7/2}$ (${}^{56}\mathrm{Fe}$ protons), and $+48$ on $1f_{7/2}$ closure (${}^{48}\mathrm{Ca}$ and ${}^{56}\mathrm{Ni}$).}
+  \item (Degeneracy-weighted monopole sum rule, $2 \times 2$ doublet matrix factorisation, and $LS$-closed partner vanishing.) \emph{Setting $V_>(l, w) := -(2l)w$ and $V_<(l, w) := +(2l + 2)w$ for $w \in R$, the $(2j + 1)$-degeneracy-weighted sum vanishes identically, $\Omega_>\allowbreak{}(l)\,V_>\allowbreak{}(l, w) +\allowbreak{} \Omega_<\allowbreak{}(l)\,V_<\allowbreak{}(l, w) =\allowbreak{} 0$ [@otsuka2005], and for any pair $(V_>, V_<) \in R^2$ satisfying $(2l + 2)V_> + (2l)V_< = 0$ one has $(2l)(n_>\allowbreak{} V_>\allowbreak{} + n_<\allowbreak{} V_<\allowbreak{}) =\allowbreak{} V_>\allowbreak{}\,\mathcal{P}_{\mathrm{Ots}}(l, n_>\allowbreak{}, n_<\allowbreak{})$. Between a proton doublet $l_p$ and a neutron doublet $l_n$, summing the attractive antiparallel matrix elements $V_{>,<} = +(2l_p)(2l_n + 2)w$, $V_{<,>} = +(2l_p + 2)(2l_n)w$ and repulsive parallel matrix elements $V_{>,>} = -(2l_p)(2l_n)w$, $V_{<,<} = -(2l_p + 2)(2l_n + 2)w$ yields}
+\[
+  n_{>,p} n_{<,n} V_{>,<} + n_{<,p} n_{>,n} V_{<,>} + n_{>,p} n_{>,n} V_{>,>} + n_{<,p} n_{<,n} V_{<,<}
+  \;=\;
+  -\,w\,\mathcal{P}_{\mathrm{Ots}}(l_p, n_{>,p}, n_{<,p})\,\mathcal{P}_{\mathrm{Ots}}(l_n, n_{>,n}, n_{<,n}),
+\]
+\emph{which vanishes identically whenever either protons or neutrons form an $LS$-saturated core (${}^{16}\mathrm{O}$, ${}^{40}\mathrm{Ca}$, ${}^{48}\mathrm{Ca}$, ${}^{24}\mathrm{O}$). Moreover, over any strict ordered commutative ring $R$ and for all spin-unsaturated totals $U_p, U_n \in R$, combining second-order Pauli-unblocked spin-flip attraction $U_p^2 + U_n^2$ with first-order $j_>^p$--$j_>^n$ monopole repulsion $-2 U_p U_n$ gives $(U_p^2 +\allowbreak{} U_n^2) -\allowbreak{} 2 U_p U_n =\allowbreak{} (U_p -\allowbreak{} U_n)^2 =\allowbreak{} (U_n -\allowbreak{} U_p)^2 \ge\allowbreak{} 0$.}
+  \item (Cleared Wigner $T = 0$ versus $T = 1$ quasideuteron pair decomposition and strict $N = Z$ maximality.) \emph{For all $A, I_{\mathrm{abs}}, Z, N \in R$, one has $I_{\mathrm{abs}}(I_{\mathrm{abs}} +\allowbreak{} 2) =\allowbreak{} \mathcal{C}_4(I_{\mathrm{abs}})$, $(Z + N)^2 - (N - Z)^2 = 4 Z N$,}
+\[
+  N_8^{(T=0)}(A, I_{\mathrm{abs}}) + N_8^{(T=1)}(A, I_{\mathrm{abs}}) = 4A(A - 1), \qquad
+  N_8^{(T=1)}(A, I_{\mathrm{abs}}) - 3 N_8^{(T=0)}(A, I_{\mathrm{abs}}) = 4\bigl(\mathcal{C}_4(I_{\mathrm{abs}}) - 3A\bigr),
+\]
+\emph{and $N_8^{(T=0)}(Z +\allowbreak{} N, N -\allowbreak{} Z) =\allowbreak{} 4 Z(N +\allowbreak{} 1)$ (giving $n_{T=0} = 1, n_{T=1} = 0$ on the ${}^2\mathrm{H}$ deuteron, $n_{T=0} = n_{T=1} = 3$ on the ${}^4\mathrm{He}$ $\alpha$-quartet [@teichmann-wigner1952], and $n_{T=0} = 0$ on pure-neutron $Z = 0$ shells). Over any strict ordered commutative ring $R$, $I_{\mathrm{abs}} > 0$ implies $N_8^{(T=0)}(A, I_{\mathrm{abs}}) <\allowbreak{} N_8^{(T=0)}(A, 0)$, so $N = Z$ strictly maximises $T = 0$ quasideuteron pair overlap at fixed mass number $A$.}
+  \item (Decidable subshell-catalogue audit up to $N, Z = 40$.) \emph{Along the energy-ordered spin--orbit subshell sequence $1s_{1/2}, 1p_{3/2}, 1p_{1/2}, 1d_{5/2}, 2s_{1/2}, 1d_{3/2}, 1f_{7/2}, 2p_{3/2}, 1f_{5/2}, 2p_{1/2}$ (\hyperref[prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb]{Kashiwara crystal and Watson FCC Coulomb}), the cumulative cleared Otsuka polarization $\Sigma_{\mathrm{Ots}}(M)$ satisfies $\Sigma_{\mathrm{Ots}}(0) =\allowbreak{} \Sigma_{\mathrm{Ots}}(2) =\allowbreak{} \Sigma_{\mathrm{Ots}}(8) =\allowbreak{} \Sigma_{\mathrm{Ots}}(20) =\allowbreak{} \Sigma_{\mathrm{Ots}}(40) =\allowbreak{} 0$, $\Sigma_{\mathrm{Ots}}(14) =\allowbreak{} \Sigma_{\mathrm{Ots}}(16) =\allowbreak{} 24$, $\Sigma_{\mathrm{Ots}}(26) = 36$, $\Sigma_{\mathrm{Ots}}(28) = 48$, and $\Sigma_{\mathrm{Ots}}(30) = 52$.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Polynomial ring identities for Otsuka spin-saturation cancellation, $2 \times 2$ monopole factorisation, Wigner $T = 0 / T = 1$ pair decomposition, and decidable subshell-catalogue inspection}]
+  \label{prf:otsuka-monopole-tensor-iron-peak}
+  \blockannot[compiled]{prf:otsuka-monopole-tensor-iron-peak}{QOU.Nuclear.OtsukaMonopoleTensor.otsuka_monopole_tensor_iron_peak_package}{quantum-observable-universe/nuclear-interactions/otsuka-monopole-tensor-iron-peak-proof.md}
+  \uses{prop:otsuka-monopole-tensor-iron-peak, prop:jucys-murphy-four-row-wigner-cusp}
+For Item 1, direct polynomial expansion in $R$ gives $\mathcal{P}_{\mathrm{Ots}}(l, 0, 0) =\allowbreak{} (2l)\cdot 0 -\allowbreak{} (2l +\allowbreak{} 2)\cdot 0 =\allowbreak{} 0$, $\mathcal{P}_{\mathrm{Ots}}(0, n_s, 0) =\allowbreak{} 0\cdot n_s -\allowbreak{} 2\cdot 0 =\allowbreak{} 0$, $\mathcal{P}_{\mathrm{Ots}}(l, 2l +\allowbreak{} 2, 2l) =\allowbreak{} (2l)(2l +\allowbreak{} 2) -\allowbreak{} (2l +\allowbreak{} 2)(2l) =\allowbreak{} 0$, and $\mathcal{P}_{\mathrm{Ots}}(l, 2l +\allowbreak{} 2, 0) =\allowbreak{} 2l(2l +\allowbreak{} 2)$. Substituting $n_> = (2l + 2) - h_>$ and $n_< = 2l - h_<$ yields $(2l)(2l +\allowbreak{} 2) -\allowbreak{} (2l)h_>\allowbreak{} - (2l +\allowbreak{} 2)(2l) +\allowbreak{} (2l +\allowbreak{} 2)h_<\allowbreak{} = -\bigl((2l)h_>\allowbreak{} - (2l +\allowbreak{} 2)h_<\allowbreak{}\bigr) =\allowbreak{} -\mathcal{P}_{\mathrm{Ots}}(l, h_>\allowbreak{}, h_<\allowbreak{})$, and evaluating at $l = 1, 2, 3$ gives $+8, +24, +36, +48$ on $(4,0)$, $(6,0)$, $(6,0)$, $(8,0)$ and $0$ on $(4,2)$, $(6,4)$, $(8,6)$.
+
+For Item 2, $\Omega_>\allowbreak{}(l)\,V_>\allowbreak{}(l, w) +\allowbreak{} \Omega_<\allowbreak{}(l)\,V_<\allowbreak{}(l, w) =\allowbreak{} (2l +\allowbreak{} 2)\bigl(-(2l)w\bigr) +\allowbreak{} (2l)\bigl((2l +\allowbreak{} 2)w\bigr) =\allowbreak{} 0$. Given any $(V_>, V_<) \in R^2$ with $(2l + 2)V_> + (2l)V_< = 0$, multiplying by $n_<$ gives $(2l)n_< V_< = -(2l + 2)n_< V_>$, so
+
+\[
+  (2l)(n_> V_> + n_< V_<)
+  \;=\;
+  (2l)n_> V_> - (2l + 2)n_< V_>
+  \;=\;
+  V_>\,\mathcal{P}_{\mathrm{Ots}}(l, n_>, n_<).
+\]
+
+Expanding the four-channel $2 \times 2$ proton--neutron bilinear form gives
+
+\[
+\begin{aligned}
+  n_{>,p} n_{<,n} (2l_p)(2l_n + 2)w &+ n_{<,p} n_{>,n} (2l_p + 2)(2l_n)w
+  - n_{>,p} n_{>,n} (2l_p)(2l_n)w - n_{<,p} n_{<,n} (2l_p + 2)(2l_n + 2)w \\
+  &= -w\bigl((2l_p)n_{>,p} - (2l_p + 2)n_{<,p}\bigr)\bigl((2l_n)n_{>,n} - (2l_n + 2)n_{<,n}\bigr) \\
+  &= -w\,\mathcal{P}_{\mathrm{Ots}}(l_p, n_{>,p}, n_{<,p})\,\mathcal{P}_{\mathrm{Ots}}(l_n, n_{>,n}, n_{<,n}),
+\end{aligned}
+\]
+which vanishes whenever $(n_{>,p}, n_{<,p}) =\allowbreak{} (2l_p +\allowbreak{} 2, 2l_p)$ or $(n_{>,n}, n_{<,n}) =\allowbreak{} (2l_n +\allowbreak{} 2, 2l_n)$ by Item 1. In any strict ordered commutative ring $R$, $(U_p^2 +\allowbreak{} U_n^2) -\allowbreak{} 2 U_p U_n =\allowbreak{} (U_p -\allowbreak{} U_n)^2 =\allowbreak{} (U_n -\allowbreak{} U_p)^2 \ge\allowbreak{} 0$ because every square in a strict ordered ring is non-negative.
+
+For Item 3, $I_{\mathrm{abs}}(I_{\mathrm{abs}} +\allowbreak{} 2) =\allowbreak{} I_{\mathrm{abs}}^2 +\allowbreak{} 2 I_{\mathrm{abs}} =\allowbreak{} \mathcal{C}_4(I_{\mathrm{abs}})$ and $(Z + N)^2 - (N - Z)^2 = 4 Z N$ hold identically in $R$. Adding and subtracting $N_8^{(T=0)}(A, I_{\mathrm{abs}}) =\allowbreak{} A^2 +\allowbreak{} 2A -\allowbreak{} \mathcal{C}_4$ and $N_8^{(T=1)}(A, I_{\mathrm{abs}}) =\allowbreak{} 3A^2 -\allowbreak{} 6A +\allowbreak{} \mathcal{C}_4$ gives $N_8^{(T=0)} +\allowbreak{} N_8^{(T=1)} =\allowbreak{} 4A^2 -\allowbreak{} 4A =\allowbreak{} 4A(A -\allowbreak{} 1)$ and $N_8^{(T=1)} -\allowbreak{} 3 N_8^{(T=0)} =\allowbreak{} (3A^2 -\allowbreak{} 6A +\allowbreak{} \mathcal{C}_4) -\allowbreak{} (3A^2 +\allowbreak{} 6A -\allowbreak{} 3\mathcal{C}_4) =\allowbreak{} 4(\mathcal{C}_4 -\allowbreak{} 3A)$. Setting $A = Z + N$ and $I_{\mathrm{abs}} = N - Z$ gives $(Z +\allowbreak{} N)(Z +\allowbreak{} N +\allowbreak{} 2) -\allowbreak{} \bigl((N -\allowbreak{} Z)^2 +\allowbreak{} 2(N -\allowbreak{} Z)\bigr) =\allowbreak{} 4Z(N +\allowbreak{} 1)$. If $R$ is a strict ordered commutative ring and $I_{\mathrm{abs}} > 0$, then $I_{\mathrm{abs}}^2 > 0$ and $2 I_{\mathrm{abs}} > 0$, so $\mathcal{C}_4(I_{\mathrm{abs}}) > 0$ and therefore $N_8^{(T=0)}(A, I_{\mathrm{abs}}) =\allowbreak{} A(A +\allowbreak{} 2) -\allowbreak{} \mathcal{C}_4(I_{\mathrm{abs}}) <\allowbreak{} A(A +\allowbreak{} 2) =\allowbreak{} N_8^{(T=0)}(A, 0)$.
+
+For Item 4, finite integer accumulation along the ten subshells of capacities $(2, 4, 2, 6, 2, 4, 8, 4, 6, 2)$ yields $\Sigma_{\mathrm{Ots}}(M) = 0$ at $M \in \{0, 2, 8, 20, 40\}$, $+24$ at $M \in \{14, 16\}$, $+36$ at $M = 26$, $+48$ at $M = 28$, and $48 + 4 = 52$ at $M = 30$.
+\end{proof}
+
+\phantomsection\label{rem:otsuka-monopole-tensor-iron-peak-comparison}\begin{conjecture}[{Weinberg angle $\theta_W$ as Hecke-eigenvalue ratio on the EW Hoefsmit projectors}]
   \label{conj:weinberg-angle-categorical}
   \blockannot[spec]{conj:weinberg-angle-categorical}{QOU.BraidsAndKnots.WeinbergAngleCategorical}{quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.md}
   \uses{def:coulomb-charge, rem:flavor-charge-assignments}
@@ -62162,7 +62299,105 @@ For Item 3, $w_{\mathrm{Wild}} = 2(4) + 3 = 11$, so $11(2\mu r_{\mathrm{ch}}^2 \
 For Item 4, $(3 +\allowbreak{} d_{\mathrm{hinge}})(3b) -\allowbreak{} 3(3b) =\allowbreak{} 3 d_{\mathrm{hinge}} b$ in $R$, which is strictly positive whenever $d_{\mathrm{hinge}} \ge 1$ and $b > 0$. Expanding $(B_3 -\allowbreak{} B_2) -\allowbreak{} (B_6 -\allowbreak{} B_4 -\allowbreak{} B_2) =\allowbreak{} B_3 +\allowbreak{} B_4 -\allowbreak{} B_6$ proves $Q_{p+{}^6\mathrm{Li}}(B_3, B_4, B_6) =\allowbreak{} (B_3 -\allowbreak{} B_2) -\allowbreak{} S_d(B_2, B_4, B_6)$, from which $0 <\allowbreak{} Q_{p+{}^6\mathrm{Li}} \iff S_d <\allowbreak{} B_3 -\allowbreak{} B_2$ and $S_d >\allowbreak{} B_3 -\allowbreak{} B_2 \implies Q_{p+{}^6\mathrm{Li}} <\allowbreak{} 0$ follow immediately by linear order arithmetic. Finally, evaluating $h(2) = 0$, $h(3) = 3$, $h(4) = 6$ and $\binom{2}{2} = 1$, $\binom{3}{2} = 3$, $\binom{4}{2} = 6$ in $B_{\mathrm{cl}}(N_\alpha)$ gives $B_{\mathrm{cl}}(2) -\allowbreak{} 2 B_\alpha =\allowbreak{} -V_{\mathrm{coul}}$, $B_{\mathrm{cl}}(3) -\allowbreak{} 3 B_\alpha =\allowbreak{} 3(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}})$, $B_{\mathrm{cl}}(4) -\allowbreak{} 4 B_\alpha =\allowbreak{} 6(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}}) =\allowbreak{} 2(B_{\mathrm{cl}}(3) -\allowbreak{} 3 B_\alpha)$, and $B_{\mathrm{cl}}(4) -\allowbreak{} B_{\mathrm{cl}}(3) -\allowbreak{} B_\alpha =\allowbreak{} \bigl(4 B_\alpha +\allowbreak{} 6(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}})\bigr) -\allowbreak{} \bigl(3 B_\alpha +\allowbreak{} 3(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}})\bigr) -\allowbreak{} B_\alpha =\allowbreak{} 3(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}}) =\allowbreak{} B_{\mathrm{cl}}(3) -\allowbreak{} 3 B_\alpha$.
 \end{proof}
 
-\phantomsection\label{rem:alpha-cluster-dumbbell-and-halo-geometry-comparison}\section{Pair Production and Anyon Collapse}
+\phantomsection\label{rem:alpha-cluster-dumbbell-and-halo-geometry-comparison}\begin{proposition}[{Simplicial $K_4$ cavity threshold, four-row Jucys--Murphy $[k^4]$ $2k(k-4)$ zero-crossing at $A = 16$, and cutoff-free three-regime topological classification}]
+  \label{prop:simplicial-jm4-topological-regime-boundary}
+  \blockannot[compiled]{prop:simplicial-jm4-topological-regime-boundary}{QOU.Nuclear.SimplicialRegimeBoundary.simplicial_jm4_regime_boundary_package}{quantum-observable-universe/nuclear-interactions/simplicial-jm4-topological-regime-boundary.md}
+  \uses{prop:alpha-cluster-dumbbell-and-halo-geometry, prop:jucys-murphy-four-row-wigner-cusp, prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb}
+Let $R$ be a commutative ring. For a multi-nucleon system of proton count $Z \in \mathbb{N}$, neutron count $N \in \mathbb{N}$, and mass number $A := Z + N$, let $2 E(K_A) := A(A - 1)$ and $24 T(K_A) := A(A - 1)(A - 2)(A - 3)$ denote twice the pair-bond count and twenty-four times the $3$-simplex ($K_4$ tetrahedron) count of the complete $A$-vertex simplicial skeleton $K_A$:
+
+\begin{enumerate}
+  \item (Simplicial $K_4$ tetrahedral cavity threshold on $K_A$.) \emph{For every integer $A \ge 2$,}
+\[
+  2 E(K_A) < 2 E(K_4) = 12 \iff A \in \{2, 3\}
+  \qquad\text{and}\qquad
+  24 T(K_A) = 0 \iff A \in \{2, 3\},
+\]
+\emph{so $K_2$ and $K_3 = \partial\Delta^2$ are the unique multi-nucleon complexes lacking a closed $K_4$ $\alpha$-tetrahedral cavity [@ikeda-takigawa-horiuchi1968].}
+  \item (Four-row $[k, k, k, k]$ Jucys--Murphy $2k(k - 4)$ factorization and unique $k = 4$ zero-crossing.) \emph{For any $k \in R$, the four-row rectangular Jucys--Murphy symmetric-core quadratic [@wigner1937; @murphy1992; @cherednik1992]}
+\[
+  \mathcal{C}_{[k^4]}(k) := 2k(k - 1) - k(0 + 1 + 2 + 3)
+\]
+\emph{factors identically in $R$ as $\mathcal{C}_{[k^4]}(k) = 2k(k - 4)$. Over $\mathbb{Z}$, for every $k \in \mathbb{N}$ this polynomial equals the classical four-row Young-diagram cell-content sum [@gelfand-tsetlin1950; @okounkov-vershik1996]}
+\[
+  \sum_{r=0}^{3} \sum_{c=0}^{k-1} (c - r) = \mathcal{C}_{[k^4]}(k) = 2k(k - 4),
+\]
+\emph{and for every positive $\alpha$-multiplicity $k \in \mathbb{Z}_{> 0}$ ($A = 4k$) one has}
+\[
+  \mathcal{C}_{[k^4]}(k) < 0 \iff k < 4, \qquad
+  \mathcal{C}_{[k^4]}(k) = 0 \iff k = 4, \qquad
+  0 < \mathcal{C}_{[k^4]}(k) \iff 4 < k,
+\]
+\emph{with unique positive root $k = 4$ ($A = 16$, four $\alpha$-tetrahedra linked across $\binom{4}{2} = 6 = E(K_4)$ inter-cluster hinges [@ikeda-takigawa-horiuchi1968; @saito1969]).}
+  \item (Balanced four-row $\mathrm{SU}(4)$ supermultiplet content sign reversal at $A = 16 / 17$.) \emph{For every $A \in \mathbb{N}$, the canonical balanced four-row spin--isospin partition [@wigner1937]}
+\[
+  (n_0, n_1, n_2, n_3) := \Bigl(\bigl\lfloor\tfrac{A + 3}{4}\bigr\rfloor,\, \bigl\lfloor\tfrac{A + 2}{4}\bigr\rfloor,\, \bigl\lfloor\tfrac{A + 1}{4}\bigr\rfloor,\, \bigl\lfloor\tfrac{A}{4}\bigr\rfloor\Bigr)
+\]
+\emph{satisfies $n_0 + n_1 + n_2 + n_3 = A$, and twice its total Jucys--Murphy cell-content sum}
+\[
+  C_4^{(2)}(A) := n_0(n_0 - 1) + n_1(n_1 - 3) + n_2(n_2 - 5) + n_3(n_3 - 7) = 2 \sum_{r=0}^{3} \sum_{c=0}^{n_r - 1} (c - r)
+\]
+\emph{satisfies $C_4^{(2)}(4k) =\allowbreak{} 2\,\mathcal{C}_{[k^4]}(k) =\allowbreak{} 4k(k -\allowbreak{} 4)$ for all $k \in \mathbb{N}$, together with the global sign dichotomy}
+\[
+  C_4^{(2)}(A) \le 0 \iff A \le 16
+  \qquad\text{and}\qquad
+  0 < C_4^{(2)}(A) \iff 17 \le A,
+\]
+\emph{attaining $C_4^{(2)}(16) = 0$ on the closed $[4, 4, 4, 4]$ quartet diagram and $C_4^{(2)}(17) = 8 > 0$ at the first fifth-column valence entry $[5, 4, 4, 4]$.}
+  \item (Cutoff-free three-regime topological classification.) \emph{Define the topological phase classifier $\Phi : \mathbb{N} \times \mathbb{N} \to\allowbreak{} \{\mathsf{OpenFewBody},\, \mathsf{IkedaPolyhedra},\, \mathsf{BulkHoneycomb}\}$ solely through the two algebraic invariants $2 E(K_A)$ and $C_4^{(2)}(A)$ ($A := Z + N$) by assigning $\mathsf{OpenFewBody}$ when $2 E(K_A) < 2 E(K_4)$, $\mathsf{IkedaPolyhedra}$ when $2 E(K_4) \le 2 E(K_A)$ and $C_4^{(2)}(A) \le 0$, and $\mathsf{BulkHoneycomb}$ when $0 < C_4^{(2)}(A)$. Then $\Phi(Z, N) = \Phi(N, Z)$ and $\Phi(Z + 1, N) = \Phi(Z, N + 1)$ for all $Z, N \in \mathbb{N}$, and for every multi-nucleon pair with $Z + N \ge 2$:}
+\[
+\begin{aligned}
+  \Phi(Z, N) = \mathsf{OpenFewBody} &\iff Z + N \in \{2, 3\}, \\
+  \Phi(Z, N) = \mathsf{IkedaPolyhedra} &\iff 4 \le Z + N \le 16, \\
+  \Phi(Z, N) = \mathsf{BulkHoneycomb} &\iff 17 \le Z + N.
+\end{aligned}
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Monotonicity of $A(A-1)$ and $A(A-1)(A-2)(A-3)$, four-row content double-sum induction, balanced floor-partition quadratic bounds for $A ge 17$, and exhaustive three-branch trichotomy}]
+  \label{prf:simplicial-jm4-topological-regime-boundary}
+  \blockannot[compiled]{prf:simplicial-jm4-topological-regime-boundary}{QOU.Nuclear.SimplicialRegimeBoundary.simplicial_jm4_regime_boundary_package}{quantum-observable-universe/nuclear-interactions/simplicial-jm4-topological-regime-boundary-proof.md}
+  \uses{prop:simplicial-jm4-topological-regime-boundary, prop:alpha-cluster-dumbbell-and-halo-geometry, prop:jucys-murphy-four-row-wigner-cusp}
+For Item 1, direct evaluation at $A = 4$ gives $2 E(K_4) = 4 \cdot 3 = 12$. Over $\mathbb{N}$, if $A \ge 4$ then $A - 1 \ge 3$, so multiplication monotonicity yields $2 E(K_A) =\allowbreak{} A(A -\allowbreak{} 1) \ge\allowbreak{} 4 \cdot 3 =\allowbreak{} 12$ and $24 T(K_A) =\allowbreak{} A(A -\allowbreak{} 1)(A -\allowbreak{} 2)(A -\allowbreak{} 3) \ge\allowbreak{} 4 \cdot 3 \cdot 2 \cdot 1 =\allowbreak{} 24 >\allowbreak{} 0$. Conversely, for $2 \le A < 4$ the only integers are $A = 2$ and $A = 3$, where $2 E(K_2) = 2 < 12$, $2 E(K_3) = 6 < 12$, and $24 T(K_2) = 24 T(K_3) = 0$.
+
+For Item 2, expanding $\mathcal{C}_{[k^4]}(k) =\allowbreak{} 2k(k -\allowbreak{} 1) -\allowbreak{} 6k =\allowbreak{} 2k^2 -\allowbreak{} 8k =\allowbreak{} 2k(k -\allowbreak{} 4)$ holds identically in every commutative ring $R$. Over $\mathbb{Z}$, induction on $k \in \mathbb{N}$ establishes $2 \sum_{c=0}^{k-1} c = k(k - 1)$: the base case $k = 0$ is $0 = 0$, and for $k = m + 1$ one has $2\sum_{c=0}^{m} c =\allowbreak{} m(m -\allowbreak{} 1) +\allowbreak{} 2m =\allowbreak{} (m +\allowbreak{} 1)m$. For each row index $r \in \{0, 1, 2, 3\}$, multiplying $\sum_{c=0}^{k-1}(c - r)$ by $2$ gives $k(k - 1) - 2kr$; summing over $r = 0, 1, 2, 3$ yields
+
+\[
+  2 \sum_{r=0}^{3} \sum_{c=0}^{k-1} (c - r)
+  = 4k(k - 1) - 2k(0 + 1 + 2 + 3)
+  = 2\bigl(2k(k - 1) - 6k\bigr)
+  = 2\,\mathcal{C}_{[k^4]}(k),
+\]
+and cancelling the non-zero integer factor $2$ gives $\sum_{r=0}^{3}\sum_{c=0}^{k-1}(c -\allowbreak{} r) =\allowbreak{} \mathcal{C}_{[k^4]}(k) =\allowbreak{} 2k(k -\allowbreak{} 4)$. When $k \in \mathbb{Z}_{> 0}$, the prefactor $2k$ is strictly positive, so the sign of $2k(k - 4)$ coincides with the sign of $k - 4$: strictly negative for $k \in \{1, 2, 3\}$ ($-6, -8, -6$), zero iff $k = 4$, and strictly positive iff $k > 4$.
+
+For Item 3, writing any $A \in \mathbb{N}$ as $A = 4q + s$ with $s \in \{0, 1, 2, 3\}$ by Euclidean division gives $(n_0, n_1, n_2, n_3) = (q, q, q, q)$ for $s = 0$, $(q + 1, q, q, q)$ for $s = 1$, $(q + 1, q + 1, q, q)$ for $s = 2$, and $(q + 1, q + 1, q + 1, q)$ for $s = 3$; in all four residue classes $n_0 + n_1 + n_2 + n_3 = 4q + s = A$. At $A = 4k$ ($s = 0$), all four rows equal $k$, so
+
+\[
+  C_4^{(2)}(4k) = k(k - 1) + k(k - 3) + k(k - 5) + k(k - 7) = 4k^2 - 16k = 2\,\mathcal{C}_{[k^4]}(k).
+\]
+
+For $0 \le A \le 16$, finite evaluation on the seventeen values $A = 0, 1, \dots, 16$ gives $C_4^{(2)}(A) \in \{0, 0, -2, -6, -12, -10, -10, -12, -16, -12, -10, -10, -12, -6, -2, 0, 0\}$, every entry of which satisfies $C_4^{(2)}(A) \le 0$ with $C_4^{(2)}(16) = 0$. For $A \ge 17$, monotone integer division gives $n_0 =\allowbreak{} \lfloor(A +\allowbreak{} 3)/4\rfloor \ge\allowbreak{} \lfloor 20/4\rfloor =\allowbreak{} 5$ and $n_1, n_2, n_3 \ge\allowbreak{} \lfloor 17/4\rfloor =\allowbreak{} 4$. Applying the four polynomial factorizations in $\mathbb{Z}$,
+
+\[
+\begin{aligned}
+  n_0(n_0 - 1) - 20 &= (n_0 - 5)(n_0 + 4) \ge 0, &
+  n_1(n_1 - 3) - 4 &= (n_1 - 4)(n_1 + 1) \ge 0, \\
+  n_2(n_2 - 5) + 4 &= (n_2 - 4)(n_2 - 1) \ge 0, &
+  n_3(n_3 - 7) + 12 &= (n_3 - 4)(n_3 - 3) \ge 0,
+\end{aligned}
+\]
+and summing the four lower bounds yields $C_4^{(2)}(A) \ge\allowbreak{} 20 +\allowbreak{} 4 -\allowbreak{} 4 -\allowbreak{} 12 =\allowbreak{} 8 >\allowbreak{} 0$ for every $A \ge 17$ (with equality $C_4^{(2)}(17) = 8$ at $(n_0, n_1, n_2, n_3) = (5, 4, 4, 4)$). Consequently $0 < C_4^{(2)}(A) \iff 17 \le A$ and $C_4^{(2)}(A) \le 0 \iff A \le 16$.
+
+For Item 4, $\Phi(Z, N)$ depends on $(Z, N)$ exclusively through $A = Z + N$; because $N + Z = Z + N$ and $(Z + 1) + N = Z + (N + 1)$ in $\mathbb{N}$, mirror and isobaric invariance hold identically. For any $(Z, N)$ with $A = Z + N \ge 2$, the three branches of $\Phi(Z, N)$ partition $\mathbb{N}_{\ge 2}$:
+
+\begin{itemize}
+  \item the first guard $2 E(K_A) < 2 E(K_4)$ holds iff $A \in \{2, 3\}$ by Item 1;
+  \item its negation $2 E(K_4) \le 2 E(K_A)$ holds iff $A \ge 4$, and under $A \ge 4$ the second guard $C_4^{(2)}(A) \le 0$ holds iff $4 \le A \le 16$ by Item 3;
+  \item the complementary branch $2 E(K_4) \le 2 E(K_A)$ and $0 < C_4^{(2)}(A)$ holds iff $17 \le A$ by Item 3.
+\end{itemize}
+\end{proof}
+
+\phantomsection\label{rem:simplicial-jm4-topological-regime-splice-comparison}\section{Pair Production and Anyon Collapse}
 \label{sec:pair-production-anyon}
 \sectionannot{sec:pair-production-anyon}
 \phantomsection\label{prose:intro-pair-production-anyon}
@@ -85204,7 +85439,174 @@ All four CKM parameters are open. This paper records the experimental evidence f
 
 The structural prerequisite is visible from the flavour discussion in \hyperref[prose:sm-params-quark-masses]{the quark-mass section}: a mixing matrix presupposes a flavour basis, and the framework has not yet fixed what its flavour degrees of freedom \emph{are} beyond the isospin doublet. Until the flavour sector is defined categorically, the CKM parameters are not merely uncomputed — they are unposed.
 
-\phantomsection\label{prose:sm-params-gauge-couplings}
+\begin{theorem}[{Two-sector nearest-neighbor complex skew-Cayley $\mathrm{SU}(3)$ CKM product, $|V_{ub}|$ phase interference, and strict maximization of Jarlskog CP violation at $\varphi_1 = \pi / 2$}]
+  \label{thm:complex-skew-cayley-full-ckm-jarlskog}
+  \blockannot[compiled]{thm:complex-skew-cayley-full-ckm-jarlskog}{QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package}{quantum-observable-universe/appendix-standard-model/complex-skew-cayley-full-ckm-jarlskog.md}
+  \uses{def:gauge-action-groupoid, prop:even-strand-generation, prop:strand-slot-separates-gen1, prose:sm-params-ckm}
+Let $R$ be a strictly linearly ordered commutative ring, and let $R[i] := R \times R$ denote the formal Gaussian ring with multiplication $(a, b)(c, d) = (ac - bd,\, ad + bc)$, conjugation $\overline{(a, b)} = (a, -b)$, and squared modulus $\vert (a, b)\vert ^2 = a^2 + b^2$. For any two nearest-neighbor skew-Hermitian $3 \times 3$ generation generators ($z_{13}^{(u)} = z_{13}^{(d)} = 0$) with amplitudes $w_{12}, w_{23}, z_{12}, z_{23} \in R[i]$, define the real sector denominators
+
+\[
+D_u := 1 + |w_{12}|^2 + |w_{23}|^2, \qquad
+D_d := 1 + |z_{12}|^2 + |z_{23}|^2,
+\]
+the adjugate-cleared skew-Cayley numerators
+
+\[
+N(z_{12}, z_{23}) :=
+\begin{pmatrix}
+1 - |z_{12}|^2 + |z_{23}|^2 & 2 z_{12} & 2 z_{12} z_{23} \\
+-2 \bar z_{12} & 1 - |z_{12}|^2 - |z_{23}|^2 & 2 z_{23} \\
+2 \bar z_{12} \bar z_{23} & -2 \bar z_{23} & 1 + |z_{12}|^2 - |z_{23}|^2
+\end{pmatrix},
+\]
+and the cleared two-sector Cabibbo--Kobayashi--Maskawa product $V :=\allowbreak{} N(w_{12}, w_{23})^\dagger\, N(z_{12}, z_{23}) \in M_3(R[i])$ (representing $V_{\mathrm{CKM}} =\allowbreak{} U_u^\dagger U_d =\allowbreak{} (D_u D_d)^{-1} V$ whenever $D_u, D_d$ are invertible \cite{cabibbo1963,kobayashi-maskawa1973,wolfenstein1983}). Further, for scalar step magnitudes $a_u, a_d, c_u, c_d \in R$ and any point $(c_1, s_1) \in R^2$ on the algebraic unit circle $c_1^2 + s_1^2 = 1$, set
+
+\[
+V_{\mathrm{gen}} := N\bigl((a_u c_1, a_u s_1),\, (c_u, 0)\bigr)^\dagger N\bigl((a_d, 0),\, (c_d, 0)\bigr), \qquad
+V_{\mathrm{orth}} := N\bigl((0, a_u),\, (c_u, 0)\bigr)^\dagger N\bigl((a_d, 0),\, (c_d, 0)\bigr),
+\]
+let $V_{0,\mathrm{gen}}, V_{0,\mathrm{orth}}$ denote their $c_u = 0$ specializations, and define the four real amplitudes
+
+\[
+\begin{aligned}
+A_{12} &:= 2 a_d (1 - a_u^2 + c_u^2), &
+B_{12} &:= -2 a_u (1 - a_d^2 - c_d^2 + 2 c_u c_d), \\
+C_{13} &:= 2 a_d c_d (1 - a_u^2 + c_u^2), &
+D_{13} &:= 2 a_u \bigl(-2 c_d + c_u (1 + a_d^2 - c_d^2)\bigr).
+\end{aligned}
+\]
+
+Suppose $0 < a_u$, $a_u^2 < 1$, $0 < a_d$, $0 < c_d$, and $c_d^2 < 1 + a_d^2$. Then:
+
+\begin{enumerate}
+  \item \textbf{Exact two-sector $\mathrm{SU}(3)$ unitarity and phase-universal real cube determinant:} For all $w_{12}, w_{23}, z_{12}, z_{23} \in R[i]$,
+\[
+V^\dagger V = (D_u^2 D_d^2)\, I_3, \qquad
+V V^\dagger = (D_u^2 D_d^2)\, I_3, \qquad
+\det V = (D_u^3 D_d^3,\, 0).
+\]
+In particular, $\operatorname{Im}(\det V) = 0$ identically for every relative complex phase between the up and down sectors, so the tree-level determinant phase vanishes ($\bar\theta_{\mathrm{tree}} = 0$) across the entire complex parameter space.
+  \item \textbf{Cleared $V_{us}$ and $V_{ub}$ phase-interference laws and orthogonal quadrature at $(c_1, s_1) = (0, 1)$:} Along the algebraic circle $c_1^2 + s_1^2 = 1$,
+\[
+|(V_{\mathrm{gen}})_{12}|^2 = A_{12}^2 + B_{12}^2 + 2 A_{12} B_{12} c_1, \qquad
+|(V_{\mathrm{gen}})_{13}|^2 = C_{13}^2 + D_{13}^2 + 2 C_{13} D_{13} c_1,
+\]
+which collapse at the canonical $J^2 = -I$ orthogonal complex structure $(c_1, s_1) = (0, 1)$ ($\varphi_1 = \pi / 2$) to pure quadrature \cite{fritzsch-xing1995,fritzsch-xing2000}:
+\[
+|(V_{\mathrm{orth}})_{12}|^2 = A_{12}^2 + B_{12}^2, \qquad
+|(V_{\mathrm{orth}})_{13}|^2 = C_{13}^2 + D_{13}^2.
+\]
+  \item \textbf{Subblock Jarlskog plaquette equality, $\sin\varphi_1$ linearity, and strict maximization at $(c_1, s_1) = (0, 1)$:} Defining the cleared four-entry Jarlskog plaquettes $J_{12}^{\mathrm{cl}}(M) :=\allowbreak{} \operatorname{Im}(M_{11} M_{22} \bar M_{12} \bar M_{21})$ and $J_{23}^{\mathrm{cl}}(M) :=\allowbreak{} \operatorname{Im}(M_{12} M_{23} \bar M_{13} \bar M_{22})$, one has $J_{12}^{\mathrm{cl}}(V) =\allowbreak{} J_{23}^{\mathrm{cl}}(V)$ identically for all $w_{12}, w_{23}, z_{12}, z_{23} \in R[i]$, together with the exact linear-in-$s_1$ factorizations
+\[
+\begin{aligned}
+\operatorname{Im}\bigl((V_{\mathrm{gen}})_{12}\,\overline{(V_{\mathrm{gen}})_{13}}\bigr)
+  &= 4 s_1 a_u a_d (1 - a_u^2 + c_u^2)(c_d - c_u)(1 + a_d^2 + c_d^2), \\
+J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}})
+  &= 8 s_1 a_u a_d c_d^2 (1 - a_u^2)(1 + a_u^2)^2 (1 + a_d^2 - c_d^2)(1 + a_d^2 + c_d^2),
+\end{aligned}
+\]
+and the strict global maximum over $c_1^2 + s_1^2 = 1$ at $(c_1, s_1) = (0, 1)$:
+\[
+0 < J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}}), \qquad
+J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}}) \le J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}}), \qquad
+s_1 \ne 1 \implies J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}}) < J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}}).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Adjugate-cleared two-sector skew-Cayley algebra over $R[i]$, row-orthogonality plaquette reduction, and unit-circle linear combination}]
+  \label{prf:complex-skew-cayley-full-ckm-jarlskog}
+  \blockannot[compiled]{prf:complex-skew-cayley-full-ckm-jarlskog}{QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package}{quantum-observable-universe/appendix-standard-model/complex-skew-cayley-full-ckm-jarlskog-proof.md}
+  \uses{thm:complex-skew-cayley-full-ckm-jarlskog}
+Work inside the formal Gaussian ring $R[i] = R \times R$ (\texttt{Ckm\allowbreak{}Gauss R}) and the explicit nine-entry $3 \times 3$ matrix type $M_3(R[i])$ (\texttt{Ckm\allowbreak{}Mat3 R}).
+
+\emph{Item 1 (\texttt{two\_\allowbreak{}sector\_\allowbreak{}ckm\_\allowbreak{}unitarity\_\allowbreak{}and\_\allowbreak{}real\_\allowbreak{}cube\_\allowbreak{}det}).} For a single nearest-neighbor skew-Hermitian generator
+
+\[
+K(z_{12}, z_{23}) =
+\begin{pmatrix}
+0 & z_{12} & 0 \\
+-\bar z_{12} & 0 & z_{23} \\
+0 & -\bar z_{23} & 0
+\end{pmatrix},
+\]
+expanding the $3 \times 3$ matrix products and determinant over $R[i]$ (\texttt{single\_\allowbreak{}sector\_\allowbreak{}cayley\_\allowbreak{}unitarity\_\allowbreak{}and\_\allowbreak{}cube\_\allowbreak{}det}) yields four division-free polynomial identities:
+
+\[
+\bigl(I_3 - K(z_{12}, z_{23})\bigr) N(z_{12}, z_{23}) = D(z_{12}, z_{23}) \bigl(I_3 + K(z_{12}, z_{23})\bigr),
+\]
+
+\[
+N(z_{12}, z_{23})^\dagger N(z_{12}, z_{23}) = D(z_{12}, z_{23})^2 I_3 = N(z_{12}, z_{23}) N(z_{12}, z_{23})^\dagger, \qquad
+\det N(z_{12}, z_{23}) = \bigl(D(z_{12}, z_{23})^3,\, 0\bigr),
+\]
+because the trilinear skew cross-term $2\,\operatorname{Re}(z_{12} z_{23} \bar z_{13})$ in $\det(I_3 \pm K)$ vanishes identically when $z_{13} = 0$. Setting $N_u := N(w_{12}, w_{23})$, $N_d := N(z_{12}, z_{23})$, and $V := N_u^\dagger N_d$, associativity of $3 \times 3$ matrix multiplication (\texttt{Ckm\allowbreak{}Mat3.\allowbreak{}mul\_\allowbreak{}assoc}), involutivity and anti-multiplicativity of conjugate transposition (\texttt{Ckm\allowbreak{}Mat3.\allowbreak{}conj\allowbreak{}Transpose\_\allowbreak{}conj\allowbreak{}Transpose}, \texttt{Ckm\allowbreak{}Mat3.\allowbreak{}conj\allowbreak{}Transpose\_\allowbreak{}mul}), and scalar centrality (\texttt{Ckm\allowbreak{}Mat3.\allowbreak{}mul\_\allowbreak{}scale\allowbreak{}Real}, \texttt{Ckm\allowbreak{}Mat3.\allowbreak{}scale\allowbreak{}Real\_\allowbreak{}mul}) give
+
+\[
+V^\dagger V = N_d^\dagger (N_u N_u^\dagger) N_d = D_u^2 (N_d^\dagger N_d) = (D_u^2 D_d^2) I_3, \qquad
+V V^\dagger = N_u^\dagger (N_d N_d^\dagger) N_u = D_d^2 (N_u^\dagger N_u) = (D_u^2 D_d^2) I_3.
+\]
+
+By universal multiplicativity and conjugation covariance of the $3 \times 3$ determinant over $R[i]$ (\texttt{Ckm\allowbreak{}Mat3.\allowbreak{}det3\_\allowbreak{}mul}, \texttt{Ckm\allowbreak{}Mat3.\allowbreak{}det3\_\allowbreak{}conj\allowbreak{}Transpose}),
+
+\[
+\det V = \overline{\det N_u}\,\det N_d = \overline{(D_u^3, 0)}\,(D_d^3, 0) = (D_u^3 D_d^3,\, 0).
+\]
+
+\emph{Item 2 (\texttt{ckm\_\allowbreak{}v12\_\allowbreak{}v13\_\allowbreak{}phase\_\allowbreak{}interference\_\allowbreak{}and\_\allowbreak{}quadrature}).} Direct evaluation of row $1$ of $N_u^\dagger$ against columns $2$ and $3$ of $N_d$ (\texttt{ckm\_\allowbreak{}v12\_\allowbreak{}and\_\allowbreak{}v13\_\allowbreak{}exact\_\allowbreak{}entries}) yields
+
+\[
+\begin{aligned}
+V_{12} &= 2(1 - |w_{12}|^2 + |w_{23}|^2) z_{12} - 2(1 - |z_{12}|^2 - |z_{23}|^2) w_{12} - 4 w_{12} w_{23} \bar z_{23}, \\
+V_{13} &= 2(1 - |w_{12}|^2 + |w_{23}|^2) z_{12} z_{23} - 4 w_{12} z_{23} + 2(1 + |z_{12}|^2 - |z_{23}|^2) w_{12} w_{23}.
+\end{aligned}
+\]
+
+Substituting $w_{12} = (a_u c_1, a_u s_1)$ with $\vert w_{12}\vert ^2 =\allowbreak{} a_u^2 (c_1^2 +\allowbreak{} s_1^2) =\allowbreak{} a_u^2$ (via \texttt{linear\_\allowbreak{}combination au \textasciicircum{} 2 * hc1}) and real $(w_{23}, z_{12}, z_{23}) =\allowbreak{} \bigl((c_u, 0), (a_d, 0), (c_d, 0)\bigr)$ gives
+
+\[
+(V_{\mathrm{gen}})_{12} = (A_{12} + B_{12} c_1,\, B_{12} s_1), \qquad
+(V_{\mathrm{gen}})_{13} = (C_{13} + D_{13} c_1,\, D_{13} s_1).
+\]
+
+Taking squared moduli and substituting $c_1^2 + s_1^2 = 1$ gives $\vert (V_{\mathrm{gen}})_{12}\vert ^2 =\allowbreak{} A_{12}^2 +\allowbreak{} B_{12}^2 +\allowbreak{} 2 A_{12} B_{12} c_1$ and $\vert (V_{\mathrm{gen}})_{13}\vert ^2 =\allowbreak{} C_{13}^2 +\allowbreak{} D_{13}^2 +\allowbreak{} 2 C_{13} D_{13} c_1$. Specializing to $(c_1, s_1) = (0, 1)$ eliminates the linear $c_1$ interference term and leaves $A_{12}^2 + B_{12}^2$ and $C_{13}^2 + D_{13}^2$.
+
+\emph{Item 3 (\texttt{jarlskog\_\allowbreak{}plaquette\_\allowbreak{}subblock\_\allowbreak{}equality}, \texttt{ckm\_\allowbreak{}offdiag\_\allowbreak{}and\_\allowbreak{}jarlskog\_\allowbreak{}linear\_\allowbreak{}in\_\allowbreak{}sin\_\allowbreak{}phi1}, \texttt{jarlskog\_\allowbreak{}strict\_\allowbreak{}max\_\allowbreak{}at\_\allowbreak{}orthogonal\_\allowbreak{}complex\_\allowbreak{}structure}).} First, the $(1, 2)$ entry of $V V^\dagger = (D_u^2 D_d^2) I_3$ from Item 1 enforces exact orthogonality of rows $1$ and $2$:
+
+\[
+(V V^\dagger)_{12} = V_{11} \bar V_{21} + V_{12} \bar V_{22} + V_{13} \bar V_{23} = (0, 0).
+\]
+
+Multiplying $(V V^\dagger)_{12}$ by $V_{22} \bar V_{12}$ in $R[i]$ gives
+
+\[
+V_{11} V_{22} \bar V_{12} \bar V_{21} + |V_{12}|^2 |V_{22}|^2 + \overline{V_{12} V_{23} \bar V_{13} \bar V_{22}} = (0, 0);
+\]
+taking imaginary parts cancels the purely real middle term $\vert V_{12}\vert ^2 \vert V_{22}\vert ^2$ and uses $\operatorname{Im}(\bar z) =\allowbreak{} -\operatorname{Im}(z)$ to yield $J_{12}^{\mathrm{cl}}(V) =\allowbreak{} J_{23}^{\mathrm{cl}}(V)$.
+
+Next, expanding $\operatorname{Im}\bigl((V_{\mathrm{gen}})_{12}\,\overline{(V_{\mathrm{gen}})_{13}}\bigr)$ and $J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}})$ over $R$ and reducing modulo $c_1^2 + s_1^2 - 1 = 0$ via \texttt{linear\_\allowbreak{}combination} produces the two exact $s_1$-linear polynomial factorizations. Setting
+
+\[
+K := 8 a_u a_d c_d^2 (1 - a_u^2)(1 + a_u^2)^2 (1 + a_d^2 - c_d^2)(1 + a_d^2 + c_d^2),
+\]
+the hypotheses $0 < a_u$, $a_u^2 < 1$, $0 < a_d$, $0 < c_d$, and $c_d^2 < 1 + a_d^2$ imply that every factor of $K$ is strictly positive in $R$, hence $0 <\allowbreak{} K =\allowbreak{} J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}})$. Finally, $c_1^2 \ge 0$ and $c_1^2 + s_1^2 = 1$ imply $s_1^2 \le 1$; in any strict linearly ordered ring, if $s_1 > 1$ then $s_1 - 1 > 0$ and $s_1 + 1 > 0$, contradicting $(s_1 -\allowbreak{} 1)(s_1 +\allowbreak{} 1) =\allowbreak{} s_1^2 -\allowbreak{} 1 \le\allowbreak{} 0$. Thus $s_1 \le 1$, so
+
+\[
+J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}}) - J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}}) = (1 - s_1) K \ge 0,
+\]
+with strict positivity $(1 - s_1) K > 0$ whenever $s_1 \ne 1$.
+\end{proof}
+
+\begin{conjecture}[{Common-scale two-sector complex skew-Cayley realization of the three-generation CKM flavor basis}]
+  \label{conj:common-scale-skew-cayley-ckm-texture}
+  \blockannot[spec]{conj:common-scale-skew-cayley-ckm-texture}{QOU.StandardModel.ComplexSkewCayleyJarlskog.ComplexSkewCayleyJarlskogClass}{quantum-observable-universe/appendix-standard-model/common-scale-skew-cayley-ckm-texture.md}
+  \uses{thm:complex-skew-cayley-full-ckm-jarlskog, prop:even-strand-generation, prose:sm-params-ckm}
+In the three-generation chiral exterior module $\Lambda^{\mathrm{even}} K^5 =\allowbreak{} \mathbf{1} \oplus\allowbreak{} \Lambda^2 \mathbf{5} \oplus\allowbreak{} \overline{\mathbf{5}}$ (\hyperref[prop:even-strand-generation]{even-strand generation}), the physical left-handed quark mass eigenstates at a common renormalization scale $\mu_c$ are related to the gauge interaction basis by nearest-neighbor skew-Cayley rotations $U_u = (I_3 + K_u)(I_3 - K_u)^{-1}$ and $U_d = (I_3 + K_d)(I_3 - K_d)^{-1}$ ($z_{13}^{(u)} = z_{13}^{(d)} = 0$) whose $1\text{--}2$ up-sector step carries the canonical $J^2 = -I$ orthogonal complex phase $w_{12} = i a_u$ ($\varphi_1 = \pi / 2$) while $z_{12} = a_d > 0$ and $z_{23} = c_d > 0$ are non-degenerate nearest-neighbor hopping amplitudes satisfying $J_{12}^{\mathrm{cl}}(N_u^\dagger N_d) \ne 0$ \cite{kobayashi-maskawa1973,wolfenstein1983,fritzsch-xing1995,fritzsch-xing2000}.
+
+In Lean (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Complex\allowbreak{}Skew\allowbreak{}Cayley\allowbreak{}Jarlskog.\allowbreak{}Complex\allowbreak{}Skew\allowbreak{}Cayley\allowbreak{}Jarlskog\allowbreak{}Class}), this \texttt{[Conditional]} bridge hypothesis is represented as a zero-instance typeclass over a strictly linearly ordered commutative ring $R$; \texttt{complex\_\allowbreak{}skew\_\allowbreak{}cayley\_\allowbreak{}jarlskog\_\allowbreak{}derived} derives exact cleared unitarity $V^\dagger V = (D_u^2 D_d^2) I_3$, strictly positive real determinant $\det V = (D_u^3 D_d^3, 0)$ ($\bar\theta_{\mathrm{tree}} = 0$), subblock plaquette equality $J_{12}^{\mathrm{cl}}(V) =\allowbreak{} J_{23}^{\mathrm{cl}}(V)$, and non-vanishing CKM CP violation $J_{12}^{\mathrm{cl}}(V) \ne 0$ from \texttt{[Complex\allowbreak{}Skew\allowbreak{}Cayley\allowbreak{}Jarlskog\allowbreak{}Class R au ad w23 cd]}, while \texttt{complex\allowbreak{}Skew\allowbreak{}Cayley\allowbreak{}Jarlskog\allowbreak{}Class\_\allowbreak{}consistent\_\allowbreak{}int} exhibits an explicit integer witness at $(a_u, a_d, w_{23}, c_d) =\allowbreak{} \bigl(1, 2, (1, 0), 3\bigr)$ with $J_{12}^{\mathrm{cl}}(V) =\allowbreak{} 161280 \ne 0$. What remains open categorically is deriving the common-scale Yukawa step assignments $(a_u, a_d, w_{23}, c_d)$ directly from the Bring-curve zero-mode overlap integral without assuming the nearest-neighbor Fritzsch--Xing texture.
+\end{conjecture}
+
+\phantomsection\label{rem:complex-skew-cayley-full-ckm-jarlskog-comparison}\phantomsection\label{prose:sm-params-gauge-couplings}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.405\linewidth}>{\raggedright\arraybackslash}p{0.405\linewidth}}
 \toprule
@@ -85522,7 +85924,87 @@ The neutrino has a carrier identification: \hyperref[def:neutrino-knot]{the neut
 
 All four PMNS parameters are open, for the same structural reason as the CKM sector: mixing presupposes a flavour basis, and no categorical flavour structure exists for the three neutrino generations — indeed the framework has no three-generation structure at all yet, for leptons or quarks. The generation-counting problem (why three copies?) is prior to every parameter in this table and is addressed in this paper only as an open item; it belongs on any list of what a Standard-Model derivation from this framework must eventually produce.
 
-\section{Results surface, gating objects, and open problems}
+\begin{theorem}[{Pre-fibre spin-one Plancherel Higgs ratio, spectral quartic trace, and near-critical boundary lock}]
+  \label{thm:higgs-plancherel-and-spectral-quartic}
+  \blockannot[compiled]{thm:higgs-plancherel-and-spectral-quartic}{QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package}{quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic.md}
+  \uses{def:categorical-lagrangian, def:gauge-action-groupoid, prop:even-strand-generation, conj:electroweak-higgs-torus-link-triplet}
+Let $R$ be a commutative ring and let $q, q^{-1} \in R$ satisfy $q q^{-1} = 1$, modelling the balanced Hecke skein parameter $h_A := q - q^{-1}$ of \hyperref[def:gauge-action-groupoid]{the gauge action groupoid} and the coordinate representation ring of Woronowicz \cite{woronowicz1987} entering \hyperref[def:categorical-lagrangian]{the categorical Lagrangian} and \hyperref[conj:electroweak-higgs-torus-link-triplet]{the electroweak triplet conjecture}. Define the spin-half and spin-one quantum dimensions $[2]_q := q + q^{-1}$ and $[3]_q := q^2 + 1 + q^{-2}$ in $R$.
+
+\begin{enumerate}
+  \item \textbf{Spin-one skein-square excess, bar parity, and three-strand Hecke Plancherel sums.} In $R$, the spin-one quantum dimension exceeds its classical value $3$ by the exact square of the balanced skein parameter, satisfies the Clebsch--Gordan adjoint identity and bar-involution symmetry $q \leftrightarrow q^{-1}$, and governs both three-strand Hecke quantum-dimension sums and the cleared deviation from the classical self-dual scalar-to-vacuum ratio $1/2$:
+\[
+[3]_q - 3 = (q - q^{-1})^2, \qquad [2]_q^2 = [3]_q + 1, \qquad [3]_{q^{-1}} = [3]_q,
+\]
+\[
+1^2 + [2]_q^2 + 1^2 = 6 + (q - q^{-1})^2, \qquad 2^2 + [2]_q^2 + 2^2 = 12 + (q - q^{-1})^2, \qquad 2[3]_q - 6 = 2(q - q^{-1})^2.
+\]
+  \item \textbf{Colour-triplet spectral quartic-to-quadratic ratio.} Across $N_c = 3$ equal colour eigenvalues $y_2 \in R$ in the top-dominated symmetric pairing of \hyperref[prop:even-strand-generation]{the even-strand generation module} within the finite spectral-action trace of Chamseddine, Connes, and Marcolli \cite{chamseddine-connes-marcolli2007}, the quadratic trace $\mathrm{Tr}_2 := y_2 + y_2 + y_2$ and quartic trace $\mathrm{Tr}_4 :=\allowbreak{} y_2^2 +\allowbreak{} y_2^2 +\allowbreak{} y_2^2$ satisfy
+\[
+\mathrm{Tr}_2^2 = 3\,\mathrm{Tr}_4.
+\]
+  \item \textbf{Full-generation exterior Yukawa Cauchy sum-of-squares decomposition.} For arbitrary third-generation squared Yukawa eigenvalues $y_t^2, y_b^2, y_\tau^2 \in R$ across three up-type colours, three down-type colours, and one charged lepton in $\Lambda^{\mathrm{even}} K^5 =\allowbreak{} \mathbf{1} \oplus\allowbreak{} \Lambda^2 \mathbf{5} \oplus\allowbreak{} \overline{\mathbf{5}}$, the seven-channel Cauchy excess factors over $R$ as an explicit sum of squares,
+\[
+7\bigl(3 y_t^4 + 3 y_b^4 + y_\tau^4\bigr) - \bigl(3 y_t^2 + 3 y_b^2 + y_\tau^2\bigr)^2 = 9\bigl(y_t^2 - y_b^2\bigr)^2 + 3\bigl(y_t^2 - y_\tau^2\bigr)^2 + 3\bigl(y_b^2 - y_\tau^2\bigr)^2.
+\]
+  \item \textbf{Cleared Higgs Plancherel quartic and near-critical boundary curvature lock.} Comparing the spin-one Plancherel scalar relation $6 m_H = [3]_q v$ with the radiative quartic normalization $m_H^2 = (2\lambda) v^2$ of Coleman and Weinberg \cite{coleman-weinberg1973} and Degrassi, Di Vita, Elias-Miró, Espinosa, Giudice, Isidori, and Strumia \cite{degrassi2012} yields over $R$
+\[
+[3]_q^2 - 9 = (q - q^{-1})^2 \Bigl(6 + (q - q^{-1})^2\Bigr),
+\]
+and for all $m_H, v, (2\lambda) \in R$ satisfying $6 m_H = [3]_q v$ and $m_H^2 = (2\lambda) v^2$,
+\[
+36\,(2\lambda)\,v^2 = [3]_q^2\,v^2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof of the pre-fibre spin-one Plancherel Higgs ratio, spectral quartic trace, and near-critical boundary lock}]
+  \label{prf:higgs-plancherel-and-spectral-quartic}
+  \blockannot[drafted]{prf:higgs-plancherel-and-spectral-quartic}{}{quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic-proof.md}
+  \uses{thm:higgs-plancherel-and-spectral-quartic}
+All four clauses hold directly in the commutative ring $R$ without field inversion or matrix coordinates, using only $q q^{-1} = 1$.
+
+For part (1), expanding $(q - q^{-1})^2$ in $R$ and substituting $q q^{-1} = 1$ gives
+
+\[
+(q - q^{-1})^2 = q^2 - 2 q q^{-1} + q^{-2} = (q^2 + 1 + q^{-2}) - 3 = [3]_q - 3.
+\]
+
+Similarly, expanding $[2]_q^2 = (q + q^{-1})^2$ yields $q^2 +\allowbreak{} 2 q q^{-1} +\allowbreak{} q^{-2} =\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2}) +\allowbreak{} 1 =\allowbreak{} [3]_q +\allowbreak{} 1$, and commutativity of addition in $R$ gives $[3]_{q^{-1}} =\allowbreak{} q^{-2} +\allowbreak{} 1 +\allowbreak{} q^2 =\allowbreak{} [3]_q$. Substituting $[2]_q^2 = [3]_q + 1$ and $[3]_q = 3 + (q - q^{-1})^2$ into the three-strand Hecke sums yields
+
+\[
+1^2 + [2]_q^2 + 1^2 = [3]_q + 3 = 6 + (q - q^{-1})^2, \qquad 2^2 + [2]_q^2 + 2^2 = [3]_q + 9 = 12 + (q - q^{-1})^2,
+\]
+and doubling $[3]_q - 3 = (q - q^{-1})^2$ immediately gives $2[3]_q - 6 = 2(q - q^{-1})^2$.
+
+For part (2), for any $y_2 \in R$ we have $\mathrm{Tr}_2 = 3 y_2$ and $\mathrm{Tr}_4 = 3 y_2^2$, whence $\mathrm{Tr}_2^2 =\allowbreak{} (3 y_2)^2 =\allowbreak{} 9 y_2^2 =\allowbreak{} 3(3 y_2^2) =\allowbreak{} 3\,\mathrm{Tr}_4$.
+
+For part (3), let $a := y_t^2$, $b := y_b^2$, and $c := y_\tau^2$ in $R$. Expanding the left-hand side gives
+
+\[
+7(3 a^2 + 3 b^2 + c^2) - (3 a + 3 b + c)^2 = (21 a^2 + 21 b^2 + 7 c^2) - (9 a^2 + 9 b^2 + c^2 + 18 a b + 6 a c + 6 b c) = 12 a^2 + 12 b^2 + 6 c^2 - 18 a b - 6 a c - 6 b c.
+\]
+
+Expanding the right-hand side gives
+
+\[
+9(a - b)^2 + 3(a - c)^2 + 3(b - c)^2 = 9(a^2 - 2 a b + b^2) + 3(a^2 - 2 a c + c^2) + 3(b^2 - 2 b c + c^2) = 12 a^2 + 12 b^2 + 6 c^2 - 18 a b - 6 a c - 6 b c,
+\]
+which agrees term by term in $R$.
+
+For part (4), writing $[3]_q = 3 + (q - q^{-1})^2$ from part (1) and expanding the square in $R$ yields
+
+\[
+[3]_q^2 - 9 = \Bigl(3 + (q - q^{-1})^2\Bigr)^2 - 9 = 6(q - q^{-1})^2 + (q - q^{-1})^4 = (q - q^{-1})^2 \Bigl(6 + (q - q^{-1})^2\Bigr).
+\]
+
+Finally, whenever $m_H, v, (2\lambda) \in R$ satisfy $6 m_H = [3]_q v$ and $m_H^2 = (2\lambda) v^2$, commutativity and associativity of multiplication in $R$ give
+
+\[
+36\,(2\lambda)\,v^2 = 36\bigl((2\lambda) v^2\bigr) = 36 m_H^2 = (6 m_H)^2 = \bigl([3]_q v\bigr)^2 = [3]_q^2\,v^2.
+\]
+\end{proof}
+
+\phantomsection\label{rem:sm-params-higgs-mass}\section{Results surface, gating objects, and open problems}
 \label{sec:sm-open-problems}
 \sectionannot{sec:sm-open-problems}
 \phantomsection\label{prose:sm-results-index}
@@ -94463,6 +94945,12 @@ Ali~H. Chamseddine and Alain Connes.
 \newblock {The spectral action principle}.
 \newblock {\em Communications in Mathematical Physics}, 186(3):731--750, 1997.
 
+\bibitem{chamseddine-connes-marcolli2007}
+Ali~H. Chamseddine, Alain Connes, and Matilde Marcolli.
+\newblock {Gravity and the standard model with neutrino mixing}.
+\newblock {\em Advances in Theoretical and Mathematical Physics},
+  11(6):991--1089, 2007.
+
 \bibitem{chari1994guide}
 Vyjayanthi Chari and Andrew Pressley.
 \newblock {\em {A Guide to Quantum Groups}}.
@@ -94519,6 +95007,12 @@ Bob Coecke, Dusko Pavlovic, and Jamie Vicary.
 \newblock {A new description of orthogonal bases}.
 \newblock {\em Mathematical Structures in Computer Science}, 23(3):555--567,
   2013.
+
+\bibitem{coleman-weinberg1973}
+Sidney Coleman and Erick Weinberg.
+\newblock {Radiative Corrections as the Origin of Spontaneous Symmetry
+  Breaking}.
+\newblock {\em Physical Review D}, 7(6):1888--1910, 1973.
 
 \bibitem{connes1989}
 Alain Connes.
@@ -94616,6 +95110,17 @@ Jesús~A. De~Loera, Raymond Hemmecke, and Matthias K{\"o}ppe.
   Optimization}}.
 \newblock MOS-SIAM Series on Optimization. Society for Industrial and Applied
   Mathematics, 2013.
+
+\bibitem{de-rujula-georgi-glashow1975}
+A.~De~Rújula, Howard Georgi, and S.~L. Glashow.
+\newblock {Hadron masses in a gauge theory}.
+\newblock {\em Physical Review D}, 12(1):147--162, 1975.
+
+\bibitem{degrassi2012}
+Giuseppe Degrassi, Stefano Di~Vita, Joan Elias-Miró, Jos{\'{e}}~R. Espinosa,
+  Gian~F. Giudice, Gino Isidori, and Alessandro Strumia.
+\newblock {Higgs mass and vacuum stability in the Standard Model at NNLO}.
+\newblock {\em Journal of High Energy Physics}, 2012(8):098, 2012.
 
 \bibitem{deligne2002-categories-tensorielles}
 P.~Deligne.
@@ -95004,6 +95509,17 @@ M.~H. Freedman, A.~Kitaev, M.~J. Larsen, and Z.~Wang.
 \newblock {\em Bulletin of the American Mathematical Society}, 40(1):31--38,
   2003.
 
+\bibitem{fritzsch-xing2000}
+H.~Fritzsch and Z.-Z. Xing.
+\newblock {Mass and flavor mixing schemes of quarks and leptons}.
+\newblock {\em Progress in Particle and Nuclear Physics}, 45(1):1--81, 2000.
+
+\bibitem{fritzsch-xing1995}
+Harald Fritzsch and Zhi-zhong Xing.
+\newblock {A symmetry pattern of maximal CP violation and a determination of
+  the unitarity triangle}.
+\newblock {\em Physics Letters B}, 353(1):114--118, 1995.
+
 \bibitem{frobenius-schur1906}
 G.~Frobenius and I.~Schur.
 \newblock {{\"U}ber die reellen Darstellungen der endlichen Gruppen}.
@@ -95145,6 +95661,17 @@ J.~Gasser, M.~Hoferichter, H.~Leutwyler, and A.~Rusetsky.
 J.~Gasser and H.~Leutwyler.
 \newblock {Implications of scaling for the proton-neutron mass difference}.
 \newblock {\em Nuclear Physics B}, 94(2):269--310, 1975.
+
+\bibitem{gasser-leutwyler-rusetsky-2020-epjc}
+J.~Gasser, H.~Leutwyler, and A.~Rusetsky.
+\newblock {Sum rule for the Compton amplitude and implications for the
+  proton–neutron mass difference}.
+\newblock {\em European Physical Journal C}, 80:1121, 2020.
+
+\bibitem{gasser-leutwyler-rusetsky2021-plb}
+J.~Gasser, H.~Leutwyler, and A.~Rusetsky.
+\newblock {On the mass difference between proton and neutron}.
+\newblock {\em Physics Letters B}, 814:136087, 2021.
 
 \bibitem{gatermann-parrilo2004}
 Karin Gatermann and Pablo~A. Parrilo.
@@ -97007,6 +97534,12 @@ Erik Verlinde.
   theory}.
 \newblock {\em Nuclear Physics B}, 300:360--376, 1988.
 
+\bibitem{walker-loud-carlson-miller-2012}
+Andr{\'{e}} Walker-Loud, Carl~E. Carlson, and Gerald~A. Miller.
+\newblock {Cottingham formula for the electromagnetic self-energy contribution
+  to Mp − Mn}.
+\newblock 2012.
+
 \bibitem{walker-loud-carlson-miller2012}
 Andr{\'{e}} Walker-Loud, Carl~E. Carlson, and Gerald~A. Miller.
 \newblock {Electromagnetic Self-Energy Contribution to $M_p - M_n$ and the
@@ -97129,6 +97662,11 @@ Edward Witten.
 \newblock In {\em Chern-Simons Gauge Theory: 20 Years After}, volume~50 of {\em
   AMS/IP Studies in Advanced Mathematics}, pages 347--446. American
   Mathematical Society, 2011.
+
+\bibitem{wolfenstein1983}
+Lincoln Wolfenstein.
+\newblock {Parametrization of the Kobayashi-Maskawa Matrix}.
+\newblock {\em Physical Review Letters}, 51(21):1945--1947, 1983.
 
 \bibitem{woronowicz1987}
 Stanis{\l}aw~Lech Woronowicz.
