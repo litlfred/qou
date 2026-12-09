@@ -3400,3 +3400,4 @@ import QOU.StandardModel.StrongCPNearestNeighborSU3
 import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.StandardModel.PostLandingSmClassDischarges
+import QOU.Nuclear.DeuteronAndHallPostThreeBody
