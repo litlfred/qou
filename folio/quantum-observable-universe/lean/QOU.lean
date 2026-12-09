@@ -3402,3 +3402,5 @@ import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.StandardModel.PostLandingSmClassDischarges
 import QOU.Nuclear.DeuteronAndHallPostThreeBody
 import QOU.Chemistry.CoulsonBentRow2Hybridization
+import QOU.StandardModel.StrongCouplingBetaCascade
+import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal

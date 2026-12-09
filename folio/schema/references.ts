@@ -4101,6 +4101,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-09: Row-2 Coulson-Bent VSEPR hybridization, Kutzelnigg 1p-core gate, & BCS pair condensation (qou-w5c7).
   { id: "bent1961" },
   { id: "bardeen-cooper-schrieffer1957" },
+  // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
+  { id: "caswell1974" },
+  { id: "chetyrkin-kniehl-steinhauser1997" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
