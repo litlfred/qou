@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/0d70ca3aa651d3c648b0412b58e7b1037a534d4d}{\texttt{0d70ca3aa}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/349705d66fe944ece93473d1817b66a1777a9e66}{\texttt{349705d66}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/0d70ca3aa651d3c648b0412b58e7b1037a534d4d}{\texttt{0d70ca3aa}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/349705d66fe944ece93473d1817b66a1777a9e66}{\texttt{349705d66}})}
 \end{center}
 
 \vspace{0.8em}
@@ -59222,6 +59222,86 @@ Across major shells $k = 0, \dots, 6$, the Mayer--Jensen cumulative subshell occ
 \emph{Evaluation at the input $q_0$.} The placement quoted after the statement is an evaluation at the input $q_0$ and is not part of the proof. It follows from item 3 by direct rational arithmetic: $\frac{1}{10} <\allowbreak{} \eta_{\mathrm{TV}}(q_0) <\allowbreak{} \frac{11}{100}$ and $C_{\mathrm{D}}(q_0) <\allowbreak{} \frac{41}{676}$ discharge the Mayer--Jensen facets and contradict item 3's lower bound $\frac{41}{676} < C/\omega$ at $\omega = 1$, while $\rho^2 = 1 + (q^2 + q^{-2})^{-1}$ gives $\frac{12203}{10000} <\allowbreak{} \rho(q_0) <\allowbreak{} \frac{12205}{10000}$ and hence $C_{\mathrm{K}}(q_0)$ inside both cones at $D = \frac{11}{500}$.
 \end{proof}
 
+\begin{proposition}[{Pre-fibre strand-framing Thomas--Dirac spin--orbit magic-shell closure potential, charge-symmetric mirror placement, and single-Yukawa surface-diffuseness site-pair Coulomb}]
+  \label{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb}
+  \blockannot[compiled]{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb}{QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package}{quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.md}
+  \uses{def:aether-parameter, prop:framing-spin-orbit-belt-scale, conj:strong-charge-symmetric, conj:site-packed-charge}
+Let $R$ be a strict linearly ordered commutative ring, let $q \in R^\times$ be an invertible \refterm{aether-parameter}{aether parameter} (\hyperref[def:aether-parameter]{aether parameter}) with balanced skein step $\hbar_q := q - q^{-1} \in R$ and quantum-two scalar $[2]_q := q + q^{-1} \in R$, and let $\mathfrak{m}_N, \mathfrak{m}_\pi, \bar\lambda_\pi, a, d, \mu, \hbar_c, \eta_{\mathrm{TD}} \in R$ satisfy the division-free framing Thomas--Dirac spin--orbit relation $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\hbar_c^2$, the pion Compton identity $\mathfrak{m}_\pi\,\bar\lambda_\pi =\allowbreak{} \hbar_c$, the two-strand Yukawa range law $2a = \bar\lambda_\pi$ with $\mu\,a = 1$, and the \hyperref[conj:site-packed-charge]{packed-site spacing} $2d = 3\bar\lambda_\pi$:
+
+\begin{enumerate}
+  \item \emph{Cleared Landé spin--orbit doublet splitting, multiplet trace cancellation, and framing Thomas--Dirac scale.} The skein scalars satisfy $[2]_q^2 - \hbar_q^2 = 4$. For every harmonic-oscillator shell $N \in \mathbb{N}$ and orbital angular momentum $\ell \ge 1$ (\hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon spin--orbit shape}) [@wenzl1988; @reshetikhin-turaev1990], the spin-$\tfrac{1}{2}$ Landé expectation $\langle \boldsymbol{\ell}\cdot\mathbf{s}\rangle =\allowbreak{} \tfrac{1}{2}\bigl(j(j +\allowbreak{} 1) -\allowbreak{} \ell(\ell +\allowbreak{} 1) -\allowbreak{} \tfrac{3}{4}\bigr)$ cleared by $4$ takes values
+\end{enumerate}
+
+\[
+L_4(N, \ell, +) = 2\ell \quad \bigl(j_+ = \ell + \tfrac{1}{2},\; g_+ = 2\ell + 2\bigr),
+\qquad
+L_4(N, \ell, -) = -2(\ell + 1) \quad \bigl(j_- = \ell - \tfrac{1}{2},\; g_- = 2\ell\bigr),
+\]
+with $L_4(N, 0, +) = 0$ on $s_{1/2}$, parameter-free doublet splitting $L_4(N, \ell, +) -\allowbreak{} L_4(N, \ell, -) =\allowbreak{} 2(2\ell +\allowbreak{} 1)$, and vanishing degeneracy-weighted trace across the full $g_+ + g_- = 2(2\ell + 1)$ multiplet [@mayer1949; @haxel-jensen-suess1949]:
+
+\[
+g_+\,L_4(N, \ell, +) + g_-\,L_4(N, \ell, -) = 0.
+\]
+
+Setting $E_{\mathrm{TD}} :=\allowbreak{} \mathfrak{m}_N\,\eta_{\mathrm{TD}} \in R$ satisfies $2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,E_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\hbar_c^2$ and $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2$.
+
+\begin{enumerate}
+  \item \emph{Universal closed-shell zero drift, intruder closure peaks, and seven-closure linear distance decay.} For every harmonic-oscillator principal quantum number $N \in \mathbb{N}$, summing $g(s)\,L_4(s)$ across all subshells $s$ of oscillator shell $N$ vanishes identically in $R$. Along the $30$-subshell Mayer--Jensen energy ladder (\texttt{cum} $\le 184$), the sequential fermion-filling accumulator $\Sigma_{\mathrm{SO},4}(n) :=\allowbreak{} \sum_{i = 1}^{n} L_{4,i} \in \mathbb{Z}$ vanishes on closed harmonic-oscillator shells,
+\end{enumerate}
+
+\[
+\bigl(\Sigma_{\mathrm{SO},4}(0), \Sigma_{\mathrm{SO},4}(2), \Sigma_{\mathrm{SO},4}(8), \Sigma_{\mathrm{SO},4}(20), \Sigma_{\mathrm{SO},4}(40), \Sigma_{\mathrm{SO},4}(70)\bigr) = (0, 0, 0, 0, 0, 0),
+\]
+and evaluates across the canonical magic occupancies $(2, 8, 20, 28, 50, 82, 126, 184)$ to $(0, 0, 0, 48, 80, 120, 168, 224)$ ($= 4\ell(\ell + 1)$ for $\ell \in \{3, 4, 5, 6, 7\}$). Moreover, for every $(\omega, C, D) \in R^3$ in the open hexagonal zero-false-positive seven-gap chamber and every magic cut index $k \in \{0, 2, 5, 6, 10, 15, 21\}$ (occupancies $2, 8, 20, 28, 50, 82, 126$) [@strutinsky1967], the step gap $\Delta_k > 0$ makes the Fermi-referenced closure potential $\Phi_k(P, \delta) :=\allowbreak{} P -\allowbreak{} \delta\cdot\Delta_k$ strictly decreasing in distance $\delta \in \mathbb{N}$ ($\Phi_k(P, \delta +\allowbreak{} 1) <\allowbreak{} \Phi_k(P, \delta)$).
+
+\begin{enumerate}
+  \item \emph{Charge-symmetric mirror placement and single-Yukawa surface-diffuseness screening.} For arbitrary strong-part, Coulomb, and single-species shared-well shell maps $S, E_C, \varepsilon_{\mathrm{sh}} \colon \mathbb{N} \times \mathbb{N} \to\allowbreak{} R$, defining \hyperref[conj:strong-charge-symmetric]{charge-symmetric mirror-placed} total binding by $B_{\mathrm{mir}}(Z, N) :=\allowbreak{} S\bigl(\min(Z, N), \max(Z, N)\bigr) -\allowbreak{} E_C(Z, Z +\allowbreak{} N) -\allowbreak{} \bigl(\varepsilon_{\mathrm{sh}}(Z +\allowbreak{} N, Z) +\allowbreak{} \varepsilon_{\mathrm{sh}}(Z +\allowbreak{} N, N)\bigr)$ cancels both strong and shell contributions identically in every mirror pair [@nolen-schiffer1969]:
+\end{enumerate}
+
+\[
+B_{\mathrm{mir}}(Z, N) - B_{\mathrm{mir}}(N, Z) = E_C(N, Z + N) - E_C(Z, Z + N).
+\]
+
+Furthermore, the two-strand range and site-spacing relations force $\mu\,\bar\lambda_\pi = 2$ and the integer nearest-neighbour screening product $\mu\,d = 3$, and for every $e_{\mu r}, u \in R$ with $0 < e_{\mu r} < 1$ and $0 < u$, the single-Yukawa convolution numerator $F_{\mathrm{Y1}}(e_{\mu r}) :=\allowbreak{} 1 -\allowbreak{} e_{\mu r}$ and cleared double-Yukawa numerator $F_{\mathrm{YY},2}(e_{\mu r}, u) :=\allowbreak{} 2(1 -\allowbreak{} e_{\mu r}) -\allowbreak{} u\,e_{\mu r}$ satisfy
+
+\[
+F_{\mathrm{YY},2}(e_{\mu r}, u) < 2\,F_{\mathrm{Y1}}(e_{\mu r}) < 2.
+\]
+\end{proposition}
+
+\begin{proof}[{Proof of the pre-fibre strand-framing Thomas--Dirac spin--orbit magic-shell closure potential, charge-symmetric mirror placement, and single-Yukawa surface-diffuseness site-pair Coulomb}]
+  \label{prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb}
+  \blockannot[compiled]{prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb}{QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package}{quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md}
+  \uses{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb, def:aether-parameter, prop:framing-spin-orbit-belt-scale, conj:strong-charge-symmetric, conj:site-packed-charge}
+The three claims connect through division-free denominator clearing over $R$: clearing the half-integer spin--orbit eigenvalues by $4$ exposes an exact polynomial cancellation $(2\ell +\allowbreak{} 2)(2\ell) +\allowbreak{} (2\ell)(-2\ell -\allowbreak{} 2) =\allowbreak{} 0$ across every closed spin--orbit partner doublet while isolating $4\ell(\ell + 1)$ on unpaired high-$j$ intruder shells; symmetrizing strong placement via $\min(Z, N)$ removes strong and shared-well asymmetry from isospin-mirror differences; and combining the two-strand Yukawa range $2a = \bar\lambda_\pi$ with packed-site spacing $2d = 3\bar\lambda_\pi$ locks the dimensionless nearest-neighbour screening exponent to $\mu d = 3$ while placing single-Yukawa convolution strictly between double-folded and bare point-charge repulsion.
+
+\emph{Item 1.} Because $q \in R^\times$ satisfies $q\,q^{-1} = 1$, expanding $[2]_q^2 -\allowbreak{} \hbar_q^2 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 -\allowbreak{} (q -\allowbreak{} q^{-1})^2 =\allowbreak{} 4\,q\,q^{-1}$ gives $4$ in $R$. Writing $2j \in \mathbb{N}$ for doubled total angular momentum, clearing $j(j +\allowbreak{} 1) -\allowbreak{} \ell(\ell +\allowbreak{} 1) -\allowbreak{} \tfrac{3}{4}$ by $4$ yields $(2j)(2j + 2) - 4\ell(\ell + 1) - 3$. At $\ell = 0$ and $2j = 1$, this gives $1\cdot 3 -\allowbreak{} 0 -\allowbreak{} 3 =\allowbreak{} 0 =\allowbreak{} 2\,L_4(N, 0, +)$. For $\ell \ge 1$, substituting $2j_+ = 2\ell + 1$ gives $(2\ell +\allowbreak{} 1)(2\ell +\allowbreak{} 3) -\allowbreak{} 4\ell(\ell +\allowbreak{} 1) -\allowbreak{} 3 =\allowbreak{} 4\ell^2 +\allowbreak{} 8\ell +\allowbreak{} 3 -\allowbreak{} 4\ell^2 -\allowbreak{} 4\ell -\allowbreak{} 3 =\allowbreak{} 4\ell =\allowbreak{} 2\,L_4(N, \ell, +)$ with $L_4(N, \ell, +) = 2\ell$, while substituting $2j_- = 2\ell - 1$ ($\ell = k + 1$) gives $(2k +\allowbreak{} 1)(2k +\allowbreak{} 3) -\allowbreak{} 4(k +\allowbreak{} 1)(k +\allowbreak{} 2) -\allowbreak{} 3 =\allowbreak{} -4(k +\allowbreak{} 2) =\allowbreak{} -4(\ell +\allowbreak{} 1) =\allowbreak{} 2\,L_4(N, \ell, -)$ with $L_4(N, \ell, -) = -2(\ell + 1)$. Subtracting the two values yields $2\ell -\allowbreak{} \bigl(-2(\ell +\allowbreak{} 1)\bigr) =\allowbreak{} 4\ell +\allowbreak{} 2 =\allowbreak{} 2(2\ell +\allowbreak{} 1)$, matching twice the exponent $2\ell + 1$ of the \hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon-twist ratio}. Weighting by the subshell degeneracies $g_+ = 2j_+ + 1 = 2\ell + 2$ and $g_- = 2j_- + 1 = 2\ell$ gives
+
+\[
+(2\ell + 2)(2\ell) + (2\ell)\bigl(-2(\ell + 1)\bigr) = 4\ell(\ell + 1) - 4\ell(\ell + 1) = 0.
+\]
+
+Finally, regrouping $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\hbar_c^2$ as $2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,(\mathfrak{m}_N\,\eta_{\mathrm{TD}}) =\allowbreak{} \hbar_q^2\,\hbar_c^2$ establishes the $E_{\mathrm{TD}}$ identity, and substituting $\hbar_c =\allowbreak{} \mathfrak{m}_\pi\,\bar\lambda_\pi$ on the right-hand side yields $\hbar_q^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2$.
+
+\emph{Item 2.} The subshells of harmonic-oscillator shell $N$ are generated recursively by two-step parity descent $m \mapsto m - 2$ down to $m = 0$ (even $N$, single $s_{1/2}$ subshell with $2\cdot 0 = 0$) or $m = 1$ (odd $N$, $(p_{3/2}, p_{1/2})$ doublet with $4\cdot 2 + 2\cdot(-4) = 0$); at each step $m = k + 2 \ge 2$, the pair of spin--orbit partners $(j_+, j_-)$ contributes $(2m + 2)(2m) + (2m)(-2m - 2) = 0$ in $\mathbb{Z}$, so induction on the descent parameter shows that the total cleared Landé sum of oscillator shell $N$ vanishes in $\mathbb{Z}$ and hence, by ring homomorphism $\mathbb{Z} \to R$, in every commutative ring $R$ for all $N \in \mathbb{N}$. Finite evaluation of the sequential fermion-filling accumulator $\Sigma_{\mathrm{SO},4}(n)$ along the $30$-subshell Mayer--Jensen ladder verifies $\Sigma_{\mathrm{SO},4}(n) = 0$ at each closed harmonic-oscillator occupancy $n \in \{0, 2, 8, 20, 40, 70\}$, where every occupied $(j_+, j_-)$ partner pair is complete, and verifies $\Sigma_{\mathrm{SO},4}(M) =\allowbreak{} (2\ell +\allowbreak{} 2)(2\ell) =\allowbreak{} 4\ell(\ell +\allowbreak{} 1) \in \{48, 80, 120, 168, 224\}$ at the five intruder magic closures $M \in \{28, 50, 82, 126, 184\}$ ($\ell \in \{3, 4, 5, 6, 7\}$), where all lower harmonic shells are closed and a single aligned intruder $j_+ = \ell + \tfrac{1}{2}$ sits below the magic gap. On the open hexagonal zero-false-positive chamber, global gap dominance ensures that every magic step gap $\Delta_k$ ($k \in \{0, 2, 5, 6, 10, 15, 21\}$, occupancies $2, 8, 20, 28, 50, 82, 126$) satisfies $\Delta_k > 0$, whence $\Phi_k(P, \delta) -\allowbreak{} \Phi_k(P, \delta +\allowbreak{} 1) =\allowbreak{} \bigl(P -\allowbreak{} \delta\Delta_k\bigr) -\allowbreak{} \bigl(P -\allowbreak{} (\delta +\allowbreak{} 1)\Delta_k\bigr) =\allowbreak{} \Delta_k >\allowbreak{} 0$.
+
+\emph{Item 3.} By definition, the mirror-symmetrized strong functional $S_{\mathrm{mir}}(Z, N) :=\allowbreak{} S\bigl(\min(Z, N), \max(Z, N)\bigr)$ (\texttt{mirror\allowbreak{}Sym S Z N}, equal to $S(Z, N)$ when $Z \le N$ and $S(N, Z)$ otherwise) satisfies $S_{\mathrm{mir}}(Z, N) =\allowbreak{} S_{\mathrm{mir}}(N, Z)$ by three-way comparison on $Z \le N$ and $N \le Z$, while $Z + N = N + Z$ makes $\varepsilon_{\mathrm{sh}}(Z +\allowbreak{} N, Z) +\allowbreak{} \varepsilon_{\mathrm{sh}}(Z +\allowbreak{} N, N)$ symmetric under $Z \leftrightarrow N$. Subtracting $B_{\mathrm{mir}}(N, Z)$ from $B_{\mathrm{mir}}(Z, N)$ therefore cancels both $S_{\mathrm{mir}}$ and $\varepsilon_{\mathrm{sh}}$ to leave $E_C(N, Z + N) - E_C(Z, Z + N)$. Next, multiplying $2a = \bar\lambda_\pi$ by $\mu$ and using $\mu a = 1$ gives $\mu\bar\lambda_\pi =\allowbreak{} \mu(2a) =\allowbreak{} 2(\mu a) =\allowbreak{} 2$. Multiplying $2d = 3\bar\lambda_\pi$ by $\mu$ then gives $2(\mu d -\allowbreak{} 3) =\allowbreak{} \mu(2d) -\allowbreak{} 6 =\allowbreak{} 3(\mu\bar\lambda_\pi) -\allowbreak{} 6 =\allowbreak{} 3\cdot 2 -\allowbreak{} 6 =\allowbreak{} 0$; in the strict linearly ordered ring $R$, $2 > 0$ has no zero divisors, forcing $\mu d = 3$. Finally, for $0 < e_{\mu r} < 1$ and $0 < u$, positivity of $e_{\mu r}$ gives $F_{\mathrm{Y1}}(e_{\mu r}) =\allowbreak{} 1 -\allowbreak{} e_{\mu r} <\allowbreak{} 1$, while positivity of the product $u\,e_{\mu r} > 0$ gives $2\,F_{\mathrm{Y1}}(e_{\mu r}) -\allowbreak{} F_{\mathrm{YY},2}(e_{\mu r}, u) =\allowbreak{} 2(1 -\allowbreak{} e_{\mu r}) -\allowbreak{} \bigl(2(1 -\allowbreak{} e_{\mu r}) -\allowbreak{} u\,e_{\mu r}\bigr) =\allowbreak{} u\,e_{\mu r} >\allowbreak{} 0$, establishing $F_{\mathrm{YY},2}(e_{\mu r}, u) <\allowbreak{} 2\,F_{\mathrm{Y1}}(e_{\mu r}) <\allowbreak{} 2$.
+\end{proof}
+
+\phantomsection\label{rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison}\begin{conjecture}[{Conditional identification of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential}]
+  \label{conj:framing-spin-orbit-and-yukawa-mirror-coulomb}
+  \blockannot[spec]{conj:framing-spin-orbit-and-yukawa-mirror-coulomb}{QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.FramingSpinOrbitAndYukawaMirrorCoulombClass}{quantum-observable-universe/nuclear-interactions/framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture.md}
+  \uses{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb, conj:strong-charge-symmetric, conj:site-packed-charge}
+\textbf{Conjecture.} In the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex at pion Compton range $\bar\lambda_\pi = \hbar c / m_\pi$ and nucleon rest-mass scale $m_N$:
+
+\begin{enumerate}
+  \item \emph{Framing Thomas--Dirac spin--orbit carrier.} Each occupied single-particle subshell shift in $\tfrac{1}{4}\bigl(\Sigma_{\mathrm{SO},4}(Z) +\allowbreak{} \Sigma_{\mathrm{SO},4}(N_n)\bigr)$ enters nuclear binding with energy scale $E_{\mathrm{TD}} =\allowbreak{} \hbar_q^2 (\hbar c)^2 / (2 m_N \bar\lambda_\pi^2)$.
+  \item \emph{Charge-symmetric strong placement and single-Yukawa site Coulomb.} The strong binding functional obeys \hyperref[conj:strong-charge-symmetric]{strong charge symmetry} via $\min(Z, N_n)$ core placement, and the $T = \tfrac{1}{2}$ mirror-displacement Coulomb energy on \hyperref[conj:site-packed-charge]{packed $\Lambda_{\mathrm{FCC}}$ sites} at spacing $d = \tfrac{3}{2}\bar\lambda_\pi$ reads the single-folded Yukawa potential $V_{\mathrm{Y1}}(r_{ij}) =\allowbreak{} \alpha_{\mathrm{EM}}\hbar c\,(1 -\allowbreak{} e^{-\mu r_{ij}}) / r_{ij}$ of range $a = \bar\lambda_\pi / 2$ ($\mu = 1 / a = 2 / \bar\lambda_\pi$) [@mayer1949; @haxel-jensen-suess1949; @nolen-schiffer1969].
+\end{enumerate}
+
+The Landé multiplet trace cancellation, universal closed-oscillator-shell zero drift, magic-closure values, mirror strong-part cancellation, screening identities $\mu\bar\lambda_\pi = 2$ and $\mu d = 3$, and single-versus-double Yukawa ordering are proved in \hyperref[prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb]{the pre-fibre framing spin--orbit and single-Yukawa mirror-Coulomb proposition}; the class \texttt{Framing\allowbreak{}Spin\allowbreak{}Orbit\allowbreak{}And\allowbreak{}Yukawa\allowbreak{}Mirror\allowbreak{}Coulomb\allowbreak{}Class} carries no global instance.
+\end{conjecture}
+
 \section{Derived Light-Atom Normal Forms}
 \label{sec:derived-atoms}
 \sectionannot{sec:derived-atoms}
@@ -73213,7 +73293,50 @@ The $\sqrt5$ is supplied by the $\mathbb{Z}_5$-orbit quadratic Gauss sum $\bigl(
 \textbf{Archimedean specialisation.} What follows invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
-\begin{proposition}[{Pauling residual entropy of ice: $W_1 = 3/2$}]
+\begin{proposition}[{Cleared $H_3(q)$ Wedderburn covalent baseline, Kutzelnigg inner-$p$-core hybridization switch, and weight-$3$ Bloch-$B_3$ nilpotent jet}]
+  \label{prop:kutzelnigg-hybridization-and-zero-fit-lvap}
+  \blockannot[compiled]{prop:kutzelnigg-hybridization-and-zero-fit-lvap}{QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet.kutzelnigg_sp3_crossover_dichotomy}{quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.md}
+  \uses{prop:shell-capacity-self-square, def:h2o-molecular-braid, prop:h2o-bond-angle-shift, prop:symmetric-block-domain-weight}
+Let $R$ be a commutative ring and let $q, q^{-1} \in R$ satisfy $q q^{-1} = 1$. Write $h_A = q - q^{-1}$, $[2]_q = q + q^{-1}$, $[3]_q = q^2 + 1 + q^{-2}$, $D_{H_3}(q) = q^4 + 4 q^2 + 1$, and $W_{\mathrm{std}}(q) = (q^2 + 1)^2$.
+
+\begin{enumerate}
+  \item (\emph{$H_3(q)$ Wedderburn cancellation and cleared water latent-heat scaling.}) \emph{The three-strand Plancherel--Wedderburn numerators satisfy $q^2 +\allowbreak{} W_{\mathrm{std}}(q) +\allowbreak{} q^2 =\allowbreak{} D_{H_3}(q)$, $q^2([3]_q + 3) = D_{H_3}(q)$, and $q^2 [2]_q^2 = W_{\mathrm{std}}(q)$. Whenever $E_{\mathrm{Ry}}, E_{\mathrm{mol}}, E_{\mathrm{cov},0} \in R$ satisfy $[2]_q^2 E_{\mathrm{mol}} =\allowbreak{} 2 E_{\mathrm{Ry}}$ and $([3]_q +\allowbreak{} 3) E_{\mathrm{cov},0} =\allowbreak{} 2 E_{\mathrm{Ry}}$, the factor $[2]_q^2$ cancels identically to yield $D_{H_3}(q)\,E_{\mathrm{cov},0} =\allowbreak{} W_{\mathrm{std}}(q)\,E_{\mathrm{mol}}$. For an $AX_{4-m}E_m$ valence shell with $4 - m$ single-bond \hyperref[prop:symmetric-block-domain-weight]{domain weights} $q$ and $m$ lone-pair weights $q^3$, $(4 -\allowbreak{} m) q +\allowbreak{} m q^3 =\allowbreak{} q\bigl(4 +\allowbreak{} m(q^2 -\allowbreak{} 1)\bigr)$, specializing at $m = 2$ for \hyperref[def:h2o-molecular-braid]{water} to $2 q +\allowbreak{} 2 q^3 =\allowbreak{} 2 q(1 +\allowbreak{} q^2) =\allowbreak{} 2 q^2 [2]_q$. Whenever $E_{\mathrm{OH}}, \eta_{\mathrm{hyb}}, L_{\mathrm{vap}} \in R$ satisfy the cleared two-centre geometric-mean relation [@pauling1932] $2 E_{\mathrm{OH}}^2 =\allowbreak{} (1 +\allowbreak{} q^2)(E_{\mathrm{cov},0}\,\eta_{\mathrm{hyb}})^2$ and $L_{\mathrm{vap}} =\allowbreak{} 2 h_A^2 E_{\mathrm{OH}}$,}
+\[
+  ([3]_q + 3)^2 L_{\mathrm{vap}}^2 \;=\; 8 h_A^4 (1 + q^2) E_{\mathrm{Ry}}^2 \eta_{\mathrm{hyb}}^2,
+  \qquad
+  h_A^2 \;=\; (q - 1)^2 (1 + q^{-1})^2.
+\]
+  \item (\emph{Kutzelnigg inner-$p$-core hybridization switch and cleared Pauling--Coulson stationarity.}) \emph{Under the \hyperref[prop:shell-capacity-self-square]{angular self-square subshell decomposition}, $[1]_q^2 = 1$ and $[2]_q^2 = 1 + [3]_q$ with $[3]_q - 3 = h_A^2$. For a Group-16 $ns^2 np^4$ valence configuration with bonding $s$-character $f_s \in R$ and interbond cosine $c \in R$, the $ns \to np$ promotion count satisfies $2 -\allowbreak{} \bigl(2 f_s +\allowbreak{} 2(1 -\allowbreak{} 2 f_s)\bigr) =\allowbreak{} 2 f_s$, the cleared orthogonality condition $(1 - c) f_s = -c$ is equivalent to $(1 - f_s) c = -f_s$ (giving $3 c = -1$ when $4 f_s = 1$), and the squared directional hybrid stationarity identity [@pauling1931] reduces for every $\kappa \in R$ to}
+\[
+  4(\kappa + 1)^2 f_s(1 - f_s) - 3(1 - 2 f_s)^2 \;=\; 4\bigl((\kappa + 1)^2 + 3\bigr) f_s(1 - f_s) - 3.
+\]
+\emph{Define the inner-$p$-core Pauli orthogonalization multiplicity [@kutzelnigg1984] below principal shell $n \ge 2$ by $\kappa_p(n, q) = (n - 2)[3]_q$. Over any strict linearly ordered commutative ring $R$:}
+\begin{itemize}
+  \item \emph{at $n = 2$, $\kappa_p(2, q) = 0 < 1$ (zero inner $p$-core, placing the promotion penalty below the two-bond tetrahedral directional gain threshold $1$);}
+  \item \emph{for every $n \ge 3$, $\kappa_p(n, q) \ge 3 > 1$ with $\kappa_p(m, q) < \kappa_p(n, q)$ for $2 \le m < n$, and every stationary root $f_s \in R$ satisfying $4\bigl((\kappa +\allowbreak{} 1)^2 +\allowbreak{} 3\bigr) f_s(1 -\allowbreak{} f_s) =\allowbreak{} 3$ with $\kappa > 0$ and $0 \le 1 - 2 f_s$ obeys $0 < f_s$ and $4 f_s < 1$.}
+\end{itemize}
+  \item (\emph{Suslin--Goncharov pentagon factorization, nilpotent $R_N$ trilogarithm defect jet, and $3\mathrm{D}$ Mellin-$2$ selection.}) \emph{For any $x, y \in R$, $1 - (1 - x y) = x y$, $(1 - x y) - (1 - x) = x(1 - y)$, and $(1 - x y) - (1 - y) = y(1 - x)$, and the induced five-term antisymmetric coboundary vanishes identically in every additive commutative group [@suslin1991; @goncharov1995]. For mode cutoff $K \in \mathbb{N}$, write $D_K = \prod_{k=1}^K k^3$, $D_{K,k} = \prod_{j \neq k} j^3$ ($k^3 D_{K,k} = D_K > 0$), $\widetilde{\Delta}_{B_3, K}(q^{-1}) =\allowbreak{} \sum_{k=1}^K D_{K,k}(1 -\allowbreak{} q^{-2k})$, and $\widetilde{c}_{2, K}(q, q^{-1}) =\allowbreak{} [2]_q \widetilde{\Delta}_{B_3, K}(q^{-1})$. Then $\widetilde{\Delta}_{B_3, K}(1) = 0$, $\widetilde{\Delta}_{B_3, K}(q^{-1}) >\allowbreak{} 0$ over any strict linearly ordered commutative ring whenever $K \ge 1$ and $0 \le q^{-1} < 1$, and whenever $(q - 1)^{N+1} = 0$,}
+\[
+  q^{-1} \;=\; \sum_{j=0}^{N} (1 - q)^j,
+  \qquad
+  (q - 1)^2 = 0 \implies [2]_q = 2 \;\text{and}\; \widetilde{c}_{2, K}(q, q^{-1}) = 4(q - 1)\sum_{k=1}^K k\,D_{K,k}.
+\]
+\emph{Moreover, first-order linear dispersion ($r = 1$) on a two-dimensional horizontal plane ($d_{\mathrm{horiz}} = 2$, $r k = d_{\mathrm{horiz}}$) and three-dimensional $S^1 \times \mathbb{R}^2$ thermal winding ($D = 2 + 1 = 3$, $k = D - 1$) both select Mellin order $k = 2$ (polylogarithmic weight $k + 1 = 3$), whereas quadratic dispersion ($r = 2$) or $D = 2$ yields $k = 1$; over any strict linearly ordered commutative ring with $K \ge 1$, $0 \le q^{-1} < 1$, $[2]_q > 0$, and $\mu_1 \neq 0$, no inverse coupling $A \in R$ satisfies the cleared Bring--Schwinger cubic simultaneously at $c_2 = 0$ and at $c_2 =\allowbreak{} \mu_1^2 \widetilde{c}_{2, K}(q, q^{-1})$.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Wedderburn $[2]_q^2$ cancellation, Kutzelnigg $[3]_q$ square completion, and geometric nilpotent $R_N$ telescoping}]
+  \label{prf:kutzelnigg-hybridization-and-zero-fit-lvap}
+  \blockannot[compiled]{prf:kutzelnigg-hybridization-and-zero-fit-lvap}{QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet.kutzelnigg_sp3_crossover_dichotomy}{quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-proof.md}
+  \uses{prop:kutzelnigg-hybridization-and-zero-fit-lvap, prop:shell-capacity-self-square, prop:symmetric-block-domain-weight}
+For Item 1, expanding $q^2 +\allowbreak{} (q^2 +\allowbreak{} 1)^2 +\allowbreak{} q^2 =\allowbreak{} q^4 +\allowbreak{} 4 q^2 +\allowbreak{} 1 =\allowbreak{} D_{H_3}(q)$ directly establishes the Plancherel--Wedderburn partition, while $q q^{-1} = 1$ gives $q^2(q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2} +\allowbreak{} 3) =\allowbreak{} q^4 +\allowbreak{} 4 q^2 +\allowbreak{} (q q^{-1})^2 =\allowbreak{} D_{H_3}(q)$ and $q^2(q +\allowbreak{} q^{-1})^2 =\allowbreak{} (q^2 +\allowbreak{} q q^{-1})^2 =\allowbreak{} W_{\mathrm{std}}(q)$. Multiplying $([3]_q +\allowbreak{} 3) E_{\mathrm{cov},0} =\allowbreak{} 2 E_{\mathrm{Ry}}$ and $[2]_q^2 E_{\mathrm{mol}} =\allowbreak{} 2 E_{\mathrm{Ry}}$ by $q^2$ therefore yields $D_{H_3}(q) E_{\mathrm{cov},0} =\allowbreak{} 2 q^2 E_{\mathrm{Ry}} =\allowbreak{} W_{\mathrm{std}}(q) E_{\mathrm{mol}}$. Expanding $(4 -\allowbreak{} m) q +\allowbreak{} m q^3 =\allowbreak{} q(4 +\allowbreak{} m(q^2 -\allowbreak{} 1))$ and setting $m = 2$ gives $2 q(1 +\allowbreak{} q^2) =\allowbreak{} 2 q(q q^{-1} +\allowbreak{} q^2) =\allowbreak{} 2 q^2 [2]_q$. Writing $h_A =\allowbreak{} q -\allowbreak{} q^{-1} +\allowbreak{} (q q^{-1} -\allowbreak{} 1) =\allowbreak{} (q -\allowbreak{} 1)(1 +\allowbreak{} q^{-1})$ squares to $h_A^2 = (q - 1)^2(1 + q^{-1})^2$, and substituting $L_{\mathrm{vap}} =\allowbreak{} 2 h_A^2 E_{\mathrm{OH}}$, $2 E_{\mathrm{OH}}^2 =\allowbreak{} (1 +\allowbreak{} q^2)(E_{\mathrm{cov},0}\eta_{\mathrm{hyb}})^2$, and $([3]_q +\allowbreak{} 3) E_{\mathrm{cov},0} =\allowbreak{} 2 E_{\mathrm{Ry}}$ gives $([3]_q +\allowbreak{} 3)^2 L_{\mathrm{vap}}^2 =\allowbreak{} 2 h_A^4([3]_q +\allowbreak{} 3)^2(2 E_{\mathrm{OH}}^2) =\allowbreak{} 2 h_A^4(1 +\allowbreak{} q^2)\bigl(([3]_q +\allowbreak{} 3) E_{\mathrm{cov},0}\bigr)^2 \eta_{\mathrm{hyb}}^2 =\allowbreak{} 8 h_A^4(1 +\allowbreak{} q^2) E_{\mathrm{Ry}}^2 \eta_{\mathrm{hyb}}^2$.
+
+For Item 2, $(q +\allowbreak{} q^{-1})^2 =\allowbreak{} q^2 +\allowbreak{} 2(q q^{-1}) +\allowbreak{} q^{-2} =\allowbreak{} 1 +\allowbreak{} [3]_q$ and $[3]_q -\allowbreak{} 3 =\allowbreak{} (q -\allowbreak{} q^{-1})^2 +\allowbreak{} 2(q q^{-1} -\allowbreak{} 1) =\allowbreak{} h_A^2 \ge\allowbreak{} 0$, so $[3]_q \ge 3$ over every strict linearly ordered commutative ring. Both $(1 - c) f_s + c$ and $(1 - f_s) c + f_s$ expand to $f_s + c - c f_s$, proving their vanishing equivalent, and when $4 f_s = 1$ and $(1 - f_s) c + f_s = 0$, the combination $4\bigl((1 -\allowbreak{} f_s) c +\allowbreak{} f_s\bigr) +\allowbreak{} (c -\allowbreak{} 1)(4 f_s -\allowbreak{} 1)$ simplifies to $3 c + 1 = 0$. Similarly, $4(\kappa +\allowbreak{} 1)^2 f_s(1 -\allowbreak{} f_s) -\allowbreak{} 3(1 -\allowbreak{} 2 f_s)^2 =\allowbreak{} 4(\kappa +\allowbreak{} 1)^2 f_s(1 -\allowbreak{} f_s) -\allowbreak{} 3\bigl(1 -\allowbreak{} 4 f_s(1 -\allowbreak{} f_s)\bigr) =\allowbreak{} 4\bigl((\kappa +\allowbreak{} 1)^2 +\allowbreak{} 3\bigr) f_s(1 -\allowbreak{} f_s) -\allowbreak{} 3$. At $n = 2$, $\kappa_p(2, q) =\allowbreak{} 0 \cdot [3]_q =\allowbreak{} 0 <\allowbreak{} 1$; for $n \ge 3$, $n - 2 \ge 1$ and $[3]_q \ge 3$ yield $\kappa_p(n, q) \ge 3 > 1$ and strict monotonicity because $[3]_q > 0$. When $\kappa > 0$, $4\bigl((\kappa +\allowbreak{} 1)^2 +\allowbreak{} 3\bigr) >\allowbreak{} 16 >\allowbreak{} 0$, so $4\bigl((\kappa +\allowbreak{} 1)^2 +\allowbreak{} 3\bigr) f_s(1 -\allowbreak{} f_s) =\allowbreak{} 3$ forces $f_s(1 - f_s) > 0$ (whence $0 < f_s < 1$) and $16 f_s(1 - f_s) < 3$, i.e. $(2 -\allowbreak{} 4 f_s)^2 =\allowbreak{} 4 -\allowbreak{} 16 f_s(1 -\allowbreak{} f_s) >\allowbreak{} 1$; together with $2 - 4 f_s = 2(1 - 2 f_s) \ge 0$, this forces $2 - 4 f_s > 1$, so $4 f_s < 1$.
+
+For Item 3, the three polynomial pentagon identities hold by expansion and cancel pairwise under antisymmetry $w(a, b) = -w(b, a)$ and $w(z, z) = 0$. By finite product erasure, $k^3 D_{K,k} = D_K > 0$; setting $q^{-1} = 1$ annihilates every summand $1 - 1^{2k} = 0$, while for $K \ge 1$ and $0 \le q^{-1} < 1$ the $k = 1$ summand $D_{K,1}(1 - q^{-2}) > 0$ and all remaining summands are non-negative. Telescoping $(1 +\allowbreak{} \varepsilon)\sum_{j=0}^N (-\varepsilon)^j =\allowbreak{} 1 -\allowbreak{} (-\varepsilon)^{N+1}$ at $\varepsilon = q - 1$ with $\varepsilon^{N+1} = 0$ gives $q\sum_{j=0}^N (1 - q)^j = 1$, and multiplying by $q^{-1}$ yields $q^{-1} = \sum_{j=0}^N (1 - q)^j$. When $(q - 1)^2 = 0$, $q^{-1} = 1 - (q - 1)$, $[2]_q = q + (2 - q) = 2$, and induction on $m$ gives $(1 - (q - 1))^m = 1 - m(q - 1)$, so $1 - q^{-2k} = 2 k(q - 1)$ and $\widetilde{c}_{2, K}(q, q^{-1}) =\allowbreak{} 2 \sum_{k=1}^K 2 k(q -\allowbreak{} 1) D_{K,k} =\allowbreak{} 4(q -\allowbreak{} 1)\sum_{k=1}^K k D_{K,k}$. Finally, $2 k = 2 \iff k = 1$ whereas $1 \cdot k = 2 \iff k = 2$ and $(2 + 1) - 1 = 2$, and subtracting the cleared Bring--Schwinger cubics at $c_2 = 0$ and $c_2 =\allowbreak{} \mu_1^2 \widetilde{c}_{2, K}(q, q^{-1})$ yields $\mu_1^2 [2]_q \widetilde{\Delta}_{B_3, K}(q^{-1}) =\allowbreak{} 0$, contradicting $\mu_1^2 > 0$, $[2]_q > 0$, and $\widetilde{\Delta}_{B_3, K}(q^{-1}) >\allowbreak{} 0$.
+\end{proof}
+
+\phantomsection\label{rem:kutzelnigg-hybridization-and-zero-fit-lvap-comparison}\begin{proposition}[{Pauling residual entropy of ice: $W_1 = 3/2$}]
   \label{prop:ice-pauling-residual}
   \blockannot[compiled]{prop:ice-pauling-residual}{QOU.Molecular.pauling_multiplicity}{quantum-observable-universe/molecular-construction/ice-pauling-residual.md}
   \uses{def:h2o-molecular-braid}
