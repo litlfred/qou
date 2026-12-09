@@ -177,6 +177,7 @@ export default chapter({
         "neutron-outer-radiative-dressing",
         "beta-transfer-matrix-per-quark-scale",
         "fcc-gamow-teller-halflife-selection",
+        "inner-gamma-w-radiative-box-beta-shift-conjecture",
       ],
     }),
     section({
