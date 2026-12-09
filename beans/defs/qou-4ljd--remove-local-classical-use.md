@@ -1,14 +1,14 @@
 ---
 # qou-4ljd
 title: Remove local classical use (722 declarations whose own term is classical)
-status: in-progress
+status: completed
 type: epic
 priority: medium
 tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-09T13:39:09Z
+updated_at: 2026-12-09T14:24:20Z
 parent: qou-ifwe
 ---
 
@@ -33,3 +33,5 @@ Slice 2 on the 35 stratum-changing declarations: PR #11785, issue #11784, triage
 Draft #11832 stalled 2,037 commits behind main, so its net diff is re-applied in PR #12969, which supersedes it. The ratchet scripts/local-classical-ratchet.py is a strict lean-qa row with a fresh baseline of 1,422 uses in 558 files. The 19 files that pass lean-direct are included. Held back as unverified (missing non-QOU oleans): DividedPowerSL2Tower, GrothendieckPeriodDownstreamConjectures, OcneanuCoherentTower, JimboEveryNMinPoly, CechSphereFine, CechSplit. RothSiegelBound moved to QOU/Transcendental/MathlibExt and was not re-applied. strangler-ratchet-diff is clean on all 10 ratchets.
 
 - 2026-12-09T13:39Z (merge-steward): Shrank `docs/audits/coev-routing-baseline.json` `36 -> 34` modules / `86 -> 75` (`-11` quantities; `24` Lean modules `GREEN`, `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13310 (`e6589352950d75d65e498e15073fd0e7a46d949f` -> `d383d7381f3329101ab34ffdb9a0a7f33bf473fc`).
+
+Closed post-merge: landed on origin/main in PR #13310 (d383d7381f3).
