@@ -354,6 +354,9 @@ export default chapter({
         "sdp-regime-switch-table-data",
         "sdp-regime-switch-interpretation",
         "alpha-decay-gamow-tunneling",
+        "row2-coulson-bent-and-bcs-alpha-preformation",
+        "row2-coulson-bent-and-bcs-alpha-preformation-proof",
+        "row2-coulson-bent-and-bcs-alpha-preformation-comparison",
       ],
     }),
 

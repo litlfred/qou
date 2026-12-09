@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bec5ba2bdbb3",
+          "ts": "7f880ba0fe23",
+          "lean": "f1b0ed484f20"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot04-w5c7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:14:00.000Z",
+        "reviewed_sha": "7558df31cd8c98a95b1537e493e7e8907d9adacf",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of thm:row2-coulson-bent-and-bcs-alpha-preformation / prf:row2-coulson-bent-and-bcs-alpha-preformation and Stage-T2 declarations kutzelnigg_row2_gate_dichotomy, coulson_bent_simplex_ratios, coulson_orbital_conservation_cleared, coulson_directionality_cleared_identities, skein_cube_eq_step_cube_mul_bar_factor, coulson_bent_s_reduction_increases_cos_theta, bcs_kramers_pair_condensation_laws, actinide_valence_doublet_omega_cancellation_and_ratio, and coulson_bent_and_bcs_kramers_package in QOU/Chemistry/CoulsonBentRow2Hybridization.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T06:14:00.000Z"
+}
