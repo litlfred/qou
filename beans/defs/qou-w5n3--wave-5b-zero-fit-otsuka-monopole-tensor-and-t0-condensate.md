@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w5n3
-title: "Wave-5B Gap-Closure 3 \u2014 Zero-Fit Otsuka Monopole Tensor (1f_{7/2} Iron-Peak) Spin-Saturation Law & T = 0 N \u2248 Z Deuteron Condensate (OtsukaMonopoleTensor.lean, A = 17..56 3.81% -> < 1.8%, 56Fe < 0.8%)"
-status: todo
+# qou-w5n3
+title: Wave-5B Gap-Closure 3 — Zero-Fit Otsuka Monopole Tensor (1f_{7/2} Iron-Peak) Spin-Saturation Law & T = 0 N ≈ Z Deuteron Condensate (OtsukaMonopoleTensor.lean, A = 17..56 3.81% -> < 1.8%, 56Fe < 0.8%)
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T10:51:43Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -130,3 +129,5 @@ Execute strictly under the serialized Lean lock (/tmp/qou-lean-gate.lock, ≤ 3�
 * **Row-2 Lack of 1p Core & Coulson–Bent Hybridization (qou-w5c7):**  
   * H. A. Bent, *An appraisal of valence-bond structures and hybridization in compounds of the first-row elements*, *Chem. Rev.* **61** (1961), 275–311.  
   * W. Kutzelnigg, *Chemical bonding in higher main group elements*, *Angew. Chem. Int. Ed.* **23** (1984), 272–295.
+
+- 2026-12-09T10:51Z (merge-steward): Completed Wave-5B Gap-Closure 3 (`QOU.Nuclear.OtsukaMonopoleTensor` Stage-`T2` `0 sorry` + 85-dps witness: zero-fit Otsuka monopole tensor `1f_{7/2}` spin-saturation law + `T=0` `N≈Z` deuteron condensate across iron-peak `A = 17..56` `1.2115%` median / `56Fe` `+0.269%` `12.9x` cut; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13300 (`7fec16861e68b8ba4ec0802e963bf189183d591d` -> `7c2432fb9bf19a0d007e6ad7fc5d47f823591f47`).
