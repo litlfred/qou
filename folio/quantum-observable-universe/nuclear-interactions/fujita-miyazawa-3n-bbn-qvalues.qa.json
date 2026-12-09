@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1609522dfb2a",
+          "ts": "751ba002bdf5",
+          "lean": "dd7bad4b433f",
+          "lean_statement": "992ed89ea09e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a2-w7a1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T12:03:54.334Z",
+        "reviewed_sha": "ad3e4736f6528454e2a03166c35b5ce56f0127e2",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of prop:fujita-miyazawa-3n-bbn-qvalues / prf:fujita-miyazawa-3n-bbn-qvalues and Stage-T2 package fujita_miyazawa_three_body_and_bbn_qvalues_package in QOU/Nuclear/FujitaMiyazawaThreeBodyAndBbnQValues.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 field_simp, 0 classical, 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T12:03:54.334Z"
+}
