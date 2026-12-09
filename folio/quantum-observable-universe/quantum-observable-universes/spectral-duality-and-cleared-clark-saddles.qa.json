@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a5b68f6baa4",
+          "ts": "300f5d2482fc",
+          "lean": "8993d8a4c31d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:ws2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T14:04:00.000Z",
+        "reviewed_sha": "d3815e3b75a2f3f5dec1d6329349155dfcee4aa8",
+        "notes": "Verified 1-to-1 clause-by-clause correspondence between all 4 items of thm:spectral-duality-and-cleared-clark-saddles / prf:spectral-duality-and-cleared-clark-saddles and spectral_duality_and_cleared_clark_saddles_package (plus clearedCauchyNumerator_eval_pole_ne_zero, endpoint_sign_alternation, adjacent_poles_strict_opposite_sign, and qLaplacian_cleared_cauchy_interlacing_saddles) in QOU/Core/SpectralDualityAndClarkResolvent.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field], 0 Matrix)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T14:04:00.000Z"
+}

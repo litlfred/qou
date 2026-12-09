@@ -5,7 +5,11 @@ export default remark({
   title: "Algebraic setting and downstream consequences of the Bring-residue resolvent",
   interprets: "prop:bring-residue-resolvent",
   tags: ["bring-surface", "residue", "resolvent", "alpha-shift"],
-  uses: ["prop:bring-residue-resolvent"],
+  uses: [
+    "prop:bring-residue-resolvent",
+    "thm:spectral-duality-and-cleared-clark-saddles",
+  ],
+  cites: ["cima-matheson-ross2006"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): | [fine-structure observation](#rem:fine-structure-observation) | $1/\\alpha_{\\rm EM} = q \\cdot [9]_q \\cdot [10]_q + 2/(3\\pi)$ | $9$ and $10$ (genus-4 pair) |" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): of the [Bring zero mode](#prop:em-coupling-bring-zero-mode),\n   identifying the contour integral with a specific Bloch-group\n   class on Bring's surface (the open computational sub-problem\n   already scoped there)" },
