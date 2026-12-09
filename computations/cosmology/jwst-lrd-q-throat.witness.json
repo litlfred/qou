@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T17:16:52.042961+00:00",
-  "commitSha": "b71b28f3680af23a5fb1f3921da5124c48ed67cc",
+  "computedAt": "2026-12-09T17:41:44.480548+00:00",
+  "commitSha": "f6a11ffedf52ca0174a81d5b355b3ebec49970a2",
   "assertions": [
     {
       "name": "skein_discriminant_d_sq_minus_h_sq_eq_4_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "jwst-lrd-q-throat",
   "scriptFile": "jwst_lrd_q_throat_95dps.py",
-  "scriptHash": "9e122b4c12f8",
-  "scriptCommitSha": "bc7c245066380c6db1d7976b6e05b19c1c567fa1",
+  "scriptHash": "7cc3444d246c",
+  "scriptCommitSha": "f6a11ffedf52ca0174a81d5b355b3ebec49970a2",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 95,
@@ -82,7 +82,7 @@
     ],
     "reproduce": "python3 -u computations/cosmology/jwst_lrd_q_throat_95dps.py"
   },
-  "description": "95-dps (mp.mp.dps = 100, zero float64, zero fitted parameters, selected = none) differential-q redshift and Gabriel's-horn throat probe for JWST Little Red Dots (qou-lr2s, LRD-1..LRD-5, LRD-OI-02): evaluates exact Bring-Schwinger alpha_EM(q) logarithmic elasticities across Form A, Form B, and conditional Bloch-B_3 Form C, Hecke 2-strand and Reeb lever arms, Delta-q-eliminated intra-object differential slope ratios, q-Gaussian Gabriel's-horn wing FWHM inflation factors across Delta q / q_0 in {1e-4, 5e-4, 7.3e-4, 1e-3}, and Phase-1 outer-rim VLT/Keck |Delta alpha / alpha| < 1e-5 compliance.",
+  "description": "95-dps (100 compute dps via set_compute_dps(100), zero float64, zero fitted parameters, selected = none) differential-q redshift and Gabriel's-horn throat probe for JWST Little Red Dots (qou-lr2s, LRD-1..LRD-5, LRD-OI-02): evaluates exact Bring-Schwinger alpha_EM(q) logarithmic elasticities across Form A, Form B, and conditional Bloch-B_3 Form C, Hecke 2-strand and Reeb lever arms, Delta-q-eliminated intra-object differential slope ratios, q-Gaussian Gabriel's-horn wing FWHM inflation factors across Delta q / q_0 in {1e-4, 5e-4, 7.3e-4, 1e-3}, and Phase-1 outer-rim VLT/Keck |Delta alpha / alpha| < 1e-5 compliance.",
   "contentBlock": "thm:gabriels-horn-differential-redshift",
   "parameters": {
     "compute_dps": 100,
