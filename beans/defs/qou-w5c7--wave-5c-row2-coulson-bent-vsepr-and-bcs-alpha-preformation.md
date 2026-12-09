@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w5c7
-title: "Wave-5C Gap-Closure 7 \u2014 Row-2 Lack-of-1p-Core Coulson\u2013Bent 2s\u20132p VSEPR Rehybridization (NH\u2083, H\u2082O \u00b10.05\u00b0 in 1 : 4/3 Ratio) & BCS Kramers u_m\u00b2 v_m\u00b2 \u03b1-Preformation (0.125 -> < 0.08 dex, CoulsonBentRow2Hybridization.lean)"
-status: todo
+# qou-w5c7
+title: 'Wave-5C Gap-Closure 7 — Row-2 Lack-of-1p-Core Coulson–Bent 2s–2p VSEPR Rehybridization (NH₃, H₂O ±0.05° in 1 : 4/3 Ratio) & BCS Kramers u_m² v_m² α-Preformation (0.125 -> < 0.08 dex, CoulsonBentRow2Hybridization.lean)'
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T10:22:17Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -92,3 +91,5 @@ Execute strictly under the serialized Lean lock (/tmp/qou-lean-gate.lock, ≤ 3�
 * **Row-2 Lack of 1p Core & Coulson–Bent Hybridization (qou-w5c7):**  
   * H. A. Bent, *An appraisal of valence-bond structures and hybridization in compounds of the first-row elements*, *Chem. Rev.* **61** (1961), 275–311.  
   * W. Kutzelnigg, *Chemical bonding in higher main group elements*, *Angew. Chem. Int. Ed.* **23** (1984), 272–295.
+
+- 2026-12-09T10:22Z (merge-steward): Completed Wave-5C Gap-Closure 7 (`QOU.Chemistry.CoulsonBentRow2Hybridization` Stage-`T2` `0 sorry` + 85-dps witnesses: row-2 VSEPR `NH_3 -0.0167°`, `H_2O -0.0406°`, `C_2H_4 +0.0126°` + BCS Kramers actinide `α`-preformation `0.0683 dex` median / `238U 3.96%` / `232Th 1.2%`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13297 (`e22ec6a622328e8a4fe7652a71e9ec4d91cb93a6` -> `70fbf81b87e2d3adf07ac37caa3abdbbe0e08b25`).

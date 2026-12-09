@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T10:13:54Z
+updated_at: 2026-12-09T10:22:17Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -94,7 +94,7 @@ Owner-approved Wave-5 Post-Wave-4 Gap-Closure Rollout (2026-12-09, `/tmp/qou6.md
 - [ ] `qou-w5m4` (`todo`): Dispersive inelastic `T₁(0, Q²)` magnetic-polarizability subtraction & Breit–Darwin recoil closing `Δm_np < 2.5 keV` (`< 0.20%`) and `Q_{β⁻}(n) < 0.30%`;
 - [x] `qou-w5e5` (completed in `#13291` @ `bb585ff3c4a0`): Two-stage projective GQW electroweak threshold RG (`N_H = 2` Type-B Higgs & bar-chiral `M_R(q₀)`) + bottle-vs-beam `τ_n(q₀)` discriminator (`QOU/StandardModel/TwoStageWeinbergThresholdRG.lean`);
 - [ ] `qou-w5l6` (`in-progress`): Unconditional Stage-`T2` `[CommRing R]` `N_c = 3` `ℤ/3ℤ` color-singlet equipartition discharge of `TypeBMuonCountertermClass` (`+211.21 ppb -> -1.025 ppb` `[Derived]`, `QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean`);
-- [ ] `qou-w5c7` (`todo`): Row-2 lack-of-`1p`-core Coulson–Bent `2s–2p` VSEPR rehybridization (`NH₃, H₂O ±0.05°`) & BCS Kramers `u_m² v_m²` `α`-preformation (`< 0.08 dex`, `QOU/Chemistry/CoulsonBentRow2Hybridization.lean`).
+- [x] `qou-w5c7` (completed in `#13297` @ `70fbf81b87e2`): Row-2 lack-of-`1p`-core Coulson–Bent `2s–2p` VSEPR rehybridization (`NH₃, H₂O ±0.05°`) & BCS Kramers `u_m² v_m²` `α`-preformation (`< 0.08 dex`, `QOU/Chemistry/CoulsonBentRow2Hybridization.lean`).
 
 Owner-approved Wave-6 Standard Model Full 27-Monomial `L_SM` Closure Rollout (2026-12-09, `/tmp/qou7.md`, sequenced right after Wave-5, linked under `qou-spz0` / `qou-5vkl` / `qou-10v9`):
 - [x] `qou-w6s1` (completed in `#13293` @ `1f3ecd7ee32f`): Sector I Op `#4` — Strong CP (`θ̄_tree = 0` eliminating `θ = π`) coexisting with `J_CP ≠ 0` via complex nearest-neighbor (`z₁₃ = 0`) skew-Cayley `SU(3)` over `GaussPair R` (`QOU/StandardModel/StrongCPNearestNeighborSU3.lean`);
