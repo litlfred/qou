@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-equatorial-polar-kinetic-and-simplicial-hodge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:equatorial-polar-kinetic-and-simplicial-hodge",
+  "kind": "proof",
+  "title": "Twisted-Leibniz unitary cancellation, incidence double-counting, boundary edge-share splitting, and Garland triangle-link sums of squares",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
+    "papers/quantum-observable-universe/blocks/conj-one-cell-edge-share-rule"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge.equatorial_polar_kinetic_and_simplicial_hodge_package",
+  "text": "equatorial-polar-kinetic-and-simplicial-hodge-proof.md",
+  "provenance": "authored"
+}

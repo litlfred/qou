@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["evaluate_all_blocks","evaluate_all_blocks_letters","evaluate_all_blocks_letters_capped"]};
+window.SIDEBAR_ITEMS = {"fn":["evaluate_all_blocks","evaluate_all_blocks_letters","evaluate_all_blocks_letters_capped","karapetiants_samko_folded_eigenvalues"]};

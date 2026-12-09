@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81882,
+ "pages": 81898,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2233,10 +2233,6 @@
   {
    "page": "en/rust-api/hecke_engine/rational_round/index.html",
    "href": "../CLARABEL_PRECISION_PLAN.md"
-  },
-  {
-   "page": "en/rust-api/hecke_engine/sdp_verifier/index.html",
-   "href": "../../RUST_INTEGRATION.md"
   },
   {
    "page": "en/rust-api/hecke_engine/sturm_psd/index.html",
