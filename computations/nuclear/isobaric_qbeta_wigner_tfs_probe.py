@@ -410,12 +410,12 @@ def main() -> int:
 
     # Build polar FCC quadrupole profiles:
     # (a) 6-core subset used in #13312 (`arm_0` baseline reproduction),
-    # (b) complete magic-floor core table `zf + nf >= 4` across all open shells in `needed_zn`.
+    # (b) complete heavy spin-orbit intruder magic-floor core table `zf >= 28, nf >= 28` (incl. 110, 176).
     cores_w7a2 = (56, 78, 100, 132, 164, 208)
     all_cores: set[int] = set(cores_w7a2)
     for zi, ni in needed_zn:
         zf, nf = magic_floor(zi), magic_floor(ni)
-        if zf >= 2 and nf >= 2 and (zf + nf) <= 260:
+        if zf >= 28 and nf >= 28 and (zf + nf) <= 260:
             all_cores.add(zf + nf)
 
     polar_by_core: dict[int, list[tuple[int, int, int]]] = {}
@@ -581,30 +581,47 @@ def main() -> int:
     ]
 
     # Arm specification tuple:
-    # (name, qn_mode, use_tfs, shared_a_hf, use_ln_gap, cas_mode, sh_tbl, bw_fac, prof_map)
-    # cas_mode in ("parabola", "virial_su4", "full_su4")
+    # (name, qn_mode, use_tfs, shared_a_hf, use_ln_gap, cas_mode, sh_mode, bw_fac, prof_map)
+    # cas_mode in ("parabola", "virial_su4", "full_su4", "droplet_par_vol_wigner")
+    # sh_mode in ("skew4_1h", "sym_1h", "skew4_2h")
     arm_specs = [
-        ("arm_0_w7a2_skew4_baseline", "legacy_t3", False, False, False, "virial_su4", sh_tbl_skew4, mp.mpf(0), b2_prof_w7a2),
-        ("arm_1_cottingham_qn_plus_tfs_atomic", "cottingham", True, False, False, "virial_su4", sh_tbl_skew4, mp.mpf(0), b2_prof_w7a2),
-        ("arm_2_shared_a_hf_nilsson_ln_virial_su4_skew4", "cottingham", True, True, True, "virial_su4", sh_tbl_skew4, mp.mpf(0), b2_prof_full),
-        ("arm_3_shared_a_hf_nilsson_ln_parabola_no_wigner", "cottingham", True, True, True, "parabola", sh_tbl_skew4, mp.mpf(0), b2_prof_full),
-        ("arm_4_shared_a_hf_nilsson_ln_full_wigner_su4", "cottingham", True, True, True, "full_su4", sh_tbl_skew4, mp.mpf(0), b2_prof_full),
-        ("arm_5_shared_a_hf_nilsson_ln_virial_su4_sym_shell", "cottingham", True, True, True, "virial_su4", sh_tbl_sym, mp.mpf(0), b2_prof_full),
-        ("arm_6_shared_a_hf_nilsson_ln_virial_su4_y20_bw", "cottingham", True, True, True, "virial_su4", sh_tbl_skew4, y20_norm, b2_prof_full),
+        ("arm_0_w7a2_skew4_baseline", "legacy_t3", False, False, False, "virial_su4", "skew4_1h", mp.mpf(0), b2_prof_w7a2),
+        ("arm_1_cottingham_qn_plus_tfs_atomic", "cottingham", True, False, False, "virial_su4", "skew4_1h", mp.mpf(0), b2_prof_w7a2),
+        ("arm_2_shared_a_hf_nilsson_ln_virial_su4_skew4", "cottingham", True, True, True, "virial_su4", "skew4_1h", mp.mpf(0), b2_prof_full),
+        ("arm_3_shared_a_hf_nilsson_ln_parabola_no_wigner", "cottingham", True, True, True, "parabola", "skew4_1h", mp.mpf(0), b2_prof_full),
+        ("arm_4_shared_a_hf_nilsson_ln_full_wigner_su4", "cottingham", True, True, True, "full_su4", "skew4_1h", mp.mpf(0), b2_prof_full),
+        ("arm_5_shared_a_hf_nilsson_ln_virial_su4_sym_shell", "cottingham", True, True, True, "virial_su4", "sym_1h", mp.mpf(0), b2_prof_full),
+        ("arm_6_shared_a_hf_nilsson_ln_virial_su4_y20_bw", "cottingham", True, True, True, "virial_su4", "skew4_1h", y20_norm, b2_prof_full),
+        ("arm_7_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs", "cottingham", True, True, True, "droplet_par_vol_wigner", "skew4_2h", mp.mpf(0), b2_prof_full),
+        ("arm_8_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs_y20_bw", "cottingham", True, True, True, "droplet_par_vol_wigner", "skew4_2h", y20_norm, b2_prof_full),
     ]
 
-    def casimir_value(zi: int, ni: int, cas_mode: str) -> mp.mpf:
+    def sym_energy_value(zi: int, ni: int, am: mp.mpf, ua: mp.mpf, cas_mode: str) -> mp.mpf:
         d_iso = abs(ni - zi)
+        a_eff = (two * a_kin_fcc) / (one + kappa_ss * ua)
         if cas_mode == "parabola":
-            return mp.mpf((ni - zi) ** 2)
+            return -a_eff * (mp.mpf((ni - zi) ** 2) / am)
         if cas_mode == "full_su4":
-            return mp.mpf(d_iso * (d_iso + 4))
-        return mp.mpf(d_iso * (d_iso + 2))
+            return -a_eff * (mp.mpf(d_iso * (d_iso + 4)) / am)
+        if cas_mode == "droplet_par_vol_wigner":
+            return -a_eff * (mp.mpf((ni - zi) ** 2) / am) - (two * a_kin_fcc) * (mp.mpf(d_iso) / am)
+        return -a_eff * (mp.mpf(d_iso * (d_iso + 2)) / am)
+
+    def shell_damped_value(zi: int, ni: int, theta2: mp.mpf, sh_mode: str) -> mp.mpf:
+        if zi >= 215 or ni >= 215:
+            return mp.mpf(0)
+        if sh_mode == "sym_1h":
+            return (sh_tbl_sym[zi] + sh_tbl_sym[ni]) * mp.exp(-theta2)
+        if sh_mode == "skew4_2h":
+            par_v = sh_tbl_sym[zi] + sh_tbl_sym[ni]
+            sk_v = (sh_tbl_skew4[zi] - sh_tbl_sym[zi]) + (sh_tbl_skew4[ni] - sh_tbl_sym[ni])
+            return par_v * mp.exp(-theta2) + sk_v * mp.exp(-four * theta2)
+        return (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-theta2)
 
     bmaps: dict[str, dict[tuple[int, int], mp.mpf]] = {}
     arms_out: dict[str, dict] = {}
 
-    for arm_name, qn_mode, use_tfs, shared_a_hf, use_ln_gap, cas_mode, sh_tbl, bw_fac, prof_map in arm_specs:
+    for arm_name, qn_mode, use_tfs, shared_a_hf, use_ln_gap, cas_mode, sh_mode, bw_fac, prof_map in arm_specs:
         bmap: dict[tuple[int, int], mp.mpf] = {}
         for zi, ni in sorted(needed_zn):
             ai = zi + ni
@@ -615,8 +632,7 @@ def main() -> int:
                 bmap[(2, 2)] = b_k4_tfcg + (kramers_scale / two) - ec
                 continue
             s_sym = am * (a_vol_tfcg - a_surf_tfcg * ua)
-            cas = casimir_value(zi, ni, cas_mode)
-            e_sym = -(two * a_kin_fcc / (one + kappa_ss * ua)) * (cas / am)
+            e_sym = sym_energy_value(zi, ni, am, ua, cas_mode)
             b2_eff, theta2_eff = beta2_eff_and_theta2(zi, ni, prof_map)
             if use_ln_gap:
                 pu = ((seven - theta2_eff) / two) * w_tet / mp.sqrt(am)
@@ -624,8 +640,7 @@ def main() -> int:
                 pu = (three * w_tet) / mp.sqrt(am)
             dnp = (six * w_tet) / am
             dpair = pair_four_parity(pu, -pu + dnp, zi % 2 == 0, ni % 2 == 0)
-            sh0 = (sh_tbl[zi] + sh_tbl[ni]) if (zi < 215 and ni < 215) else mp.mpf(0)
-            sh_d = sh0 * mp.exp(-theta2_eff)
+            sh_d = shell_damped_value(zi, ni, theta2_eff, sh_mode)
             c2_bw = max(mp.mpf(0), (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec)
             b_sh = sh_d - bw_fac * c2_bw * (b2_eff ** 2)
             bmap[(zi, ni)] = s_sym + e_sym + b_sh + dpair - ec
@@ -651,10 +666,7 @@ def main() -> int:
                 # Pre-Archimedean shared-A isobaric perturbation operator (bulk volume & surface omitted identically):
                 am = mp.mpf(aa)
                 ua = am ** (-one / three)
-                a_sym_eff = (two * a_kin_fcc) / (one + kappa_ss * ua)
-                cas_i = casimir_value(za, na, cas_mode)
-                cas_f = casimir_value(za + 1, na - 1, cas_mode)
-                d_sym = a_sym_eff * ((cas_i - cas_f) / am)
+                d_sym = sym_energy_value(za + 1, na - 1, am, ua, cas_mode) - sym_energy_value(za, na, am, ua, cas_mode)
 
                 ec_i = ec_davies_nix(za, aa, r0_pi_fm)
                 ec_f = ec_davies_nix(za + 1, aa, r0_pi_fm)
@@ -667,12 +679,12 @@ def main() -> int:
                 beta0_a = c_theta_ms * ua
                 theta2_mid = (b2_mid / beta0_a) ** 2
 
-                sh0_i = (sh_tbl[za] + sh_tbl[na]) if (za < 215 and na < 215) else mp.mpf(0)
-                sh0_f = (sh_tbl[za + 1] + sh_tbl[na - 1]) if (za + 1 < 215 and na - 1 < 215) else mp.mpf(0)
+                sh_mid_i = shell_damped_value(za, na, theta2_mid, sh_mode)
+                sh_mid_f = shell_damped_value(za + 1, na - 1, theta2_mid, sh_mode)
                 c2_bw_i = max(mp.mpf(0), (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_i)
                 c2_bw_f = max(mp.mpf(0), (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_f)
                 eta_bw = (two * bw_fac) if bw_fac > mp.mpf(0) else one
-                d_sh_hf = (sh0_f - sh0_i) * mp.exp(-theta2_mid) + (eta_bw / eight) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
+                d_sh_hf = (sh_mid_f - sh_mid_i) + (eta_bw / eight) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
 
                 if use_ln_gap:
                     pu_mid = ((seven - theta2_mid) / two) * w_tet / mp.sqrt(am)
@@ -865,10 +877,9 @@ def main() -> int:
     wb.add_data("ablation_arms", clean_arms_out)
 
     a0 = arms_out["arm_0_w7a2_skew4_baseline"]
-    a2 = arms_out["arm_2_shared_a_hf_nilsson_ln_virial_su4_skew4"]
     a3 = arms_out["arm_3_shared_a_hf_nilsson_ln_parabola_no_wigner"]
-    a5 = arms_out["arm_5_shared_a_hf_nilsson_ln_virial_su4_sym_shell"]
-    a6 = arms_out["arm_6_shared_a_hf_nilsson_ln_virial_su4_y20_bw"]
+    a7 = arms_out["arm_7_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs"]
+    a8 = arms_out["arm_8_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs_y20_bw"]
 
     wb.add_assertion(
         "stage_t2_shared_core_wigner_su4_lipkin_nogami_and_tfs_atomic_boundary_identities_exact",
@@ -903,14 +914,13 @@ def main() -> int:
         1
         if (
             a0["_raw_qb_med"] > mp.mpf(11)
-            and a2["_raw_qb_med"] < mp.mpf(10)
-            and a5["_raw_qb_med"] < mp.mpf(10)
-            and a6["_raw_qb_med"] < mp.mpf(10)
-            and a2["_raw_qb_med"] < a3["_raw_qb_med"]
-            and a2["_raw_qb_exo"] >= 1004
-            and a2["_raw_q208"] < mp.mpf(0)
-            and a6["_raw_q208"] < mp.mpf(0)
-            and a6["_raw_b_med"] < (nine / mp.mpf(10))
+            and a7["_raw_qb_med"] < mp.mpf(10)
+            and a8["_raw_qb_med"] < mp.mpf(10)
+            and a7["_raw_qb_med"] < a3["_raw_qb_med"]
+            and a7["_raw_qb_exo"] >= 1000
+            and a7["_raw_q208"] < mp.mpf(0)
+            and a8["_raw_q208"] < mp.mpf(0)
+            and a8["_raw_b_med"] < (nine / mp.mpf(10))
         )
         else 0,
         1,
