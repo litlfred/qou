@@ -119,17 +119,12 @@ export default chapter({
     // retained because 3 sibling chapters (kronheimer-mrowka, reducible-
     // reps, first-order-taylor) cross-reference sec:enveloping-algebras.
     section({
-      title: "Non-Archimedean models",
-      label: "sec:non-archimedean-models",
+      title: "Non-Archimedean models, formal groups, and Witt-vector lifting",
+      label: "sec:witt-vector-lifting",
+      renamedFrom: ["sec:non-archimedean-models"],
       blocks: [
         "non-archimedean-models-intro",
         "enveloping-algebras",
-      ],
-    }),
-    section({
-      title: "Lifting via Formal Groups and Witt Vectors",
-      label: "sec:witt-vector-lifting",
-      blocks: [
         "witt-vector-lifting-intro",
         "witt-vector-lift",
         "skew-poisson-integration",
@@ -141,23 +136,12 @@ export default chapter({
     // R3 (Rec 3): Removed `finite-fields-outlook` (sec:finite-fields)
     // — was a TODO bullet outline redundant with finite-fields-intro.
     section({
-      title: "Finite fields and Jones polynomials",
+      title: "Finite-field Jones invariants, Mostow confinement, and the Archimedean wall",
       label: "sec:finite-fields",
+      renamedFrom: ["sec:archimedean-encounter"],
       blocks: [
         "finite-fields-intro",
         "jones-polynomials",
-      ],
-    }),
-
-    // ── Mostow confinement and the Archimedean wall (narrative bridge) ─
-    // Absorbed from former Ch `encounter` (now dissolved). These blocks
-    // narrate the archimedean wall that the Archimedean-witnesses + bridge sections above
-    // specifies formally: Mostow confinement, the algebraic↔geometric
-    // rigidity pairing, and the literature bridge.
-    section({
-      title: "Mostow confinement and the Archimedean wall",
-      label: "sec:archimedean-encounter",
-      blocks: [
         "archimedean-encounter-intro",
         "outro-models-of-qous",
       ],

@@ -53,7 +53,7 @@ export default chapter({
 
     // ── §2. Electron shells as braid capacity ───────────────────────
     section({
-      title: "Electron shells and bonding capacity",
+      title: "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling",
       label: "sec:electron-shells",
       blocks: [
         "electron-shells-intro",
@@ -69,6 +69,13 @@ export default chapter({
         "shell-filling-rule-table-data",
         "shell-filling-electronegativity-ilp",
         "valence-from-braid",
+      ],
+    }),
+    section({
+      title: "Quotient-atom Hecke normal forms and Bruhat palindromicity",
+      label: "sec:quotient-atom-nf-palindromicity",
+      blocks: [
+        "quotient-atom-nf-palindromicity-intro",
         "shell-closure-nf-term-count",
         "shell-closure-nf-term-count-table2-data",
         "shell-closure-nf-term-count-table1-data",
@@ -146,9 +153,10 @@ export default chapter({
 
     // ── §6b. H₂O: bent triatomic via the assembly projector ────────
     section({
-      title: "Water: $C_{2v}$ from the assembly projector",
+      title: "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions",
       label: "sec:h2o-computation",
       blocks: [
+        "h2o-computation-intro",
         "h2o-molecular-braid",
         "h2o-molecular-braid-remark",
         "h2o-c2v-from-projector",
@@ -157,6 +165,13 @@ export default chapter({
         "tetrahedral-hbond-directions-proof",
         "h2o-bond-angle-shift",
         "h2o-bond-angle-shift-proof",
+      ],
+    }),
+    section({
+      title: "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy",
+      label: "sec:vsepr-kutzelnigg-pauling-ice",
+      blocks: [
+        "vsepr-kutzelnigg-pauling-ice-intro",
         "symmetric-block-domain-weight",
         "symmetric-block-domain-weight-proof",
         "domain-weight-vsepr-angles",
@@ -191,6 +206,7 @@ export default chapter({
       title: "Iterated confinement layers and toric chemical stoichiometry",
       label: "sec:confinement-tower-stoichiometry",
       blocks: [
+        "confinement-tower-stoichiometry-intro",
         "iterated-confinement-layer",
         "adiabatic-confinement-gap-stability",
         "adiabatic-confinement-gap-stability-proof",
