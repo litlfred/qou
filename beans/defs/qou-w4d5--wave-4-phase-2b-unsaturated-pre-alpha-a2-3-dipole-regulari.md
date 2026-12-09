@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w4d5
-title: "Wave-4 Phase 2B \u2014 Unsaturated Pre-\u03b1 (A = 2, 3) Dipole-Regularized Coupled \u00b3S\u2081\u2013\u00b3D\u2081 Deuteron System (G = diag(8,1) Self-Adjoint) & Hall\u2013Post K_3 Triton Identity (RT-08, RT-09, RT-10)"
-status: todo
+# qou-w4d5
+title: Wave-4 Phase 2B — Unsaturated Pre-α (A = 2, 3) Dipole-Regularized Coupled ³S₁–³D₁ Deuteron System (G = diag(8,1) Self-Adjoint) & Hall–Post K_3 Triton Identity (RT-08, RT-09, RT-10)
+status: completed
 type: task
 priority: high
-parent: qou-10v9
 created_at: 2026-12-09T04:57:20Z
-updated_at: 2026-12-09T04:57:20Z
+updated_at: 2026-12-09T10:13:55Z
+parent: qou-10v9
 ---
 
 Owner-approved Wave-4 Phase 2B specification (v2.0 Post-Red-Team Scrub; enforces `RT-08`, `RT-09`, `RT-10`, and `REQ-GLOBAL-01..06`).
@@ -129,3 +128,5 @@ Execute strictly after Slot 01 drains `#13276`–`#13280` and the 7 saved Wave-2
   • R. L. Hall & H. R. Post, *Many-particle systems: IV. Short-range interactions*, *Proc. Phys. Soc.* **90** (1967), 381–396.  
   • T. E. O. Ericson & W. Weise, *Pions and Nuclei*, Clarendon Press, Oxford (1988), §3.4–3.6.  
   • R. Machleidt, K. Holinde & Ch. Elster, *The Bonn meson-exchange model for the nucleon-nucleon interaction*, *Phys. Rep.* **149** (1987), 1–89 (Appendix A, dipole-regularized coordinate-space Y\_0, Y\_2).
+
+- 2026-12-09T10:13Z (merge-steward): Completed Wave-4 Phase 2B (`5/5` Wave-4 PRs complete! `QOU.Nuclear.DeuteronAndHallPostThreeBody` Stage-`T2` `0 sorry` + 85-dps witness: coupled `3S1-3D1` deuteron `-1.87%` / `+3.21%` + Watson-FCC `3He-3H` `-0.783%`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13296 (`ecd27e4bfb927d1da2ddaf712ec750f30c048354` -> `d8f6fb01fe2b9060c4bc13db6c2f0b8f2dd9d6a8`).

@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T09:51:12Z
+updated_at: 2026-12-09T10:13:54Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -85,7 +85,7 @@ Owner-approved Wave-4 Zero-Fit Algebraic & Scorecard Closures (2026-12-09, v2.0 
 - [x] `qou-w4n1` (completed in `#13290` @ `4190c0d01b23`): Wave-4 Phase 1B — Unified Zero-Fit Nuclear Functional `B★★(Z, N)` & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (`RT-01`, 0 Bulk Double-Count);
 - [x] `qou-w4s4` (completed in `#13285` @ `728e98e3b834`): Wave-4 Phase 1C — Closing Spacetime `[OPEN]` Interfaces: `TL_3`/`H_3` `(2,1)` `AW(3)` `q`-Heun Accessory Map, Unimodular `T_d` Cometric `O(h)` Viscosity Cancellation, & `2 ↔ 3` Pachner Regge Cocycle (`RT-06, RT-07`);
 - [x] `qou-w4m3` (completed in `#13294` @ `7135a5198ae6`): Wave-4 Phase 2A — First-Principles `Δm_np` Closure: Corrected Relativistic Elastic Born Cottingham `(I_0, I_2)` + `SU(6)` Diquark `Q_iso` + `#13260` Type-B Strong Split (`RT-04, RT-05`);
-- [ ] `qou-w4d5`: Wave-4 Phase 2B — Unsaturated Pre-α (`A = 2, 3`) Dipole-Regularized Coupled `³S₁–³D₁` Deuteron System (`G = diag(8,1)` Self-Adjoint) & Hall–Post `K_3` Triton Identity (`RT-08, RT-09, RT-10`).
+- [x] `qou-w4d5` (completed in `#13296` @ `d8f6fb01fe2b`): Wave-4 Phase 2B — Unsaturated Pre-α (`A = 2, 3`) Dipole-Regularized Coupled `³S₁–³D₁` Deuteron System (`G = diag(8,1)` Self-Adjoint) & Hall–Post `K_3` Triton Identity (`RT-08, RT-09, RT-10`).
 
 Owner-approved Wave-5 Post-Wave-4 Gap-Closure Rollout (2026-12-09, `/tmp/qou6.md`, linked under `qou-spz0` / `qou-5vkl` / `qou-10v9`):
 - [ ] `qou-w5n1` (`in-progress`): Davies–Nix Yukawa-folded `1/r` Maxwell Coulomb + FCC droplet surface-symmetry stiffening + Nilsson–Strutinsky prolate `ΔB_def(β₂)` (`QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean`);
