@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "abaf71d9d12c",
+          "ts": "011ec0eb095c",
+          "lean": "a3c24799d3a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:54:26.913Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Exact 4-item Stage-T2 equivalence verified line-by-line between thm:bstarstar-exact-difference-laws / prf:bstarstar-exact-difference-laws and QOU.Nuclear.UnifiedHamiltonianDifferenceLaws.unified_bstarstar_difference_laws_package over generic [CommRing R] and strict linearly ordered commutative ring K (Item 1 mirror_pair_isolates_yukawa_coulomb + mirror_doublet_cleared_site_coulomb; Item 2 isobaric_beta_cancels_bulk + isobaric_beta_oddA_cancels_pairing; Item 3 alpha_step_parity_invariance_and_oddA_cancellation + alpha_evenA_pairing_envelope_bound + alpha_magic_shell_cliff_jump; Item 4 massNumberChannel_preserves_mirror_and_beta + zeroMeanBandSum_cleared; 0 sorry, 0 [Field], 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T05:54:26.913Z"
+}
