@@ -60,3 +60,19 @@ All 4 blocks verified to have `0` incoming references across `folio/`, `computat
 - **Flattened `1`-block stub `sec:mass-endomorphism-opener`** into `sec:mass-endomorphism-mass-identity` (`renamedFrom: ["sec:mass-endomorphism-opener"]`, `12` blocks opening with `mass-endomorphism-opener-intro`).
 - **Closed headless `sec:mass-endomorphism-topological-mass` (`13 -> 14` blocks)** with new lead `topological-mass-decomposition-intro`.
 - **Merged `2`-block stub `sec:hecke-chi-closed-forms` + `7`-block `sec:hecke-chi-closed-forms-chi-per-irrep`** under live label `sec:hecke-chi-closed-forms` (`renamedFrom: ["sec:hecke-chi-closed-forms-chi-per-irrep"]`, `9` blocks, reuniting `chi-v3-closed-form-proof` with `chi-v3-closed-form-proof-table-data`).
+
+
+---
+
+## 4. Lean Umbrella Root-Coverage Wiring (`qou-trt3` — `QOU.{Confinement,EightfoldWay,StandardModel}`)
+
+Compiled `31` direct (`33` cone-checked) `0 sorry`, `0 axiom`, `0 Float`, `0 critical/major` lint modules via `scripts/lean-direct-cone.sh -k -j 1` (`done: ok=33, up-to-date=2 in 85s, err=0`) and inserted sorted imports into `folio/quantum-observable-universe/lean/QOU.lean`:
+
+- **`QOU` transitive root closure (`scripts/lean-root-coverage-audit.py`):** `4,394 -> 4,425` (`+31` modules; `NOT in the root`: `2,179 -> 2,148`)
+  - `QOU.StandardModel`: `88 -> 64` missing (`-24`)
+  - `QOU.Confinement`: `65 -> 59` missing (`-6`)
+  - `QOU.EightfoldWay`: `4 -> 3` missing (`-1`)
+- **Wired modules (`31`):**
+  - `QOU.Confinement`: `MatrixTestCertificate`, `QBetaChiralityMarkovGap`, `QBetaChiralitySymmetricPoint`, `QBetaLongoDimensionState`, `QBetaSharedTraceRule`, `transfer_matrix_identities`
+  - `QOU.EightfoldWay`: `PionTypedCrossingReduction`
+  - `QOU.StandardModel`: `AlphaEmTreeNotSpecht`, `AnnularLabelUniversalTrace`, `AxialVectorCoincidence`, `BondWordFermiChannel`, `CSGramKappaAlgebraic`, `ColourRankZ16Chirality`, `ColourSingletUniqueCharacter`, `CubeRootFrobeniusSwap`, `FramingIsAChoice`, `HurwitzOmegaCyclesImaginaryUnits`, `HyperchargeScaleNotAnomalyFixed`, `KummerRootChoiceTorsor`, `MatterPairChannelClasses`, `MirrorInvariantNeutron`, `NeutralVLineCoev`, `PhotonVertexConjugacyGauge`, `QuarkBraidChargeObstruction`, `RankFourReadingsDiffer`, `RealStructureCannotPickSignL`, `SectorTracialStateUniqueness`, `StrandComponentLedger`, `TwistSeparationContent`, `TypeBFoldingChiralityObstruction`, `WritheChargeLeavesNoHypercharge`
