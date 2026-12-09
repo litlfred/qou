@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w4m3
-title: "Wave-4 Phase 2A \u2014 First-Principles \u0394m_np Closure: Corrected Relativistic Elastic Born Cottingham (I_0, I_2) + SU(6) Diquark Q_iso + #13260 Type-B Strong Split (RT-04, RT-05)"
-status: todo
+# qou-w4m3
+title: 'Wave-4 Phase 2A — First-Principles Δm_np Closure: Corrected Relativistic Elastic Born Cottingham (I_0, I_2) + SU(6) Diquark Q_iso + #13260 Type-B Strong Split (RT-04, RT-05)'
+status: completed
 type: task
 priority: high
-parent: qou-10v9
 created_at: 2026-12-09T04:57:20Z
-updated_at: 2026-12-09T04:57:20Z
+updated_at: 2026-12-09T09:51:12Z
+parent: qou-10v9
 ---
 
 Owner-approved Wave-4 Phase 2A specification (v2.0 Post-Red-Team Scrub; enforces `RT-04`, `RT-05`, and `REQ-GLOBAL-01..06`).
@@ -127,3 +126,5 @@ Execute strictly after Slot 01 drains `#13276`–`#13280` and the 7 saved Wave-2
   • R. L. Hall & H. R. Post, *Many-particle systems: IV. Short-range interactions*, *Proc. Phys. Soc.* **90** (1967), 381–396.  
   • T. E. O. Ericson & W. Weise, *Pions and Nuclei*, Clarendon Press, Oxford (1988), §3.4–3.6.  
   • R. Machleidt, K. Holinde & Ch. Elster, *The Bonn meson-exchange model for the nucleon-nucleon interaction*, *Phys. Rep.* **149** (1987), 1–89 (Appendix A, dipole-regularized coordinate-space Y\_0, Y\_2).
+
+- 2026-12-09T09:51Z (merge-steward): Completed Wave-4 Phase 2A (`QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity` Stage-`T2` `0 sorry` + 1-theorem Stage-`T5` `CottinghamElasticBornReal.lean` + 85-dps witness: relativistic elastic Born Cottingham + `SU(6)` diquark `Q_iso` + `#13260` Type-B strong split `Δm_np = 1.3044 MeV` `+0.855%`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13294 (`dfeab5b5fbffbc868d1dfe3331792299218f4843` -> `7135a5198ae641cf5198e84bae907dcca394d007`).
