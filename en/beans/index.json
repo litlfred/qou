@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2245,
+      "count": 2250,
       "unit": "open beans"
     }
   },
@@ -10868,7 +10868,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:54Z",
-      "updatedAt": "2026-12-04T09:41:05Z",
+      "updatedAt": "2026-12-09T00:40:04Z",
       "preview": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding t",
       "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
       "page": "qou-10v9/"
@@ -21887,34 +21887,34 @@
       "page": "qou-5ovu/"
     },
     {
-      "id": "qou-5p1k--package-p1-log-free-equatorial-polar-kinetic-split-simplic",
-      "title": "Package P1 \\u2014 Log-free equatorial polar kinetic split, nu_{q0}/nu_1 = 1.004537 ratio & glued simplicial Hodge-2 trace 16 N_alpha - 3 F_int (reconciled with #13259 & T3 valence cap, 0 kappa_SV fit)",
-      "status": "todo",
+      "id": "qou-5p1k",
+      "title": "Package P1 — Log-free equatorial polar kinetic split, nu_{q0}/nu_1 = 1.004537 ratio & glued simplicial Hodge-2 trace 16 N_alpha - 3 F_int (reconciled with #13259 & T3 valence cap, 0 kappa_SV fit)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:00Z",
-      "preview": "Owner-approved Package P1 under `qou-spz0`: formalize log-free equatorial polar kinetic split, `nu_{q0}/nu_1 = 1.004537` ratio, and glued simplicial Hodge-2 trace `16 N_alpha - 3 F_int`, reconciled with `#13259` and `T3` valence cap (`0` `kappa_SV` fit).",
+      "updatedAt": "2026-12-09T00:36:54Z",
+      "preview": "Owner-approved Package P1 under `qou-spz0`: formalize log-free equatorial polar kinetic split, `nu_{q0}/nu_1 = 1.004537` ratio, and glued simplicial Hodge-2 trace `16 N_alpha - 3 F_int`, reconciled with `#13259` and `T3` valence cap (`0` `kappa_SV` fit).\n\n- 2026-12-09T00:36Z (merge-steward): Completed (Stage-T2 QOU/FluidDynamics/EquatorialPolarKineticAndSimplicialHodge.lean + Garland-Oppenheim lin",
       "file": "beans/defs/qou-5p1k--package-p1-log-free-equatorial-polar-kinetic-split-simplic.md",
-      "page": "qou-5p1k--package-p1-log-free-equatorial-polar-kinetic-split-simplic/"
+      "page": "qou-5p1k/"
     },
     {
-      "id": "qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3",
-      "title": "Package P2 \\u2014 Radical-free Hoefsmit/Specht H_3(q) Borromean V^3 diquark polarization & trace-free charge quadrupole Q_iso (0 fitted CG/QED)",
-      "status": "todo",
+      "id": "qou-5p2n",
+      "title": "Package P2 — Radical-free Hoefsmit/Specht H_3(q) Borromean V^3 diquark polarization & trace-free charge quadrupole Q_iso (0 fitted CG/QED)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:00Z",
-      "preview": "Owner-approved Package P2 under `qou-spz0`: formalize radical-free Hoefsmit/Specht `H_3(q)` Borromean `V^3` diquark polarization and trace-free charge quadrupole `Q_iso` (`0` fitted CG/QED).",
+      "updatedAt": "2026-12-08T22:56:14Z",
+      "preview": "Owner-approved Package P2 under `qou-spz0`: formalize radical-free Hoefsmit/Specht `H_3(q)` Borromean `V^3` diquark polarization and trace-free charge quadrupole `Q_iso` (`0` fitted CG/QED).\n\n- 2026-12-08T22:56Z (merge-steward): Completed (Stage-T2 pre-fibre [CommRing R] QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean [0 Matrix, 0 radicals, 0 [Field], 0 field_simp, 0 classical, 0 R] + 85-dps witn",
       "file": "beans/defs/qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3.md",
-      "page": "qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3/"
+      "page": "qou-5p2n/"
     },
     {
       "id": "qou-5p3j",
@@ -21932,19 +21932,19 @@
       "page": "qou-5p3j/"
     },
     {
-      "id": "qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche",
-      "title": "Package P4 \\u2014 Artin B_3 N5-to-4_1/Borromean conjugation (sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V), analytical Frechet J_{mu,12} & [Conditional] 2-loop benchmark probe",
-      "status": "todo",
+      "id": "qou-5p4m",
+      "title": "Package P4 — Artin B_3 N5-to-4_1/Borromean conjugation (sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V), analytical Frechet J_{mu,12} & [Conditional] 2-loop benchmark probe",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T20:30:00Z",
-      "preview": "Owner-approved Package P4 under `qou-spz0`: formalize Artin `B_3` `N5`-to-`4_1`/Borromean conjugation (`sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V`), analytical Frechet `J_{mu,12}`, and `[Conditional]` 2-loop benchmark probe.",
+      "updatedAt": "2026-12-09T00:09:53Z",
+      "preview": "Owner-approved Package P4 under `qou-spz0`: formalize Artin `B_3` `N5`-to-`4_1`/Borromean conjugation (`sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V`), analytical Frechet `J_{mu,12}`, and `[Conditional]` 2-loop benchmark probe.\n\n- 2026-12-09T00:09Z (merge-steward): Completed (Stage-T0/T2 QOU/MassTheory/MuonN5ConnectorAndFrechet.lean Artin B_3 N5-to-4_1/Borromean conjugation sigma_0^-2 beta_mu beta_e",
       "file": "beans/defs/qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche.md",
-      "page": "qou-5p4m--package-p4-artin-b3-n5-to-4-1-borromean-conjugation-freche/"
+      "page": "qou-5p4m/"
     },
     {
       "id": "qou-5p5s",
@@ -33612,6 +33612,156 @@
       "page": "qou-abzr/"
     },
     {
+      "id": "qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit",
+      "title": "Wave-3 Accuracy 6 \\u2014 De-select scan-chosen kaon-to-pion ratio m_{K\\u00b1}/m_{\\u03c0\\u00b1} ([Selected] -> [Conditional]/[Derived]) & zero-fit 1-loop electroweak RG running sin^2 \\u03b8_W(0) = 3/8 -> sin^2 \\u03b8_W(M_Z) = 0.23122 with M_W, M_Z predictions",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T00:40:04Z",
+      "preview": "Owner-approved Wave-3 Accuracy 6 under `qou-10v9`: de-select the scan-chosen kaon-to-pion ratio $m_{K^\\pm}/m_{\\pi^\\pm}$ (`[Selected] -> [Conditional]/[Derived]`) and derive zero-fit 1-loop electroweak RG running $\\sin^2\\theta_W(0) = 3/8 \\to \\sin^2\\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c), strictly zero-fit.",
+      "file": "beans/defs/qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit.md",
+      "page": "qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit/"
+    },
+    {
+      "id": "qou-ac1r--inner-gamma-w-radiative-box-axial-dressing-and-atomic-elec",
+      "title": "Inner \\u03b3W radiative box \\u0394_R^V(\\u03b1(q_0), v_weak), axial dressing \\u03b4_RC^\\u03bb, and atomic electron-binding boundary shift \\u0394B_e(Z) for free-neutron lifetime \\u03c4_n (+4.29% -> <1%) and superallowed Ft (+1.34% -> <0.5%; closes qou-serz)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T23:08:55Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
+      "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (closes `qou-serz`): derive and formalize the inner $\\gamma W$ radiative box $\\Delta_R^V(\\alpha(q_0), v_{\\mathrm{weak}})$, axial dressing $\\delta_{\\mathrm{RC}}^\\lambda$, and atomic electron-binding boundary shift $\\Delta B_e(Z)$ for free-neutron lifetime $\\tau_n$ (`+4.29% -> <1%`) and superallowed $0^+ \\to 0^+$ $\\mathcal{F}t$ (`+1.34% -> <",
+      "file": "beans/defs/qou-ac1r--inner-gamma-w-radiative-box-axial-dressing-and-atomic-elec.md",
+      "page": "qou-ac1r--inner-gamma-w-radiative-box-axial-dressing-and-atomic-elec/"
+    },
+    {
+      "id": "qou-ac2t--tf-cg-half-twist-skein-framing-proof-and-k2-sphere-density",
+      "title": "TF-CG half-twist skein framing proof (s = q^(2-k/2)/[2]_q, 3.79% mean / 2.26% weighted binding) + K2 sphere-density (r_0 = \\u03bb\\u0304_\\u03c0, a_kin = 8.0224 MeV) Pauli-ladder scale unification across 2,542 nuclides and 1,009 Q_{\\u03b2\\u207b} transitions (qou-8d6i)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T23:08:55Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
+      "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (`qou-8d6i`): formalize the `TF-CG` half-twist skein framing proof ($s = q^{2 - k/2}/[2]_q$, `3.79%` mean / `2.26%` weighted binding) and `K2` sphere-density ($r_0 = \\bar{\\lambda}_\\pi$, $a_{\\mathrm{kin}} = 8.0224\\,\\mathrm{MeV}$) Pauli-ladder scale unification across all `2,542` nuclides and `1,009` $Q_{\\beta^-}$ transitions (`0` fitted par",
+      "file": "beans/defs/qou-ac2t--tf-cg-half-twist-skein-framing-proof-and-k2-sphere-density.md",
+      "page": "qou-ac2t--tf-cg-half-twist-skein-framing-proof-and-k2-sphere-density/"
+    },
+    {
+      "id": "qou-ac3b--inter-nucleon-color-tube-extensive-channel-and-3a-strand-s",
+      "title": "Inter-nucleon color-tube extensive channel (conj:inter-nucleon-color-tube) and 3A-strand state-sum derivation of q_0 M_1(q_0\\u207b\\u00b9) (qou-0c19, qou-h1e0: heavy binding volume deficit 5.8% -> <2% & nuclear rest mass 0.058% -> <0.02%)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T23:08:55Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
+      "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (`qou-0c19`, `qou-h1e0`): derive and formalize the inter-nucleon color-tube extensive channel (`conj:inter-nucleon-color-tube`) and $3A$-strand state-sum derivation of $q_0 M_1(q_0^{-1})$, reducing the heavy-nuclide binding volume deficit (`5.8% -> <2%`) and nuclear rest-mass residual (`0.058% -> <0.02%`) with zero fitted constants.",
+      "file": "beans/defs/qou-ac3b--inter-nucleon-color-tube-extensive-channel-and-3a-strand-s.md",
+      "page": "qou-ac3b--inter-nucleon-color-tube-extensive-channel-and-3a-strand-s/"
+    },
+    {
+      "id": "qou-ac4d--purge-empirical-e-oh-literal-from-l-vap-h2o-row-3-braid-ga",
+      "title": "Purge empirical E_OH = 458.9 kJ/mol literal from L_vap(H_2O) (wire QOU derived O\\u2013H bond energy), derive row-3 sp^3 -> pure-p braid-gap switch for \\u03b8(H_2S), and attack AlphaEmTwoLoopBlochSchwingerClass Bloch-B_3 two-loop [Derived] discharge",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T23:08:55Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
+      "preview": "Owner-approved Next-Wave Accuracy package under `qou-10v9`: (1) purge the empirical $E_{\\mathrm{OH}} = 458.9\\,\\mathrm{kJ/mol}$ literal from $L_{\\mathrm{vap}}(\\mathrm{H_2O})$ by wiring the QOU derived O–H bond energy, (2) derive the row-3 $sp^3 \\to \\text{pure-}p$ braid-gap switch for $\\theta(\\mathrm{H_2S})$, and (3) attack `AlphaEmTwoLoopBlochSchwingerClass` Bloch-$B_3$ two-loop `[Derived]` dischar",
+      "file": "beans/defs/qou-ac4d--purge-empirical-e-oh-literal-from-l-vap-h2o-row-3-braid-ga.md",
+      "page": "qou-ac4d--purge-empirical-e-oh-literal-from-l-vap-h2o-row-3-braid-ga/"
+    },
+    {
+      "id": "qou-ac5a--wave-3-accuracy-1-self-consistent-1051-emitter-heavy-alpha",
+      "title": "Wave-3 Accuracy 1 \\u2014 Self-consistent 1,051-emitter heavy \\u03b1-decay Q_\\u03b1 on #13272 radial-star B\\u2605(Z,N) & Fr\\u00f6man quadrupole-deformed prolate actinide WKB barrier thinning (222Rn, 226Ra, 238U)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T00:40:04Z",
+      "preview": "Owner-approved Wave-3 Accuracy 1 under `qou-10v9` (assigned to `Slot 04` `ws17`): derive and evaluate self-consistent `1,051`-emitter heavy $\\alpha$-decay $Q_\\alpha$ on `#13272` radial-star $B^\\star(Z,N)$ together with Fröman quadrupole-deformed prolate actinide WKB barrier thinning (${}^{222}\\mathrm{Rn}, {}^{226}\\mathrm{Ra}, {}^{238}\\mathrm{U}$), addressing `ACCURACY.md` Table 3.5a–b (`192.4% / 3",
+      "file": "beans/defs/qou-ac5a--wave-3-accuracy-1-self-consistent-1051-emitter-heavy-alpha.md",
+      "page": "qou-ac5a--wave-3-accuracy-1-self-consistent-1051-emitter-heavy-alpha/"
+    },
+    {
+      "id": "qou-ac6s--wave-3-accuracy-2-strand-framing-mayer-jensen-spin-orbit-m",
+      "title": "Wave-3 Accuracy 2 \\u2014 Strand-framing Mayer\\u2013Jensen spin\\u2013orbit magic-shell closures (0.58 MeV/step kink), A10 StrongChargeSymmetric mirror placement, and Yukawa surface-diffuseness 36-mirror-pair Coulomb (23.2% -> 1.78% median)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T00:40:04Z",
+      "preview": "Owner-approved Wave-3 Accuracy 2 under `qou-10v9`: derive and formalize strand-framing Mayer–Jensen spin–orbit magic-shell closures (`0.58 MeV/step` kink), `A10` `StrongChargeSymmetric` mirror placement, and Yukawa surface-diffuseness `36`-mirror-pair Coulomb (`23.2% -> 1.78%` median), addressing `ACCURACY.md` Priority #3 & Table 3.3a, strictly zero-fit.",
+      "file": "beans/defs/qou-ac6s--wave-3-accuracy-2-strand-framing-mayer-jensen-spin-orbit-m.md",
+      "page": "qou-ac6s--wave-3-accuracy-2-strand-framing-mayer-jensen-spin-orbit-m/"
+    },
+    {
+      "id": "qou-ac7c--wave-3-accuracy-3-cabibbo-vus-ademollo-gatto-flavor-breaki",
+      "title": "Wave-3 Accuracy 3 \\u2014 Cabibbo |V_us| (-9.24% / -24.4\\u03c3) SU(3)_F Ademollo\\u2013Gatto flavor-breaking Cayley dressing & \\u03bc_p/\\u03bc_n (-2.26%) vs. g_A^(0) (-0.67%) two-body pion-exchange magnetic-current split",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T00:40:04Z",
+      "preview": "Owner-approved Wave-3 Accuracy 3 under `qou-10v9`: derive and formalize Cabibbo $|V_{us}|$ (`-9.24%` / `-24.4σ`) $SU(3)_F$ Ademollo–Gatto flavor-breaking Cayley dressing and the $\\mu_p/\\mu_n$ (`-2.26%`) vs. $g_A^{(0)}$ (`-0.67%`) two-body pion-exchange magnetic-current split (`ACCURACY.md` Priority #5 & Table 3.4a notes `[16]–[17]`, respecting `both_close_iff`), strictly zero-fit.",
+      "file": "beans/defs/qou-ac7c--wave-3-accuracy-3-cabibbo-vus-ademollo-gatto-flavor-breaki.md",
+      "page": "qou-ac7c--wave-3-accuracy-3-cabibbo-vus-ademollo-gatto-flavor-breaki/"
+    },
+    {
+      "id": "qou-ac8h--wave-3-accuracy-4-composite-nuclear-beta-decay-half-lives",
+      "title": "Wave-3 Accuracy 4 \\u2014 Composite nuclear \\u03b2-decay half-lives t_{1/2} (3H -3.0%, 137Cs +9.5%) with inner radiative box \\u0394_R^V & finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 [Unclassified] Table 3.4a Q_{\\u03b2\\u207b} rows (71.7% median)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T00:40:04Z",
+      "preview": "Owner-approved Wave-3 Accuracy 4 under `qou-10v9`: derive and evaluate composite nuclear $\\beta$-decay half-lives $t_{1/2}$ (${}^3\\mathrm{H}$ `-3.0%`, ${}^{137}\\mathrm{Cs}$ `+9.5%`) with inner radiative box $\\Delta_R^V$ and finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 `[Unclassified]` Table 3.4a $Q_{\\beta^-}$ rows (`71.7%` median; `ACCURACY.md` §1c & Table 3.4a), stric",
+      "file": "beans/defs/qou-ac8h--wave-3-accuracy-4-composite-nuclear-beta-decay-half-lives.md",
+      "page": "qou-ac8h--wave-3-accuracy-4-composite-nuclear-beta-decay-half-lives/"
+    },
+    {
+      "id": "qou-ac9f--wave-3-accuracy-5-few-body-light-cluster-binding-a2-12-and",
+      "title": "Wave-3 Accuracy 5 \\u2014 Few-body light cluster binding (A=2..12: 2H, 3H, 6Li halo, 12C 3\\u03b1) & touching-dumb-bell 2\\u03b1 8Be -> 2\\u03b1 Gamow resonance width \\u0393(8Be) (-87.0%)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T00:40:04Z",
+      "updatedAt": "2026-12-09T00:40:04Z",
+      "preview": "Owner-approved Wave-3 Accuracy 5 under `qou-10v9`: derive and formalize few-body light cluster binding ($A=2..12$: ${}^2\\mathrm{H}, {}^3\\mathrm{H}, {}^6\\mathrm{Li}$ halo, ${}^{12}\\mathrm{C}$ $3\\alpha$) and the touching-dumb-bell $2\\alpha$ ${}^8\\mathrm{Be} \\to 2\\alpha$ Gamow resonance width $\\Gamma({}^8\\mathrm{Be})$ (`-87.0%`; `ACCURACY.md` Priority #7, Table 3.2a & Table 3.7b), strictly zero-fit.",
+      "file": "beans/defs/qou-ac9f--wave-3-accuracy-5-few-body-light-cluster-binding-a2-12-and.md",
+      "page": "qou-ac9f--wave-3-accuracy-5-few-body-light-cluster-binding-a2-12-and/"
+    },
+    {
       "id": "qou-acfc",
       "title": "A >= 5 alpha-cluster FCC saturation, 3-row Delta_lambda, & parameter-free r_0^FCC Coulomb iron-peak turnover",
       "status": "completed",
@@ -39580,8 +39730,8 @@
       "page": "qou-c9uj/"
     },
     {
-      "id": "qou-ca1y--compute-accelerator-1-karapetiants-samko-bar-involution-2x",
-      "title": "Compute Accelerator 1 \\u2014 Karapetiants\\u2013Samko bar-involution 2x basis folding + Yudovich cosymmetry analytic face quotient in 85-dps LP/SDP solvers (all_nuclides_sdp_admissibility_mp.py & joint_tower_sdp.rs)",
+      "id": "qou-ca1y",
+      "title": "Compute Accelerator 1 — Karapetiants–Samko bar-involution 2x basis folding + Yudovich cosymmetry analytic face quotient in 85-dps LP/SDP solvers (all_nuclides_sdp_admissibility_mp.py & joint_tower_sdp.rs)",
       "status": "todo",
       "type": "task",
       "priority": "high",
@@ -39589,25 +39739,25 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T21:32:59Z",
-      "updatedAt": "2026-12-08T21:32:59Z",
-      "preview": "Owner-approved Compute Accelerator 1 under `qou-spz0`: implement Karapetiants–Samko bar-involution 2x basis folding (`karapetiants-samko2001`) + Yudovich cosymmetry analytic face quotient (`yudovich1991`) in 85-dps LP/SDP solvers (`computations/all_nuclides_sdp_admissibility_mp.py` & `joint_tower_sdp.rs`).",
+      "updatedAt": "2026-12-09T00:09:53Z",
+      "preview": "Owner-approved Compute Accelerator 1 under `qou-spz0`: implement Karapetiants–Samko bar-involution 2x basis folding (`karapetiants-samko2001`) + Yudovich cosymmetry analytic face quotient (`yudovich1991`) in 85-dps LP/SDP solvers (`computations/all_nuclides_sdp_admissibility_mp.py` & `joint_tower_sdp.rs`).\n\n- 2026-12-09T00:09Z (merge-steward): Target complexity figure recorded: Karapetiants-Samko ",
       "file": "beans/defs/qou-ca1y--compute-accelerator-1-karapetiants-samko-bar-involution-2x.md",
-      "page": "qou-ca1y--compute-accelerator-1-karapetiants-samko-bar-involution-2x/"
+      "page": "qou-ca1y/"
     },
     {
-      "id": "qou-ca2a--compute-accelerator-2-crm-askey-wilson-aw3-q-heun-on-3-ter",
-      "title": "Compute Accelerator 2 \\u2014 CRM Askey\\u2013Wilson AW(3) / q-Heun O(N) 3-term Miller recurrence & Habiro rational pre-folding in _li_2_q_util.py / connector probes",
-      "status": "todo",
+      "id": "qou-ca2a",
+      "title": "Compute Accelerator 2 — CRM Askey–Wilson AW(3) / q-Heun O(N) 3-term Miller recurrence & Habiro rational pre-folding in _li_2_q_util.py / connector probes",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T21:32:59Z",
-      "updatedAt": "2026-12-08T21:32:59Z",
-      "preview": "Owner-approved Compute Accelerator 2 under `qou-spz0`: implement CRM Askey–Wilson `AW(3)` / `q`-Heun `O(N)` 3-term Miller recurrence (`baseilhac-martin-vinet-zhedanov2019`) and Habiro rational pre-folding in `_li_2_q_util.py` and connector probes.",
+      "updatedAt": "2026-12-09T00:09:53Z",
+      "preview": "Owner-approved Compute Accelerator 2 under `qou-spz0`: implement CRM Askey–Wilson `AW(3)` / `q`-Heun `O(N)` 3-term Miller recurrence (`baseilhac-martin-vinet-zhedanov2019`) and Habiro rational pre-folding in `_li_2_q_util.py` and connector probes.\n\n- 2026-12-09T00:09Z (merge-steward): Completed (Habiro-Chebyshev / AW(3) rational pre-folding in computations/_li_2_q_util.py + computations/probes/li2",
       "file": "beans/defs/qou-ca2a--compute-accelerator-2-crm-askey-wilson-aw3-q-heun-on-3-ter.md",
-      "page": "qou-ca2a--compute-accelerator-2-crm-askey-wilson-aw3-q-heun-on-3-ter/"
+      "page": "qou-ca2a/"
     },
     {
       "id": "qou-ca3j",
@@ -39623,6 +39773,21 @@
       "preview": "Owner-approved Compute Accelerator 3 under `qou-spz0` (bundled with `qou-5p3j`): implement Okounkov–Vershik `O(1)` Jucys–Murphy 4-row closed-form 2,542-nuclide 85-dps evaluator benchmarked against `computations/mass_table_comprehensive.py` (`A=17-56` mid-shell residual & `N=Z` Wigner cusp).\n\n- 2026-12-08T21:48Z (merge-steward): Completed (16.18 ms 85-dps O(1) 2,542-nuclide Okounkov-Vershik Jucys-M",
       "file": "beans/defs/qou-ca3j--compute-accelerator-3-okounkov-vershik-o1-jucys-murphy-4-r.md",
       "page": "qou-ca3j/"
+    },
+    {
+      "id": "qou-ca4f",
+      "title": "Compute Accelerator 4 — Exact h_A^m / (q-1)^{N+1} Folded-Walk Integer DP Engine & Certified [l_N, u_N] Rational Interval Pruner (QOU/PreTranscription/FoldedWalkJetCutoff.lean + computations/hecke/folded_walk_jet_engine.py, benchmarked against _exact_trace_engine.py & _habiro_coefficient_extract.py, citing ram2006, schwer2006, kapovich-leeb-millson2008)",
+      "status": "completed",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-spz0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-08T22:56:14Z",
+      "updatedAt": "2026-12-09T00:22:19Z",
+      "preview": "Owner-approved Compute Accelerator 4 under `qou-spz0`: formalize `QOU/PreTranscription/FoldedWalkJetCutoff.lean` and implement the exact $h_A^m / (q-1)^{N+1}$ Folded-Walk Integer DP Engine & certified $[l_N, u_N]$ rational interval pruner in `computations/hecke/folded_walk_jet_engine.py`, benchmarked against `computations/_exact_trace_engine.py` and `computations/_habiro_coefficient_extract.py`, c",
+      "file": "beans/defs/qou-ca4f--compute-accelerator-4-exact-ham-q-1n-1-folded-walk.md",
+      "page": "qou-ca4f/"
     },
     {
       "id": "qou-ca7s",
@@ -45695,7 +45860,7 @@
         "qou-egb0"
       ],
       "createdAt": "2026-12-08T20:30:00Z",
-      "updatedAt": "2026-12-08T22:20:01Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
       "preview": "Batch 2 under `qou-eg00` (sequenced after `ws2`+`ws3` result-completeness drains and `qou-egb0`): relocate pure-math sink remarks in Chapter 8 (`§§8.1–8.6`) and Chapters 10–11 into `sec:<chapter>-complements` (`0` physics chapters touched).\n\n- 2026-12-08T22:20Z (merge-steward handoff from #13267): Note Batch 1 (#13267) already completed Ch 8 [§§8.1-8.6] and Ch 10 (alongside Chs 1, 3, 4, 5); remain",
       "file": "beans/defs/qou-egb2--batch-2-ega-sga-complements-rollout-ch8-8-1-8-6-chs-10-11.md",
       "page": "qou-egb2/"
@@ -48815,8 +48980,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T19:02:38Z",
-      "preview": "Prove `[CommRing R] [Fintype R]` `GL_d(R) -> Equiv.Perm (Fin d -> R)` finite-orbit permutation dynamics retaining Hecke interference `h = q - q^-1 != 0` when `q != +-1`, collapsing to basis permutations (`'t Hooft 2016` contrast) only at `q = 1`; update `q-game-of-life-interpretation` / `models-of-qous/`.",
+      "updatedAt": "2026-12-08T23:08:55Z",
+      "preview": "Prove `[CommRing R] [Fintype R]` `GL_d(R) -> Equiv.Perm (Fin d -> R)` finite-orbit permutation dynamics retaining Hecke interference `h = q - q^-1 != 0` when `q != +-1`, collapsing to basis permutations (`'t Hooft 2016` contrast) only at `q = 1`; update `q-game-of-life-interpretation` / `models-of-qous/`.\n\nVerified quantum-walk / Dirac-CA literature anchors (2026-12-08):\n- `ibialynicki-birula1994`",
       "file": "beans/defs/qou-fr1t--finite-ring-r-cellular-automaton-specialization-and.md",
       "page": "qou-fr1t--finite-ring-r-cellular-automaton-specialization-and/"
     },
@@ -75342,19 +75507,21 @@
       "page": "qou-pt00--pre-transcription-and-functor-boundary-lean-paper-strangul/"
     },
     {
-      "id": "qou-pt01--tranche-0-1-upfront-t0-t5-functor-boundary-paper-architect",
-      "title": "Tranche 0+1 \\u2014 Move upfront T0..T5 functor-boundary architecture into paper (Ch. 0 / Ch. 2 / App. G citing Brugui\\u00e8res & Bressler\\u2013Gorokhovsky\\u2013Nest\\u2013Tsygan), wire pre-transcription 12th strict ratchet in lean-qa.py/strangler-ratchet-diff.py, split FunctorialQOUModelsAndNaturality.lean across T0..T4, lift pre-fibre Dirac modules, & generate 3,529-module triage",
-      "status": "todo",
+      "id": "qou-pt01",
+      "title": "Tranche 0+1 — Move upfront T0..T5 functor-boundary architecture into paper (Ch. 0 / Ch. 2 / App. G citing Bruguières & Bressler–Gorokhovsky–Nest–Tsygan), wire pre-transcription 12th strict ratchet in lean-qa.py/strangler-ratchet-diff.py, split FunctorialQOUModelsAndNaturality.lean across T0..T4, lift pre-fibre Dirac modules, & generate 3,529-module triage",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
-      "blocking": [],
+      "blocking": [
+        "qou-pt02"
+      ],
       "blockedBy": [],
       "createdAt": "2026-12-08T21:51:01Z",
-      "updatedAt": "2026-12-08T21:51:01Z",
+      "updatedAt": "2026-12-08T23:07:51Z",
       "preview": "Tranche 0+1 under `qou-5vkl` / `qou-pt00`:\n1. Move upfront `T0..T5` functor-boundary architecture into paper exposition (Ch. 0, Ch. 2, App. G) citing Bruguières modularization and Bressler–Gorokhovsky–Nest–Tsygan gerbe/algebroid structure;\n2. Wire `pre-transcription` as the 12th strict ratchet in `scripts/lean-qa.py` and `scripts/strangler-ratchet-diff.py`;\n3. Split `QOU/Core/FunctorialQOUModelsAn",
       "file": "beans/defs/qou-pt01--tranche-0-1-upfront-t0-t5-functor-boundary-paper-architect.md",
-      "page": "qou-pt01--tranche-0-1-upfront-t0-t5-functor-boundary-paper-architect/"
+      "page": "qou-pt01/"
     },
     {
       "id": "qou-pt02",
@@ -78702,7 +78869,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T21:05:39Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
       "preview": "Scrubbed `qspacetime` Block B: formalize `QOU/BringsSurface/BringJoukowskiQHeun.lean` (`P_6(z)^2 = z^6 (W-2)(W+2)(W-W_1)^2(W-W_2)^2` + rank-2 cyclic elimination to Takemura `q`-Heun) and `QOU/Core/AsynchronousEventQuasimetric.lean` (parameterized over any strand-supported `R_N`-algebra `A` with far-commutativity so 3-row Hecke `H_n` baryons survive alongside `TL_n`; genuine weighted-DAG `WithTop Q",
       "file": "beans/defs/qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn.md",
       "page": "qou-qs2b--bring-6--4-joukowski-q-heun-folding--hecke-safe-asyn/"
@@ -78738,7 +78905,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T21:05:39Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
       "preview": "Scrubbed `qspacetime` Block C: formalize `QOU/Core/FeffermanQMinkowskiContraction.lean` (`2 dz_par odot dsigma = -c_q^2 dtau^2 + q^-2 dz'^2`, `Ric = (hbar_q^2/2) dsigma^2`, reconciled with `FeffermanFibreSourceObstruction.lean` at `hbar_q = 1` and vanishing at `O(hbar_q^2)` as `q -> 1+`) and `QOU/BraidsAndKnots/NonAbelianStellarKronRemainder.lean` (unequal-leg division-free `1->4` `G_0 L_eff` + `[",
       "file": "beans/defs/qou-qs3c--fefferman-light-cone-q-minkowski-diagonalization--pp.md",
       "page": "qou-qs3c--fefferman-light-cone-q-minkowski-diagonalization--pp/"
@@ -84498,7 +84665,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-08T19:02:38Z",
+      "updatedAt": "2026-12-08T23:08:55Z",
       "preview": "Parent milestone tracking the eight owner-approved work packages (2026-12-08):\n1. `qou-hs4q`: Hardouin-Singer (2008) & Hendriks-Singer (1999) algebraic q-difference rational/coboundary hypertranscendence & `qou-tnz0` strangulation;\n2. `qou-fr1t`: Finite-ring `R` `[CommRing R] [Fintype R]` `GL_d(R)` permutation cellular-automaton specialization & `q=1` 't Hooft collapse;\n3. `qou-sz2a`: Explicit `Sp",
       "file": "beans/defs/qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula.md",
       "page": "qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula/"
@@ -109567,6 +109734,12 @@
     },
     {
       "kind": "blocker-closed",
+      "bean": "qou-pt01",
+      "blocks": "qou-pt02",
+      "detail": "is completed but still blocks `qou-pt02`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
       "bean": "qou-q377",
       "blocks": "qou-h72x",
       "detail": "is scrapped but still blocks `qou-h72x`, which is todo"
@@ -109636,12 +109809,6 @@
       "bean": "qou-za1a",
       "blocks": "qou-s028",
       "detail": "is completed but still blocks `qou-s028`, which is in-progress"
-    },
-    {
-      "kind": "blocking-unknown",
-      "bean": "qou-pt01",
-      "blocks": "qou-pt02",
-      "detail": "is named as blocking `qou-pt02` (in `qou-pt02`'s blocked_by:) but is not a bean in this store"
     }
   ],
   "planFindings": [],
@@ -109653,14 +109820,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 916,
+        "total": 926,
         "closed": 333,
-        "open": 583,
+        "open": 593,
         "inProgress": 27,
-        "todo": 556,
+        "todo": 566,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3635371179039301,
+        "share": 0.3596112311015119,
         "page": "qou-10v9/"
       },
       {
@@ -109862,13 +110029,13 @@
         "status": "in-progress",
         "epics": 39,
         "total": 613,
-        "closed": 400,
-        "open": 213,
+        "closed": 401,
+        "open": 212,
         "inProgress": 40,
-        "todo": 171,
+        "todo": 170,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6525285481239804,
+        "share": 0.6541598694942904,
         "page": "qou-5vkl/"
       },
       {
@@ -109888,9 +110055,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 428,
-    "openTotal": 2245,
-    "coveredOpen": 1803,
+    "orphanOpen": 424,
+    "openTotal": 2250,
+    "coveredOpen": 1812,
     "duplicateIds": 0
   }
 }

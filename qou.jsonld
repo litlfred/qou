@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/7ca8b98388c041620f808a64ac8c13a55f3fef6c",
-  "sourceCommitSha": "7ca8b98388c041620f808a64ac8c13a55f3fef6c",
-  "sourceTree": "36ddda166da1f2a39c1a2db8f53b1b38da5f9029",
-  "sourceCommitAt": "2026-12-08T23:19:38+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/690e213467017300730bdbf5bb4a613e83736163",
+  "sourceCommitSha": "690e213467017300730bdbf5bb4a613e83736163",
+  "sourceTree": "d3f177a7ba8c4f0047f68698f7dc3a4063b83bd5",
+  "sourceCommitAt": "2026-12-09T01:09:14+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -1783,9 +1783,9 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "strangler-guard",
       "title": "Strangler guard",
-      "description": "Keep a finished strangler finished. Use when a commit or PR touches Lean or a ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on main, or when starting or closing a strangler migration (transcendental boundary, per-theorem transcendental, generic base ring, MathlibExt namespace, divided powers, Coev routing, local classical use). Runs every strict lean-qa ratchet diff-scoped, so only crossings the change itself adds are reported, and refuses baseline growth.",
+      "description": "Keep a finished strangler finished. Use when a commit or PR touches Lean or a ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on main, or when starting or closing a strangler migration (transcendental boundary, per-theorem transcendental, generic base ring, MathlibExt namespace, divided powers, Coev routing, local classical use, pre-transcription functor boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the change itself adds are reported, and refuses baseline growth.",
       "instructionsPath": "skills/local/strangler-guard.md",
-      "instructionLines": 141,
+      "instructionLines": 156,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -15785,7 +15785,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30635,
+      "fileCount": 30688,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15817,7 +15817,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2065,
+      "fileCount": 2077,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -15851,7 +15851,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 14725,
+      "fileCount": 14731,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -16121,7 +16121,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 8393,
+      "fileCount": 8399,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
