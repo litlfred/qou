@@ -129,6 +129,12 @@ export default chapter({
         "shared-g-within-large-nc-band",
         "magnetic-axial-joint-closure",
         "magnetic-axial-g-tension",
+        // Stage-T2 annular-blob U(1)_A meson-nonet dichotomy (breaking
+        // NonetMixingUnconstrained) and first-order DualJet Borromean
+        // propagator scale + annular meridian quadrupole holonomy.
+        "nonet-annular-singlet-and-borromean-discharge",
+        "nonet-annular-singlet-and-borromean-discharge-proof",
+        "nonet-annular-singlet-and-borromean-discharge-comparison",
       ],
     }),
 

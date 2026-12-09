@@ -2503,6 +2503,9 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       symbol: "\\langle\\delta_R'\\rangle_{\\mathrm{rel}}",
       witnessFile: "computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json",
       witnessPath: "data.superallowed_00_and_atomic_electron_binding.mean_sirlin1967_rel_outer_delta_R_pct",
+      defaultPrecision: 3,
+      units: null,
+    }),
 
     // ── Cabibbo SU(3)_F Ademollo-Gatto dressing & Siegert-Miyazawa exchange magnetic moment (85 dps) ──
     cab_exch_q0_85dps: Object.freeze({

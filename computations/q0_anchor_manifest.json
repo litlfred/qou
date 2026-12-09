@@ -491,6 +491,7 @@
     "e_hartree_round23_normalization",
     "e_hartree_round24_molecular_reuse",
     "ecat_lp_dual_radical_geom_probe",
+    "eightfold_nonet_annular_and_cottingham_np_probe",
     "electroweak_bring_schwinger_bridge_probe",
     "electroweak_torus_schur_probe",
     "electroweak_unitarity_triangle_probe",
