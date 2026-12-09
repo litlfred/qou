@@ -411,6 +411,10 @@ export default chapter({
         "bstarstar-exact-difference-laws",
         "bstarstar-exact-difference-laws-proof",
         "unified-bstarstar-comparison",
+        "isobaric-perturbation-wigner-and-atomic-rearrangement",
+        "isobaric-perturbation-wigner-and-atomic-rearrangement-proof",
+        "isobaric-qbeta-wigner-tfs-conjecture",
+        "isobaric-perturbation-wigner-and-atomic-rearrangement-comparison",
       ],
     }),
 
