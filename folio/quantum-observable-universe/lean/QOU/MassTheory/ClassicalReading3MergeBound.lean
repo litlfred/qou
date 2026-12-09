@@ -97,7 +97,6 @@ theorem subsetSums_pos_of_mono (ℓ : Fin c → ℕ) {n : ℕ} (hn : ∑ i, ℓ 
 /-- Distinct sums come from distinct index sets, so covering `0, …, n` needs `n + 1 ≤ 2^c`. -/
 theorem succ_le_two_pow_of_pos (ℓ : Fin c → ℕ) {n : ℕ}
     (hpos : ∀ k ≤ n, 1 ≤ subsetSums ℓ k) : n + 1 ≤ 2 ^ c := by
-  classical
   have hdisj : (↑(range (n + 1)) : Set ℕ).PairwiseDisjoint
       (fun k => univ.filter fun s : Finset (Fin c) => ∑ i ∈ s, ℓ i = k) := by
     intro a _ b _ hab
@@ -132,7 +131,6 @@ theorem six_strands_three_cycles (ℓ : Fin c → ℕ) (hn : ∑ i, ℓ i = 6)
 theorem subsetSums_cons (r : ℕ) (ℓ : Fin c → ℕ) (k : ℕ) :
     subsetSums (Fin.cons r ℓ : Fin (c + 1) → ℕ) k =
       subsetSums ℓ k + if r ≤ k then subsetSums ℓ (k - r) else 0 := by
-  classical
   set L : Fin (c + 1) → ℕ := Fin.cons r ℓ with hL
   let pre : Finset (Fin (c + 1)) → Finset (Fin c) := fun t => univ.filter fun i => i.succ ∈ t
   have hmap : ∀ s : Finset (Fin c), ∑ i ∈ s.map (Fin.succEmb c), L i = ∑ i ∈ s, ℓ i := by

@@ -125,7 +125,6 @@ the parity-vectors are odd — proved here sorry-free. -/
 theorem parity_odd_card (A : ℕ) (hA : 1 ≤ A) :
     (Finset.univ.filter (fun s : Fin A → ZMod 2 => ∑ i, s i = 1)).card
       = 2 ^ (A - 1) := by
-  classical
   obtain ⟨B, rfl⟩ : ∃ B, A = B + 1 := ⟨A - 1, (Nat.succ_pred_eq_of_pos hA).symm⟩
   simp only [Nat.add_sub_cancel]
   -- `2^B = card (Fin B → ZMod 2)`.
@@ -190,7 +189,6 @@ theorem frobenius_positivity_filter
 theorem parity_even_card (A : ℕ) (hA : 1 ≤ A) :
     (Finset.univ.filter (fun s : Fin A → ZMod 2 => ∑ i, s i = 0)).card
       = 2 ^ (A - 1) := by
-  classical
   obtain ⟨B, rfl⟩ : ∃ B, A = B + 1 := ⟨A - 1, (Nat.succ_pred_eq_of_pos hA).symm⟩
   simp only [Nat.add_sub_cancel]
   have h2B : (2 : ℕ) ^ B = (Finset.univ : Finset (Fin B → ZMod 2)).card := by

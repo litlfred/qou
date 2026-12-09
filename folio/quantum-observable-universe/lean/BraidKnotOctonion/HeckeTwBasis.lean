@@ -215,7 +215,6 @@ theorem mulGen_mulGen_single_top (A : R) (w : Equiv.Perm (Fin (n + 2))) (c : R) 
 /-- The relation on a general element, by linearity. -/
 theorem mulGen_mulGen_top (A : R) (x : Hecke R (n + 2)) :
     mulGen A sTop (mulGen A sTop x) = A • mulGen A sTop x + x := by
-  classical
   induction x using Finsupp.induction_linear with
   | zero => simp [mulGen, Finsupp.sum_zero_index]
   | add p q hp hq =>

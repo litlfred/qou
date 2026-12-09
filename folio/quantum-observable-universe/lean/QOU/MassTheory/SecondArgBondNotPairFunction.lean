@@ -142,7 +142,6 @@ theorem weighted_diff_supported_on_multidim
     (h1 : ∀ i ∈ s, dim i = 1 → χ i = χ' i) :
     ∑ i ∈ s, y i * (χ i - χ' i)
       = ∑ i ∈ s.filter (fun i => dim i ≠ 1), y i * (χ i - χ' i) := by
-  classical
   rw [← Finset.sum_filter_add_sum_filter_not s (fun i => dim i ≠ 1)
         (fun i => y i * (χ i - χ' i))]
   have hzero : ∑ i ∈ s.filter (fun i => ¬ (dim i ≠ 1)), y i * (χ i - χ' i) = 0 := by
