@@ -5,5 +5,3 @@ The per-bond share is derived from three premises about how a nucleon places its
 The geometric-mean clause is not covered by this derivation. A bond is used when both its ends hold a pair there, and for any joint placement that weight is at most the smaller end share; the geometric mean of two unequal shares is strictly larger, so it is not such a weight. Independent ends give the product of the shares.
 
 Under the conjecture a nucleon with one to three bonds gives each bond its full weight, and the share a nucleon hands out is at most three bonds' worth. Both are proved.
-
-Lean: class `ThreeStrandPortCap` (over natural degrees) and theorems `share_eq_one_of_le_three`, `total_share_le_three` in [`ProductionBindingHypotheses.lean`](../lean/QOU/Nuclear/ProductionBindingHypotheses.lean); premises `SymmetricSaturatedStrandPlacement`, instance `threeStrandPortCap_of_placement`, consistency `cap3Strand_placement`, `bond_uses_one_pair`, `groundState_iff`, `groundState_occupancy_eq_cap3Strand`, and the edge results `geomean_not_joint`, `joint_of_independent` in [`ThreeStrandPortCapDerivation.lean`](../lean/QOU/Nuclear/ThreeStrandPortCapDerivation.lean).

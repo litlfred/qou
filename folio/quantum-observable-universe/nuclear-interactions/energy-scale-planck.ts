@@ -16,6 +16,7 @@ export default remark({
     "hecke-step",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`QOU.Observations.E0BraidClassUnit`) | (`QOU.Observations.E0ParityNoGo`) | (`QOU.Transcendental.Observations.E0PlanckReading.e0_not_energy`, `inv_hbar_not_time`) | (`energy_monomial_unique`) | (`planck_times_differ`) | (`e0_resolvent`)" },
     {
       kind: "status",
       date: "2026-12-09",

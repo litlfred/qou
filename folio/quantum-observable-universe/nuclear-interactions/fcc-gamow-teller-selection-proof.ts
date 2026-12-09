@@ -14,6 +14,7 @@ export default proof({
     ref: "qou:QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): superallowedMirror, mirrorHalf" },
     {
       kind: "status",
       date: "2026-12-08",

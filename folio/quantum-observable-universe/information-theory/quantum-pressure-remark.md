@@ -6,7 +6,7 @@ The bulk term is the volume derivative of $\ln Z_q$ at fixed boundary conditions
 $$
   P_q^{(\mathrm{boundary})} = \frac{\hbar_q^2}{V_q} \,\mathrm{tr}_{\mathrm{Ad}} \!\oint_{\partial U} \langle d_q K \,,\, d_q K \rangle_A,
 $$
-where $\langle\,\cdot\,,\,\cdot\,\rangle_A$ is the :refterm[Frobenius pairing]{#frobenius-pairing}. No term of $Z_q$ as defined produces it: for $N$ free knots, $\ln Z_q$ depends on the volume only through $N \ln V_q$, so $P_q V_q = N T_q$ exactly and the boundary term is zero ([the quantum ideal gas law](#prop:quantum-ideal-gas-law)). A nonzero boundary term needs a volume-dependent boundary contribution to $Z_q$, which is not constructed.
+where $\langle\,\cdot\,,\,\cdot\,\rangle_A$ is the :refterm[Frobenius pairing]{#frobenius-pairing}. No term of $Z_q$ as defined produces it: for $N$ free knots, $\ln Z_q$ depends on the volume only through $N \ln V_q$, so $P_q V_q = N T_q$ exactly and the boundary term is zero (the quantum ideal gas law). A nonzero boundary term needs a volume-dependent boundary contribution to $Z_q$, which is not constructed.
 
 The pressure $P_q$ is a thermodynamic pressure, the volume derivative of a free energy. The term $Q_q = -\tfrac{\hbar_q^2}{2}\Delta_q\sqrt{\rho}/\sqrt{\rho}$ of the [Madelung fluid](#rem:madelung-fluid), also called quantum pressure in the hydrodynamic literature, is a different object: a scalar potential in the Euler equation, not a derivative of $F_q$.
 

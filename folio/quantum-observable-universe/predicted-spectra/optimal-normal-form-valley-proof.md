@@ -7,5 +7,3 @@ Recall the two absorption rules of the [quotient ideals](#def:gs-quotient-ideals
 *Short words survive.* The empty word is not of the form $\sigma_i\sigma_{i+1}$ and has no last letter to remove, so neither rule applies to it. A single generator $\sigma_i$ has length $1$, while both rules only absorb words of length $2$ or more, so it survives too.
 
 *Counting.* By the first step the survivors lie among $\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}$, and by hypothesis 2 and the second step all of these are in $S$ and survive. These are $1 + (A - 1) = A$ distinct words, so the quotient normal form has exactly $A$ terms, one coefficient for each. $\square$
-
-This is the content of the Lean theorems `optimal_from_prefix_closed` (survivors lie in the standard basis) and `standardBasis_not_absorbable` (the standard basis words are never absorbed).

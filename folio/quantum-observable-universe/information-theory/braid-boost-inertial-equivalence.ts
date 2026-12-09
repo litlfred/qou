@@ -10,6 +10,7 @@ export default conjecture({
   },
   uses: ["def:categorical-hamiltonian", "def:mass-identity", "def:information-speed-of-light", "def:categorical-dirac-operator", "def:contact-affine-chart", "prop:q-heat-kernel-peter-weyl"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [mass--energy equivalence](#prop:mass-energy) | forward-link [$q$-heat kernel](#prop:q-heat-kernel-peter-weyl) | forward-link [mass--energy equivalence](#prop:mass-energy)" },
     {
       kind: "status",
       date: "2026-11-25",

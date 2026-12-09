@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale" },
   tags: ["beta-decay", "nine-strand", "quantum-dilogarithm"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `WeylBalancedFiniteQDilogScale` in [`NineStrandConditionalDischarge.lean`](../lean/QOU/Nuclear/NineStrandConditionalDischarge.lean)." },
     {
       kind: "status",
       date: "2026-12-07",

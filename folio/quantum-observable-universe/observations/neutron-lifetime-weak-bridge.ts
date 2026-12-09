@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass" },
   tags: ["weak-interaction", "neutron-lifetime"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `NeutronLifetimeWeakBridgeClass` and theorem `neutron_lifetime_weak_bridge_derived` in [`WeakDecayKMSPassivityAndCouplings.lean`](../lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean)." },
     {
       kind: "status",
       date: "2026-12-07",

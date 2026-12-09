@@ -6,6 +6,6 @@ Second, the boundary formally participates in the Hecke algebra. Momentum transf
 
 Third, the $q$-anomaly from $d_q^2 \neq 0$ is proposed to make the momentum transfer inelastic, with each interaction with the boundary shifting the action by $\delta \mathfrak{S}_q \propto \hbar_q^2$. This shift is not derived. If it holds, it gives a finite-size correction to the pressure.
 
-On that hypothesis, the [boundary pressure](#rem:quantum-pressure-remark) has no classical analogue and vanishes as $q \to 1$ (where $\hbar_q \to 0$). For the free knot gas whose partition function is constructed, the correction is zero: the corrected equation of state holds only with zero correction ([the quantum ideal gas law](#prop:quantum-ideal-gas-law)). 
+On that hypothesis, the [boundary pressure](#rem:quantum-pressure-remark) has no classical analogue and vanishes as $q \to 1$ (where $\hbar_q \to 0$). For the free knot gas whose partition function is constructed, the correction is zero: the corrected equation of state holds only with zero correction (the quantum ideal gas law). 
 
 Operationally, :refterm[quantum pressure]{#quantum-pressure} measures the rate at which the partition function scales under dilation of $U$. Expanding $U$ by $\delta V_q$ admits new knot configurations into $\mathrm{Conf}(U)$. As the Reeb bundle gains volume, geometrically longer braids become available. The pressure quantifies the structural information cost, measured in units of $T_q$, per unit volume of these newly available configurations.

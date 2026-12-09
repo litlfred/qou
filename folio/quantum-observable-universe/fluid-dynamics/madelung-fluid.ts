@@ -14,4 +14,7 @@ export default remark({
     "takabayasi1983",
   ],
   tags: ["madelung", "fluid-dynamics", "acoustic-metric", "divisor", "vortex"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [discrete quantum pressure](#prop:discrete-quantum-pressure) | forward-link [the discrete quantum pressure](#prop:discrete-quantum-pressure)" },
+  ],
 });
