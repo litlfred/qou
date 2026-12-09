@@ -171,6 +171,10 @@ export default chapter({
         "periodic-table-demand-conjecture",
         "framing-spin-orbit-belt-scale",
         "framing-spin-orbit-belt-scale-proof",
+        "framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+        "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof",
+        "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
+        "framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture",
       ],
     }),
 
