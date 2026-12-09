@@ -10,7 +10,7 @@ $$
 $$
 and doubling $[3]_q - 3 = (q - q^{-1})^2$ immediately gives $2[3]_q - 6 = 2(q - q^{-1})^2$.
 
-For part (2), for any $y_2 \in R$ we have $\mathrm{Tr}_2 = 3 y_2$ and $\mathrm{Tr}_4 = 3 y_2^2$, whence $\mathrm{Tr}_2^2 = (3 y_2)^2 = 9 y_2^2 = 3(3 y_2^2) = 3\,\mathrm{Tr}_4$.
+For part (2), any $y_2 \in R$ satisfies $\mathrm{Tr}_2 = 3 y_2$ and $\mathrm{Tr}_4 = 3 y_2^2$, whence $\mathrm{Tr}_2^2 = (3 y_2)^2 = 9 y_2^2 = 3(3 y_2^2) = 3\,\mathrm{Tr}_4$.
 
 For part (3), let $a := y_t^2$, $b := y_b^2$, and $c := y_\tau^2$ in $R$. Expanding the left-hand side gives
 $$

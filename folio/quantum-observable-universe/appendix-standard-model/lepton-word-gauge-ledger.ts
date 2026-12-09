@@ -20,6 +20,7 @@ export default remark({
   ],
   tags: ["appendix", "standard-model", "lepton", "generation", "linking-number"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Lean declaration for bar-image antiparticle mass: `QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`." },
     {
       kind: "status",
       date: "2026-11-29",

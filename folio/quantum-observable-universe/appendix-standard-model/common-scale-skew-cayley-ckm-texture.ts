@@ -27,6 +27,7 @@ export default conjecture({
     "flavor",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): In Lean (`QOU.StandardModel.ComplexSkewCayleyJarlskog.ComplexSkewCayleyJarlskogClass`), this `[Conditional]` bridge hypothesis is represented as a zero-instance typeclass over a strictly linearly ordered commutative ring $R$; `complex_skew_cayley_jarlskog_derived` derives exact cleared unitarity $V^\\dagger V = (D_u^2 D_d^2) I_3$, strictly positive real determinant $\\det V = (D_u^3 D_d^3, 0)$ ($\\bar\\theta_{\\mathrm{tree}} = 0$), subblock plaquette equality $J_{12}^{\\mathrm{cl}}(V) = J_{23}^{\\mathrm{cl}}(V)$, and non-vanishing CKM CP violation $J_{12}^{\\mathrm{cl}}(V) \\ne 0$ from `[ComplexSkewCayleyJarlskogClass R au ad w23 cd]`, while `complexSkewCayleyJarlskogClass_consistent_int` exhibits an explicit integer witness at $(a_u, a_d, w_{23}, c_d) = \\bigl(1, 2, (1, 0), 3\\bigr)$ with $J_{12}^{\\mathrm{cl}}(V) = 161280 \\ne 0$." },
     {
       kind: "status",
       date: "2026-12-09",

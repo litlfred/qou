@@ -8,4 +8,4 @@
 
 The argument uses no part of Goncharov's or Beilinson's conjectures: depth 2 needs only the Bloch--Suslin and Borel theorems, which is why the figure-8 row is reachable while rows that need a depth-3 Chern--Simons partner are not.
 
-Apart from the depth-2 identification, which is itself a conjecture, and the trace evaluation, which is assumed, every input is a cited theorem. The Lean declaration records only the depth index $2$ and the non-vanishing of the Bloch--Wigner value as fields of a context record, not the generation statement.
+Apart from the depth-2 identification, which is itself a conjecture, and the trace evaluation, which is assumed, every input is a cited theorem.
