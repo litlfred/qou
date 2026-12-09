@@ -5,7 +5,8 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-09T16:38:56Z
-updated_at: 2026-12-09T16:38:56Z
+updated_at: 2026-12-09T16:44:55Z
+parent: qou-5vkl
 ---
 
 ## Context & Quota Pause (2026-12-09)
@@ -97,3 +98,9 @@ Resume in order of highest immediate impact / completion percentage:
   1. Exact `DualNumber R` logarithmic sensitivity operator $\kappa_O(q) := \frac{d \ln O(q)}{d \ln q}$ comparing single-strand Rydberg scaling $E_{\mathrm{Ryd}}(q) \propto m_e \alpha_{\mathrm{EM}}(q)^2$ against multi-strand Hecke skein dispersion $\frac{d\ln(q - q^{-1})}{d\ln q} = \frac{q + q^{-1}}{q - q^{-1}} \approx 9.6188$ at $q_0$ (a $9.62\times$ differential multiplet amplification!).
   2. `M9.2` cleared hyperbolic formal-group redshift composition $F_{\mathrm{hyp}}(X_1, X_2) = (X_1 + X_2)/(1 + X_1 X_2)$ along a `ThurstonShape` hyperbolic pseudosphere / Gabriel's-horn cusp ($ds^2 = d\rho^2 + e^{-2\rho}d\theta^2$: finite 3D volume / Markov mass budget, infinite throat optical depth), yielding non-Gaussian $q$-exponential Balmer wings and waveguide cutoff above the $n=2$ (`364.6 nm`) Balmer cliff without hot dust (`matthee2024`, `greene2024`).
 - **Strict Guards:** Keep `CAL-1` ($m_e$) as the local observer ruler (never vary dimensionful $m_e(q)$ independently of dimensionless ratios $m_p/m_e(q)$ and $\alpha_{\mathrm{EM}}(q)$!), respect fine-structure $|\Delta\alpha/\alpha| \lesssim 10^{-5}\text{–}10^{-6}$ bounds in narrow outer-rim `[O III]` lines (restricting steep $\delta q$ strictly to the optically thick inner cusp throat $r \ll 1\;\mathrm{pc}$, *not* cosmic-wide ambient gas that would falsify quasar absorption doublets!), and house the astrophysical LRD model in `qou-lr2s` (`folio/speculative-open-problems/` or `observations` `[Conditional]`, `0` fitted parameters).
+
+- **Owner-Approved Stability Detangle & Exposition Epic (`qou-aajn`, parent `qou-5vkl`):**
+  - `Created qou-r8nu qou-r8nu--q1-rec-5-step-arc-archimedean-wall-chapter-split-d.md`
+  - `Created qou-trt3 qou-trt3--q2-rec-1-triage-wire-2008-unreached-qoulean-module.md`
+  - `Created qou-ylm8 qou-ylm8--q2-rec-2-retire-construction-history-lab-log-remar.md`
+  - `Created qou-6dtd qou-6dtd--q2-rec-3-draft-lecturer-cadence-story-leads-for-14.md`
