@@ -4,6 +4,7 @@ export default proposition({
   label: "prop:closed-braid-connected-sum",
   title: "A braid word split along one shared strand closes to a connected sum",
   uses: ["prop:markov-theorem"],
+  provedIn: { cite: "birman1974", locator: "Ch. 2 (closed-braid connected sum along a shared strand)" },
   cites: ["birman1974"],
   tags: ["connected-sum", "braid-closure", "classical", "knot-theory"],
   authorNotes: [

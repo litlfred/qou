@@ -600,6 +600,33 @@ theorem antisym_weight_eq_zero_of_conventionD (q z y₃ y₂₁ y₁₃ : R) (hq
   rw [hD, sub_self, mul_zero] at h
   exact (mul_eq_zero.mp h).resolve_right hden
 
+/-- **Bundled package for `prop:branching-identity-isospin-weights`.**
+    Under the two Markov-trace normalisations `tr_M(1) = 1` and `tr_M(σ) = z` on `H_3(q)`
+    (with `q + q⁻¹ ≠ 0`), the two isospin scalars equal the `H_2(q) ⊂ H_3(q)` Bratteli
+    branching sums `μ₊ = y_{(3)} + y_{(2,1)}` and `μ₋ = y_{(2,1)} + y_{(1^3)}`; moreover,
+    at the convention-D parameter `z(q² + 1) = q³` (with `tr_M(e⁻) = (q - q⁻¹)z² + z`),
+    `y_{(1^3)} = 0` and hence `μ₋ = y_{(2,1)}` identically. -/
+theorem branching_identity_isospin_weights_package (q z y₃ y₂₁ y₁₃ : R)
+    (hs : q + q⁻¹ ≠ 0)
+    (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z) :
+    (z + q⁻¹) / (q + q⁻¹) = y₃ + y₂₁ ∧
+    (q - z) / (q + q⁻¹) = y₂₁ + y₁₃ ∧
+    (q ≠ 0 → q ^ 2 - 1 ≠ 0 → (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) ≠ 0 →
+      q ^ 3 * y₃ + (-(q⁻¹ ^ 3)) * y₁₃ = (q - q⁻¹) * z ^ 2 + z →
+      z * (q ^ 2 + 1) = q ^ 3 →
+      y₁₃ = 0 ∧ (q - z) / (q + q⁻¹) = y₂₁) := by
+  have hplus : (z + q⁻¹) / (q + q⁻¹) = y₃ + y₂₁ := by
+    rw [mu_triplet_eq_branch q z y₃ y₂₁ y₁₃ hone hz, mul_comm]
+    exact mul_div_cancel_right₀ _ hs
+  have hminus : (q - z) / (q + q⁻¹) = y₂₁ + y₁₃ := by
+    rw [mu_singlet_eq_branch q z y₃ y₂₁ y₁₃ hone hz, mul_comm]
+    exact mul_div_cancel_right₀ _ hs
+  refine ⟨hplus, hminus, fun hq hq1 hden he hD => ?_⟩
+  have hy0 : y₁₃ = 0 :=
+    antisym_weight_eq_zero_of_conventionD q z y₃ y₂₁ y₁₃ hq hq1 hden hone hz he hD
+  exact ⟨hy0, by rw [hminus, hy0, add_zero]⟩
+
 end AntisymmetricWeight
 
 section AntisymmetricWeightOrdered

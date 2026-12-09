@@ -31,7 +31,7 @@
     "word-reversal",
     "cpt-decomposition"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_orientationReversal",
+  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package",
   "text": "t-from-trace-cyclicity.md",
   "provenance": "authored"
 }

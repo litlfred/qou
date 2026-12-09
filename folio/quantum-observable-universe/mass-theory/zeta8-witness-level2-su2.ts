@@ -8,6 +8,7 @@ export default proposition({
     "and $[4]_q = 0$",
   lean: {
     ref: "qou:QOU.BraidKnot.Zeta8Witness.zeta8_witness",
+    validation: "leanok",
   },
   uses: [
     "prop:cyclotomic-strand-doubling",

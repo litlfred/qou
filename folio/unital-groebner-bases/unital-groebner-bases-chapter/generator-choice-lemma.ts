@@ -11,6 +11,7 @@ export default lemma({
     formalStatus: "none",
   },
   uses: ["def:division-algorithm", "def:groebner-basis", "def:unital"],
+  provedIn: { cite: "madlenerreinert1993", locator: "§3 (reduction by unital Gröbner generators)" },
   cites: ["madlenerreinert1993"],
   proofs: ["prf:generator-choice"],
   authorNotes: [
