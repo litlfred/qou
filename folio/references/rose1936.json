@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rose1936",
+  "type": "article-journal",
+  "title": "A Note on the Possible Effect of Screening in the Theory of Beta-Disintegration",
+  "author": [
+    {
+      "family": "Rose",
+      "given": "M. E."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "49",
+  "issue": "10",
+  "page": "727-729",
+  "issued": {
+    "date-parts": [
+      [
+        1936
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.49.727",
+  "URL": "https://doi.org/10.1103/PhysRev.49.727"
+}

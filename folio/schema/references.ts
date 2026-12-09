@@ -4076,6 +4076,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "takemura2018" },
   { id: "baseilhac-tsujimoto-vinet-zhedanov2019" },
   { id: "kashaev-luo-vartanov2016" },
+  // 2026-12-09: Finite-nuclear-size Behrens-Bühring 1u shape factors & Rose atomic screening in nuclear beta decay (qou-ac8h).
+  { id: "behrens-buhring1971" },
+  { id: "rose1936" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
