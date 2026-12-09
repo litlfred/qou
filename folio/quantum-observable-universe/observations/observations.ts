@@ -167,6 +167,7 @@ export default chapter({
         "muon-lepton-relation",
         "type-b-higgs-pole-split-conjecture",
         "borromean-diquark-quadrupole-split-conjecture",
+        "cabibbo-flavor-breaking-and-exchange-moment-conjecture",
         "baryon-number-superselection",
         "ruled-trace-deuteron-bond",
         "deuteron-counit-skein-binding",

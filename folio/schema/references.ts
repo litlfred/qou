@@ -4062,6 +4062,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pauling1931" },
   { id: "pauling1932" },
   { id: "goncharov1995" },
+  // 2026-12-08: SU(3)_F Ademollo-Gatto vector-current nonrenormalization & Siegert-Miyazawa two-body exchange magnetic moment (qou-ac7c).
+  { id: "ademollo-gatto1964" },
+  { id: "siegert1937" },
+  { id: "miyazawa1951" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

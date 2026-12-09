@@ -3231,6 +3231,7 @@ import QOU.Nuclear.LightNucleiV3BondDeficitClosedForm
 import QOU.Nuclear.FramingSpinOrbitBeltScaleBridge
 import QOU.StandardModel.ProtonQCGSpinFlavourState
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
+import QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
 import QOU.BraidsAndKnots.BlockMultiplicativityVFree
