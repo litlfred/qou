@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-sm-completeness-synopsis",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-sm-completeness-synopsis",
+  "kind": "prose",
+  "title": "Standard Model operator exhaustion and completeness synopsis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-completeness-branch",
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-incompleteness-branch",
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation",
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant",
+    "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action",
+    "papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp",
+    "papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges"
+  ],
+  "cites": [
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/minkowski1977",
+    "references/babu-leung-pantaleone1993",
+    "references/amaldi-deboer-furstenau1991",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "introduction",
+    "standard-model",
+    "operator-completeness",
+    "synopsis",
+    "open-problem"
+  ],
+  "text": "intro-sm-completeness-synopsis.md",
+  "provenance": "authored"
+}

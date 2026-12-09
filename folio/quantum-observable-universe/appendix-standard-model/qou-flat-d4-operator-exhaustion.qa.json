@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5d76066e1cf8",
+          "ts": "8ac77bbdb904",
+          "lean": "8b39bea1a6f2",
+          "lean_statement": "c6ec50f76534"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sibling4-w8a4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T21:53:22.559Z",
+        "reviewed_sha": "0d5ffa200783f14e49793d013abe40b6abcc2621",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-3 of prop:qou-flat-d4-operator-exhaustion (and prf:qou-flat-d4-operator-exhaustion) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison (0 sorry, 0 axioms, decidable kernel reduction)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T21:53:22.559Z"
+}

@@ -82,6 +82,7 @@ export default chapter({
         "intro-observation-as-cut",
         "intro-physics-notation-translation",
         "intro-sm-26-parameters",
+        "intro-sm-completeness-synopsis",
         "intro-gg-hadron-highlights",
         "intro-eightfold-status",
         "intro-classification",
