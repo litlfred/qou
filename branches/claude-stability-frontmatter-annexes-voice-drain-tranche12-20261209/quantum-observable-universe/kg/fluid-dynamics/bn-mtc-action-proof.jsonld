@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bn-mtc-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bn-mtc-action",
+  "kind": "proof",
+  "title": "Proof of Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bn-mtc-action"
+  ],
+  "text": "bn-mtc-action-proof.md",
+  "provenance": "authored"
+}

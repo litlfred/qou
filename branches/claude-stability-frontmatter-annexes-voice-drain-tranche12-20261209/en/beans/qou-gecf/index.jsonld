@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gecf",
+  "dcterms:title": "DRAIN: 57 witness-emitting files still use C(A,2)/clique bond sets after the corpus superseded them with the A-1 chain",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T08:10:06Z",
+  "dcterms:modified": "2026-08-30T08:47:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-y2l3/",
+    "dcterms:identifier": "qou-y2l3",
+    "dcterms:title": "Session: SU(4) sign-capability over-claim + the 6Li failure is a multiplicity failure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gecf--drain-57-witness-emitting-files-still-use-ca2cliqu.md"
+  },
+  "dcterms:description": ""
+}

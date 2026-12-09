@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j7t8",
+  "dcterms:title": "Session: alpha-EM q-deformed polarized theta + #3934 consolidation",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-19T00:59:29Z",
+  "dcterms:modified": "2026-07-19T00:59:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j7t8--session-alpha-em-q-deformed-polarized-theta-3934-c.md"
+  },
+  "dcterms:description": ""
+}

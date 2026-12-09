@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xa9u",
+  "dcterms:title": "Lean: faithfulness of rho_3 on V^{otimes 3} for transcendental q (cor:descartes-braid-structure item 1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:48Z",
+  "dcterms:modified": "2026-11-29T16:33:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xa9u--lean-faithfulness-of-rho-3-on-votimes-3-for-transc.md"
+  },
+  "dcterms:description": "Item (1) of cor:descartes-braid-structure (brings-surface) now says rho_3: B_3 -> Aut(V^{otimes 3}) is faithful for transcendental q, proved in the narrative by reduction to the reduced Burau representation at t = q^2 (Magnus-Peluso). The Lean declaration descartes_braid_structure does not formalise this. State and prove it, or cite Burau faithfulness for B_3 as a named hypothesis with -- Ref:.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

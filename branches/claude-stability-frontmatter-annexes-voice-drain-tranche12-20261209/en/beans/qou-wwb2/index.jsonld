@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wwb2",
+  "dcterms:title": "Introduction too jargony: gloss or link specialist terms (QA Q5)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-03T13:45:00Z",
+  "dcterms:modified": "2026-12-03T15:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ufju/",
+    "dcterms:identifier": "qou-ufju",
+    "dcterms:title": "UI and site presentation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wwb2--introduction-too-jargony-gloss-or-link-specialist.md"
+  },
+  "dcterms:description": "Owner, 2026-12-01, verbatim: \"way tooo jargony for intro\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nQA class Q5: 364 hits (run 2026-12-03), most in notation/definition-index.md, which is a reference list rather than an introduction, so the scope of Q5 should be checked first (likely false positives there). For the introduction itself: gloss each term on first use or make it a :refterm. Wording goes to the owner.\n\n2026-12-03 (session_0151ZZJy). Audit tuned in qou PR https://github.com/litlfred/qou/pull/10981 (issue #10980): blocks declaring indexType are no longer treated as introductions for Q5. Q5 goes 364 -> 347, and definition-index 17 -> 0. CORRECTION to the body above: the definition index was 17 of 364 hits, not most of them. The other 347 are in about 158 chapter and section intro blocks (e.g. transfer-matrix-mass-intro 9, mass-endomorphism-opener-intro 9). The baseline is not shrunk in that PR. Still open: the introduction wording is the owner's. Further audit scope is also an owner choice: limit Q5 to the Introduction chapter, or skip terms defined earlier in reading order."
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-branching-three-term",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-branching-three-term",
+  "kind": "proof",
+  "title": "Proof of branching coherence of the Markov trace via $[m+2]_q + [m]_q = [2]_q\\,[m+1]_q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term"
+  ],
+  "text": "markov-branching-three-term-proof.md",
+  "provenance": "authored"
+}

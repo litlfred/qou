@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:composite-beta-fns-and-3d-benchmark-qbeta</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:composite-beta-fns-and-3d-benchmark-qbeta",
+  "kind": "conjecture",
+  "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+    "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split",
+    "papers/quantum-observable-universe/blocks/conj-star-homogenized-one-cell-kinetic-binding"
+  ],
+  "cites": [
+    "references/behrens-buhring1971",
+    "references/behrens-buhring1982",
+    "references/sirlin1967",
+    "references/wigner1937"
+  ],
+  "tags": [
+    "beta-decay",
+    "half-life",
+    "shape-factor",
+    "finite-nuclear-size",
+    "wigner-su4",
+    "radial-star",
+    "q-value"
+  ],
+  "text": "composite-beta-fns-and-3d-benchmark-qbeta.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:composite-beta-fns-and-3d-benchmark-qbeta</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:composite-beta-fns-and-3d-benchmark-qbeta">en/quantum-observable-universe/#conj:composite-beta-fns-and-3d-benchmark-qbeta</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Uniform-sphere <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> finite-nuclear-size <code class="language-math math-inline">1\mathrm{u}</code> shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite <code class="language-math math-inline">Q_{\beta^-}</code> coupling.</strong> For a composite <code class="language-math math-inline">\beta^-</code> transition <code class="language-math math-inline">(Z, N) \to (Z + 1, N - 1)</code> evaluated at the proton-calibrated modulus <code class="language-math math-inline">q_0</code> with zero fitted nuclear radii or quenching factors, solving the radial Dirac equation inside a uniformly charged <code class="language-math math-inline">\Lambda_{\\mathrm{FCC}}</code> nuclear sphere of radius <code class="language-math math-inline">R_{\\mathrm{FCC}}(A) = r_0^{\\mathrm{FCC}} A^{1/3}</code> dresses the Behrens--B"uhring first-forbidden unique (<code class="language-math math-inline">1\mathrm{u}</code>) centrifugal ratio by <code class="language-math math-inline">\lambda_2^{\\mathrm{FNS}} / \lambda_2^{\\mathrm{pt}} = \bigl(1 - \tfrac{3}{280}(\alpha_{\\mathrm{EM}} Z')^2\bigr) / \bigl(1 - \tfrac{1}{10}(\alpha_{\\mathrm{EM}} Z')^2\bigr) = 1 + \tfrac{5}{56}(\alpha_{\\mathrm{EM}} Z')^2 + O\bigl((\alpha_{\\mathrm{EM}} Z')^4\bigr)</code> (and volume-convolved radial overlaps <code class="language-math math-inline">1 + \tfrac{61}{630}(\alpha_{\\mathrm{EM}} Z')^2</code> at <code class="language-math math-inline">k = 1</code> and <code class="language-math math-inline">1 + \tfrac{207}{3080}(\alpha_{\\mathrm{EM}} Z')^2</code> at <code class="language-math math-inline">k = 2</code>) [@behrens-buhring1971; @behrens-buhring1982] multiplicatively with Sirlin's universal outer QED function <code class="language-math math-inline">g(W, W_0)</code> [@sirlin1967] and the short-distance electroweak box <code class="language-math math-inline">\Delta_{\\mathrm{in}}^{\\mathrm{EW}}(q_0) = \tfrac{\alpha_{\\mathrm{EM}}(q_0)}{2\pi}\cdot 4\ln\bigl(M_Z(q_0)/\mathfrak{m}_p\bigr)</code>, while the composite energy release <code class="language-math math-inline">Q_{\beta^-}^{3\\mathrm{D}}(Z, N)</code> combines the pre-fibre Borromean diquark--quadrupole free-neutron baseline <code class="language-math math-inline">Q_{\beta^-}(n)</code> of <a href="../../../../../en/quantum-observable-universe/#prop:borromean-diquark-quadrupole-split">the Borromean diquark--quadrupole proposition</a> with three-dimensional <code class="language-math math-inline">\Lambda_{\\mathrm{FCC}}</code> radial-star / Sylvester rank-<code class="language-math math-inline">2</code> Fermi-hop strong--kinetic symmetry, Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> <code class="language-math math-inline">6 = (1, 0, 0)</code> deuteron-pair conservation [@wigner1937], and discrete-Poisson Wigner--Seitz Coulomb repulsion as structured by <a href="../../../../../en/quantum-observable-universe/#thm:composite-beta-shape-and-benchmark-upgrade">the Behrens--B"uhring shape-factor and benchmark upgrade theorem</a>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:composite-beta-fns-and-3d-benchmark-qbeta</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Uniform-sphere $\Lambda_{\mathrm{FCC}}$ finite-nuclear-size $1\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\beta^-}$ coupling</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade</li><li>papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li><li>papers/quantum-observable-universe/blocks/conj-star-homogenized-one-cell-kinetic-binding</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/behrens-buhring1971</li><li>references/behrens-buhring1982</li><li>references/sirlin1967</li><li>references/wigner1937</li></ul></dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>half-life</li><li>shape-factor</li><li>finite-nuclear-size</li><li>wigner-su4</li><li>radial-star</li><li>q-value</li></ul></dd>
+<dt>text</dt><dd>composite-beta-fns-and-3d-benchmark-qbeta.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

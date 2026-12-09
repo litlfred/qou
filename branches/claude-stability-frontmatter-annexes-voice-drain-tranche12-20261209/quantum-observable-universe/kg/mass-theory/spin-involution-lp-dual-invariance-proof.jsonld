@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-spin-involution-lp-dual-invariance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:spin-involution-lp-dual-invariance",
+  "kind": "proof",
+  "title": "Proof of Spin involutions on Frobenius algebras leave the LP-dual shadow price invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spin-involution-lp-dual-invariance"
+  ],
+  "text": "spin-involution-lp-dual-invariance-proof.md",
+  "provenance": "authored"
+}

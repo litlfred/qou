@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qsme",
+  "dcterms:title": "Formalize Faddeev contour integral for c_3 in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T19:12:42Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qsme--formalize-faddeev-contour-integral-for-c-3-in-lean.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: SUPERSEDED.** q\\\n\nEvidence: `qou-0gdn` (completed) plus the lean-route memo decided to use the modular-double product instead of the contour. `QOU/MathlibExt/PhiBProd.lean` landed: `faddeevPhi_phiBProd` inhabits `FaddeevPhi` under explicit `Multipliable` hypotheses, sorry-free by grep, 9 importers. The contour itself is needed only at \\\n\nStatus: `todo` → `scrapped`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

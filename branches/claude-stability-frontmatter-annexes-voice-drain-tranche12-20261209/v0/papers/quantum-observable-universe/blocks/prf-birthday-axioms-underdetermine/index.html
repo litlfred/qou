@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:birthday-axioms-underdetermine</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-birthday-axioms-underdetermine",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:birthday-axioms-underdetermine",
+  "kind": "proof",
+  "title": "Proof that a two-valued function satisfies the six birthday axioms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-birthday-axioms-underdetermine"
+  ],
+  "cites": [
+    "references/conway1976"
+  ],
+  "text": "birthday-axioms-underdetermine-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-birthday-axioms-underdetermine/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:birthday-axioms-underdetermine</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-birthday-axioms-underdetermine</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:birthday-axioms-underdetermine">en/quantum-observable-universe/#prf:birthday-axioms-underdetermine</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that a two-valued function satisfies the six birthday axioms.</strong> The idea is that five of the six axioms are upper bounds on a birthday, and <code class="language-math math-inline">\beta</code>
+never exceeds <code class="language-math math-inline">1</code>. Each of those bounds therefore holds as soon as its right-hand side
+is at least <code class="language-math math-inline">1</code>, and in every case it is, either outright or because the only way to
+make it smaller forces the left-hand side to be <code class="language-math math-inline">0</code>. The remaining axioms, the values at
+<code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> and invariance under negation, are read off from the definition. The model
+already differs from Conway's birthday at <code class="language-math math-inline">2</code> and at <code class="language-math math-inline">\omega</code>, which is enough to show
+the axioms do not characterise it.</p>
+<p>Recall <code class="language-math math-inline">\beta(x) = 0</code> for <code class="language-math math-inline">x = 0</code> and <code class="language-math math-inline">\beta(x) = 1</code> otherwise, on the hyperreals
+<code class="language-math math-inline">\mathbb{R}^*</code>, with values in the ordinals. Write <code class="language-math math-inline">\oplus</code> for the natural (Hessenberg)
+sum of ordinals, which is commutative and satisfies <code class="language-math math-inline">a \le a \oplus b</code>. One fact is used
+throughout: <code class="language-math math-inline">\beta(x) \le 1</code> for every <code class="language-math math-inline">x</code>, since both possible values are <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>.</p>
+<p><em>Values at <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>.</em> <code class="language-math math-inline">\beta(0) = 0</code> by definition, and <code class="language-math math-inline">\beta(1) = 1</code> because
+<code class="language-math math-inline">1 \ne 0</code> in the field <code class="language-math math-inline">\mathbb{R}^*</code>.</p>
+<p><em>Negation.</em> <code class="language-math math-inline">-x = 0</code> exactly when <code class="language-math math-inline">x = 0</code>, so <code class="language-math math-inline">\beta(-x)</code> and <code class="language-math math-inline">\beta(x)</code> fall in the
+same case of the definition and agree.</p>
+<p><em>Sum bound, <code class="language-math math-inline">\beta(x + y) \le \beta(x) \oplus \beta(y)</code>.</em> If <code class="language-math math-inline">x + y = 0</code> the left side
+is <code class="language-math math-inline">0</code> and there is nothing to prove. Otherwise <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> are not both <code class="language-math math-inline">0</code>; say
+<code class="language-math math-inline">x \ne 0</code>, the other case being symmetric because <code class="language-math math-inline">\oplus</code> is commutative. Then
+<code class="language-math math-inline">\beta(x) = 1</code>, so the right side is at least <code class="language-math math-inline">1 \oplus \beta(y) \ge 1</code>, while the left
+side is at most <code class="language-math math-inline">1</code>.</p>
+<p><em>Average bound, <code class="language-math math-inline">\beta\bigl(\tfrac{x+y}{2}\bigr) \le \beta(x) \oplus \beta(y) + 1</code>.</em>
+Since ordinals are nonnegative, the right side is at least <code class="language-math math-inline">0 + 1 = 1</code>, for every <code class="language-math math-inline">x</code>
+and <code class="language-math math-inline">y</code>; the left side is at most <code class="language-math math-inline">1</code>. No case analysis is needed. This is the axiom
+that the unintended model satisfies by slack alone, as the statement observes.</p>
+<p><em>Real numbers are born by day <code class="language-math math-inline">\omega</code>.</em> For a real <code class="language-math math-inline">r</code> viewed in <code class="language-math math-inline">\mathbb{R}^*</code>,
+<code class="language-math math-inline">\beta(r) \le 1 &#x3C; \omega</code>.</p>
+<p>So <code class="language-math math-inline">\beta</code> satisfies all six axioms. It is not Conway's birthday <span class="cite" data-keys="conway1976">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway1976/">Conway 1976</a>]</span>: under
+Conway's construction <code class="language-math math-inline">2</code> is born on day <code class="language-math math-inline">2</code> and <code class="language-math math-inline">\omega</code> on day <code class="language-math math-inline">\omega</code>, whereas
+<code class="language-math math-inline">\beta(2) = \beta(\omega) = 1</code>. The second witness can be stated without reference to
+Conway's values: <code class="language-math math-inline">\omega</code> exceeds every natural number in <code class="language-math math-inline">\mathbb{R}^*</code>, yet <code class="language-math math-inline">\beta</code>
+assigns it the birthday <code class="language-math math-inline">1 &#x3C; \omega</code>. Hence the six axioms admit a model other than
+the intended one. ∎</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/birthday-axioms-underdetermine-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/birthday-axioms-underdetermine-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:birthday-axioms-underdetermine</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that a two-valued function satisfies the six birthday axioms</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-birthday-axioms-underdetermine</dd>
+<dt>cites</dt><dd>references/conway1976</dd>
+<dt>text</dt><dd>birthday-axioms-underdetermine-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

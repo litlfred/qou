@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:schur-weyl-eightfold</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-schur-weyl-eightfold",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:schur-weyl-eightfold",
+  "kind": "proof",
+  "title": "Proof of the eightfold-way multiplets via quantum Schur--Weyl duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "text": "schur-weyl-eightfold-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-schur-weyl-eightfold/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:schur-weyl-eightfold</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-schur-weyl-eightfold</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:schur-weyl-eightfold">en/quantum-observable-universe/#prf:schur-weyl-eightfold</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the eightfold-way multiplets via quantum Schur--Weyl duality.</strong> <strong>Proof.</strong> The mechanism is a dictionary between two algebras acting on the
+same space. Schur--Weyl duality says that <code class="language-math math-inline">U_q(\mathfrak{gl}_N)</code> and <code class="language-math math-inline">H_3(q)</code> cut
+<code class="language-math math-inline">V^{\otimes 3}</code> into the same blocks, one for each partition of <code class="language-math math-inline">3</code>; in each block
+the flavour group sees an irreducible <code class="language-math math-inline">V_\lambda</code> and the braid algebra sees an
+irreducible <code class="language-math math-inline">S^\lambda</code>. So the eightfold-way multiplets are the flavour side of
+blocks that the braid side already labels, and their sizes are determined by <code class="language-math math-inline">N</code>
+alone. The proof computes those sizes, and shows that <code class="language-math math-inline">N</code> enters only through the
+row cap <code class="language-math math-inline">\ell(\lambda) \le N</code>, which is what removes the singlet when <code class="language-math math-inline">N = 2</code>.
+The proposition is conditional on <code class="language-math math-inline">\dim V = N = 3</code>; nothing in the proof supplies
+that value.</p>
+<p>By <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">quantum Schur--Weyl duality</a>
+<span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, for generic <code class="language-math math-inline">q</code> the actions of <code class="language-math math-inline">U_q(\mathfrak{gl}_N)</code> and
+<code class="language-math math-inline">H_n(q)</code> on <code class="language-math math-inline">V^{\otimes n}</code> are mutual centralisers, and</p>
+<pre><code class="language-math math-display">  V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N}
+  V_\lambda \otimes S^\lambda .</code></pre>
+<p>This duality is cited, not proved here. For <code class="language-math math-inline">n = 3</code> the partitions are
+<code class="language-math math-inline">(3)</code>, <code class="language-math math-inline">(2,1)</code>, <code class="language-math math-inline">(1^3)</code>, and <code class="language-math math-inline">\dim S^\lambda</code> is the number of standard
+Young tableaux of shape <code class="language-math math-inline">\lambda</code>: <code class="language-math math-inline">1, 2, 1</code>.</p>
+<p>The dimension of <code class="language-math math-inline">V_\lambda</code> for <code class="language-math math-inline">\mathfrak{gl}_N</code> is given by the
+hook-content formula <code class="language-math math-inline">\dim V_\lambda = \prod_{\square \in \lambda}
+(N + c(\square))/h(\square)</code>, where <code class="language-math math-inline">c</code> is the content and <code class="language-math math-inline">h</code> the hook length.
+For the three shapes this gives</p>
+<pre><code class="language-math math-display">  \dim V_{(3)} = \binom{N+2}{3}, \qquad
+  \dim V_{(2,1)} = \frac{(N-1)N(N+1)}{3}, \qquad
+  \dim V_{(1^3)} = \binom{N}{3}.</code></pre>
+<p>At <code class="language-math math-inline">N = 3</code> these are <code class="language-math math-inline">10, 8, 1</code>, and
+<code class="language-math math-inline">10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1 = 27 = 3^3</code> confirms that no summand is
+missing. At <code class="language-math math-inline">N = 2</code> they are <code class="language-math math-inline">4, 2, 0</code>, and <code class="language-math math-inline">4 \cdot 1 + 2 \cdot 2 + 0 = 8 =
+2^3</code>: the alternating channel is the one that vanishes, since
+<code class="language-math math-inline">\binom{N}{3} = 0</code> exactly when <code class="language-math math-inline">N &#x3C; 3</code>. Conversely <code class="language-math math-inline">\binom{N+2}{3} = 10</code>
+has the unique positive solution <code class="language-math math-inline">N = 3</code>, and so does <code class="language-math math-inline">\binom{N}{3} = 1</code>.</p>
+<p>The arithmetic statements (the vanishing criterion, the two pinning
+statements, and both channel sums) are checked in Lean in
+<code>MathlibExt/RowCapObstruction.lean</code>, where <code class="language-math math-inline">\dim V_{(1^3)}</code> is defined as
+<code class="language-math math-inline">\binom{N}{3}</code>; the hook-content formula and the duality itself are cited
+inputs there as here. The <code class="language-math math-inline">\mathrm{Sym}^2</code>-gate sentence rests on
+<code>QOU.EightfoldWay.Sym2GateFSTrichotomy</code> and on the proof that the
+Günaydin--Gürsey triple is of complex type
+(<code>QOU.StandardModel.ColourTripletComplexType.colourTriple_not_selfConjugate</code>).
+The <code class="language-math math-inline">N = 2</code> facts about the Jimbo action are proved in
+<code>BraidKnotOctonion/JimboActionKernel.lean</code>. That a construction
+inside the framework supplies <code class="language-math math-inline">N = 3</code> is not proved, and the proposition does
+not claim it. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:schur-weyl-eightfold</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the eightfold-way multiplets via quantum Schur--Weyl duality</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</li><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li><li>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</li></ul></dd>
+<dt>cites</dt><dd>references/jimbo1986</dd>
+<dt>text</dt><dd>schur-weyl-eightfold-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

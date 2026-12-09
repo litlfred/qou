@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cqqs",
+  "dcterms:title": "Salvage: per-knot additive S(K) in binding-ratio form; test A-scaling link to k(A) extensivity (respect adhb BW-fit gate)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T20:38:37Z",
+  "dcterms:modified": "2026-07-17T20:56:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cqqs--salvage-per-knot-additive-sk-in-binding-ratio-form.md"
+  },
+  "dcterms:description": ""
+}

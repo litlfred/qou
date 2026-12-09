@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i52l",
+  "dcterms:title": "prop-rigid-monoidal-structural-gap-invariance: Open conjecture for Layer-1 Jones-Wenzl Markov-trace uniqueness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-12T10:23:22Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-m6dn/",
+    "dcterms:identifier": "qou-m6dn",
+    "dcterms:title": "Conjectures: Hecke / KLR / Markov / Wenzl"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i52l--prop-rigid-monoidal-structural-gap-invariance-open.md"
+  },
+  "dcterms:description": "## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10074 (`6674f05b316f1d0ceff500eefd209e21031269a4`)."
+}

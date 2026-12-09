@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:interface-knot-markov-z</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-interface-knot-markov-z",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:interface-knot-markov-z",
+  "kind": "proof",
+  "title": "Proof of Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-interface-knot-markov-z"
+  ],
+  "text": "interface-knot-markov-z-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-interface-knot-markov-z/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:interface-knot-markov-z</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-interface-knot-markov-z</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:interface-knot-markov-z">en/quantum-observable-universe/#prf:interface-knot-markov-z</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly.</strong> The ratio of a braid's trace to that of its vacuum braid is a product of one factor per interface crossing. A connector at the end of a word contributes <code class="language-math math-inline">z</code> or <code class="language-math math-inline">z - h</code> by the Markov axiom and the skein relation; the block-multiplicativity lemma shows that the same is true for a connector between two blocks, because the block to its right lives on fresh strands and can be traced separately.</p>
+<p><em>(Markov axiom and Hecke skein.)</em></p>
+<p>For a positive interface generator <code class="language-math math-inline">\sigma_g</code>, the <strong>Markov axiom</strong>
+(<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Existence and non-degeneracy of the Markov trace (Jones, 1987)</a>) gives</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\alpha \cdot \sigma_g) \;=\; z \cdot \mathrm{tr}_M(\alpha)
+  \qquad \forall\, \alpha \in H_{n}(q).</code></pre>
+<p>For a negative interface generator <code class="language-math math-inline">\sigma_g^{-1}</code>, the <strong>Hecke skein
+relation</strong> <code class="language-math math-inline">\sigma_g^{-1} = \sigma_g - h \cdot \mathbf{1}</code> combined
+with linearity of <code class="language-math math-inline">\mathrm{tr}_M</code> gives</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\alpha \cdot \sigma_g^{-1})
+  \;=\; \mathrm{tr}_M(\alpha \cdot \sigma_g) - h \cdot \mathrm{tr}_M(\alpha)
+  \;=\; (z - h) \cdot \mathrm{tr}_M(\alpha).</code></pre>
+<p>These two identities apply when the interface generator is the last
+letter. In <code class="language-math math-inline">\mathcal{B}_K</code> an interface generator sits <em>between</em> two
+blocks, so the iteration needs a block-multiplicativity lemma.</p>
+<p><strong>Lemma (block multiplicativity).</strong> Let <code class="language-math math-inline">x \in H_{k+1}(q)</code>, let
+<code class="language-math math-inline">y \in H_m(q)</code>, and let <code class="language-math math-inline">\mathrm{sh}_{k+1}(y)</code> be <code class="language-math math-inline">y</code> with every
+<code class="language-math math-inline">\sigma_i</code> replaced by <code class="language-math math-inline">\sigma_{i+k+1}</code>. Then</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\bigl(x\,\mathrm{sh}_{k+1}(y)\bigr) = \mathrm{tr}_M(x)\,\mathrm{tr}_M(y),
+  \qquad
+  \mathrm{tr}_M\bigl(x\,\sigma_{k+1}\,\mathrm{sh}_{k+1}(y)\bigr) = z\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y).</code></pre>
+<p><em>Proof.</em> Put <code class="language-math math-inline">a = x</code> or <code class="language-math math-inline">a = x\sigma_{k+1}</code>; in both cases <code class="language-math math-inline">a</code> lies in
+<code class="language-math math-inline">H_{k+2}(q)</code>. Consider the linear map <code class="language-math math-inline">y \mapsto \mathrm{tr}_M(a\,\mathrm{sh}_{k+1}(y))</code>.
+For <code class="language-math math-inline">m = 1</code> it gives <code class="language-math math-inline">\mathrm{tr}_M(a)</code>. For <code class="language-math math-inline">m \ge 2</code>, write a basis
+element of <code class="language-math math-inline">H_m(q)</code> as <code class="language-math math-inline">T_u\,\sigma_{m-1}\,T_v</code> with <code class="language-math math-inline">u, v \in S_{m-1}</code>, or
+as <code class="language-math math-inline">T_u</code> with <code class="language-math math-inline">u \in S_{m-1}</code>. In the first case <code class="language-math math-inline">\mathrm{sh}(T_v)\,a\,\mathrm{sh}(T_u)</code> lies in
+<code class="language-math math-inline">H_{m+k}(q)</code>, so cyclicity, the Markov property for the top generator
+<code class="language-math math-inline">\sigma_{m+k}</code>, and cyclicity again give</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\bigl(a\,\mathrm{sh}(T_u)\,\sigma_{m+k}\,\mathrm{sh}(T_v)\bigr)
+  = z\,\mathrm{tr}_M\bigl(\mathrm{sh}(T_v)\,a\,\mathrm{sh}(T_u)\bigr)
+  = z\,\mathrm{tr}_M\bigl(a\,\mathrm{sh}(T_u T_v)\bigr).</code></pre>
+<p>In the second case <code class="language-math math-inline">\mathrm{sh}(T_u)</code> lies in <code class="language-math math-inline">H_{m+k}(q)</code> and the trace
+restricts. This is the same recursion that computes <code class="language-math math-inline">\mathrm{tr}_M(y)</code> from
+<code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, so the map equals <code class="language-math math-inline">\mathrm{tr}_M(a)\,\mathrm{tr}_M(y)</code>.
+The Markov property gives <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_{k+1}) = z\,\mathrm{tr}_M(x)</code>.</p>
+<p>Now write <code class="language-math math-inline">\mathcal{B}_K = b_1\,\varepsilon_1\,b_2\,\varepsilon_2 \cdots
+\varepsilon_{A-1}\,b_A</code>, where <code class="language-math math-inline">b_i</code> is the word of the <code class="language-math math-inline">i</code>-th nucleon on
+its own block of strands and <code class="language-math math-inline">\varepsilon_i = \sigma_{g_i}^{\pm 1}</code> joins
+blocks <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i+1</code>; the vacuum braid is <code class="language-math math-inline">b_1 b_2 \cdots b_A</code>. Applying
+the lemma <code class="language-math math-inline">A - 1</code> times, with <code class="language-math math-inline">\sigma^{-1} = \sigma - h</code> for the negative
+connectors, gives <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_K) = z^{p_+}(z-h)^{p_-}
+\prod_i \mathrm{tr}_M(b_i)</code>, and <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_K^{\mathrm{vac}})
+= \prod_i \mathrm{tr}_M(b_i)</code>. Dividing yields the boxed identity
+(<code class="language-math math-inline">\star</code>).</p>
+<h3>Averaged (bar-invariant) p-n interface</h3>
+<p>The proposition assumes every connector is a single generator
+<code class="language-math math-inline">\sigma_g^{\pm1}</code>. The same Markov input also evaluates a connector that is
+not of that form, and this is recorded for comparison; it lies outside the
+hypothesis of the proposition and is not used above. Consider the
+<strong>bar-invariant</strong> (<code class="language-math math-inline">q \leftrightarrow q^{-1}</code> symmetric) combination</p>
+<pre><code class="language-math math-display">  \sigma_{\mathrm{bar}} \;:=\; \tfrac{1}{2}\bigl(\sigma_g + \sigma_g^{-1}\bigr)
+  \;=\; \sigma_g - \tfrac{h}{2}\cdot\mathbf{1},</code></pre>
+<p>the last equality again from the Hecke skein <code class="language-math math-inline">\sigma_g^{-1} = \sigma_g - h</code>.
+Linearity of <code class="language-math math-inline">\mathrm{tr}_M</code> then gives</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\alpha\cdot\sigma_{\mathrm{bar}})
+  \;=\; \mathrm{tr}_M(\alpha\cdot\sigma_g) - \tfrac{h}{2}\,\mathrm{tr}_M(\alpha)
+  \;=\; \Bigl(z - \tfrac{h}{2}\Bigr)\cdot\mathrm{tr}_M(\alpha).</code></pre>
+<p>Thus the three per-interface factors <code class="language-math math-inline">z</code> (positive), <code class="language-math math-inline">z-h</code>
+(negative) and <code class="language-math math-inline">z-\tfrac{h}{2}</code> (bar-invariant combination) all follow by
+trace-linearity from the <em>single</em> Markov axiom <code class="language-math math-inline">\mathrm{tr}_M(\alpha\sigma_g) =
+z\,\mathrm{tr}_M(\alpha)</code> plus the skein <code class="language-math math-inline">\sigma_g^{-1}=\sigma_g-h</code>; none is an
+independent input or a fit. The division-free form
+<code class="language-math math-inline">\mathrm{tr}_M(\alpha(\sigma_g+\sigma_g^{-1})) = (2z-h)\,\mathrm{tr}_M(\alpha)</code> holds
+over any commutative ring (the <code class="language-math math-inline">\tfrac12</code> normalisation is
+deferred to the archimedean realisation, per the base-ring convention).</p>
+<h3>The three factors are one bar-orbit</h3>
+<p>Writing <code class="language-math math-inline">\overline{\phantom{x}}</code> for the involution <code class="language-math math-inline">q \mapsto q^{-1}</code>, the
+positive and negative factors are <strong>bar-conjugates of each other</strong>:</p>
+<pre><code class="language-math math-display">  \overline{z} \;=\; \frac{q^{-3}}{q^{-2}+1} \;=\; \frac{1}{q\,(q^{2}+1)}
+  \;=\; z - h .</code></pre>
+<p>So <code class="language-math math-inline">f_{pp} = z</code> and <code class="language-math math-inline">f_{nn} = \overline{z}</code>, and the p-n factor is exactly
+their mean,</p>
+<pre><code class="language-math math-display">  z - \tfrac{h}{2} \;=\; \tfrac{1}{2}\bigl(z + \overline{z}\bigr),</code></pre>
+<p>which is the bar-symmetriser of <code class="language-math math-inline">z</code> and so is bar-even. The p-n factor is
+the bar-symmetrisation of the p-p factor.</p>
+<p>This also fixes where a flavour weighting can act. The colour-tube-weighted
+form of the p-n factor is the same mean with unequal weights:</p>
+<pre><code class="language-math math-display">  z - h\Bigl(\tfrac{1}{2} - \tfrac{\delta}{4}\Bigr)
+  \;=\; w_{p}\, f_{pp} + w_{n}\, f_{nn},
+  \qquad
+  w_{p} = \tfrac{1}{2} + \tfrac{\delta}{4},
+  \quad
+  w_{n} = \tfrac{1}{2} - \tfrac{\delta}{4},
+  \quad
+  w_{p} + w_{n} = 1,</code></pre>
+<p>with <code class="language-math math-inline">\delta</code> the aether flavour split of
+<a href="../../../../../en/quantum-observable-universe/#conj:flavor-split-aether-mass">the aether flavor split conjecture</a>. A like-flavour
+bond has no mean to tilt: averaging <code class="language-math math-inline">f_{pp}</code> with itself returns <code class="language-math math-inline">f_{pp}</code> for
+any weights summing to one. This is why the weighting is defined at the p-n
+interface and nowhere else.</p>
+<p>The weighted factor is not bar-invariant. Indeed <code class="language-math math-inline">\delta</code> is bar-mixed,
+<code class="language-math math-inline">\overline{\delta} = -q^{2}\delta</code>, and</p>
+<pre><code class="language-math math-display">  \overline{f^{\,\mathrm{weighted}}_{pn}} - f^{\,\mathrm{weighted}}_{pn}
+  \;=\; \frac{(q-1)^{5}(q+1)^{3}(q^{2}+1)}{12\,q^{5}},</code></pre>
+<p>nonzero for <code class="language-math math-inline">q \neq 1</code>.
+The unweighted factor above is the only one of the two that is bar-even, and
+the derivation in this proof, by trace-linearity from the single Markov axiom,
+yields that one. The weighted form requires <code class="language-math math-inline">\delta</code> as an additional input
+and is therefore not obtained here.</p>
+<h3>The obstruction is one factor of <code class="language-math math-inline">q^{2}</code>, and it is repairable</h3>
+<p>Write a general weighted p-n factor with offset <code class="language-math math-inline">\varepsilon</code>,
+<code class="language-math math-inline">f_{pn}(\varepsilon) = (\tfrac12 + \varepsilon) f_{pp} + (\tfrac12 - \varepsilon) f_{nn}</code>.
+Since <code class="language-math math-inline">f_{nn} = \overline{f_{pp}}</code>, the involution <em>swaps</em> the two terms, so</p>
+<pre><code class="language-math math-display">  \overline{f_{pn}} - f_{pn}
+  \;=\; -\bigl(\overline{\varepsilon} + \varepsilon\bigr)\,\frac{q^{2}-1}{q},</code></pre>
+<p>which vanishes if and only if <code class="language-math math-inline">\overline{\varepsilon} = -\varepsilon</code>: the offset must
+be bar-odd, and symmetrising the weight would not repair it.</p>
+<p>The colour weighting uses <code class="language-math math-inline">\varepsilon = \delta/4</code>, and
+<code class="language-math math-inline">\overline{\delta} = -q^{2}\delta</code>, so it misses bar-oddness by exactly a factor
+of <code class="language-math math-inline">q^{2}</code> and nothing else. That factor localises: in the factored form
+<code class="language-math math-inline">\delta \sim \hbar_q^{2}\, h_q\, [2]_q</code> of
+<a href="../../../../../en/quantum-observable-universe/#prop:flavor-split-aether">the closed and factored forms of the aether flavor split</a>, the Hecke
+crossing <code class="language-math math-inline">h_q</code> is already bar-odd and the doublet integer <code class="language-math math-inline">[2]_q</code> is bar-even,
+so the obstruction comes from the <code class="language-math math-inline">\hbar_q^{2}</code> prefactor alone.</p>
+<p>Consequently a bar-invariant colour weighting exists: <code class="language-math math-inline">\varepsilon = q\,\delta\,E/4</code>
+is bar-odd for <em>any</em> bar-even <code class="language-math math-inline">E</code>, since <code class="language-math math-inline">\overline{q\delta} = -q\delta</code>. Two
+natural members are <code class="language-math math-inline">E = 1</code> and <code class="language-math math-inline">E = [2]_q/2</code> (the latter being the bar-odd
+projection of <code class="language-math math-inline">\delta</code>).</p>
+<p>Bar-invariance is necessary but not sufficient: it fixes the parity and
+leaves a whole bar-even function <code class="language-math math-inline">E</code> free, so it does not by itself determine
+the weighting; selecting <code class="language-math math-inline">E</code> requires re-deriving the colour weighting from the
+colour-tube geometry, and no particular <code class="language-math math-inline">E</code> is asserted here. The four identities <code class="language-math math-inline">\overline{z} = z - h</code>, the
+bar-symmetriser form, the bar defect <code class="language-math math-inline">-(\overline{\varepsilon} + \varepsilon)h</code>, and the
+equivalence of bar-evenness with a bar-odd offset are identities of rational functions and hold over an arbitrary field of
+characteristic zero.</p>
+<h3>Interface census</h3>
+<p>Per-atom interface census, read off the canonical atom braid words:</p>
+<ul>
+<li><strong>D</strong>: <code class="language-math math-inline">p \cdot \sigma_3 \cdot n</code>: 1 positive (p-n).</li>
+<li><strong>T</strong>: <code class="language-math math-inline">p \cdot \sigma_3 \cdot n \cdot \sigma_6^{-1} \cdot n</code>: 1 positive (p-n) + 1 negative (n-n).</li>
+<li><strong><code class="language-math math-inline">{}^{3}</code>He</strong>: <code class="language-math math-inline">p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n</code>: 2 positive (p-p, p-n).</li>
+<li><strong><code class="language-math math-inline">{}^{4}</code>He</strong>: <code class="language-math math-inline">p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n \cdot \sigma_9^{-1} \cdot n</code>: 2 positive (p-p, p-n) + 1 negative (n-n).</li>
+</ul>
+<h3>Structural reading</h3>
+<p>The interface knot <code class="language-math math-inline">\bowtie_K</code> is the Markov-axiom
+boundary contribution to the canonical atomic braid:</p>
+<ul>
+<li><strong>Positive interface</strong> <code class="language-math math-inline">\sigma_g</code> (p-p or p-n boundary) <code class="language-math math-inline">\to</code> factor <code class="language-math math-inline">z</code>
+(single application of the Markov axiom).</li>
+<li><strong>Negative interface</strong> <code class="language-math math-inline">\sigma_g^{-1}</code> (n-n boundary, antisymmetric quark
+pair) <code class="language-math math-inline">\to</code> factor <code class="language-math math-inline">z - h</code> (Markov axiom + Hecke skein <code class="language-math math-inline">\sigma^{-1} =
+\sigma - h \cdot \mathbf{1}</code>).</li>
+</ul>
+<p>The crossing-sign / nucleon-flavor pairing is encoded in
+<code class="language-math math-inline">\bowtie_K</code> via the counts <code class="language-math math-inline">p_+(K)</code> and <code class="language-math math-inline">p_-(K)</code>, which are read off the
+canonical-braid construction.</p>
+<p>So each interface in the canonical atomic braid
+contributes a Markov-trace factor that is either <code class="language-math math-inline">z</code> or <code class="language-math math-inline">z - h</code>,
+determined by the crossing sign, and no fitted parameter enters at the
+level of <code class="language-math math-inline">\mathrm{tr}_M</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/interface-knot-markov-z-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/interface-knot-markov-z-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:interface-knot-markov-z</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-interface-knot-markov-z</dd>
+<dt>text</dt><dd>interface-knot-markov-z-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-921z",
+  "dcterms:title": "qJM_commute: prove algebraic commutativity of Murphy elements",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T10:14:04Z",
+  "dcterms:modified": "2026-11-15T13:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1oif/",
+    "dcterms:identifier": "qou-1oif",
+    "dcterms:title": "S_n / Specht / SYT / RSK residuals (programme sp00 completed)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-921z--qjm-commute-prove-algebraic-commutativity-of-murph.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-11 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Closed 2026-11-15 (owner tap, E1 bean triage)\n\nProved: `qJM_commute` (`QOU/SchurWeyl/QJucysMurphy.lean:841`) follows from `qJM_commute_proved` (bean qou-gjg6). lean-direct exits 0 with no sorry."
+}

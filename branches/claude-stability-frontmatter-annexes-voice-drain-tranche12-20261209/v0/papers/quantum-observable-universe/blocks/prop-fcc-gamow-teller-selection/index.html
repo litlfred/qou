@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fcc-gamow-teller-selection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fcc-gamow-teller-selection",
+  "kind": "proposition",
+  "title": "Discrete $\\Lambda_{\\mathrm{FCC}}$ beta-selection rules, parity orthogonality, the $K_3$ mirror-doublet $\\lvert M_{\\mathrm{F}}\\rvert^2 = 1$, $\\lvert M_{\\mathrm{GT}}\\rvert^2 = 3$ quartet, and Mayer--Jensen open-subshell pair bounds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fcc-gamow-teller-selection"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/mayer1949",
+    "references/haxel-jensen-suess1949",
+    "references/behrens-buhring1982"
+  ],
+  "tags": [
+    "beta-decay",
+    "gamow-teller",
+    "selection-rules",
+    "parity",
+    "magic-numbers",
+    "mayer-jensen",
+    "tritium"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package",
+  "text": "fcc-gamow-teller-selection.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fcc-gamow-teller-selection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fcc-gamow-teller-selection">en/quantum-observable-universe/#prop:fcc-gamow-teller-selection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Discrete <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> beta-selection rules, parity orthogonality, the <code class="language-math math-inline">K_3</code> mirror-doublet <code class="language-math math-inline">\lvert M_{\mathrm{F}}\rvert^2 = 1</code>, <code class="language-math math-inline">\lvert M_{\mathrm{GT}}\rvert^2 = 3</code> quartet, and Mayer--Jensen open-subshell pair bounds.</strong> In a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>), let <code class="language-math math-inline">c_{\mathrm{osc}}(k)</code> and <code class="language-math math-inline">c_{\mathrm{belt}}(k)</code> denote the cumulative local-tetrahedral oscillator closures <code class="language-math math-inline">(2, 8, 20, 40, 70, 112, 168)</code> and the <code class="language-math math-inline">|S_3| = 6</code> equatorial-belt closures (<a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-belt-scale">ribbon spin--orbit and equatorial-belt unification</a>), with shell indices <code class="language-math math-inline">n_{\mathrm{osc}}(k) \in \{0, \dots, 7\}</code> and <code class="language-math math-inline">K_{\mathrm{belt}}(k) \in \{0, \dots, 8\}</code> assigning each nucleon count <code class="language-math math-inline">k \in \mathbb{N}</code> to the first closure <code class="language-math math-inline">\ge k</code> (and to <code class="language-math math-inline">7</code> or <code class="language-math math-inline">8</code> above the seventh or eighth closure):</p>
+<ol>
+<li><em>Equatorial-belt magic closures and discrete <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> selection sectors.</em> Across major shells <code class="language-math math-inline">k = 0, \dots, 7</code>, the cumulative <code class="language-math math-inline">|S_3| = 6</code> equatorial-belt closures satisfy</li>
+</ol>
+<pre><code class="language-math math-display">\bigl(c_{\mathrm{belt}}(0), \dots, c_{\mathrm{belt}}(7)\bigr) = (2, 8, 20, 28, 50, 82, 126, 184).</code></pre>
+<p>With shell parity <code class="language-math math-inline">\pi(n) := (-1)^n \in \{+1, -1\}</code> and symmetric distance <code class="language-math math-inline">d(a, b) := (a - b) + (b - a)</code> on <code class="language-math math-inline">\mathbb{N}</code>, every pair <code class="language-math math-inline">(n_1, n_2) \in \mathbb{N}^2</code> satisfies <code class="language-math math-inline">d(n_1, n_2) = 0 \implies \pi(n_1) = \pi(n_2)</code> and <code class="language-math math-inline">d(n_1, n_2) = 1 \implies \pi(n_1) = -\pi(n_2)</code>. Defining the <code class="language-math math-inline">\beta^-</code> oscillator and belt jumps <code class="language-math math-inline">\Delta n_{\mathrm{osc}}(Z, N) := d(n_{\mathrm{osc}}(N), n_{\mathrm{osc}}(Z + 1))</code> and <code class="language-math math-inline">\Delta K_{\mathrm{belt}}(Z, N) := d(K_{\mathrm{belt}}(N), K_{\mathrm{belt}}(Z + 1))</code>, every mirror transition <code class="language-math math-inline">(Z, Z + 1) \to (Z + 1, Z)</code> (<code class="language-math math-inline">Z \in \mathbb{N}</code>, <code class="language-math math-inline">2J_i = 2J_f = 1</code>) satisfies <code class="language-math math-inline">\Delta n_{\mathrm{osc}}(Z, Z + 1) = 0</code>, <code class="language-math math-inline">\Delta K_{\mathrm{belt}}(Z, Z + 1) = 0</code>, grade <code>superallowedMirror</code>, and sector <code>mirrorHalf</code>. Under the discrete sector classifier on <code class="language-math math-inline">(Z, N, 2J_i, 2J_f)</code> <span class="cite" data-keys="behrens-buhring1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/behrens-buhring1982/">Behrens and Bühring 1982</a>]</span>, <code class="language-math math-inline">(6, 8, 0, 0)</code> lies in <code>superallowed00</code>; <code class="language-math math-inline">{}^3\mathrm{H}</code> <code class="language-math math-inline">(1, 2, 1, 1)</code> lies in <code>mirrorHalf</code> (<code>superallowedMirror</code>); <code class="language-math math-inline">{}^{14}\mathrm{C}</code> <code class="language-math math-inline">(6, 8, 0, 2)</code> and <code class="language-math math-inline">{}^{60}\mathrm{Co}</code> <code class="language-math math-inline">(27, 33, 10, 8)</code> lie in <code>allowedGT</code> (<code>allowedIntraShell</code> and <code>spinOrbitBeltCrossed</code>); <code class="language-math math-inline">{}^{90}\mathrm{Sr}</code> <code class="language-math math-inline">(38, 52, 0, 4)</code> and <code class="language-math math-inline">{}^{137}\mathrm{Cs}</code> <code class="language-math math-inline">(55, 82, 7, 11)</code> lie in <code>firstForbiddenUnique</code>; and <code class="language-math math-inline">{}^{210}\mathrm{Bi}</code> <code class="language-math math-inline">(83, 127, 2, 0)</code> lies in <code>firstForbiddenNonUnique</code>, with all three <code class="language-math math-inline">\Delta n_{\mathrm{osc}} = 1</code> benchmarks assigned <code>firstForbiddenParityFlip</code> and satisfying <code class="language-math math-inline">\pi(n_{\mathrm{osc}}(N)) = -\pi(n_{\mathrm{osc}}(Z + 1))</code> at <code class="language-math math-inline">(Z + 1, N) \in \{(39, 52), (56, 82), (84, 127)\}</code>.
+2. <em>Fermi and Gamow--Teller parity orthogonality.</em> Over every <code class="language-math math-inline">2</code>-torsion-free commutative ring <code class="language-math math-inline">R</code> (<code class="language-math math-inline">\forall z \in R,\; 2z = 0 \implies z = 0</code>) and every finite configuration space <code class="language-math math-inline">X</code> equipped with a spatial-parity permutation <code class="language-math math-inline">P \colon X \to X</code>, if <code class="language-math math-inline">\psi_i, \psi_f \colon X \to R</code> and <code class="language-math math-inline">\pi_i \in R</code> satisfy <code class="language-math math-inline">\pi_i^2 = 1</code> and <code class="language-math math-inline">\psi_f(P(x)) = -\pi_i\,\psi_f(x)</code> for all <code class="language-math math-inline">x \in X</code>, and operators <code class="language-math math-inline">\mathcal{O}_{\mathrm{F}}, \mathcal{O}_{\mathrm{GT}} \colon R^X \to R^X</code> preserve the parity of <code class="language-math math-inline">\psi_i</code> in the sense that <code class="language-math math-inline">(\mathcal{O}_{\mathrm{F}}\psi_i)(P(x)) = \pi_i\,(\mathcal{O}_{\mathrm{F}}\psi_i)(x)</code> and <code class="language-math math-inline">(\mathcal{O}_{\mathrm{GT}}\psi_i)(P(x)) = \pi_i\,(\mathcal{O}_{\mathrm{GT}}\psi_i)(x)</code> for all <code class="language-math math-inline">x \in X</code>, then both transition matrix elements vanish identically:</p>
+<pre><code class="language-math math-display">\sum_{x \in X} \psi_f(x)\,(\mathcal{O}_{\mathrm{F}}\psi_i)(x) = 0, \qquad \sum_{x \in X} \psi_f(x)\,(\mathcal{O}_{\mathrm{GT}}\psi_i)(x) = 0.</code></pre>
+<ol start="3">
+<li><em>Constructive <code class="language-math math-inline">K_3</code> mirror-doublet Slater quartet for <code class="language-math math-inline">{}^3\mathrm{H} \to {}^3\mathrm{He}</code>.</em> On the free <code class="language-math math-inline">\mathbb{Z}</code>-module carrier <code class="language-math math-inline">\mathbb{Z}^{X_3}</code> over the <code class="language-math math-inline">64</code>-state three-nucleon <code class="language-math math-inline">0s^3</code> spin--isospin configuration set <code class="language-math math-inline">X_3 = (\{0, 1\} \times \{0, 1\})^3</code> — using <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-bra-ket">categorical bra–ket notation</a> <code class="language-math math-inline">\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{Mod}_{\mathbb{Z}}}(\mathbb{Z}, \mathbb{Z}^{X_3}) \cong \mathbb{Z}^{X_3}</code> paired via the standard <code class="language-math math-inline">\mathbb{Z}</code>-bilinear dot form <code class="language-math math-inline">\langle \phi \vert \psi \rangle := \sum_{x \in X_3} \phi(x)\psi(x) \in \mathbb{Z}</code> — the antisymmetrised triton determinants <code class="language-math math-inline">\lvert {}^3\mathrm{H}\uparrow\rangle</code>, <code class="language-math math-inline">\lvert {}^3\mathrm{H}\downarrow\rangle</code> and their Fermi images <code class="language-math math-inline">\lvert {}^3\mathrm{He}\uparrow\rangle := \tau_+ \lvert {}^3\mathrm{H}\uparrow\rangle</code>, <code class="language-math math-inline">\lvert {}^3\mathrm{He}\downarrow\rangle := \tau_+ \lvert {}^3\mathrm{H}\downarrow\rangle</code> under <code class="language-math math-inline">\tau_+ = \sum_{a=1}^3 \tau_+^{(a)}</code> are antisymmetric under adjacent particle transpositions <code class="language-math math-inline">(1 \leftrightarrow 2)</code> and <code class="language-math math-inline">(2 \leftrightarrow 3)</code> on <code class="language-math math-inline">\lvert {}^3\mathrm{H}\uparrow\rangle</code> and <code class="language-math math-inline">\lvert {}^3\mathrm{He}\uparrow\rangle</code>, vanish identically under <code class="language-math math-inline">S_+ = \sum_{a=1}^3 \sigma_+^{(a)}</code> on both spin-up states and under <code class="language-math math-inline">\tau_+</code> on <code class="language-math math-inline">\lvert {}^3\mathrm{He}\uparrow\rangle</code>, and satisfy <code class="language-math math-inline">\langle \psi \vert \psi \rangle = 6</code> on all four quartet states with <code class="language-math math-inline">\langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\downarrow \rangle = 0</code>. Summing squared amplitudes from <code class="language-math math-inline">\lvert {}^3\mathrm{H}\uparrow\rangle</code> over <code class="language-math math-inline">m_f \in \{\uparrow, \downarrow\}</code> for <code class="language-math math-inline">\tau_+</code> and for the Gamow--Teller components <code class="language-math math-inline">\mathcal{O}_z = \sum_{a=1}^3 \sigma_z^{(a)}\tau_+^{(a)}</code> and <code class="language-math math-inline">\mathcal{O}_\pm = \sum_{a=1}^3 \sigma_\pm^{(a)}\tau_+^{(a)}</code> yields <code class="language-math math-inline">\mathcal{N}_3 := \langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\uparrow\rangle\,\langle {}^3\mathrm{H}\uparrow \vert {}^3\mathrm{H}\uparrow\rangle = 36</code>, <code class="language-math math-inline">\mathcal{F}_3 = 1 \cdot \mathcal{N}_3</code>, and <code class="language-math math-inline">\mathcal{G}_3 := \sum_{m_f} \bigl(\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_z \vert {}^3\mathrm{H}\uparrow\rangle^2 + 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_+ \vert {}^3\mathrm{H}\uparrow\rangle^2 + 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_- \vert {}^3\mathrm{H}\uparrow\rangle^2\bigr) = 3 \cdot \mathcal{N}_3</code> <span class="cite" data-keys="wigner1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wigner1937/">Wigner 1937</a>]</span>. Over every commutative ring <code class="language-math math-inline">R</code> with <code class="language-math math-inline">g_A \in R</code> and unit <code class="language-math math-inline">q \in R^\times</code> (<code class="language-math math-inline">[2]_q = q + q^{-1}</code>, <code class="language-math math-inline">[3]_q = q^2 + 1 + q^{-2}</code>),</li>
+</ol>
+<pre><code class="language-math math-display">\mathcal{F}_3 = 1 \cdot \mathcal{N}_3, \qquad \mathcal{G}_3 = 3 \cdot \mathcal{N}_3, \qquad \mathcal{F}_3 + g_A^2\,\mathcal{G}_3 = \mathcal{N}_3\,(1 + 3 g_A^2),</code></pre>
+<pre><code class="language-math math-display">9\,[2]_q^4\,\mathcal{F}_3 + 25\,[3]_q^2\,\mathcal{G}_3 = \mathcal{N}_3\,\bigl(9\,[2]_q^4 + 75\,[3]_q^2\bigr),</code></pre>
+<p>and over <code class="language-math math-inline">\mathbb{Q}</code> the normalised reduced strengths satisfy <code class="language-math math-inline">\mathcal{F}_3 / \mathcal{N}_3 = 1</code> and <code class="language-math math-inline">\mathcal{G}_3 / \mathcal{N}_3 = 3</code>.
+4. <em>Mayer--Jensen open-subshell pair bounds and benchmark fractions.</em> For doubled single-particle total angular momenta <code class="language-math math-inline">(2j_n, 2j_p) \in \mathbb{N}^2</code> with degeneracy product <code class="language-math math-inline">D_{\mathrm{MJ}}(2j_n, 2j_p) := (2j_n + 1)(2j_p + 1)</code> <span class="cite" data-keys="mayer1949 haxel-jensen-suess1949">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mayer1949/">Mayer 1949</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/haxel-jensen-suess1949/">Haxel et al. 1949</a>]</span>, every element <code class="language-math math-inline">s_{\mathrm{MJ}}</code> in a strict linearly ordered commutative ring <code class="language-math math-inline">K</code> satisfying <code class="language-math math-inline">D_{\mathrm{MJ}}(2j_n, 2j_p)\cdot s_{\mathrm{MJ}} = 1</code> obeys <code class="language-math math-inline">0 &#x3C; s_{\mathrm{MJ}} \le 1</code>, and over <code class="language-math math-inline">\mathbb{Q}</code> the rational single-particle pair factor <code class="language-math math-inline">S_{\mathrm{MJ}}(2j_n, 2j_p) := 1 / D_{\mathrm{MJ}}(2j_n, 2j_p)</code> evaluates to</p>
+<pre><code class="language-math math-display">S_{\mathrm{MJ}}(11, 3) = \frac{1}{48}, \qquad S_{\mathrm{MJ}}(5, 1) = \frac{1}{12}, \qquad S_{\mathrm{MJ}}(7, 3) = \frac{1}{32}, \qquad S_{\mathrm{MJ}}(9, 9) = \frac{1}{100}.</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fcc-gamow-teller-selection</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Discrete $\Lambda_{\mathrm{FCC}}$ beta-selection rules, parity orthogonality, the $K_3$ mirror-doublet $\lvert M_{\mathrm{F}}\rvert^2 = 1$, $\lvert M_{\mathrm{GT}}\rvert^2 = 3$ quartet, and Mayer--Jensen open-subshell pair bounds</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale</li><li>papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fcc-gamow-teller-selection</dd>
+<dt>cites</dt><dd><ul><li>references/wigner1937</li><li>references/mayer1949</li><li>references/haxel-jensen-suess1949</li><li>references/behrens-buhring1982</li></ul></dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>gamow-teller</li><li>selection-rules</li><li>parity</li><li>magic-numbers</li><li>mayer-jensen</li><li>tritium</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package</dd>
+<dt>text</dt><dd>fcc-gamow-teller-selection.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

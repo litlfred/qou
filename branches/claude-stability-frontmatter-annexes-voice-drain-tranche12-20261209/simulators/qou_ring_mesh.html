@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Mesh Stepper</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<style>
+:root {
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --ink: #1d1d1b; --ink-2: #5c5c58; --rule: #d9d9d4;
+  --accent: #2370cd; --ring: #c2410c;
+  --seq: #cce3fd,#9dc8f7,#6aabf1,#338ced,#2370cd,#1757ac,#0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-0: #111111; --surface-1: #191919; --ink: #ececea; --ink-2: #a3a39e; --rule: #333331;
+    --accent: #6aabf1; --ring: #fb923c;
+    --seq: #0e3d7e,#1757ac,#2370cd,#338ced,#6aabf1,#9dc8f7,#cce3fd;
+  }
+}
+:root[data-theme="dark"] {
+  --surface-0: #111111; --surface-1: #191919; --ink: #ececea; --ink-2: #a3a39e; --rule: #333331;
+  --accent: #6aabf1; --ring: #fb923c;
+  --seq: #0e3d7e,#1757ac,#2370cd,#338ced,#6aabf1,#9dc8f7,#cce3fd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+p.sub { margin: 0 0 14px; color: var(--ink-2); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 12px; }
+.controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink-2); gap: 3px; }
+select, input, button { font: inherit; color: var(--ink); background: var(--surface-1);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+input[type=number] { width: 90px; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+.panel { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; }
+canvas { width: 100%; display: block; border-radius: 6px; touch-action: none; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: 14px; }
+dt { color: var(--ink-2); } dd { margin: 0; font-variant-numeric: tabular-nums; }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); margin-top: 8px; flex-wrap: wrap; }
+.ramp { height: 10px; width: 120px; border-radius: 3px; }
+.ringkey { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ring); display: inline-block; }
+.note { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+.note b { color: var(--ink); }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 9px; border: 1px solid var(--rule); color: var(--ink-2); }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; font-size: 12px; display: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+table { border-collapse: collapse; font-size: 12px; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: 2px 6px; text-align: right; }
+details { margin-top: 12px; }
+.warn { color: var(--ring); font-size: 13px; }
+</style>
+<link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/qou_ring_mesh.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+  <h1 data-qou-chrome>Ring Mesh Stepper</h1>
+  <p class="sub" data-qou-chrome>A mesh with one amplitude per site, stepped by ring operations in a finite ring. No clock, no decimals, no measured constants. Same library for the mesh, the fold ribbon, the double slit and the graph networks (tetrahedron, Bring's graph) with their electrical model.</p>
+
+  <div class="controls" data-qou-chrome>
+    <label>Scene
+      <select id="scene">
+        <option value="grid">Mesh (square grid)</option>
+        <option value="ribbon">Fold ribbon of tetrahedra</option>
+        <option value="slit">Double slit</option>
+        <option value="k4">Tetrahedron (complete graph on 4 sites)</option>
+        <option value="bring">Bring map graph (30 sites, 4 neighbours each)</option>
+      </select></label>
+    <label>Model
+      <select id="model">
+        <option value="step">Step dynamics</option>
+        <option value="kirchhoff">Electrical network (Kirchhoff)</option>
+      </select></label>
+    <label>Ring: integers mod N <select id="mod"></select></label>
+    <label>q <input id="q" type="number" value="3" step="1"></label>
+    <label>Step rule
+      <select id="rule">
+        <option value="pressure">Pressure step (reading)</option>
+        <option value="reemission">Neighbour re-emission (reading)</option>
+      </select></label>
+    <button id="stepBtn">Step</button>
+    <button id="runBtn" class="primary">Run</button>
+    <button id="resetBtn">Reset</button>
+    <button id="kronBtn" title="Eliminate the last site by the star-mesh rule">Kron step</button>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <canvas id="cv" width="680" height="520" aria-label="Mesh amplitudes"></canvas>
+      <div class="legend">
+        <span id="legendWhat">amplitude</span><span>residue near 0</span><span class="ramp" id="rampKey"></span><span>far from 0</span>
+        <span id="ringLegend"><span style="margin-left:10px" class="ringkey"></span><span>pressure undefined (amplitude not a unit)</span></span>
+      </div>
+      <div id="screenWrap" style="display:none">
+        <div class="note"><b>Screen</b>: how many steps each screen site has carried a non-zero amplitude.</div>
+        <canvas id="screen" width="680" height="90" aria-label="Screen counts"></canvas>
+      </div>
+    </div>
+    <div class="panel" data-qou-chrome>
+      <dl>
+        <dt>Engine</dt><dd id="engine">loading</dd>
+        <dt>Ring</dt><dd id="ringInfo"></dd>
+        <dt>Steps</dt><dd id="steps">0</dd>
+        <dt>Orbit</dt><dd id="cycle">not yet checked</dd>
+        <dt>Order of q</dt><dd id="qorder"></dd>
+        <dt>Energy check</dt><dd id="energy"></dd>
+        <dt>Sites</dt><dd id="sites"></dd>
+      </dl>
+      <dl id="elec" style="display:none">
+        <dt>Current</dt><dd id="pair"></dd>
+        <dt>Resistance</dt><dd id="res"></dd>
+        <dt>Foster check</dt><dd id="foster"></dd>
+      </dl>
+      <p id="qwarn" class="warn"></p>
+      <div class="note">
+        <p><b>Defined in the paper</b>: the graph Laplacian, the discrete quantum pressure (minus Laplacian over amplitude, at each site), the q-Reeb weight 1 − 1/q and the dressed transport v + (1 − 1/q)·w, the facet q-barycentre and the fold ribbon.</p>
+        <p><span class="tag">reading</span> The paper defines no time step on a graph. The pressure step sends a to a + (1 − 1/q)·Laplacian(a), which at each site multiplies the amplitude by 1 − (1 − 1/q)·pressure.</p>
+        <p><span class="tag">reading</span> “Order of q” is the length of the cycle z → qz in this ring, a finite stand-in for the q-spiral. The paper defines q-spirals only in the complex plane and does not link them to Huygens.</p>
+        <p><b>Electrical model</b> (defined in the paper, over any commutative ring): each edge weight is a conductance. A unit current enters at one site and leaves at another; the potential is the grounded Green function, the current on an edge is conductance times potential drop, and the effective resistance is G(x,x) + G(y,y) − 2G(x,y). Foster's theorem: the conductance-weighted sum of edge resistances is 2(sites − 1). On Bring's graph every edge has resistance 29/60. Click a site to move the exit; shift-click to move the entry.</p>
+        <p><b>Kron step</b> (defined): eliminate the last site and join its neighbours by the star-mesh rule. The paper proves effective resistances between the remaining sites do not change.</p>
+        <p>The energy check compares the Dirichlet energy with twice the pressure-weighted sum; the paper proves they are equal.</p>
+      </div>
+      <details><summary>Table view</summary><div id="table"></div></details>
+    </div>
+  </div>
+  <h2 style="font-size:18px;margin:22px 0 8px">Braid word and reconnection</h2>
+  <div class="controls">
+    <label>Preset
+      <select id="bPreset">
+        <option value="2|1 1">Hopf link (sigma1 squared)</option>
+        <option value="3|1 -2 1 -2 1 -2" selected>Borromean rings (sigma1 sigma2 inverse, cubed)</option>
+        <option value="3|1 1 2 2">Chain of three</option>
+        <option value="2|1 1 1">Trefoil (one strand closed)</option>
+        <option value="">Custom</option>
+      </select></label>
+    <label>Strands <input id="bStrands" type="number" min="2" max="8" value="3" style="width:64px"></label>
+    <label style="flex:1;min-width:200px">Word (signed generator numbers) <input id="bWord" value="1 -2 1 -2 1 -2"></label>
+    <label>Circulations <input id="bGamma" value="1 1 1" style="width:110px"></label>
+  </div>
+  <div class="layout" style="align-items:start">
+    <div class="panel">
+      <canvas id="bcv" width="680" height="260" aria-label="Braid diagram"></canvas>
+      <div class="legend"><span>Click a crossing to flip it (sigma to sigma inverse). Strands are coloured by the strand that starts there.</span></div>
+    </div>
+    <div class="panel">
+      <dl>
+        <dt>Letters</dt><dd id="bLetters"></dd>
+        <dt>Closure</dt><dd id="bPure"></dd>
+        <dt>Flipped letter</dt><dd id="bFlip">none</dd>
+        <dt>2 × mutual helicity</dt><dd id="bHel"></dd>
+        <dt>Crossing projectors</dt><dd id="bProj"></dd>
+      </dl>
+      <p id="bWarn" class="warn"></p>
+      <div id="bTables"></div>
+      <div class="note">
+        <p><b>Defined in the paper</b>: running a braid word strand by strand, each letter adds its sign (+1 for sigma, −1 for its inverse) to the crossing count of the two strands it crosses. For a pure braid, half that count is the linking number of the two closed strands. Flipping one letter changes that pair's count by ±2 and nothing else, so their linking number moves by ±1 (the reconnection move). Mutual helicity is the sum over strand pairs of half the crossing count times the two circulations; it is shown doubled so it is exact in every ring.</p>
+        <p><b>Defined</b>: the Hecke crossing has eigenvalues q and −1/q. The two projectors are (σ + 1/q)/[2] and (q − σ)/[2] with [2] = q + 1/q, written as (coefficient of 1, coefficient of σ). They exist when [2] is a unit in the ring.</p>
+        <p><span class="tag">reading</span> Calling the two projectors the "symmetric" and "antisymmetric" branch of a reconnection is a reading; the paper defines the projectors, not the physical branch.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="tip"></div>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const SCENES = {
+  grid: { kind: "grid", params: { cols: 21, rows: 15 } },
+  ribbon: { kind: "ribbon", params: { tetrahedra: 14 } },
+  slit: { kind: "slit", params: { cols: 31, rows: 21, wall_row: 6, openings: [[11, 13], [18, 20]] } },
+  k4: { kind: "complete", params: { n: 4 }, pair: [0, 1] },
+  bring: { kind: "bring", params: {}, pair: [0, 6] },
+};
+let src = 0, snk = 1, elecCache = null;
+let mod, eng, running = false, hits = null, layout = null, nbrs = [];
+
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function seqColor(t) {
+  const s = cssVar("--seq").split(",").map((x) => x.trim());
+  const i = Math.min(s.length - 1, Math.round(t * (s.length - 1)));
+  return s[i];
+}
+function paintRamp() { $("rampKey").style.background = `linear-gradient(90deg, ${cssVar("--seq")})`; }
+
+function positions(scene, n) {
+  const W = 680, H = 520, pts = [];
+  const p = SCENES[scene].params;
+  if (scene === "k4") {
+    const cx = W / 2, cy = H / 2 + 20, R = 200;
+    for (let k = 0; k < 3; k++) pts.push([cx + R * Math.sin(2 * Math.PI * k / 3), cy - R * Math.cos(2 * Math.PI * k / 3)]);
+    pts.push([cx, cy]);
+  } else if (scene === "bring") {
+    // five rings of six sites (sites 6k..6k+5 on ring k): a drawing choice, not geometry
+    const cx = W / 2, cy = H / 2;
+    for (let i = 0; i < n; i++) {
+      const k = Math.floor(i / 6), j = i % 6, R = 40 + k * 50, t = 2 * Math.PI * j / 6 + k * 0.35;
+      pts.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]);
+    }
+  } else if (scene === "ribbon") {
+    const dx = (W - 80) / (n - 1);
+    for (let i = 0; i < n; i++) pts.push([40 + i * dx, H / 2 + (i % 2 ? 70 : -70)]);
+  } else {
+    const cs = Math.min((W - 40) / (p.cols - 1), (H - 40) / (p.rows - 1));
+    const ox = (W - cs * (p.cols - 1)) / 2, oy = (H - cs * (p.rows - 1)) / 2;
+    for (let y = 0; y < p.rows; y++) for (let x = 0; x < p.cols; x++) pts.push([ox + x * cs, oy + y * cs]);
+  }
+  return pts;
+}
+
+function build() {
+  const scene = $("scene").value, N = +$("mod").value;
+  const s = SCENES[scene];
+  eng = new mod.MeshEngine(N, s.kind, JSON.stringify(s.params));
+  const n = eng.len();
+  layout = positions(scene, n);
+  nbrs = JSON.parse(eng.neighbours_json());
+  const a = new Array(n).fill(0);
+  if (scene === "slit") a[Math.floor(s.params.cols / 2)] = 1;
+  else if (scene === "ribbon") a[0] = 1;
+  else a[Math.floor(n / 2)] = 1;
+  eng.set_amplitude(a.map(BigInt));
+  eng.set_rule($("rule").value);
+  applyQ();
+  [src, snk] = s.pair || [0, Math.min(n - 1, Math.floor(n / 2))];
+  if (scene === "grid") { src = 0; snk = s.params.cols - 1; }
+  elecCache = null;
+  hits = scene === "slit" ? new Array(s.params.cols).fill(0) : null;
+  $("screenWrap").style.display = hits ? "" : "none";
+  $("cycle").textContent = "not yet checked";
+  draw();
+}
+function applyQ() {
+  const ok = eng.set_q(BigInt(+$("q").value));
+  $("qwarn").textContent = ok ? "" : "q is not a unit in this ring, so 1 − 1/q is undefined and the pressure step cannot run.";
+}
+
+function elec() {
+  if (!elecCache) {
+    elecCache = {
+      phi: Array.from(eng.potential(src, snk)),
+      res: JSON.parse(eng.resistance_json(src, snk)),
+      foster: Array.from(eng.foster()),
+    };
+  }
+  return elecCache;
+}
+function draw() {
+  const cv = $("cv"), g = cv.getContext("2d"), N = eng.modulus();
+  const kirch = $("model").value === "kirchhoff";
+  const amp = eng.amplitude(), pr = eng.pressure();
+  const E = kirch ? elec() : null;
+  const a = kirch ? (E.phi.length ? E.phi : new Array(amp.length).fill(0)) : amp;
+  g.fillStyle = cssVar("--surface-1"); g.fillRect(0, 0, cv.width, cv.height);
+  g.strokeStyle = cssVar("--rule"); g.lineWidth = 1;
+  for (let i = 0; i < nbrs.length; i++) for (const j of nbrs[i]) if (j > i) {
+    g.beginPath(); g.moveTo(...layout[i]); g.lineTo(...layout[j]); g.stroke();
+  }
+  const r = ["ribbon", "k4", "bring"].includes($("scene").value) ? 11 : Math.max(4, Math.min(11, (layout[1]?.[0] - layout[0]?.[0]) * 0.42 || 8));
+  const half = Math.floor(N / 2);
+  for (let i = 0; i < a.length; i++) {
+    const [x, y] = layout[i];
+    const d = Math.min(a[i], N - a[i]);
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    g.fillStyle = d === 0 ? cssVar("--surface-0") : seqColor(half ? d / half : 1);
+    g.fill();
+    if (!kirch && Number(pr[i]) < 0 && nbrs[i].length) { g.lineWidth = 2; g.strokeStyle = cssVar("--ring"); g.stroke(); }
+    if (kirch && (i === src || i === snk)) {
+      g.lineWidth = 3; g.strokeStyle = cssVar("--accent"); g.stroke();
+      g.fillStyle = cssVar("--ink"); g.font = "600 13px system-ui";
+      const lab = i === src ? "in" : "out", lw = g.measureText(lab).width;
+      g.fillText(lab, x + r + 3 + lw > cv.width ? x - r - 3 - lw : x + r + 3, Math.max(12, y - r));
+    }
+  }
+  $("elec").style.display = kirch ? "" : "none";
+  $("legendWhat").textContent = kirch ? "potential:" : "amplitude:";
+  $("ringLegend").style.display = kirch ? "none" : "";
+  $("sites").textContent = amp.length;
+  if (kirch) {
+    $("pair").textContent = `enters at site ${src}, leaves at site ${snk}`;
+    const R = E.res;
+    $("res").textContent = R.residue == null ? "no unit pivot in this ring"
+      : (R.exact ? `${R.exact} over the rationals; ${R.residue} mod ${N}` : `${R.residue} mod ${N}`);
+    $("foster").textContent = E.foster.length ? (E.foster[0] === E.foster[1] ? `equal (${E.foster[0]} mod ${N})` : `differ: ${E.foster[0]} vs ${E.foster[1]}`) : "not computed (no unit pivot)";
+  }
+  if (hits) drawScreen(a);
+  $("steps").textContent = eng.steps();
+  const e = eng.energy_check();
+  $("energy").textContent = e[0] === e[1] ? `equal (${e[0]} mod ${N})` : `differ: ${e[0]} vs ${e[1]}`;
+  $("ringInfo").textContent = `Z/${N}${N === 12 ? " (has zero divisors)" : " (a field)"}`;
+  const o = eng.q_order();
+  $("qorder").textContent = o ? `${o} (cycle of z → qz)` : "q not a unit";
+  fillTable(a, pr);
+}
+function drawScreen(a) {
+  const p = SCENES.slit.params, row = (p.rows - 1) * p.cols;
+  for (let x = 0; x < p.cols; x++) if (a[row + x] !== 0) hits[x]++;
+  const cv = $("screen"), g = cv.getContext("2d"), max = Math.max(1, ...hits);
+  g.fillStyle = cssVar("--surface-1"); g.fillRect(0, 0, cv.width, cv.height);
+  const w = cv.width / p.cols;
+  for (let x = 0; x < p.cols; x++) {
+    const h = (hits[x] / max) * (cv.height - 18);
+    g.fillStyle = cssVar("--accent");
+    g.beginPath(); g.roundRect(x * w + 1, cv.height - 14 - h, w - 2, h, [3, 3, 0, 0]); g.fill();
+  }
+  g.fillStyle = cssVar("--ink-2"); g.font = "11px system-ui";
+  g.fillText(`max ${max}`, 4, 11);
+}
+function fillTable(a, pr) {
+  const n = a.length;
+  let h = "<table><tr><th>site</th><th>amplitude</th><th>pressure</th></tr>";
+  for (let i = 0; i < Math.min(n, 400); i++) h += `<tr><td>${i}</td><td>${a[i]}</td><td>${Number(pr[i]) < 0 ? "undefined" : pr[i]}</td></tr>`;
+  $("table").innerHTML = h + "</table>";
+}
+
+function hover(ev) {
+  const cv = $("cv"), b = cv.getBoundingClientRect();
+  const x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
+  let best = -1, bd = 400;
+  layout.forEach(([px, py], i) => { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = i; } });
+  const tip = $("tip");
+  if (best < 0) { tip.style.display = "none"; return; }
+  const a = eng.amplitude()[best], p = eng.pressure()[best];
+  const extra = $("model").value === "kirchhoff" && elec().phi.length ? `<br>potential ${elec().phi[best]}` : "";
+  tip.innerHTML = `site ${best}<br>amplitude ${a}<br>pressure ${Number(p) < 0 ? "undefined" : p}<br>neighbours ${nbrs[best].filter((j) => j !== best).length}${extra}`;
+  tip.style.display = "block"; tip.style.left = ev.clientX + 12 + "px"; tip.style.top = ev.clientY + 12 + "px";
+}
+
+function tick() {
+  if (!running) return;
+  if (eng.step(1) === 0) { running = false; $("runBtn").textContent = "Run"; return; }
+  draw();
+  setTimeout(() => requestAnimationFrame(tick), 120);
+}
+
+async function init() {
+  try {
+    mod = await import("./pkg-mesh/qou_mesh_wasm.js");
+    await mod.default();
+  } catch (e) {
+    $("engine").textContent = "engine not built (see crates/qou-mesh-wasm)";
+    return;
+  }
+  $("engine").textContent = `qou-mesh ${mod.qou_mesh_version()}`;
+  for (const m of mod.qou_mesh_moduli()) $("mod").add(new Option(`${m}`, m, m === 101, m === 101));
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("scene")) $("scene").value = qs.get("scene");
+  if (qs.get("mod")) $("mod").value = qs.get("mod");
+  if (qs.get("q")) $("q").value = qs.get("q");
+  if (qs.get("model")) $("model").value = qs.get("model");
+  if (qs.get("rule")) $("rule").value = qs.get("rule");
+  if (qs.get("theme")) document.documentElement.dataset.theme = qs.get("theme");
+  paintRamp();
+  for (const id of ["scene", "mod"]) $(id).onchange = build;
+  $("rule").onchange = () => { eng.set_rule($("rule").value); };
+  $("q").onchange = () => { applyQ(); draw(); };
+  $("stepBtn").onclick = () => { eng.step(1); draw(); };
+  $("resetBtn").onclick = build;
+  $("runBtn").onclick = () => { running = !running; $("runBtn").textContent = running ? "Pause" : "Run"; tick(); };
+  $("cv").addEventListener("pointermove", hover);
+  $("model").onchange = () => { elecCache = null; draw(); };
+  $("kronBtn").onclick = () => {
+    if (eng.len() - 1 === src || eng.len() - 1 === snk) { $("qwarn").textContent = "The last site carries the current; move the entry or exit first."; return; }
+    if (!eng.kron_step()) { $("qwarn").textContent = "The last site's degree is not a unit in this ring, so it cannot be eliminated."; return; }
+    $("qwarn").textContent = "";
+    nbrs = JSON.parse(eng.neighbours_json()); elecCache = null; hits = null; $("screenWrap").style.display = "none"; draw();
+  };
+  $("cv").addEventListener("click", (ev) => {
+    if ($("model").value !== "kirchhoff") return;
+    const cv = $("cv"), b = cv.getBoundingClientRect();
+    const x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
+    let best = -1, bd = 400;
+    layout.slice(0, eng.len()).forEach(([px, py], i) => { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = i; } });
+    if (best < 0) return;
+    if (ev.shiftKey) { if (best !== snk) src = best; } else if (best !== src) snk = best;
+    elecCache = null; draw();
+  });
+  $("cv").addEventListener("pointerleave", () => ($("tip").style.display = "none"));
+  $("cycle").onclick = () => {
+    const c = eng.cycle(20000);
+    $("cycle").textContent = c.length ? `repeats: after ${c[0]} steps, period ${c[1]}` : "no repeat within 20000 steps";
+  };
+  $("cycle").style.cursor = "pointer"; $("cycle").title = "click to compute";
+  $("cycle").textContent = "click to compute";
+  build();
+  if (qs.get("src") || qs.get("snk")) {
+    const n = eng.len(), sv = +qs.get("src"), kv = +qs.get("snk");
+    if (qs.get("src") && Number.isInteger(sv) && sv >= 0 && sv < n) src = sv;
+    if (qs.get("snk") && Number.isInteger(kv) && kv >= 0 && kv < n && kv !== src) snk = kv;
+    elecCache = null; draw();
+  }
+  if (qs.get("steps")) { eng.step(+qs.get("steps")); draw(); }
+  bInit();
+  if (qs.get("kron")) { for (let k = 0; k < +qs.get("kron"); k++) eng.kron_step(); nbrs = JSON.parse(eng.neighbours_json()); elecCache = null; draw(); }
+  let kronDone = +(qs.get("kron") || 0);
+  const kronBtnClick = $("kronBtn").onclick;
+  $("kronBtn").onclick = () => { const n = eng.len(); kronBtnClick(); if (eng.len() < n) kronDone++; };
+  $("resetBtn").onclick = () => { kronDone = 0; build(); };
+  for (const id of ["scene", "mod"]) $(id).onchange = () => { kronDone = 0; build(); };
+  if (window.QouSim) {
+    QouSim.register({
+      ref: "sim:ring-mesh-stepper", title: "Ring Mesh Stepper", figure: "#cv",
+      engine: `qou-mesh ${mod.qou_mesh_version()}`, empiricalInputs: false,
+      mirrors: ["crates/qou-mesh", "crates/qou-mesh-wasm"],
+      getData: () => ({ engine: mod.qou_mesh_version(), modulus: eng.modulus(), size: eng.len(),
+        qOrder: eng.q_order(), steps: Number(eng.steps()), edges: JSON.parse(eng.edges_json()),
+        amplitude: Array.from(eng.amplitude(), Number), pressure: Array.from(eng.pressure(), (v) => (v < 0n ? null : Number(v))),
+        ...($("model").value === "kirchhoff" ? { src, snk, resistance: JSON.parse(eng.resistance_json(src, snk)) } : {}) }),
+      getParams: () => ({ scene: $("scene").value, model: $("model").value, mod: +$("mod").value,
+        q: +$("q").value, rule: $("rule").value, steps: Number(eng.steps()), kron: kronDone,
+        ...($("model").value === "kirchhoff" ? { src, snk } : {}) }),
+    });
+    QouSim.ready();
+  }
+}
+// ---- braid panel ----
+let bFlip = -1, bHit = [];
+function bParse() { return $("bWord").value.trim().split(/[\s,]+/).filter(Boolean).map(Number); }
+function strandColor(k, n) { const s = cssVar("--seq").split(",").map((x) => x.trim()); return s[Math.round(1 + k * (s.length - 2) / Math.max(1, n - 1))]; }
+function bDraw() {
+  if (!mod) return;
+  const n = +$("bStrands").value, word = bParse();
+  const gamma = $("bGamma").value.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  const r = JSON.parse(mod.braid_json(n, $("bWord").value, bFlip, +$("mod").value, BigInt64Array.from(gamma.map((x) => BigInt(Math.trunc(x) || 0))), BigInt(Math.trunc(+$("q").value) || 0)));
+  const cv = $("bcv"), g = cv.getContext("2d");
+  g.clearRect(0, 0, cv.width, cv.height);
+  $("bWarn").textContent = r.error || "";
+  if (r.error) return;
+  const L = word.length, x0 = 40, dx = (cv.width - 80) / Math.max(1, L), y0 = 30, dy = (cv.height - 60) / Math.max(1, n - 1);
+  let pos = [...Array(n).keys()]; bHit = [];
+  g.lineWidth = 3; g.lineCap = "round";
+  for (let k = 0; k <= L; k++) {
+    const xa = x0 + k * dx;
+    if (k === L) break;
+    const sgnv = Math.sign(word[k]) * (k === bFlip ? -1 : 1), i = Math.abs(word[k]) - 1, xb = xa + dx;
+    for (let p = 0; p < n; p++) if (p !== i && p !== i + 1) { g.strokeStyle = strandColor(pos[p], n); g.beginPath(); g.moveTo(xa, y0 + p * dy); g.lineTo(xb, y0 + p * dy); g.stroke(); }
+    const seg = (from, to) => { g.strokeStyle = strandColor(pos[from], n); g.beginPath(); g.moveTo(xa, y0 + from * dy); g.bezierCurveTo(xa + dx / 2, y0 + from * dy, xa + dx / 2, y0 + to * dy, xb, y0 + to * dy); g.stroke(); };
+    // positive crossing: strand going down (i -> i+1) passes over
+    const under = sgnv > 0 ? [i + 1, i] : [i, i + 1], over = sgnv > 0 ? [i, i + 1] : [i + 1, i];
+    seg(...under);
+    g.strokeStyle = cssVar("--surface-1"); g.lineWidth = 13; g.beginPath(); g.moveTo(xa + dx * 0.36, y0 + (over[0] + (over[1] - over[0]) * 0.36) * dy); g.lineTo(xa + dx * 0.64, y0 + (over[0] + (over[1] - over[0]) * 0.64) * dy); g.stroke(); g.lineWidth = 3;
+    seg(...over);
+    if (k === bFlip) { g.strokeStyle = cssVar("--ring"); g.lineWidth = 2; g.strokeRect(xa + 2, y0 + i * dy - 10, dx - 4, dy + 20); g.lineWidth = 3; }
+    bHit.push([xa, xb, y0 + i * dy, y0 + (i + 1) * dy, k]);
+    [pos[i], pos[i + 1]] = [pos[i + 1], pos[i]];
+  }
+  g.fillStyle = cssVar("--ink-2"); g.font = "12px system-ui";
+  for (let p = 0; p < n; p++) { g.fillText(`${p + 1}`, 18, y0 + p * dy + 4); }
+  $("bLetters").textContent = `${r.letters}`;
+  $("bPure").textContent = r.pure ? "pure braid: each strand closes on itself" : `not pure: strands end permuted as ${r.perm.map((x) => x + 1).join(" ")}`;
+  $("bFlip").textContent = bFlip < 0 ? "none (click a crossing)" : `letter ${bFlip + 1}`;
+  const R = r.ring, N = $("mod").value;
+  $("bHel").textContent = `${R.helicity2} mod ${N}` + (R.helicity2_flipped != null ? ` → ${R.helicity2_flipped} after the flip` : "");
+  $("bProj").textContent = R.projectors ? `P+ = (${R.projectors.plus.join(", ")}), P− = (${R.projectors.minus.join(", ")}) mod ${N}` : "[2] is not a unit here";
+  const tbl = (c, title) => `<table><caption style="text-align:left;font-size:12px;color:var(--ink-2)">${title}</caption><tr><th></th>${c.map((_, j) => `<th>${j + 1}</th>`).join("")}</tr>` + c.map((row, a) => `<tr><th>${a + 1}</th>${row.map((v, b) => `<td>${a === b ? "·" : v}</td>`).join("")}</tr>`).join("") + "</table>";
+  const half = (c, pure) => pure ? ". Linking numbers are half of these." : ". (Not pure, so these are crossing counts, not linking numbers.)";
+  $("bTables").innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap">${tbl(r.c, "Crossing counts" + half(r.c, r.pure))}${r.c_flipped ? tbl(r.c_flipped, "After the flip" + half(r.c_flipped, r.pure_flipped)) : ""}</div>`;
+}
+function bInit() {
+  $("bPreset").onchange = () => { if (!$("bPreset").value) return; const [n, w] = $("bPreset").value.split("|"); $("bStrands").value = n; $("bWord").value = w; $("bGamma").value = Array(+n).fill(1).join(" "); bFlip = -1; bDraw(); };
+  for (const id of ["bStrands", "bWord"]) $(id).oninput = () => { $("bPreset").value = ""; bFlip = -1; bDraw(); };
+  $("bGamma").oninput = bDraw;
+  for (const id of ["mod", "q"]) $(id).addEventListener("change", bDraw);
+  $("bcv").addEventListener("click", (ev) => {
+    const cv = $("bcv"), b = cv.getBoundingClientRect();
+    const x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
+    const h = bHit.find(([xa, xb, ya, yb]) => x >= xa && x <= xb && y >= ya - 12 && y <= yb + 12);
+    if (!h) return;
+    bFlip = bFlip === h[4] ? -1 : h[4]; bDraw();
+  });
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("word")) { $("bWord").value = qs.get("word"); $("bStrands").value = qs.get("strands") || 3; $("bGamma").value = Array(+$("bStrands").value).fill(1).join(" "); $("bPreset").value = ""; }
+  if (qs.get("flip")) bFlip = +qs.get("flip");
+  bDraw();
+}
+window.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "folio-theme") { document.documentElement.dataset.theme = e.data.theme; paintRamp(); if (eng) { draw(); bDraw(); } }
+});
+init();
+</script>
+</body>
+</html>

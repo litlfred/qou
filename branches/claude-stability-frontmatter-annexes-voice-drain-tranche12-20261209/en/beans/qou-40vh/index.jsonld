@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-40vh",
+  "dcterms:title": "q-NS T1: gap-decomposition audit doc (5 gaps → formalizable sub-claims + tiers + critical-distance findings)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T18:17:28Z",
+  "dcterms:modified": "2026-07-18T18:31:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-40vh--q-ns-t1-gap-decomposition-audit-doc-5-gaps-formali.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:discrete-vortex-spectrum",
+  "kind": "conjecture",
+  "title": "Discrete vortex mode spectrum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes"
+  ],
+  "tags": [
+    "vortex",
+    "quantization",
+    "spectral"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.discrete_vortex_classical_limit",
+  "text": "discrete-vortex-spectrum.md",
+  "leanSource": "discrete-vortex-spectrum.lean",
+  "provenance": "authored"
+}

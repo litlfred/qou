@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-44ma",
+  "dcterms:title": "4_1 Clausen/Lobachevsky VALUE brick: V(pi/3)=Cl_2(pi/3), Vol(4_1)=2Cl_2(pi/3) — the load-bearing saddle-VALUE piece (would close the 4_1 volume-conjecture sorry AND give first-principles Vol(4_1)=muon anchor). Needs Clausen fn in Lean (not in Mathlib). Bricks 1-2 (sin^2 reduction, saddle location) merged #3774.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-13T15:57:03Z",
+  "dcterms:modified": "2026-07-26T11:58:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-44ma--4-1-clausenlobachevsky-value-brick-vpi3cl-2pi3-vol.md"
+  },
+  "dcterms:description": ""
+}

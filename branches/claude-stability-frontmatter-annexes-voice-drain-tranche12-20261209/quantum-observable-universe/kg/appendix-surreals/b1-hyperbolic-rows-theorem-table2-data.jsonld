@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-b1-hyperbolic-rows-theorem-table2-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:b1-hyperbolic-rows-theorem-table2-data",
+  "kind": "table",
+  "title": "Low-crossing hyperbolic knots ($c \\leq 6$) with proved volume conjecture",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-b1-hyperbolic-rows-theorem"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "b1-hyperbolic-rows-theorem-table2-data.md",
+  "provenance": "authored"
+}

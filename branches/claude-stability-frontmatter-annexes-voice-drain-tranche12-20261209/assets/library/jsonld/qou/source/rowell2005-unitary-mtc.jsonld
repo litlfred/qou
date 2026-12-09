@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/rowell2005-unitary-mtc",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "From quantum groups to unitary modular tensor categories",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv math/0503226v3; licence not recorded (export.arxiv.org blocked here). Uploaded copy in litlfred/qou-private uploads/ (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Library backlog review thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "rowell2005-unitary-mtc",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/0503226v3.pdf",
+    "source_sha256": "2e7b6db639ebf0398e5cfe07ddcda5566e35d6a1c69e8fe42d46b4a4cb5316b1",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

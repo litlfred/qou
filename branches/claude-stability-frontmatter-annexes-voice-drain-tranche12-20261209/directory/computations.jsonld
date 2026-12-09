@@ -1,0 +1,31 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/computations.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/stability-frontmatter-annexes-voice-drain-tranche12-20261209",
+    "sha": "234886742a2453989262b55541cbec8adbec1370",
+    "pr": "claude/stability-frontmatter-annexes-voice-drain-tranche12-20261209",
+    "run": "48393320935"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/computations",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "computations",
+      "path": "computations/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/code",
+        "https://litlfred.github.io/folio-assistant-core/v0/ns/graphTypology/computation-witness"
+      ],
+      "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
+      "readmePath": "computations/README.md",
+      "fileCount": 14827,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qgyw",
+  "dcterms:title": "GAP: prove PolyGrowth => not SuperPolynomial (reverse budget-grade bridge). Needs (n+1)^k <= 2^k*(n^k+1) domination with the Nat n=0 bookkeeping. PolyGrowthAlgebra.lean has the closure algebra + PolyBounded->PolyGrowth (easy direction); this reverse squeeze on the constant-safe class is the follow-up.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T11:02:29Z",
+  "dcterms:modified": "2026-08-01T11:23:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qgyw--gap-prove-polygrowth-not-superpolynomial-reverse-b.md"
+  },
+  "dcterms:description": ""
+}

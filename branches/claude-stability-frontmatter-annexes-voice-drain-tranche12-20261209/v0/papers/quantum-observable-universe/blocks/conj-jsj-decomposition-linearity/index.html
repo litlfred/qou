@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:jsj-decomposition-linearity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:jsj-decomposition-linearity",
+  "kind": "conjecture",
+  "title": "JSJ additivity of nucleon braids",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-atom-knot",
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+  ],
+  "cites": [
+    "references/thurston1978"
+  ],
+  "tags": [
+    "jsj-decomposition",
+    "hyperbolic-volume",
+    "atomic-knot",
+    "volume-additivity",
+    "open-conjecture"
+  ],
+  "leanRef": "qou:QOU.BraidsKnots.JSJ_volume_additivity",
+  "text": "jsj-decomposition-linearity.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:jsj-decomposition-linearity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:jsj-decomposition-linearity">en/quantum-observable-universe/#conj:jsj-decomposition-linearity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>JSJ additivity of nucleon braids.</strong> <em>Let <code class="language-math math-inline">\mathcal{K}(Z, N)</code> denote the atomic knot complement of an isotope with <code class="language-math math-inline">Z</code> protons and <code class="language-math math-inline">N</code> neutrons (<a href="../../../../../en/quantum-observable-universe/#def:atom-knot">atom knot</a>). The inter-nucleon braids form essential tori, the complement decomposes under the Jaco--Shalen--Johannson (JSJ) decomposition into <code class="language-math math-inline">Z</code> proton-block pieces and <code class="language-math math-inline">N</code> neutron-block pieces with isotope-independent volume quanta <code class="language-math math-inline">\mathrm{Vol}_p</code> and <code class="language-math math-inline">\mathrm{Vol}_n</code>, and consequently</em></p>
+<pre><code class="language-math math-display">  \mathrm{Vol}\bigl(\mathcal{K}(Z, N)\bigr) \;=\; Z \cdot \mathrm{Vol}_p \;+\; N \cdot \mathrm{Vol}_n .</code></pre>
+<p>Additivity of hyperbolic volume over the pieces of the geometric decomposition along essential tori is a theorem of <code class="language-math math-inline">3</code>-manifold topology (Thurston). The conjectural content therefore lies entirely in the decomposition hypothesis: that the atomic knot complement JSJ-decomposes along the inter-nucleon tori into exactly <code class="language-math math-inline">Z</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> and <code class="language-math math-inline">N</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> hyperbolic pieces, each carrying an isotope-independent volume quantum.</p>
+<p>If the decomposition hypothesis holds, the linearity persists in the macroscopic topological limit: as the crossing number of a heavy-isotope knot grows large (crossing numbers well beyond <code class="language-math math-inline">10^3</code>), the total volume tracks the linear JSJ sum rather than exhibiting nonlinear growth. This scaling consequence would provide a structural backstop for extrapolating nucleon volumes to heavy <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-isotope-knot">isotopes</a>; it is heuristic exactly to the extent that the decomposition hypothesis is open.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:jsj-decomposition-linearity</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>JSJ additivity of nucleon braids</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atom-knot</li><li>papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity</li></ul></dd>
+<dt>cites</dt><dd>references/thurston1978</dd>
+<dt>tags</dt><dd><ul><li>jsj-decomposition</li><li>hyperbolic-volume</li><li>atomic-knot</li><li>volume-additivity</li><li>open-conjecture</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsKnots.JSJ_volume_additivity</dd>
+<dt>text</dt><dd>jsj-decomposition-linearity.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

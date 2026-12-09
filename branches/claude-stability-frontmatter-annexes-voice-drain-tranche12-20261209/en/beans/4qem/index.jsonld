@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "4qem",
+  "dcterms:title": "SkewSYT C1: prove skewCorners_nonempty (lex-max cell of skewCells)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T12:20:54Z",
+  "dcterms:modified": "2026-07-02T17:08:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/4qem--skewsyt-c1-prove-skewcorners-nonempty-lex-max-cell.md"
+  },
+  "dcterms:description": ""
+}

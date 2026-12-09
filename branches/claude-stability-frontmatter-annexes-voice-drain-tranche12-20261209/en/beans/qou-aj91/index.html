@@ -1,0 +1,2103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter (qou-aj91)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aj91",
+  "dcterms:title": "ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T17:35:38Z",
+  "dcterms:modified": "2026-11-29T10:26:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aj91--architecture-85-producers-read-the-anchor-defining.md"
+  },
+  "dcterms:description": "## What\n\n85 producers resolve q0 by reading the ANCHOR-DEFINING witness directly:\n\n    Q_PIN = _pb.witness_path(\"q-pinning-50-digit.witness.json\", HERE)\n    q = mp.mpf(record_upstream(Q_PIN, ...)[\"derived_50_digit\"][\"q\"])\n\n`derived_50_digit.q` is what `witness._q0_value_for_anchor(\"muon\")` returns --\nit IS the muon anchor's definition. So these producers compute at muon\nregardless of what `q_parameter` would hand them, and `QOU_Q0_ANCHOR` cannot\nreach them.\n\n## Scope, measured 2026-08-24\n\n    ideal_muon        16   consistent: read muon, declared muon\n    physical_proton    2   STRADDLE: read muon, declared proton\n                           (alpha_k_jones_markov_h12, per_atom_audit_witnesses)\n    untagged          67   straddle in effect -- untagged defaults to proton at\n                           runtime, but the computation is muon either way\n    -----------------------\n    total             85\n\nThe 67 untagged are the interesting bulk. Their WitnessBuilder `.q0Value` stamp\ncomes from `q_parameter` (proton), while their payload is muon -- so the\nwitness declares one layer over the other, which AGENTS.md forbids regardless\nof size.\n\n## The question, which is not an agent's to answer alone\n\nIs reading the pinning witness deliberate? Some of these say so explicitly:\n\n    # canonical muon-q0, read at runtime from the pinning witness\n    # (drift-proof, full 50-dps) -- never hardcode\n    (bwhk_st_matrix_corroboration)\n\nThat is a coherent design: pin to the canonical anchor, immune to manifest\nchurn. If it is the intent, the defect is the `.q0Value` STAMP claiming proton,\nand the fix is in WitnessBuilder, not in 85 producers.\n\nIf it is NOT the intent, the fix is to route them through `q_parameter` -- but\nthat silently moves numbers in 85 producers at once, which needs its own\nreview, not a sweep.\n\n**Do not resolve this by editing 85 files.** Decide which of the two readings\nis correct first.\n\n## How it was found\n\nNine producers in the qou-1c4y migration flipped `.q0Value` to proton while a\nmuon value survived at `.data.q_pinned` / `.parameters.q_0_50dps`. They were\nreverted rather than committed (PR #5664). Grepping the idiom found the other\n76. This is the fifth distinct mechanism by which a producer holds a muon value,\nafter: manifest tag, local literal, shared-module literal, and the provenance\nstamp moving on its own.\n\n\n## Evidence on the intent question (measured 2026-08-24)\n\nThe bean asks whether reading the pinning witness is deliberate. The producers'\nown comments at the read site are evidence. Across all 85:\n\n     4  DELIBERATE — the comment says so\n    47  commented at the read site, but never says WHY muon\n    30  NO comment at the read site at all\n     4  mentions muon only incidentally\n\n**Three of the four \"deliberate\" are INFRASTRUCTURE that should read the\nanchor**: `q_parameter` (it defines the muon override), `q0_repin_sweep` (it\nmust not re-pin the definer), and `cross_check_trM_1ppb` (an L1 cross-check\nthat must run at muon). The fourth is `bwhk_st_matrix_corroboration`:\n\n    # canonical muon-q0, read at runtime from the pinning witness\n    # (drift-proof, full 50-dps) -- never hardcode\n\nSo among ORDINARY producers, stated intent is close to absent. The reading this\nsupports is that the idiom is **conventional — copied from a neighbour — rather\nthan chosen**, and that the four infrastructure cases are the only ones where\nit is load-bearing.\n\n**This is evidence, not proof.** Absence of a comment is not absence of intent;\nan author may have meant it and not written it down. It shifts the prior, and\nit identifies which four to ask about first rather than all 85.\n\n### Why it still should not be swept\n\nIf the idiom is conventional, the fix is NOT to route 77 producers through\n`q_parameter` in one commit -- that silently moves numbers in 77 places at once,\nand the C->D precedent (qou-2zjp) shows how large such a move can be (14.741 %\non alpha*). It is a per-producer question of which layer each quantity belongs\nto, and several of these are slow.\n\nThe cheaper first move is the one this evidence points at: decide whether\n`WitnessBuilder`'s `.q0Value` stamp should report the anchor the PAYLOAD was\ncomputed at rather than whatever `q_parameter` resolves to. That fixes the\nSTRADDLE (the witness lying about its own layer) for all 85 at once, without\nmoving a single number, and leaves the layer question to be settled per\nproducer afterwards.\n\n\n## Narrow fix implemented — PR #5699 (draft, 2026-08-24)\n\nBranch `claude/aj91-witnessbuilder-anchor-stamp-2026-08-24`, tip 234d0ee2f9.\nImplements the bean's own recommendation: fix the STAMP, not the 85 producers.\n\n**`resolve_q0_anchor_payload_first()`** in `qou_substrate.witness` consults\n`_q0_anchor_from_payload` (already present, previously used only to DROP a\nstale pin) before the manifest, and is wired into both writers of the field\n(`stamp_staleness_metadata` and `build`). Precedence: explicit declaration >\nmanifest `ambiguous` > payload evidence > manifest/env.\n\n**Two findings that change what this bean says.**\n\n1. **The upstream-hash signal is UNSOUND — do not use it.** `record_upstream(Q_PIN)`\n   looks like a ready-made detector for the same 85. `alpha_k_jones_markov_h12`\n   still records that upstream deliberately (\"for provenance ... it remains the\n   canonical 3-CAL pin document\") while computing from `q_parameter.Q_50_DIGIT_STR`,\n   i.e. PROTON. Inferring muon from it would have flipped a CORRECT proton stamp\n   to a false muon one. Consequence for this bean: **the census of 85 is an idiom\n   grep, not a list of 85 live muon producers** — at least one has migrated and\n   keeps the read only in a comment.\n\n2. **`_q0_anchor_from_payload` matched only `isinstance(v, str)`**, which misses\n   the commonest producer shape: stamp BEFORE `json.dump(..., default=str)`, so\n   at stamp time `parameters.q0` is still an `mpf`. It failed SILENTLY — fell back\n   to the manifest and looked like an ordinary answer. Found only by RE-RUNNING a\n   producer; re-reading its committed output could not show it.\n\n**Measured over 2737 committed witnesses:** 6 stamps contradict their own\npayload q0; 154 unstamped witnesses carry readable evidence and gain a correct\nstamp; 1931 record no q0 and keep the manifest path. The 6 are invisible to\n`q0_anchor_consistency_audit.py`, which compares anchor against the value beside\nit, never against the payload.\n\n**Verified:** `meson_mass_from_hecke` re-run under old vs new code — stamp\nproton -> muon, payload BYTE-IDENTICAL, zero differing non-anchor keys.\n`precision-gates.sh --changed` EXIT=0, all blocking green. Tests 24/0.\n\n**Still open (NOT done here):** which layer each of the 85 producers' quantity\nactually belongs to. This makes each witness state the layer it was computed at\n— a precondition for that question, not an answer. No sweep.\n\n\n## 2026-08-26 — population re-measured: 74, and five different numbers were in circulation\n\nThis bean says **85**. I have quoted **283** at the owner. Both are wrong, and\nso are two intermediate figures I produced getting here. Measured today:\n\n    148   raw-text grep for \"q-pinning-50-digit\"        <- over-counts via PROSE\n    283   my earlier figure                             <- per-WITNESS, not per-producer\n    119   AST-normalised, pin string appears in code    <- includes auditors + regexes\n     85   this bean, 2026-08-24                         <- stale\n    ---\n     74   producers that read the pin AS A FILE PATH    <- the honest number\n\nThe 119 → 74 gap is the same defect class this arc keeps hitting: a script that\ncarries `\"q-pinning-50-digit\"` as a **regex or search string** is not a script\nthat **reads** it. Among the 45 excluded were **two of my own audit scripts**\n(`q0_independence_checker.py`, `no_q0_recorded_producer_split.py`), which\npattern-match the name. Sixth instance. The discriminator that works: the\nstring must be an argument to a path/open/read call.\n\n### The 74, by declaration\n\n    54   untagged (default proton at runtime; compute is muon regardless)\n    18   ideal_muon (consistent: read muon, declared muon)\n     5   physical_proton (STRADDLE: read muon, declared proton) -- was 2 in this\n         bean on 2026-08-24, so the straddle set GREW\n     1   ambiguous\n\n### Evidence on the fork this bean refuses to settle by sweep\n\nOf the **54 untagged**:\n\n    41   SILENT on the pin -- no stated rationale either way\n    10   state MUON intent (\"canonical muon-q0 ... never hardcode\", drift-proof)\n     3   state BOTH (comparison?)\n\nSo Reading A — *\"pinning to the canonical anchor is a deliberate, drift-proof\ndesign\"* — is **explicitly stated by 10 of 54**. The other 44 say nothing.\n\n**Silence is not evidence of either reading**, and that is the finding, not a\ntiebreak. An idiom that propagates by copy-paste and a design choice nobody\nbothered to restate look identical in the source. What can be said:\n\n- the 10 who state it are a **real constituency**, so a blanket \"route\n  everything through `q_parameter`\" would override documented intent;\n- the 5 straddles are wrong under **either** reading — they read muon and\n  declare proton — so they are safe to fix now, independently of the fork;\n- the 41 silent ones are where the decision actually bites, and nothing in the\n  source decides it.\n\n### Recommendation (judgement, not a finding)\n\nSplit the bean. The 5 straddles are unambiguous and small. The 10 stated-muon\nproducers should be *tagged* `ideal_muon` so their intent stops being invisible\nto the manifest — that is a declaration change, not a numerical one. Only the 41\nsilent ones need the owner's ruling, and by then the population is small enough\nto look at.\n\n\n## 2026-08-26 — reroute scoped before editing: the 44 are NOT one batch\n\nOwner authorised rerouting the 44 silent direct-pin producers through\n`q_parameter`. Scoped before touching any of them, and two properties split the\nset in ways a by-count batching would have hidden.\n\n### 1. Twelve of the 44 have NO committed witness\n\n    32   have a committed witness  -> the ~11.5 ppb move is MEASURABLE\n    12   have none                 -> the move is UNMEASURABLE\n\nFor those twelve there is no before/after to compare, so rerouting them is a\nblind numerical change: nothing on disk records what they produced at the muon\npin, and nothing will show what changed. They should be re-run and their witness\nCOMMITTED FIRST, at the muon pin, so the migration has a baseline — otherwise\nthe reroute silently discards the only evidence of the prior value.\n\n### 2. Nine of the 44 use `record_upstream` — rerouting DROPS provenance\n\nThe uniform idiom is:\n\n    Q_PIN = _pb.witness_path(\"q-pinning-50-digit.witness.json\", HERE)\n    Q = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)[\"derived_50_digit\"][\"q\"])\n\n`record_upstream` does two things: it reads the value AND registers the upstream\nwitness in `data.upstream_witness_hashes`. The obvious replacement —\n`from q_parameter import Q_50_DIGIT_STR` — supplies the value and **loses the\nprovenance record**.\n\nSo the reroute is not a substitution, it is a substitution plus a provenance\ndecision: either accept the loss (the pin is no longer an input, so arguably\nthere is nothing upstream to record), or keep `record_upstream` for provenance\nwhile taking the VALUE from `q_parameter` — which is a straddle-shaped hybrid\nand needs care.\n\n### Proposed batching, by SHAPE not by count\n\n    A.  9  use record_upstream          -> needs the provenance decision first\n    B. 12  no committed witness         -> baseline the witness at muon FIRST\n    C. 23  plain read, witness exists   -> the clean batch; reroute + regenerate,\n                                           before/after measurable per file\n\n**C is the only batch that is mechanical.** It is also the one where the ~11.5\nppb claim can actually be checked file by file. A and B each carry a decision\nthat is not mine.\n\n\n## 2026-08-26 — batch C is NOT mechanical either: the reroute is DEPENDENCY-ORDERED\n\nWent to execute batch C (the 24 with a witness and no `record_upstream`) and\nstopped at the first file. The finding changes the shape of the whole migration.\n\n### Rerouting a producer whose UPSTREAM is muon-built MANUFACTURES a straddle\n\n`hydrogen_qshuffle_compound.py` reads the pin **and** loads two more witnesses:\n\n    terms-2-3-atom-per-gen-mpfr-50dps.witness.json   carries the muon value\n    proton-mass-full-tower-50dps.witness.json        q0Anchor: \"muon\", explicitly\n\nMoving its q₀ to proton while it keeps consuming muon-built inputs mixes an\nexperimental-layer q₀ with ideal-layer data **inside one computed quantity** —\nthe straddle AGENTS.md forbids \"regardless of size\", and the exact defect this\nepic exists to remove. The reroute would not fix a straddle; it would create one.\n\n**So a producer's q₀ can only move after its upstream witnesses have moved.**\nThis is a dependency-ordered migration, not a batch of independent edits. Any\nby-count batching (≤ 49 files per PR) cuts across the dependency graph and will\nstraddle whatever it happens to split.\n\n### Batch C re-partitioned by upstream layer\n\n    12   truly NO upstream witness      -> safe to reroute alone\n     5   consumes a MUON-built witness  -> BLOCKED until upstream migrates\n     4   upstream is proton             -> safe\n     3   upstream unlabelled            -> UNKNOWN layer, needs a look\n\n### Two detector corrections, both mine, both caught before editing\n\n1. A first pass keyed on `witness_path(\"…\")` and reported **14** truly-clean.\n   It missed `json.load(open(COMP / \"…\"))` and `json.loads((COMP / \"…\").read_text())`\n   — `he4_binding_k_presentation_correction_probe` loads\n   `canonical-tr-m-via-chi-cache.witness.json` that way. Keying on **any\n   `.witness.json` string literal in code_only'd source** gives **12**, and moves\n   the straddle count 4 → **5**. I nearly edited 14 files off a false-clean list.\n2. The `.witness.json` scan runs through `code_only` — a filename in a docstring\n   is not a dependency. Same discipline as `qou-5li4`; without it the prose\n   naming an upstream witness counts as consuming it.\n\n### What is actually ready\n\nThe **12** are ready to edit: no upstream witness, a committed witness to\nmeasure against, no `record_upstream`. Their read shapes are NOT uniform\n(`witness_path(…)`, `json.load(open(COMP / …))`, `json.loads((COMP / …).read_text())`),\nso this is 12 individual edits, not a sed.\n\n**Not attempted here**, deliberately: 12 non-uniform edits plus 12 producer\nre-runs plus 12 before/after comparisons is its own PR with its own verification,\nand starting it at the tail of a long session is how an unverified change lands.\nThe list and the shapes are recorded so it can be picked up cold.\n\n\n## 2026-08-26 — batch C executed: PR #5823, 11 producers, 2 numbers moved\n\nThe 12 this bean recorded as \"ready to edit\" turned out to be **11 to reroute\nplus 1 to exclude**, and the \"each moves numbers ~11.5 ppb\" framing was wrong\nfor **9 of the 11**. Both corrections are to this bean's own text.\n\n### 9 of 11 do not move a number, and it is provable rather than merely observed\n\nThose nine use q₀ for one thing only:\n\n    sgn = int(mp.sign(sp.lambdify(q, dnet, \"mpmath\")(q0)))\n\n`dnet = net(neutron) − net(proton)` evaluated at q₀, reduced to its **sign**.\nA Newton step from q₀ puts `dnet`'s nearest root **10 153 554 × the pin\nseparation** away (Δq_root = 0.130 vs Δq_pin = 1.28e-8), so an 11.5 ppb move\ncannot flip it. Re-running confirms: byte-identical in every numeric payload\nkey; only volatile provenance moved.\n\nSo the discriminator for this batch was never \"has a witness\" — it is\n**how many times `q0` appears in the file**. Two occurrences ⇒ sign-only.\nThe two that moved are exactly the two with more (3 and 13).\n\n`yekutieli_borromean_h2_extraction` is identical for a third reason worth\nkeeping separate: its witness stores only `kappa_computed`, the h² Taylor\ncoefficient **at h = 0**, which is q₀-independent by construction. `tr_M(q₀)`\nis printed, never recorded. Its \"identical\" is real, not a witness that\nsilently failed to rewrite — checked by mtime and by the builder's own\n\"[unchanged]\" report.\n\n### The one real bug\n\n`qbeta_barodd_d_ladder_ord17_probe` builds a μ–p comparison:\n\n    q_num = {\"proton\": q0}          # q0 WAS the muon pin\n    q_num[\"muon\"] = q_muon_at(50)\n\nBoth rows were the same number (`h = 0.209060321996` vs `0.20906032199`), so\na diagnostic that exists to exhibit the μ–p tension was comparing muon to\nmuon. Post-reroute they differ by 1.11e-7 = `(1 + 1/q²)·Δq/h`, the real\nseparation. **This is the first case in the epic where the mechanism-5 read\nwas not merely mislabelled but made a comparison vacuous.**\n\n### mass-from-q-symbolic: excluded, and the census mis-scored it\n\nIt met every batch-C criterion. It must not be rerouted: it computes at\nproton throughout and reads the muon pin once so the ideal-layer identity\ncan be checked *in its own layer*.\n\nThis bean's census scored it **\"silent on the pin\"**. It is not — the\nrationale is stated in the file, four lines above the read. The read-site\nclassifier only looked at the read site. So the \"41 silent / 10 stated-muon\"\nsplit in the 2026-08-26 entry above is a **lower bound on stated intent**,\nand any producer in the silent bucket may have its rationale a few lines\naway. Do not treat that bucket as evidence of absent intent without\nre-checking with a wider window.\n\nFixed by stating it at the read and declaring the stem `ambiguous`.\n\n### Environment control — the step that made the attribution real\n\nThe container has `mpmath` 1.3.0 where several baselines recorded 1.4.1, so a\nbefore/after diff alone could not separate pin from environment. Re-running\nthe **OLD code in THIS container**:\n\n* borel-pade: 2 provenance fields differ, no payload ⇒ all 21 payload moves\n  are the reroute.\n* barodd: exactly the 12 `muon/*` fields differ; every `proton/*` field\n  reproduces byte-identically ⇒ the 26 moved fields split **14 mine / 12\n  not**.\n\nWithout that control I would have reported 26 fields moved by the reroute.\n\n### A drift this surfaced, filed separately as `qou-2zw0`\n\nThe 12 `muon/*` fields move because the committed muon row is\n`h(frozen pin 1.1099785955573347…)` while `q_muon_at(50)` derives\n`1.109978595642739…` from live CODATA and cannot produce the frozen pin.\nImport-cone drift — every producer's `scriptHash` still matches its witness.\nThe baseline `commitSha` does not resolve (`rewritten` class), so the cause\nis **undetermined**, not established.\n\n### Remaining mechanism-5 untagged: 33, unchanged and still not batchable\n\n    10  record_upstream        rerouting DROPS provenance — a decision\n    11  no committed witness   no baseline; witness must be committed first\n    12  muon-built upstream    BLOCKED: moving q₀ first MANUFACTURES a straddle\n\nThe dependency ordering recorded above stands and is the critical path for\n`qou-1c4y`. Nothing here shortens it.\n\n\n## 2026-08-26 — the \"11 with no committed witness\" batch is 0 ready, 11 blocked\n\nWent to execute it. **The plan recorded above for this batch rests on a false\npremise and cannot be run as written.** It says:\n\n> They should be re-run and their witness COMMITTED FIRST, at the muon pin, so\n> the migration has a baseline.\n\nMeasured, that is impossible for most of them:\n\n     7  write NO output at all — stdout-only probes\n     3  hand-roll a witness with write_text (no WitnessBuilder)\n     1  uses WitnessBuilder\n    --\n    11\n\nFor the **7 stdout-only** there is no witness to baseline and none to compare\nafter, so a reroute is a blind numerical change in both directions. Giving\nthem one is bean `1j39`'s scope (I-infra-no-witnessbuilder batch port), not a\nstep inside this batch.\n\n### And the 1 that could be baselined is blocked too\n\n`qbeta_c3_barodd_determined_solve_probe` is clean on every other axis — no\n`record_upstream`, no upstream witness, proper `WitnessBuilder`. Ran it\n(71.7 s, exit 0). It emits **9 raw float64 fields**, and with its witness\npresent `witness_raw_float64_audit.py --strict` **exits 1** on 3 NEW dirty\nfields. Committing that baseline is forbidden: *\"Do NOT add the file to the\nbaseline to silence this.\"*\n\nDeleted the uncommitted witness rather than commit it. Filed as `qou-poi1`,\nwhich measures the general hole: **14 producers emit a witness that is never\ncommitted and is not gitignored, so the ratchet — which scans only committed\nwitnesses — cannot see any of them.**\n\nRerouting it would buy little in any case: the producer's own verdict is\n*\"ANCHOR-BLIND to ~2.7e-11 (muon ≈ proton)\"*.\n\n### Two corrections to this bean's own classification\n\n1. **\"No committed witness\" was wrong for 2 of the 11.**\n   `qbeta_argu_phase_branch_selection_probe` and\n   `qbeta_meridian_holonomy_anchor_swing_probe` DO have committed witnesses.\n   My index keyed on `witness.scriptFile`, and both records are\n   **`scriptFile: null`** — the \"bare producers\" class. So the index was right\n   to miss them and the real defect is missing provenance. They are invisible\n   to every provenance-keyed audit, this bean's census included.\n\n2. **Counting `q0` occurrences to find sign-only producers does not generalise.**\n   It worked for batch C. Here, three producers show `q0` **zero** times and\n   read the pin anyway, under `q_0`, `Q0_MPF` and `Q0_F64`\n   (`gram_matrix_seminormal_n`, `pyhecke_jones_markov_atlas`,\n   `pyhecke_n_generic`). Keying on one spelling of a variable name is the same\n   defect class as keying on one spelling of a convention — count the *reads*,\n   not the identifier.\n\n   Two of those three also do `float(mp.mpf(...))` on the substrate parameter\n   (`gram_matrix_seminormal_n:231`, `pyhecke_n_generic:100`, the latter named\n   `Q0_F64`). That is a NO-FLOAT64 defect, pre-existing, separate from the pin\n   question, and not fixed here.\n\n### Where the batch actually stands\n\nNothing in this batch is executable until either `1j39` gives the 7 a witness\nmechanism, or the owner accepts a reroute with no before/after record. The\nlatter is not mine to decide. **Do not re-attempt this batch expecting it to\nbe the \"cheap\" one** — that was this bean's own framing and it was wrong.\n\nThe 12 blocked on muon-built upstreams remain the critical path for\n`qou-1c4y`, unchanged.\n\n=== INTERSECTION WITH THE ideal_muon CARVE-OUT (from qou-6p3b, 2026-08-29) ===\n\nThis bean measures the bypass corpus-wide (85 producers). Here is the cut that\ndecides whether Tranche A can be finished at all:\n\n  ideal_muon on main:            32 stems\n    group A, manifest-driven:    14   <- QOU_Q0_ANCHOR reaches these\n    group B, reads the pin file: 17   <- it does NOT\n    source not found on disk:     1   (alpha_high_precision)\n\nSo 53% of the muon carve-out is inside this bean's blast radius. For those 17\nthe manifest entry is DECORATIVE: they take muon from the file whether or not\nthe stem is listed, so migrating them by editing q0_anchor_manifest.json moves\nno number at all.\n\nWHY THIS IS A CORRECTNESS ISSUE AND NOT ONLY AN ARCHITECTURE ONE\n\nproton_pin_assertion_check.py decides \"may this producer be migrated?\" by\nsetting QOU_Q0_ANCHOR=physical and reading the producer's own assertions. On a\ngroup-B producer that override is inert: it would run at MUON, pass its\nmuon-tuned assertions, and be reported PASSES-AT-PROTON. A false pass on a\nmigration question is worse than no answer, because nothing distinguishes it\nfrom a real one.\n\nFixed on the qou-6p3b branch (PR #5755) by refusing rather than guessing: new\nverdict UNSOUND-ENV-BYPASS, decided from the producer source BEFORE running, so\nit costs 0 s and cannot dirty the tree. Verified on cross_check_trM_1ppb.\nThat makes the tool honest; it does not make the 17 measurable. Only routing\nthem through q_parameter does — i.e. this bean.\n\nTHE 17:\n  atomic_tr_m_mpfr_50dps, chi_lambda_he4_full_partition_table,\n  cross_check_trM_1ppb, cross_check_trM_cw_seminormal_leg,\n  frakV_askey_wilson_recurrence_tie_probe, he4_binding_k_stage2_probe,\n  he4_stage2_ranking_seminormal_xcheck, lambda_scale_substrate_probe,\n  q0_anchor_consistency_audit, q1_mass_gap_probe, q_pinning_50_digit,\n  qbeta_decay_sdp_extended_ck, qbeta_fsc_g_pattern_comparison, qbeta_physics,\n  qbeta_symbolic_sdp_strict_complementarity, rho_f_categorical_probe,\n  wlambda_q0_continuation\n\nCAUTION — at least three of these must NOT be routed:\nq_pinning_50_digit DEFINES the anchor (AGENTS.md constraint 1: never re-pin the\nanchor-defining witness); q0_anchor_consistency_audit is the flip detector and\nneeds both pins; cross_check_trM_1ppb states in its own source that the L1\ncross-check must run under the muon pin. So the drainable set is at most 14, and\neach needs its rationale read before it is touched.\n\nReachability data committed at\ncomputations/audits/proton-pin-assertion-verdicts.json (PR #5755).\n\n=== LANDED 2026-08-30 — PR #6054 merged as c6003a5103 (rebase, 4 commits) ===\n\nVERIFIED ON MAIN, not assumed: both stems in physical_proton; ideal_muon 21 ->\n19, physical_proton 707; AGENTS.md carries -7.4588 with zero -8.006 remaining;\nthe regenerated downstream witness agrees field-for-field with its upstream\nsource and stamps q0Anchor: proton.\n\nFOUR THINGS WORTH KEEPING, in descending order of how much they cost to learn.\n\n1. THE REACHABILITY DETECTOR WAS WRONG IN BOTH DIRECTIONS, AND THE COUNT HID IT.\n   Matching the bare strings \"q-pinning-50-digit\"/\"q_pinning_50_digit\" anywhere\n   in a source gave 15 of 21 refused. The CORRECTED test also gives 15 — over a\n   different set. False positive: rho_f_categorical_probe names the producer in\n   a docstring link and never reads the witness (refused though measurable; run,\n   it returns NO-ASSERTIONS). False negative: qbeta_jacobi_anger_tower_general\n   reaches muon via q_muon_at() and never names the file, so NO filename test of\n   any tightness sees it — it was being RUN, i.e. a false pass, the dangerous\n   direction. The fix had to WIDEN (q_muon_at, _q0_value_for_anchor,\n   load_q_50dps) as well as NARROW. A matching count is not agreement.\n\n2. c_k^even ARE ANCHOR-INDEPENDENT. Byte-identical at both pins; only the\n   abs_ck_uk products move, by ~4e-7 (11.5 ppb amplified by u^2). I claimed a\n   7-9 % anchor effect and retracted it. The error: comparing a committed\n   witness against a fresh PROTON run and attributing the whole delta to the one\n   variable I had changed. The control I skipped — the muon re-run — costs\n   seconds. Same shape as the aoperator HOLD inversion in #5755. NEVER attribute\n   a c_k move to an anchor without running BOTH legs.\n\n3. THE 7-9 % WAS A WITNESS THAT HAD NEVER BEEN REGENERATED. The producer's own\n   upstream source (qbeta-c4even-exact-sseries.witness.json) already carried the\n   fresh values, byte-identical, stamped proton. My hypothesis that -8.006 was a\n   leftover convention-C value is REFUTED: it is unchanged at every commit\n   touching the file, including 70d1ade383 (\"excise C tiers 2+3: 176 producer\n   sites to convention D\") and 119885a4c6 (\"re-run 154 muon/proton producers\").\n   It did not move at the C->D excision. Recording the discarded hypothesis\n   because \"stale because convention C\" would have been a plausible and entirely\n   wrong entry in the C-migration ledger.\n\n4. A NON-ZERO EXIT IS NOT EVIDENCE ABOUT THE ANCHOR. New BROKEN-AT-BOTH verdict:\n   qbeta_hoefsmit_tbeta_matrix_build_probe dies on the mpf.__format__ TypeError\n   identically at both pins. FAILS-AT-PROTON would have frozen a merely broken\n   producer in ideal_muon forever. Second leg spent only on failure.\n\nCARVE-OUT STATE (re-measure before quoting — it moved 35 -> 32 -> 21 -> 19 in\nunder a day as siblings drained in parallel):\n    group A measurable   5  ->  now 3 with both migrations landed\n    group B refused     15\n\nNEXT\n 1. hadron_knot_table — last measurable stem, never run. AGENTS.md records\n    >50 min for ONE bound atom: budget --timeout 7200 --log-dir. The tool is\n    crash-safe and resumable, so a container reclaim is survivable.\n 2. The 15 refused stems CANNOT be measured by this tool by construction. They\n    need routing through q_parameter first. At least three must NEVER be routed:\n    q_pinning_50_digit (defines the anchor), q0_anchor_consistency_audit (the\n    flip detector, needs both pins), cross_check_trM_1ppb (its own source says\n    the L1 cross-check must run at muon).\n\n=== hadron_knot_table: UNKNOWN at 7200.15s (2026-08-30T04:57:29Z) ===\n\nThe fifth and last MEASURABLE stem is now measured. Verdict UNKNOWN, and the\nrun was clean: 100% CPU throughout (7196s cpu / 7190s wall, RSS 611 MB), tree\nclean afterwards, checkpoint in_flight cleared.\n\nWHAT IT ESTABLISHES — a much stronger bound than AGENTS.md carries\n\nAGENTS.md records deuterium \"ran for a full 50 minutes and was killed by its own\ntimeout\". This run extends that by more than 2x:\n\n  - all THREE A=1 atoms (proton, neutron, protium) were complete by the FIRST\n    30s progress tick;\n  - the producer log then NEVER GREW again, across 239 further ticks;\n  - so deuterium -- atom 4 of 19, the first BOUND atom -- consumed >=7170s\n    (~2 hours) and did not finish.\n\nThe step from the A=1 group to one bound atom is therefore >239x, measured\nrather than inferred.\n\nWHAT IT DOES NOT ESTABLISH\n\nWhether hadron_knot_table works at the proton pin. A timeout is silent on that.\nIt stays ideal_muon as UNMEASURED, NOT held-for-cause -- the same distinction\nthat had to be restated for block_swap_binding, and the one whose collapse\nproduced the backwards aoperator HOLD at the start of this arc.\n\nWHY THIS ONE IS MORE USEFUL THAN block_swap_binding's UNKNOWN\n\nblock_swap_binding printed one row and stopped, so its timeout located nothing.\nThis producer reports PER ATOM, so the wall is pinned exactly: atom 4, the first\nbound one. That is the difference between \"somewhere past row 1\" and a named\nboundary, and it is why per-unit logging was worth insisting on.\n\nCONSEQUENCE FOR ANY RE-RUN\n\nDo NOT simply raise the budget. 19 atoms at >2h for the first bound one is not a\nbudget problem; a full table is out of reach by orders of magnitude. If the\nanchor question for this producer matters, the tractable routes are (a) run it\nrestricted to the A=1 atoms, which complete in <30s and DO exercise the pin, or\n(b) instrument deuterium to report intermediate progress so the cost is\nattributable. Neither is done here.\n\nMEASURABLE SURFACE NOW FULLY ACCOUNTED FOR (5 of 5)\n  alpha_5_lp_dual_crystal                   PASSES-AT-PROTON  -> MIGRATED\n  qbeta_c4even_ladder_reconstruction_probe  PASSES-AT-PROTON  -> MIGRATED\n  rho_f_categorical_probe                   NO-ASSERTIONS\n  qbeta_hoefsmit_tbeta_matrix_build_probe   BROKEN-AT-BOTH\n  hadron_knot_table                         UNKNOWN (>=7170s on atom 4 of 19)\n\nThe remaining 15 are UNSOUND-ENV-BYPASS and cannot be measured by this tool at\nall until they route through q_parameter. Three of them must never be routed.\n\n\n## Manifest audit: 2 of 753 stems point at a producer that no longer exists (2026-08-30)\n\nFell out of refreshing the reachability block for #6105. Method: for every stem in\n`computations/q0_anchor_manifest.json`, rglob `computations/**/<stem>.py` with the\ncheck tool's `SKIP` tuple applied. 753 stems audited — `ideal_muon` 19,\n`physical_proton` 718, `ambiguous` 16.\n\n| list | stem | only file | deprecated in |\n|---|---|---|---|\n| `ideal_muon` | `alpha_high_precision` | `_deprecated/alpha_high_precision.py` | `f62425070e` 2026-08-25 |\n| `physical_proton` | `binding_k_enumerator` | `_deprecated/binding_k_enumerator.py` | `626f332b08` 2026-08-10 |\n\n`ambiguous` is clean.\n\n**The two are not equivalent, and the asymmetry is the point.** `q_parameter`\nselects by `Path(sys.argv[0]).stem`, and its default for an unlisted stem is\nproton. So:\n\n- `binding_k_enumerator` under `physical_proton` is genuinely **inert** — the entry\n  restates the default. Deleting it is a true no-op.\n- `alpha_high_precision` under `ideal_muon` is **not inert**. Running\n  `computations/_deprecated/alpha_high_precision.py` directly still matches the\n  entry and rebinds every constant to the **muon** pin. Deleting the entry would\n  silently re-pin that file to proton.\n\nI have changed neither. The muon one is a behaviour change on a file the corpus\nhas deliberately excised as a fit, which is exactly the sort of quiet re-pin the\n2026-08-19 sweep constraints exist to prevent; the proton one is not worth a\ncommit on its own.\n\n**Do not count either as an unmeasured group-A hold.** They are not producers\nawaiting a verdict — they are manifest entries whose producers were excised\ndeliberately, in commits that did not update the manifest.\n\n**A stale GAP bean fell out of it.** `qou-2zjp` (*'alpha_high_precision is broken\non main — bisection bracket no longer contains a root'*) is still `todo`, last\nupdated 2026-08-25T01:03Z — **hours before** the excision commit the same day. Its\nmeasurement stands; whether the bean is moot depends on whether its convention-C→D\n`z` diagnosis generalises beyond the one file. Noted on that bean; not closed,\nbecause that is a scope judgement and I did not write it.\n\n\n## Option-1 routing COMPLETE — 9 of 9, and the detector was lying about all of them (2026-09-03)\n\nOwner chose option 1 (route all). Done. Two of the nine were carrying live\ndefects, and the tenth finding was in my own tool.\n\n### The nine\n\n`qbeta_physics`, `cross_check_trM_cw_seminormal_leg`,\n`qbeta_fsc_g_pattern_comparison`, `he4_binding_k_stage2_probe`,\n`he4_stage2_ranking_seminormal_xcheck`, `qbeta_decay_sdp_extended_ck`,\n`qbeta_symbolic_sdp_strict_complementarity`,\n`frakV_askey_wilson_recurrence_tie_probe`, `lambda_scale_substrate_probe`.\n\nAll stay `ideal_muon` except `cross_check_trM_cw_seminormal_leg` → `physical_proton`\n(its reference witness is proton-stamped).\n\n**Safety invariant, established before anything was touched:** `q_parameter`\nderives the muon anchor from `q_muon_at(70)`, byte-identical to all 70 digits with\nwhat the direct reads returned. So routing moves no number, and every regenerated\nwitness must be metadata-only. Verified per file; the two exceptions are called out\nbelow rather than smoothed over.\n\n### Two live defects found by doing it\n\n**`cross_check_trM_cw_seminormal_leg` was RED on `main`.** It compares against\n`markov-peel-atomic-tr-m.witness.json` (stamped `q0Anchor: proton`) at a 1e-15\ntolerance while pinning itself to muon — a gap seven orders of magnitude wider\nthan the tolerance. `|Δ|/ref` 7.89e-08 … 2.53e-07 FAIL on all six atoms →\n1.46e-50 … 5.70e-50 OK. **The bypass is what hid it:** group-B producers are\nprecisely the ones the assertion check cannot run.\n\n**`qbeta_physics` was straddling a caller by 30 ppb.** Not a producer — no\n`main()`, no witness, never `sys.argv[0]`, so its own `ideal_muon` listing could\nnever fire. `paper_six_term_isotope_sweep` (unlisted ⇒ proton) imports `Q_MP` at\nline 81 and used it at 107/1103, then called `compute_substrate_quantities()` and\ngot muon: 11.6141 ppb in q₀, **30.1589 ppb in `Q_A`** (amplified ~2.6× by the\n`|q²−2q−1|` near-cancellation).\n\n### A third bypass mechanism, invisible to every q₀ detector\n\n`os.environ.setdefault(\"QOU_Q0_ANCHOR\", \"ideal\")` — a script forcing its own\nanchor at import, overriding the manifest, matching **none** of the pin markers.\nFound and removed in `cross_check_trM_cw_seminormal_leg:42` and\n`he4_binding_k_stage2_probe:77`. **One remains:**\n`deltalambda/he4_binding_k_presentation_correction_probe.py:77`.\n\n### The detector was reporting all nine as still bypassed\n\n`env_override_reaches()` substring-matched the witness **filename**, which cannot\ntell reading a file from mentioning it. It matched routing comments,\n`w.add_upstream(witness_path(...))` provenance edges, and a witness string\ndescribing history. Fixed: key on **`derived_50_digit`**, the field a value-read\nalways subscripts and a provenance reference never does, over comment- and\ndocstring-stripped source.\n\n**My first fix attempt was itself wrong** — making \"imports a q from\n`q_parameter`\" decisive is too strong, since a file doing *both* is still\nbypassed; it turned `cross_check_trM_1ppb` and `atomic_tr_m_mpfr_50dps` into\nfalse positives. Caught by a 15-case test, not by eye. Verified 15/15 before\nadoption.\n\n| | before | after |\n|---|---|---|\n| group A (measurable) | 3 | **11** |\n| group B (env-bypassed) | 15 | **6** |\n\n**Part of that movement is producers being fixed and part is the detector\nstopping lying about them — do not quote it as one thing.**\n\n### B is now exclusions only, all six principled\n\nAnchor definer; flip detector (needs both pins); L1-muon cross-check (its source\nsays so); dual-layer producer (asserts both); deliberate two-anchor comparison;\nand `q1_mass_gap_probe`, which validates `two_q` and `plancherel_weights_n3` from\nthe **same** witness — values derived at its own q₀ — so routing q₀ away while\nkeeping those comparisons would manufacture the very straddle this tranche\nremoves. Nothing is left in B by accident.\n\n### Two shifts that looked like mine and were not\n\n- `qbeta_symbolic_sdp_strict_complementarity` reports \"2 assertions, FAILURES\".\n  The committed witness already carried `allPassed: false`, and the producer's\n  own verdict is a deliberate NEGATIVE. Checked against `git show HEAD:`.\n- `lambda-scale`'s `lambda_n_target` moved at the **16th digit** (~9.7e-17) —\n  float64 epsilon, wrong *shape* for the 0.0769 ppb anchor scale. Two controls:\n  importing `q_parameter` does not change `mp.dps` (80 → 80), and re-running the\n  **unrouted** original gives the identical new value. Pre-existing staleness.\n\n### Still open\n\nThe he4 witness pair. `he4-binding-k-stage2.witness.json` still carries the\n**retired** pin and is the authoritative value the xcheck reads back; its\nproducer is long-compute (154 characters, checkpointing). The xcheck's\nregenerated witness is deliberately **not committed** — alone it would bake in a\n0.0769 ppb straddle. They move together.\n\nAlso open: the one remaining `setdefault` in\n`he4_binding_k_presentation_correction_probe.py:77`.\n\n\n## TRAP (second instance, new variant): `pgrep -f` matched my own WAIT LOOP\n\nRecorded because I fell for the same class twice in one arc and the second form\nis worse than the first.\n\n**First form**, earlier this arc: `pgrep -f <producer>` matched the *tool*\nrunning the producer, because the tool's argv carries the producer's filename. I\nprofiled the wrapper and reported a 0 %-CPU hang on a run that was at 100 % CPU.\n\n**Second form, 2026-09-03**: I armed\n`until ! pgrep -f \"python3 -u deltalambda/he4_binding_k_stage2_probe\"; do sleep 20; done`\nas a background wait. That loop's own command line **contains the pattern**, so\n`pgrep` always matches it, the condition is never true, and the loop cannot\nterminate. Worse, every later `pgrep` check I ran returned that loop's PID — so\nthe producer looked alive for hours after it had died.\n\n**What it cost.** The producer actually died at 05:09:31 when the container\nrestarted, at 109/154 characters. I reported \"still running, 109/154,\ncheckpointing\" **twice** afterwards, on the strength of a PID that was my own\nwatcher. Caught only by checking `stat -c '%y'` on the log and the checkpoint:\nboth 3.5 h stale while `pgrep` still returned a PID.\n\n**The discriminators, in order of reliability:**\n\n1. **File mtime.** `stat -c '%y' <log> <checkpoint>` — a live long-compute writes\n   periodically. A stale mtime is proof of death; a fresh PID is not proof of\n   life.\n2. **`ps -eo pid,%cpu,cmd` with the watchers filtered out**\n   (`| grep -v \"pgrep\\|grep\\|until\"`), and read the %CPU. The real producer here\n   shows 384 %; a wrapper or a watcher shows 0.0.\n3. **Never wait with a loop whose own command line contains the pattern it\n   greps for.** Key the wait on the LOG instead:\n   `until grep -qE \"witness ->|Traceback|Error|Killed\" <log>; do sleep 30; done`.\n   The loop's argv contains the log path, not the producer name, so it cannot\n   match itself — and the alternation covers failure as well as success, so\n   silence is not mistaken for progress.\n\nGeneralisation worth keeping: **a process-existence check is the weakest\nevidence of progress available.** Prefer evidence the work itself emits.\n\n\n## TRAP: `cmd | tail -N && git push` masks the exit code — I force-pushed a mid-rebase HEAD\n\n**What happened, 2026-09-03.** I ran, as one line:\n\n    git rebase origin/main 2>&1 | tail -2 && git push --force-with-lease\n\nThe rebase hit a conflict and stopped at **commit 2 of 10**. The push ran anyway\nand **force-updated the remote to a branch missing 8 of my 10 commits.**\n\n**Why `&&` did not protect me.** In a pipeline, `$?` is the exit status of the\nLAST command, not the first. `git rebase` exited non-zero; `tail` exited **0**;\n`&&` saw 0 and proceeded. The `| tail -2` I added purely to keep the output short\nis what disarmed the guard.\n\n**Why `--force-with-lease` did not protect me either.** The lease checks that the\nREMOTE has not moved since I fetched. It had not — *I* was the one moving\nbackwards. A lease guards against clobbering someone else's push; it says nothing\nabout whether your own local ref is in a sane state.\n\n**Cost.** Nothing was lost (the commits were in the rebase todo and the reflog),\nbut for several minutes the PR's branch on GitHub contained one commit out of\nten, and anyone reading it would have seen a truncated tranche.\n\n**Rules, going forward:**\n\n1. **Never pipe a command whose exit status gates the next one.** If output\n   needs trimming, capture it: `out=$(git rebase origin/main 2>&1); rc=$?; echo\n   \"$out\" | tail -2; [ $rc -eq 0 ] || exit 1`. Or use `set -o pipefail`.\n2. **Never chain rebase and push in one line at all.** Rebase, then *check*\n   (`ls -d .git/rebase-merge`, `git rev-list --count origin/main..HEAD`), then\n   push as a separate call. The check is one command and it is the whole\n   protection.\n3. **Before any force-push, assert the commit count.** I expected 10 and the\n   local ref had 1. A single `git rev-list --count origin/main..HEAD` compared\n   against what the tranche should contain would have caught it before the push\n   rather than after.\n\nSame family as the `pgrep` trap recorded above: **a convenience wrapper around a\ncommand silently replaced the signal I was reading.** There, the watcher's argv\nmatched the pattern; here, `tail`'s exit code replaced `rebase`'s.\n\n\n## LANDED — the option-1 tranche is complete on main (2026-09-03)\n\nFive PRs merged: **#6105, #6151, #6163, #6495, #6504.**\n\n**End state, measured on main after the last merge:**\n\n    ideal_muon = 19    A = 12    B = 6    no-live-producer = 1\n\nB is exclusions only: `q_pinning_50_digit` (defines the anchor),\n`q0_anchor_consistency_audit` (flip detector, needs both pins),\n`cross_check_trM_1ppb` (source requires muon), `atomic_tr_m_mpfr_50dps`\n(dual-layer, asserts both), `qbeta_jacobi_anger_tower_general` (deliberate\ntwo-anchor comparison), `q1_mass_gap_probe` (validates other fields of the same\nwitness, derived at its own q₀). Nothing in B by accident.\n\n### Ten producers routed, not nine\n\nThe tenth (`he4_binding_k_presentation_correction_probe`) was a loose end I\ncreated: converting its `setdefault` to a manifest listing made a\npreviously-UNLISTED stem visible to the split for the first time, and it was\ncorrectly flagged bypassed because the conversion left the value read in place.\nThe count going 6 → 7 was the measured surface growing, not a regression.\n\n### Two claims of mine that needed correcting after the fact\n\n1. **\"B = 6\"** was measured on my branch before I listed the tenth stem. On main\n   it read 7 until #6495 routed it.\n2. **\"Verified 15/15\"** was true for the set I tested — the 9 routed producers\n   and the 6 exclusions — and I stated it as though it established the detector\n   generally. It did not. A test set assembled from files I had just edited\n   cannot exhibit a shape none of them had, and #6504 found exactly such a shape:\n   `derived_50_digit` inside a witness PAYLOAD STRING, surviving both the\n   comment and docstring stripping.\n\n**Residual blind spot, recorded rather than fixed:** the detector still counts a\ndescriptive payload literal naming the field. Teaching it to separate prose from\na subscript key is a fragile discriminator (`d[\"derived_50_digit\"]` is a\nConstant too), and in the one case found the string was independently stale. If\na second instance appears, that is the signal to revisit.\n\n### What doing the routing surfaced that nothing else would have\n\n- `cross_check_trM_cw_seminormal_leg` **RED on main**, 1e-7 against a 1e-15\n  tolerance → 1e-50 green. Hidden precisely BECAUSE it was group-B.\n- `qbeta_physics` straddling one caller by **30.1589 ppb** in `Q_A`.\n- A third bypass mechanism (`os.environ.setdefault(\"QOU_Q0_ANCHOR\", …)`) that no\n  q₀ detector could see — 3 found, **0 live remain**, AST-verified.\n- A false negative in the detector itself, reporting every correctly-routed file\n  as still broken.\n- The he4 pair regenerated together off the retired pin (2 of `qou-3f7a`'s\n  population drained as a side effect).\n\n### Three traps recorded above, one family\n\n`pgrep -f` matching its own wait loop; `| tail` masking a failed rebase's exit\ncode so a force-push shipped 1 of 10 commits; a payload string defeating a\nsource-stripping detector. In each, **a convenience layer silently replaced the\nsignal being read.**\n\n\n## Re-measured 2026-09-06 — the tranche has HELD, and the audit's own witness was stale\n\nFound by `scripts/bean-staleness-triage.py` (7th of 291 artifact beans, 29\ncommits over its named paths since 2026-09-03).\n\n### The 2026-09-03 end state still holds\n\n`computations/q0_anchor_manifest.json` on `main`: **`ideal_muon` = 19**,\n`physical_proton` = 907, `ambiguous` = 15 — unchanged from the recorded\n`ideal_muon = 19 / A = 12 / B = 6 / no-live-producer = 1`. Nothing has regrown.\n\n### But `muon_anchor_reader_invisible_staleness_audit` had NOT been re-run\n\nIts committed witness was written at `d3011b1d66`; the producer was edited\nafterwards at `23d95c998f` (*\"ratchet the q0-dataflow blind spot — and key it\non structure, not on the date\"*), so the recorded numbers were one\nproducer-generation behind. Re-ran it (12 s, exit 0, **6/6 assertions pass**)\nand committed the honest result — `2250c83978`, not hand-edited.\n\n| | committed | re-run |\n|---|---|---|\n| `producers_reading_anchor` | 86 | **88** |\n| `paired_by_provenance` | 65 | **66** |\n| `paired_by_stem` | 31 | **30** |\n| `visible_to_a_q0_gate` | 52 | **55** |\n| `at_risk` (invisible class) | 4 | **3** |\n\nThe reader surface **grew** by 2 while the at-risk set shrank by 1: the\ninvisible class loses `qbeta-markov-trace-norm-probe`, leaving\n`lambda-scale-derivation-probes-123`,\n`qbeta-c3-per-block-categorical-probe` and `qbeta-symbolic-tbeta-min-l2`.\nSo the surface is not converging on its own — it is being drained faster than\nit accretes, which is a different claim and the one the numbers support.\n\n### A nuance worth carrying about the \"0 of ~700 safe to refresh\" rule\n\nThat finding (`qou-e9pp`) is about refreshing **blind** — re-running expensive\nproducers whose numbers cannot move. It is not a prohibition on regenerating a\ncheap audit whose numbers demonstrably *did*: this producer is a 12-second scan\nwith no free parameters and a changed `scriptHash`, so re-running it is the\ncorrect handling rather than an exception to the rule.\n\n### Status\n\nThe option-1 tranche is landed and holding; the open item is unchanged and is\nthe one this bean says must not be resolved by editing 85 files — **which of\nthe two readings of the anchor-read idiom is intended.** Nothing here settles\nthat, and nothing here needs it settled.\n\n## 2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\nIn-progress in Round 100 PR litlfred/qou#8447.\n\n## 2026-11-28 applicability review (bean-hygiene drain) — verdict: NEEDS-OWNER, rescoped by two new rulings\n\n- Owner rulings 2026-11-28 (`docs/coordination/owner-rulings.md` on main `effc413854`): *\"Work the proton pin only; the muon pin is on hold until rederivation\"* and *\"Move the producers to the proton pin; keep the muon pin one switch away.\"*\n- So the premise of this bean — that the muon anchor-defining witness `q-pinning-50-digit.witness.json` is the live value 85 producers should reach through `q_parameter` — is now narrower: the producers are to move to proton, and the muon pin only has to stay reachable behind one switch. Re-measure the 85 against that target before acting; a producer that reads the muon witness directly is now a migration item, not only an architecture smell.\n- Not closed (rule 13a does not bind here; the work is simply not done). Also listed under the qou-xip2 Q-Drain subtree, which owns it; no status change made here.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-aj91/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-aj91</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-24T17:35:38Z">2026-08-24 17:35 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:02Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aj91--architecture-85-producers-read-the-anchor-defining.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-aj91--architecture-85-producers-read-the-anchor-defining.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-aj91</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-24T17:35:38Z">2026-08-24 17:35 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:02Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What</h2>
+<p>85 producers resolve q0 by reading the ANCHOR-DEFINING witness directly:</p>
+<pre><code>Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
+q = mp.mpf(record_upstream(Q_PIN, ...)["derived_50_digit"]["q"])
+</code></pre>
+<p><code>derived_50_digit.q</code> is what <code>witness._q0_value_for_anchor("muon")</code> returns --
+it IS the muon anchor's definition. So these producers compute at muon
+regardless of what <code>q_parameter</code> would hand them, and <code>QOU_Q0_ANCHOR</code> cannot
+reach them.</p>
+<h2>Scope, measured 2026-08-24</h2>
+<pre><code>ideal_muon        16   consistent: read muon, declared muon
+physical_proton    2   STRADDLE: read muon, declared proton
+                       (alpha_k_jones_markov_h12, per_atom_audit_witnesses)
+untagged          67   straddle in effect -- untagged defaults to proton at
+                       runtime, but the computation is muon either way
+-----------------------
+total             85
+</code></pre>
+<p>The 67 untagged are the interesting bulk. Their WitnessBuilder <code>.q0Value</code> stamp
+comes from <code>q_parameter</code> (proton), while their payload is muon -- so the
+witness declares one layer over the other, which AGENTS.md forbids regardless
+of size.</p>
+<h2>The question, which is not an agent's to answer alone</h2>
+<p>Is reading the pinning witness deliberate? Some of these say so explicitly:</p>
+<pre><code># canonical muon-q0, read at runtime from the pinning witness
+# (drift-proof, full 50-dps) -- never hardcode
+(bwhk_st_matrix_corroboration)
+</code></pre>
+<p>That is a coherent design: pin to the canonical anchor, immune to manifest
+churn. If it is the intent, the defect is the <code>.q0Value</code> STAMP claiming proton,
+and the fix is in WitnessBuilder, not in 85 producers.</p>
+<p>If it is NOT the intent, the fix is to route them through <code>q_parameter</code> -- but
+that silently moves numbers in 85 producers at once, which needs its own
+review, not a sweep.</p>
+<p><strong>Do not resolve this by editing 85 files.</strong> Decide which of the two readings
+is correct first.</p>
+<h2>How it was found</h2>
+<p>Nine producers in the <a href="../qou-1c4y/">qou-1c4y</a> migration flipped <code>.q0Value</code> to proton while a
+muon value survived at <code>.data.q_pinned</code> / <code>.parameters.q_0_50dps</code>. They were
+reverted rather than committed (<a href="https://github.com/litlfred/qou/pull/5664">PR #5664</a>). Grepping the idiom found the other
+76. This is the fifth distinct mechanism by which a producer holds a muon value,
+after: manifest tag, local literal, shared-module literal, and the provenance
+stamp moving on its own.</p>
+<h2>Evidence on the intent question (measured 2026-08-24)</h2>
+<p>The bean asks whether reading the pinning witness is deliberate. The producers'
+own comments at the read site are evidence. Across all 85:</p>
+<pre><code> 4  DELIBERATE — the comment says so
+47  commented at the read site, but never says WHY muon
+30  NO comment at the read site at all
+ 4  mentions muon only incidentally
+</code></pre>
+<p><strong>Three of the four "deliberate" are INFRASTRUCTURE that should read the
+anchor</strong>: <code>q_parameter</code> (it defines the muon override), <code>q0_repin_sweep</code> (it
+must not re-pin the definer), and <code>cross_check_trM_1ppb</code> (an L1 cross-check
+that must run at muon). The fourth is <code>bwhk_st_matrix_corroboration</code>:</p>
+<pre><code># canonical muon-q0, read at runtime from the pinning witness
+# (drift-proof, full 50-dps) -- never hardcode
+</code></pre>
+<p>So among ORDINARY producers, stated intent is close to absent. The reading this
+supports is that the idiom is <strong>conventional — copied from a neighbour — rather
+than chosen</strong>, and that the four infrastructure cases are the only ones where
+it is load-bearing.</p>
+<p><strong>This is evidence, not proof.</strong> Absence of a comment is not absence of intent;
+an author may have meant it and not written it down. It shifts the prior, and
+it identifies which four to ask about first rather than all 85.</p>
+<h3>Why it still should not be swept</h3>
+<p>If the idiom is conventional, the fix is NOT to route 77 producers through
+<code>q_parameter</code> in one commit -- that silently moves numbers in 77 places at once,
+and the C->D precedent (<a href="../qou-2zjp/">qou-2zjp</a>) shows how large such a move can be (14.741 %
+on alpha*). It is a per-producer question of which layer each quantity belongs
+to, and several of these are slow.</p>
+<p>The cheaper first move is the one this evidence points at: decide whether
+<code>WitnessBuilder</code>'s <code>.q0Value</code> stamp should report the anchor the PAYLOAD was
+computed at rather than whatever <code>q_parameter</code> resolves to. That fixes the
+STRADDLE (the witness lying about its own layer) for all 85 at once, without
+moving a single number, and leaves the layer question to be settled per
+producer afterwards.</p>
+<h2>Narrow fix implemented — <a href="https://github.com/litlfred/qou/pull/5699">PR #5699</a> (draft, 2026-08-24)</h2>
+<p>Branch <code>claude/aj91-witnessbuilder-anchor-stamp-2026-08-24</code>, tip 234d0ee2f9.
+Implements the bean's own recommendation: fix the STAMP, not the 85 producers.</p>
+<p><strong><code>resolve_q0_anchor_payload_first()</code></strong> in <code>qou_substrate.witness</code> consults
+<code>_q0_anchor_from_payload</code> (already present, previously used only to DROP a
+stale pin) before the manifest, and is wired into both writers of the field
+(<code>stamp_staleness_metadata</code> and <code>build</code>). Precedence: explicit declaration >
+manifest <code>ambiguous</code> > payload evidence > manifest/env.</p>
+<p><strong>Two findings that change what this bean says.</strong></p>
+<ol>
+<li>
+<p><strong>The upstream-hash signal is UNSOUND — do not use it.</strong> <code>record_upstream(Q_PIN)</code>
+looks like a ready-made detector for the same 85. <code>alpha_k_jones_markov_h12</code>
+still records that upstream deliberately ("for provenance ... it remains the
+canonical 3-CAL pin document") while computing from <code>q_parameter.Q_50_DIGIT_STR</code>,
+i.e. PROTON. Inferring muon from it would have flipped a CORRECT proton stamp
+to a false muon one. Consequence for this bean: <strong>the census of 85 is an idiom
+grep, not a list of 85 live muon producers</strong> — at least one has migrated and
+keeps the read only in a comment.</p>
+</li>
+<li>
+<p><strong><code>_q0_anchor_from_payload</code> matched only <code>isinstance(v, str)</code></strong>, which misses
+the commonest producer shape: stamp BEFORE <code>json.dump(..., default=str)</code>, so
+at stamp time <code>parameters.q0</code> is still an <code>mpf</code>. It failed SILENTLY — fell back
+to the manifest and looked like an ordinary answer. Found only by RE-RUNNING a
+producer; re-reading its committed output could not show it.</p>
+</li>
+</ol>
+<p><strong>Measured over 2737 committed witnesses:</strong> 6 stamps contradict their own
+payload q0; 154 unstamped witnesses carry readable evidence and gain a correct
+stamp; 1931 record no q0 and keep the manifest path. The 6 are invisible to
+<code>q0_anchor_consistency_audit.py</code>, which compares anchor against the value beside
+it, never against the payload.</p>
+<p><strong>Verified:</strong> <code>meson_mass_from_hecke</code> re-run under old vs new code — stamp
+proton -> muon, payload BYTE-IDENTICAL, zero differing non-anchor keys.
+<code>precision-gates.sh --changed</code> EXIT=0, all blocking green. Tests 24/0.</p>
+<p><strong>Still open (NOT done here):</strong> which layer each of the 85 producers' quantity
+actually belongs to. This makes each witness state the layer it was computed at
+— a precondition for that question, not an answer. No sweep.</p>
+<h2>2026-08-26 — population re-measured: 74, and five different numbers were in circulation</h2>
+<p>This bean says <strong>85</strong>. I have quoted <strong>283</strong> at the owner. Both are wrong, and
+so are two intermediate figures I produced getting here. Measured today:</p>
+<pre><code>148   raw-text grep for "q-pinning-50-digit"        &#x3C;- over-counts via PROSE
+283   my earlier figure                             &#x3C;- per-WITNESS, not per-producer
+119   AST-normalised, pin string appears in code    &#x3C;- includes auditors + regexes
+ 85   this bean, 2026-08-24                         &#x3C;- stale
+---
+ 74   producers that read the pin AS A FILE PATH    &#x3C;- the honest number
+</code></pre>
+<p>The 119 → 74 gap is the same defect class this arc keeps hitting: a script that
+carries <code>"q-pinning-50-digit"</code> as a <strong>regex or search string</strong> is not a script
+that <strong>reads</strong> it. Among the 45 excluded were <strong>two of my own audit scripts</strong>
+(<code>q0_independence_checker.py</code>, <code>no_q0_recorded_producer_split.py</code>), which
+pattern-match the name. Sixth instance. The discriminator that works: the
+string must be an argument to a path/open/read call.</p>
+<h3>The 74, by declaration</h3>
+<pre><code>54   untagged (default proton at runtime; compute is muon regardless)
+18   ideal_muon (consistent: read muon, declared muon)
+ 5   physical_proton (STRADDLE: read muon, declared proton) -- was 2 in this
+     bean on 2026-08-24, so the straddle set GREW
+ 1   ambiguous
+</code></pre>
+<h3>Evidence on the fork this bean refuses to settle by sweep</h3>
+<p>Of the <strong>54 untagged</strong>:</p>
+<pre><code>41   SILENT on the pin -- no stated rationale either way
+10   state MUON intent ("canonical muon-q0 ... never hardcode", drift-proof)
+ 3   state BOTH (comparison?)
+</code></pre>
+<p>So Reading A — <em>"pinning to the canonical anchor is a deliberate, drift-proof
+design"</em> — is <strong>explicitly stated by 10 of 54</strong>. The other 44 say nothing.</p>
+<p><strong>Silence is not evidence of either reading</strong>, and that is the finding, not a
+tiebreak. An idiom that propagates by copy-paste and a design choice nobody
+bothered to restate look identical in the source. What can be said:</p>
+<ul>
+<li>the 10 who state it are a <strong>real constituency</strong>, so a blanket "route
+everything through <code>q_parameter</code>" would override documented intent;</li>
+<li>the 5 straddles are wrong under <strong>either</strong> reading — they read muon and
+declare proton — so they are safe to fix now, independently of the fork;</li>
+<li>the 41 silent ones are where the decision actually bites, and nothing in the
+source decides it.</li>
+</ul>
+<h3>Recommendation (judgement, not a finding)</h3>
+<p>Split the bean. The 5 straddles are unambiguous and small. The 10 stated-muon
+producers should be <em>tagged</em> <code>ideal_muon</code> so their intent stops being invisible
+to the manifest — that is a declaration change, not a numerical one. Only the 41
+silent ones need the owner's ruling, and by then the population is small enough
+to look at.</p>
+<h2>2026-08-26 — reroute scoped before editing: the 44 are NOT one batch</h2>
+<p>Owner authorised rerouting the 44 silent direct-pin producers through
+<code>q_parameter</code>. Scoped before touching any of them, and two properties split the
+set in ways a by-count batching would have hidden.</p>
+<h3>1. Twelve of the 44 have NO committed witness</h3>
+<pre><code>32   have a committed witness  -> the ~11.5 ppb move is MEASURABLE
+12   have none                 -> the move is UNMEASURABLE
+</code></pre>
+<p>For those twelve there is no before/after to compare, so rerouting them is a
+blind numerical change: nothing on disk records what they produced at the muon
+pin, and nothing will show what changed. They should be re-run and their witness
+COMMITTED FIRST, at the muon pin, so the migration has a baseline — otherwise
+the reroute silently discards the only evidence of the prior value.</p>
+<h3>2. Nine of the 44 use <code>record_upstream</code> — rerouting DROPS provenance</h3>
+<p>The uniform idiom is:</p>
+<pre><code>Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
+Q = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
+</code></pre>
+<p><code>record_upstream</code> does two things: it reads the value AND registers the upstream
+witness in <code>data.upstream_witness_hashes</code>. The obvious replacement —
+<code>from q_parameter import Q_50_DIGIT_STR</code> — supplies the value and <strong>loses the
+provenance record</strong>.</p>
+<p>So the reroute is not a substitution, it is a substitution plus a provenance
+decision: either accept the loss (the pin is no longer an input, so arguably
+there is nothing upstream to record), or keep <code>record_upstream</code> for provenance
+while taking the VALUE from <code>q_parameter</code> — which is a straddle-shaped hybrid
+and needs care.</p>
+<h3>Proposed batching, by SHAPE not by count</h3>
+<pre><code>A.  9  use record_upstream          -> needs the provenance decision first
+B. 12  no committed witness         -> baseline the witness at muon FIRST
+C. 23  plain read, witness exists   -> the clean batch; reroute + regenerate,
+                                       before/after measurable per file
+</code></pre>
+<p><strong>C is the only batch that is mechanical.</strong> It is also the one where the ~11.5
+ppb claim can actually be checked file by file. A and B each carry a decision
+that is not mine.</p>
+<h2>2026-08-26 — batch C is NOT mechanical either: the reroute is DEPENDENCY-ORDERED</h2>
+<p>Went to execute batch C (the 24 with a witness and no <code>record_upstream</code>) and
+stopped at the first file. The finding changes the shape of the whole migration.</p>
+<h3>Rerouting a producer whose UPSTREAM is muon-built MANUFACTURES a straddle</h3>
+<p><code>hydrogen_qshuffle_compound.py</code> reads the pin <strong>and</strong> loads two more witnesses:</p>
+<pre><code>terms-2-3-atom-per-gen-mpfr-50dps.witness.json   carries the muon value
+proton-mass-full-tower-50dps.witness.json        q0Anchor: "muon", explicitly
+</code></pre>
+<p>Moving its q₀ to proton while it keeps consuming muon-built inputs mixes an
+experimental-layer q₀ with ideal-layer data <strong>inside one computed quantity</strong> —
+the straddle AGENTS.md forbids "regardless of size", and the exact defect this
+epic exists to remove. The reroute would not fix a straddle; it would create one.</p>
+<p><strong>So a producer's q₀ can only move after its upstream witnesses have moved.</strong>
+This is a dependency-ordered migration, not a batch of independent edits. Any
+by-count batching (≤ 49 files per PR) cuts across the dependency graph and will
+straddle whatever it happens to split.</p>
+<h3>Batch C re-partitioned by upstream layer</h3>
+<pre><code>12   truly NO upstream witness      -> safe to reroute alone
+ 5   consumes a MUON-built witness  -> BLOCKED until upstream migrates
+ 4   upstream is proton             -> safe
+ 3   upstream unlabelled            -> UNKNOWN layer, needs a look
+</code></pre>
+<h3>Two detector corrections, both mine, both caught before editing</h3>
+<ol>
+<li>A first pass keyed on <code>witness_path("…")</code> and reported <strong>14</strong> truly-clean.
+It missed <code>json.load(open(COMP / "…"))</code> and <code>json.loads((COMP / "…").read_text())</code>
+— <code>he4_binding_k_presentation_correction_probe</code> loads
+<code>canonical-tr-m-via-chi-cache.witness.json</code> that way. Keying on <strong>any
+<code>.witness.json</code> string literal in code_only'd source</strong> gives <strong>12</strong>, and moves
+the straddle count 4 → <strong>5</strong>. I nearly edited 14 files off a false-clean list.</li>
+<li>The <code>.witness.json</code> scan runs through <code>code_only</code> — a filename in a docstring
+is not a dependency. Same discipline as <a href="../qou-5li4/"><code>qou-5li4</code></a>; without it the prose
+naming an upstream witness counts as consuming it.</li>
+</ol>
+<h3>What is actually ready</h3>
+<p>The <strong>12</strong> are ready to edit: no upstream witness, a committed witness to
+measure against, no <code>record_upstream</code>. Their read shapes are NOT uniform
+(<code>witness_path(…)</code>, <code>json.load(open(COMP / …))</code>, <code>json.loads((COMP / …).read_text())</code>),
+so this is 12 individual edits, not a sed.</p>
+<p><strong>Not attempted here</strong>, deliberately: 12 non-uniform edits plus 12 producer
+re-runs plus 12 before/after comparisons is its own PR with its own verification,
+and starting it at the tail of a long session is how an unverified change lands.
+The list and the shapes are recorded so it can be picked up cold.</p>
+<h2>2026-08-26 — batch C executed: <a href="https://github.com/litlfred/qou/pull/5823">PR #5823</a>, 11 producers, 2 numbers moved</h2>
+<p>The 12 this bean recorded as "ready to edit" turned out to be <strong>11 to reroute
+plus 1 to exclude</strong>, and the "each moves numbers ~11.5 ppb" framing was wrong
+for <strong>9 of the 11</strong>. Both corrections are to this bean's own text.</p>
+<h3>9 of 11 do not move a number, and it is provable rather than merely observed</h3>
+<p>Those nine use q₀ for one thing only:</p>
+<pre><code>sgn = int(mp.sign(sp.lambdify(q, dnet, "mpmath")(q0)))
+</code></pre>
+<p><code>dnet = net(neutron) − net(proton)</code> evaluated at q₀, reduced to its <strong>sign</strong>.
+A Newton step from q₀ puts <code>dnet</code>'s nearest root <strong>10 153 554 × the pin
+separation</strong> away (Δq_root = 0.130 vs Δq_pin = 1.28e-8), so an 11.5 ppb move
+cannot flip it. Re-running confirms: byte-identical in every numeric payload
+key; only volatile provenance moved.</p>
+<p>So the discriminator for this batch was never "has a witness" — it is
+<strong>how many times <code>q0</code> appears in the file</strong>. Two occurrences ⇒ sign-only.
+The two that moved are exactly the two with more (3 and 13).</p>
+<p><code>yekutieli_borromean_h2_extraction</code> is identical for a third reason worth
+keeping separate: its witness stores only <code>kappa_computed</code>, the h² Taylor
+coefficient <strong>at h = 0</strong>, which is q₀-independent by construction. <code>tr_M(q₀)</code>
+is printed, never recorded. Its "identical" is real, not a witness that
+silently failed to rewrite — checked by mtime and by the builder's own
+"[unchanged]" report.</p>
+<h3>The one real bug</h3>
+<p><code>qbeta_barodd_d_ladder_ord17_probe</code> builds a μ–p comparison:</p>
+<pre><code>q_num = {"proton": q0}          # q0 WAS the muon pin
+q_num["muon"] = q_muon_at(50)
+</code></pre>
+<p>Both rows were the same number (<code>h = 0.209060321996</code> vs <code>0.20906032199</code>), so
+a diagnostic that exists to exhibit the μ–p tension was comparing muon to
+muon. Post-reroute they differ by 1.11e-7 = <code>(1 + 1/q²)·Δq/h</code>, the real
+separation. <strong>This is the first case in the epic where the mechanism-5 read
+was not merely mislabelled but made a comparison vacuous.</strong></p>
+<h3>mass-from-q-symbolic: excluded, and the census mis-scored it</h3>
+<p>It met every batch-C criterion. It must not be rerouted: it computes at
+proton throughout and reads the muon pin once so the ideal-layer identity
+can be checked <em>in its own layer</em>.</p>
+<p>This bean's census scored it <strong>"silent on the pin"</strong>. It is not — the
+rationale is stated in the file, four lines above the read. The read-site
+classifier only looked at the read site. So the "41 silent / 10 stated-muon"
+split in the 2026-08-26 entry above is a <strong>lower bound on stated intent</strong>,
+and any producer in the silent bucket may have its rationale a few lines
+away. Do not treat that bucket as evidence of absent intent without
+re-checking with a wider window.</p>
+<p>Fixed by stating it at the read and declaring the stem <code>ambiguous</code>.</p>
+<h3>Environment control — the step that made the attribution real</h3>
+<p>The container has <code>mpmath</code> 1.3.0 where several baselines recorded 1.4.1, so a
+before/after diff alone could not separate pin from environment. Re-running
+the <strong>OLD code in THIS container</strong>:</p>
+<ul>
+<li>borel-pade: 2 provenance fields differ, no payload ⇒ all 21 payload moves
+are the reroute.</li>
+<li>barodd: exactly the 12 <code>muon/*</code> fields differ; every <code>proton/*</code> field
+reproduces byte-identically ⇒ the 26 moved fields split <strong>14 mine / 12
+not</strong>.</li>
+</ul>
+<p>Without that control I would have reported 26 fields moved by the reroute.</p>
+<h3>A drift this surfaced, filed separately as <a href="../qou-2zw0/"><code>qou-2zw0</code></a></h3>
+<p>The 12 <code>muon/*</code> fields move because the committed muon row is
+<code>h(frozen pin 1.1099785955573347…)</code> while <code>q_muon_at(50)</code> derives
+<code>1.109978595642739…</code> from live CODATA and cannot produce the frozen pin.
+Import-cone drift — every producer's <code>scriptHash</code> still matches its witness.
+The baseline <code>commitSha</code> does not resolve (<code>rewritten</code> class), so the cause
+is <strong>undetermined</strong>, not established.</p>
+<h3>Remaining mechanism-5 untagged: 33, unchanged and still not batchable</h3>
+<pre><code>10  record_upstream        rerouting DROPS provenance — a decision
+11  no committed witness   no baseline; witness must be committed first
+12  muon-built upstream    BLOCKED: moving q₀ first MANUFACTURES a straddle
+</code></pre>
+<p>The dependency ordering recorded above stands and is the critical path for
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a>. Nothing here shortens it.</p>
+<h2>2026-08-26 — the "11 with no committed witness" batch is 0 ready, 11 blocked</h2>
+<p>Went to execute it. <strong>The plan recorded above for this batch rests on a false
+premise and cannot be run as written.</strong> It says:</p>
+<blockquote>
+<p>They should be re-run and their witness COMMITTED FIRST, at the muon pin, so
+the migration has a baseline.</p>
+</blockquote>
+<p>Measured, that is impossible for most of them:</p>
+<pre><code> 7  write NO output at all — stdout-only probes
+ 3  hand-roll a witness with write_text (no WitnessBuilder)
+ 1  uses WitnessBuilder
+--
+11
+</code></pre>
+<p>For the <strong>7 stdout-only</strong> there is no witness to baseline and none to compare
+after, so a reroute is a blind numerical change in both directions. Giving
+them one is bean <a href="../1j39/"><code>1j39</code></a>'s scope (I-infra-no-witnessbuilder batch port), not a
+step inside this batch.</p>
+<h3>And the 1 that could be baselined is blocked too</h3>
+<p><code>qbeta_c3_barodd_determined_solve_probe</code> is clean on every other axis — no
+<code>record_upstream</code>, no upstream witness, proper <code>WitnessBuilder</code>. Ran it
+(71.7 s, exit 0). It emits <strong>9 raw float64 fields</strong>, and with its witness
+present <code>witness_raw_float64_audit.py --strict</code> <strong>exits 1</strong> on 3 NEW dirty
+fields. Committing that baseline is forbidden: <em>"Do NOT add the file to the
+baseline to silence this."</em></p>
+<p>Deleted the uncommitted witness rather than commit it. Filed as <a href="../qou-poi1/"><code>qou-poi1</code></a>,
+which measures the general hole: <strong>14 producers emit a witness that is never
+committed and is not gitignored, so the ratchet — which scans only committed
+witnesses — cannot see any of them.</strong></p>
+<p>Rerouting it would buy little in any case: the producer's own verdict is
+<em>"ANCHOR-BLIND to ~2.7e-11 (muon ≈ proton)"</em>.</p>
+<h3>Two corrections to this bean's own classification</h3>
+<ol>
+<li>
+<p><strong>"No committed witness" was wrong for 2 of the 11.</strong>
+<code>qbeta_argu_phase_branch_selection_probe</code> and
+<code>qbeta_meridian_holonomy_anchor_swing_probe</code> DO have committed witnesses.
+My index keyed on <code>witness.scriptFile</code>, and both records are
+<strong><code>scriptFile: null</code></strong> — the "bare producers" class. So the index was right
+to miss them and the real defect is missing provenance. They are invisible
+to every provenance-keyed audit, this bean's census included.</p>
+</li>
+<li>
+<p><strong>Counting <code>q0</code> occurrences to find sign-only producers does not generalise.</strong>
+It worked for batch C. Here, three producers show <code>q0</code> <strong>zero</strong> times and
+read the pin anyway, under <code>q_0</code>, <code>Q0_MPF</code> and <code>Q0_F64</code>
+(<code>gram_matrix_seminormal_n</code>, <code>pyhecke_jones_markov_atlas</code>,
+<code>pyhecke_n_generic</code>). Keying on one spelling of a variable name is the same
+defect class as keying on one spelling of a convention — count the <em>reads</em>,
+not the identifier.</p>
+<p>Two of those three also do <code>float(mp.mpf(...))</code> on the substrate parameter
+(<code>gram_matrix_seminormal_n:231</code>, <code>pyhecke_n_generic:100</code>, the latter named
+<code>Q0_F64</code>). That is a NO-FLOAT64 defect, pre-existing, separate from the pin
+question, and not fixed here.</p>
+</li>
+</ol>
+<h3>Where the batch actually stands</h3>
+<p>Nothing in this batch is executable until either <a href="../1j39/"><code>1j39</code></a> gives the 7 a witness
+mechanism, or the owner accepts a reroute with no before/after record. The
+latter is not mine to decide. <strong>Do not re-attempt this batch expecting it to
+be the "cheap" one</strong> — that was this bean's own framing and it was wrong.</p>
+<p>The 12 blocked on muon-built upstreams remain the critical path for
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a>, unchanged.</p>
+<p>=== INTERSECTION WITH THE ideal_muon CARVE-OUT (from <a href="../qou-6p3b/">qou-6p3b</a>, 2026-08-29) ===</p>
+<p>This bean measures the bypass corpus-wide (85 producers). Here is the cut that
+decides whether Tranche A can be finished at all:</p>
+<p>ideal_muon on main:            32 stems
+group A, manifest-driven:    14   &#x3C;- QOU_Q0_ANCHOR reaches these
+group B, reads the pin file: 17   &#x3C;- it does NOT
+source not found on disk:     1   (alpha_high_precision)</p>
+<p>So 53% of the muon carve-out is inside this bean's blast radius. For those 17
+the manifest entry is DECORATIVE: they take muon from the file whether or not
+the stem is listed, so migrating them by editing q0_anchor_manifest.json moves
+no number at all.</p>
+<p>WHY THIS IS A CORRECTNESS ISSUE AND NOT ONLY AN ARCHITECTURE ONE</p>
+<p>proton_pin_assertion_check.py decides "may this producer be migrated?" by
+setting QOU_Q0_ANCHOR=physical and reading the producer's own assertions. On a
+group-B producer that override is inert: it would run at MUON, pass its
+muon-tuned assertions, and be reported PASSES-AT-PROTON. A false pass on a
+migration question is worse than no answer, because nothing distinguishes it
+from a real one.</p>
+<p>Fixed on the <a href="../qou-6p3b/">qou-6p3b</a> branch (<a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a>) by refusing rather than guessing: new
+verdict UNSOUND-ENV-BYPASS, decided from the producer source BEFORE running, so
+it costs 0 s and cannot dirty the tree. Verified on cross_check_trM_1ppb.
+That makes the tool honest; it does not make the 17 measurable. Only routing
+them through q_parameter does — i.e. this bean.</p>
+<p>THE 17:
+atomic_tr_m_mpfr_50dps, chi_lambda_he4_full_partition_table,
+cross_check_trM_1ppb, cross_check_trM_cw_seminormal_leg,
+frakV_askey_wilson_recurrence_tie_probe, he4_binding_k_stage2_probe,
+he4_stage2_ranking_seminormal_xcheck, lambda_scale_substrate_probe,
+q0_anchor_consistency_audit, q1_mass_gap_probe, q_pinning_50_digit,
+qbeta_decay_sdp_extended_ck, qbeta_fsc_g_pattern_comparison, qbeta_physics,
+qbeta_symbolic_sdp_strict_complementarity, rho_f_categorical_probe,
+wlambda_q0_continuation</p>
+<p>CAUTION — at least three of these must NOT be routed:
+q_pinning_50_digit DEFINES the anchor (AGENTS.md constraint 1: never re-pin the
+anchor-defining witness); q0_anchor_consistency_audit is the flip detector and
+needs both pins; cross_check_trM_1ppb states in its own source that the L1
+cross-check must run under the muon pin. So the drainable set is at most 14, and
+each needs its rationale read before it is touched.</p>
+<p>Reachability data committed at
+computations/audits/proton-pin-assertion-verdicts.json (<a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a>).</p>
+<p>=== LANDED 2026-08-30 — <a href="https://github.com/litlfred/qou/pull/6054">PR #6054</a> merged as c6003a5103 (rebase, 4 commits) ===</p>
+<p>VERIFIED ON MAIN, not assumed: both stems in physical_proton; ideal_muon 21 ->
+19, physical_proton 707; AGENTS.md carries -7.4588 with zero -8.006 remaining;
+the regenerated downstream witness agrees field-for-field with its upstream
+source and stamps q0Anchor: proton.</p>
+<p>FOUR THINGS WORTH KEEPING, in descending order of how much they cost to learn.</p>
+<ol>
+<li>
+<p>THE REACHABILITY DETECTOR WAS WRONG IN BOTH DIRECTIONS, AND THE COUNT HID IT.
+Matching the bare strings "q-pinning-50-digit"/"q_pinning_50_digit" anywhere
+in a source gave 15 of 21 refused. The CORRECTED test also gives 15 — over a
+different set. False positive: rho_f_categorical_probe names the producer in
+a docstring link and never reads the witness (refused though measurable; run,
+it returns NO-ASSERTIONS). False negative: qbeta_jacobi_anger_tower_general
+reaches muon via q_muon_at() and never names the file, so NO filename test of
+any tightness sees it — it was being RUN, i.e. a false pass, the dangerous
+direction. The fix had to WIDEN (q_muon_at, _q0_value_for_anchor,
+load_q_50dps) as well as NARROW. A matching count is not agreement.</p>
+</li>
+<li>
+<p>c_k^even ARE ANCHOR-INDEPENDENT. Byte-identical at both pins; only the
+abs_ck_uk products move, by ~4e-7 (11.5 ppb amplified by u^2). I claimed a
+7-9 % anchor effect and retracted it. The error: comparing a committed
+witness against a fresh PROTON run and attributing the whole delta to the one
+variable I had changed. The control I skipped — the muon re-run — costs
+seconds. Same shape as the aoperator HOLD inversion in <a href="https://github.com/litlfred/qou/issues/5755">#5755</a>. NEVER attribute
+a c_k move to an anchor without running BOTH legs.</p>
+</li>
+<li>
+<p>THE 7-9 % WAS A WITNESS THAT HAD NEVER BEEN REGENERATED. The producer's own
+upstream source (qbeta-c4even-exact-sseries.witness.json) already carried the
+fresh values, byte-identical, stamped proton. My hypothesis that -8.006 was a
+leftover convention-C value is REFUTED: it is unchanged at every commit
+touching the file, including 70d1ade383 ("excise C tiers 2+3: 176 producer
+sites to convention D") and 119885a4c6 ("re-run 154 muon/proton producers").
+It did not move at the C->D excision. Recording the discarded hypothesis
+because "stale because convention C" would have been a plausible and entirely
+wrong entry in the C-migration ledger.</p>
+</li>
+<li>
+<p>A NON-ZERO EXIT IS NOT EVIDENCE ABOUT THE ANCHOR. New BROKEN-AT-BOTH verdict:
+qbeta_hoefsmit_tbeta_matrix_build_probe dies on the mpf.<strong>format</strong> TypeError
+identically at both pins. FAILS-AT-PROTON would have frozen a merely broken
+producer in ideal_muon forever. Second leg spent only on failure.</p>
+</li>
+</ol>
+<p>CARVE-OUT STATE (re-measure before quoting — it moved 35 -> 32 -> 21 -> 19 in
+under a day as siblings drained in parallel):
+group A measurable   5  ->  now 3 with both migrations landed
+group B refused     15</p>
+<p>NEXT</p>
+<ol>
+<li>hadron_knot_table — last measurable stem, never run. AGENTS.md records
+<blockquote>
+<p>50 min for ONE bound atom: budget --timeout 7200 --log-dir. The tool is
+crash-safe and resumable, so a container reclaim is survivable.</p>
+</blockquote>
+</li>
+<li>The 15 refused stems CANNOT be measured by this tool by construction. They
+need routing through q_parameter first. At least three must NEVER be routed:
+q_pinning_50_digit (defines the anchor), q0_anchor_consistency_audit (the
+flip detector, needs both pins), cross_check_trM_1ppb (its own source says
+the L1 cross-check must run at muon).</li>
+</ol>
+<p>=== hadron_knot_table: UNKNOWN at 7200.15s (2026-08-30T04:57:29Z) ===</p>
+<p>The fifth and last MEASURABLE stem is now measured. Verdict UNKNOWN, and the
+run was clean: 100% CPU throughout (7196s cpu / 7190s wall, RSS 611 MB), tree
+clean afterwards, checkpoint in_flight cleared.</p>
+<p>WHAT IT ESTABLISHES — a much stronger bound than AGENTS.md carries</p>
+<p>AGENTS.md records deuterium "ran for a full 50 minutes and was killed by its own
+timeout". This run extends that by more than 2x:</p>
+<ul>
+<li>all THREE A=1 atoms (proton, neutron, protium) were complete by the FIRST
+30s progress tick;</li>
+<li>the producer log then NEVER GREW again, across 239 further ticks;</li>
+<li>so deuterium -- atom 4 of 19, the first BOUND atom -- consumed >=7170s
+(~2 hours) and did not finish.</li>
+</ul>
+<p>The step from the A=1 group to one bound atom is therefore >239x, measured
+rather than inferred.</p>
+<p>WHAT IT DOES NOT ESTABLISH</p>
+<p>Whether hadron_knot_table works at the proton pin. A timeout is silent on that.
+It stays ideal_muon as UNMEASURED, NOT held-for-cause -- the same distinction
+that had to be restated for block_swap_binding, and the one whose collapse
+produced the backwards aoperator HOLD at the start of this arc.</p>
+<p>WHY THIS ONE IS MORE USEFUL THAN block_swap_binding's UNKNOWN</p>
+<p>block_swap_binding printed one row and stopped, so its timeout located nothing.
+This producer reports PER ATOM, so the wall is pinned exactly: atom 4, the first
+bound one. That is the difference between "somewhere past row 1" and a named
+boundary, and it is why per-unit logging was worth insisting on.</p>
+<p>CONSEQUENCE FOR ANY RE-RUN</p>
+<p>Do NOT simply raise the budget. 19 atoms at >2h for the first bound one is not a
+budget problem; a full table is out of reach by orders of magnitude. If the
+anchor question for this producer matters, the tractable routes are (a) run it
+restricted to the A=1 atoms, which complete in &#x3C;30s and DO exercise the pin, or
+(b) instrument deuterium to report intermediate progress so the cost is
+attributable. Neither is done here.</p>
+<p>MEASURABLE SURFACE NOW FULLY ACCOUNTED FOR (5 of 5)
+alpha_5_lp_dual_crystal                   PASSES-AT-PROTON  -> MIGRATED
+qbeta_c4even_ladder_reconstruction_probe  PASSES-AT-PROTON  -> MIGRATED
+rho_f_categorical_probe                   NO-ASSERTIONS
+qbeta_hoefsmit_tbeta_matrix_build_probe   BROKEN-AT-BOTH
+hadron_knot_table                         UNKNOWN (>=7170s on atom 4 of 19)</p>
+<p>The remaining 15 are UNSOUND-ENV-BYPASS and cannot be measured by this tool at
+all until they route through q_parameter. Three of them must never be routed.</p>
+<h2>Manifest audit: 2 of 753 stems point at a producer that no longer exists (2026-08-30)</h2>
+<p>Fell out of refreshing the reachability block for <a href="https://github.com/litlfred/qou/issues/6105">#6105</a>. Method: for every stem in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>, rglob <code>computations/**/&#x3C;stem>.py</code> with the
+check tool's <code>SKIP</code> tuple applied. 753 stems audited — <code>ideal_muon</code> 19,
+<code>physical_proton</code> 718, <code>ambiguous</code> 16.</p>
+<table>
+<thead>
+<tr>
+<th>list</th>
+<th>stem</th>
+<th>only file</th>
+<th>deprecated in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ideal_muon</code></td>
+<td><code>alpha_high_precision</code></td>
+<td><code>_deprecated/alpha_high_precision.py</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/f62425070e"><code>f62425070e</code></a> 2026-08-25</td>
+</tr>
+<tr>
+<td><code>physical_proton</code></td>
+<td><code>binding_k_enumerator</code></td>
+<td><code>_deprecated/binding_k_enumerator.py</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/626f332b08"><code>626f332b08</code></a> 2026-08-10</td>
+</tr>
+</tbody>
+</table>
+<p><code>ambiguous</code> is clean.</p>
+<p><strong>The two are not equivalent, and the asymmetry is the point.</strong> <code>q_parameter</code>
+selects by <code>Path(sys.argv[0]).stem</code>, and its default for an unlisted stem is
+proton. So:</p>
+<ul>
+<li><code>binding_k_enumerator</code> under <code>physical_proton</code> is genuinely <strong>inert</strong> — the entry
+restates the default. Deleting it is a true no-op.</li>
+<li><code>alpha_high_precision</code> under <code>ideal_muon</code> is <strong>not inert</strong>. Running
+<code>computations/_deprecated/alpha_high_precision.py</code> directly still matches the
+entry and rebinds every constant to the <strong>muon</strong> pin. Deleting the entry would
+silently re-pin that file to proton.</li>
+</ul>
+<p>I have changed neither. The muon one is a behaviour change on a file the corpus
+has deliberately excised as a fit, which is exactly the sort of quiet re-pin the
+2026-08-19 sweep constraints exist to prevent; the proton one is not worth a
+commit on its own.</p>
+<p><strong>Do not count either as an unmeasured group-A hold.</strong> They are not producers
+awaiting a verdict — they are manifest entries whose producers were excised
+deliberately, in commits that did not update the manifest.</p>
+<p><strong>A stale GAP bean fell out of it.</strong> <a href="../qou-2zjp/"><code>qou-2zjp</code></a> (<em>'alpha_high_precision is broken
+on main — bisection bracket no longer contains a root'</em>) is still <code>todo</code>, last
+updated 2026-08-25T01:03Z — <strong>hours before</strong> the excision commit the same day. Its
+measurement stands; whether the bean is moot depends on whether its convention-C→D
+<code>z</code> diagnosis generalises beyond the one file. Noted on that bean; not closed,
+because that is a scope judgement and I did not write it.</p>
+<h2>Option-1 routing COMPLETE — 9 of 9, and the detector was lying about all of them (2026-09-03)</h2>
+<p>Owner chose option 1 (route all). Done. Two of the nine were carrying live
+defects, and the tenth finding was in my own tool.</p>
+<h3>The nine</h3>
+<p><code>qbeta_physics</code>, <code>cross_check_trM_cw_seminormal_leg</code>,
+<code>qbeta_fsc_g_pattern_comparison</code>, <code>he4_binding_k_stage2_probe</code>,
+<code>he4_stage2_ranking_seminormal_xcheck</code>, <code>qbeta_decay_sdp_extended_ck</code>,
+<code>qbeta_symbolic_sdp_strict_complementarity</code>,
+<code>frakV_askey_wilson_recurrence_tie_probe</code>, <code>lambda_scale_substrate_probe</code>.</p>
+<p>All stay <code>ideal_muon</code> except <code>cross_check_trM_cw_seminormal_leg</code> → <code>physical_proton</code>
+(its reference witness is proton-stamped).</p>
+<p><strong>Safety invariant, established before anything was touched:</strong> <code>q_parameter</code>
+derives the muon anchor from <code>q_muon_at(70)</code>, byte-identical to all 70 digits with
+what the direct reads returned. So routing moves no number, and every regenerated
+witness must be metadata-only. Verified per file; the two exceptions are called out
+below rather than smoothed over.</p>
+<h3>Two live defects found by doing it</h3>
+<p><strong><code>cross_check_trM_cw_seminormal_leg</code> was RED on <code>main</code>.</strong> It compares against
+<code>markov-peel-atomic-tr-m.witness.json</code> (stamped <code>q0Anchor: proton</code>) at a 1e-15
+tolerance while pinning itself to muon — a gap seven orders of magnitude wider
+than the tolerance. <code>|Δ|/ref</code> 7.89e-08 … 2.53e-07 FAIL on all six atoms →
+1.46e-50 … 5.70e-50 OK. <strong>The bypass is what hid it:</strong> group-B producers are
+precisely the ones the assertion check cannot run.</p>
+<p><strong><code>qbeta_physics</code> was straddling a caller by 30 ppb.</strong> Not a producer — no
+<code>main()</code>, no witness, never <code>sys.argv[0]</code>, so its own <code>ideal_muon</code> listing could
+never fire. <code>paper_six_term_isotope_sweep</code> (unlisted ⇒ proton) imports <code>Q_MP</code> at
+line 81 and used it at 107/1103, then called <code>compute_substrate_quantities()</code> and
+got muon: 11.6141 ppb in q₀, <strong>30.1589 ppb in <code>Q_A</code></strong> (amplified ~2.6× by the
+<code>|q²−2q−1|</code> near-cancellation).</p>
+<h3>A third bypass mechanism, invisible to every q₀ detector</h3>
+<p><code>os.environ.setdefault("QOU_Q0_ANCHOR", "ideal")</code> — a script forcing its own
+anchor at import, overriding the manifest, matching <strong>none</strong> of the pin markers.
+Found and removed in <code>cross_check_trM_cw_seminormal_leg:42</code> and
+<code>he4_binding_k_stage2_probe:77</code>. <strong>One remains:</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4_binding_k_presentation_correction_probe.py#L77"><code>deltalambda/he4_binding_k_presentation_correction_probe.py:77</code></a>.</p>
+<h3>The detector was reporting all nine as still bypassed</h3>
+<p><code>env_override_reaches()</code> substring-matched the witness <strong>filename</strong>, which cannot
+tell reading a file from mentioning it. It matched routing comments,
+<code>w.add_upstream(witness_path(...))</code> provenance edges, and a witness string
+describing history. Fixed: key on <strong><code>derived_50_digit</code></strong>, the field a value-read
+always subscripts and a provenance reference never does, over comment- and
+docstring-stripped source.</p>
+<p><strong>My first fix attempt was itself wrong</strong> — making "imports a q from
+<code>q_parameter</code>" decisive is too strong, since a file doing <em>both</em> is still
+bypassed; it turned <code>cross_check_trM_1ppb</code> and <code>atomic_tr_m_mpfr_50dps</code> into
+false positives. Caught by a 15-case test, not by eye. Verified 15/15 before
+adoption.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>group A (measurable)</td>
+<td>3</td>
+<td><strong>11</strong></td>
+</tr>
+<tr>
+<td>group B (env-bypassed)</td>
+<td>15</td>
+<td><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Part of that movement is producers being fixed and part is the detector
+stopping lying about them — do not quote it as one thing.</strong></p>
+<h3>B is now exclusions only, all six principled</h3>
+<p>Anchor definer; flip detector (needs both pins); L1-muon cross-check (its source
+says so); dual-layer producer (asserts both); deliberate two-anchor comparison;
+and <code>q1_mass_gap_probe</code>, which validates <code>two_q</code> and <code>plancherel_weights_n3</code> from
+the <strong>same</strong> witness — values derived at its own q₀ — so routing q₀ away while
+keeping those comparisons would manufacture the very straddle this tranche
+removes. Nothing is left in B by accident.</p>
+<h3>Two shifts that looked like mine and were not</h3>
+<ul>
+<li><code>qbeta_symbolic_sdp_strict_complementarity</code> reports "2 assertions, FAILURES".
+The committed witness already carried <code>allPassed: false</code>, and the producer's
+own verdict is a deliberate NEGATIVE. Checked against <code>git show HEAD:</code>.</li>
+<li><code>lambda-scale</code>'s <code>lambda_n_target</code> moved at the <strong>16th digit</strong> (~9.7e-17) —
+float64 epsilon, wrong <em>shape</em> for the 0.0769 ppb anchor scale. Two controls:
+importing <code>q_parameter</code> does not change <code>mp.dps</code> (80 → 80), and re-running the
+<strong>unrouted</strong> original gives the identical new value. Pre-existing staleness.</li>
+</ul>
+<h3>Still open</h3>
+<p>The he4 witness pair. <code>he4-binding-k-stage2.witness.json</code> still carries the
+<strong>retired</strong> pin and is the authoritative value the xcheck reads back; its
+producer is long-compute (154 characters, checkpointing). The xcheck's
+regenerated witness is deliberately <strong>not committed</strong> — alone it would bake in a
+0.0769 ppb straddle. They move together.</p>
+<p>Also open: the one remaining <code>setdefault</code> in
+<code>he4_binding_k_presentation_correction_probe.py:77</code>.</p>
+<h2>TRAP (second instance, new variant): <code>pgrep -f</code> matched my own WAIT LOOP</h2>
+<p>Recorded because I fell for the same class twice in one arc and the second form
+is worse than the first.</p>
+<p><strong>First form</strong>, earlier this arc: <code>pgrep -f &#x3C;producer></code> matched the <em>tool</em>
+running the producer, because the tool's argv carries the producer's filename. I
+profiled the wrapper and reported a 0 %-CPU hang on a run that was at 100 % CPU.</p>
+<p><strong>Second form, 2026-09-03</strong>: I armed
+<code>until ! pgrep -f "python3 -u deltalambda/he4_binding_k_stage2_probe"; do sleep 20; done</code>
+as a background wait. That loop's own command line <strong>contains the pattern</strong>, so
+<code>pgrep</code> always matches it, the condition is never true, and the loop cannot
+terminate. Worse, every later <code>pgrep</code> check I ran returned that loop's PID — so
+the producer looked alive for hours after it had died.</p>
+<p><strong>What it cost.</strong> The producer actually died at 05:09:31 when the container
+restarted, at 109/154 characters. I reported "still running, 109/154,
+checkpointing" <strong>twice</strong> afterwards, on the strength of a PID that was my own
+watcher. Caught only by checking <code>stat -c '%y'</code> on the log and the checkpoint:
+both 3.5 h stale while <code>pgrep</code> still returned a PID.</p>
+<p><strong>The discriminators, in order of reliability:</strong></p>
+<ol>
+<li><strong>File mtime.</strong> <code>stat -c '%y' &#x3C;log> &#x3C;checkpoint></code> — a live long-compute writes
+periodically. A stale mtime is proof of death; a fresh PID is not proof of
+life.</li>
+<li><strong><code>ps -eo pid,%cpu,cmd</code> with the watchers filtered out</strong>
+(<code>| grep -v "pgrep\|grep\|until"</code>), and read the %CPU. The real producer here
+shows 384 %; a wrapper or a watcher shows 0.0.</li>
+<li><strong>Never wait with a loop whose own command line contains the pattern it
+greps for.</strong> Key the wait on the LOG instead:
+<code>until grep -qE "witness ->|Traceback|Error|Killed" &#x3C;log>; do sleep 30; done</code>.
+The loop's argv contains the log path, not the producer name, so it cannot
+match itself — and the alternation covers failure as well as success, so
+silence is not mistaken for progress.</li>
+</ol>
+<p>Generalisation worth keeping: <strong>a process-existence check is the weakest
+evidence of progress available.</strong> Prefer evidence the work itself emits.</p>
+<h2>TRAP: <code>cmd | tail -N &#x26;&#x26; git push</code> masks the exit code — I force-pushed a mid-rebase HEAD</h2>
+<p><strong>What happened, 2026-09-03.</strong> I ran, as one line:</p>
+<pre><code>git rebase origin/main 2>&#x26;1 | tail -2 &#x26;&#x26; git push --force-with-lease
+</code></pre>
+<p>The rebase hit a conflict and stopped at <strong>commit 2 of 10</strong>. The push ran anyway
+and <strong>force-updated the remote to a branch missing 8 of my 10 commits.</strong></p>
+<p><strong>Why <code>&#x26;&#x26;</code> did not protect me.</strong> In a pipeline, <code>$?</code> is the exit status of the
+LAST command, not the first. <code>git rebase</code> exited non-zero; <code>tail</code> exited <strong>0</strong>;
+<code>&#x26;&#x26;</code> saw 0 and proceeded. The <code>| tail -2</code> I added purely to keep the output short
+is what disarmed the guard.</p>
+<p><strong>Why <code>--force-with-lease</code> did not protect me either.</strong> The lease checks that the
+REMOTE has not moved since I fetched. It had not — <em>I</em> was the one moving
+backwards. A lease guards against clobbering someone else's push; it says nothing
+about whether your own local ref is in a sane state.</p>
+<p><strong>Cost.</strong> Nothing was lost (the commits were in the rebase todo and the reflog),
+but for several minutes the PR's branch on GitHub contained one commit out of
+ten, and anyone reading it would have seen a truncated tranche.</p>
+<p><strong>Rules, going forward:</strong></p>
+<ol>
+<li><strong>Never pipe a command whose exit status gates the next one.</strong> If output
+needs trimming, capture it: <code>out=$(git rebase origin/main 2>&#x26;1); rc=$?; echo "$out" | tail -2; [ $rc -eq 0 ] || exit 1</code>. Or use <code>set -o pipefail</code>.</li>
+<li><strong>Never chain rebase and push in one line at all.</strong> Rebase, then <em>check</em>
+(<code>ls -d .git/rebase-merge</code>, <code>git rev-list --count origin/main..HEAD</code>), then
+push as a separate call. The check is one command and it is the whole
+protection.</li>
+<li><strong>Before any force-push, assert the commit count.</strong> I expected 10 and the
+local ref had 1. A single <code>git rev-list --count origin/main..HEAD</code> compared
+against what the tranche should contain would have caught it before the push
+rather than after.</li>
+</ol>
+<p>Same family as the <code>pgrep</code> trap recorded above: <strong>a convenience wrapper around a
+command silently replaced the signal I was reading.</strong> There, the watcher's argv
+matched the pattern; here, <code>tail</code>'s exit code replaced <code>rebase</code>'s.</p>
+<h2>LANDED — the option-1 tranche is complete on main (2026-09-03)</h2>
+<p>Five PRs merged: <strong><a href="https://github.com/litlfred/qou/issues/6105">#6105</a>, <a href="https://github.com/litlfred/qou/issues/6151">#6151</a>, <a href="https://github.com/litlfred/qou/issues/6163">#6163</a>, <a href="https://github.com/litlfred/qou/issues/6495">#6495</a>, <a href="https://github.com/litlfred/qou/issues/6504">#6504</a>.</strong></p>
+<p><strong>End state, measured on main after the last merge:</strong></p>
+<pre><code>ideal_muon = 19    A = 12    B = 6    no-live-producer = 1
+</code></pre>
+<p>B is exclusions only: <code>q_pinning_50_digit</code> (defines the anchor),
+<code>q0_anchor_consistency_audit</code> (flip detector, needs both pins),
+<code>cross_check_trM_1ppb</code> (source requires muon), <code>atomic_tr_m_mpfr_50dps</code>
+(dual-layer, asserts both), <code>qbeta_jacobi_anger_tower_general</code> (deliberate
+two-anchor comparison), <code>q1_mass_gap_probe</code> (validates other fields of the same
+witness, derived at its own q₀). Nothing in B by accident.</p>
+<h3>Ten producers routed, not nine</h3>
+<p>The tenth (<code>he4_binding_k_presentation_correction_probe</code>) was a loose end I
+created: converting its <code>setdefault</code> to a manifest listing made a
+previously-UNLISTED stem visible to the split for the first time, and it was
+correctly flagged bypassed because the conversion left the value read in place.
+The count going 6 → 7 was the measured surface growing, not a regression.</p>
+<h3>Two claims of mine that needed correcting after the fact</h3>
+<ol>
+<li><strong>"B = 6"</strong> was measured on my branch before I listed the tenth stem. On main
+it read 7 until <a href="https://github.com/litlfred/qou/issues/6495">#6495</a> routed it.</li>
+<li><strong>"Verified 15/15"</strong> was true for the set I tested — the 9 routed producers
+and the 6 exclusions — and I stated it as though it established the detector
+generally. It did not. A test set assembled from files I had just edited
+cannot exhibit a shape none of them had, and <a href="https://github.com/litlfred/qou/issues/6504">#6504</a> found exactly such a shape:
+<code>derived_50_digit</code> inside a witness PAYLOAD STRING, surviving both the
+comment and docstring stripping.</li>
+</ol>
+<p><strong>Residual blind spot, recorded rather than fixed:</strong> the detector still counts a
+descriptive payload literal naming the field. Teaching it to separate prose from
+a subscript key is a fragile discriminator (<code>d["derived_50_digit"]</code> is a
+Constant too), and in the one case found the string was independently stale. If
+a second instance appears, that is the signal to revisit.</p>
+<h3>What doing the routing surfaced that nothing else would have</h3>
+<ul>
+<li><code>cross_check_trM_cw_seminormal_leg</code> <strong>RED on main</strong>, 1e-7 against a 1e-15
+tolerance → 1e-50 green. Hidden precisely BECAUSE it was group-B.</li>
+<li><code>qbeta_physics</code> straddling one caller by <strong>30.1589 ppb</strong> in <code>Q_A</code>.</li>
+<li>A third bypass mechanism (<code>os.environ.setdefault("QOU_Q0_ANCHOR", …)</code>) that no
+q₀ detector could see — 3 found, <strong>0 live remain</strong>, AST-verified.</li>
+<li>A false negative in the detector itself, reporting every correctly-routed file
+as still broken.</li>
+<li>The he4 pair regenerated together off the retired pin (2 of <a href="../qou-3f7a/"><code>qou-3f7a</code></a>'s
+population drained as a side effect).</li>
+</ul>
+<h3>Three traps recorded above, one family</h3>
+<p><code>pgrep -f</code> matching its own wait loop; <code>| tail</code> masking a failed rebase's exit
+code so a force-push shipped 1 of 10 commits; a payload string defeating a
+source-stripping detector. In each, <strong>a convenience layer silently replaced the
+signal being read.</strong></p>
+<h2>Re-measured 2026-09-06 — the tranche has HELD, and the audit's own witness was stale</h2>
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (7th of 291 artifact beans, 29
+commits over its named paths since 2026-09-03).</p>
+<h3>The 2026-09-03 end state still holds</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> on <code>main</code>: <strong><code>ideal_muon</code> = 19</strong>,
+<code>physical_proton</code> = 907, <code>ambiguous</code> = 15 — unchanged from the recorded
+<code>ideal_muon = 19 / A = 12 / B = 6 / no-live-producer = 1</code>. Nothing has regrown.</p>
+<h3>But <code>muon_anchor_reader_invisible_staleness_audit</code> had NOT been re-run</h3>
+<p>Its committed witness was written at <a href="https://github.com/litlfred/qou/commit/d3011b1d66"><code>d3011b1d66</code></a>; the producer was edited
+afterwards at <a href="https://github.com/litlfred/qou/commit/23d95c998f"><code>23d95c998f</code></a> (<em>"ratchet the q0-dataflow blind spot — and key it
+on structure, not on the date"</em>), so the recorded numbers were one
+producer-generation behind. Re-ran it (12 s, exit 0, <strong>6/6 assertions pass</strong>)
+and committed the honest result — <a href="https://github.com/litlfred/qou/commit/2250c83978"><code>2250c83978</code></a>, not hand-edited.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>committed</th>
+<th>re-run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>producers_reading_anchor</code></td>
+<td>86</td>
+<td><strong>88</strong></td>
+</tr>
+<tr>
+<td><code>paired_by_provenance</code></td>
+<td>65</td>
+<td><strong>66</strong></td>
+</tr>
+<tr>
+<td><code>paired_by_stem</code></td>
+<td>31</td>
+<td><strong>30</strong></td>
+</tr>
+<tr>
+<td><code>visible_to_a_q0_gate</code></td>
+<td>52</td>
+<td><strong>55</strong></td>
+</tr>
+<tr>
+<td><code>at_risk</code> (invisible class)</td>
+<td>4</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The reader surface <strong>grew</strong> by 2 while the at-risk set shrank by 1: the
+invisible class loses <code>qbeta-markov-trace-norm-probe</code>, leaving
+<code>lambda-scale-derivation-probes-123</code>,
+<code>qbeta-c3-per-block-categorical-probe</code> and <code>qbeta-symbolic-tbeta-min-l2</code>.
+So the surface is not converging on its own — it is being drained faster than
+it accretes, which is a different claim and the one the numbers support.</p>
+<h3>A nuance worth carrying about the "0 of ~700 safe to refresh" rule</h3>
+<p>That finding (<a href="../qou-e9pp/"><code>qou-e9pp</code></a>) is about refreshing <strong>blind</strong> — re-running expensive
+producers whose numbers cannot move. It is not a prohibition on regenerating a
+cheap audit whose numbers demonstrably <em>did</em>: this producer is a 12-second scan
+with no free parameters and a changed <code>scriptHash</code>, so re-running it is the
+correct handling rather than an exception to the rule.</p>
+<h3>Status</h3>
+<p>The option-1 tranche is landed and holding; the open item is unchanged and is
+the one this bean says must not be resolved by editing 85 files — <strong>which of
+the two readings of the anchor-read idiom is intended.</strong> Nothing here settles
+that, and nothing here needs it settled.</p>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<p>In-progress in Round 100 PR <a href="https://github.com/litlfred/qou/issues/8447">litlfred/qou#8447</a>.</p>
+<h2>2026-11-28 applicability review (bean-hygiene drain) — verdict: NEEDS-OWNER, rescoped by two new rulings</h2>
+<ul>
+<li>Owner rulings 2026-11-28 (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/effc413854"><code>effc413854</code></a>): <em>"Work the proton pin only; the muon pin is on hold until rederivation"</em> and <em>"Move the producers to the proton pin; keep the muon pin one switch away."</em></li>
+<li>So the premise of this bean — that the muon anchor-defining witness <code>q-pinning-50-digit.witness.json</code> is the live value 85 producers should reach through <code>q_parameter</code> — is now narrower: the producers are to move to proton, and the muon pin only has to stay reachable behind one switch. Re-measure the 85 against that target before acting; a producer that reads the muon witness directly is now a migration item, not only an architecture smell.</li>
+<li>Not closed (rule 13a does not bind here; the work is simply not done). Also listed under the <a href="../qou-xip2/">qou-xip2</a> Q-Drain subtree, which owns it; no status change made here.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

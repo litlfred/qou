@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hksc",
+  "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-11-23T20:54:25Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-s028/",
+      "dcterms:identifier": "qou-s028",
+      "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hksc--session-2026-11-23-pr-consolidation-l2-1-ppq-smeig.md"
+  },
+  "dcterms:description": "Top-level coordination milestone for the 2026-11-23 multi-agent campaign across `litlfred/qou`.\n\n### Active Epics & Workstreams\n- **`qou-qzvs`**: CFT and Nakayama-Twisted Frobenius L2 Closure Wave (`Q-Gap-2..6`: W6, W2, W4, W7, W10)\n- **`qou-sm8w`**: Post-Landing Standard Model (26-Param & Lagrangian) + Eightfold Way Structural Gap Closure (`Q-Gap-6..11`)\n- **`qou-lnkg`**: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Skill Upgrade & Annex (`qou-kgdt`, `qou-lskl`, `qou-mlib`, `qou-lref`, `qou-lanx`)\n- **`qou-anx0`**: Consolidate All 14 Monograph Appendices/Annexes & Dense Error-Propagated Reference Atlas\n- **`qou-5lct`**: 5-Layer Iterated Confinement Tower (`ConfinementLayer` RG) & Layer-4 Chemical Toric/Diophantine Gröbner Stoichiometry\n- **`qou-mba8`**: Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning\n- **Continuous Repo Backlog Drain**: `Q-Drain-1..10` (126 prioritized beans), `PR-Drain-1..5` (170 legacy PRs with unmerged delta + A2 gated PRs), and `Issues-Cluster-1..8` (90 actionable GitHub issues)\n\n### External Agent Participation Protocol\n1. Run `beans list` or `beans show <id>` to inspect unclaimed `todo` tasks.\n2. Check `todo-manager.md` stalled-claim rules (>3h inactive backing branch) before taking over any `in-progress` item.\n3. Claim via `beans update <id> --status in-progress --body-append \"Claimed by <branch> (YYYY-MM-DD)\"` and push to `origin/cat/cat-harness/beans`.\n\n## 2026-12-03 — status check: NOT done (Stability migration sweep)\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\n6 children completed; 9 sub-epics in-progress (1scg, 7igi, anx0, i9q6, j79y, mr7s, qzvs, rp3g, xip2); 4 todo (c8sz, j50l, k8oj, qphb). Most are math drains, which are outside this sweep. Stays open."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jtge",
+  "dcterms:title": "ordering-cache.json: 9 of 11 checkable entries are stale, and a plain re-run TRUNCATES it 270 to 11",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T02:59:18Z",
+  "dcterms:modified": "2026-11-29T10:23:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jtge--ordering-cachejson-9-of-11-checkable-entries-are-s.md"
+  },
+  "dcterms:description": "## Measured 2026-08-16 — two separate problems, and the second is a trap\n\nFound via the `resume-cache-unvalidated` axis and the delete-and-re-run test\nthat resolved `qou-7bv5`.\n\n**1. It is stale.** `ordering_cache.py` resumes from `ordering-cache.json` with\nno guard of any kind — no q₀, no source hash. Of the 11 entries a fresh run\nrecomputes, **9 differ** from the committed values.\n\n**2. A plain re-run TRUNCATES it, 270 → 11.** This is the part to be careful\nwith. The committed cache holds **270** keys; `ordering_cache.py`'s warm path\ncovers **11 nuclei**, so deleting and re-running produces an 11-key file and\nsilently drops 259 entries. I restored the committed file rather than commit\nthat, and verified it byte-identical to HEAD.\n\nSo the obvious repair — delete and re-run, which was correct for the deuteron χ\ncache — is **wrong here** and would destroy data.\n\n## How to attack\n\n* Do **not** regenerate by deletion. Establish first which of the 270 keys are\n  reachable from a producer at all; 259 of them are not produced by the default\n  warm path and may be orphaned by an earlier, wider sweep.\n* Add a guard so stale entries are discarded per-entry rather than wholesale —\n  the shape `chi_at_q0_via_hoefsmit_mpfr` uses (compare a stored provenance key,\n  discard on mismatch) rather than the all-or-nothing delete.\n* Then regenerate the 11 warm entries and re-check the other 259 against\n  whatever produced them.\n\n**Consumers first.** Before any of that, grep what reads `ordering-cache.json`\nand whether the 9 changed entries feed anything committed. The staleness is\nestablished; the blast radius is not.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,81 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1405.0356v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1405.0356v1",
+  "contains": [
+    "library/arxiv-1405.0356v1/sections/sec-front-matter",
+    "library/arxiv-1405.0356v1/sections/sec-000",
+    "library/arxiv-1405.0356v1/sections/sec-001",
+    "library/arxiv-1405.0356v1/sections/sec-002",
+    "library/arxiv-1405.0356v1/sections/sec-003",
+    "library/arxiv-1405.0356v1/sections/sec-004",
+    "library/arxiv-1405.0356v1/sections/sec-005",
+    "library/arxiv-1405.0356v1/sections/sec-006",
+    "library/arxiv-1405.0356v1/sections/sec-007",
+    "library/arxiv-1405.0356v1/sections/sec-008",
+    "library/arxiv-1405.0356v1/sections/sec-009",
+    "library/arxiv-1405.0356v1/sections/sec-010",
+    "library/arxiv-1405.0356v1/sections/sec-011",
+    "library/arxiv-1405.0356v1/sections/sec-012",
+    "library/arxiv-1405.0356v1/sections/sec-013",
+    "library/arxiv-1405.0356v1/sections/sec-014",
+    "library/arxiv-1405.0356v1/sections/sec-015",
+    "library/arxiv-1405.0356v1/sections/sec-016",
+    "library/arxiv-1405.0356v1/sections/sec-017",
+    "library/arxiv-1405.0356v1/sections/sec-018",
+    "library/arxiv-1405.0356v1/sections/sec-019",
+    "library/arxiv-1405.0356v1/sections/sec-020",
+    "library/arxiv-1405.0356v1/sections/sec-021",
+    "library/arxiv-1405.0356v1/sections/sec-022",
+    "library/arxiv-1405.0356v1/sections/sec-023",
+    "library/arxiv-1405.0356v1/sections/sec-024",
+    "library/arxiv-1405.0356v1/sections/sec-025",
+    "library/arxiv-1405.0356v1/sections/sec-026",
+    "library/arxiv-1405.0356v1/sections/sec-027",
+    "library/arxiv-1405.0356v1/sections/sec-028",
+    "library/arxiv-1405.0356v1/sections/sec-029",
+    "library/arxiv-1405.0356v1/sections/sec-030",
+    "library/arxiv-1405.0356v1/sections/sec-031",
+    "library/arxiv-1405.0356v1/sections/sec-032",
+    "library/arxiv-1405.0356v1/sections/sec-033",
+    "library/arxiv-1405.0356v1/sections/sec-034",
+    "library/arxiv-1405.0356v1/sections/sec-035",
+    "library/arxiv-1405.0356v1/sections/sec-036",
+    "library/arxiv-1405.0356v1/sections/sec-037",
+    "library/arxiv-1405.0356v1/sections/sec-038",
+    "library/arxiv-1405.0356v1/sections/sec-039",
+    "library/arxiv-1405.0356v1/sections/sec-040",
+    "library/arxiv-1405.0356v1/sections/sec-041",
+    "library/arxiv-1405.0356v1/sections/sec-042",
+    "library/arxiv-1405.0356v1/sections/sec-043",
+    "library/arxiv-1405.0356v1/sections/sec-044"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Introduction to 1 -summability and resurgence — This text is about the mathematical use of certain divergent power series. The ﬁrst part is an introduction to 1-summability.\n\n**Introduction to 1 -summability and resurgence**\n\n*David Sauzin*\n\n127 pp, 46 sections.\n\n**Abstract.** This text is about the mathematical use of certain divergent power series. The ﬁrst part is an introduction to 1-summability. The deﬁnitions rely on the formal Borel transform and the Laplace transform along an arbitrary direction of the complex plane. Given an arc of directions, if a power series is 1-summable in that arc, then one can attach to it a Borel-Laplace sum, i.e. a holomorphic function deﬁned in a large enough sector and asymptotic to that power series in Gevrey sense. The second part is an introduction to ´Ecalle’s resurgence theory. A power series is said to be resurgent when its Borel transform is convergent and has good analytic continuation properties: there may be singularities but they must be isolated.\n\n**Outline.** Front matter; Introduction; 1 Prologue; 2 An example by Poincaré; The differential algebra C[[z-1]]1 and the for; 4 The formal Borel transform and the space of ; 5 The convolution in C[[]] and in C{}; The Borel-Laplace summation along R+; 6 The Laplace transform; 7 The fine Borel-Laplace summation; 8 The Euler series; 1-summable formal series in an arc of directio; 9 Varying the direction of summation; 10 Return to the Euler series; 11 The Stirling series; 12 Return to Poincaré's example; 13 Non-linear operations with 1-summable forma; Formal tangent-to-identity diffeomorphisms\n\n**Extracted claims (proposals, not verified).**\n- Theorem 7.2: Let ˆϕ ∈Nc0(R+), c0 ≥0. Set an := ˆϕ(n)(0) for every n ∈N and ϕ = L0 ˆϕ.\n- Theorem 7.2: can be exploited as a tool for “resummation”: if it is the formal series\n- Theorem 7.7: The space N(R+) is a subspace of C{ζ} stable by convolution. Moreover, if\n- Theorem 12.3: The formal series ˜ϕP is 1-summable in the directions of I = (−π\n- Theorem 13.3: Suppose I is an open interval of R, ˜ϕ0(z) = a+ ˜ϕ(z) and ˜ψ0(z) are 1-summable\n- Theorem 16.1: For any ˜χ ∈C[[z−1]], the inverse of ˜h = id +˜χ can be written as the formally",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-1405.0356v1",
+    "source_file": "1405.0356v1.pdf",
+    "source_sha256": "7b317d0f45080113c07c7f4b9fc7c93128213d119bef0308436eed254046b2c6",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

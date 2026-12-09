@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qjbj",
+  "dcterms:title": "[CommRing R] 1D q-CLT, Jackson q-Bessel, & Little q-Jacobi Quantum-Group Spherical Bridge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T18:00:01Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qjbj--qclt-qbessel-little-qjacobi-spherical-bridge.md"
+  },
+  "dcterms:description": "COMPLETED & OPENED AS READY PR `#10108` (`4852ba135aee`, branch `claude/qclt-qbessel-little-qjacobi-spherical-bridge-20261128` in `ws12-pr9180`). Queued for sequential Merge Steward landing.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10108 (`37c76ab0439c759fb0e0b63c01e590a7cb660e06`)."
+}

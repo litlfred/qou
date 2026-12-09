@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-satisfies-blitvic-hypothesis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-satisfies-blitvic-hypothesis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-satisfies-blitvic-hypothesis",
+  "kind": "proof",
+  "title": "Proof: the third centred moment of a Hecke generator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-satisfies-blitvic-hypothesis"
+  ],
+  "cites": [
+    "references/blitvic2012-clt"
+  ],
+  "leanRef": "qou:QOU.Observations.centred_sq_pos_conventionD",
+  "text": "hecke-satisfies-blitvic-hypothesis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-satisfies-blitvic-hypothesis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-satisfies-blitvic-hypothesis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-satisfies-blitvic-hypothesis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-satisfies-blitvic-hypothesis">en/quantum-observable-universe/#prf:hecke-satisfies-blitvic-hypothesis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the third centred moment of a Hecke generator.</strong> The idea is that a single Hecke generator lives in a two-dimensional algebra. The quadratic relation lets every polynomial in <code class="language-math math-inline">\sigma</code> be reduced to the form <code class="language-math math-inline">a\sigma + b</code>, whose trace is <code class="language-math math-inline">az + b</code>, so every moment of <code class="language-math math-inline">\tilde\sigma = \sigma - z</code> is a polynomial in <code class="language-math math-inline">h</code> and <code class="language-math math-inline">z</code>. The variance then turns out positive for the Jones--Markov value of <code class="language-math math-inline">z</code>, and that alone violates Blitvić's first hypothesis. The braid relation between neighbouring generators violates the second, independently.</p>
+<p>Write <code class="language-math math-inline">X</code> for a polynomial variable and <code class="language-math math-inline">p(X) = X^{2} - hX - 1</code>. The quadratic relation <code class="language-math math-inline">\sigma^{2} = h\sigma + 1</code> says <code class="language-math math-inline">p(\sigma) = 0</code>, so any polynomial in <code class="language-math math-inline">\sigma</code> can be reduced modulo <code class="language-math math-inline">p</code> before the trace is taken. By linearity, <code class="language-math math-inline">\mathrm{tr}(aX + b)|_{X=\sigma} = a z + b</code>.</p>
+<p><strong>Variance.</strong> In <code class="language-math math-inline">K[X]</code>,</p>
+<pre><code class="language-math math-display">  (X - z)^{2} = p(X) + (h - 2z)\,X + (1 + z^{2}),</code></pre>
+<p>so <code class="language-math math-inline">\mathrm{tr}(\tilde\sigma^{2}) = (h - 2z)z + 1 + z^{2} = hz + 1 - z^{2}</code>.</p>
+<p><strong>Third moment.</strong> In <code class="language-math math-inline">K[X]</code>,</p>
+<pre><code class="language-math math-display">  (X - z)^{3} = (X + h - 3z)\,p(X) + \bigl(h^{2} + 1 - 3hz + 3z^{2}\bigr)X + \bigl(h - 3z - z^{3}\bigr),</code></pre>
+<p>so</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(\tilde\sigma^{3}) = (h^{2} + 1 - 3hz + 3z^{2})\,z + h - 3z - z^{3}
+  = (h^{2}+1)z + h - 3hz^{2} - 3z + 2z^{3}.</code></pre>
+<p><strong>A Markov trace restricts to such a trace.</strong> For a Markov trace family on the Hecke tower, <code class="language-math math-inline">\mathrm{tr}_1</code> is <code class="language-math math-inline">K</code>-linear with <code class="language-math math-inline">\mathrm{tr}_1(1) = 1</code>, and the Markov property at <code class="language-math math-inline">x = 1</code> gives <code class="language-math math-inline">\mathrm{tr}_1(\sigma_0) = z</code>.</p>
+<p><strong>The value at <code class="language-math math-inline">q = 2</code>.</strong> Here <code class="language-math math-inline">h = 3/2</code> and <code class="language-math math-inline">z = 8/5</code>, so</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(\tilde\sigma^{3}) = \tfrac{13}{4}\cdot\tfrac{8}{5} + \tfrac{3}{2} - 3\cdot\tfrac{3}{2}\cdot\tfrac{64}{25} - \tfrac{24}{5} + 2\cdot\tfrac{512}{125} = -\tfrac{357}{250}.</code></pre>
+<p><strong>The value at general <code class="language-math math-inline">q</code>.</strong> Substituting <code class="language-math math-inline">h = q - q^{-1}</code> and <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> into the third-moment formula and putting everything over the common denominator <code class="language-math math-inline">q\,(q^{2}+1)^{3}</code> gives</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(\tilde\sigma^{3}) = -\frac{(q^{4}+1)(q^{4}+q^{2}+1)}{q\,(q^{2}+1)^{3}},</code></pre>
+<p>whose numerator and denominator are positive for real <code class="language-math math-inline">q > 0</code>; at <code class="language-math math-inline">q = 2</code> it is <code class="language-math math-inline">-(17 \cdot 21)/(2 \cdot 125) = -357/250</code>.</p>
+<p><strong>Positivity of the variance.</strong> With <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> and <code class="language-math math-inline">h = q - q^{-1}</code>, <code class="language-math math-inline">hz = q^{2}(q^{2}-1)/(q^{2}+1)</code>, so</p>
+<pre><code class="language-math math-display">  hz + 1 - z^{2} = \frac{q^{2}(q^{2}-1)(q^{2}+1) + (q^{2}+1)^{2} - q^{6}}{(q^{2}+1)^{2}} = \frac{q^{4}+q^{2}+1}{(q^{2}+1)^{2}},</code></pre>
+<p>which is positive for real <code class="language-math math-inline">q > 0</code>.</p>
+<p><strong>The hypotheses of Theorem 2 fail.</strong> Condition 2(1) of <span class="cite" data-keys="blitvic2012-clt">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/blitvic2012-clt/">Blitvić 2014</a>]</span> requires <code class="language-math math-inline">\varphi(b_i b_i) = 0</code>. For <code class="language-math math-inline">b_i = \tilde\sigma_i</code> and <code class="language-math math-inline">\varphi = \mathrm{tr}</code> the variance computation gives <code class="language-math math-inline">hz + 1 - z^{2} > 0</code>, so Condition 2(1) fails. The commutation relation (10) requires a scalar <code class="language-math math-inline">\mu(j,i)</code> with <code class="language-math math-inline">b_i b_j = \mu(j,i)\,b_j b_i</code> for every <code class="language-math math-inline">i \neq j</code>. For <code class="language-math math-inline">|i - j| = 1</code> the generators satisfy the braid relation and no such scalar relation. For <code class="language-math math-inline">|i - j| \ge 2</code> they commute, so <code class="language-math math-inline">\mu = 1</code>, and (11) gives <code class="language-math math-inline">q_{\mathrm{B}}\,t^{-1} = \mathbb{E}\,\mu = 1</code>, outside the Fock-space range <code class="language-math math-inline">|q_{\mathrm{B}}| &#x3C; t</code> (here <code class="language-math math-inline">q_{\mathrm{B}}</code>, <code class="language-math math-inline">t</code> are Blitvić's parameters). Either failure alone puts the Hecke generators outside Theorem 2.</p>
+<p>The vanishing of odd moments, eq. (12), is a conclusion of Theorem 2 about the normalised sum, not a hypothesis on the <code class="language-math math-inline">b_i</code>. The non-zero value of <code class="language-math math-inline">\mathrm{tr}(\tilde\sigma^{3})</code> computed above is therefore a remark on the asymmetry of a single generator, not the obstruction.</p>
+<p><strong>Scope of the Markov property.</strong> The Markov property <code class="language-math math-inline">\mathrm{tr}(x\sigma_n) = z\,\mathrm{tr}(x)</code> holds only for <code class="language-math math-inline">x \in H_n(q)</code>, that is, when <code class="language-math math-inline">\sigma_n</code> does not occur in <code class="language-math math-inline">x</code>. It does not apply to a factor <code class="language-math math-inline">\tilde\sigma_i</code> inside a word in which the index <code class="language-math math-inline">i</code> occurs again; above it is used only at <code class="language-math math-inline">x = 1</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-satisfies-blitvic-hypothesis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the third centred moment of a Hecke generator</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-satisfies-blitvic-hypothesis</dd>
+<dt>cites</dt><dd>references/blitvic2012-clt</dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.centred_sq_pos_conventionD</dd>
+<dt>text</dt><dd>hecke-satisfies-blitvic-hypothesis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

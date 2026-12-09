@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "yzuc",
+  "dcterms:title": "P3: bibliography intake Whipple toroidal + q>1 Hermite",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T22:07:40Z",
+  "dcterms:modified": "2026-07-06T22:30:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yzuc--p3-bibliography-intake-whipple-toroidal-q1-hermite.md"
+  },
+  "dcterms:description": ""
+}

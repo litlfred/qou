@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d1v4",
+  "dcterms:title": "GAP: central factorisation of every H_q^(n,K) cell (conj:joint-galois-braid-action)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:44Z",
+  "dcterms:modified": "2026-11-29T16:33:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d1v4--gap-central-factorisation-of-every-h-qnk-cell-conj.md"
+  },
+  "dcterms:description": "prop:joint-galois-braid-discharged is now proved only for cells admitting alpha = e_lambda g(z_K) with g scalar on blocks and braid action by conjugation. Prove the factorisation for every cell (or find a counterexample), and fix which braid action the conjecture means (conjugation vs left multiplication). b1-current-status table now lists the general case as conjectural.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-alpha-cluster-activation-gate",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:alpha-cluster-activation-gate",
+  "kind": "proof",
+  "title": "Proof of the alpha-cluster activation gate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-activation-gate"
+  ],
+  "cites": [
+    "references/milnor1954"
+  ],
+  "text": "alpha-cluster-activation-gate-proof.md",
+  "provenance": "authored"
+}

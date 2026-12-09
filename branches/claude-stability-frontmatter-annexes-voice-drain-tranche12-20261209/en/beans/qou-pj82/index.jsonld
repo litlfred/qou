@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pj82",
+  "dcterms:title": "GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T20:15:07Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-20sx/",
+    "dcterms:identifier": "qou-20sx",
+    "dcterms:title": "Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-x4qm/",
+      "dcterms:identifier": "qou-x4qm",
+      "dcterms:title": "GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS"
+    },
+    {
+      "@id": "../qou-y7vg/",
+      "dcterms:identifier": "qou-y7vg",
+      "dcterms:title": "T3g: non-neutral Tannakian / gerbe -- inter-universe flavour"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pj82--gap-ckm-sector-4-categorical-flavour-basis-unposed.md"
+  },
+  "dcterms:description": "## 🔥 Roast (2026-09-03, qou-bsu0)\n\n(i) Needs a flavour basis — three generations as distinct objects of one category — and a mixing operator between mass and weak eigenstates. The corpus has neither; CKM is unposed (`sm-params-ckm.md`).\n(ii) Excluded: nothing CKM-specific has been tested. Upstream: N = 2 cannot host the flavour multiplets (scope-b, `RowCapObstruction.lean`); eight N = 3 routes excluded with named invariants (`eightfold-n3-surface.md`, `OctonionicSu3RankObstruction.lean`); the H¹(base, Aut^⊗)/band formulation imports symmetric Tannakian duality the braiding provably lacks (`double_braiding_eq_one_iff`); the generation count is open (`qou-x4qm`).\n(iii) Trap: a 3×3 unitary built from q-brackets or cos/sin(ln q₀) landing θ₁₂ = 13.0° — four targets against free integer slots is a fit; amphicheiral ⇒ δ_CP = 0 (`cp-violation-spectral-form.md`) is a constraint, not a derivation.\n(iv) Next: not near-term; blocked on 4-A (`qou-y7vg`, stalled at \"name the base\") and generations.\n(v) Forecast: nothing before an N = 3 construction; a refutation of 4-A would honestly move CKM to \"imported\".\nTower status [reading: qou-ggdk]: no attack at any order; under the ruling a mixing matrix is an operator on the flavour Wedderburn blocks of the full tower, not a number at q₀ — no formulation exists.\n\n## 2026-10-10 — reparented under qou-20sx\n\nOwner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are grouped under `qou-20sx`, the electroweak front's node, instead of directly under the epic `qou-8lxd`. Only the parent changed. Status, scope and body are untouched.\n\n## Implementation Note (PR #8232)\n- Implemented in `folio/quantum-observable-universe/lean/QOU/Eightfold/HeavyQuarkDoubletObstructionFreezeOutTruncationWeinbergBlockNormCkmParameterCountAndNeutrinoZeroVolume.lean` and `computations/probes/heavy_quark_doublet_obstruction_freeze_out_truncation_weinberg_block_norm_ckm_parameter_count_and_neutrino_zero_volume_probe.py` (witness `computations/probes/heavy-quark-doublet-obstruction-freeze-out-truncation-weinberg-block-norm-ckm-parameter-count-and-neutrino-zero-volume.witness.json`, `5c9df8778eb7e1128541cebe1318fc29ba5b5b7e`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

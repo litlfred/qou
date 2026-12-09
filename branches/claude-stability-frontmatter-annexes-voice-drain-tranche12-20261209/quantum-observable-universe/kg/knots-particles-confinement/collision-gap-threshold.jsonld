@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:collision-gap-threshold",
+  "kind": "proposition",
+  "title": "A collision crosses a gap exactly when its energy covers it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-collision-transition"
+  ],
+  "tags": [
+    "confinement",
+    "collision",
+    "energy-landscape",
+    "tunnelling",
+    "detailed-balance"
+  ],
+  "leanRef": "qou:QOU.Confinement.collision_gap_threshold",
+  "text": "collision-gap-threshold.md",
+  "leanSource": "collision-gap-threshold.lean",
+  "provenance": "authored"
+}

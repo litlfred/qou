@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ao0y",
+  "dcterms:title": "Resolve 52 placeholders/TODOs in qou/lean/ParticleInteractions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-22T02:25:51Z",
+  "dcterms:modified": "2026-06-22T15:47:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ao0y--resolve-52-placeholderstodos-in-qouleanparticleint.md"
+  },
+  "dcterms:description": "resweep 2026-06-22: honest counter = 0 actionable (claimed 52); markers are sweep false positives (cited §3b sorrys / comment-mentions / sidecars). Closed."
+}

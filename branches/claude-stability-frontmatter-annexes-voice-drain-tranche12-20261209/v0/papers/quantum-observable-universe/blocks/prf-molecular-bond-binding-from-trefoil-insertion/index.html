@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:molecular-bond-binding-from-trefoil-insertion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-molecular-bond-binding-from-trefoil-insertion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:molecular-bond-binding-from-trefoil-insertion",
+  "kind": "proof",
+  "title": "Proof of the $1:2:3$ bond-order scaling of the inverse-trefoil bond energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-molecular-bond-binding-from-trefoil-insertion",
+    "papers/quantum-observable-universe/blocks/prop-confined-knot-binding"
+  ],
+  "text": "molecular-bond-binding-from-trefoil-insertion-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-molecular-bond-binding-from-trefoil-insertion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:molecular-bond-binding-from-trefoil-insertion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-molecular-bond-binding-from-trefoil-insertion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:molecular-bond-binding-from-trefoil-insertion">en/quantum-observable-universe/#prf:molecular-bond-binding-from-trefoil-insertion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the <code class="language-math math-inline">1:2:3</code> bond-order scaling of the inverse-trefoil bond energy.</strong> <strong>Scope.</strong> The additivity of the channel shifts in the number of insertions is a hypothesis of the statement and is used as such. What is not derived here is the identification of a covalent bond with inserted inverse trefoils, and the per-channel shifts as functions of the braid.</p>
+<p><strong>Idea.</strong> The bond energy is linear in the vector of channel shifts <code class="language-math math-inline">(\Delta\Phi_{\mathrm{sym}}, \Delta\Phi_{\mathrm{std}}, \Delta\Phi_{\mathrm{alt}})</code>, with the weights and the energy scale held fixed. Anything that multiplies all three shifts by a common factor multiplies the energy by the same factor, so the bond-order ratios are inherited directly from the number of inserted trefoils.</p>
+<p><strong>Step 1 — linearity.</strong> Fix <code class="language-math math-inline">W_{\mathrm{sym}}, W_{\mathrm{std}}, W_{\mathrm{alt}}</code> and <code class="language-math math-inline">E_{\mathrm{mol}}</code> in a commutative ring. The map</p>
+<pre><code class="language-math math-display">(\Delta\Phi_{\mathrm{sym}}, \Delta\Phi_{\mathrm{std}}, \Delta\Phi_{\mathrm{alt}}) \longmapsto \bigl(W_{\mathrm{sym}}\Delta\Phi_{\mathrm{sym}} + W_{\mathrm{std}}\Delta\Phi_{\mathrm{std}} + W_{\mathrm{alt}}\Delta\Phi_{\mathrm{alt}}\bigr) E_{\mathrm{mol}}</code></pre>
+<p>is linear. In particular, replacing every <code class="language-math math-inline">\Delta\Phi_\lambda</code> by <code class="language-math math-inline">n\,\Delta\Phi_\lambda</code> gives, by distributivity and commutativity,</p>
+<pre><code class="language-math math-display">\bigl(W_{\mathrm{sym}}\, n\Delta\Phi_{\mathrm{sym}} + W_{\mathrm{std}}\, n\Delta\Phi_{\mathrm{std}} + W_{\mathrm{alt}}\, n\Delta\Phi_{\mathrm{alt}}\bigr) E_{\mathrm{mol}} = n \cdot E_{\mathrm{bond}} .</code></pre>
+<p>Nothing about the specific values of the weights is used: the identity holds for the Wedderburn weights <code class="language-math math-inline">w_\lambda = d_q(\lambda)^2/[3]_q!</code> and for any other choice.</p>
+<p><strong>Step 2 — bond order.</strong> By the additivity hypothesis a bond of order <code class="language-math math-inline">n</code> (that is, <code class="language-math math-inline">n</code> inserted inverse trefoils) has channel shifts <code class="language-math math-inline">\Delta\Phi^{(n)}_\lambda = n\,\Delta\Phi^{(1)}_\lambda</code>, where <code class="language-math math-inline">\Delta\Phi^{(1)}_\lambda</code> are the shifts of a single bond. By Step 1 its energy is <code class="language-math math-inline">n\,E_{\mathrm{bond}}^{(1)}</code>, so single, double and triple bonds stand in the ratio <code class="language-math math-inline">1 : 2 : 3</code>.</p>
+<p><strong>Where the hypothesis has content.</strong> In the two one-dimensional blocks <code class="language-math math-inline">(3)</code> and <code class="language-math math-inline">(1,1,1)</code> an inserted <code class="language-math math-inline">T^{-1} = \sigma^{-3}</code> acts by a scalar (<code class="language-math math-inline">q^{-3}</code> and <code class="language-math math-inline">-q^{3}</code> respectively), so if the shift in those channels is a function of the channel scalar that turns products into sums (such as <code class="language-math math-inline">\log|\cdot|</code>), <code class="language-math math-inline">n</code> insertions raise the scalar to the <code class="language-math math-inline">n</code>-th power and the shift is exactly additive. In the two-dimensional standard block the inserted element is a matrix, and the trace of an <code class="language-math math-inline">n</code>-th power is not the <code class="language-math math-inline">n</code>-th power of a trace; additivity there is exactly what the hypothesis asserts and what a derivation of the <code class="language-math math-inline">1:2:3</code> law from the braid would have to supply. ∎</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/molecular-bond-binding-from-trefoil-insertion-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/molecular-bond-binding-from-trefoil-insertion-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:molecular-bond-binding-from-trefoil-insertion</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the $1:2:3$ bond-order scaling of the inverse-trefoil bond energy</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-molecular-bond-binding-from-trefoil-insertion</li><li>papers/quantum-observable-universe/blocks/prop-confined-knot-binding</li></ul></dd>
+<dt>text</dt><dd>molecular-bond-binding-from-trefoil-insertion-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

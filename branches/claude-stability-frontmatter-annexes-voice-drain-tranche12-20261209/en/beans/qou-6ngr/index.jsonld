@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6ngr",
+  "dcterms:title": "PC2: verify Riccati lower bound for pair data at fixed q — two-regime ODE probe (Biot-Savart → hyperbolic overlap)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T11:54:45Z",
+  "dcterms:modified": "2026-07-25T12:22:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nb6l/",
+    "dcterms:identifier": "qou-nb6l",
+    "dcterms:title": "Session: per-channel Levi re-scope + pair-Riccati verification + sustained-forcing candidate"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6ngr--pc2-verify-riccati-lower-bound-for-pair-data-at-fi.md"
+  },
+  "dcterms:description": ""
+}

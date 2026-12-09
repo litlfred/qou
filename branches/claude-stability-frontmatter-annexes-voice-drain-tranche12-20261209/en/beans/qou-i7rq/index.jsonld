@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i7rq",
+  "dcterms:title": "TRANCHE: close the PivotalCategory instance — drinfeldIso naturality + FGModuleCat",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T16:22:41Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i7rq--tranche-close-the-pivotalcategory-instance-drinfel.md"
+  },
+  "dcterms:description": "CLOSED 2026-08-26. Both PRs merged: #5819 (f03cf592a4) shipped the ribbon/pivotal\nmodules; #5839 (639b6fa2c3) shipped pivotalOfBraided.\n\nFront 1 (qou-knsx) closed and Front 2 (qou-gsdb / qou-sr22 / qou-chkh) was\nsuperseded before execution -- FGModuleCat K is symmetric, hence braided, so the\nconcrete witness came free from the general instance.\n\nThe tranche's own lesson: my difficulty estimate was wrong by an order of\nmagnitude because I read the size of a simp-unfolded goal as the difficulty of\nthe theorem. Attacking the mate's ALGEBRA instead of its DEFINITION took ~60\nlines."
+}

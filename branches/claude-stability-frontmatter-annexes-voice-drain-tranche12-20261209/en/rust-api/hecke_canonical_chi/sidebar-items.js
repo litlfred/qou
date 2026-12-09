@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["main","read_input","run"],"struct":["Args","ChiTerm","InputSpec","Output"]};

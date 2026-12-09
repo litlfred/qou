@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-reeb-hodge-continuum-maxwell-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:reeb-hodge-continuum-maxwell-limit",
+  "kind": "proof",
+  "title": "Proof of the discrete exterior Maxwell and Reeb--Hodge continuum limit theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-reeb-hodge-continuum-maxwell-limit",
+    "papers/quantum-observable-universe/blocks/thm-qem-cartan-line-projection"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.reeb_hodge_anisotropy_and_continuum_wave_error",
+  "text": "reeb-hodge-continuum-maxwell-limit-proof.md",
+  "provenance": "authored"
+}

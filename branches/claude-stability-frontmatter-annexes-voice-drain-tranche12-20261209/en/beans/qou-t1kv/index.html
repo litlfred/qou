@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: HeckeGenerators is H_infinity — Schur cascade (PROVED, #5766) blocks stdRep3; dim&gt;1 IsJMWeight witness needs a bounded-index class variant (qou-t1kv)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t1kv",
+  "dcterms:title": "GAP: HeckeGenerators is H_infinity — Schur cascade (PROVED, #5766) blocks stdRep3; dim>1 IsJMWeight witness needs a bounded-index class variant",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-25T10:48:07Z",
+  "dcterms:modified": "2026-11-22T21:30:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t1kv--gap-heckegenerators-is-h-infinity-no-finite-dim-re.md"
+  },
+  "dcterms:description": "## The defect\n\n`QOU.BraidKnot.Hecke.HeckeGenerators` (HeckeJucysMurphyElements.lean:63) quantifies its\nrelations over **all** `i : ℕ`:\n\n    hecke : ∀ i, σ i * σ i = algebraMap R A (q - q⁻¹) * σ i + 1\n    braid : ∀ i, σ i * σ (i+1) * σ i = σ (i+1) * σ i * σ (i+1)\n    far   : ∀ i j, i + 1 < j → σ i * σ j = σ j * σ i\n\nThat is the STABLE algebra H_∞(q). H_∞ has no nontrivial finite-dimensional\nrepresentations, so **no finite-dimensional rep can be an instance** — and therefore\n`IsJMWeight` (HeckeSeminormalWeight.lean) cannot be discharged at `dim V_λ > 1`.\n\nThis is why the non-vacuity witness that shipped with #5746 is the ONE-DIMENSIONAL\n`scalarGenerators`. That was not a choice of convenience; it is the only shape the class\nadmits.\n\n## Padding does not work — checked, not assumed\n\nThe obvious workaround is to embed H_3 ⊂ H_∞ by padding σ_i for i ≥ 2 with a scalar `s`.\nIt fails at the boundary. Braid at i = 1 with σ_2 = s:\n\n    LHS = σ_1 · s · σ_1 = s·σ_1²        RHS = s · σ_1 · s = s²·σ_1\n\nso it needs `σ_1² = s·σ_1`. With the Hecke relation `σ_1² = (q−q⁻¹)σ_1 + 1` that becomes\n`1 = (s − q + q⁻¹)·σ_1`, i.e. **σ_1 must be a scalar**. False in any rep of dim > 1.\nSo padding is not merely inelegant; it is inconsistent.\n\n## What is already sitting there unused\n\n`QOU/Archimedean/HeckeH3.lean` has **`stdRep3 : HeckeRep 3 2`** — the (2,1) representation\nof H_3(q), dimension 2, with `stdRep3_hecke0`, `stdRep3_hecke1`, `stdRep3_braid` all PROVED\nand packaged with `hecke_rel` / `braid_adj` / `braid_far`. It is exactly the multi-dimensional\ninstance needed, and it cannot be used because of the arity above.\n\nExpected eigenvalues for λ = [2,1] at n = 3 (contents of (0,0),(0,1),(1,0) are 0, 1, −1;\ntwo SYT): `L_0 = 1`; `L_1 = σ_0²` with the two Hecke roots squared, `q²` and `q⁻²`, matching\n`q^{2·(+1)}` and `q^{2·(−1)}`. So the check is concrete and falsifiable.\n\n## The fix\n\nA bounded-index variant — relations required only for indices `< n−1`. `jmRaw H k` for\n`k < n` touches only `σ_0 … σ_{n−2}`, so every theorem in the chain (`jmRaw_comm`,\n`jmProd_eq_delta_pow`, `IsJMWeight`, `fullTwist_smul_eq_theta_sq`) goes through unchanged\non the bounded class. Then `stdRep3` instantiates it directly and the `dim > 1` gap closes\nat n = 3 without any seminormal construction.\n\nEstimated small: a class variant plus re-parameterising the existing proofs by the bound.\n\n## Do NOT start a parallel Hecke seminormal form\n\nSee bean `sv8b` (priority HIGH) and `QOU/BraidKnot/JucysMurphy.lean` (830 lines, \"brick 5\nof the Okounkov–Vershik tower\"): the corpus already has the CLASSICAL (q = 1) seminormal /\nGelfand–Zetlin construction with Specht modules, SYT adjacent-swap and entry-monotonicity\ninfrastructure, and three honestly-stubbed `sorry` + `-- Ref:` cores. `sv8b` has a\ndivision of labour agreed on PR #4702. Building a second one from scratch would duplicate\nmechanical, settled work — which the AGENTS.md overlap rule permits only for open-outcome\nresearch, not for this.\n\n\n---\n\n## RETRACTED, same day, by me — \"no finite-dim rep can instantiate it\" is FALSE\n\nThe claim above is wrong and machine-refuted. Two counterexamples, the first of which was\nalready merged and axiom-checked **in the very file this bean cites**:\n\n1. **`scalarGenerators : HeckeGenerators R R q`** (HeckeSeminormalWeight.lean). `A = R` is a\n   finite-dimensional algebra — dimension 1. So a finite-dimensional instance not only can\n   exist, one already shipped.\n2. **Constant-σ, in ANY ring.** Take any `X` with `X * X = algebraMap (q − q⁻¹) * X + 1` and\n   set `σ i = X` for every `i`. Braid degenerates to `X³ = X³` and far to `X² = X²`, both\n   `rfl`. Verified: `constGenerators` compiles, `lean`-direct **exit 0**. So\n   `Matrix (Fin 2) (Fin 2) R` carries an instance too.\n\nI reasoned \"H_∞ has no finite-dim reps\" and did not check it against the instance I had\nwritten myself an hour earlier. The estimate that followed from it — \"hours, not\nWenzl-scale\" — is retracted with it.\n\n## The ACTUAL obstruction, stated correctly\n\nIt is not finite-dimensionality. It is that **`stdRep3` specifically does not extend to\nH_∞**, and the mechanism is Schur, not dimension:\n\n- `σ_0`, `σ_1` in the (2,1) rep are irreducible on `R²`, so together they generate all of\n  `M_2(R)`.\n- `far` forces `σ_3` to commute with **both** `σ_0` and `σ_1` (`0+1 < 3`, `1+1 < 3`), so by\n  Schur `σ_3` is **scalar**, say `s`.\n- `braid` at `i = 2` then gives `s·σ_2² = s²·σ_2`, so `σ_2² = s·σ_2`; with the Hecke\n  relation that forces `σ_2` scalar too, say `t`.\n- `braid` at `i = 1` then gives `t·σ_1² = t²·σ_1`, forcing **`σ_1` scalar** — contradicting\n  2-dimensionality.\n\nSo the cascade runs downward from `σ_3` and kills the rep. That IS a real obstruction and it\ndoes block using `stdRep3`. **This argument is reasoning, not machine-checked** — unlike the\nrefutation above. It should be Lean-proved before anyone relies on it, and it is a good\ncandidate for the formalize-first rule: prove the exclusion, then stop searching for the\ninstance.\n\n## Revised estimate — NOT hours\n\nThe bounded-index class variant is still the right fix, but the cost was understated. Bounds\nmust be threaded through every lemma in the chain (~700 lines across eight files), and the\ninductions in `run_push` / `delta_pow_run` carry indices up to `b + j + 1`, so the bound\nbookkeeping is not mechanical. Call it a day of careful work with real risk of the bounds\nfailing to line up — not an afternoon.\n\nWhether that is worth it for one `dim = 2` witness at `n = 3` is now a genuine question, and\nI do not think the answer is obviously yes. `sv8b` may be the better use of the same effort.\n\n\n---\n\n## The Schur cascade is now MACHINE-CHECKED (2026-08-25, PR #5766)\n\nThe caveat above — *\"This argument is reasoning, not machine-checked ... It should be\nLean-proved before anyone relies on it\"* — is discharged. New library file\n`QOU/BraidKnot/HeckeStableScalarCascade.lean`, 13 declarations, no `sorry`:\n\n    sigma_eq_of_succ_scalar   sigma (i+1) = algebraMap s  ->  sigma i = THAT SAME s\n    sigma_eq_of_le_of_scalar  downward propagation to every i <= j\n    sigma_scalar_of_schur     Schur on {sigma 0, sigma 1}  ->  sigma 1 is scalar\n    stdTwo_no_stable_extension   no HeckeGenerators restricts to the seminormal pair\n\n`far` puts `sigma 3` in the centralizer of `sigma 0` and `sigma 1` (0+1<3, 1+1<3), Schur\nmakes it scalar, and the braid relation cascades down. **The obstruction is Schur, not\nfinite-dimensionality** — the retraction above stands and nothing in the proof leans on it.\n\nNon-vacuity is carried, not assumed: the 2x2 Young seminormal pair is PROVED to satisfy\nthe Hecke and braid relations over any field with q != 0, and restated in the class's own\n`algebraMap` vocabulary (`stdTwo_hecke0_algebraMap` / `stdTwo_hecke1_algebraMap`) so the\nclaim is literally the relation `HeckeGenerators.hecke` demands, not a `smul` lookalike.\nTheir joint centralizer is proved to be exactly the scalars.\n\nVerified: `lean`-direct exit 0 against a cone built FROM SOURCE (8 QOU modules), and\n`#print axioms` on all 13 declarations = [propext, Classical.choice, Quot.sound] — no\n`sorryAx`. The container's root Mathlib cache is restored (oleans=6990, traces=0), the\nstate that yields phantom `sorryAx`, so `lake build` was never run.\n\n### What this settles, and what it does NOT\n\nSETTLED: the bounded-index class variant is not merely the tidier route to a `dim > 1`\nwitness — it is the ONLY one. This is a scope-(b) structural exclusion with a proved\ninvariant, so no cheaper instantiation exists to be found and nobody should look for one.\n\nSTILL OPEN — this bean stays open for it: the bounded-index refactor itself (~700 lines\nacross eight files, bounds threaded through `run_push` / `delta_pow_run`). The revised\n\"about a day, with real risk\" estimate above is UNCHANGED; proving the exclusion does not\nshrink the refactor, it only removes the possibility of avoiding it.\n\nThe cost question above — *\"whether that is worth it for one dim=2 witness at n=3\"* — is\nnow a cleaner decision: the alternative of finding some other instantiation is provably\nempty, so the choice is the refactor or no `dim > 1` witness at all.\n\n\n## SHARPNESS — the exclusion does NOT reach reducible reps (2026-08-25, #5766 d9deb89ac)\n\nRaised from sibling PR #5764 (Sym2 gate), where an irrep-level exclusion was being read as\ncovering arbitrary objects. Answered with a proof, not a caveat:\n\n    constGenerators                  any Hecke-quadratic unit gives an instance\n    existsNonscalar_heckeGenerators  a HeckeGenerators on 2x2 matrices with\n                                     NON-SCALAR generators: diag(q, -q^-1)\n\nThe load-bearing hypothesis of `sigma_scalar_of_schur` is the CENTRALIZER CONDITION, not\n\"irreducible\" and not \"dim > 1\". A reducible rep has a non-scalar idempotent in its\ncentralizer, fails the hypothesis, and the cascade never reaches it. Needs q^2 != -1; at\nq^2 = -1 the two Hecke eigenvalues collide and the diagonal is scalar.\n\n**This directly re-refutes the claim this bean's title used to make.** `dim > 1` instances\nDO exist, now by explicit construction in matrix form — so the retracted \"no finite-dim rep\ncan instantiate it\" is refuted a second time, and from the opposite direction (the first\nrefutation was `scalarGenerators`, dimension 1; this one is dimension 2 and non-scalar).\nWhat H_infinity cannot host is an IRREDUCIBLE action, not a big one.\n\nAll 23 declarations re-checked: [propext, Classical.choice, Quot.sound], no sorryAx.\n\n\n## BOUNDED CLASS BUILT + JM SPECTRAL HALF HAS ITS FIRST INSTANCE (2026-08-25, PR #5778)\n\n    HeckeGeneratorsBelow R A q n   relations only for i + 1 < n\n    stdTwoBelow3                   the 2-dim (2,1) rep AS AN INSTANCE at n = 3\n    stdTwoBelow3_jm_content        L_k act on e0 = (1,0) by q^(2c), c = 0, 1, -1\n\nAt n = 3 the bounded class collapses to two Hecke-quadratic generators plus one\nbraid relation; far-commutation is VACUOUS (needs i+1 < j with j+1 < 3). All three\nobligations were already proved by #5766, so the instance assumes nothing new. The\ntwo results are exactly complementary: the unbounded class CANNOT admit this pair,\nthe bounded class DOES.\n\n**The prize did not require the full port.** The eigenvalues q^0, q^2, q^-2 are\nq^(2c) for the contents of (0,0), (0,1), (1,0) — the SYT [[1,2],[3]] on (2,1).\n`HeckeJucysMurphyElements.lean` records the spectral half as \"Untouched here. It\nneeds Young's seminormal form, which the corpus does not carry.\" It now has one\ninstance. ONE TABLEAU AT ONE n — not Young's theorem; the general-n statement is\nexactly as open as before.\n\n### Side finding: three fields of the UNBOUNDED class are redundant\n`hecke_mul_sub_eq_one` / `sub_mul_hecke_eq_one` derive sigma^-1 = sigma - (q-q^-1)\nfrom the Hecke relation alone (scalars are central; no invertibility hypothesis).\nSo `HeckeGenerators.sigma_inv` / `mul_sigma_inv` / `sigma_inv_mul` are derivable\ndata, not axioms. NOT changed in #5778 — removing them touches every downstream\ninstance. Worth a separate scoped pass.\n\n### STILL OPEN — the ~1-day estimate is UNCHANGED\nThe full port (jmRaw_comm, jmProd_eq_delta_pow, fullTwist_smul_eq_theta_sq\nre-proved on the bounded class, ~700 lines / 8 files) is NOT done. #5778 took the\nminimum path to the dim>1 content-spectrum realisation, which turned out not to\nneed the general theory ported first. That port remains this bean's actual scope.\n\n\n## THE PORT IS SUBSTANTIALLY DONE (2026-08-25, PR #5778, 4 files / 780 lines / 63 decls)\n\nThe dim>1 IsJMWeight witness THIS BEAN EXISTS FOR now exists:\n\n    stdTwoBelow3_isJMWeight   e0 = (1,0) is a JM weight vector of the 2-dim (2,1)\n                              rep of H_3(q), eigenvalues q^(2c), c = 0, 1, -1\n    stdTwoBelow3_jmProd_eq_fullTwist   L_0 L_1 L_2 = (s0 s1)^3 on that same rep\n\nPorted: HeckeGeneratorsBelow; the downcast + JM basics; delta/run/push law/power\nidentity/jmProd_eq_delta_pow; IsJMWeightB + jmProdB_smul_of_weight +\nfullTwistB_smul_of_weight; HeckeGeneratorsBelow.map (transport along an AlgEquiv).\n\nArchitecture: the port GENERALIZES rather than forks. HeckeGenerators.toBelow\ndowncasts at every n and the *_toBelow lemmas show the constructions agree, so each\nported result RECOVERS its unbounded counterpart instead of copying it.\n\n### CORRECTION to this bean's own estimate\n\"~700 lines across eight files\" is wrong. Measured: the original cone is 1577\nlines / 81 declarations across SIX files. The bounds claim was right though --\nthey are NOT uniform, and two of eight lemmas need no bound at all (they use no\nHecke/braid/far relation). The load-bearing arithmetic is that run_push's\ninduction reaches p+1 = m and braids there, needing m+2 < n, so both big\ninductions carry m+1 < n, NOT the m < n a naive reading suggests.\n\n### STILL OPEN -- this bean stays open\n1. jmRaw_comm (JM commutativity). Its machinery is HeckeTranspositionExpansion\n   (562 lines) + HeckeJucysMurphyCommutation (263) + AdjacentNormalForm (210).\n   NOT attempted.\n2. The theta / content-sum tie-in: prod_jmEigen, fullTwist_smul_eq_theta_sq,\n   twist_scalar_eq_theta_sq. fullTwistB_smul_of_weight is the key half; the\n   specialization to theta_lambda^2 is not ported.\n\n### Side finding, unchanged and still unactioned\nHeckeGenerators.sigma_inv / mul_sigma_inv / sigma_inv_mul are DERIVABLE from the\nHecke relation (hecke_mul_sub_eq_one). Removing them touches every downstream\ninstance -- wants its own scoped pass, not a rider on this one.\n\n\n## THETA TIE-IN DONE (2026-08-25, PR #5786) -- only jmRaw_comm remains\n\n    fullTwistB_smul_eq_theta_sq   twist acts by theta_lambda^2\n    twistB_scalar_eq_theta_sq     that scalar is PINNED\n    stdTwo_fullTwist_eq_one       (s0 s1)^3 = 1, direct matrix computation\n    stdTwoBelow3_twist_eq_theta_sq   the routes agree\n\nprod_jmEigen NEEDED NO PORT AT ALL -- it mentions no HeckeGenerators, being a\nstatement about the eigenvalue function and the combinatorics of `cells`. Only the\ntwo theorems touching a presentation moved. Check what a lemma quantifies over\nbefore assuming it needs redoing.\n\nFALSIFIABILITY: c((2,1)) = 0+1-1 = 0, so theta^2 = 1 -- the full twist of B_3 is\nPREDICTED to act trivially. Confirmed by an independent route: (s0 s1)^3 = 1 from\nthe matrices alone, no JM input. Same check HeckeSeminormalWeight runs for the\none-row block, now on a 2-dim block the unbounded class cannot host.\n\n### REMAINING SCOPE OF THIS BEAN IS NOW EXACTLY ONE ITEM\njmRaw_comm (JM commutativity). Machinery: HeckeTranspositionExpansion (562) +\nHeckeJucysMurphyCommutation (263) + HeckeJucysMurphyAdjacentNormalForm (210) =\n~1035 lines. NOT attempted. Both headline results (the dim>1 IsJMWeight witness\nand the twist) landed WITHOUT it, so whether it is worth porting is a genuine\nopen judgement call, not an obvious yes.\n\n\n## jmRaw_comm PORTED — every item of this bean is now done (2026-08-25, PR #5791)\n\n    jmRawB_comm              L_i L_k = L_k L_i for all i, k < n\n    stdTwoBelow3_jmRaw_comm  ...on the 2-DIMENSIONAL (2,1) rep of H_3(q)\n    jmRaw_comm_of_below      recovers the unbounded theorem via the downcast\n\n634 lines / 35 decls / 3 files, all sorry-free.\n\n### CORRECTION to my own scoping, twice over\nI said \"~1035 lines across three files\". The chain is LINEAR and has FIVE files\n(1305 lines) -- it also includes HeckeJucysMurphyReduction (115) and\nHeckeAdditiveJucysMurphy (155). But the port needed only 634, because jmRaw_comm\nis NOT proved directly: HeckeTranspositionExpansion identifies L_k = 1 + A_k and\ndoes the work on the ADDITIVE side. HeckeJucysMurphyCommutation and\nHeckeJucysMurphyReduction are an EARLIER, SUPERSEDED route (the one that stayed\nconditional on the adjacent case) and are not on the path at all.\n\nSurface larger than I said; work smaller. Trace the actual proof before quoting\neither number.\n\n### The bound findings\n- FINAL BOUND IS THE NATURAL ONE: i < n and k < n, exactly the well-formedness\n  condition for L_i. No slack -- the sign the bounds are right.\n- sigma_comm_transpB_far bounds a DIFFERENT index than its statement's i (it is m,\n  the outside generator, that must exist). A uniform i < n would be silently wrong.\n- sigma_comm_partialSumB_ne is the only lemma needing TWO bounds; it splits on\n  j < m vs j > m and the branches constrain different indices.\n- SIX lemmas across the whole port need NO bound at all, including the sum\n  expansion A_k = d.sum T_(i,k) -- the conceptual heart of Jucys's argument does\n  not touch the Hecke presentation.\n\n### THIS BEAN IS COMPLETE pending the merge of #5791\n#5766 obstruction proved; #5778 bounded class + dim>1 IsJMWeight witness; #5786\ntheta tie-in; #5791 JM commutativity. Close on merge.\n\n\n---\n\n## Navigation note (2026-08-29) — read §SHARPNESS before the cascade paragraph above\n\nThe paragraph above (\"The ACTUAL obstruction, stated correctly\") ends *\"forcing **σ_1 scalar** —\ncontradicting 2-dimensionality.\"* **That last clause is mine and it is too strong.** The cascade\ncontradicts **irreducibility**, not dimension.\n\nThe §SHARPNESS section further down says this correctly and proves it:\n`existsNonscalar_heckeGenerators` exhibits a genuine `HeckeGenerators` instance on 2×2 matrices\nwith non-scalar generators, `σᵢ = diag(q, −q⁻¹)` — reducible, so it fails the Schur hypothesis\nand the exclusion never reaches it. `dim > 1` instances exist. Machine-checked,\n`[propext, Classical.choice, Quot.sound]`.\n\nBoth statements are left standing per the retract-visibly convention, but they sit ~75 lines\napart and a reader hitting the earlier one first gets the wrong claim. This pointer is here so\nthat does not happen.\n\nSuccessors: `qou-0o6j` (bridge the arc onto the real H_n(q)), `qou-ayyi` (the `Quotient.lean`\nheader defect found while scoping it).\n\n## 2026-09-08 — reopened: `status` disagreed with this bean's OWN body (§13a sweep, `qou-7sin`)\n\nThis bean was `completed` while the text above says, in its author's own words,\nthat the bean itself is still open. Nothing about its mathematics was judged\nhere and no finding was revisited — only the `status` field was made to agree\nwith the body.\n\nFound by the `qou-7sin` sweep of the tracker against AGENTS.md **§13a** (owner,\n2026-09-06: *\"Don't close beans with open conjectures!!!\"*), which landed after\nmost of these were closed. 18 of 2627 completed beans carry this\nself-contradiction. It is decidable without judgement — the discriminator is\nthe bean asserting *its own* openness, not merely mentioning something open.\n\nRe-close it when the work its body names is actually done.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- Round 75 (`lane-e667`): Formalized `qou-sh62`, `qou-ss88`, `qou-t1kv`, `qou-csgy`, `qou-fq1i` in `QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace` with 80-dps `mpmath` 2-commit witness stamp (`c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6` -> `6d8ea219d4427f09f7950c85f1a067b42a3dd728`, `scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e`) in PR `litlfred/qou#8402` (`status: in-progress`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-25: \"beans(qou-t1kv): COMPLETED -- every item proved and merged\"). The work may be partly or fully done. Read the bean before you close it.\n\n\n## 2026-11-22 — completed (wave-2 drain): the \"close on merge\" condition is met\n\nThe body says \"THIS BEAN IS COMPLETE pending the merge of #5791\" (JM commutativity). That work is on main: `QOU.BraidKnot.Hecke.jmRaw_comm` (`BraidKnot/HeckeTranspositionExpansion.lean`) and the dim>1 witness `stdTwoBelow3_isJMWeight` (`BraidKnot/HeckeBoundedSeminormalWeight.lean`), both verified this session with lean-direct on `main` 3c4c98fcc, axioms [propext, Classical.choice, Quot.sound]. The navigation note's correction (the cascade contradicts irreducibility, not dimension) stands and is not an open item. Successors named in the body: `qou-0o6j`, `qou-ayyi`.\n\n## 2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): ALREADY-DONE. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Closed with lean-direct + #print axioms evidence (see earlier note)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-t1kv/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-t1kv</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: HeckeGenerators is H_infinity — Schur cascade (PROVED, #5766) blocks stdRep3; dim&gt;1 IsJMWeight witness needs a bounded-index class variant</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-25T10:48:07Z">2026-08-25 10:48 UTC</time></span>
+      <span>Updated <time datetime="2026-11-22T21:30:47Z">2026-11-22 21:30 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t1kv--gap-heckegenerators-is-h-infinity-no-finite-dim-re.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-t1kv--gap-heckegenerators-is-h-infinity-no-finite-dim-re.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-t1kv</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-25T10:48:07Z">2026-08-25 10:48 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:30:47Z">2026-11-22 21:30 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The defect</h2>
+<p><code>QOU.BraidKnot.Hecke.HeckeGenerators</code> (HeckeJucysMurphyElements.lean:63) quantifies its
+relations over <strong>all</strong> <code>i : ℕ</code>:</p>
+<pre><code>hecke : ∀ i, σ i * σ i = algebraMap R A (q - q⁻¹) * σ i + 1
+braid : ∀ i, σ i * σ (i+1) * σ i = σ (i+1) * σ i * σ (i+1)
+far   : ∀ i j, i + 1 &#x3C; j → σ i * σ j = σ j * σ i
+</code></pre>
+<p>That is the STABLE algebra H_∞(q). H_∞ has no nontrivial finite-dimensional
+representations, so <strong>no finite-dimensional rep can be an instance</strong> — and therefore
+<code>IsJMWeight</code> (HeckeSeminormalWeight.lean) cannot be discharged at <code>dim V_λ > 1</code>.</p>
+<p>This is why the non-vacuity witness that shipped with <a href="https://github.com/litlfred/qou/issues/5746">#5746</a> is the ONE-DIMENSIONAL
+<code>scalarGenerators</code>. That was not a choice of convenience; it is the only shape the class
+admits.</p>
+<h2>Padding does not work — checked, not assumed</h2>
+<p>The obvious workaround is to embed H_3 ⊂ H_∞ by padding σ_i for i ≥ 2 with a scalar <code>s</code>.
+It fails at the boundary. Braid at i = 1 with σ_2 = s:</p>
+<pre><code>LHS = σ_1 · s · σ_1 = s·σ_1²        RHS = s · σ_1 · s = s²·σ_1
+</code></pre>
+<p>so it needs <code>σ_1² = s·σ_1</code>. With the Hecke relation <code>σ_1² = (q−q⁻¹)σ_1 + 1</code> that becomes
+<code>1 = (s − q + q⁻¹)·σ_1</code>, i.e. <strong>σ_1 must be a scalar</strong>. False in any rep of dim > 1.
+So padding is not merely inelegant; it is inconsistent.</p>
+<h2>What is already sitting there unused</h2>
+<p><code>QOU/Archimedean/HeckeH3.lean</code> has <strong><code>stdRep3 : HeckeRep 3 2</code></strong> — the (2,1) representation
+of H_3(q), dimension 2, with <code>stdRep3_hecke0</code>, <code>stdRep3_hecke1</code>, <code>stdRep3_braid</code> all PROVED
+and packaged with <code>hecke_rel</code> / <code>braid_adj</code> / <code>braid_far</code>. It is exactly the multi-dimensional
+instance needed, and it cannot be used because of the arity above.</p>
+<p>Expected eigenvalues for λ = [2,1] at n = 3 (contents of (0,0),(0,1),(1,0) are 0, 1, −1;
+two SYT): <code>L_0 = 1</code>; <code>L_1 = σ_0²</code> with the two Hecke roots squared, <code>q²</code> and <code>q⁻²</code>, matching
+<code>q^{2·(+1)}</code> and <code>q^{2·(−1)}</code>. So the check is concrete and falsifiable.</p>
+<h2>The fix</h2>
+<p>A bounded-index variant — relations required only for indices <code>&#x3C; n−1</code>. <code>jmRaw H k</code> for
+<code>k &#x3C; n</code> touches only <code>σ_0 … σ_{n−2}</code>, so every theorem in the chain (<code>jmRaw_comm</code>,
+<code>jmProd_eq_delta_pow</code>, <code>IsJMWeight</code>, <code>fullTwist_smul_eq_theta_sq</code>) goes through unchanged
+on the bounded class. Then <code>stdRep3</code> instantiates it directly and the <code>dim > 1</code> gap closes
+at n = 3 without any seminormal construction.</p>
+<p>Estimated small: a class variant plus re-parameterising the existing proofs by the bound.</p>
+<h2>Do NOT start a parallel Hecke seminormal form</h2>
+<p>See bean <a href="../sv8b/"><code>sv8b</code></a> (priority HIGH) and <code>QOU/BraidKnot/JucysMurphy.lean</code> (830 lines, "brick 5
+of the Okounkov–Vershik tower"): the corpus already has the CLASSICAL (q = 1) seminormal /
+Gelfand–Zetlin construction with Specht modules, SYT adjacent-swap and entry-monotonicity
+infrastructure, and three honestly-stubbed <code>sorry</code> + <code>-- Ref:</code> cores. <a href="../sv8b/"><code>sv8b</code></a> has a
+division of labour agreed on <a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a>. Building a second one from scratch would duplicate
+mechanical, settled work — which the AGENTS.md overlap rule permits only for open-outcome
+research, not for this.</p>
+<hr>
+<h2>RETRACTED, same day, by me — "no finite-dim rep can instantiate it" is FALSE</h2>
+<p>The claim above is wrong and machine-refuted. Two counterexamples, the first of which was
+already merged and axiom-checked <strong>in the very file this bean cites</strong>:</p>
+<ol>
+<li><strong><code>scalarGenerators : HeckeGenerators R R q</code></strong> (HeckeSeminormalWeight.lean). <code>A = R</code> is a
+finite-dimensional algebra — dimension 1. So a finite-dimensional instance not only can
+exist, one already shipped.</li>
+<li><strong>Constant-σ, in ANY ring.</strong> Take any <code>X</code> with <code>X * X = algebraMap (q − q⁻¹) * X + 1</code> and
+set <code>σ i = X</code> for every <code>i</code>. Braid degenerates to <code>X³ = X³</code> and far to <code>X² = X²</code>, both
+<code>rfl</code>. Verified: <code>constGenerators</code> compiles, <code>lean</code>-direct <strong>exit 0</strong>. So
+<code>Matrix (Fin 2) (Fin 2) R</code> carries an instance too.</li>
+</ol>
+<p>I reasoned "H_∞ has no finite-dim reps" and did not check it against the instance I had
+written myself an hour earlier. The estimate that followed from it — "hours, not
+Wenzl-scale" — is retracted with it.</p>
+<h2>The ACTUAL obstruction, stated correctly</h2>
+<p>It is not finite-dimensionality. It is that <strong><code>stdRep3</code> specifically does not extend to
+H_∞</strong>, and the mechanism is Schur, not dimension:</p>
+<ul>
+<li><code>σ_0</code>, <code>σ_1</code> in the (2,1) rep are irreducible on <code>R²</code>, so together they generate all of
+<code>M_2(R)</code>.</li>
+<li><code>far</code> forces <code>σ_3</code> to commute with <strong>both</strong> <code>σ_0</code> and <code>σ_1</code> (<code>0+1 &#x3C; 3</code>, <code>1+1 &#x3C; 3</code>), so by
+Schur <code>σ_3</code> is <strong>scalar</strong>, say <code>s</code>.</li>
+<li><code>braid</code> at <code>i = 2</code> then gives <code>s·σ_2² = s²·σ_2</code>, so <code>σ_2² = s·σ_2</code>; with the Hecke
+relation that forces <code>σ_2</code> scalar too, say <code>t</code>.</li>
+<li><code>braid</code> at <code>i = 1</code> then gives <code>t·σ_1² = t²·σ_1</code>, forcing <strong><code>σ_1</code> scalar</strong> — contradicting
+2-dimensionality.</li>
+</ul>
+<p>So the cascade runs downward from <code>σ_3</code> and kills the rep. That IS a real obstruction and it
+does block using <code>stdRep3</code>. <strong>This argument is reasoning, not machine-checked</strong> — unlike the
+refutation above. It should be Lean-proved before anyone relies on it, and it is a good
+candidate for the formalize-first rule: prove the exclusion, then stop searching for the
+instance.</p>
+<h2>Revised estimate — NOT hours</h2>
+<p>The bounded-index class variant is still the right fix, but the cost was understated. Bounds
+must be threaded through every lemma in the chain (~700 lines across eight files), and the
+inductions in <code>run_push</code> / <code>delta_pow_run</code> carry indices up to <code>b + j + 1</code>, so the bound
+bookkeeping is not mechanical. Call it a day of careful work with real risk of the bounds
+failing to line up — not an afternoon.</p>
+<p>Whether that is worth it for one <code>dim = 2</code> witness at <code>n = 3</code> is now a genuine question, and
+I do not think the answer is obviously yes. <a href="../sv8b/"><code>sv8b</code></a> may be the better use of the same effort.</p>
+<hr>
+<h2>The Schur cascade is now MACHINE-CHECKED (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5766">PR #5766</a>)</h2>
+<p>The caveat above — <em>"This argument is reasoning, not machine-checked ... It should be
+Lean-proved before anyone relies on it"</em> — is discharged. New library file
+<code>QOU/BraidKnot/HeckeStableScalarCascade.lean</code>, 13 declarations, no <code>sorry</code>:</p>
+<pre><code>sigma_eq_of_succ_scalar   sigma (i+1) = algebraMap s  ->  sigma i = THAT SAME s
+sigma_eq_of_le_of_scalar  downward propagation to every i &#x3C;= j
+sigma_scalar_of_schur     Schur on {sigma 0, sigma 1}  ->  sigma 1 is scalar
+stdTwo_no_stable_extension   no HeckeGenerators restricts to the seminormal pair
+</code></pre>
+<p><code>far</code> puts <code>sigma 3</code> in the centralizer of <code>sigma 0</code> and <code>sigma 1</code> (0+1&#x3C;3, 1+1&#x3C;3), Schur
+makes it scalar, and the braid relation cascades down. <strong>The obstruction is Schur, not
+finite-dimensionality</strong> — the retraction above stands and nothing in the proof leans on it.</p>
+<p>Non-vacuity is carried, not assumed: the 2x2 Young seminormal pair is PROVED to satisfy
+the Hecke and braid relations over any field with q != 0, and restated in the class's own
+<code>algebraMap</code> vocabulary (<code>stdTwo_hecke0_algebraMap</code> / <code>stdTwo_hecke1_algebraMap</code>) so the
+claim is literally the relation <code>HeckeGenerators.hecke</code> demands, not a <code>smul</code> lookalike.
+Their joint centralizer is proved to be exactly the scalars.</p>
+<p>Verified: <code>lean</code>-direct exit 0 against a cone built FROM SOURCE (8 QOU modules), and
+<code>#print axioms</code> on all 13 declarations = [propext, Classical.choice, Quot.sound] — no
+<code>sorryAx</code>. The container's root Mathlib cache is restored (oleans=6990, traces=0), the
+state that yields phantom <code>sorryAx</code>, so <code>lake build</code> was never run.</p>
+<h3>What this settles, and what it does NOT</h3>
+<p>SETTLED: the bounded-index class variant is not merely the tidier route to a <code>dim > 1</code>
+witness — it is the ONLY one. This is a scope-(b) structural exclusion with a proved
+invariant, so no cheaper instantiation exists to be found and nobody should look for one.</p>
+<p>STILL OPEN — this bean stays open for it: the bounded-index refactor itself (~700 lines
+across eight files, bounds threaded through <code>run_push</code> / <code>delta_pow_run</code>). The revised
+"about a day, with real risk" estimate above is UNCHANGED; proving the exclusion does not
+shrink the refactor, it only removes the possibility of avoiding it.</p>
+<p>The cost question above — <em>"whether that is worth it for one dim=2 witness at n=3"</em> — is
+now a cleaner decision: the alternative of finding some other instantiation is provably
+empty, so the choice is the refactor or no <code>dim > 1</code> witness at all.</p>
+<h2>SHARPNESS — the exclusion does NOT reach reducible reps (2026-08-25, <a href="https://github.com/litlfred/qou/issues/5766">#5766</a> d9deb89ac)</h2>
+<p>Raised from sibling <a href="https://github.com/litlfred/qou/pull/5764">PR #5764</a> (Sym2 gate), where an irrep-level exclusion was being read as
+covering arbitrary objects. Answered with a proof, not a caveat:</p>
+<pre><code>constGenerators                  any Hecke-quadratic unit gives an instance
+existsNonscalar_heckeGenerators  a HeckeGenerators on 2x2 matrices with
+                                 NON-SCALAR generators: diag(q, -q^-1)
+</code></pre>
+<p>The load-bearing hypothesis of <code>sigma_scalar_of_schur</code> is the CENTRALIZER CONDITION, not
+"irreducible" and not "dim > 1". A reducible rep has a non-scalar idempotent in its
+centralizer, fails the hypothesis, and the cascade never reaches it. Needs q^2 != -1; at
+q^2 = -1 the two Hecke eigenvalues collide and the diagonal is scalar.</p>
+<p><strong>This directly re-refutes the claim this bean's title used to make.</strong> <code>dim > 1</code> instances
+DO exist, now by explicit construction in matrix form — so the retracted "no finite-dim rep
+can instantiate it" is refuted a second time, and from the opposite direction (the first
+refutation was <code>scalarGenerators</code>, dimension 1; this one is dimension 2 and non-scalar).
+What H_infinity cannot host is an IRREDUCIBLE action, not a big one.</p>
+<p>All 23 declarations re-checked: [propext, Classical.choice, Quot.sound], no sorryAx.</p>
+<h2>BOUNDED CLASS BUILT + JM SPECTRAL HALF HAS ITS FIRST INSTANCE (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5778">PR #5778</a>)</h2>
+<pre><code>HeckeGeneratorsBelow R A q n   relations only for i + 1 &#x3C; n
+stdTwoBelow3                   the 2-dim (2,1) rep AS AN INSTANCE at n = 3
+stdTwoBelow3_jm_content        L_k act on e0 = (1,0) by q^(2c), c = 0, 1, -1
+</code></pre>
+<p>At n = 3 the bounded class collapses to two Hecke-quadratic generators plus one
+braid relation; far-commutation is VACUOUS (needs i+1 &#x3C; j with j+1 &#x3C; 3). All three
+obligations were already proved by <a href="https://github.com/litlfred/qou/issues/5766">#5766</a>, so the instance assumes nothing new. The
+two results are exactly complementary: the unbounded class CANNOT admit this pair,
+the bounded class DOES.</p>
+<p><strong>The prize did not require the full port.</strong> The eigenvalues q^0, q^2, q^-2 are
+q^(2c) for the contents of (0,0), (0,1), (1,0) — the SYT [[1,2],[3]] on (2,1).
+<code>HeckeJucysMurphyElements.lean</code> records the spectral half as "Untouched here. It
+needs Young's seminormal form, which the corpus does not carry." It now has one
+instance. ONE TABLEAU AT ONE n — not Young's theorem; the general-n statement is
+exactly as open as before.</p>
+<h3>Side finding: three fields of the UNBOUNDED class are redundant</h3>
+<p><code>hecke_mul_sub_eq_one</code> / <code>sub_mul_hecke_eq_one</code> derive sigma^-1 = sigma - (q-q^-1)
+from the Hecke relation alone (scalars are central; no invertibility hypothesis).
+So <code>HeckeGenerators.sigma_inv</code> / <code>mul_sigma_inv</code> / <code>sigma_inv_mul</code> are derivable
+data, not axioms. NOT changed in <a href="https://github.com/litlfred/qou/issues/5778">#5778</a> — removing them touches every downstream
+instance. Worth a separate scoped pass.</p>
+<h3>STILL OPEN — the ~1-day estimate is UNCHANGED</h3>
+<p>The full port (jmRaw_comm, jmProd_eq_delta_pow, fullTwist_smul_eq_theta_sq
+re-proved on the bounded class, ~700 lines / 8 files) is NOT done. <a href="https://github.com/litlfred/qou/issues/5778">#5778</a> took the
+minimum path to the dim>1 content-spectrum realisation, which turned out not to
+need the general theory ported first. That port remains this bean's actual scope.</p>
+<h2>THE PORT IS SUBSTANTIALLY DONE (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5778">PR #5778</a>, 4 files / 780 lines / 63 decls)</h2>
+<p>The dim>1 IsJMWeight witness THIS BEAN EXISTS FOR now exists:</p>
+<pre><code>stdTwoBelow3_isJMWeight   e0 = (1,0) is a JM weight vector of the 2-dim (2,1)
+                          rep of H_3(q), eigenvalues q^(2c), c = 0, 1, -1
+stdTwoBelow3_jmProd_eq_fullTwist   L_0 L_1 L_2 = (s0 s1)^3 on that same rep
+</code></pre>
+<p>Ported: HeckeGeneratorsBelow; the downcast + JM basics; delta/run/push law/power
+identity/jmProd_eq_delta_pow; IsJMWeightB + jmProdB_smul_of_weight +
+fullTwistB_smul_of_weight; HeckeGeneratorsBelow.map (transport along an AlgEquiv).</p>
+<p>Architecture: the port GENERALIZES rather than forks. HeckeGenerators.toBelow
+downcasts at every n and the *_toBelow lemmas show the constructions agree, so each
+ported result RECOVERS its unbounded counterpart instead of copying it.</p>
+<h3>CORRECTION to this bean's own estimate</h3>
+<p>"~700 lines across eight files" is wrong. Measured: the original cone is 1577
+lines / 81 declarations across SIX files. The bounds claim was right though --
+they are NOT uniform, and two of eight lemmas need no bound at all (they use no
+Hecke/braid/far relation). The load-bearing arithmetic is that run_push's
+induction reaches p+1 = m and braids there, needing m+2 &#x3C; n, so both big
+inductions carry m+1 &#x3C; n, NOT the m &#x3C; n a naive reading suggests.</p>
+<h3>STILL OPEN -- this bean stays open</h3>
+<ol>
+<li>jmRaw_comm (JM commutativity). Its machinery is HeckeTranspositionExpansion
+(562 lines) + HeckeJucysMurphyCommutation (263) + AdjacentNormalForm (210).
+NOT attempted.</li>
+<li>The theta / content-sum tie-in: prod_jmEigen, fullTwist_smul_eq_theta_sq,
+twist_scalar_eq_theta_sq. fullTwistB_smul_of_weight is the key half; the
+specialization to theta_lambda^2 is not ported.</li>
+</ol>
+<h3>Side finding, unchanged and still unactioned</h3>
+<p>HeckeGenerators.sigma_inv / mul_sigma_inv / sigma_inv_mul are DERIVABLE from the
+Hecke relation (hecke_mul_sub_eq_one). Removing them touches every downstream
+instance -- wants its own scoped pass, not a rider on this one.</p>
+<h2>THETA TIE-IN DONE (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5786">PR #5786</a>) -- only jmRaw_comm remains</h2>
+<pre><code>fullTwistB_smul_eq_theta_sq   twist acts by theta_lambda^2
+twistB_scalar_eq_theta_sq     that scalar is PINNED
+stdTwo_fullTwist_eq_one       (s0 s1)^3 = 1, direct matrix computation
+stdTwoBelow3_twist_eq_theta_sq   the routes agree
+</code></pre>
+<p>prod_jmEigen NEEDED NO PORT AT ALL -- it mentions no HeckeGenerators, being a
+statement about the eigenvalue function and the combinatorics of <code>cells</code>. Only the
+two theorems touching a presentation moved. Check what a lemma quantifies over
+before assuming it needs redoing.</p>
+<p>FALSIFIABILITY: c((2,1)) = 0+1-1 = 0, so theta^2 = 1 -- the full twist of B_3 is
+PREDICTED to act trivially. Confirmed by an independent route: (s0 s1)^3 = 1 from
+the matrices alone, no JM input. Same check HeckeSeminormalWeight runs for the
+one-row block, now on a 2-dim block the unbounded class cannot host.</p>
+<h3>REMAINING SCOPE OF THIS BEAN IS NOW EXACTLY ONE ITEM</h3>
+<p>jmRaw_comm (JM commutativity). Machinery: HeckeTranspositionExpansion (562) +
+HeckeJucysMurphyCommutation (263) + HeckeJucysMurphyAdjacentNormalForm (210) =
+~1035 lines. NOT attempted. Both headline results (the dim>1 IsJMWeight witness
+and the twist) landed WITHOUT it, so whether it is worth porting is a genuine
+open judgement call, not an obvious yes.</p>
+<h2>jmRaw_comm PORTED — every item of this bean is now done (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5791">PR #5791</a>)</h2>
+<pre><code>jmRawB_comm              L_i L_k = L_k L_i for all i, k &#x3C; n
+stdTwoBelow3_jmRaw_comm  ...on the 2-DIMENSIONAL (2,1) rep of H_3(q)
+jmRaw_comm_of_below      recovers the unbounded theorem via the downcast
+</code></pre>
+<p>634 lines / 35 decls / 3 files, all sorry-free.</p>
+<h3>CORRECTION to my own scoping, twice over</h3>
+<p>I said "~1035 lines across three files". The chain is LINEAR and has FIVE files
+(1305 lines) -- it also includes HeckeJucysMurphyReduction (115) and
+HeckeAdditiveJucysMurphy (155). But the port needed only 634, because jmRaw_comm
+is NOT proved directly: HeckeTranspositionExpansion identifies L_k = 1 + A_k and
+does the work on the ADDITIVE side. HeckeJucysMurphyCommutation and
+HeckeJucysMurphyReduction are an EARLIER, SUPERSEDED route (the one that stayed
+conditional on the adjacent case) and are not on the path at all.</p>
+<p>Surface larger than I said; work smaller. Trace the actual proof before quoting
+either number.</p>
+<h3>The bound findings</h3>
+<ul>
+<li>FINAL BOUND IS THE NATURAL ONE: i &#x3C; n and k &#x3C; n, exactly the well-formedness
+condition for L_i. No slack -- the sign the bounds are right.</li>
+<li>sigma_comm_transpB_far bounds a DIFFERENT index than its statement's i (it is m,
+the outside generator, that must exist). A uniform i &#x3C; n would be silently wrong.</li>
+<li>sigma_comm_partialSumB_ne is the only lemma needing TWO bounds; it splits on
+j &#x3C; m vs j > m and the branches constrain different indices.</li>
+<li>SIX lemmas across the whole port need NO bound at all, including the sum
+expansion A_k = d.sum T_(i,k) -- the conceptual heart of Jucys's argument does
+not touch the Hecke presentation.</li>
+</ul>
+<h3>THIS BEAN IS COMPLETE pending the merge of <a href="https://github.com/litlfred/qou/issues/5791">#5791</a></h3>
+<p><a href="https://github.com/litlfred/qou/issues/5766">#5766</a> obstruction proved; <a href="https://github.com/litlfred/qou/issues/5778">#5778</a> bounded class + dim>1 IsJMWeight witness; <a href="https://github.com/litlfred/qou/issues/5786">#5786</a>
+theta tie-in; <a href="https://github.com/litlfred/qou/issues/5791">#5791</a> JM commutativity. Close on merge.</p>
+<hr>
+<h2>Navigation note (2026-08-29) — read §SHARPNESS before the cascade paragraph above</h2>
+<p>The paragraph above ("The ACTUAL obstruction, stated correctly") ends <em>"forcing <strong>σ_1 scalar</strong> —
+contradicting 2-dimensionality."</em> <strong>That last clause is mine and it is too strong.</strong> The cascade
+contradicts <strong>irreducibility</strong>, not dimension.</p>
+<p>The §SHARPNESS section further down says this correctly and proves it:
+<code>existsNonscalar_heckeGenerators</code> exhibits a genuine <code>HeckeGenerators</code> instance on 2×2 matrices
+with non-scalar generators, <code>σᵢ = diag(q, −q⁻¹)</code> — reducible, so it fails the Schur hypothesis
+and the exclusion never reaches it. <code>dim > 1</code> instances exist. Machine-checked,
+<code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>Both statements are left standing per the retract-visibly convention, but they sit ~75 lines
+apart and a reader hitting the earlier one first gets the wrong claim. This pointer is here so
+that does not happen.</p>
+<p>Successors: <a href="../qou-0o6j/"><code>qou-0o6j</code></a> (bridge the arc onto the real H_n(q)), <a href="../qou-ayyi/"><code>qou-ayyi</code></a> (the <code>Quotient.lean</code>
+header defect found while scoping it).</p>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
+<p>This bean was <code>completed</code> while the text above says, in its author's own words,
+that the bean itself is still open. Nothing about its mathematics was judged
+here and no finding was revisited — only the <code>status</code> field was made to agree
+with the body.</p>
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
+most of these were closed. 18 of 2627 completed beans carry this
+self-contradiction. It is decidable without judgement — the discriminator is
+the bean asserting <em>its own</em> openness, not merely mentioning something open.</p>
+<p>Re-close it when the work its body names is actually done.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<ul>
+<li>Round 75 (<code>lane-e667</code>): Formalized <a href="../qou-sh62/"><code>qou-sh62</code></a>, <a href="../qou-ss88/"><code>qou-ss88</code></a>, <a href="./"><code>qou-t1kv</code></a>, <a href="../qou-csgy/"><code>qou-csgy</code></a>, <a href="../qou-fq1i/"><code>qou-fq1i</code></a> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6"><code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code></a> -> <a href="https://github.com/litlfred/qou/commit/6d8ea219d4427f09f7950c85f1a067b42a3dd728"><code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code></a>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <a href="https://github.com/litlfred/qou/issues/8402"><code>litlfred/qou#8402</code></a> (<code>status: in-progress</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8402">#8402</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-25: "beans(<a href="./">qou-t1kv</a>): COMPLETED -- every item proved and merged"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-22 — completed (wave-2 drain): the "close on merge" condition is met</h2>
+<p>The body says "THIS BEAN IS COMPLETE pending the merge of <a href="https://github.com/litlfred/qou/issues/5791">#5791</a>" (JM commutativity). That work is on main: <code>QOU.BraidKnot.Hecke.jmRaw_comm</code> (<code>BraidKnot/HeckeTranspositionExpansion.lean</code>) and the dim>1 witness <code>stdTwoBelow3_isJMWeight</code> (<code>BraidKnot/HeckeBoundedSeminormalWeight.lean</code>), both verified this session with lean-direct on <code>main</code> 3c4c98fcc, axioms [propext, Classical.choice, Quot.sound]. The navigation note's correction (the cascade contradicts irreducibility, not dimension) stands and is not an open item. Successors named in the body: <a href="../qou-0o6j/"><code>qou-0o6j</code></a>, <a href="../qou-ayyi/"><code>qou-ayyi</code></a>.</p>
+<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): ALREADY-DONE. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Closed with lean-direct + #print axioms evidence (see earlier note).</h2>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

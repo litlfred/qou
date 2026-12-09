@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cyclotomic-cl3-orbit-sum-general",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cyclotomic-cl3-orbit-sum-general",
+  "kind": "proof",
+  "title": "Proof of General orbit-sum identity: $\\sum_k \\mathrm{Cl}_3(2\\pi k/N) = -(N^2-1)/N^2 \\cdot \\zeta(3)$ at every $N \\geq 2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-cl3-orbit-sum-general"
+  ],
+  "text": "cyclotomic-cl3-orbit-sum-general-proof.md",
+  "provenance": "authored"
+}

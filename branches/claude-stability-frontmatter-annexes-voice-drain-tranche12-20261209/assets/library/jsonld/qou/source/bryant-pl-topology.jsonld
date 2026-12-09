@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/bryant-pl-topology",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Piecewise linear topology",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "stated-restricted",
+    "basis": "Chapter of the Handbook of Geometric Topology (Elsevier); author copy. PDF not committed. Uploaded copy in litlfred/qou-private uploads/ (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Library backlog review thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "bryant-pl-topology",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/pltop.pdf",
+    "source_sha256": "eb5d25148f2b08f3a5994006fdb66a32c3c277ebfe85f144f71d56fbfe0f97cf",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

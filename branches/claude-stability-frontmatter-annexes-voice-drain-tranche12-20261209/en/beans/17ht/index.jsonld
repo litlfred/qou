@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "17ht",
+  "dcterms:title": "Folio setup consolidation (A strip dangling refs / B quiet Lean hooks / C dedupe beans surface) + single f-a doc",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-20T11:12:14Z",
+  "dcterms:modified": "2026-06-21T19:15:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../5gw5/",
+    "dcterms:identifier": "5gw5",
+    "dcterms:title": "Session: beans work-plan migration (qou side) + folio-asst handoff"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/17ht--folio-setup-consolidation-a-strip-dangling-refs-b.md"
+  },
+  "dcterms:description": ""
+}

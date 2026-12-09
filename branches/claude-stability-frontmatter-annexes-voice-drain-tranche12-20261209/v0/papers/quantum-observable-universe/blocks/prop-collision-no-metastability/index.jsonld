@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-collision-no-metastability",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:collision-no-metastability",
+  "kind": "proposition",
+  "title": "Free tunnelling leaves no metastable confined states",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-collision-transition",
+    "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold"
+  ],
+  "tags": [
+    "confinement",
+    "collision",
+    "energy-landscape",
+    "tunnelling",
+    "negative-result"
+  ],
+  "leanRef": "qou:QOU.Confinement.collision_no_metastability",
+  "text": "collision-no-metastability.md",
+  "leanSource": "collision-no-metastability.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wtgy",
+  "dcterms:title": "Cite Balazs-Seppalainen superdiffusivity for nu_q bare-only (Markov lens R2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T08:55:32Z",
+  "dcterms:modified": "2026-12-04T09:14:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wtgy--cite-balazs-seppalainen-superdiffusivity-for-nu-q.md"
+  },
+  "dcterms:description": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R2. Balazs, Seppalainen, Ann. Math. 171 (2010) 1237, arXiv:math/0608400: 1-D ASEP at fixed asymmetry has current variance t^{2/3}; Green-Kubo viscosity diverges. So finite nu_q at q0 is bare, not transport (1-D lattice only). Add reference entry, ingest, check no block calls nu_q a chain transport coefficient. Owner sign-off for any content edit. Tier: Derived-tool (cited).\n\n2026-12-04 (PR #11253 audit): grep shows no block calls ν_q a transport coefficient of the chain; ν_q = ħ_q/2 is microscopic. Corpus consistent with Balázs–Seppäläinen; no content change proposed."
+}

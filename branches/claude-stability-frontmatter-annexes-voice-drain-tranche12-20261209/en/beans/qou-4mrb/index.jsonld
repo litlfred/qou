@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4mrb",
+  "dcterms:title": "PROVE(lean): four_term_pair_nucleon — theorem four_term_pair_nucleon [ctx : FourTermPairNucleonContext] : (∀ φ₀ φ₁ φ₀₁ : ℝ, ctx. [cited jones1987,manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:07Z",
+  "dcterms:modified": "2026-11-29T10:26:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-l2vh/",
+    "dcterms:identifier": "qou-l2vh",
+    "dcterms:title": "PROVE(lean) queue (P1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4mrb--provelean-four-term-pair-nucleon-theorem-four-term.md"
+  },
+  "dcterms:description": "**File:** `QOU/ParticleInteractions/four_term_pair_nucleon.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/ParticleInteractions/four_term_pair_nucleon.lean\n\n### `four_term_pair_nucleon`  —  line 122  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem four_term_pair_nucleon [ctx : FourTermPairNucleonContext] : (∀ φ₀ φ₁ φ₀₁ : ℝ, ctx.confinedNet φ₀ φ₁ φ₀₁ ctx.protonFlavours = protonNetTarget) ∧ (∀ φ₀ φ₁ φ₀₁ : ℝ, ctx.confinedNet φ₀ φ₁ φ₀₁ ctx.neutronFlavours = neutronNetTarget) `\n- **Cited:** `[jones1987]`, `[manuscript]`\n  - [jones1987] Jones (1987), *Hecke algebra representations of braid groups and link polynomials* — https://doi.org/10.2307/1971403\n  - [manuscript] quantum-observable-universe/particle-interactions/four-term-pair-nucleon.md\n- **Tractability:** Specific confinement net values ≈0.999/0.811 (proton/neutron); compute-backed numeric from the Hecke/GS engine, not a pure Lean theorem.\n- **Next step:** Compute-backed numeric — the value lives in the Hecke/GS engine (witness JSON). Needs that compute formalized in Lean before the goal is provable; not a Mathlib gap.\n\n## Round 82 Progress (PR #8389)\n- Branch: `feat/round82-confdiff-gevreypos-hyproot-tracesq-normchain-43c1`\n- Commit 1 (code + probe): `9fc5597f0f6558c185cf46ffd6acdc86ad1d4b21`\n- Commit 2 (witness): `4a084d4105014f8457a64297f35613ebb0f95d6b` (`scriptSha256 = 0b271ed473fcb7e2f06260119e75930af659f57c2419e9542b05b4df69271355`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

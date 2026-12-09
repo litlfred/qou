@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k6ub",
+  "dcterms:title": "PROVE(lean): atomic_lp_stability.lean — 2 cited sorries [cited bertsimas1997,manuscript,wenzl1990]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:06Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-l2vh/",
+    "dcterms:identifier": "qou-l2vh",
+    "dcterms:title": "PROVE(lean) queue (P1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k6ub--provelean-atomic-lp-stabilitylean-2-cited-sorries.md"
+  },
+  "dcterms:description": "**File:** `QOU/ParticleInteractions/atomic_lp_stability.lean` (QOU)  ·  2 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/ParticleInteractions/atomic_lp_stability.lean\n\n### `bare_is_lp_unstable`  —  line 99  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem bare_is_lp_unstable [ctx : AtomicLPStabilityContext] : ∃ X : ctx.Candidate, ctx.normalised X ∧ ctx.bareVolume X = 0 `\n- **Cited:** `[bertsimas1997]`, `[manuscript]`, `[bertsimas1997]`\n  - [bertsimas1997] Bertsimas, Tsitsiklis (1997), *Introduction to Linear Optimization* — (no DOI/URL)\n  - [manuscript] quantum-observable-universe/particle-interactions/atomic-lp-stability.md\n- **Tractability:** ∃ a normalised zero-bare-volume candidate (bare instability); feasibility witness over context class.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n### `dressed_is_lp_stable`  —  line 111  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem dressed_is_lp_stable [ctx : AtomicLPStabilityContext] : ¬ ∃ X : ctx.Candidate, ctx.normalised X ∧ ctx.dressedVolume X = 0 `\n- **Cited:** `[bertsimas1997]`, `[wenzl1990]`, `[manuscript]`, `[wenzl1990]`\n  - [bertsimas1997] Bertsimas, Tsitsiklis (1997), *Introduction to Linear Optimization* — (no DOI/URL)\n  - [wenzl1990] Wenzl (1990), *Quantum groups and subfactors of type B, C, and D* — https://doi.org/10.1007/BF02097372\n  - [manuscript] quantum-observable-universe/particle-interactions/atomic-lp-stability.md\n- **Tractability:** No normalised zero-dressed-volume candidate (dressed stability); positivity over context class.\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n## Round 83 Progress (PR #8392)\n- Branch: `feat/round83-lambdasum-taupos-pairenergy-c1eval-nobranch-43c1`\n- Commit 1 (code + probe): `e226ba66ce53cea91430549ce1efc48cd1eeef24`\n- Commit 2 (witness): `17c21a76b062fd76e16d4f84b23687e02fc0050c` (`scriptSha256 = 0635fcc96bfd3bd66e7452f9553ce1314e6829b0b1a6b7202ea86d48b4b232a6`)\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10086 (`2b39e21243d33ffb817e1c2e8acbb8dfa5bde7e2`)."
+}

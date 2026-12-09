@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ayv8",
+  "dcterms:title": "R9: saturating shared-channel closure attacked on the t-ladder 7Li/11B/15N/19F (per-light-cluster idempotent, not per-bond)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-14T02:08:11Z",
+  "dcterms:modified": "2026-07-14T02:19:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ayv8--r9-saturating-shared-channel-closure-attacked-on-t.md"
+  },
+  "dcterms:description": ""
+}

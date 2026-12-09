@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["binomial","dyadic","free_alg","hecke","hecke_dense","order","peel","scalar","shirshov","temperley_lieb"]};

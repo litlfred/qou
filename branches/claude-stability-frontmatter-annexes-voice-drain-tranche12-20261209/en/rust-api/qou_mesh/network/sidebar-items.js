@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["current","foster_check","green_ground","green_ground_det","kirchhoff_lap","kron_reduce","resistance","spanning_tree_weight","unit_current_potential"]};

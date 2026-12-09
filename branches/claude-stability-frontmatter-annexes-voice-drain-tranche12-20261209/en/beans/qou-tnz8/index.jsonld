@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tnz8",
+  "dcterms:title": "Dilog / polylog / Clausen family",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T20:40:00Z",
+  "dcterms:modified": "2026-12-04T20:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tnz0/",
+    "dcterms:identifier": "qou-tnz0",
+    "dcterms:title": "Milestone: tiny Transcendental — one real realisation, isolated bridges, everything else on cuts"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tnz8--dilog-polylog-clausen-family.md"
+  },
+  "dcterms:description": "58 modules; formal Li_{-m}, Bernoulli jets, distribution in Q(ζ) to Core; T1/T2 via Li_s bridge.\n\nRules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other threads' open PRs."
+}

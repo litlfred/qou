@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["cache_stats","clear_cache","reset_cache_stats","tr_m_word_lq"],"struct":["ZHLaurent"]};

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i4ml",
+  "dcterms:title": "Kummer-motivic enrichment section: misplaced in lifting-and-descent + bad section title",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T21:28:09Z",
+  "dcterms:modified": "2026-10-04T15:21:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hqo3/",
+    "dcterms:identifier": "qou-hqo3",
+    "dcterms:title": "uses[] / forward-ref / dangling-ref structure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i4ml--kummer-motivic-enrichment-section-misplaced-in-lif.md"
+  },
+  "dcterms:description": ""
+}

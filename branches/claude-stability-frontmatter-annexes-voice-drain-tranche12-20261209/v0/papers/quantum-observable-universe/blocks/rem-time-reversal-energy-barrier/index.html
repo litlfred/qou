@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:time-reversal-energy-barrier</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-time-reversal-energy-barrier",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:time-reversal-energy-barrier",
+  "kind": "remark",
+  "title": "Chirality reversal requires infinite energy in the observable sector",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-pair-creation-energy",
+    "papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror",
+    "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",
+    "papers/quantum-observable-universe/blocks/def-antineutrino-knot",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
+  "cites": [
+    "references/rolfsen",
+    "references/milnor1954"
+  ],
+  "tags": [
+    "time-reversal",
+    "parity",
+    "chirality-reversal",
+    "energy-barrier",
+    "topological-protection",
+    "electron",
+    "proton",
+    "neutron",
+    "feynman-stueckelberg"
+  ],
+  "text": "time-reversal-energy-barrier.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-time-reversal-energy-barrier/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:time-reversal-energy-barrier</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-time-reversal-energy-barrier</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:time-reversal-energy-barrier">en/quantum-observable-universe/#rem:time-reversal-energy-barrier</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Chirality reversal requires infinite energy in the observable sector.</strong> The Feynman--Stueckelberg interpretation frames the <a href="../../../../../en/quantum-observable-universe/#def:positron-knot">positron</a> as a backward-traveling <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a>. In QOU, reversing every crossing of a word is parity <code class="language-math math-inline">P</code> (<a href="../../../../../en/quantum-observable-universe/#conj:p-from-braid-mirror">braid mirror</a>), reversing the order of its letters is time reversal <code class="language-math math-inline">T</code> (<a href="../../../../../en/quantum-observable-universe/#prop:t-from-trace-cyclicity">word reversal</a>), and braid inversion, which runs the strand world-lines backwards, is their composite <code class="language-math math-inline">PT</code>. Time reversal alone leaves every Markov trace unchanged and fixes the palindromic electron word. On that word braid inversion is the mirror, so the backward-traveling electron is a chirality reversal: the positive Hopf link of its closure is replaced by the negative Hopf link. For the electron this demands infinite energy in the observable sector. For particles whose closures are amphichiral, the link type supplies no such barrier.</p>
+<p><strong>Elementary fermions (electron).</strong>
+The electron is the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code>, whose oriented closure is the positive Hopf link, with linking number <code class="language-math math-inline">+1</code>; the positron's word <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> closes to the negative Hopf link, with linking number <code class="language-math math-inline">-1</code> (<a href="../../../../../en/quantum-observable-universe/#rem:chirality-trefoil-electron-positron">chirality remark</a>). The linking number is an isotopy invariant of oriented links, so no continuous deformation carries one oriented closure to the other, and the Jones polynomials differ: <code class="language-math math-inline">-t^{1/2} - t^{5/2}</code> against <code class="language-math math-inline">-t^{-1/2} - t^{-5/2}</code>. The barrier is a property of the oriented closure. As unoriented links the two Hopf links coincide, since reversing one component's orientation negates the linking number. In the trefoil backup reading the same conclusion holds for <code class="language-math math-inline">T_{2,3}</code> and <code class="language-math math-inline">T_{2,3}^{\sigma}</code>, which are distinct even unoriented (<a href="../../../../../en/quantum-observable-universe/#rem:trefoil-vortex-chirality-flip">trefoil vortex chirality flip</a>). In the observable sector (<code class="language-math math-inline">q \in \mathbb{R}</code>, <code class="language-math math-inline">q \geq 1</code>), crossing this topological barrier requires infinite energy:</p>
+<pre><code class="language-math math-display">  \mathfrak{E}_{\text{flip}}(e^-) =  +\infty.</code></pre>
+<p>No finite-energy process converts an electron into a positron. The only accessible channel is <a href="../../../../../en/quantum-observable-universe/#rem:pair-creation-energy">pair creation</a> at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>, costing <code class="language-math math-inline">2m_e \approx 1.022</code> MeV.</p>
+<p><strong>Composite fermions (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>).</strong>
+The proton is a <a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Borromean baryon</a>: <code class="language-math math-inline">\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_H</code>, three unknot strands joined by the Borromean word <code class="language-math math-inline">\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3</code> and bound by the Hopf link <code class="language-math math-inline">\mathcal{L}_H</code>. Its mirror <code class="language-math math-inline">\mathfrak{p}^{\sigma}</code> reverses every crossing; the antiproton is the mirror with the dual strand weights (<a href="../../../../../en/quantum-observable-universe/#rem:chirality-trefoil-electron-positron">chirality remark</a>).</p>
+<p>The protection argument for the electron does not carry over to the Borromean core:</p>
+<ol>
+<li><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-link-type">Link type</a>: no barrier.</strong> The Borromean rings are amphichiral <span class="cite" data-keys="rolfsen">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>. The Borromean word is conjugate in <code class="language-math math-inline">B_3</code> to its crossing reversal (<a href="../../../../../en/quantum-observable-universe/#def:categorical-proton">proton</a>), so the closures of <code class="language-math math-inline">\mathcal{B}_3</code> and <code class="language-math math-inline">\mathcal{B}_3^{\sigma}</code> are isotopic. The Milnor triple linking number <code class="language-math math-inline">\bar{\mu}(123) = \pm 1</code> changes sign under the mirror, but it also changes sign under a transposition of two components <span class="cite" data-keys="milnor1954">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/milnor1954/">Milnor 1954</a>]</span>; the isotopy permutes the components, so <code class="language-math math-inline">\bar{\mu}(123)</code> does not separate the two closures as links.</li>
+<li><strong>Constituents: no barrier.</strong> The constituents are unknot strands, and the unknot is amphichiral. No constituent carries a chirality of its own.</li>
+<li><strong>The Hopf summand.</strong> The oriented Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> carries linking number <code class="language-math math-inline">+1</code> and its mirror <code class="language-math math-inline">-1</code>. As for the electron, this separates the two only as oriented links.</li>
+</ol>
+<p>Consequently <code class="language-math math-inline">\mathfrak{E}_{\text{flip}}(\mathfrak{p}) = +\infty</code> does not follow from the link type of the Borromean core: its chirality reversal is a conjugation of the braid, with no topological cost. The writhe of <code class="language-math math-inline">\mathcal{B}_3</code> is <code class="language-math math-inline">0</code>, the same as its mirror's, so the framing does not separate them either. What distinguishes the proton from the antiproton is the strand weights, <code class="language-math math-inline">(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})</code> against their duals, which is charge conjugation and not a chirality reversal; and, if its orientation is part of the proton's data, the sign of the Hopf summand <code class="language-math math-inline">\mathcal{L}_H</code>. The same holds for the neutron <code class="language-math math-inline">[\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus \mathcal{L}_H</code>. Antiproton production by pair creation costs <code class="language-math math-inline">2m_p \approx 1876.5</code> MeV.</p>
+<p><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-beta-decay-skein">Beta decay</a> is not chirality reversal.</strong>
+The neutron decay <code class="language-math math-inline">\mathfrak{n} \to \mathfrak{p} + e^- + \bar{\nu}_e^{\sigma}</code> changes the crossing orientation partition (from <code class="language-math math-inline">[\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]</code> to <code class="language-math math-inline">[\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]</code>). This R-I embedding move preserves link type and reverses no crossing of the core.</p>
+<p><strong>Summary.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Particle</th>
+<th>Chirality reversal energy</th>
+<th>Pair creation threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electron <code class="language-math math-inline">e^-</code></td>
+<td><code class="language-math math-inline">\infty</code> (oriented Hopf link, linking number <code class="language-math math-inline">+1 \to -1</code>)</td>
+<td><code class="language-math math-inline">2m_e \approx 1.022</code> MeV</td>
+</tr>
+<tr>
+<td>Proton <code class="language-math math-inline">\mathfrak{p}</code></td>
+<td>no barrier from the Borromean core (amphichiral); only the oriented Hopf summand</td>
+<td><code class="language-math math-inline">2m_p \approx 1876.5</code> MeV</td>
+</tr>
+<tr>
+<td>Neutron <code class="language-math math-inline">\mathfrak{n}</code></td>
+<td>as the proton</td>
+<td><code class="language-math math-inline">2m_n \approx 1879.1</code> MeV</td>
+</tr>
+<tr>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">Neutrino</a> <code class="language-math math-inline">\nu</code></td>
+<td>no barrier from the link type (the unknot is amphichiral); only the framing changes sign, <code class="language-math math-inline">+1 \to -1</code></td>
+<td><code class="language-math math-inline">\approx 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Running a particle's world-lines backwards, braid inversion <code class="language-math math-inline">PT</code>, reverses its chirality; time reversal <code class="language-math math-inline">T</code> alone, the reversal of the word, does not. The infinite energy barrier follows from the link type only where the oriented closure is chiral: among the ledger words, the electron, meson, muon and tau. The neutrino's unknot and the proton's Borromean core are amphichiral, so for them the link type gives no barrier; for the neutrino the framing sign (<a href="../../../../../en/quantum-observable-universe/#def:antineutrino-knot">antineutrino</a>) is the only topological difference, and whether a framing change costs infinite energy is not established here. Pair creation produces the mirror partners, which carry the dual weights.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/time-reversal-energy-barrier.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/time-reversal-energy-barrier.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:time-reversal-energy-barrier</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Chirality reversal requires infinite energy in the observable sector</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-pair-creation-energy</li><li>papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror</li><li>papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity</li><li>papers/quantum-observable-universe/blocks/def-antineutrino-knot</li><li>papers/quantum-observable-universe/blocks/def-categorical-proton</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal</dd>
+<dt>cites</dt><dd><ul><li>references/rolfsen</li><li>references/milnor1954</li></ul></dd>
+<dt>tags</dt><dd><ul><li>time-reversal</li><li>parity</li><li>chirality-reversal</li><li>energy-barrier</li><li>topological-protection</li><li>electron</li><li>proton</li><li>neutron</li><li>feynman-stueckelberg</li></ul></dd>
+<dt>text</dt><dd>time-reversal-energy-barrier.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

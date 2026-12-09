@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0fn7",
+  "dcterms:title": "Register reference keys: frechet-shohat-1931, billingsley1995, simon1998",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T17:20:54Z",
+  "dcterms:modified": "2026-07-25T17:25:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0fn7--register-reference-keys-frechet-shohat-1931-billin.md"
+  },
+  "dcterms:description": ""
+}

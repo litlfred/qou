@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "q701",
+  "dcterms:title": "T-gate: write bar-parity selection rule into Delta_lambda gating doc",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T23:15:25Z",
+  "dcterms:modified": "2026-07-06T23:19:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/q701--t-gate-write-bar-parity-selection-rule-into-delta.md"
+  },
+  "dcterms:description": ""
+}

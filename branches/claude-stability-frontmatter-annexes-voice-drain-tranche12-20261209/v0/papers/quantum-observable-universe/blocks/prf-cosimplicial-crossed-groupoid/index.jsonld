@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cosimplicial-crossed-groupoid",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cosimplicial-crossed-groupoid",
+  "kind": "proof",
+  "title": "Proof of Cosimplicial crossed groupoid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
+    "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
+    "papers/quantum-observable-universe/blocks/lem-ccg-crossed-module-structure",
+    "papers/quantum-observable-universe/blocks/def-yekutieli-triple",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
+    "papers/quantum-observable-universe/blocks/lem-descent"
+  ],
+  "text": "cosimplicial-crossed-groupoid-proof.md",
+  "provenance": "authored"
+}

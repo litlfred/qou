@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-nuclear-operator-regimes",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:nuclear-operator-regimes",
+  "kind": "remark",
+  "title": "Three operator regimes for nuclear binding",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-demand-stability"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "operator-selection",
+    "magic-numbers",
+    "torus-knot",
+    "hopf-link",
+    "shell-closure",
+    "regime-transition"
+  ],
+  "leanRef": "qou:QOU.Interactions.nuclearOperatorRegimes",
+  "text": "nuclear-operator-regimes.md",
+  "leanSource": "nuclear-operator-regimes.lean",
+  "provenance": "authored"
+}

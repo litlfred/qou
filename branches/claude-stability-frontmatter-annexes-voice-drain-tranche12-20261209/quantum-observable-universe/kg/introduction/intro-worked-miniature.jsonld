@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-worked-miniature",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-worked-miniature",
+  "kind": "prose",
+  "title": "A worked miniature: the Hopf link from braid word to number",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-trm-hopf-sigma1-sq-closed-form",
+    "papers/quantum-observable-universe/blocks/prose-intro-aether-parameter"
+  ],
+  "tags": [
+    "introduction",
+    "plain-voice",
+    "worked-example",
+    "hopf-braid",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.QBeta.JonesNormalisation.trace_sigma_sq_conventionD",
+  "text": "intro-worked-miniature.md",
+  "provenance": "authored"
+}

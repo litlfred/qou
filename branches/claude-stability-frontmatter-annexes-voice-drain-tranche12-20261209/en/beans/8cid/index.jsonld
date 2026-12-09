@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "8cid",
+  "dcterms:title": "Triage/close-rec the 7 stalled keystone-binding PRs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-22T14:03:52Z",
+  "dcterms:modified": "2026-06-22T14:15:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/8cid--triageclose-rec-the-7-stalled-keystone-binding-prs.md"
+  },
+  "dcterms:description": ""
+}

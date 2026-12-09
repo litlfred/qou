@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2ryn",
+  "dcterms:title": "Bean hygiene: dedupe the 14,688 duplicate beans, add a create-guard, gitignore agent scratch dirs (qou+fa)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-10T03:55:59Z",
+  "dcterms:modified": "2026-08-10T12:59:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2ryn--bean-hygiene-dedupe-the-14688-duplicate-beans-add.md"
+  },
+  "dcterms:description": "PRs open: qou#4914 (3 commits: 14,688 deletions + create-guard + gitignore), folio-assistant#106 (guard + gitignore baseline in writing-a-paper.md Step 2, so new folios inherit it).\n\nprepare-merge run for #4914: rebase clean (branch was 0-ahead, reset onto main first); legacy lean.ref shapes = 0; precision-gates --changed = skipped (no witness or computations/ script touched); Lean build + one-voice + content-validation N/A (no .lean, no content block, no compute in the diff). qou has no check runs by design (auto-triggers disabled repo-wide).\n\nfa#106 CI caught a real defect on the first push: docs/reference/skill-instructions/{todo-manager,session-intent}.md are GENERATED from skills/** by gen-skill-docs.ts and code-quality-gates.yml runs it with --check. Regenerated in cde700c; gate now 'generated docs are up to date' (exit 0).\n\nBoth awaiting Copilot. NOT merged - rule 10 requires Copilot before merge.\n\nDeliberately NOT done: untracking the 2,522 already-tracked files in the five newly-ignored dirs (needs git rm -r --cached; _deprecated/ may be intentional history - author's call). Out of scope: 64 further bean ID collisions unrelated to this flood, and 5 beans with empty title."
+}

@@ -1,0 +1,79 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-0706.0137v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-0706.0137v1",
+  "contains": [
+    "library/arxiv-0706.0137v1/sections/sec-front-matter",
+    "library/arxiv-0706.0137v1/sections/sec-000",
+    "library/arxiv-0706.0137v1/sections/sec-001",
+    "library/arxiv-0706.0137v1/sections/sec-002",
+    "library/arxiv-0706.0137v1/sections/sec-003",
+    "library/arxiv-0706.0137v1/sections/sec-004",
+    "library/arxiv-0706.0137v1/sections/sec-005",
+    "library/arxiv-0706.0137v1/sections/sec-006",
+    "library/arxiv-0706.0137v1/sections/sec-007",
+    "library/arxiv-0706.0137v1/sections/sec-008",
+    "library/arxiv-0706.0137v1/sections/sec-009",
+    "library/arxiv-0706.0137v1/sections/sec-010",
+    "library/arxiv-0706.0137v1/sections/sec-011",
+    "library/arxiv-0706.0137v1/sections/sec-012",
+    "library/arxiv-0706.0137v1/sections/sec-013",
+    "library/arxiv-0706.0137v1/sections/sec-014",
+    "library/arxiv-0706.0137v1/sections/sec-015",
+    "library/arxiv-0706.0137v1/sections/sec-016",
+    "library/arxiv-0706.0137v1/sections/sec-017",
+    "library/arxiv-0706.0137v1/sections/sec-018",
+    "library/arxiv-0706.0137v1/sections/sec-019",
+    "library/arxiv-0706.0137v1/sections/sec-020",
+    "library/arxiv-0706.0137v1/sections/sec-021",
+    "library/arxiv-0706.0137v1/sections/sec-022",
+    "library/arxiv-0706.0137v1/sections/sec-023",
+    "library/arxiv-0706.0137v1/sections/sec-024",
+    "library/arxiv-0706.0137v1/sections/sec-025",
+    "library/arxiv-0706.0137v1/sections/sec-026",
+    "library/arxiv-0706.0137v1/sections/sec-027",
+    "library/arxiv-0706.0137v1/sections/sec-028",
+    "library/arxiv-0706.0137v1/sections/sec-029",
+    "library/arxiv-0706.0137v1/sections/sec-030",
+    "library/arxiv-0706.0137v1/sections/sec-031",
+    "library/arxiv-0706.0137v1/sections/sec-032",
+    "library/arxiv-0706.0137v1/sections/sec-033",
+    "library/arxiv-0706.0137v1/sections/sec-034",
+    "library/arxiv-0706.0137v1/sections/sec-035",
+    "library/arxiv-0706.0137v1/sections/sec-036",
+    "library/arxiv-0706.0137v1/sections/sec-037",
+    "library/arxiv-0706.0137v1/sections/sec-038",
+    "library/arxiv-0706.0137v1/sections/sec-039",
+    "library/arxiv-0706.0137v1/sections/sec-040",
+    "library/arxiv-0706.0137v1/sections/sec-041",
+    "library/arxiv-0706.0137v1/sections/sec-042"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Resurgent functions and splitting problems — The present text is an introduction to ´Ecalle’s theory of resurgent functions and alien calculus, in connection with problems of exponentially small\n\n**Resurgent functions and splitting problems**\n\n*David Sauzin (CNRS–IMCCE, Paris)*\n\n70 pp, 44 sections.\n\n**Abstract.** The present text is an introduction to ´Ecalle’s theory of resurgent functions and alien calculus, in connection with problems of exponentially small separatrix splitting. An outline of the resurgent treatment of Abel’s equation for resonant dynamics in one complex variable is included. Some proofs and details are omitted. The emphasis is on examples of nonlinear diﬀerence equations, as a simple and natural way of introducing the concepts.\n\n**Outline.** Front matter; 1 The algebra of resurgent functions; 1.1 Formal Borel transform; Fine Borel-Laplace summation; Sectorial sums; Resurgent functions; 1.2 Linear and nonlinear diﬀerence equations; Two linear equations; Nonlinear equations; The problem of analytic continuation; 2 Alien calculus and Abel’s equation; 2.1 Abel’s equation and tangent-to-identity ho; Non-degenerate parabolic germs; The related diﬀerence equations; Resurgence in the case ρ = 0; 2.2 Sectorial normalisations (Fatou coordinate; Splitting of the invariant foliation; Note on another construction of the Fatou coor\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1: If two germs at the origin extend holomorphically to R, so does their convolution\n- Theorem 2: In the case ρ = 0 (vanishing resiter), the formal series ˜ϕ(z), ˜ψ(z) ∈z−1C[[z−1]] in\n- Theorem 3: Let f be a non-degenerate parabolic germ at inﬁnity with vanishing resiter (ρ = 0),\n- Theorem 5: The nonzero solutions x(z) ∈C[[z−1]] of the equation\n- Theorem 6: For each ω ∈2πi Z∗, there exist formal series\n- Proposition 1: Let ˜χ ∈C ⊕˜H. Then composition by z 7→z + ˜χ(z) deﬁnes a linear opera-",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-0706.0137v1",
+    "source_file": "0706.0137v1.pdf",
+    "source_sha256": "8cc1fa123896c2c9cc86d8f7c864bf8a706fa0ac16982955fd094ba6aee7ec13",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

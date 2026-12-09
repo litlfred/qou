@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/sp-in-sl",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sp-in-sl",
+  "kind": "prose",
+  "title": "Sp(n) and its Lie algebra (§2)",
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "sp-in-sl.md",
+  "provenance": "authored"
+}

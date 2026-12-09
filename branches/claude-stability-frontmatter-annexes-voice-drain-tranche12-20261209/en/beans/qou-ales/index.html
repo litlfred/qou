@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWNER RULING 2026-09-08: braid-word selection via gamma-gamma production + confinement SDP at q0 — no census (qou-ales)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ales",
+  "dcterms:title": "OWNER RULING 2026-09-08: braid-word selection via gamma-gamma production + confinement SDP at q0 — no census",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-08T07:40:02Z",
+  "dcterms:modified": "2026-11-29T10:24:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ales--owner-ruling-2026-09-08-braid-word-selection-via-g.md"
+  },
+  "dcterms:description": "## Ruling (owner, 2026-09-08, chat, verbatim)\n\n> *\"All selection of great words should be done through gamma gamma production and the semi-definite product solutions at q_0. Shouldn't use census.\"*\n\nCharitable reading (agent's, marked as reading): *braid* words. Every canonical braid word (nucleon, atom, meson) is to be SELECTED by the γγ (Breit–Wheeler pair-production) construction — words assembled from pair-production vertices, the σ₀σ₁⁻¹ = γγ̄ reading of gamma_gamma_pair_production_decomposition.py and breit-wheeler-pair-production-derivation.md — with the confinement SDP at q₀ (PSD Wedderburn projections; sdp_gamma_gamma_to_qqbar.py, nucleus_operator_selection_sdp.py, prop:confinement-sdp) picking the canonical T_w. Census volume-matching is excluded as a selection mechanism (re-affirms the 2026-09-05 'no knot-selection routes' ruling).\n\n## What this bears on\n- docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §2.2 items 1–3 (β_Bor, the quark→crossing template uu→σ / dd→σ⁻¹ / ud→averaged, the colour-weighted atom word) are exactly the CHOSEN joints this ruling says should be SELECTED by γγ+SDP.\n- §3.1 knot-id 'admitted fit' (2026-08-25) and conj:canonical-knot-id-sdp: the SDP route is the one the owner names.\n- qou-vbyi (diproton sign): every in-algebra sign direction is closed; the 'structural change' it needs is plausibly this — a pp word selected by γγ+SDP rather than assigned by the template.\n\n## Corpus state (measured 2026-09-08)\n- sdp_gamma_gamma_to_qqbar.py: STARTER SCAFFOLD (witness 2026-08-29): H₂ γγ→e⁺e⁻ demo only (σ₀³ tr_M ≈ 0.73 at q₀); H₃ skeleton; 'full SDP solve deferred'. 'NO Vol_hyp. NO census.' is already its stated discipline.\n- nucleus_operator_selection_sdp.py: sweeps n_target = |tr_M(W_atom)| taken FROM the existing atom word — circular for selection; its LP is proved degenerate (operator-selection-lp.md: optimum ≡ 0, y₀* = 0, positive-dimensional minimiser face).\n- qou-vd7j: the 0/3558 admissibility result is an OVER-DETERMINATION artifact (net row 1ᵀx = A inconsistent with the six Frobenius rows); cheap fix named (drop the redundant row / use the consistent net); heavy-A f64 overflow separate. 'Cheap next step' never done.\n- breit-wheeler-pair-production-derivation.md: bare γγ = σ₀² gives E_pair 1.6 % short of 2m_e; 'colored photon' admixture with parameters φ₀, φ₁, φ₀₁ — those parameters must be DERIVED, not fitted to 2m_e (selection against the target is a fit).\n\n## What closing means (formalize-first)\n1. State in Lean what makes a word 'γγ-produced' (a product of pair-production vertices) and what the SDP selects (PSD Wedderburn projections at q₀) — before any search.\n2. Fix the vd7j net-row over-determination; re-run admissibility; report per-nucleus which words survive, WITHOUT reading AME.\n3. Only then compare the surviving word for p, n, ²H, pp, nn to the template words — the diproton sign is the first falsifiable output.\nDefault if nothing is done: words stay template-assigned; §2.2 stays 'chosen'.\n\nClaimed 2026-09-08 by session on branch claude/ales-gg-word-selection-2026-09-08 (step 1+2 only).\n\n\n## 2026-09-08 — steps 1+2 landed on PR #7184 (branch claude/ales-gg-word-selection-2026-09-08)\nStep 1: QOU/Mass/GammaGammaWordSelection.lean — GammaGammaWord (product of sigma_i sigma_{i+1}^-1 vertices) + SDPSelected (Matrix.PosSemidef on every Wedderburn block + cost-minimal); sorry-free, lean-direct exit 0, no sorryAx. Step 2: computations/probes/frobenius_admissibility_net_row_probe.py — vd7j net-row fix under D at the proton pin, no AME: 0/4238 candidate words survive for p,n,2H,pp,nn,3H,3He,4He, and the reason is the Gram radical (alternating character eps(W) != 0), NOT the net row (1'v != 0 makes it satisfiable). Scope-(a): the Gx=nf demand formulation; the PSD confinement SDP itself has NOT been run. Step 3 (H3 SDPSelected instance, template comparison, diproton sign qou-vbyi) remains OPEN — bean stays in-progress (rule 13a). Audit: docs/audits/2026-09-08-gamma-gamma-word-selection-step1.md.\n\n\n\n## 2026-09-11 — step 3 CLAIMED on branch claude/ales-step3-h3-sdp-selector-2026-09-11 (stacks on PR #7184)\nInstantiating SDPSelected at H_3 over the gamma-gamma candidate set (Lean sibling module), running the PSD/Frobenius-positivity selection over (sigma_0 sigma_1^-1)^k at the proton pin in a probe, and computing the pp binding sign with the selected bond vs the template. Bean stays in-progress.\n\n\n\n## 2026-09-11 — step 3 landed on PR #7192 (branch claude/ales-step3-h3-sdp-selector-2026-09-11, stacks on #7184)\nLean QOU/Mass/GammaGammaSelectorH3.lean (26 theorems, no sorryAx): inside H_3 every gamma-gamma word is (sigma_0 sigma_1^-1)^k; PSD feasibility of a gamma-gamma word reduces to the (2,1) block; the single vertex is NOT Matrix.PosSemidef (off-diagonals q b vs -b/q, b^2 = [3]/[2]^2 > 0 derived); the literal SDPSelected selects the empty word under crossing-count cost. Probe gamma_gamma_h3_psd_selector_probe.py (proton pin, 60 dps, 8/8): literal reading -> identity only; form / Frobenius-positivity readings -> minimal NON-ZERO survivor k = 3 = beta_Bor (nucleon) and G^3 = (sigma_2 sigma_3^-1)^3 (pp bond); with G^3 the log-law diproton is UNBOUND, B_pp = -0.004469 MeV vs template +2.0710 MeV (scope-(a); recorded on qou-vbyi). OPEN, owner call: which reading of PSD the confinement SDP means on braid words (a word's image is never self-adjoint, so the literal reading admits no non-trivial word). Bean stays in-progress. Audit: docs/audits/2026-09-11-gamma-gamma-word-selection-step3.md.\n\n\n## 2026-09-12 — step 3 MERGED (#7192 → main 6a593ed858, 6/6 replayed); steps 1+2 merged earlier (#7184 → 4605571fda). Bean stays in-progress.\nWhat is on main: Lean QOU/Mass/GammaGammaWordSelection (step 1) and QOU/Mass/GammaGammaSelectorH3 (step 3), both sorry-free; probes frobenius_admissibility_net_row_probe (0/4238 under D, scope-(a)) and gamma_gamma_h3_psd_selector_probe (8/8; literal PSD selects only the identity, form/Frobenius readings select k = 3 = beta_Bor and the pp bond G^3, under which the diproton is unbound by 4.47 keV, scope-(a)); audit records 2026-09-08-…-step1.md and 2026-09-11-…-step3.md. The binding scale is named E_0^full at every point of use (sibling #7188 flagged the 0.99 % E_0 name collision with the Q_beta base E_0^(N=0); register-derived fix, bfb7585871).\nCross-support from #7188 (qbeta_option_e_construction_freedom_probe.py, scope-(a)): re-reading the existing nucleon recipe is exhausted — 37,459,422,000 ordering pairs over 6 multisets, 0 within ±780 ppb of Q_beta, nearest 187× outside — so a closing element must be derived from elsewhere, which is what gamma-gamma + SDP selection is. Level 1 is order-blind (monoidHom_order_blind), so the selector's result is a level-2 (z_D) statement.\nSTILL OPEN, owner call (asked in chat 2026-09-11, unanswered): which reading of PSD the confinement SDP means on a braid word — literal Matrix.PosSemidef (never met by a non-trivial word, w* = reverse(w)), symmetric-part PSD, or Frobenius positivity chi_lambda >= 0 on y_lambda > 0 blocks (constraint (1) of prop:confinement-sdp; my recommendation). Default while unanswered: words stay template-assigned; the records stand as scope-(a).\nNEXT (step 4, branch claude/ales-step4-vertex-order-2026-09-12): the k >= 2 non-symmetry, formalize-first — (i) at q = 1 the vertex is the 3-cycle s_0 s_1 of S_3, so V^3 = 1 exactly there; the k = 3 survivor at q_0 is its q-deformation (within 0.11 of the identity), which is WHY B_pp is only 4.5 keV; (ii) for real 2x2 V with det V = 1 and |tr V| < 2, V^k symmetric ⇔ V^k = ±1, so the literal reading admits a non-trivial gamma-gamma word in H_3 iff some V^k = ±1, i.e. iff theta/pi is rational with cos theta = tr V / 2.\n\n\n## 2026-09-12 — step 4 on PR #7207 (branch claude/ales-step4-vertex-order-2026-09-12): the k >= 2 non-symmetry closed by algebra; the vertex is the q-deformed 3-cycle\nLean QOU/Mass/GammaGammaVertexOrder.lean (31 theorems, no sorryAx): from the Hoefsmit relations alone det V = 1, tr V = -1 - h^2; Cayley-Hamilton gives V^k = alpha_k V + beta_k 1; on the reals V^k symmetric <=> alpha_k = 0 <=> V^k = +-1 (so the LITERAL PSD reading admits a non-trivial gamma-gamma word in H_3 iff some vertex power is scalar, i.e. iff theta/pi in Q with 2 cos theta = tr V). V^3 = (2h^2 + h^4) V + (1 + h^2) 1, so V^3 = 1 iff h = 0: the k = 3 survivor (beta_Bor, and the pp bond G^3) is the q-deformation of the 3-cycle s_0 s_1 of S_3, which is WHY |V^3 - 1|_F = 0.1126 at q_0 and why the selected pp bond moves the diproton by only 4.47 keV. The step-3 chi_(2,1) table is the Chebyshev recurrence in closed form (chi_3 = 2 - 3h^4 - h^6); its sign pattern (-,-,+,-,-) and alpha_k != 0 for k = 1..5 are proved for every 0 < h^2 <= 1/10, which covers 1 < q <= 23/20 and hence the proton pin (h^2 = 0.0437). Probe gamma_gamma_vertex_order_probe.py (8/8, 60 dps) matches the step-3 witness column to 2.6e-60. Audit: docs/audits/2026-09-12-gamma-gamma-word-selection-step4.md.\nStill open: whether some V^k is ever scalar (theta/pi = 0.6747590908..., informational: closest approach |alpha_k| = 0.0355 at k = 40, no claim); the PSD-reading owner call (the literal reading now provably selects nothing non-trivial for k <= 5 at any q in the interval; the Frobenius reading selects k = 3 on the whole interval); the non-gamma-gamma letters. Bean stays in-progress.\n\n\n## 2026-09-12 — OWNER RULING (chat): PSD reading = FROBENIUS POSITIVITY (option 3) FOR NOW; readings 1 (literal Matrix.PosSemidef) and 2 (symmetric-part PSD) KEPT for later\nVerbatim: \"try PSD condfinement 3 for now, but keep 1 2 for later\". Reading 3 = chi_lambda(w) >= 0 on every block with y_lambda > 0 (constraint (1) of prop:confinement-sdp read on a word). Consequences: (i) the H_3 selector picks k = 3 = beta_Bor as the minimal non-zero survivor, and by GammaGammaVertexOrder this holds for every 1 < q <= 23/20, not just at the pin; (ii) on the H_6 interface the selected pp bond is G^3 = (sigma_2 sigma_3^-1)^3 (measured, step 3), under which the diproton is unbound by 4.47 keV; (iii) readings 1 and 2 stay recorded in the step-3/4 records and probes as alternatives — nothing is deleted; reading 1 provably selects nothing non-trivial for k <= 5 on the interval, reading 2 agrees with 3 at H_3. Step 5 (this branch, PR #7207): formalise reading 3 as FrobeniusSelected and prove the H_3 selection theorem on the interval. Bean stays in-progress (theta/pi question; non-gamma-gamma letters; H_6 bond selection not yet in Lean).\n\n\n## 2026-09-12 — step 5 landed on PR #7207 (0d0a803af0): reading 3 formalised; it selects beta_Bor on the whole interval\nLean QOU/Mass/GammaGammaFrobeniusSelection.lean (23 declarations, no sorryAx, lean-direct exit 0 with 0 warnings first compile). FrobeniusFeasible / FrobeniusSelected = reading 3 over a generic [Ring R] [PartialOrder R]; SymPSDFeasible = reading 2 recorded; 1 => 3 and 2 => 3 proved (PSD trace >= 0; symmetric part has trace 2 tr), so the reading-3 minimum is a LOWER BOUND on whatever 1 or 2 select later on the same candidates (FrobeniusSelected.cost_le_of_psdFeasible / _of_symPSDFeasible, SDPSelected.frobenius_cost_le). On H_3 only the (2,1) block decides for a gamma-gamma word; hoefsmit_vertexPow_frobenius_table: for EVERY 1 < q <= 23/20 and every y with y_(2,1) > 0, k = 1,2,4,5 infeasible, k = 3 feasible; frobeniusSelected_borromean: candidates = non-zero vertex powers k <= 5, cost = crossing count => beta_Bor selected on the whole interval; frobeniusSelected_length_eq_six. Only the SIGN of y_(2,1) (0.2473 under D at the pin, step-3 witness) enters. No new probe: the numbers are the step-4 witness. Record: docs/audits/2026-09-12-gamma-gamma-word-selection-step5.md.\nStill open (bean stays in-progress, rule 13a): k > 5 candidates (chi_signs_of_small stops at 5); reading 2 has no selection theorem; the H_6 pp bond (sigma_2 sigma_3^-1)^3 is measured, not in Lean; non-gamma-gamma letters; theta/pi rationality (informational); and which reading the SDP MEANS is still the owner's call — 3 is provisional.\n\n\n## 2026-09-12 — #7207 MERGED (03d6c9485c, rebase, 5/5 patch-ids replayed). Owner order for the rest: 1 (merge) DONE, then 3 (H_6 pp bond in Lean), then 2 (H_3 candidates to k <= 10).\nStep 6 claimed on branch claude/ales-step6-h6-pp-bond-2026-09-12. Scope: the H_6 interface bond G^m = (sigma_2 sigma_3^-1)^m lives in the parabolic H_3 = <sigma_2, sigma_3>, and each H_6 block character on G^m is a_lam + b_lam chi_(2,1)(V^m) + c_lam with (a,b,c) the multiplicities of (3),(2,1),(1^3) in V_lam restricted to that H_3 — by the branching rule these are Young-lattice path counts (3)->lam etc. (middle-strand embedding conjugate to the first-strand one by T_d, Dipper-James). Convention D = two-row truncation gives y > 0 exactly on (6),(5,1),(4,2),(3,3); path counts there: (1,0,0),(3,1,0),(3,3,0),(1,2,0). Feasibility of G^m under reading 3 is then decided by (3,3): 1 + 2 chi_m >= 0 — the tightest interval is 0 < h^2 <= 1/12 (G^5 flips feasible near h^2 = 0.0924), still covering 1 < q <= 23/20. Plan: Lean path counter (decide), H6Branching hypothesis structure carrying the character formula, selection theorem; probe cross-checks the formula against the step-3 witness chi_by_block (24 values). The diproton sign (-4.47 keV) needs the full 11-letter nucleon words and stays probe-only.\n\n\n## 2026-09-12 — step 6 on PR #7222 (08036130df): H_6 pp bond selected through branching, on 1 < q <= 23/20\nLean QOU/Mass/GammaGammaH6Interface.lean (36 declarations, no sorryAx): each H_6 character on G^m = (sigma_2 sigma_3^-1)^m is a + b chi_(2,1)(V^m) + c with (a,b,c) Young-lattice path counts (decide): (6):(1,0,0), (5,1):(3,1,0), (4,2):(3,3,0), (3,3):(1,2,0); f = a + 2b + c on all 11 blocks; Burnside 720. InterfaceBranching = the branching rule as a HYPOTHESIS (not derived; probe verifies 24 step-3 characters to 7.2e-60). Convention D two-row support (probe: y exactly 0 off two-row) makes (3,3) decisive: feasible iff 1 + 2 chi_m >= 0. Interval is h^2 <= 1/12, NOT 1/10 (1 + 2 chi_5 flips at x* = 0.0923); 1 < q <= 23/20 gives 0.0787, pin 0.0437. interface_frobenius_table + interfaceSelected_three: G^3 selected for every such q, B, y with y_(3,3) > 0. Probe 7/7. Record docs/audits/2026-09-12-gamma-gamma-word-selection-step6.md. Not proved: the branching rule; the diproton sign (-4.47 keV, needs full nucleon words); m > 5. Bean stays in-progress. NEXT (owner's '2'): H_3 candidates to k <= 10.\n\n\n## 2026-09-12 — step 7 on PR #7222 (6e38bd8a20): candidates to ten vertices; reading-3 survivors are exactly 3 | k\nOwner order '1 3 2' item 2 delivered. Lean QOU/Mass/GammaGammaSelectionTen.lean (21 declarations, no sorryAx): Chebyshev closed forms to k = 10; chi_signs_six_to_ten gives (+,-,-,+,-) on 0 < x <= 1/10, so the k = 1..10 pattern is - - + - - + - - + - and vertexPow_frobeniusFeasible_iff_three_dvd holds (reading-3 feasible IFF 3 | k, for every 1 < q <= 23/20) — the survivors are the powers of V^3, the q-deformed 3-cycle. frobeniusSelected_borromean_ten: beta_Bor still selected (k = 6, 9 cost 12 and 18). On H_6 the (3,3) condition has the same signs only on 0 < x <= 1/18 (1 + 2 chi_8 flips at x* = 0.0581, INSIDE step 6's 1/12), so h_sq_le_eighteenth_of_q_le + 1 < q <= 10/9 (h^2 <= 0.0446, pin 0.0437); interface_frobeniusFeasible_iff_three_dvd on that interval, and interfaceSelected_three_ten on the WIDE 1 < q <= 23/20 (only G^1, G^2 infeasible + G^3 feasible are needed). Interval pattern 1/10 -> 1/12 -> 1/18: the TABLE shrinks with the candidate set, the SELECTION does not. Probe 5/5 (closed forms vs direct powers 9.3e-61; feasible sets {3,6,9} both channels). Record docs/audits/2026-09-12-gamma-gamma-word-selection-step7.md. Open: k > 10; whether 3 | k persists for all k (= the theta/pi question); the branching rule hypothesis. Bean stays in-progress (rule 13a).\n\n\n## 2026-09-12 — step 8 on PR #7222 (bcbe7beaa9): the single-crossing obstruction is VACUOUS on gamma-gamma words\nA RECONCILIATION, found by the corpus-grep checking whether the diproton sign law already exists — it does (SingleCrossingAlwaysBinds, MarkovBondRuleForcesPairwise:151, Hecke/MarkovBondFactor), so no sign-law module was written. What turned up reads as a contradiction of step 3 and is not one. SingleCrossingAlwaysBinds.lean (sorry-free, main) proves a SINGLE-crossing interface can never unbind and its docstring says unbinding is 'impossible, whatever the magnitude'; step 3 measured G^3 unbinding the diproton at ratio 1.001058. New QOU/Mass/GammaGammaEscapesSingleCrossing.lean (11 declarations, no sorryAx, exit 0) proves the two separating facts: (1) no non-empty gamma-gamma word is a single crossing (length_even: even crossing count vs one) — for EVERY m; (2) THE SHARPER HALF: the writhe/T_3 grading is IDENTICALLY TRIVIAL on a gamma-gamma word, since writhe_eq_zero makes the factor c^0 = 1 exactly, so t3_grading_vacuous_on_gammaGamma gives mu*c^e = mu. The gamma-gamma selection does not DEFEAT the T_3 obstruction — it makes the grading it argues about SILENT. So the owner's 2026-09-08 ruling is the move that steps outside a recorded structural 'impossible', for a reason internal to gamma-gamma words rather than by choice of magnitude. Plus unbound_iff_ratio_gt_one / bound_iff_ratio_lt_one (the sign is the direction the bond moves the trace) and obstruction_conclusion_false_of_ratio_gt_one (the mu < 1 hypothesis is load-bearing). Consequence: of the step-3 diproton result exactly ONE number remains measured — the ratio 1.001058, carried as a hypothesis here. NOT claimed: the 4.47 keV magnitude, the dineutron side, or that the two-nucleon sector is now right; and the two files' diproton figures (+2.5416 vs +2.0710 MeV) are different quantities from different producers and must not be compared. Record docs/audits/2026-09-12-gamma-gamma-word-selection-step8.md. Bean stays in-progress.\n\n\n## 2026-09-12 — step 9 on PR #7233 (ca33a5971b): the diproton binding is Theta(h^2); the ORDER is derived, r stays measured\nOwner said 'merge and go' after #7222 merged (5cda0e0678). Steps 6-8 settled which bond and why it may unbind; step 9 derives the MAGNITUDE's ORDER. Lever: step 4's vtx_three_sub_one gives V^3 - 1 = h^2((2+h^2)V + 1) from the Hoefsmit relations alone, so the bond differs from the identity by EXACTLY h^2 times a bounded matrix — no freedom in the exponent. With the Markov trace linear the ratio is 1 + h^2 r, and step 8's log law gives the bound. Lean QOU/Mass/DiprotonSecondOrder.lean (8 declarations, no sorryAx, exit 0): binding_magnitude_second_order brackets |B| = |-alpha log(1 + h^2 r)| between alpha h^2 r/(1 + h^2 r) and alpha h^2 r — BOTH ends carry h^2, so Theta(h^2); the lower bound is what makes it a size statement rather than a ceiling. Plus log_one_add_le / le_log_one_add, binding_negative_of_pos_response, bound_at_small_h_sq and bound_on_q_interval (h^2 <= 1/10 from 1 < q <= 23/20 caps |B| at alpha r/10), vertexCube_deviation_is_h_sq_smul, ratio_eq_one_add_of_linear_response. Probe 5/5 reads the ratio from the step-3 witness (not hardcoded): h^2 = 0.0437062085, alpha = E_0^full = 4.227483356 MeV, ratio = 1.0010577525451598436, r = 0.024201425396, |B| = 4.469268006 keV agreeing with step-3's B_pp to 2.0e-59 MeV; proved bounds 4.466906397 / 4.471631279 keV, bracket width 0.106 % of |B|; ceiling alpha r/10 = 10.231 keV. ACCOUNTING: the magnitude is alpha h^2 r to 0.1 %, and TWO of the three factors are derived (alpha a closed form in q and CAL-1 m_e; h^2 from the pin) while ONE is measured (r). What is removed from the measurement is the SCALE — any r of order 1e-2 or smaller forces keV. First-order contrast: alpha h r = 21.389 keV, 4.79x larger. NOT derived: r itself (the trace-weighted response over the eleven H_6 blocks with the eleven-letter nucleon words; carried as a hypothesis, no value asserted in Lean) — that is the remaining open item; the 4.469 keV as a prediction; the dineutron channel. Record docs/audits/2026-09-12-gamma-gamma-word-selection-step9.md. Bean stays in-progress.\n\n\n## 2026-09-12 — CORRECTION to step 9 (f87b787da1 on #7233): the Theta(h^2) needs r bounded independently of h; the CHARACTER deviates at h^4, not h^2\nFound by re-reading my own step-9 claim adversarially. THE LEAN THEOREM WAS AND IS CORRECT (r is a free positive hypothesis in binding_magnitude_second_order, so nothing proved was wrong); the FRAMING was defective in the step-9 record's section 3 and in PR #7233's body, both of which claimed step 9 'removes the scale from the measurement' WITHOUT its condition. r is DEFINED as (mu - 1)/h^2, so the bracket holds for ANY ratio and on its own says nothing about a scale — as written the scale claim was circular. What it rests on, now PROVED rather than gestured at: deviation_coefficient_le (D = (2+h^2)V + 1 has scalar factor <= 21/10 on h^2 <= 1/10, an h-FREE bound) and response_bounded_of_deviation_bounded (|tr(W D)| <= K and m <= |tr W|, m > 0 => |r| <= K/m, no h in it); measured at the pin ||V^3 - 1||_F/h^2 = 2.577, order one, so the h^2 is the real scale. AND THE TRAP, which is the sharper half: bond_character_deviation gives chi_(2,1)(V^3) - 2 = -h^4(3 + h^2), because tr D = -3h^2 - h^4 is ITSELF O(h^2). So the bond's MATRIX deviates at second order while its CHARACTER deviates at FOURTH; the interface ratio is controlled by the matrix, since tr(W D) carries no such cancellation. Steps 6-7 work entirely in characters, so checking the order that way — the natural move for the next reader of this arc — gives h^4 and is wrong by two powers of h. Contamination: record section 4 added stating the correction, PR body corrected, this bean entry; the probe's numbers are unaffected. Step 9 is now 11 declarations (was 8), no sorryAx, exit 0. Bean stays in-progress.\n\n\n\n## 2026-09-12 — step 10 on PR #7233: r is DERIVED in closed form — and it makes the magnitude Theta(h^4), not Theta(h^2)\nTHE LAST MEASURED QUANTITY OF THE pp CHANNEL IS GONE. Step 9 left exactly one: the trace-weighted response r = tr(W.D)/tr(W). Step 10 evaluates the convention-D Markov trace on H_6 EXACTLY over Q(q) — every letter of both canonical 11-letter nucleon words and of the bond G^3, through the Hoefsmit seminormal reps with y_lambda solved symbolically — and gets r(q) = (q^2-1)^2 (q^4+q^2+1) R(q) / ((q^2+1) P(q)), with P = q^18-3q^16+7q^14-8q^12+10q^10-9q^8+10q^6-6q^4+3q^2-1 and R = q^10-q^8+4q^6-4q^4+2q^2-1. Convention D's two-row truncation makes only 4 of 11 blocks contribute ((6),(5,1),(4,2),(3,3) — step 6's support, re-derived as a by-product), which is also what made the compute cheap: the seven zero-weight blocks include the expensive ones ((3,2,1) alone is 89 s). tr_M(W) is a PERFECT SQUARE, tr_M(p)^2 with tr_M(p) = (q^4+1)P/(4 q^9 (q^2+1)^2) — disjoint-union multiplicativity, verified independently at n=3 (symbolic deviation 0), which is why P is a NUCLEON polynomial.\nTHE CORRECTION, AND IT IS MINE TWICE OVER. (q^2-1)^2 = q^2 h^2, so r ITSELF carries h^2: r = h^2 c(q), c(q_0) = 0.5537296922 (order one), so mu - 1 = h^2 r = h^4 c and |B| = Theta(h^4). Step 9's headline order was two powers too weak. Its bracket THEOREM is correct (r is a free hypothesis there) — but step 9's own CORRECTION closed with \"the interface ratio is controlled by the matrix, since tr(W.D) carries no such cancellation\", and that clause is now measured FALSE. tr(W.D) does carry a cancellation. So the step-9 record's section 4 identified the right suspicion and drew the opposite conclusion. bond_character_deviation's docstring in DiprotonSecondOrder.lean is corrected IN PLACE, wrong claim beside its refutation.\nTHREE DISTINCT ORDERS, which is the reusable content: bond MATRIX deviation h^2 (step 4, proved); bond's own CHARACTER deviation h^4 (step 9, proved, because tr D = -3h^2-h^4 is itself O(h^2)); a SINGLE BLOCK's mixed response h^1 (measured: one factor q^2-1 on each of (5,1),(4,2),(3,3); (6) is identically 0); the y-WEIGHTED response h^2 (measured: order 2) hence the ratio h^4. The ratio's h^4 and the character's h^4 are NOT the same fact — different cancellations, agreeing by arithmetic. Check per block and you get h^3 for the ratio and are wrong.\nWHAT IS PROVED. QOU/Mass/DiprotonResponseClosedForm.lean, 24 declarations, lean-direct -DautoImplicit=false -s 65536 exit 0 zero warnings, #print axioms on all 24 shows no sorryAx. Positivity is the surprise: re-expanded at q = 1+t EVERY coefficient is non-negative — P(1+t) = 4+42t+217t^2+...+t^18, R(1+t) = 1+14t+55t^2+...+t^10, and (q^2+1)P - q^2(q^4+q^2+1)R = 5+38t+167t^2+...+t^20 — so 0 < c(q) <= 1 for EVERY q >= 1 with NO interval hypothesis. Hence diproton_unbound_of_response_closed_form: for every q > 1 the gamma-gamma-selected diproton is unbound, derived, no measurement (step 8 had the sign as a hypothesis on a measured ratio; it is now a theorem about the ray). Plus binding_magnitude_fourth_order and binding_ceiling_on_interval: |B| <= alpha/100 on 1 < q <= 23/20. THE ACCOUNTING CHANGE: step 9's ceiling alpha r/10 = 10.231 keV NEEDED a measured r; alpha/100 = 42.275 keV needs NOTHING — alpha is a closed form in q and CAL-1 m_e. The keV scale of this channel is now forced by the deformation alone.\nPROBE 11/11, wall 92 s: computations/probes/diproton_response_closed_form_probe.py. Four EXACT symbolic identities at deviation 0 (not a tolerance) — r vs Lean respPP, r vs h^2 responseCoeff, tr_M(W) vs nucleonTrace^2, tr_M,H3(p) vs nucleonTrace. Numerically at the pin: h^2 = 0.043706208532521989402, h^4 = 0.0019102326642882979503, c = 0.55372969216497729153, r = 0.024201425396411705082, mu-1 = 0.0010577525451598436344 against step 3's independently-computed mpmath ratio 1.0010577525451598436 — deviation 4.2e-60. |B| = 4.46926800571 keV, bracket [4.466906397, 4.471631279] keV. c evaluated twice (sympy exact-rational vs direct mpmath transcription, dev 0.0) so the transcription INTO Lean is checked, not only the arithmetic.\nONE HYPOTHESIS LEFT for the pp channel: ResponseClosedForm — that the H_6 convention-D Markov trace of these words IS that rational function. A claim about the Hoefsmit/branching machinery, not about the deformation; verified against two independent code paths to 4.2e-60; same epistemic position as step 6's InterfaceBranching. Formalising it means formalising the seminormal reps of H_6.\nNOT CLAIMED: the 4.469 keV as a prediction (no comparison to a measured diproton is made); the dineutron channel; the p-n asymmetry; the colour-WEIGHTED -h(1/2-delta/4) word (a different element, not computed); m > 3 bonds; k > 10; theta/pi rationality.\nBY-PRODUCT, filed separately as qou-sikd, NOT fixed: computations/markov/assembly_chain_11_letter_recompute_probe.py is RED on main (3/7) — its hardcoded LIVE literals tr_M(p) = 1.145759692 / tr_M(n) = 0.987743688 predate 7db032fb48 (\"atom_braid_word_3A emits beta_Bor\"), which changed the element and hence its trace to 0.629328402 / 0.475133517 (45 % / 52 %). Three independent paths agree on the new values. >= 8 committed witnesses carry the retired one; draining them is a producer re-run and gated by the ask-first rule. Note the arc-relevant part: the live nucleon word OPENS WITH beta_Bor, the same gamma-gamma object this arc selects.\nRecord: docs/audits/2026-09-12-gamma-gamma-word-selection-step10.md. Bean stays in-progress (rule 13a — the branching/closed-form carrier, the dineutron, the p-n asymmetry and the theta/pi question are all still open).\n\n\n\n## 2026-09-12 — #7233 MERGED (f7a13c5a8c, rebase, 6/6 patch-ids replayed). Step 11 claimed on #7249: the bond response is ONE-BODY and its SIGN is an underived placement artifact\nOwner said \"merge and go\". Merge pipeline as before: rebase onto origin/main (44 behind, ZERO of the 44 touching either cone — the 12-module Lean cone or the probe's symbolic cone, checked explicitly), re-verify lean-direct on the FINAL head (both files exit 0, 0 output lines; 24 declarations, 0 sorryAx), precision-gates --changed (same tree-wide reds; my witness has ZERO raw float fields, measured directly rather than inferred from absence-from-log), revert the qou-v0t8 audit witnesses, force-with-lease, rebase-merge, patch-id replay all 6, unsubscribe, check-in disabled.\nSTEP 11, and it is a finding AGAINST this arc's own construction. Branch claude/ales-step11-dineutron-channel-2026-09-12, PR #7249 (draft while the ~25 min / 56-character compute runs). The dineutron was the queued next item; extending step 10's computation to all four ORDERED channels turned up two things bigger than the dineutron.\nTHE SETUP THAT DRIVES IT. Nucleons on generators (0,1) and (3,4), so the interface is generator 2. A gamma-gamma vertex needs TWO ADJACENT generators and no adjacent pair is the interface alone — so EVERY interface vertex must BORROW one generator from one nucleon. Four candidates: V1 = s2 s3^-1 (interface +, borrows right) = step 6's shift 2 vertexPow, the canonical one used exclusively by steps 6-10; V4 = s2 s1^-1 (interface +, borrows left); V2 = s3 s2^-1 (interface inverted, borrows right); V3 = s1 s2^-1 (interface inverted, borrows left). NOTHING IN THE ARC DERIVES THAT CHOICE.\nFINDING 1 — ARITY. At V1 the response is blind to the LEFT nucleon: r_pp = r_np and r_nn = r_pn as SYMBOLIC IDENTITIES, while r_pp != r_nn. It sees only the nucleon it borrows from. The free traces DO differ (0.39605 / 0.22575 / 0.29902, all three reproduced by disjoint-union multiplicativity tr_M(W_l W_r) = tr_M(l) tr_M(r)), so the words are genuinely different elements — the RESPONSE collapses, not the state. A pair interaction that cannot distinguish pp from np is not a pair interaction, so the sign-mixed two-body pattern qou-q8vl requires (g_pn opposite to both like-pair bonds) CANNOT come from this bond — not because its sign is wrong but because it is not a function of the pair. An ARITY obstruction, stronger than a sign objection.\nFINDING 2 — THE SIGN IS A PLACEMENT ARTIFACT. Moving the borrowed generator to the other nucleon REVERSES it. On pn: V1 gives ratio 1.00105775 -> B = -4.469 keV UNBOUND; V3 gives ratio 0.98669973 -> B ~ +57 keV BOUND, 13x larger. And at V3 the response sees the LEFT nucleon instead (r_pn(V3) != r_np(V3)), mirroring finding 1. So \"the gamma-gamma-selected diproton is unbound\" — the reading steps 8, 9 and 10 carry, including step 10's sorry-free diproton_unbound_of_response_closed_form — is SCOPE-(a): true of V1, reversed by the equally underived V3. V2/V4 are in the probe to separate whether the sign tracks the borrowed SIDE or which generator carries the inverse.\nFINDING 3 — the dineutron order. c_N carries one more factor (q^2-1) than c_P, so at V1 the nn/pn ratio deviates at h^5 against the diproton's h^4 — one power weaker. Both unbound at V1, diproton more: B_pp = B_np = -4.469 keV, B_nn = B_pn = -2.583 keV.\nNOT RETRACTED. Step 10's closed form, its Lean and its Theta(h^4) bracket are correct FOR THE WORD THEY ARE ABOUT; nothing here touches them. What narrows is the INTERPRETATION of r as a pair quantity — step 10's record and PR body call W \"the two free 11-letter nucleon words\", true of the free trace, whereas the response depends on only one of them. The honest scope for the whole unbinding reading is now (a), and the open question it replaces the dineutron with is: WHICH placement is canonical, and is there any derivation of it? If there is none, the two-nucleon sign is not a prediction of the framework.\nBY-PRODUCT, fourth independent confirmation of qou-sikd: tr_M,H3(p) = 0.629328402 = (q^4+1)P_P/(4q^9(q^2+1)^2) and tr_M,H3(n) = 0.475133517 = (q^4+1)P_N/(4q^9), with P_N = q^14-3q^12+4q^10-4q^8+5q^6-4q^4+3q^2-1 — neither is the 1.145759692 / 0.987743688 the recompute probe still compares against. Still not fixed (owner-gated drain).\nBean stays in-progress (rule 13a).\n\n\n\n## 2026-09-12 — step 11 COMPLETE on #7249 (3a1d5d374b): one-body at ALL FOUR placements, mechanism = connected-sum multiplicativity (the corpus's own), scope (a). THREE of my own errors recorded.\nSupersedes the two earlier step-11 entries on this bean, both of which over-claimed novelty.\nTHE RESULT. Full 4 vertices x 4 ordered channels grid, exact over Q(q), 15/15 assertions, symbolic identities not tolerances: V1 = s2 s3^-1 and V2 = s3 s2^-1 (borrow right) satisfy r_pp = r_np and r_nn = r_pn; V3 = s1 s2^-1 and V4 = s2 s1^-1 (borrow left) satisfy r_pp = r_pn and r_nn = r_np. EVERY vertex is one-body, in the slot it borrows from, and each therefore takes exactly TWO values across four channels. A gamma-gamma vertex needs two adjacent generators and the interface is ONE generator, so every placement must borrow -- proved sorry-free (no_vertex_on_interface_alone, straddles_iff, interfaceVertex_borrows_exactly_one_side).\nTHE MECHANISM IS THE CORPUS'S OWN, and this is the correction that matters most. mass-theory/canonical-trace-factorises-over-chain.md states: \"a closed braid whose word is a product of sub-words on strand sets overlapping in one strand is a connected sum, and the Markov trace -- like every multiplicative link invariant -- is multiplicative under connected sum\". W_1 in <s0,s1> is strands 1-3; W_2 and a right-borrowing bond in <s2,s3,s4> are strands 3-6; they overlap in ONE strand, so tr_M(W_1 W_2 G^3) = tr_M(W_1) tr_M(W_2 G^3), the left factor cancels, response depends on W_2 alone. And that block ALREADY concludes \"the canonical closure carries NO MANY-BODY BINDING AT ALL -- not by measurement, by theorem\". So my arity finding is the two-body ISOSPIN COROLLARY of something the corpus knows.\nTESTED FAR HARDER THAN THE SPECIES TABLE. New probe bond_response_junction_factorisation_probe.py, 7/7: hold the right nucleon and bond fixed, vary the LEFT word over six words on <s0,s1> unlike a nucleon (lengths 11, 0, 1, 3, 4, 5 -- including the EMPTY word) and the response is r = 0.0139840866412832240063492549091184388667922041310786488455123 identically every time, symbolic deviation 0. A species-only coincidence does not survive the empty word.\nLEAN, 21 declarations, lean-direct exit 0, no sorryAx: response_oneBody_of_junctionFactorisation DERIVES the one-body premise (the shared left factor cancels) and no_signMixed_of_junctionFactorisation composes it with no_signMixed_of_rightDependent. Plus trace_cayleyInverse (det M = 1 => N = (tr M)1 - M is a right inverse with tr N = tr M, so no CHARACTER sees the orientation swap -- steps 4/5/7's `3 | k` selection is untouched; measured k = 1..7) and mixed_trace_not_inverse_invariant (a MIXED trace is not protected -- exhibited concretely, W = !![1,0;0,0], M = !![2,1;1,1], N = !![1,-1;-1,2], tr(WM) = 2 != 1 = tr(WN)). The selection and the binding are guarded by different things and only one is guarded.\nTHE SIGN, correctly scoped. Discriminator is WHICH OF THE VERTEX'S TWO LETTERS CARRIES THE INVERSE: inverse on the borrowed letter (V1, V4) unbinds, on the interface letter (V2, V3) binds, 16/16 cells both channels; the borrowed side sets only the MAGNITUDE (right ~3-15 keV, left ~55-71 keV). Do NOT say \"sigma_2 vs sigma_2^-1 flips the binding\" -- FALSE, contradicts SingleCrossingAlwaysBinds.interface_mem_Ioo (sorry-free: mu = z + d, d in [-h,0], lies wholly in (0,1), both orientations bind), and V2 is not that substitution but V1's GROUP INVERSE, a third map distinct from the bar involution and the isospin Z/2 swap (two of which the corpus already retracted a conflation of). The rows are consistent with interface_mem_Ioo only because a gamma-gamma word has length 6 -- step 8's theorem.\nSCOPE (a), three reasons: a live conjectural derivation route for the orientation exists (brings-surface/inter-nucleon-channel-color-tube.md, conditional on conj:s5-so3-fiber-action); the rows are four words at one pin; and connected-sum multiplicativity itself is NOT FORMALISED (that block's own status note). The only (b) available is the negative direction and it is not new (interface_mem_Ioo). FORMALISING CONNECTED-SUM MULTIPLICATIVITY is the one route to (b) and the highest-value follow-up this step identifies -- a larger job than step 11, not started, and I would want the owner's word first.\nALREADY ON THE RECORD, cited not asserted: the pp -> sigma / nn -> sigma^-1 / pn -> sigma_avg rule is pinned in production (isotope_record_schema.py:184-187) and ALREADY recorded as asserted-without-a-prop-block, a Rule-14 escalation candidate, in docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md:31 SINCE 2026-05-24; InterfaceScalar.charge_independence_iff argues the pin is WRONG while WeakIsospinT3Grading.lean treats the sign as DERIVED from isospin (tension not resolved here, neither side taken); sign flips under word changes are not unprecedented (qou-pjx4 flips 10 of 16 verdicts at OPPOSITE polarity, different objects).\nWHAT IS ACTUALLY NEW, narrowed to three: the two-body isospin corollary; that the junction factorisation survives an INTERLEAVED bond (the chain product formula needs chain form and says interleaving destroys it, yet G^3 = s2 s3^-1 s2 s3^-1 s2 s3^-1 keeps the junction factorisation); and the answer to the discriminator question this bean itself posed and left open.\nTHREE ERRORS OF MINE, audit doc section 9. (1) \"The mechanism is unknown, so the premise is measured\" -- it was stated in a corpus block and was derivable; found by following a citation, NOT by the grep, since the orientation-scoped corpus-grep could not surface a block that is not about orientation. A second reason a topic-scoped grep is not a clean bill. (2) \"r_pn != r_np rules out right-dependence\" -- rules out NOTHING; if f a b = g b then r_pn = g n and r_np = g p, which should differ. Only LIKE-pair comparisons discriminate, and the probe's first version omitted them off V2-V4, so it could not have decided the question it was built for. (3) \"The orientation choice is unaddressed\" -- right about derivation, wrong about silence, see above. Also removed before commit: a selection_blind_to_orientation whose proof was `right; trivial`, concluding `... or True` -- the section-1a audit-dodging shape, caught by re-reading my own diff.\nNOT RETRACTED: step 10's closed form, Lean, Theta(h^4) bracket and alpha/100 ceiling, all correct for the word they are about. Narrowed is the reading of r as a PAIR quantity.\nRecord: docs/audits/2026-09-12-gamma-gamma-word-selection-step11.md. Bean stays in-progress (rule 13a).\n\n\n---\n\n### 2026-09-19 — step 11 re-measured against main after 1149 commits; one scope clause of mine FALSIFIED by the 2026-09-13 ruling\n\nResuming after a container restart, `origin/main` had moved **1149 commits** past the branch point and PR #7249 had gained **8 sibling coordination comments** (0 at the previous check). Merged main in (`848eeb4b17`, no conflict) and re-verified. Heads: `507ec2ddce` then `39e5f56971`.\n\n**The one thing that was actually wrong.** The owner ruled on 2026-09-13 (relayed on #7249, recorded in #7319) that the confinement SDP is **reading (B) — whole element**: every Wedderburn projection of the full 11-letter word, i.e. `Matrix.PosSemidef` per block. That falsifies a scope clause in step 11's §4:\n\n> *\"no character can see the swap, and reading-3 feasibility is a condition on the character\"*\n\nPSD is a property of the **matrix**, not of its trace, so `trace_cayleyInverse` never reached that conclusion. **Retracted**, and recorded as §9 entry 4 rather than dropped.\n\n**The conclusion survives, by a reason I had not given.** Three new sorry-free declarations in `InterfaceVertexArity.lean`: `cayleyInverse_eq` (the construction IS the classical adjugate `!![d,−b;−c,a]`), `det_cayleyInverse` (determinant preserved, not only trace), `cayleyInverse_preserves_charpoly_data` (both, at `det M = 1`). For `Fin 2` the charpoly is `λ² − (tr)λ + det`, so `(tr, det)` pin it; equal charpoly ⇒ equal spectrum; Hermitian PSD ⟺ non-negative spectrum. **The blocks the ruling names are `(2,1)` at dim 2 and `(1,1,1)` at dim 1, both ≤ 2** — so the `3 ∣ k` selection does survive (B). Limits stated: the `(tr, det)` half is the theorem, the step to `PosSemidef` uses the standard Hermitian criterion and is NOT formalised; and **nothing extends to dim ≥ 3**.\n\n**The arity half is untouched under either reading** — step 11's Lean has **0** occurrences of `PosSemidef`/`PSD`/`SDP`/`feasib`.\n\n**Independently confirmed, and one novelty claim WITHDRAWN.** `qou-ix0x`/#7287 (merged `db8d3cefd9`) reproduces the `pp = np`, `nn = pn` collapse at 60 dps from a probe sharing no code with ours, and its `μ_pn = 1.00061119140688078` matches step 11's junction value `1.00061119140688077961…` digit for digit. Its record calls the one-sidedness *\"measured, not proved\"* and rejects far-commutation — **§2 supplies the mechanism it lacks** (connected-sum multiplicativity; which is why the EMPTY left word gives the identical response, a fact no species table can produce). Two things there are stronger than mine: `SecondArgBondNotPairFunction.lean` (on main, sorry-free) shows a one-endpoint bond is **not of the `bondOf` form at all** unless constant — outside the chain calculus rather than violating it, so the forward requirement is restated against it; and the γγ assembly being **exactly affine** makes `ProductionChainBondProduct`'s strand-window hypotheses sufficient-not-necessary, which **subsumes** my \"survives an interleaved bond\" claim. That claim is **withdrawn** — the observation stands, the priority does not. New §6b. Genuinely-new list: **two items, not three**.\n\n**A count error of my own, in the detector-blindness family.** The PR body said 21 declarations; by parse the file held **20** then and holds **23** now. A line-start `grep -cE '^(theorem|…)'` read **24**, because a docstring sentence I wrote began a line with the word \"theorem.\" — prose inside `/-- -/` counted as a proof. Reworded so both methods agree at 23. The detector was a grep and the blind spot was English.\n\n**Verification.** `lean -DautoImplicit=false -s 65536` on the merged tree, both olean roots on `LEAN_PATH`: exit 0, zero errors, **zero warnings**; `#print axioms` on all three new declarations plus the two they extend → `propext` / `Classical.choice` / `Quot.sound` only, **no `sorryAx`**. No `lake build`. `lean-build-bg.sh` was **quiesced first** (it was running, and is the concurrent-writer hazard a sibling re-measured on #7287). `check-sidecars.sh`: 2 warnings, **both byte-identical pre-change** (§7c mix in this file, pre-existing by design; a canonical-mass hit in `docs/precision-goals.md`, untouched by this branch) — neither expanded, neither fixed. `precision-gates.sh --changed` **could not examine anything** (`qou_substrate` absent) and nothing precision-relevant was touched — reported as not-run, not green.\n\n**PR #7249: open, non-draft, `mergeable_state: clean`, base = current main, 0 review threads.** Awaiting explicit owner merge permission — none has been given for this PR.\n\n**Bean stays `in-progress`** (rule 13a — open conjectures). Still open on `qou-ales`: formalising connected-sum multiplicativity (the one route to scope-(b) for the arity obstruction, session-scale, **owner's word needed, not started**); the colour-weighted `−h(1/2−δ/4)` word, whose four-letter alphabet `qou-99qc` explicitly flags as open at word level; `m > 3` bonds; `k > 10`; `θ/π` rationality; and the unresolved `InterfaceScalar.charge_independence_iff` vs `WeakIsospinT3Grading` tension, on which step 11 still takes neither side.\n\n\n### 2026-09-19 (same day, later) — 🛑 WITHDRAWING my own retraction: I had the wrong PSD reading\n\nEarlier today I retracted step 11's clause *\"reading-3 feasibility is a condition on the character\"* against the 2026-09-13 (B) ruling as relayed on PR #7249, which describes the criterion as `Matrix.PosSemidef` on every Wedderburn projection. **That is reading 1, reading 1 is parked, and the clause was correct.** Retraction withdrawn.\n\n**This bean is where the answer was.** The entry dated 2026-09-12 in this very file carries the owner verbatim — *\"try PSD condfinement 3 for now, but keep 1 2 for later\"* — with reading 3 spelled out as `χ_λ(w) ≥ 0` on every block with `y_λ > 0`, and reading 1 recorded as **provably selecting nothing non-trivial for `k ≤ 5`** on the interval. Step 5's `FrobeniusFeasible` / `FrobeniusSelected` formalise reading 3. I ran no corpus-grep, because a ruling relayed by a sibling reads like a primary source.\n\n**The argument is stronger than the clause claimed.** Reading 3 needs only character invariance, which `trace_cayleyInverse` already gave: `(2,1)` is 2-dimensional, step 4 proves `det V = 1`, so `χ_(2,1)(V⁻¹) = χ_(2,1)(V)`. And it propagates to the whole `H₆` interface for free — `GammaGammaH6Interface.InterfaceBranching` makes every `H₆` block character on `G^m` equal `a_λ + b_λ·χ_(2,1)(V^m) + c_λ` with `(a,b,c)` the Young-lattice path counts, i.e. **affine in the one `(2,1)` character**. So all eleven are swap-invariant, and under reading 3 the orientation swap cannot change feasibility at `H₃` **or** `H₆` — with no dimension caveat and no spectral criterion. (B) moves the *letter scope*, not the reading.\n\n**The three new declarations stay, relabelled as the reading-1 half.** `cayleyInverse_eq`, `det_cayleyInverse`, `cayleyInverse_preserves_charpoly_data` are sorry-free and true; the same ruling keeps readings 1 and 2 for later, and there PSD genuinely is a matrix rather than a character condition, so they say the swap cannot change reading 1's verdict on a 2-dimensional block when it is revisited. Not needed for the live reading; the docstring now leads with that.\n\n**The reusable lesson, recorded as §9 error 4 (replacing the wrong diagnosis I had put there):** the corpus-grep discipline applies to a claim about **what a ruling requires**, not only to a status or a figure — and a sibling's PR comment relaying a ruling is exactly as secondary as a source file's `## Status` note. The three readings differ in *what kind of object* they constrain (a matrix, its symmetric part, its character), so getting the reading wrong does not shift a threshold, it changes which theorem is relevant at all. This was the **second** propagation of the same wrong reading — AGENTS.md's note on this ruling records it being written as `Matrix.PosSemidef` and corrected 2026-09-14 (`qou-99qc`).\n\nCost: a true claim retracted, three declarations written against a parked question, and the wrong framing pushed to five artifacts before a re-read caught it. All five corrected (`ae00c24c80`): audit doc §4 + §7 + §9, the Lean docstring, the PR body, a correction comment to the siblings, and this entry.\n\nHead `ae00c24c80`; `lean`-direct `-DautoImplicit=false -s 65536` exit 0, zero warnings, no `sorryAx`. **The arity result is untouched under all three readings** — step 11's Lean carries no PSD hypothesis at all.\n\n\n### 2026-09-19 — the route to scope-(b) SHARPENED by sibling PR #7418, and step 11 constrains that arc's hand-off\n\nFound by sweeping open sibling PRs, not by being told. **#7418 (`qou-2ss0`, branch `claude/trusting-planck-wncjcc`, OPEN — not on `main`)** formalises the chain trace factorisation, and it changes the follow-up this bean records. Verified at source, not from its PR body.\n\n`QOU/MathlibExt/SingleCrossingChainFactorizes.lean` — 23 declarations, sorry-free — proves the chain trace factorises and the three-body cumulant vanishes identically, from\n\n```\nDisjointBlockMultiplicative T :  ∀ n, ∀ a ∈ H n, ∀ b ∈ shifted n,  tr (a * b) = tr a * tr b\n```\n\nwhich **is** the disjoint-block form of the connected-sum multiplicativity step 11's §2 mechanism invokes; `singleCrossingJoin_of_disjointBlock` derives the one-crossing join from it in three tactic lines.\n\n**Step 11 stays scope-(a), for three reasons the file states about itself:** `TowerSpan` is unproved, **has no Hecke instance**, and is **not provable from `MarkovTrace`** (its docstring cites AGENTS.md §\"Axiomatization is NOT a Proof\" and says the bond product is *\"still not unconditionally derived\"*); it is on an **open PR, not in the product** (the `qou-3v8h` lesson); and its satisfiability witness is **degenerate by its own admission** — the only model is `R` with `⊥ = ⊤`, since Mathlib has no Hecke tower, so nothing yet connects the abstract `MarkovTrace` to the Hecke Markov trace on braid closures. That last step is the one §2 would actually need and it is **not** established.\n\n**But the follow-up I recorded is superseded.** It said *\"formalise connected-sum multiplicativity — session-scale, not started.\"* The gap is now **`TowerSpan` + instantiating the abstract tower at the Hecke tower**; the sibling's own phrase for the first half is *\"one classical, citable structure theorem rather than two independent unknowns.\"* Sharper target, and a different question from the one put to the owner.\n\n**Two-way: step 11 constrains #7418's hand-off, which names this bean.** That PR ends by saying route (b) *\"needs a word whose interfaces are adjacent and non-commuting. Which word is selected is the γγ / confinement-SDP question (`qou-ales`, `qou-99qc`).\"* Step 11 answers part of it: the `H₆` interface is the **single** generator `2`, every γγ vertex occupies **two adjacent** generators and must borrow one from a nucleon, and the response is one-body at **every** placement. So an adjacent-and-non-commuting interface pair cannot be had by re-placing a γγ vertex on this interface — the obstruction is the **arity of the functional**, not the geometry of the choice. Whatever word that arc needs is not in the four-placement family.\n\n**Third point, independent agreement:** #7418's C9 (*\"the corpus's bond-product grounding cites a theorem whose hypothesis the production word fails\"*) is §6b's finding from the other side — `ProductionChainBondProduct`'s strand-window hypotheses are sufficient-not-necessary. Two arcs, two methods, same conclusion about the same citation.\n\nRecorded as §7b of the step-11 audit; §7 reason 3 re-scoped from \"not formalised\" to \"conditionally formalised on an open PR\". Coordination comment posted on #7418.\n\n**2026-10-11 — strand-count tower of γγ production** (issue #7727, branch `claude/gg-production-ntower-2026-10-11`, `computations/probes/gg_ntower/`). Pre-registered (4544d19380) before computing. Collisions V_i = σ_iσ_{i+1}⁻¹ (and the bare U_i = σ_iσ_{i+1}, separate column) placed with a rigid shift s ∈ {0, ±1, ±2, +3}, up to 9 strands; strands closed from the top by the convention-D Markov conditional expectation; reading 3 tested at every level. Exact over ℚ(q); 5/5 checks.\n- s = +1 telescopes in any group: V_0⋯V_{k−1} = σ_0σ_k⁻¹ (Lean `QOU/QBeta/GammaGammaStaircaseTelescopes.lean`, sorry-free). Degenerate.\n- s = −1, ±2, +3: no k admissible, for either vertex. After three collisions closed down to three strands, χ_(2,1) is already negative at q = 1 (−1/4 or −1/16) and stays negative for every q > 1.\n- Only s = 0 (all collisions on the same three strands, k = 3, 6) confines. Its χ_(2,1) leaves the q = 1 value at h⁴; the climbing placements leave at h¹ or h².\n- Scope (a): rigid shifts with top closing only. Jones pair creation, bottom closing, quarks, gluons and two nucleons were not tested. Selection stays open.\n\n**2026-10-12 — 🟧 OWNER RULING (chat): \"every level\" means EVERY STRAND COUNT, not only H_{3k}.** Asked in session https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB with two options (1 every strand count m = 3..n; 2 only the nucleus levels H_3, H_6, H_9, …). Owner chose 1. Measured consequence on the #7733 witness: five rows pass at level 3 and fail only at an in-between level (V s=+1 k=2 at 4; V s=+1 k=3 at 5; V s=−1 k=2 at 4; U s=+1 k=2 at 4; U s=−1 k=2 at 4). Under reading 2 they would be admissible; under the ruled reading 1 they are excluded, which is what #7733 reported. None is a genuine cascade (s=+1 telescopes to σ₀σ_k⁻¹; s=−1 k=2 is two collisions sharing two strands). Bean stays open (rule 13a).\n\n## 2026-10-11 — quark template tracked order by order in q (reading 3)\n\nProbe `computations/probes/quark_template/` (pre-registered at 6b9dd5d172; exact over Q(q); 4/4 checks).\n\n- **Flavour is invisible at order t⁰** (t = q − 1): since σ⁻¹ = σ − h, every quark letter equals σ at q = 1, all 8 template variants give the same element, and χ_(2,1) = 0 there. So reading 3 holds with equality at order zero for every template. The verdict is decided at order t¹ (where the sign bits enter), or at t³ when t¹ cancels. No verdict flips between truncation orders t¹…t⁶ or across the sub-interval of (1, ∞) containing q₀.\n- **k = 0, builder placement:** the corpus template (u = σ, d = σ⁻¹, ud = average) FAILS reading 3 for both nucleons (χ_(2,1) = −0.09198 p, −0.18200 n). Its sign changes exactly at q*² + q*⁻² = 1 + 2cos(2π/7), q* = 1.27890, above q₀. Every bar-swapped template (u = σ⁻¹, d = σ) passes for both nucleons, under every pair rule. The two flavour-blind templates also pass.\n- **With the gluon pair σ₀σ₀:** no template passes for both nucleons.\n- **Placement varied too:** the corpus template has 4/8 admissible placements per nucleon; the builder's is not one of them. So reading 3 constrains sign map and placement jointly, not the template alone.\n- **Tension, unresolved:** this bean's 2026-09-05 \"swap refuted\" rests on a comparison with measured binding data, which cannot select under the no-fitting rule. Reading 3, the ruled derived test, points to the swap at k = 0 and the builder placement. This is an owner decision. The bean stays open.\n\n## 🟧 OWNER RULING 2026-10-12 — quark sign map: option 4, derive it, do not pick it\n\nAsked in the six-part frame on PR #7718 (comment 6130340849). The four options were: 1 keep S+ (status quo); 2 adopt the swap S− (u = σ⁻¹, d = σ), which passes reading 3 at the builder placement; 3 keep S+ and move the letters to placement 011 or 100; 4 pick nothing by hand. **The owner chose 4.** The quark sign map and the letter placement must be outputs of the γγ construction plus reading 3 at every tower level (`qou-ales`), not a template choice. The template stays open and nothing is re-scored. The dashboard knowingly keeps scoring an element that reading 3 rejects until a derivation lands. The 2026-09-05 data-based \"swap refuted\" in `qou-y2np` is a comparison with data, so it counts as a selection neither way. This bean stays open (rule 13a). Session: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n**2026-10-11 — H_9: reading 3 tracked up the tower (issue #7701, PR #7702).** Pre-registered (`computations/probes/ales_h9/preregistration.md`, committed before any H_9 number), then computed at 60 dps, proton pin, convention D; H_6 diproton ratio reproduced to 4.7e-60 before H_9 was trusted. Blocks at H_9: (9),(8,1),(7,2),(6,3),(5,4), dims 1/8/27/48/42; `y_λ = 0` exactly on every ≥3-row shape at n = 3, 6, 9.\n\n**Finding (scope (a), this candidate set only):** the tower REJECTS nothing and ADMITS everything H_3 rejected. All 19 homogeneous words (core, 16 k = 0 words, both live elements) are reading-3-feasible at H_6 and H_9 with no bond and with `G³` on every interface; the 10 H_3-rejected ones (incl. LIVE_p, LIVE_n) are admitted. Compositions: pp/pn/nn 16 YY + 65 admitted of 81; ³He (p|p|n) and ³H (p|n|n) 64 YY + 665 admitted of 729; 0 rejected anywhere. Mechanism (hypothesis H1′, SU(2) Clebsch–Gordan branching of the two-row blocks, (3) = spin 3/2, (2,1) = spin ½; verified on 8433 free characters to 5e-25, NOT Lean-proved): homogeneous feasibility is `x = χ_(2,1)/χ_(3) ≥ 0 / −1/2 / −0.389489` at H_3 / H_6 / H_9 (binding blocks (2,1) / (5,1) / (5,4)); candidates span x ∈ [−0.3315, 1.994]. Thresholds are NOT monotone in A (m = 1…8: 0, −0.5, −0.389, −0.634, −0.552, −0.707, −0.643, −0.754; odd A tighter), so the tower is not a one-way filter in general.\n\n**Owner decision raised, not taken:** which algebra \"reading 3 on the whole element\" (2026-09-13) means — nucleon in H_3 (status quo; live element stays excluded), nucleus in H_{3A} (admits everything here; live element re-admitted), or every level (coincides with H_3 on this family). Default: H_3, nothing changes. Framed in `computations/probes/ales_h9/results.md`. Status stays in-progress (rule 13a).\n\n**2026-10-11 — 🟧 OWNER RULING (thread chat, ofri, verbatim): \"3... but let's go through γγ production step by step to get to one and two nucleons. each collision/interaction shifts things up the tower\".** Option 3 of the #7702 decision: **reading 3 applies at EVERY level of the tower** (nucleon in H_3, A nucleons in H_{3A}, all checked). On the #7702 family this coincides with the H_3 verdicts; the live element stays excluded. Next: walk γγ production step by step, tracking the tower level of each collision (h-order and n). Walk-through: /mnt/project-files/qbeta-ohara/gg-production-walkthrough.md. Bean stays open (rule 13a).\n\n**2026-10-12 — #7702 x #7733 fold-in.** #7702 results.md now records (a) that the owner's every-level ruling (option 3) coincides with H_3 on its families, so nothing is re-scored, and (b) #7733's complementary negative: climbing by single collisions never confines, while composing confined triples always does (in these families). Confinement is per-triple, same-strand; the multi-nucleon levels add no selection beyond H_3. Scope (a). Session: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n**2026-10-12 — #7733 closure comparison (pre-registered 152a15575e, 4/4 checks; `gg_ntower/closures_results.md`).** Top, bottom, and the Jones-projection pair closure (cap–cup, from the top and from the bottom) were computed exactly in ℚ(q).\n- No closure confines any climbing placement (s = −1, ±2, +3), for either vertex, up to n = 9.\n- Verdicts differ only on the degenerate s = +1 staircase σ₀σ_k⁻¹.\n- Top vs bottom differ only where the q = 1 residue is a transposition: the surviving oriented crossing decides at t¹, since V flips to V⁻¹.\n- The pair closure evaluates the annihilated singlet pair at −q⁻¹, which flips the trivial block negative for s = ±2, +3.\n- K4 confirms the Jones absorption law on characters under convention D; the Lean class stays open.\n\nScope (a); bean stays open. Session: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n**2026-10-12 — option 4, step 1 (issue #7754, `computations/probes/gg_quark_letters/`).** Pre-registered at bca743c8b98, 4/4 checks, exact over ℤ[h]. The confined core V³ = (σ₀σ₁⁻¹)³ = 1 + h²(T_{s₀s₁} − T_{s₁s₀}) + h³(σ₁ − σ₀) + O(h⁴).\n- It has **no h¹ term**, so it supplies no first-order (flavour) content.\n- Every deviation up to h³ is **odd under σ₀↔σ₁**, because φ(V) = V⁻¹: it measures the vertex orientation.\n- Its first single letters are the antisymmetric pair +σ₁ − σ₀ at h³.\n\nThe bare U = σ₀σ₁ is φ-symmetric at every power and cannot separate the generators. No flavour dictionary is derived: generator signs are not flavour signs without a placement rule. Nothing is adopted; the bean stays open. Session: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n**2026-10-12 — option 4, step 2 (issue #7777, `computations/probes/gg_quark_letters_tl/`).** Pre-registered at 59fcf0d0594, 3/3 checks. In the Jones (Temperley–Lieb) basis, every template letter is c·1 − [2]_q·e_g, with the **same** cap–cup coefficient for every flavour.\n- Flavour is the bar parity of the through coefficient c ∈ {q, q⁻¹, [2]/2}, and the pair content is flavour-blind.\n- V = 1 − [2]q⁻¹e₀ − [2]q·e₁ + [2]²e₀e₁: one through-parity of each, with cross-weighted cap–cups.\n- V³ has through coefficient 1 and flip-odd pair content from t².\n- S+ vs S− on the neutron differs at t¹ only in the through coefficient.\n\nA derivation of the sign map must therefore fix each produced line's through parity; the pair structure cannot. Nothing adopted; the bean stays open. Session: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n**2026-10-13 — option 4, step 3 (issue #7777, PR #7781, `computations/probes/gg_quark_letters_parity/`).** Pre-registered at 74045a7695d, 4/4 checks, exact over ℚ(q). Five candidate rules for deriving a quark letter's through parity from γγ, including the owner-requested Jones-pair closure.\n- **No rule fixes the flavour sign map (outcome iv).** Every rule depends only on the generator, so proton and neutron get the same element; u ↔ q versus u ↔ q⁻¹ is a bar-swapped pair that nothing in V, V³ or its closures distinguishes.\n- **Generator parities disagree (outcome iii):** vertex inheritance gives (g0, g1) = (q, q⁻¹), the h³ residue the opposite, pair-production balance [2]/2 on both.\n- **Jones-pair closure:** on one vertex it returns the other crossing with its own parity only for the adjacent closure (ambiguous overall); on the core V³ no closure gives q^{±1}, since every survivor coefficient has (q²−1)² in its denominator.\n- No rule fixes the placement.\n\nThe gap is a flavour-to-line dictionary, possibly from a construction above three strands. Nothing adopted; the bean stays open (rule 13a). Session: https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-15 — re-scoped by the γγ rule\n\nThe owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of `atom_braid_word_3A` (`d_k`, `μ_e`, the chain law `∏(z_D + d_k)`, the `b₃` magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: `docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`. The bean stays open.\n\n## Progress Update (Round 67 — PR #8279)\n- **Status**: `in-progress` (per active rule: no unilateral `qou` bean closures).\n- **PR**: [`litlfred/qou#8279`](https://github.com/litlfred/qou/pull/8279) (branch `feat/round67-diproton-coordination-markov-cut-parity-43c1`, Commit 1 `cfebb01621939a34b7b6881f7cb1f8c1de011515`, Commit 2 / Head `6ad7f37ff2f830c6b6b24c3e111bd408c518e8e6`).\n- **Lean 4 Artifact**: `folio/quantum-observable-universe/lean/QOU/Mass/DiprotonResponseClosedForm.lean (`classical_values_at_one`)` (0 sorry, 0 findings across all 6 static vacuity audits).\n- **80-dps Witness**: `computations/probes/diproton_coordination_markov_cut_parity_probe.py` (`scriptHash: 54f10b23e4d2`) + `test/results/witnesses/diproton-coordination-markov-cut-parity.witness.json` (`allPassed: true`).\n\n\n## 2026-11-20 — PR #8564 (branch claude/qbeta-gg-sdp-base-2026-11-20): γγ + every-level reading 3 per nucleus, and the Q_β it gives on the ruled base\nPre-registered (b3a70fdf25). Lean QOU/QBeta/GammaGammaSdpQBetaBase.lean (8 declarations, lean -DautoImplicit=false -s 65536 exit 0, no sorryAx, negative controls fail as expected): TowerFrobeniusFeasible / TowerSelected (reading 3 on the whole word at every tower level, generic ring); frobeniusSelected_ten_unique (the selection over V^k, k <= 10, is V^3 only); qbeta_delta_vanishes_of_frobeniusSelected (|eps W_n - eps W_p| * E0 = 0 for every eps); negative control feasible_pair_delta_ne_zero (V^3 and V^6 both feasible, separated by length). Probe computations/probes/qbeta_gg_sdp_base/ (13/13, 60 dps, proton pin, no AME): p and n survivors both {V^3, V^6, V^9}; 2H = pp = nn as words, 81/225 pass at H_6 and H_3 (bond P^3 or P^6 at all four placements); Q_beta on z_D with tower E0 = 0 for the cost-minimal p = n = V^3, and 0.01820 / 0.03022 / 0.04842 MeV for unequal survivor pairs (reported, not ranked; picking p != n by Q_beta would be a fit). Scope (a); agrees with the 2026-11-15 route-3 synthesis on qou-99qc. Bean stays open (rule 13a): a flavour ingredient is still missing.\n\n**2026-11-20T14:40:21Z — OWNER RULING (Carl, session 01VQDpPd): record Q_β = 0 as the γγ base's scope-(a) prediction; derive flavour on the U_q / weight side.**\nPR #8564: under γγ words + reading 3 (whole word, every tower level) p and n share the survivor set {V³,V⁶,V⁹}; minimal cost p = n = V³ ⇒ Q_β = 0 on the ruled z_D base (Lean qbeta_delta_vanishes_of_frobeniusSelected, frobeniusSelected_ten_unique). Scope (a): the grammar carries no flavour index; the ruling is not excluded. Assigning different survivors to p and n by Q_β is a fit (not adopted). Next: T³-graded split of the trace on V³ (follow-up task opened). Scorecard unchanged. Bean stays open.\n\n**2026-11-20T14:44:09Z — CORRECTION to the entry above (owner, 15:43).** The \"Q_β = 0\" result of PR #8564 is for the OLD γγ reading only (GammaGammaWordSelection.GammaGammaWord = products of bare σᵢσᵢ₊₁⁻¹; no colour weights, no chirality). It is NOT the prediction of the canonical four-term coloured photon def:photon γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁ (#8367), whose two-photon product carries independent chiral L₊/L₋ coefficients, nor of the bar-odd (sinh) channel where Q_β lives. \"The grammar cannot separate n from p\" was mis-stated. Selection is being redone with the four-term chiral photon + odd channel (branch claude/qbeta-flavour-weight-split-2026-11-20).\n\n### 2026-11-20 ~20:30 — N2 (PR #8636): reading 3 and the nucleon label\n\nThe ruled reading 3 has no state argument, so it cannot select different words for n and p. A state-weighted variant (positivity of tr(Π^λ_s ρ(w)) on the nucleon's own weight space) is provably n/p-blind on three strands (`QOU.QuarkState.NucleonStateWeighted.feasible_iff`, scope b). On four strands with a lepton strand (choice C-lep) the characters differ on n⊗ν vs p⊗e, but at q₀ the selected element is the same for both: {V₁V₂ = σ₁σ₃⁻¹, V₂V₁}, 4 crossings, below the H₃ survivor V³. The coincidence holds on (1, q*), q*⁶ = q*² + 1 (q* = 1.150964), and breaks above. Note for this bean: once strand-4 letters are admitted, the minimal γγ survivor is a 4-crossing quark–lepton word, not V³. That changes what \"the selected word\" is whenever a fourth strand is in scope; owner call whether it is.\n\n## 2026-11-21 — selection over all k; how much of the scored Q_β the word fixes (PRs #8747, #8752 merged; qou-99qc audit §17)\n\n- `GammaGammaSelectionAllK.lean` (sorry-free): reading 3 selects β_Bor = V³ among ALL non-empty γγ words of H₃ on 1 < q ≤ 23/20, and it is the unique selection. Only V¹ and V² infeasible, V³ feasible and cost 2k are used.\n- \"V^k feasible ⇔ 3∣k\" is FALSE at q₀ (measured at 60 digits): θ = 2π/3 + 0.025423. The first violation is k = 23 (≡ 2 mod 3, feasible); the first infeasible multiple of 3 is k = 63. The selection is unaffected.\n- D1 = A: ε_flavour(X) = −h·tr_W(X)/[2]³, and tr_W(V³) = 3 − h⁴[3] (`FlavourSplitWordShare.lean`, sorry-free). The word fixes −0.194 % of the scored 0.325434 MeV. The other 99.8 % comes from the T³ split, the K-weight, [2]³ and E₀, none of which the selection rule supplies.\n- Still open.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-ales/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-ales</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>OWNER RULING 2026-09-08: braid-word selection via gamma-gamma production + confinement SDP at q0 — no census</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-08T07:40:02Z">2026-09-08 07:40 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:57Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ales--owner-ruling-2026-09-08-braid-word-selection-via-g.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ales--owner-ruling-2026-09-08-braid-word-selection-via-g.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-ales</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-08T07:40:02Z">2026-09-08 07:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:57Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Ruling (owner, 2026-09-08, chat, verbatim)</h2>
+<blockquote>
+<p><em>"All selection of great words should be done through gamma gamma production and the semi-definite product solutions at q_0. Shouldn't use census."</em></p>
+</blockquote>
+<p>Charitable reading (agent's, marked as reading): <em>braid</em> words. Every canonical braid word (nucleon, atom, meson) is to be SELECTED by the γγ (Breit–Wheeler pair-production) construction — words assembled from pair-production vertices, the σ₀σ₁⁻¹ = γγ̄ reading of gamma_gamma_pair_production_decomposition.py and breit-wheeler-pair-production-derivation.md — with the confinement SDP at q₀ (PSD Wedderburn projections; sdp_gamma_gamma_to_qqbar.py, nucleus_operator_selection_sdp.py, prop:confinement-sdp) picking the canonical T_w. Census volume-matching is excluded as a selection mechanism (re-affirms the 2026-09-05 'no knot-selection routes' ruling).</p>
+<h2>What this bears on</h2>
+<ul>
+<li>docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §2.2 items 1–3 (β_Bor, the quark→crossing template uu→σ / dd→σ⁻¹ / ud→averaged, the colour-weighted atom word) are exactly the CHOSEN joints this ruling says should be SELECTED by γγ+SDP.</li>
+<li>§3.1 knot-id 'admitted fit' (2026-08-25) and conj:canonical-knot-id-sdp: the SDP route is the one the owner names.</li>
+<li><a href="../qou-vbyi/">qou-vbyi</a> (diproton sign): every in-algebra sign direction is closed; the 'structural change' it needs is plausibly this — a pp word selected by γγ+SDP rather than assigned by the template.</li>
+</ul>
+<h2>Corpus state (measured 2026-09-08)</h2>
+<ul>
+<li>sdp_gamma_gamma_to_qqbar.py: STARTER SCAFFOLD (witness 2026-08-29): H₂ γγ→e⁺e⁻ demo only (σ₀³ tr_M ≈ 0.73 at q₀); H₃ skeleton; 'full SDP solve deferred'. 'NO Vol_hyp. NO census.' is already its stated discipline.</li>
+<li>nucleus_operator_selection_sdp.py: sweeps n_target = |tr_M(W_atom)| taken FROM the existing atom word — circular for selection; its LP is proved degenerate (operator-selection-lp.md: optimum ≡ 0, y₀* = 0, positive-dimensional minimiser face).</li>
+<li><a href="../qou-vd7j/">qou-vd7j</a>: the 0/3558 admissibility result is an OVER-DETERMINATION artifact (net row 1ᵀx = A inconsistent with the six Frobenius rows); cheap fix named (drop the redundant row / use the consistent net); heavy-A f64 overflow separate. 'Cheap next step' never done.</li>
+<li>breit-wheeler-pair-production-derivation.md: bare γγ = σ₀² gives E_pair 1.6 % short of 2m_e; 'colored photon' admixture with parameters φ₀, φ₁, φ₀₁ — those parameters must be DERIVED, not fitted to 2m_e (selection against the target is a fit).</li>
+</ul>
+<h2>What closing means (formalize-first)</h2>
+<ol>
+<li>State in Lean what makes a word 'γγ-produced' (a product of pair-production vertices) and what the SDP selects (PSD Wedderburn projections at q₀) — before any search.</li>
+<li>Fix the vd7j net-row over-determination; re-run admissibility; report per-nucleus which words survive, WITHOUT reading AME.</li>
+<li>Only then compare the surviving word for p, n, ²H, pp, nn to the template words — the diproton sign is the first falsifiable output.
+Default if nothing is done: words stay template-assigned; §2.2 stays 'chosen'.</li>
+</ol>
+<p>Claimed 2026-09-08 by session on branch claude/ales-gg-word-selection-2026-09-08 (step 1+2 only).</p>
+<h2>2026-09-08 — steps 1+2 landed on <a href="https://github.com/litlfred/qou/pull/7184">PR #7184</a> (branch claude/ales-gg-word-selection-2026-09-08)</h2>
+<p>Step 1: QOU/Mass/GammaGammaWordSelection.lean — GammaGammaWord (product of sigma_i sigma_{i+1}^-1 vertices) + SDPSelected (Matrix.PosSemidef on every Wedderburn block + cost-minimal); sorry-free, lean-direct exit 0, no sorryAx. Step 2: computations/probes/frobenius_admissibility_net_row_probe.py — vd7j net-row fix under D at the proton pin, no AME: 0/4238 candidate words survive for p,n,2H,pp,nn,3H,3He,4He, and the reason is the Gram radical (alternating character eps(W) != 0), NOT the net row (1'v != 0 makes it satisfiable). Scope-(a): the Gx=nf demand formulation; the PSD confinement SDP itself has NOT been run. Step 3 (H3 SDPSelected instance, template comparison, diproton sign <a href="../qou-vbyi/">qou-vbyi</a>) remains OPEN — bean stays in-progress (rule 13a). Audit: docs/audits/2026-09-08-gamma-gamma-word-selection-step1.md.</p>
+<h2>2026-09-11 — step 3 CLAIMED on branch claude/ales-step3-h3-sdp-selector-2026-09-11 (stacks on <a href="https://github.com/litlfred/qou/pull/7184">PR #7184</a>)</h2>
+<p>Instantiating SDPSelected at H_3 over the gamma-gamma candidate set (Lean sibling module), running the PSD/Frobenius-positivity selection over (sigma_0 sigma_1^-1)^k at the proton pin in a probe, and computing the pp binding sign with the selected bond vs the template. Bean stays in-progress.</p>
+<h2>2026-09-11 — step 3 landed on <a href="https://github.com/litlfred/qou/pull/7192">PR #7192</a> (branch claude/ales-step3-h3-sdp-selector-2026-09-11, stacks on <a href="https://github.com/litlfred/qou/issues/7184">#7184</a>)</h2>
+<p>Lean QOU/Mass/GammaGammaSelectorH3.lean (26 theorems, no sorryAx): inside H_3 every gamma-gamma word is (sigma_0 sigma_1^-1)^k; PSD feasibility of a gamma-gamma word reduces to the (2,1) block; the single vertex is NOT Matrix.PosSemidef (off-diagonals q b vs -b/q, b^2 = [3]/[2]^2 > 0 derived); the literal SDPSelected selects the empty word under crossing-count cost. Probe gamma_gamma_h3_psd_selector_probe.py (proton pin, 60 dps, 8/8): literal reading -> identity only; form / Frobenius-positivity readings -> minimal NON-ZERO survivor k = 3 = beta_Bor (nucleon) and G^3 = (sigma_2 sigma_3^-1)^3 (pp bond); with G^3 the log-law diproton is UNBOUND, B_pp = -0.004469 MeV vs template +2.0710 MeV (scope-(a); recorded on <a href="../qou-vbyi/">qou-vbyi</a>). OPEN, owner call: which reading of PSD the confinement SDP means on braid words (a word's image is never self-adjoint, so the literal reading admits no non-trivial word). Bean stays in-progress. Audit: docs/audits/2026-09-11-gamma-gamma-word-selection-step3.md.</p>
+<h2>2026-09-12 — step 3 MERGED (<a href="https://github.com/litlfred/qou/issues/7192">#7192</a> → main 6a593ed858, 6/6 replayed); steps 1+2 merged earlier (<a href="https://github.com/litlfred/qou/issues/7184">#7184</a> → 4605571fda). Bean stays in-progress.</h2>
+<p>What is on main: Lean QOU/Mass/GammaGammaWordSelection (step 1) and QOU/Mass/GammaGammaSelectorH3 (step 3), both sorry-free; probes frobenius_admissibility_net_row_probe (0/4238 under D, scope-(a)) and gamma_gamma_h3_psd_selector_probe (8/8; literal PSD selects only the identity, form/Frobenius readings select k = 3 = beta_Bor and the pp bond G^3, under which the diproton is unbound by 4.47 keV, scope-(a)); audit records 2026-09-08-…-step1.md and 2026-09-11-…-step3.md. The binding scale is named E_0^full at every point of use (sibling <a href="https://github.com/litlfred/qou/issues/7188">#7188</a> flagged the 0.99 % E_0 name collision with the Q_beta base E_0^(N=0); register-derived fix, bfb7585871).
+Cross-support from <a href="https://github.com/litlfred/qou/issues/7188">#7188</a> (qbeta_option_e_construction_freedom_probe.py, scope-(a)): re-reading the existing nucleon recipe is exhausted — 37,459,422,000 ordering pairs over 6 multisets, 0 within ±780 ppb of Q_beta, nearest 187× outside — so a closing element must be derived from elsewhere, which is what gamma-gamma + SDP selection is. Level 1 is order-blind (monoidHom_order_blind), so the selector's result is a level-2 (z_D) statement.
+STILL OPEN, owner call (asked in chat 2026-09-11, unanswered): which reading of PSD the confinement SDP means on a braid word — literal Matrix.PosSemidef (never met by a non-trivial word, w* = reverse(w)), symmetric-part PSD, or Frobenius positivity chi_lambda >= 0 on y_lambda > 0 blocks (constraint (1) of prop:confinement-sdp; my recommendation). Default while unanswered: words stay template-assigned; the records stand as scope-(a).
+NEXT (step 4, branch claude/ales-step4-vertex-order-2026-09-12): the k >= 2 non-symmetry, formalize-first — (i) at q = 1 the vertex is the 3-cycle s_0 s_1 of S_3, so V^3 = 1 exactly there; the k = 3 survivor at q_0 is its q-deformation (within 0.11 of the identity), which is WHY B_pp is only 4.5 keV; (ii) for real 2x2 V with det V = 1 and |tr V| &#x3C; 2, V^k symmetric ⇔ V^k = ±1, so the literal reading admits a non-trivial gamma-gamma word in H_3 iff some V^k = ±1, i.e. iff theta/pi is rational with cos theta = tr V / 2.</p>
+<h2>2026-09-12 — step 4 on <a href="https://github.com/litlfred/qou/pull/7207">PR #7207</a> (branch claude/ales-step4-vertex-order-2026-09-12): the k >= 2 non-symmetry closed by algebra; the vertex is the q-deformed 3-cycle</h2>
+<p>Lean QOU/Mass/GammaGammaVertexOrder.lean (31 theorems, no sorryAx): from the Hoefsmit relations alone det V = 1, tr V = -1 - h^2; Cayley-Hamilton gives V^k = alpha_k V + beta_k 1; on the reals V^k symmetric &#x3C;=> alpha_k = 0 &#x3C;=> V^k = +-1 (so the LITERAL PSD reading admits a non-trivial gamma-gamma word in H_3 iff some vertex power is scalar, i.e. iff theta/pi in Q with 2 cos theta = tr V). V^3 = (2h^2 + h^4) V + (1 + h^2) 1, so V^3 = 1 iff h = 0: the k = 3 survivor (beta_Bor, and the pp bond G^3) is the q-deformation of the 3-cycle s_0 s_1 of S_3, which is WHY |V^3 - 1|<em>F = 0.1126 at q_0 and why the selected pp bond moves the diproton by only 4.47 keV. The step-3 chi</em>(2,1) table is the Chebyshev recurrence in closed form (chi_3 = 2 - 3h^4 - h^6); its sign pattern (-,-,+,-,-) and alpha_k != 0 for k = 1..5 are proved for every 0 &#x3C; h^2 &#x3C;= 1/10, which covers 1 &#x3C; q &#x3C;= 23/20 and hence the proton pin (h^2 = 0.0437). Probe gamma_gamma_vertex_order_probe.py (8/8, 60 dps) matches the step-3 witness column to 2.6e-60. Audit: docs/audits/2026-09-12-gamma-gamma-word-selection-step4.md.
+Still open: whether some V^k is ever scalar (theta/pi = 0.6747590908..., informational: closest approach |alpha_k| = 0.0355 at k = 40, no claim); the PSD-reading owner call (the literal reading now provably selects nothing non-trivial for k &#x3C;= 5 at any q in the interval; the Frobenius reading selects k = 3 on the whole interval); the non-gamma-gamma letters. Bean stays in-progress.</p>
+<h2>2026-09-12 — OWNER RULING (chat): PSD reading = FROBENIUS POSITIVITY (option 3) FOR NOW; readings 1 (literal Matrix.PosSemidef) and 2 (symmetric-part PSD) KEPT for later</h2>
+<p>Verbatim: "try PSD condfinement 3 for now, but keep 1 2 for later". Reading 3 = chi_lambda(w) >= 0 on every block with y_lambda > 0 (constraint (1) of prop:confinement-sdp read on a word). Consequences: (i) the H_3 selector picks k = 3 = beta_Bor as the minimal non-zero survivor, and by GammaGammaVertexOrder this holds for every 1 &#x3C; q &#x3C;= 23/20, not just at the pin; (ii) on the H_6 interface the selected pp bond is G^3 = (sigma_2 sigma_3^-1)^3 (measured, step 3), under which the diproton is unbound by 4.47 keV; (iii) readings 1 and 2 stay recorded in the step-3/4 records and probes as alternatives — nothing is deleted; reading 1 provably selects nothing non-trivial for k &#x3C;= 5 on the interval, reading 2 agrees with 3 at H_3. Step 5 (this branch, <a href="https://github.com/litlfred/qou/pull/7207">PR #7207</a>): formalise reading 3 as FrobeniusSelected and prove the H_3 selection theorem on the interval. Bean stays in-progress (theta/pi question; non-gamma-gamma letters; H_6 bond selection not yet in Lean).</p>
+<h2>2026-09-12 — step 5 landed on <a href="https://github.com/litlfred/qou/pull/7207">PR #7207</a> (0d0a803af0): reading 3 formalised; it selects beta_Bor on the whole interval</h2>
+<p>Lean QOU/Mass/GammaGammaFrobeniusSelection.lean (23 declarations, no sorryAx, lean-direct exit 0 with 0 warnings first compile). FrobeniusFeasible / FrobeniusSelected = reading 3 over a generic [Ring R] [PartialOrder R]; SymPSDFeasible = reading 2 recorded; 1 => 3 and 2 => 3 proved (PSD trace >= 0; symmetric part has trace 2 tr), so the reading-3 minimum is a LOWER BOUND on whatever 1 or 2 select later on the same candidates (FrobeniusSelected.cost_le_of_psdFeasible / <em>of_symPSDFeasible, SDPSelected.frobenius_cost_le). On H_3 only the (2,1) block decides for a gamma-gamma word; hoefsmit_vertexPow_frobenius_table: for EVERY 1 &#x3C; q &#x3C;= 23/20 and every y with y</em>(2,1) > 0, k = 1,2,4,5 infeasible, k = 3 feasible; frobeniusSelected_borromean: candidates = non-zero vertex powers k &#x3C;= 5, cost = crossing count => beta_Bor selected on the whole interval; frobeniusSelected_length_eq_six. Only the SIGN of y_(2,1) (0.2473 under D at the pin, step-3 witness) enters. No new probe: the numbers are the step-4 witness. Record: docs/audits/2026-09-12-gamma-gamma-word-selection-step5.md.
+Still open (bean stays in-progress, rule 13a): k > 5 candidates (chi_signs_of_small stops at 5); reading 2 has no selection theorem; the H_6 pp bond (sigma_2 sigma_3^-1)^3 is measured, not in Lean; non-gamma-gamma letters; theta/pi rationality (informational); and which reading the SDP MEANS is still the owner's call — 3 is provisional.</p>
+<h2>2026-09-12 — <a href="https://github.com/litlfred/qou/issues/7207">#7207</a> MERGED (03d6c9485c, rebase, 5/5 patch-ids replayed). Owner order for the rest: 1 (merge) DONE, then 3 (H_6 pp bond in Lean), then 2 (H_3 candidates to k &#x3C;= 10).</h2>
+<p>Step 6 claimed on branch claude/ales-step6-h6-pp-bond-2026-09-12. Scope: the H_6 interface bond G^m = (sigma_2 sigma_3^-1)^m lives in the parabolic H_3 = &#x3C;sigma_2, sigma_3>, and each H_6 block character on G^m is a_lam + b_lam chi_(2,1)(V^m) + c_lam with (a,b,c) the multiplicities of (3),(2,1),(1^3) in V_lam restricted to that H_3 — by the branching rule these are Young-lattice path counts (3)->lam etc. (middle-strand embedding conjugate to the first-strand one by T_d, Dipper-James). Convention D = two-row truncation gives y > 0 exactly on (6),(5,1),(4,2),(3,3); path counts there: (1,0,0),(3,1,0),(3,3,0),(1,2,0). Feasibility of G^m under reading 3 is then decided by (3,3): 1 + 2 chi_m >= 0 — the tightest interval is 0 &#x3C; h^2 &#x3C;= 1/12 (G^5 flips feasible near h^2 = 0.0924), still covering 1 &#x3C; q &#x3C;= 23/20. Plan: Lean path counter (decide), H6Branching hypothesis structure carrying the character formula, selection theorem; probe cross-checks the formula against the step-3 witness chi_by_block (24 values). The diproton sign (-4.47 keV) needs the full 11-letter nucleon words and stays probe-only.</p>
+<h2>2026-09-12 — step 6 on <a href="https://github.com/litlfred/qou/pull/7222">PR #7222</a> (08036130df): H_6 pp bond selected through branching, on 1 &#x3C; q &#x3C;= 23/20</h2>
+<p>Lean QOU/Mass/GammaGammaH6Interface.lean (36 declarations, no sorryAx): each H_6 character on G^m = (sigma_2 sigma_3^-1)^m is a + b chi_(2,1)(V^m) + c with (a,b,c) Young-lattice path counts (decide): (6):(1,0,0), (5,1):(3,1,0), (4,2):(3,3,0), (3,3):(1,2,0); f = a + 2b + c on all 11 blocks; Burnside 720. InterfaceBranching = the branching rule as a HYPOTHESIS (not derived; probe verifies 24 step-3 characters to 7.2e-60). Convention D two-row support (probe: y exactly 0 off two-row) makes (3,3) decisive: feasible iff 1 + 2 chi_m >= 0. Interval is h^2 &#x3C;= 1/12, NOT 1/10 (1 + 2 chi_5 flips at x* = 0.0923); 1 &#x3C; q &#x3C;= 23/20 gives 0.0787, pin 0.0437. interface_frobenius_table + interfaceSelected_three: G^3 selected for every such q, B, y with y_(3,3) > 0. Probe 7/7. Record docs/audits/2026-09-12-gamma-gamma-word-selection-step6.md. Not proved: the branching rule; the diproton sign (-4.47 keV, needs full nucleon words); m > 5. Bean stays in-progress. NEXT (owner's '2'): H_3 candidates to k &#x3C;= 10.</p>
+<h2>2026-09-12 — step 7 on <a href="https://github.com/litlfred/qou/pull/7222">PR #7222</a> (6e38bd8a20): candidates to ten vertices; reading-3 survivors are exactly 3 | k</h2>
+<p>Owner order '1 3 2' item 2 delivered. Lean QOU/Mass/GammaGammaSelectionTen.lean (21 declarations, no sorryAx): Chebyshev closed forms to k = 10; chi_signs_six_to_ten gives (+,-,-,+,-) on 0 &#x3C; x &#x3C;= 1/10, so the k = 1..10 pattern is - - + - - + - - + - and vertexPow_frobeniusFeasible_iff_three_dvd holds (reading-3 feasible IFF 3 | k, for every 1 &#x3C; q &#x3C;= 23/20) — the survivors are the powers of V^3, the q-deformed 3-cycle. frobeniusSelected_borromean_ten: beta_Bor still selected (k = 6, 9 cost 12 and 18). On H_6 the (3,3) condition has the same signs only on 0 &#x3C; x &#x3C;= 1/18 (1 + 2 chi_8 flips at x* = 0.0581, INSIDE step 6's 1/12), so h_sq_le_eighteenth_of_q_le + 1 &#x3C; q &#x3C;= 10/9 (h^2 &#x3C;= 0.0446, pin 0.0437); interface_frobeniusFeasible_iff_three_dvd on that interval, and interfaceSelected_three_ten on the WIDE 1 &#x3C; q &#x3C;= 23/20 (only G^1, G^2 infeasible + G^3 feasible are needed). Interval pattern 1/10 -> 1/12 -> 1/18: the TABLE shrinks with the candidate set, the SELECTION does not. Probe 5/5 (closed forms vs direct powers 9.3e-61; feasible sets {3,6,9} both channels). Record docs/audits/2026-09-12-gamma-gamma-word-selection-step7.md. Open: k > 10; whether 3 | k persists for all k (= the theta/pi question); the branching rule hypothesis. Bean stays in-progress (rule 13a).</p>
+<h2>2026-09-12 — step 8 on <a href="https://github.com/litlfred/qou/pull/7222">PR #7222</a> (bcbe7beaa9): the single-crossing obstruction is VACUOUS on gamma-gamma words</h2>
+<p>A RECONCILIATION, found by the corpus-grep checking whether the diproton sign law already exists — it does (SingleCrossingAlwaysBinds, MarkovBondRuleForcesPairwise:151, Hecke/MarkovBondFactor), so no sign-law module was written. What turned up reads as a contradiction of step 3 and is not one. SingleCrossingAlwaysBinds.lean (sorry-free, main) proves a SINGLE-crossing interface can never unbind and its docstring says unbinding is 'impossible, whatever the magnitude'; step 3 measured G^3 unbinding the diproton at ratio 1.001058. New QOU/Mass/GammaGammaEscapesSingleCrossing.lean (11 declarations, no sorryAx, exit 0) proves the two separating facts: (1) no non-empty gamma-gamma word is a single crossing (length_even: even crossing count vs one) — for EVERY m; (2) THE SHARPER HALF: the writhe/T_3 grading is IDENTICALLY TRIVIAL on a gamma-gamma word, since writhe_eq_zero makes the factor c^0 = 1 exactly, so t3_grading_vacuous_on_gammaGamma gives mu*c^e = mu. The gamma-gamma selection does not DEFEAT the T_3 obstruction — it makes the grading it argues about SILENT. So the owner's 2026-09-08 ruling is the move that steps outside a recorded structural 'impossible', for a reason internal to gamma-gamma words rather than by choice of magnitude. Plus unbound_iff_ratio_gt_one / bound_iff_ratio_lt_one (the sign is the direction the bond moves the trace) and obstruction_conclusion_false_of_ratio_gt_one (the mu &#x3C; 1 hypothesis is load-bearing). Consequence: of the step-3 diproton result exactly ONE number remains measured — the ratio 1.001058, carried as a hypothesis here. NOT claimed: the 4.47 keV magnitude, the dineutron side, or that the two-nucleon sector is now right; and the two files' diproton figures (+2.5416 vs +2.0710 MeV) are different quantities from different producers and must not be compared. Record docs/audits/2026-09-12-gamma-gamma-word-selection-step8.md. Bean stays in-progress.</p>
+<h2>2026-09-12 — step 9 on <a href="https://github.com/litlfred/qou/pull/7233">PR #7233</a> (ca33a5971b): the diproton binding is Theta(h^2); the ORDER is derived, r stays measured</h2>
+<p>Owner said 'merge and go' after <a href="https://github.com/litlfred/qou/issues/7222">#7222</a> merged (5cda0e0678). Steps 6-8 settled which bond and why it may unbind; step 9 derives the MAGNITUDE's ORDER. Lever: step 4's vtx_three_sub_one gives V^3 - 1 = h^2((2+h^2)V + 1) from the Hoefsmit relations alone, so the bond differs from the identity by EXACTLY h^2 times a bounded matrix — no freedom in the exponent. With the Markov trace linear the ratio is 1 + h^2 r, and step 8's log law gives the bound. Lean QOU/Mass/DiprotonSecondOrder.lean (8 declarations, no sorryAx, exit 0): binding_magnitude_second_order brackets |B| = |-alpha log(1 + h^2 r)| between alpha h^2 r/(1 + h^2 r) and alpha h^2 r — BOTH ends carry h^2, so Theta(h^2); the lower bound is what makes it a size statement rather than a ceiling. Plus log_one_add_le / le_log_one_add, binding_negative_of_pos_response, bound_at_small_h_sq and bound_on_q_interval (h^2 &#x3C;= 1/10 from 1 &#x3C; q &#x3C;= 23/20 caps |B| at alpha r/10), vertexCube_deviation_is_h_sq_smul, ratio_eq_one_add_of_linear_response. Probe 5/5 reads the ratio from the step-3 witness (not hardcoded): h^2 = 0.0437062085, alpha = E_0^full = 4.227483356 MeV, ratio = 1.0010577525451598436, r = 0.024201425396, |B| = 4.469268006 keV agreeing with step-3's B_pp to 2.0e-59 MeV; proved bounds 4.466906397 / 4.471631279 keV, bracket width 0.106 % of |B|; ceiling alpha r/10 = 10.231 keV. ACCOUNTING: the magnitude is alpha h^2 r to 0.1 %, and TWO of the three factors are derived (alpha a closed form in q and CAL-1 m_e; h^2 from the pin) while ONE is measured (r). What is removed from the measurement is the SCALE — any r of order 1e-2 or smaller forces keV. First-order contrast: alpha h r = 21.389 keV, 4.79x larger. NOT derived: r itself (the trace-weighted response over the eleven H_6 blocks with the eleven-letter nucleon words; carried as a hypothesis, no value asserted in Lean) — that is the remaining open item; the 4.469 keV as a prediction; the dineutron channel. Record docs/audits/2026-09-12-gamma-gamma-word-selection-step9.md. Bean stays in-progress.</p>
+<h2>2026-09-12 — CORRECTION to step 9 (f87b787da1 on <a href="https://github.com/litlfred/qou/issues/7233">#7233</a>): the Theta(h^2) needs r bounded independently of h; the CHARACTER deviates at h^4, not h^2</h2>
+<p>Found by re-reading my own step-9 claim adversarially. THE LEAN THEOREM WAS AND IS CORRECT (r is a free positive hypothesis in binding_magnitude_second_order, so nothing proved was wrong); the FRAMING was defective in the step-9 record's section 3 and in <a href="https://github.com/litlfred/qou/pull/7233">PR #7233</a>'s body, both of which claimed step 9 'removes the scale from the measurement' WITHOUT its condition. r is DEFINED as (mu - 1)/h^2, so the bracket holds for ANY ratio and on its own says nothing about a scale — as written the scale claim was circular. What it rests on, now PROVED rather than gestured at: deviation_coefficient_le (D = (2+h^2)V + 1 has scalar factor &#x3C;= 21/10 on h^2 &#x3C;= 1/10, an h-FREE bound) and response_bounded_of_deviation_bounded (|tr(W D)| &#x3C;= K and m &#x3C;= |tr W|, m > 0 => |r| &#x3C;= K/m, no h in it); measured at the pin ||V^3 - 1||<em>F/h^2 = 2.577, order one, so the h^2 is the real scale. AND THE TRAP, which is the sharper half: bond_character_deviation gives chi</em>(2,1)(V^3) - 2 = -h^4(3 + h^2), because tr D = -3h^2 - h^4 is ITSELF O(h^2). So the bond's MATRIX deviates at second order while its CHARACTER deviates at FOURTH; the interface ratio is controlled by the matrix, since tr(W D) carries no such cancellation. Steps 6-7 work entirely in characters, so checking the order that way — the natural move for the next reader of this arc — gives h^4 and is wrong by two powers of h. Contamination: record section 4 added stating the correction, PR body corrected, this bean entry; the probe's numbers are unaffected. Step 9 is now 11 declarations (was 8), no sorryAx, exit 0. Bean stays in-progress.</p>
+<h2>2026-09-12 — step 10 on <a href="https://github.com/litlfred/qou/pull/7233">PR #7233</a>: r is DERIVED in closed form — and it makes the magnitude Theta(h^4), not Theta(h^2)</h2>
+<p>THE LAST MEASURED QUANTITY OF THE pp CHANNEL IS GONE. Step 9 left exactly one: the trace-weighted response r = tr(W.D)/tr(W). Step 10 evaluates the convention-D Markov trace on H_6 EXACTLY over Q(q) — every letter of both canonical 11-letter nucleon words and of the bond G^3, through the Hoefsmit seminormal reps with y_lambda solved symbolically — and gets r(q) = (q^2-1)^2 (q^4+q^2+1) R(q) / ((q^2+1) P(q)), with P = q^18-3q^16+7q^14-8q^12+10q^10-9q^8+10q^6-6q^4+3q^2-1 and R = q^10-q^8+4q^6-4q^4+2q^2-1. Convention D's two-row truncation makes only 4 of 11 blocks contribute ((6),(5,1),(4,2),(3,3) — step 6's support, re-derived as a by-product), which is also what made the compute cheap: the seven zero-weight blocks include the expensive ones ((3,2,1) alone is 89 s). tr_M(W) is a PERFECT SQUARE, tr_M(p)^2 with tr_M(p) = (q^4+1)P/(4 q^9 (q^2+1)^2) — disjoint-union multiplicativity, verified independently at n=3 (symbolic deviation 0), which is why P is a NUCLEON polynomial.
+THE CORRECTION, AND IT IS MINE TWICE OVER. (q^2-1)^2 = q^2 h^2, so r ITSELF carries h^2: r = h^2 c(q), c(q_0) = 0.5537296922 (order one), so mu - 1 = h^2 r = h^4 c and |B| = Theta(h^4). Step 9's headline order was two powers too weak. Its bracket THEOREM is correct (r is a free hypothesis there) — but step 9's own CORRECTION closed with "the interface ratio is controlled by the matrix, since tr(W.D) carries no such cancellation", and that clause is now measured FALSE. tr(W.D) does carry a cancellation. So the step-9 record's section 4 identified the right suspicion and drew the opposite conclusion. bond_character_deviation's docstring in DiprotonSecondOrder.lean is corrected IN PLACE, wrong claim beside its refutation.
+THREE DISTINCT ORDERS, which is the reusable content: bond MATRIX deviation h^2 (step 4, proved); bond's own CHARACTER deviation h^4 (step 9, proved, because tr D = -3h^2-h^4 is itself O(h^2)); a SINGLE BLOCK's mixed response h^1 (measured: one factor q^2-1 on each of (5,1),(4,2),(3,3); (6) is identically 0); the y-WEIGHTED response h^2 (measured: order 2) hence the ratio h^4. The ratio's h^4 and the character's h^4 are NOT the same fact — different cancellations, agreeing by arithmetic. Check per block and you get h^3 for the ratio and are wrong.
+WHAT IS PROVED. QOU/Mass/DiprotonResponseClosedForm.lean, 24 declarations, lean-direct -DautoImplicit=false -s 65536 exit 0 zero warnings, #print axioms on all 24 shows no sorryAx. Positivity is the surprise: re-expanded at q = 1+t EVERY coefficient is non-negative — P(1+t) = 4+42t+217t^2+...+t^18, R(1+t) = 1+14t+55t^2+...+t^10, and (q^2+1)P - q^2(q^4+q^2+1)R = 5+38t+167t^2+...+t^20 — so 0 &#x3C; c(q) &#x3C;= 1 for EVERY q >= 1 with NO interval hypothesis. Hence diproton_unbound_of_response_closed_form: for every q > 1 the gamma-gamma-selected diproton is unbound, derived, no measurement (step 8 had the sign as a hypothesis on a measured ratio; it is now a theorem about the ray). Plus binding_magnitude_fourth_order and binding_ceiling_on_interval: |B| &#x3C;= alpha/100 on 1 &#x3C; q &#x3C;= 23/20. THE ACCOUNTING CHANGE: step 9's ceiling alpha r/10 = 10.231 keV NEEDED a measured r; alpha/100 = 42.275 keV needs NOTHING — alpha is a closed form in q and CAL-1 m_e. The keV scale of this channel is now forced by the deformation alone.
+PROBE 11/11, wall 92 s: computations/probes/diproton_response_closed_form_probe.py. Four EXACT symbolic identities at deviation 0 (not a tolerance) — r vs Lean respPP, r vs h^2 responseCoeff, tr_M(W) vs nucleonTrace^2, tr_M,H3(p) vs nucleonTrace. Numerically at the pin: h^2 = 0.043706208532521989402, h^4 = 0.0019102326642882979503, c = 0.55372969216497729153, r = 0.024201425396411705082, mu-1 = 0.0010577525451598436344 against step 3's independently-computed mpmath ratio 1.0010577525451598436 — deviation 4.2e-60. |B| = 4.46926800571 keV, bracket [4.466906397, 4.471631279] keV. c evaluated twice (sympy exact-rational vs direct mpmath transcription, dev 0.0) so the transcription INTO Lean is checked, not only the arithmetic.
+ONE HYPOTHESIS LEFT for the pp channel: ResponseClosedForm — that the H_6 convention-D Markov trace of these words IS that rational function. A claim about the Hoefsmit/branching machinery, not about the deformation; verified against two independent code paths to 4.2e-60; same epistemic position as step 6's InterfaceBranching. Formalising it means formalising the seminormal reps of H_6.
+NOT CLAIMED: the 4.469 keV as a prediction (no comparison to a measured diproton is made); the dineutron channel; the p-n asymmetry; the colour-WEIGHTED -h(1/2-delta/4) word (a different element, not computed); m > 3 bonds; k > 10; theta/pi rationality.
+BY-PRODUCT, filed separately as <a href="../qou-sikd/">qou-sikd</a>, NOT fixed: computations/markov/assembly_chain_11_letter_recompute_probe.py is RED on main (3/7) — its hardcoded LIVE literals tr_M(p) = 1.145759692 / tr_M(n) = 0.987743688 predate 7db032fb48 ("atom_braid_word_3A emits beta_Bor"), which changed the element and hence its trace to 0.629328402 / 0.475133517 (45 % / 52 %). Three independent paths agree on the new values. >= 8 committed witnesses carry the retired one; draining them is a producer re-run and gated by the ask-first rule. Note the arc-relevant part: the live nucleon word OPENS WITH beta_Bor, the same gamma-gamma object this arc selects.
+Record: docs/audits/2026-09-12-gamma-gamma-word-selection-step10.md. Bean stays in-progress (rule 13a — the branching/closed-form carrier, the dineutron, the p-n asymmetry and the theta/pi question are all still open).</p>
+<h2>2026-09-12 — <a href="https://github.com/litlfred/qou/issues/7233">#7233</a> MERGED (f7a13c5a8c, rebase, 6/6 patch-ids replayed). Step 11 claimed on <a href="https://github.com/litlfred/qou/issues/7249">#7249</a>: the bond response is ONE-BODY and its SIGN is an underived placement artifact</h2>
+<p>Owner said "merge and go". Merge pipeline as before: rebase onto origin/main (44 behind, ZERO of the 44 touching either cone — the 12-module Lean cone or the probe's symbolic cone, checked explicitly), re-verify lean-direct on the FINAL head (both files exit 0, 0 output lines; 24 declarations, 0 sorryAx), precision-gates --changed (same tree-wide reds; my witness has ZERO raw float fields, measured directly rather than inferred from absence-from-log), revert the <a href="../qou-v0t8/">qou-v0t8</a> audit witnesses, force-with-lease, rebase-merge, patch-id replay all 6, unsubscribe, check-in disabled.
+STEP 11, and it is a finding AGAINST this arc's own construction. Branch claude/ales-step11-dineutron-channel-2026-09-12, <a href="https://github.com/litlfred/qou/pull/7249">PR #7249</a> (draft while the ~25 min / 56-character compute runs). The dineutron was the queued next item; extending step 10's computation to all four ORDERED channels turned up two things bigger than the dineutron.
+THE SETUP THAT DRIVES IT. Nucleons on generators (0,1) and (3,4), so the interface is generator 2. A gamma-gamma vertex needs TWO ADJACENT generators and no adjacent pair is the interface alone — so EVERY interface vertex must BORROW one generator from one nucleon. Four candidates: V1 = s2 s3^-1 (interface +, borrows right) = step 6's shift 2 vertexPow, the canonical one used exclusively by steps 6-10; V4 = s2 s1^-1 (interface +, borrows left); V2 = s3 s2^-1 (interface inverted, borrows right); V3 = s1 s2^-1 (interface inverted, borrows left). NOTHING IN THE ARC DERIVES THAT CHOICE.
+FINDING 1 — ARITY. At V1 the response is blind to the LEFT nucleon: r_pp = r_np and r_nn = r_pn as SYMBOLIC IDENTITIES, while r_pp != r_nn. It sees only the nucleon it borrows from. The free traces DO differ (0.39605 / 0.22575 / 0.29902, all three reproduced by disjoint-union multiplicativity tr_M(W_l W_r) = tr_M(l) tr_M(r)), so the words are genuinely different elements — the RESPONSE collapses, not the state. A pair interaction that cannot distinguish pp from np is not a pair interaction, so the sign-mixed two-body pattern <a href="../qou-q8vl/">qou-q8vl</a> requires (g_pn opposite to both like-pair bonds) CANNOT come from this bond — not because its sign is wrong but because it is not a function of the pair. An ARITY obstruction, stronger than a sign objection.
+FINDING 2 — THE SIGN IS A PLACEMENT ARTIFACT. Moving the borrowed generator to the other nucleon REVERSES it. On pn: V1 gives ratio 1.00105775 -> B = -4.469 keV UNBOUND; V3 gives ratio 0.98669973 -> B ~ +57 keV BOUND, 13x larger. And at V3 the response sees the LEFT nucleon instead (r_pn(V3) != r_np(V3)), mirroring finding 1. So "the gamma-gamma-selected diproton is unbound" — the reading steps 8, 9 and 10 carry, including step 10's sorry-free diproton_unbound_of_response_closed_form — is SCOPE-(a): true of V1, reversed by the equally underived V3. V2/V4 are in the probe to separate whether the sign tracks the borrowed SIDE or which generator carries the inverse.
+FINDING 3 — the dineutron order. c_N carries one more factor (q^2-1) than c_P, so at V1 the nn/pn ratio deviates at h^5 against the diproton's h^4 — one power weaker. Both unbound at V1, diproton more: B_pp = B_np = -4.469 keV, B_nn = B_pn = -2.583 keV.
+NOT RETRACTED. Step 10's closed form, its Lean and its Theta(h^4) bracket are correct FOR THE WORD THEY ARE ABOUT; nothing here touches them. What narrows is the INTERPRETATION of r as a pair quantity — step 10's record and PR body call W "the two free 11-letter nucleon words", true of the free trace, whereas the response depends on only one of them. The honest scope for the whole unbinding reading is now (a), and the open question it replaces the dineutron with is: WHICH placement is canonical, and is there any derivation of it? If there is none, the two-nucleon sign is not a prediction of the framework.
+BY-PRODUCT, fourth independent confirmation of <a href="../qou-sikd/">qou-sikd</a>: tr_M,H3(p) = 0.629328402 = (q^4+1)P_P/(4q^9(q^2+1)^2) and tr_M,H3(n) = 0.475133517 = (q^4+1)P_N/(4q^9), with P_N = q^14-3q^12+4q^10-4q^8+5q^6-4q^4+3q^2-1 — neither is the 1.145759692 / 0.987743688 the recompute probe still compares against. Still not fixed (owner-gated drain).
+Bean stays in-progress (rule 13a).</p>
+<h2>2026-09-12 — step 11 COMPLETE on <a href="https://github.com/litlfred/qou/issues/7249">#7249</a> (3a1d5d374b): one-body at ALL FOUR placements, mechanism = connected-sum multiplicativity (the corpus's own), scope (a). THREE of my own errors recorded.</h2>
+<p>Supersedes the two earlier step-11 entries on this bean, both of which over-claimed novelty.
+THE RESULT. Full 4 vertices x 4 ordered channels grid, exact over Q(q), 15/15 assertions, symbolic identities not tolerances: V1 = s2 s3^-1 and V2 = s3 s2^-1 (borrow right) satisfy r_pp = r_np and r_nn = r_pn; V3 = s1 s2^-1 and V4 = s2 s1^-1 (borrow left) satisfy r_pp = r_pn and r_nn = r_np. EVERY vertex is one-body, in the slot it borrows from, and each therefore takes exactly TWO values across four channels. A gamma-gamma vertex needs two adjacent generators and the interface is ONE generator, so every placement must borrow -- proved sorry-free (no_vertex_on_interface_alone, straddles_iff, interfaceVertex_borrows_exactly_one_side).
+THE MECHANISM IS THE CORPUS'S OWN, and this is the correction that matters most. mass-theory/canonical-trace-factorises-over-chain.md states: "a closed braid whose word is a product of sub-words on strand sets overlapping in one strand is a connected sum, and the Markov trace -- like every multiplicative link invariant -- is multiplicative under connected sum". W_1 in &#x3C;s0,s1> is strands 1-3; W_2 and a right-borrowing bond in &#x3C;s2,s3,s4> are strands 3-6; they overlap in ONE strand, so tr_M(W_1 W_2 G^3) = tr_M(W_1) tr_M(W_2 G^3), the left factor cancels, response depends on W_2 alone. And that block ALREADY concludes "the canonical closure carries NO MANY-BODY BINDING AT ALL -- not by measurement, by theorem". So my arity finding is the two-body ISOSPIN COROLLARY of something the corpus knows.
+TESTED FAR HARDER THAN THE SPECIES TABLE. New probe bond_response_junction_factorisation_probe.py, 7/7: hold the right nucleon and bond fixed, vary the LEFT word over six words on &#x3C;s0,s1> unlike a nucleon (lengths 11, 0, 1, 3, 4, 5 -- including the EMPTY word) and the response is r = 0.0139840866412832240063492549091184388667922041310786488455123 identically every time, symbolic deviation 0. A species-only coincidence does not survive the empty word.
+LEAN, 21 declarations, lean-direct exit 0, no sorryAx: response_oneBody_of_junctionFactorisation DERIVES the one-body premise (the shared left factor cancels) and no_signMixed_of_junctionFactorisation composes it with no_signMixed_of_rightDependent. Plus trace_cayleyInverse (det M = 1 => N = (tr M)1 - M is a right inverse with tr N = tr M, so no CHARACTER sees the orientation swap -- steps 4/5/7's <code>3 | k</code> selection is untouched; measured k = 1..7) and mixed_trace_not_inverse_invariant (a MIXED trace is not protected -- exhibited concretely, W = !![1,0;0,0], M = !![2,1;1,1], N = !![1,-1;-1,2], tr(WM) = 2 != 1 = tr(WN)). The selection and the binding are guarded by different things and only one is guarded.
+THE SIGN, correctly scoped. Discriminator is WHICH OF THE VERTEX'S TWO LETTERS CARRIES THE INVERSE: inverse on the borrowed letter (V1, V4) unbinds, on the interface letter (V2, V3) binds, 16/16 cells both channels; the borrowed side sets only the MAGNITUDE (right ~3-15 keV, left ~55-71 keV). Do NOT say "sigma_2 vs sigma_2^-1 flips the binding" -- FALSE, contradicts SingleCrossingAlwaysBinds.interface_mem_Ioo (sorry-free: mu = z + d, d in [-h,0], lies wholly in (0,1), both orientations bind), and V2 is not that substitution but V1's GROUP INVERSE, a third map distinct from the bar involution and the isospin Z/2 swap (two of which the corpus already retracted a conflation of). The rows are consistent with interface_mem_Ioo only because a gamma-gamma word has length 6 -- step 8's theorem.
+SCOPE (a), three reasons: a live conjectural derivation route for the orientation exists (brings-surface/inter-nucleon-channel-color-tube.md, conditional on conj:s5-so3-fiber-action); the rows are four words at one pin; and connected-sum multiplicativity itself is NOT FORMALISED (that block's own status note). The only (b) available is the negative direction and it is not new (interface_mem_Ioo). FORMALISING CONNECTED-SUM MULTIPLICATIVITY is the one route to (b) and the highest-value follow-up this step identifies -- a larger job than step 11, not started, and I would want the owner's word first.
+ALREADY ON THE RECORD, cited not asserted: the pp -> sigma / nn -> sigma^-1 / pn -> sigma_avg rule is pinned in production (isotope_record_schema.py:184-187) and ALREADY recorded as asserted-without-a-prop-block, a Rule-14 escalation candidate, in docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md:31 SINCE 2026-05-24; InterfaceScalar.charge_independence_iff argues the pin is WRONG while WeakIsospinT3Grading.lean treats the sign as DERIVED from isospin (tension not resolved here, neither side taken); sign flips under word changes are not unprecedented (<a href="../qou-pjx4/">qou-pjx4</a> flips 10 of 16 verdicts at OPPOSITE polarity, different objects).
+WHAT IS ACTUALLY NEW, narrowed to three: the two-body isospin corollary; that the junction factorisation survives an INTERLEAVED bond (the chain product formula needs chain form and says interleaving destroys it, yet G^3 = s2 s3^-1 s2 s3^-1 s2 s3^-1 keeps the junction factorisation); and the answer to the discriminator question this bean itself posed and left open.
+THREE ERRORS OF MINE, audit doc section 9. (1) "The mechanism is unknown, so the premise is measured" -- it was stated in a corpus block and was derivable; found by following a citation, NOT by the grep, since the orientation-scoped corpus-grep could not surface a block that is not about orientation. A second reason a topic-scoped grep is not a clean bill. (2) "r_pn != r_np rules out right-dependence" -- rules out NOTHING; if f a b = g b then r_pn = g n and r_np = g p, which should differ. Only LIKE-pair comparisons discriminate, and the probe's first version omitted them off V2-V4, so it could not have decided the question it was built for. (3) "The orientation choice is unaddressed" -- right about derivation, wrong about silence, see above. Also removed before commit: a selection_blind_to_orientation whose proof was <code>right; trivial</code>, concluding <code>... or True</code> -- the section-1a audit-dodging shape, caught by re-reading my own diff.
+NOT RETRACTED: step 10's closed form, Lean, Theta(h^4) bracket and alpha/100 ceiling, all correct for the word they are about. Narrowed is the reading of r as a PAIR quantity.
+Record: docs/audits/2026-09-12-gamma-gamma-word-selection-step11.md. Bean stays in-progress (rule 13a).</p>
+<hr>
+<h3>2026-09-19 — step 11 re-measured against main after 1149 commits; one scope clause of mine FALSIFIED by the 2026-09-13 ruling</h3>
+<p>Resuming after a container restart, <code>origin/main</code> had moved <strong>1149 commits</strong> past the branch point and <a href="https://github.com/litlfred/qou/pull/7249">PR #7249</a> had gained <strong>8 sibling coordination comments</strong> (0 at the previous check). Merged main in (<a href="https://github.com/litlfred/qou/commit/848eeb4b17"><code>848eeb4b17</code></a>, no conflict) and re-verified. Heads: <a href="https://github.com/litlfred/qou/commit/507ec2ddce"><code>507ec2ddce</code></a> then <a href="https://github.com/litlfred/qou/commit/39e5f56971"><code>39e5f56971</code></a>.</p>
+<p><strong>The one thing that was actually wrong.</strong> The owner ruled on 2026-09-13 (relayed on <a href="https://github.com/litlfred/qou/issues/7249">#7249</a>, recorded in <a href="https://github.com/litlfred/qou/issues/7319">#7319</a>) that the confinement SDP is <strong>reading (B) — whole element</strong>: every Wedderburn projection of the full 11-letter word, i.e. <code>Matrix.PosSemidef</code> per block. That falsifies a scope clause in step 11's §4:</p>
+<blockquote>
+<p><em>"no character can see the swap, and reading-3 feasibility is a condition on the character"</em></p>
+</blockquote>
+<p>PSD is a property of the <strong>matrix</strong>, not of its trace, so <code>trace_cayleyInverse</code> never reached that conclusion. <strong>Retracted</strong>, and recorded as §9 entry 4 rather than dropped.</p>
+<p><strong>The conclusion survives, by a reason I had not given.</strong> Three new sorry-free declarations in <code>InterfaceVertexArity.lean</code>: <code>cayleyInverse_eq</code> (the construction IS the classical adjugate <code>!![d,−b;−c,a]</code>), <code>det_cayleyInverse</code> (determinant preserved, not only trace), <code>cayleyInverse_preserves_charpoly_data</code> (both, at <code>det M = 1</code>). For <code>Fin 2</code> the charpoly is <code>λ² − (tr)λ + det</code>, so <code>(tr, det)</code> pin it; equal charpoly ⇒ equal spectrum; Hermitian PSD ⟺ non-negative spectrum. <strong>The blocks the ruling names are <code>(2,1)</code> at dim 2 and <code>(1,1,1)</code> at dim 1, both ≤ 2</strong> — so the <code>3 ∣ k</code> selection does survive (B). Limits stated: the <code>(tr, det)</code> half is the theorem, the step to <code>PosSemidef</code> uses the standard Hermitian criterion and is NOT formalised; and <strong>nothing extends to dim ≥ 3</strong>.</p>
+<p><strong>The arity half is untouched under either reading</strong> — step 11's Lean has <strong>0</strong> occurrences of <code>PosSemidef</code>/<code>PSD</code>/<code>SDP</code>/<code>feasib</code>.</p>
+<p><strong>Independently confirmed, and one novelty claim WITHDRAWN.</strong> <a href="../qou-ix0x/"><code>qou-ix0x</code></a>/#7287 (merged <a href="https://github.com/litlfred/qou/commit/db8d3cefd9"><code>db8d3cefd9</code></a>) reproduces the <code>pp = np</code>, <code>nn = pn</code> collapse at 60 dps from a probe sharing no code with ours, and its <code>μ_pn = 1.00061119140688078</code> matches step 11's junction value <code>1.00061119140688077961…</code> digit for digit. Its record calls the one-sidedness <em>"measured, not proved"</em> and rejects far-commutation — <strong>§2 supplies the mechanism it lacks</strong> (connected-sum multiplicativity; which is why the EMPTY left word gives the identical response, a fact no species table can produce). Two things there are stronger than mine: <code>SecondArgBondNotPairFunction.lean</code> (on main, sorry-free) shows a one-endpoint bond is <strong>not of the <code>bondOf</code> form at all</strong> unless constant — outside the chain calculus rather than violating it, so the forward requirement is restated against it; and the γγ assembly being <strong>exactly affine</strong> makes <code>ProductionChainBondProduct</code>'s strand-window hypotheses sufficient-not-necessary, which <strong>subsumes</strong> my "survives an interleaved bond" claim. That claim is <strong>withdrawn</strong> — the observation stands, the priority does not. New §6b. Genuinely-new list: <strong>two items, not three</strong>.</p>
+<p><strong>A count error of my own, in the detector-blindness family.</strong> The PR body said 21 declarations; by parse the file held <strong>20</strong> then and holds <strong>23</strong> now. A line-start <code>grep -cE '^(theorem|…)'</code> read <strong>24</strong>, because a docstring sentence I wrote began a line with the word "theorem." — prose inside <code>/-- -/</code> counted as a proof. Reworded so both methods agree at 23. The detector was a grep and the blind spot was English.</p>
+<p><strong>Verification.</strong> <code>lean -DautoImplicit=false -s 65536</code> on the merged tree, both olean roots on <code>LEAN_PATH</code>: exit 0, zero errors, <strong>zero warnings</strong>; <code>#print axioms</code> on all three new declarations plus the two they extend → <code>propext</code> / <code>Classical.choice</code> / <code>Quot.sound</code> only, <strong>no <code>sorryAx</code></strong>. No <code>lake build</code>. <code>lean-build-bg.sh</code> was <strong>quiesced first</strong> (it was running, and is the concurrent-writer hazard a sibling re-measured on <a href="https://github.com/litlfred/qou/issues/7287">#7287</a>). <code>check-sidecars.sh</code>: 2 warnings, <strong>both byte-identical pre-change</strong> (§7c mix in this file, pre-existing by design; a canonical-mass hit in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a>, untouched by this branch) — neither expanded, neither fixed. <code>precision-gates.sh --changed</code> <strong>could not examine anything</strong> (<code>qou_substrate</code> absent) and nothing precision-relevant was touched — reported as not-run, not green.</p>
+<p><strong><a href="https://github.com/litlfred/qou/pull/7249">PR #7249</a>: open, non-draft, <code>mergeable_state: clean</code>, base = current main, 0 review threads.</strong> Awaiting explicit owner merge permission — none has been given for this PR.</p>
+<p><strong>Bean stays <code>in-progress</code></strong> (rule 13a — open conjectures). Still open on <a href="./"><code>qou-ales</code></a>: formalising connected-sum multiplicativity (the one route to scope-(b) for the arity obstruction, session-scale, <strong>owner's word needed, not started</strong>); the colour-weighted <code>−h(1/2−δ/4)</code> word, whose four-letter alphabet <a href="../qou-99qc/"><code>qou-99qc</code></a> explicitly flags as open at word level; <code>m > 3</code> bonds; <code>k > 10</code>; <code>θ/π</code> rationality; and the unresolved <code>InterfaceScalar.charge_independence_iff</code> vs <code>WeakIsospinT3Grading</code> tension, on which step 11 still takes neither side.</p>
+<h3>2026-09-19 (same day, later) — 🛑 WITHDRAWING my own retraction: I had the wrong PSD reading</h3>
+<p>Earlier today I retracted step 11's clause <em>"reading-3 feasibility is a condition on the character"</em> against the 2026-09-13 (B) ruling as relayed on <a href="https://github.com/litlfred/qou/pull/7249">PR #7249</a>, which describes the criterion as <code>Matrix.PosSemidef</code> on every Wedderburn projection. <strong>That is reading 1, reading 1 is parked, and the clause was correct.</strong> Retraction withdrawn.</p>
+<p><strong>This bean is where the answer was.</strong> The entry dated 2026-09-12 in this very file carries the owner verbatim — <em>"try PSD condfinement 3 for now, but keep 1 2 for later"</em> — with reading 3 spelled out as <code>χ_λ(w) ≥ 0</code> on every block with <code>y_λ > 0</code>, and reading 1 recorded as <strong>provably selecting nothing non-trivial for <code>k ≤ 5</code></strong> on the interval. Step 5's <code>FrobeniusFeasible</code> / <code>FrobeniusSelected</code> formalise reading 3. I ran no corpus-grep, because a ruling relayed by a sibling reads like a primary source.</p>
+<p><strong>The argument is stronger than the clause claimed.</strong> Reading 3 needs only character invariance, which <code>trace_cayleyInverse</code> already gave: <code>(2,1)</code> is 2-dimensional, step 4 proves <code>det V = 1</code>, so <code>χ_(2,1)(V⁻¹) = χ_(2,1)(V)</code>. And it propagates to the whole <code>H₆</code> interface for free — <code>GammaGammaH6Interface.InterfaceBranching</code> makes every <code>H₆</code> block character on <code>G^m</code> equal <code>a_λ + b_λ·χ_(2,1)(V^m) + c_λ</code> with <code>(a,b,c)</code> the Young-lattice path counts, i.e. <strong>affine in the one <code>(2,1)</code> character</strong>. So all eleven are swap-invariant, and under reading 3 the orientation swap cannot change feasibility at <code>H₃</code> <strong>or</strong> <code>H₆</code> — with no dimension caveat and no spectral criterion. (B) moves the <em>letter scope</em>, not the reading.</p>
+<p><strong>The three new declarations stay, relabelled as the reading-1 half.</strong> <code>cayleyInverse_eq</code>, <code>det_cayleyInverse</code>, <code>cayleyInverse_preserves_charpoly_data</code> are sorry-free and true; the same ruling keeps readings 1 and 2 for later, and there PSD genuinely is a matrix rather than a character condition, so they say the swap cannot change reading 1's verdict on a 2-dimensional block when it is revisited. Not needed for the live reading; the docstring now leads with that.</p>
+<p><strong>The reusable lesson, recorded as §9 error 4 (replacing the wrong diagnosis I had put there):</strong> the corpus-grep discipline applies to a claim about <strong>what a ruling requires</strong>, not only to a status or a figure — and a sibling's PR comment relaying a ruling is exactly as secondary as a source file's <code>## Status</code> note. The three readings differ in <em>what kind of object</em> they constrain (a matrix, its symmetric part, its character), so getting the reading wrong does not shift a threshold, it changes which theorem is relevant at all. This was the <strong>second</strong> propagation of the same wrong reading — AGENTS.md's note on this ruling records it being written as <code>Matrix.PosSemidef</code> and corrected 2026-09-14 (<a href="../qou-99qc/"><code>qou-99qc</code></a>).</p>
+<p>Cost: a true claim retracted, three declarations written against a parked question, and the wrong framing pushed to five artifacts before a re-read caught it. All five corrected (<a href="https://github.com/litlfred/qou/commit/ae00c24c80"><code>ae00c24c80</code></a>): audit doc §4 + §7 + §9, the Lean docstring, the PR body, a correction comment to the siblings, and this entry.</p>
+<p>Head <a href="https://github.com/litlfred/qou/commit/ae00c24c80"><code>ae00c24c80</code></a>; <code>lean</code>-direct <code>-DautoImplicit=false -s 65536</code> exit 0, zero warnings, no <code>sorryAx</code>. <strong>The arity result is untouched under all three readings</strong> — step 11's Lean carries no PSD hypothesis at all.</p>
+<h3>2026-09-19 — the route to scope-(b) SHARPENED by sibling <a href="https://github.com/litlfred/qou/pull/7418">PR #7418</a>, and step 11 constrains that arc's hand-off</h3>
+<p>Found by sweeping open sibling PRs, not by being told. <strong><a href="https://github.com/litlfred/qou/issues/7418">#7418</a> (<a href="../qou-2ss0/"><code>qou-2ss0</code></a>, branch <code>claude/trusting-planck-wncjcc</code>, OPEN — not on <code>main</code>)</strong> formalises the chain trace factorisation, and it changes the follow-up this bean records. Verified at source, not from its PR body.</p>
+<p><code>QOU/MathlibExt/SingleCrossingChainFactorizes.lean</code> — 23 declarations, sorry-free — proves the chain trace factorises and the three-body cumulant vanishes identically, from</p>
+<pre><code>DisjointBlockMultiplicative T :  ∀ n, ∀ a ∈ H n, ∀ b ∈ shifted n,  tr (a * b) = tr a * tr b
+</code></pre>
+<p>which <strong>is</strong> the disjoint-block form of the connected-sum multiplicativity step 11's §2 mechanism invokes; <code>singleCrossingJoin_of_disjointBlock</code> derives the one-crossing join from it in three tactic lines.</p>
+<p><strong>Step 11 stays scope-(a), for three reasons the file states about itself:</strong> <code>TowerSpan</code> is unproved, <strong>has no Hecke instance</strong>, and is <strong>not provable from <code>MarkovTrace</code></strong> (its docstring cites AGENTS.md §"Axiomatization is NOT a Proof" and says the bond product is <em>"still not unconditionally derived"</em>); it is on an <strong>open PR, not in the product</strong> (the <a href="../qou-3v8h/"><code>qou-3v8h</code></a> lesson); and its satisfiability witness is <strong>degenerate by its own admission</strong> — the only model is <code>R</code> with <code>⊥ = ⊤</code>, since Mathlib has no Hecke tower, so nothing yet connects the abstract <code>MarkovTrace</code> to the Hecke Markov trace on braid closures. That last step is the one §2 would actually need and it is <strong>not</strong> established.</p>
+<p><strong>But the follow-up I recorded is superseded.</strong> It said <em>"formalise connected-sum multiplicativity — session-scale, not started."</em> The gap is now <strong><code>TowerSpan</code> + instantiating the abstract tower at the Hecke tower</strong>; the sibling's own phrase for the first half is <em>"one classical, citable structure theorem rather than two independent unknowns."</em> Sharper target, and a different question from the one put to the owner.</p>
+<p><strong>Two-way: step 11 constrains <a href="https://github.com/litlfred/qou/issues/7418">#7418</a>'s hand-off, which names this bean.</strong> That PR ends by saying route (b) <em>"needs a word whose interfaces are adjacent and non-commuting. Which word is selected is the γγ / confinement-SDP question (<a href="./"><code>qou-ales</code></a>, <a href="../qou-99qc/"><code>qou-99qc</code></a>)."</em> Step 11 answers part of it: the <code>H₆</code> interface is the <strong>single</strong> generator <code>2</code>, every γγ vertex occupies <strong>two adjacent</strong> generators and must borrow one from a nucleon, and the response is one-body at <strong>every</strong> placement. So an adjacent-and-non-commuting interface pair cannot be had by re-placing a γγ vertex on this interface — the obstruction is the <strong>arity of the functional</strong>, not the geometry of the choice. Whatever word that arc needs is not in the four-placement family.</p>
+<p><strong>Third point, independent agreement:</strong> <a href="https://github.com/litlfred/qou/issues/7418">#7418</a>'s C9 (<em>"the corpus's bond-product grounding cites a theorem whose hypothesis the production word fails"</em>) is §6b's finding from the other side — <code>ProductionChainBondProduct</code>'s strand-window hypotheses are sufficient-not-necessary. Two arcs, two methods, same conclusion about the same citation.</p>
+<p>Recorded as §7b of the step-11 audit; §7 reason 3 re-scoped from "not formalised" to "conditionally formalised on an open PR". Coordination comment posted on <a href="https://github.com/litlfred/qou/issues/7418">#7418</a>.</p>
+<p><strong>2026-10-11 — strand-count tower of γγ production</strong> (<a href="https://github.com/litlfred/qou/issues/7727">issue #7727</a>, branch <code>claude/gg-production-ntower-2026-10-11</code>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/gg_ntower"><code>computations/probes/gg_ntower/</code></a>). Pre-registered (4544d19380) before computing. Collisions V_i = σ_iσ_{i+1}⁻¹ (and the bare U_i = σ_iσ_{i+1}, separate column) placed with a rigid shift s ∈ {0, ±1, ±2, +3}, up to 9 strands; strands closed from the top by the convention-D Markov conditional expectation; reading 3 tested at every level. Exact over ℚ(q); 5/5 checks.</p>
+<ul>
+<li>s = +1 telescopes in any group: V_0⋯V_{k−1} = σ_0σ_k⁻¹ (Lean <code>QOU/QBeta/GammaGammaStaircaseTelescopes.lean</code>, sorry-free). Degenerate.</li>
+<li>s = −1, ±2, +3: no k admissible, for either vertex. After three collisions closed down to three strands, χ_(2,1) is already negative at q = 1 (−1/4 or −1/16) and stays negative for every q > 1.</li>
+<li>Only s = 0 (all collisions on the same three strands, k = 3, 6) confines. Its χ_(2,1) leaves the q = 1 value at h⁴; the climbing placements leave at h¹ or h².</li>
+<li>Scope (a): rigid shifts with top closing only. Jones pair creation, bottom closing, quarks, gluons and two nucleons were not tested. Selection stays open.</li>
+</ul>
+<p><strong>2026-10-12 — 🟧 OWNER RULING (chat): "every level" means EVERY STRAND COUNT, not only H_{3k}.</strong> Asked in session <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a> with two options (1 every strand count m = 3..n; 2 only the nucleus levels H_3, H_6, H_9, …). Owner chose 1. Measured consequence on the <a href="https://github.com/litlfred/qou/issues/7733">#7733</a> witness: five rows pass at level 3 and fail only at an in-between level (V s=+1 k=2 at 4; V s=+1 k=3 at 5; V s=−1 k=2 at 4; U s=+1 k=2 at 4; U s=−1 k=2 at 4). Under reading 2 they would be admissible; under the ruled reading 1 they are excluded, which is what <a href="https://github.com/litlfred/qou/issues/7733">#7733</a> reported. None is a genuine cascade (s=+1 telescopes to σ₀σ_k⁻¹; s=−1 k=2 is two collisions sharing two strands). Bean stays open (rule 13a).</p>
+<h2>2026-10-11 — quark template tracked order by order in q (reading 3)</h2>
+<p>Probe <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/quark_template"><code>computations/probes/quark_template/</code></a> (pre-registered at 6b9dd5d172; exact over Q(q); 4/4 checks).</p>
+<ul>
+<li><strong>Flavour is invisible at order t⁰</strong> (t = q − 1): since σ⁻¹ = σ − h, every quark letter equals σ at q = 1, all 8 template variants give the same element, and χ_(2,1) = 0 there. So reading 3 holds with equality at order zero for every template. The verdict is decided at order t¹ (where the sign bits enter), or at t³ when t¹ cancels. No verdict flips between truncation orders t¹…t⁶ or across the sub-interval of (1, ∞) containing q₀.</li>
+<li><strong>k = 0, builder placement:</strong> the corpus template (u = σ, d = σ⁻¹, ud = average) FAILS reading 3 for both nucleons (χ_(2,1) = −0.09198 p, −0.18200 n). Its sign changes exactly at q<em>² + q</em>⁻² = 1 + 2cos(2π/7), q* = 1.27890, above q₀. Every bar-swapped template (u = σ⁻¹, d = σ) passes for both nucleons, under every pair rule. The two flavour-blind templates also pass.</li>
+<li><strong>With the gluon pair σ₀σ₀:</strong> no template passes for both nucleons.</li>
+<li><strong>Placement varied too:</strong> the corpus template has 4/8 admissible placements per nucleon; the builder's is not one of them. So reading 3 constrains sign map and placement jointly, not the template alone.</li>
+<li><strong>Tension, unresolved:</strong> this bean's 2026-09-05 "swap refuted" rests on a comparison with measured binding data, which cannot select under the no-fitting rule. Reading 3, the ruled derived test, points to the swap at k = 0 and the builder placement. This is an owner decision. The bean stays open.</li>
+</ul>
+<h2>🟧 OWNER RULING 2026-10-12 — quark sign map: option 4, derive it, do not pick it</h2>
+<p>Asked in the six-part frame on <a href="https://github.com/litlfred/qou/pull/7718">PR #7718</a> (comment 6130340849). The four options were: 1 keep S+ (status quo); 2 adopt the swap S− (u = σ⁻¹, d = σ), which passes reading 3 at the builder placement; 3 keep S+ and move the letters to placement 011 or 100; 4 pick nothing by hand. <strong>The owner chose 4.</strong> The quark sign map and the letter placement must be outputs of the γγ construction plus reading 3 at every tower level (<a href="./"><code>qou-ales</code></a>), not a template choice. The template stays open and nothing is re-scored. The dashboard knowingly keeps scoring an element that reading 3 rejects until a derivation lands. The 2026-09-05 data-based "swap refuted" in <a href="../qou-y2np/"><code>qou-y2np</code></a> is a comparison with data, so it counts as a selection neither way. This bean stays open (rule 13a). Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<p><strong>2026-10-11 — H_9: reading 3 tracked up the tower (<a href="https://github.com/litlfred/qou/issues/7701">issue #7701</a>, <a href="https://github.com/litlfred/qou/pull/7702">PR #7702</a>).</strong> Pre-registered (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ales_h9/preregistration.md"><code>computations/probes/ales_h9/preregistration.md</code></a>, committed before any H_9 number), then computed at 60 dps, proton pin, convention D; H_6 diproton ratio reproduced to 4.7e-60 before H_9 was trusted. Blocks at H_9: (9),(8,1),(7,2),(6,3),(5,4), dims 1/8/27/48/42; <code>y_λ = 0</code> exactly on every ≥3-row shape at n = 3, 6, 9.</p>
+<p><strong>Finding (scope (a), this candidate set only):</strong> the tower REJECTS nothing and ADMITS everything H_3 rejected. All 19 homogeneous words (core, 16 k = 0 words, both live elements) are reading-3-feasible at H_6 and H_9 with no bond and with <code>G³</code> on every interface; the 10 H_3-rejected ones (incl. LIVE_p, LIVE_n) are admitted. Compositions: pp/pn/nn 16 YY + 65 admitted of 81; ³He (p|p|n) and ³H (p|n|n) 64 YY + 665 admitted of 729; 0 rejected anywhere. Mechanism (hypothesis H1′, SU(2) Clebsch–Gordan branching of the two-row blocks, (3) = spin 3/2, (2,1) = spin ½; verified on 8433 free characters to 5e-25, NOT Lean-proved): homogeneous feasibility is <code>x = χ_(2,1)/χ_(3) ≥ 0 / −1/2 / −0.389489</code> at H_3 / H_6 / H_9 (binding blocks (2,1) / (5,1) / (5,4)); candidates span x ∈ [−0.3315, 1.994]. Thresholds are NOT monotone in A (m = 1…8: 0, −0.5, −0.389, −0.634, −0.552, −0.707, −0.643, −0.754; odd A tighter), so the tower is not a one-way filter in general.</p>
+<p><strong>Owner decision raised, not taken:</strong> which algebra "reading 3 on the whole element" (2026-09-13) means — nucleon in H_3 (status quo; live element stays excluded), nucleus in H_{3A} (admits everything here; live element re-admitted), or every level (coincides with H_3 on this family). Default: H_3, nothing changes. Framed in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ales_h9/results.md"><code>computations/probes/ales_h9/results.md</code></a>. Status stays in-progress (rule 13a).</p>
+<p><strong>2026-10-11 — 🟧 OWNER RULING (thread chat, ofri, verbatim): "3... but let's go through γγ production step by step to get to one and two nucleons. each collision/interaction shifts things up the tower".</strong> Option 3 of the <a href="https://github.com/litlfred/qou/issues/7702">#7702</a> decision: <strong>reading 3 applies at EVERY level of the tower</strong> (nucleon in H_3, A nucleons in H_{3A}, all checked). On the <a href="https://github.com/litlfred/qou/issues/7702">#7702</a> family this coincides with the H_3 verdicts; the live element stays excluded. Next: walk γγ production step by step, tracking the tower level of each collision (h-order and n). Walk-through: /mnt/project-files/qbeta-ohara/gg-production-walkthrough.md. Bean stays open (rule 13a).</p>
+<p><strong>2026-10-12 — <a href="https://github.com/litlfred/qou/issues/7702">#7702</a> x <a href="https://github.com/litlfred/qou/issues/7733">#7733</a> fold-in.</strong> <a href="https://github.com/litlfred/qou/issues/7702">#7702</a> results.md now records (a) that the owner's every-level ruling (option 3) coincides with H_3 on its families, so nothing is re-scored, and (b) <a href="https://github.com/litlfred/qou/issues/7733">#7733</a>'s complementary negative: climbing by single collisions never confines, while composing confined triples always does (in these families). Confinement is per-triple, same-strand; the multi-nucleon levels add no selection beyond H_3. Scope (a). Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<p><strong>2026-10-12 — <a href="https://github.com/litlfred/qou/issues/7733">#7733</a> closure comparison (pre-registered 152a15575e, 4/4 checks; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gg_ntower/closures_results.md"><code>gg_ntower/closures_results.md</code></a>).</strong> Top, bottom, and the Jones-projection pair closure (cap–cup, from the top and from the bottom) were computed exactly in ℚ(q).</p>
+<ul>
+<li>No closure confines any climbing placement (s = −1, ±2, +3), for either vertex, up to n = 9.</li>
+<li>Verdicts differ only on the degenerate s = +1 staircase σ₀σ_k⁻¹.</li>
+<li>Top vs bottom differ only where the q = 1 residue is a transposition: the surviving oriented crossing decides at t¹, since V flips to V⁻¹.</li>
+<li>The pair closure evaluates the annihilated singlet pair at −q⁻¹, which flips the trivial block negative for s = ±2, +3.</li>
+<li>K4 confirms the Jones absorption law on characters under convention D; the Lean class stays open.</li>
+</ul>
+<p>Scope (a); bean stays open. Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<p><strong>2026-10-12 — option 4, step 1 (<a href="https://github.com/litlfred/qou/issues/7754">issue #7754</a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/gg_quark_letters"><code>computations/probes/gg_quark_letters/</code></a>).</strong> Pre-registered at bca743c8b98, 4/4 checks, exact over ℤ[h]. The confined core V³ = (σ₀σ₁⁻¹)³ = 1 + h²(T_{s₀s₁} − T_{s₁s₀}) + h³(σ₁ − σ₀) + O(h⁴).</p>
+<ul>
+<li>It has <strong>no h¹ term</strong>, so it supplies no first-order (flavour) content.</li>
+<li>Every deviation up to h³ is <strong>odd under σ₀↔σ₁</strong>, because φ(V) = V⁻¹: it measures the vertex orientation.</li>
+<li>Its first single letters are the antisymmetric pair +σ₁ − σ₀ at h³.</li>
+</ul>
+<p>The bare U = σ₀σ₁ is φ-symmetric at every power and cannot separate the generators. No flavour dictionary is derived: generator signs are not flavour signs without a placement rule. Nothing is adopted; the bean stays open. Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<p><strong>2026-10-12 — option 4, step 2 (<a href="https://github.com/litlfred/qou/issues/7777">issue #7777</a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/gg_quark_letters_tl"><code>computations/probes/gg_quark_letters_tl/</code></a>).</strong> Pre-registered at 59fcf0d0594, 3/3 checks. In the Jones (Temperley–Lieb) basis, every template letter is c·1 − [2]_q·e_g, with the <strong>same</strong> cap–cup coefficient for every flavour.</p>
+<ul>
+<li>Flavour is the bar parity of the through coefficient c ∈ {q, q⁻¹, [2]/2}, and the pair content is flavour-blind.</li>
+<li>V = 1 − [2]q⁻¹e₀ − [2]q·e₁ + [2]²e₀e₁: one through-parity of each, with cross-weighted cap–cups.</li>
+<li>V³ has through coefficient 1 and flip-odd pair content from t².</li>
+<li>S+ vs S− on the neutron differs at t¹ only in the through coefficient.</li>
+</ul>
+<p>A derivation of the sign map must therefore fix each produced line's through parity; the pair structure cannot. Nothing adopted; the bean stays open. Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<p><strong>2026-10-13 — option 4, step 3 (<a href="https://github.com/litlfred/qou/issues/7777">issue #7777</a>, <a href="https://github.com/litlfred/qou/pull/7781">PR #7781</a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/gg_quark_letters_parity"><code>computations/probes/gg_quark_letters_parity/</code></a>).</strong> Pre-registered at 74045a7695d, 4/4 checks, exact over ℚ(q). Five candidate rules for deriving a quark letter's through parity from γγ, including the owner-requested Jones-pair closure.</p>
+<ul>
+<li><strong>No rule fixes the flavour sign map (outcome iv).</strong> Every rule depends only on the generator, so proton and neutron get the same element; u ↔ q versus u ↔ q⁻¹ is a bar-swapped pair that nothing in V, V³ or its closures distinguishes.</li>
+<li><strong>Generator parities disagree (outcome iii):</strong> vertex inheritance gives (g0, g1) = (q, q⁻¹), the h³ residue the opposite, pair-production balance [2]/2 on both.</li>
+<li><strong>Jones-pair closure:</strong> on one vertex it returns the other crossing with its own parity only for the adjacent closure (ambiguous overall); on the core V³ no closure gives q^{±1}, since every survivor coefficient has (q²−1)² in its denominator.</li>
+<li>No rule fixes the placement.</li>
+</ul>
+<p>The gap is a flavour-to-line dictionary, possibly from a construction above three strands. Nothing adopted; the bean stays open (rule 13a). Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>2026-11-15 — re-scoped by the γγ rule</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Progress Update (Round 67 — <a href="https://github.com/litlfred/qou/pull/8279">PR #8279</a>)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8279"><code>litlfred/qou#8279</code></a> (branch <code>feat/round67-diproton-coordination-markov-cut-parity-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/cfebb01621939a34b7b6881f7cb1f8c1de011515"><code>cfebb01621939a34b7b6881f7cb1f8c1de011515</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/6ad7f37ff2f830c6b6b24c3e111bd408c518e8e6"><code>6ad7f37ff2f830c6b6b24c3e111bd408c518e8e6</code></a>).</li>
+<li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/Mass/DiprotonResponseClosedForm.lean (</code>classical_values_at_one<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
+<li><strong>80-dps Witness</strong>: <code>computations/probes/diproton_coordination_markov_cut_parity_probe.py</code> (<code>scriptHash: 54f10b23e4d2</code>) + <code>test/results/witnesses/diproton-coordination-markov-cut-parity.witness.json</code> (<code>allPassed: true</code>).</li>
+</ul>
+<h2>2026-11-20 — <a href="https://github.com/litlfred/qou/pull/8564">PR #8564</a> (branch claude/qbeta-gg-sdp-base-2026-11-20): γγ + every-level reading 3 per nucleus, and the Q_β it gives on the ruled base</h2>
+<p>Pre-registered (b3a70fdf25). Lean QOU/QBeta/GammaGammaSdpQBetaBase.lean (8 declarations, lean -DautoImplicit=false -s 65536 exit 0, no sorryAx, negative controls fail as expected): TowerFrobeniusFeasible / TowerSelected (reading 3 on the whole word at every tower level, generic ring); frobeniusSelected_ten_unique (the selection over V^k, k &#x3C;= 10, is V^3 only); qbeta_delta_vanishes_of_frobeniusSelected (|eps W_n - eps W_p| * E0 = 0 for every eps); negative control feasible_pair_delta_ne_zero (V^3 and V^6 both feasible, separated by length). Probe computations/probes/qbeta_gg_sdp_base/ (13/13, 60 dps, proton pin, no AME): p and n survivors both {V^3, V^6, V^9}; 2H = pp = nn as words, 81/225 pass at H_6 and H_3 (bond P^3 or P^6 at all four placements); Q_beta on z_D with tower E0 = 0 for the cost-minimal p = n = V^3, and 0.01820 / 0.03022 / 0.04842 MeV for unequal survivor pairs (reported, not ranked; picking p != n by Q_beta would be a fit). Scope (a); agrees with the 2026-11-15 route-3 synthesis on <a href="../qou-99qc/">qou-99qc</a>. Bean stays open (rule 13a): a flavour ingredient is still missing.</p>
+<p><strong>2026-11-20T14:40:21Z — OWNER RULING (Carl, session 01VQDpPd): record Q_β = 0 as the γγ base's scope-(a) prediction; derive flavour on the U_q / weight side.</strong>
+<a href="https://github.com/litlfred/qou/pull/8564">PR #8564</a>: under γγ words + reading 3 (whole word, every tower level) p and n share the survivor set {V³,V⁶,V⁹}; minimal cost p = n = V³ ⇒ Q_β = 0 on the ruled z_D base (Lean qbeta_delta_vanishes_of_frobeniusSelected, frobeniusSelected_ten_unique). Scope (a): the grammar carries no flavour index; the ruling is not excluded. Assigning different survivors to p and n by Q_β is a fit (not adopted). Next: T³-graded split of the trace on V³ (follow-up task opened). Scorecard unchanged. Bean stays open.</p>
+<p><strong>2026-11-20T14:44:09Z — CORRECTION to the entry above (owner, 15:43).</strong> The "Q_β = 0" result of <a href="https://github.com/litlfred/qou/pull/8564">PR #8564</a> is for the OLD γγ reading only (GammaGammaWordSelection.GammaGammaWord = products of bare σᵢσᵢ₊₁⁻¹; no colour weights, no chirality). It is NOT the prediction of the canonical four-term coloured photon def:photon γ(φ)=1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁ (<a href="https://github.com/litlfred/qou/issues/8367">#8367</a>), whose two-photon product carries independent chiral L₊/L₋ coefficients, nor of the bar-odd (sinh) channel where Q_β lives. "The grammar cannot separate n from p" was mis-stated. Selection is being redone with the four-term chiral photon + odd channel (branch claude/qbeta-flavour-weight-split-2026-11-20).</p>
+<h3>2026-11-20 ~20:30 — N2 (<a href="https://github.com/litlfred/qou/pull/8636">PR #8636</a>): reading 3 and the nucleon label</h3>
+<p>The ruled reading 3 has no state argument, so it cannot select different words for n and p. A state-weighted variant (positivity of tr(Π^λ_s ρ(w)) on the nucleon's own weight space) is provably n/p-blind on three strands (<code>QOU.QuarkState.NucleonStateWeighted.feasible_iff</code>, scope b). On four strands with a lepton strand (choice C-lep) the characters differ on n⊗ν vs p⊗e, but at q₀ the selected element is the same for both: {V₁V₂ = σ₁σ₃⁻¹, V₂V₁}, 4 crossings, below the H₃ survivor V³. The coincidence holds on (1, q*), q<em>⁶ = q</em>² + 1 (q* = 1.150964), and breaks above. Note for this bean: once strand-4 letters are admitted, the minimal γγ survivor is a 4-crossing quark–lepton word, not V³. That changes what "the selected word" is whenever a fourth strand is in scope; owner call whether it is.</p>
+<h2>2026-11-21 — selection over all k; how much of the scored Q_β the word fixes (<a href="https://github.com/litlfred/qou/pull/8747">PRs #8747</a>, <a href="https://github.com/litlfred/qou/issues/8752">#8752</a> merged; <a href="../qou-99qc/">qou-99qc</a> audit §17)</h2>
+<ul>
+<li><code>GammaGammaSelectionAllK.lean</code> (sorry-free): reading 3 selects β_Bor = V³ among ALL non-empty γγ words of H₃ on 1 &#x3C; q ≤ 23/20, and it is the unique selection. Only V¹ and V² infeasible, V³ feasible and cost 2k are used.</li>
+<li>"V^k feasible ⇔ 3∣k" is FALSE at q₀ (measured at 60 digits): θ = 2π/3 + 0.025423. The first violation is k = 23 (≡ 2 mod 3, feasible); the first infeasible multiple of 3 is k = 63. The selection is unaffected.</li>
+<li>D1 = A: ε_flavour(X) = −h·tr_W(X)/[2]³, and tr_W(V³) = 3 − h⁴[3] (<code>FlavourSplitWordShare.lean</code>, sorry-free). The word fixes −0.194 % of the scored 0.325434 MeV. The other 99.8 % comes from the T³ split, the K-weight, [2]³ and E₀, none of which the selection rule supplies.</li>
+<li>Still open.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

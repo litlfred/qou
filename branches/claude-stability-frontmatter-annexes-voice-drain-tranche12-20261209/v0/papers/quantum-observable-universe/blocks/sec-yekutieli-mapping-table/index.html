@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec:yekutieli-mapping-table</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-yekutieli-mapping-table",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:yekutieli-mapping-table",
+  "kind": "prose",
+  "cites": [
+    "references/yekutieli2008",
+    "references/yekutieli2009",
+    "references/yekutieli2010",
+    "references/yekutieli2015",
+    "references/yekutieli2015-twisted-dq"
+  ],
+  "text": "yekutieli-mapping-table.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/sec-yekutieli-mapping-table/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>sec:yekutieli-mapping-table</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/sec-yekutieli-mapping-table</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:yekutieli-mapping-table">en/quantum-observable-universe/#sec:yekutieli-mapping-table</a>.</p>
+<section class="fa-node-text">
+<p><a href="../../../../../en/quantum-observable-universe/#tab:yekutieli-mapping">Table</a> summarises the correspondence between the
+core structures of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">Quantum Observable Universe</a> and the formal results
+of Yekutieli on central extensions of gerbes, twisted deformation
+quantization, and nonabelian multiplicative integration.</p>
+<div class="fa-tex"><a id="tab:yekutieli-mapping"></a><div class="tex-ph"><strong>[Table: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{4.2cm}p{4.8cm}p{4.5cm}}
+\hline
+\textbf{QOU concept} &amp; \textbf{Yekutieli counterpart} &amp; \textbf{Reference} \\
+\hline
+Recursive Brane Tower $\{\mathcal{S}_n\}$
+  (Def.~<a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">def:recursive-brane-tower</a>)
+  &amp; Central extension of gerbes
+    $\mathfrak{G}_{n+1} \to \mathfrak{G}_n$
+  &amp; <span class="cite" data-keys="yekutieli2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>, Thm. 3.13, \S6]</span> \\[6pt]
+Quantum Characteristic Classes $\kappa_n \in H^2(M, \mathcal{B})$
+  (Def.~<a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">def:quantum-characteristic-classes</a>)
+  &amp; Obstruction classes for lifting in central extensions ($= 0$ for $\mathcal{B} = \mathcal{O}_M^{\times}$ on curves)
+  &amp; <span class="cite" data-keys="yekutieli2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>, \S4, Def. 4.15]</span> \\[6pt]
+Kummer / discrete-band sectors ($\chi(\mathcal{S}) \bmod n \neq 0$)
+  (Thm.~<a href="../../../../../en/quantum-observable-universe/#thm:qu-to-qou">thm:qu-to-qou</a>, Rem.~<a href="../../../../../en/quantum-observable-universe/#rem:fermionic-twisted-sectors">rem:fermionic-twisted-sectors</a>)
+  &amp; Non-trivial $n$-th-root obstructions in $H^2(\mathcal{S}, \mu_n)$ when $n \nmid \chi(\mathcal{S})$
+  &amp; <span class="cite" data-keys="yekutieli2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>, Thm. 4.17]</span> \\[6pt]
+Direct Limit Algebra $\mathcal{A}_\infty$
+  (Def.~<a href="../../../../../en/quantum-observable-universe/#def:direct-limit-algebra">def:direct-limit-algebra</a>)
+  &amp; Global sections of a sheaf of twisted deformation algebras
+  &amp; <span class="cite" data-keys="yekutieli2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2008/">Yekutieli 2008</a>]</span> \\[6pt]
+Global gluing of $\mathcal{A}_\infty$
+  (Prop.~<a href="../../../../../en/quantum-observable-universe/#prop:global-gluing">prop:global-gluing</a>)
+  &amp; Yekutieli's twisted quantization map on algebraic varieties
+  &amp; <span class="cite" data-keys="yekutieli2015-twisted-dq">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2015-twisted-dq/">Yekutieli 2015</a>, Thm. 0.10.1]</span> \\[6pt]
+Vacuum State $\tau$
+  (Prop.~<a href="../../../../../en/quantum-observable-universe/#prop:vacuum-state">prop:vacuum-state</a>)
+  &amp; Unique MC element in the pronilpotent DG Lie algebra
+  &amp; <span class="cite" data-keys="yekutieli2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2009/">Yekutieli 2012</a>]</span> \\[6pt]
+Mass Identity (Def.~<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">def:mass-identity</a>)
+  &amp; Nonabelian multiplicative integral; 2D nonabelian Stokes theorem
+  &amp; <span class="cite" data-keys="yekutieli2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2015/">Yekutieli 2015</a>, Ch. 5--6]</span> \\[6pt]
+Aether field $q(p)$
+  (Def.~<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">def:aether-parameter</a>)
+  &amp; Local twisted deformation parameter; MC element varying over $M$
+  &amp; <span class="cite" data-keys="yekutieli2008 yekutieli2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2008/">Yekutieli 2008</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2009/">Yekutieli 2012</a>]</span> \\[6pt]
+$\mathrm{SU}_q(2)$ gauge flow
+  (Def.~<a href="../../../../../en/quantum-observable-universe/#def:quantum-gauge-group">def:quantum-gauge-group</a>)
+  &amp; Pronilpotent deformation of the coordinate algebra
+  &amp; <span class="cite" data-keys="yekutieli2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2008/">Yekutieli 2008</a>, \S2]</span> \\[6pt]
+Descartes condition $\chi(\mathcal{S}) = -6$
+  (\hyperref[def:archimedean-condition]{Def.~\ref*{def:archimedean-condition}};
+  authoritative statement and proof in
+  \hyperref[chap:brings-surface]{Chapter~\ref*{chap:brings-surface}})
+  &amp; Reeb Euler class $e(\xi) = -6 \in H^2(\mathcal{S}, \mathbb{Z})$; Kummer persistence $-6 \bmod n \neq 0$ for $n \nmid 6$ ($H^2(\mathcal{S}, \mathcal{O}^\times) = 0$)
+  &amp; <span class="cite" data-keys="yekutieli2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>]</span>; Thm.~<a href="../../../../../en/quantum-observable-universe/#thm:qu-to-qou">thm:qu-to-qou</a> \\[6pt]
+Cosimplicial crossed groupoid
+  (Prop.~<a href="../../../../../en/quantum-observable-universe/#prop:cosimplicial-crossed-groupoid">prop:cosimplicial-crossed-groupoid</a>)
+  &amp; Cosimplicial object in crossed groupoids; \v{C}ech nerve of a gerbe
+  &amp; <span class="cite" data-keys="yekutieli2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>, \S1--2]</span> \\[6pt]
+Twisted $2$-cocycle $d(g_{ijk}) = a \cdot g \cdot a^{-1}$
+  (Prop.~<a href="../../../../../en/quantum-observable-universe/#prop:descent-condition">prop:descent-condition</a>)
+  &amp; Twisted \v{C}ech cocycle in $H^2(M, \mathcal{O}_M^\times)$
+  &amp; <span class="cite" data-keys="yekutieli2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>, Def. 4.15, Thm. 4.17]</span> \\
+\hline
+\end{tabular}
+\caption{Categorical mapping between QOU structures and Yekutieli's results.}
+\label{tab:yekutieli-mapping}
+\end{table}</pre></details></div></div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/yekutieli-mapping-table.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/yekutieli-mapping-table.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>sec:yekutieli-mapping-table</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>cites</dt><dd><ul><li>references/yekutieli2008</li><li>references/yekutieli2009</li><li>references/yekutieli2010</li><li>references/yekutieli2015</li><li>references/yekutieli2015-twisted-dq</li></ul></dd>
+<dt>text</dt><dd>yekutieli-mapping-table.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

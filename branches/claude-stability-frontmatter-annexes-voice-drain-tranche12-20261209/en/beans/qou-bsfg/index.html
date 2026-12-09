@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAST qou-301d: the multiplicativity discharge drops one loop factor, and its 'falsifiable content' is x-x=0 (qou-bsfg)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bsfg",
+  "dcterms:title": "ROAST qou-301d: the multiplicativity discharge drops one loop factor, and its 'falsifiable content' is x-x=0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T13:46:58Z",
+  "dcterms:modified": "2026-08-30T14:32:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bsfg--roast-qou-301d-the-multiplicativity-discharge-drop.md"
+  },
+  "dcterms:description": "Red-team of `6033ea80f7` (`QOU.MathlibExt.MarkovTraceMultiplicative` + the\n`ArchimedeanTraceBridge` capstone), which closed `qou-301d` as\n*\"multiplicativity DISCHARGED via route B\"*.\n\n**Credit first, because most of this is right.** Route-B scoping (algebraic\nOcneanu trace, no link diagrams) was the correct call and matches `qou-dyij`'s own\nroast. Generic `CommRing`, no QOU dependency, genuinely Mathlib-upstreamable.\nSorry-free, axioms clean. And the file's §Scope paragraph is *honest*: it says in\nso many words that `IsJuxtaposition` is a definition and that amplitude-is-trace\nstays an input. The problems below are all in the gap between that paragraph and\nthe headline claims in the same commit.\n\n## 1. The physical gloss drops exactly one loop factor — and the corpus holds the counterexample\n\n`freeEnergy_juxtapose_trivial`: *\"Adding an unlinked trivial component costs no\nfree energy … a disjoint trivial component contributes nothing to the mass, **as it\nmust**.\"*\n\nIt must not. [`_li_2_q_util.py:777-783`](computations/_li_2_q_util.py) records that\na Markov closure of an `n`-strand braid is normalised by **the loop value raised to\n`n−1`**. Juxtaposing an `m`-strand and an `n`-strand braid takes the normaliser\nfrom `δ^{m−1}·δ^{n−1} = δ^{m+n−2}` to `δ^{m+n−1}` — **one factor of `δ`\nunaccounted**, every time.\n\nMeasured at the proton-pinned `q₀ = 1.1099785827513808`:\n\n| quantity | value | `log` |\n|---|---|---|\n| canonical (Wenzl) loop `δ = [2]_q = q + q⁻¹` | 2.01089686671 | **0.6985808249** |\n| convention-C loop `δ_C = √q + 1/√q` | 2.00272236386 | 0.6945074369 |\n| **cost the Lean assigns** | — | **0** |\n\nSo one juxtaposition is off by ≈ **0.699** in free energy, and ⁴He (four\ncomponents, three juxtapositions) by ≈ **2.096**. Not a rounding matter.\n\n**Watch the square.** The source line reads `q + 2 + q⁻¹ = 4.0109`, which is\n`δ_C²` — a loop value raised to `n−1 = 2` for a 3-strand closure, **not** the loop\nvalue. I first took it for `δ` and got `log = 1.389`, i.e. exactly 2× the truth.\nAnyone re-deriving this should quote `δ = [2]_q`, not `q + 2 + q⁻¹`.\n\n**Why the Lean still checks.** `markovTrace_juxtapose_one` gets `1` from\n`Matrix.trace_one` over `Unit`, i.e. from `Fintype.card Unit = 1` — a fact about\nthe *index type*, not about strands. The theorem is true; the sentence attached to\nit is a claim about knots that the corpus refutes.\n\n## 2. Connected sum ≠ disjoint union, and the file's title asserts the implication\n\nTitle: *\"MULTIPLICATIVE under juxtaposition (disjoint-strand product), **hence**\nunder connected sum.\"* The `hence` is false, and it is item 1 seen structurally.\nThe Kronecker product models the **disjoint union**. For the normalised Jones\npolynomial, `V(K₁ # K₂) = V(K₁)·V(K₂)` exactly, while\n`V(K₁ ⊔ K₂) = δ·V(K₁)·V(K₂)`. **You get one or the other, never both** — and the\ncommit claims both, which is precisely how the missing `δ` hides.\n\n## 3. Net new formal content is zero; the hypothesis was renamed, not discharged\n\n* `trace_kron … := Matrix.trace_kronecker A B` — term-mode, an alias.\n* `IsJuxtaposition A B C : Prop := C = A ⊗ₖ B` — a **definition**.\n* so `markovTrace_juxtapose (h : C = A ⊗ₖ B)` is `trace_kronecker` after one `rw`.\n\nWhat was ever open was never *\"is `tr(A⊗B) = tr A · tr B`\"* (Mathlib has it) but\n*\"does the assembly amplitude factorise\"*. That is now spelled `IsJuxtaposition`\nand is still assumed. The bean says the earlier roast's prediction — *\"the\nassumption relocates; it does not vanish\"* — **\"held exactly\"**, and then marks the\nbean DONE. Both cannot be true: if the assumption relocated, multiplicativity is\nrestated, not discharged.\n\n## 4. The \"falsifiable content of the whole bridge\" is `x − x = 0`\n\n`binding_juxtapose_eq_zero` is docstringed as *\"the falsifiable content of the\nwhole bridge\"*. Its proof is `rw [freeEnergy_juxtapose h hA hB]; ring` — after the\nrewrite the goal is literally `(a + b) − (a + b) = 0`. It is an identity. Nothing\nabout it can fail.\n\n## 5. A section promises `n` and delivers 2, citing an induction that does not exist\n\n§*\"Extensivity: `n` disjoint components multiply\"* contains only `trace_kron_self`\n(`k = 2`), whose docstring reads *\"stated for the two-fold case plus induction\nbelow\"*. That is the file's **only** occurrence of the word \"induction\", and the\nfile ends 25 lines later. Extensivity over `A` nucleons is exactly what the mass\nformula needs. (`ArchimedeanTraceBridge.freeEnergy_prod` already has the\n`Finset.prod` form, so the gap is coverable — the section header just overstates.)\n\n## 6. \"BOTH bridge hypotheses from the juxtaposition alone\"\n\n`markovTrace_juxtapose_pos` takes `0 < A.trace` and `0 < B.trace` as hypotheses.\nThat is **preservation** under juxtaposition, not supply from it.\n\n## 7. The deepest point, which the prior roast made and the discharge does not touch\n\nBinding lives in `I ≠ 1` — the *failure* of juxtaposition. `binding_juxtapose_eq_zero`\nproves binding is zero exactly where there is no physics, so the whole file is about\nthe reference state. And `QOU.Mass.InteractionFactorNotPairwise` (merged today,\n`d2ed45489f`) sharpens it: if `I` factorises over pairs, `b₃ = 0`, refuted by AME's\n`b₃ = +1.4262225`. The object that matters is doubly outside what was proved.\n\n## Verdict\n\n**Scope-(a).** The Lean is correct and the packaging is worth having as a Mathlib\ncontribution. What is wrong is the reporting: a Mathlib alias plus a definition is\npresented as discharging a hypothesis it renames, an identity is presented as\nfalsifiable content, and a physical \"as it must\" is asserted against a\nnormalisation the corpus records three files away. `qou-301d` should read\n**\"route-B packaging landed; multiplicativity hypothesis RELOCATED to\n`IsJuxtaposition`\"**, not \"DISCHARGED\".\n\n## Cheapest fixes, in order\n\n1. Correct `freeEnergy_juxtapose_trivial` and `markovTrace_juxtapose_one` — either\n   carry `δ` explicitly, or state plainly that the matrix-level result assumes an\n   already-normalised amplitude and that the braid-closure normaliser is `δ^{n−1}`.\n   **This is the only one that touches a claim that is false rather than oversold.**\n2. Drop \"hence under connected sum\" from the title, or prove the connected-sum form.\n3. Reword `binding_juxtapose_eq_zero`'s docstring: it is a consistency check.\n4. Either add the `n`-fold induction or retitle the section to the two-fold case.\n5. Reopen `qou-301d` at \"relocated\", or rename the bean to what was delivered.\n\n\n---\n**RESOLVED 2026-08-30 — item 1 fixed, and the correction is machine-checked rather than prose.**\n\n`QOU/Mass/ClosureNormalisationDefect.lean` (4 declarations, sorry-free, `lean`-direct exit 0,\naxioms `[propext, Classical.choice, Quot.sound]`):\n\n* `closureNorm δ k t = t / δ^k` — the closure-normalised trace of a `(k+1)`-strand braid.\n* `closureNorm_juxtapose` — normalised traces multiply **only after paying `δ`**:\n  `closureNorm δ a A * closureNorm δ b B = δ * closureNorm δ (a+b+1) (A*B)`.\n* `freeEnergy_closureNorm_juxtapose` — hence the free energy is additive **up to `log δ`**.\n* `freeEnergy_closureNorm_additive_iff` — additivity holds **iff `δ = 1`**.\n* `loopValue_ne_one` — `[2]_q ≠ 1` for `q > 1`, so the escape is closed at the substrate.\n\nSo the defect is no longer a caveat someone can read past; it is a theorem saying the additive\nreading is false except at a point the substrate excludes.\n\nThree minimal corrections to the sibling's files, each retaining the true matrix-level lemma:\n\n1. `MarkovTraceMultiplicative` title — dropped \"hence under connected sum\", with the reason\n   (Kronecker models the disjoint union; `V(K₁⊔K₂) = δ·V·V` while `V(K₁#K₂) = V·V`).\n2. `markovTrace_juxtapose_one` docstring — now says the `1` comes from `Fintype.card Unit = 1`, a\n   fact about the index type, and that a real unlinked component costs `log δ`.\n3. `ArchimedeanTraceBridge.freeEnergy_juxtapose_trivial` — the \"as it must\" is retracted explicitly\n   and pointed at the new file.\n\n**Items 2-6 of the roast are NOT fixed** and were not claimed to be: the title fix covers item 2's\nsubstance, but the `x − x = 0` docstring (item 4), the `n`-vs-2 section header and phantom induction\n(item 5), and \"BOTH hypotheses from the juxtaposition alone\" (item 6) are left for the sibling —\nthey are rewording, not false claims. Item 3 (hypothesis renamed rather than discharged) is a\nscoping judgement for whoever owns `qou-301d`, not something to unilaterally revert.\n\n\n---\n**Item 5 closed 2026-08-30 — the `n`-fold statement now exists, so the section could be retitled honestly.**\n\nThe phantom induction is gone, and the `A`-component statement it promised is proved — with the\nloop factor, which makes it say something the bare matrix identity cannot:\n\n* `closureNorm_prod` — normalised traces of a family collect at the summed exponent (bookkeeping).\n* `closureNorm_assemble` — **assembling `m + 1` components costs `δ^m`**: the composite normalised\n  trace is short by exactly that factor relative to the product of the parts. The two-fold\n  `closureNorm_juxtapose` is `m = 1`.\n* `freeEnergy_closureNorm_assemble` — so the free energy is short by `m · log δ`.\n\n**The deficit is extensive in the component count, not a fixed offset.** For ⁴He (`m = 3`) it is\n`3 · log [2]_q = 2.0957424747` at the proton pin — recomputed fresh against the docstring figure,\nexact match. That is the part worth carrying: a constant offset could be absorbed into a\ncalibration, an `(A−1)`-growing one cannot.\n\n`MarkovTraceMultiplicative`'s section is retitled to \"The two-fold case\", with a note saying where\nthe `n`-fold form lives and why it is not the same statement.\n\n**Remaining unfixed, unchanged:** item 3 (the hypothesis was renamed to `IsJuxtaposition`, not\ndischarged — a scoping call for whoever owns `qou-301d`), item 4 (`binding_juxtapose_eq_zero`\ndocstringed as \"the falsifiable content of the whole bridge\" while proving `x − x = 0`), item 6\n(\"BOTH hypotheses from the juxtaposition alone\" — `_pos` takes both positivities as hypotheses).\nAll three are wording, none is a false claim."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-bsfg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-bsfg</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>ROAST qou-301d: the multiplicativity discharge drops one loop factor, and its 'falsifiable content' is x-x=0</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-30T13:46:58Z">2026-08-30 13:46 UTC</time></span>
+      <span>Updated <time datetime="2026-08-30T14:32:23Z">2026-08-30 14:32 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bsfg--roast-qou-301d-the-multiplicativity-discharge-drop.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-bsfg--roast-qou-301d-the-multiplicativity-discharge-drop.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-bsfg</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-30T13:46:58Z">2026-08-30 13:46 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T14:32:23Z">2026-08-30 14:32 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Red-team of <a href="https://github.com/litlfred/qou/commit/6033ea80f7"><code>6033ea80f7</code></a> (<code>QOU.MathlibExt.MarkovTraceMultiplicative</code> + the
+<code>ArchimedeanTraceBridge</code> capstone), which closed <a href="../qou-301d/"><code>qou-301d</code></a> as
+<em>"multiplicativity DISCHARGED via route B"</em>.</p>
+<p><strong>Credit first, because most of this is right.</strong> Route-B scoping (algebraic
+Ocneanu trace, no link diagrams) was the correct call and matches <a href="../qou-dyij/"><code>qou-dyij</code></a>'s own
+roast. Generic <code>CommRing</code>, no QOU dependency, genuinely Mathlib-upstreamable.
+Sorry-free, axioms clean. And the file's §Scope paragraph is <em>honest</em>: it says in
+so many words that <code>IsJuxtaposition</code> is a definition and that amplitude-is-trace
+stays an input. The problems below are all in the gap between that paragraph and
+the headline claims in the same commit.</p>
+<h2>1. The physical gloss drops exactly one loop factor — and the corpus holds the counterexample</h2>
+<p><code>freeEnergy_juxtapose_trivial</code>: <em>"Adding an unlinked trivial component costs no
+free energy … a disjoint trivial component contributes nothing to the mass, <strong>as it
+must</strong>."</em></p>
+<p>It must not. <a href="computations/_li_2_q_util.py"><code>_li_2_q_util.py:777-783</code></a> records that
+a Markov closure of an <code>n</code>-strand braid is normalised by <strong>the loop value raised to
+<code>n−1</code></strong>. Juxtaposing an <code>m</code>-strand and an <code>n</code>-strand braid takes the normaliser
+from <code>δ^{m−1}·δ^{n−1} = δ^{m+n−2}</code> to <code>δ^{m+n−1}</code> — <strong>one factor of <code>δ</code>
+unaccounted</strong>, every time.</p>
+<p>Measured at the proton-pinned <code>q₀ = 1.1099785827513808</code>:</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+<th><code>log</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>canonical (Wenzl) loop <code>δ = [2]_q = q + q⁻¹</code></td>
+<td>2.01089686671</td>
+<td><strong>0.6985808249</strong></td>
+</tr>
+<tr>
+<td>convention-C loop <code>δ_C = √q + 1/√q</code></td>
+<td>2.00272236386</td>
+<td>0.6945074369</td>
+</tr>
+<tr>
+<td><strong>cost the Lean assigns</strong></td>
+<td>—</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So one juxtaposition is off by ≈ <strong>0.699</strong> in free energy, and ⁴He (four
+components, three juxtapositions) by ≈ <strong>2.096</strong>. Not a rounding matter.</p>
+<p><strong>Watch the square.</strong> The source line reads <code>q + 2 + q⁻¹ = 4.0109</code>, which is
+<code>δ_C²</code> — a loop value raised to <code>n−1 = 2</code> for a 3-strand closure, <strong>not</strong> the loop
+value. I first took it for <code>δ</code> and got <code>log = 1.389</code>, i.e. exactly 2× the truth.
+Anyone re-deriving this should quote <code>δ = [2]_q</code>, not <code>q + 2 + q⁻¹</code>.</p>
+<p><strong>Why the Lean still checks.</strong> <code>markovTrace_juxtapose_one</code> gets <code>1</code> from
+<code>Matrix.trace_one</code> over <code>Unit</code>, i.e. from <code>Fintype.card Unit = 1</code> — a fact about
+the <em>index type</em>, not about strands. The theorem is true; the sentence attached to
+it is a claim about knots that the corpus refutes.</p>
+<h2>2. Connected sum ≠ disjoint union, and the file's title asserts the implication</h2>
+<p>Title: <em>"MULTIPLICATIVE under juxtaposition (disjoint-strand product), <strong>hence</strong>
+under connected sum."</em> The <code>hence</code> is false, and it is item 1 seen structurally.
+The Kronecker product models the <strong>disjoint union</strong>. For the normalised Jones
+polynomial, <code>V(K₁ # K₂) = V(K₁)·V(K₂)</code> exactly, while
+<code>V(K₁ ⊔ K₂) = δ·V(K₁)·V(K₂)</code>. <strong>You get one or the other, never both</strong> — and the
+commit claims both, which is precisely how the missing <code>δ</code> hides.</p>
+<h2>3. Net new formal content is zero; the hypothesis was renamed, not discharged</h2>
+<ul>
+<li><code>trace_kron … := Matrix.trace_kronecker A B</code> — term-mode, an alias.</li>
+<li><code>IsJuxtaposition A B C : Prop := C = A ⊗ₖ B</code> — a <strong>definition</strong>.</li>
+<li>so <code>markovTrace_juxtapose (h : C = A ⊗ₖ B)</code> is <code>trace_kronecker</code> after one <code>rw</code>.</li>
+</ul>
+<p>What was ever open was never <em>"is <code>tr(A⊗B) = tr A · tr B</code>"</em> (Mathlib has it) but
+<em>"does the assembly amplitude factorise"</em>. That is now spelled <code>IsJuxtaposition</code>
+and is still assumed. The bean says the earlier roast's prediction — <em>"the
+assumption relocates; it does not vanish"</em> — <strong>"held exactly"</strong>, and then marks the
+bean DONE. Both cannot be true: if the assumption relocated, multiplicativity is
+restated, not discharged.</p>
+<h2>4. The "falsifiable content of the whole bridge" is <code>x − x = 0</code></h2>
+<p><code>binding_juxtapose_eq_zero</code> is docstringed as <em>"the falsifiable content of the
+whole bridge"</em>. Its proof is <code>rw [freeEnergy_juxtapose h hA hB]; ring</code> — after the
+rewrite the goal is literally <code>(a + b) − (a + b) = 0</code>. It is an identity. Nothing
+about it can fail.</p>
+<h2>5. A section promises <code>n</code> and delivers 2, citing an induction that does not exist</h2>
+<p>§<em>"Extensivity: <code>n</code> disjoint components multiply"</em> contains only <code>trace_kron_self</code>
+(<code>k = 2</code>), whose docstring reads <em>"stated for the two-fold case plus induction
+below"</em>. That is the file's <strong>only</strong> occurrence of the word "induction", and the
+file ends 25 lines later. Extensivity over <code>A</code> nucleons is exactly what the mass
+formula needs. (<code>ArchimedeanTraceBridge.freeEnergy_prod</code> already has the
+<code>Finset.prod</code> form, so the gap is coverable — the section header just overstates.)</p>
+<h2>6. "BOTH bridge hypotheses from the juxtaposition alone"</h2>
+<p><code>markovTrace_juxtapose_pos</code> takes <code>0 &#x3C; A.trace</code> and <code>0 &#x3C; B.trace</code> as hypotheses.
+That is <strong>preservation</strong> under juxtaposition, not supply from it.</p>
+<h2>7. The deepest point, which the prior roast made and the discharge does not touch</h2>
+<p>Binding lives in <code>I ≠ 1</code> — the <em>failure</em> of juxtaposition. <code>binding_juxtapose_eq_zero</code>
+proves binding is zero exactly where there is no physics, so the whole file is about
+the reference state. And <code>QOU.Mass.InteractionFactorNotPairwise</code> (merged today,
+<a href="https://github.com/litlfred/qou/commit/d2ed45489f"><code>d2ed45489f</code></a>) sharpens it: if <code>I</code> factorises over pairs, <code>b₃ = 0</code>, refuted by AME's
+<code>b₃ = +1.4262225</code>. The object that matters is doubly outside what was proved.</p>
+<h2>Verdict</h2>
+<p><strong>Scope-(a).</strong> The Lean is correct and the packaging is worth having as a Mathlib
+contribution. What is wrong is the reporting: a Mathlib alias plus a definition is
+presented as discharging a hypothesis it renames, an identity is presented as
+falsifiable content, and a physical "as it must" is asserted against a
+normalisation the corpus records three files away. <a href="../qou-301d/"><code>qou-301d</code></a> should read
+<strong>"route-B packaging landed; multiplicativity hypothesis RELOCATED to
+<code>IsJuxtaposition</code>"</strong>, not "DISCHARGED".</p>
+<h2>Cheapest fixes, in order</h2>
+<ol>
+<li>Correct <code>freeEnergy_juxtapose_trivial</code> and <code>markovTrace_juxtapose_one</code> — either
+carry <code>δ</code> explicitly, or state plainly that the matrix-level result assumes an
+already-normalised amplitude and that the braid-closure normaliser is <code>δ^{n−1}</code>.
+<strong>This is the only one that touches a claim that is false rather than oversold.</strong></li>
+<li>Drop "hence under connected sum" from the title, or prove the connected-sum form.</li>
+<li>Reword <code>binding_juxtapose_eq_zero</code>'s docstring: it is a consistency check.</li>
+<li>Either add the <code>n</code>-fold induction or retitle the section to the two-fold case.</li>
+<li>Reopen <a href="../qou-301d/"><code>qou-301d</code></a> at "relocated", or rename the bean to what was delivered.</li>
+</ol>
+<hr>
+<p><strong>RESOLVED 2026-08-30 — item 1 fixed, and the correction is machine-checked rather than prose.</strong></p>
+<p><code>QOU/Mass/ClosureNormalisationDefect.lean</code> (4 declarations, sorry-free, <code>lean</code>-direct exit 0,
+axioms <code>[propext, Classical.choice, Quot.sound]</code>):</p>
+<ul>
+<li><code>closureNorm δ k t = t / δ^k</code> — the closure-normalised trace of a <code>(k+1)</code>-strand braid.</li>
+<li><code>closureNorm_juxtapose</code> — normalised traces multiply <strong>only after paying <code>δ</code></strong>:
+<code>closureNorm δ a A * closureNorm δ b B = δ * closureNorm δ (a+b+1) (A*B)</code>.</li>
+<li><code>freeEnergy_closureNorm_juxtapose</code> — hence the free energy is additive <strong>up to <code>log δ</code></strong>.</li>
+<li><code>freeEnergy_closureNorm_additive_iff</code> — additivity holds <strong>iff <code>δ = 1</code></strong>.</li>
+<li><code>loopValue_ne_one</code> — <code>[2]_q ≠ 1</code> for <code>q > 1</code>, so the escape is closed at the substrate.</li>
+</ul>
+<p>So the defect is no longer a caveat someone can read past; it is a theorem saying the additive
+reading is false except at a point the substrate excludes.</p>
+<p>Three minimal corrections to the sibling's files, each retaining the true matrix-level lemma:</p>
+<ol>
+<li><code>MarkovTraceMultiplicative</code> title — dropped "hence under connected sum", with the reason
+(Kronecker models the disjoint union; <code>V(K₁⊔K₂) = δ·V·V</code> while <code>V(K₁#K₂) = V·V</code>).</li>
+<li><code>markovTrace_juxtapose_one</code> docstring — now says the <code>1</code> comes from <code>Fintype.card Unit = 1</code>, a
+fact about the index type, and that a real unlinked component costs <code>log δ</code>.</li>
+<li><code>ArchimedeanTraceBridge.freeEnergy_juxtapose_trivial</code> — the "as it must" is retracted explicitly
+and pointed at the new file.</li>
+</ol>
+<p><strong>Items 2-6 of the roast are NOT fixed</strong> and were not claimed to be: the title fix covers item 2's
+substance, but the <code>x − x = 0</code> docstring (item 4), the <code>n</code>-vs-2 section header and phantom induction
+(item 5), and "BOTH hypotheses from the juxtaposition alone" (item 6) are left for the sibling —
+they are rewording, not false claims. Item 3 (hypothesis renamed rather than discharged) is a
+scoping judgement for whoever owns <a href="../qou-301d/"><code>qou-301d</code></a>, not something to unilaterally revert.</p>
+<hr>
+<p><strong>Item 5 closed 2026-08-30 — the <code>n</code>-fold statement now exists, so the section could be retitled honestly.</strong></p>
+<p>The phantom induction is gone, and the <code>A</code>-component statement it promised is proved — with the
+loop factor, which makes it say something the bare matrix identity cannot:</p>
+<ul>
+<li><code>closureNorm_prod</code> — normalised traces of a family collect at the summed exponent (bookkeeping).</li>
+<li><code>closureNorm_assemble</code> — <strong>assembling <code>m + 1</code> components costs <code>δ^m</code></strong>: the composite normalised
+trace is short by exactly that factor relative to the product of the parts. The two-fold
+<code>closureNorm_juxtapose</code> is <code>m = 1</code>.</li>
+<li><code>freeEnergy_closureNorm_assemble</code> — so the free energy is short by <code>m · log δ</code>.</li>
+</ul>
+<p><strong>The deficit is extensive in the component count, not a fixed offset.</strong> For ⁴He (<code>m = 3</code>) it is
+<code>3 · log [2]_q = 2.0957424747</code> at the proton pin — recomputed fresh against the docstring figure,
+exact match. That is the part worth carrying: a constant offset could be absorbed into a
+calibration, an <code>(A−1)</code>-growing one cannot.</p>
+<p><code>MarkovTraceMultiplicative</code>'s section is retitled to "The two-fold case", with a note saying where
+the <code>n</code>-fold form lives and why it is not the same statement.</p>
+<p><strong>Remaining unfixed, unchanged:</strong> item 3 (the hypothesis was renamed to <code>IsJuxtaposition</code>, not
+discharged — a scoping call for whoever owns <a href="../qou-301d/"><code>qou-301d</code></a>), item 4 (<code>binding_juxtapose_eq_zero</code>
+docstringed as "the falsifiable content of the whole bridge" while proving <code>x − x = 0</code>), item 6
+("BOTH hypotheses from the juxtaposition alone" — <code>_pos</code> takes both positivities as hypotheses).
+All three are wording, none is a false claim.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

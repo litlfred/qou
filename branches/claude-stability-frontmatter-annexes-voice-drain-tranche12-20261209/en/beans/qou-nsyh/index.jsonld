@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nsyh",
+  "dcterms:title": "Session: electron arc drain on copilot/eight-fold",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T21:37:40Z",
+  "dcterms:modified": "2026-08-04T22:16:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nsyh--session-electron-arc-drain-on-copiloteight-fold.md"
+  },
+  "dcterms:description": "Claimed for scoped status + terminology review on branch copilot/eight-fold."
+}

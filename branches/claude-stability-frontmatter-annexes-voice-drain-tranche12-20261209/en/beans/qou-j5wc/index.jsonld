@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j5wc",
+  "dcterms:title": "Drain a–h mass-theory: 13 untracked conjectures",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-07T23:30:26Z",
+  "dcterms:modified": "2026-12-07T23:30:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j5wc--drain-ah-mass-theory-13-untracked-conjectures.md"
+  },
+  "dcterms:description": "Claimed by session cse_01Qmmkt6GDuj7Rv61te1Yp3G, thread 'Drain mass-theory proofs, blocks a–h' (claude.ai/code/session_01Qmmkt6GDuj7Rv61te1Yp3G), 2026-12-07T23:45Z. Scope: mass-theory blocks a–h in docs/audits/result-completeness-baseline.json (structural conjecture-untracked). Excluded: blocks touched by open PRs #13027, #13061, #13189.\n\nBlocks:\n- active-set-trace-concentration\n- atom-knot-mass-derivation\n- binding-scale-catalan\n- brane-tower-z-habiro\n- categorical-higgs-mechanism\n- categorical-linking-operation\n- confinement-nf-structure-forcing\n- conj-atom-braid-exterior-algebra\n- conj-lepton-tower-h-n-plus-1-branching\n- conj-psd-trace-orthogonality\n- conj-rho-prefactor-structural\n- flavor-split-habiro-derivation\n- hook-weight-derivation\n\nDone when: each block above leaves the baseline (result-completeness-ratchet --update) or carries a recorded reason it cannot, and the PR is handed to the merge steward."
+}

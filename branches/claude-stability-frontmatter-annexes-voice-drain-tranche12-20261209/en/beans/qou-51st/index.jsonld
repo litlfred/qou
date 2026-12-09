@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-51st",
+  "dcterms:title": "Lit-work: prove bracket closure of su3 e = ker(ev_e) under commutator (prereq for bracket-compatible ColourStabilizerAction)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T21:04:05Z",
+  "dcterms:modified": "2026-08-01T00:34:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-51st--lit-work-prove-bracket-closure-of-su3-e-kerev-e-un.md"
+  },
+  "dcterms:description": ""
+}

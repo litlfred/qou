@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:jones-markov-trace</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jones-markov-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jones-markov-trace",
+  "kind": "proof",
+  "title": "Proof of existence, uniqueness and the block weights of the Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/jimbo1986",
+    "references/temperley-lieb1971"
+  ],
+  "leanRef": "qou:QOU.Braiding.jonesMarkov_H3_conventionD",
+  "text": "jones-markov-trace-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-jones-markov-trace/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:jones-markov-trace</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-jones-markov-trace</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:jones-markov-trace">en/quantum-observable-universe/#prf:jones-markov-trace</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence, uniqueness and the block weights of the Markov trace.</strong> The proof has two halves that meet in the middle. Uniqueness is formal: the Markov property lets one compute the trace on <code class="language-math math-inline">H_{n+1}</code> from its values on <code class="language-math math-inline">H_n</code>. Existence is concrete: the trace is built as a weighted trace on the tensor power <code class="language-math math-inline">V^{\otimes n}</code> of the two-dimensional representation, and the weight <code class="language-math math-inline">z</code> comes out of one partial-trace computation. Because the trace is constructed on <code class="language-math math-inline">V^{\otimes n}</code>, it can only see the representations that occur there, which are the ones with at most two rows. That single fact explains the vanishing blocks, the radical, the Temperley–Lieb quotient and the Catalan dimension. Two classical inputs are cited rather than reproved: Jones's decomposition <code class="language-math math-inline">H_{n+1} = H_n + H_n\sigma_n H_n</code>, and Jimbo's <code class="language-math math-inline">q</code>-Schur–Weyl duality.</p>
+<p><em>Uniqueness.</em> Inside <code class="language-math math-inline">H_{n+1}</code> one has <code class="language-math math-inline">H_{n+1} = H_n + H_n \sigma_n H_n</code>, by Vaughan Jones <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>. A functional with properties 1–3 is therefore fixed on <code class="language-math math-inline">H_{n+1}</code> by its values on <code class="language-math math-inline">H_n</code>, since <code class="language-math math-inline">\mathrm{tr}_M(a \sigma_n b) = \mathrm{tr}_M(b a \sigma_n) = z\, \mathrm{tr}_M(b a)</code>. By induction from <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> on <code class="language-math math-inline">H_1 = \mathbb{C}</code>, there is at most one such functional.</p>
+<p><em>Existence, as a quantum trace.</em> Let <code class="language-math math-inline">V</code> be the two-dimensional fundamental module of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{sl}_2)</code>, with <code class="language-math math-inline">K</code> acting by <code class="language-math math-inline">\mathrm{diag}(q, q^{-1})</code>. Let <code class="language-math math-inline">\rho_n(\sigma_i) = \check R_{i,i+1}</code> be the braiding of the <a href="../../../../../en/quantum-observable-universe/#prop:r-matrix-braiding-structure">R-matrix</a>, normalised to have eigenvalues <code class="language-math math-inline">q</code> on <code class="language-math math-inline">\mathrm{Sym}^2 V</code> and <code class="language-math math-inline">-q^{-1}</code> on <code class="language-math math-inline">\Lambda^2 V</code>. Then <code class="language-math math-inline">\rho_n</code> satisfies the braid relations and the quadratic relation, so it is a representation of <code class="language-math math-inline">H_n(\mathbb{C}, q)</code> on <code class="language-math math-inline">V^{\otimes n}</code>. Define</p>
+<pre><code class="language-math math-display">\tau_n(x) = \frac{\mathrm{Tr}_{V^{\otimes n}}\bigl(K^{\otimes n} \rho_n(x)\bigr)}{[2]_q^{\,n}} .</code></pre>
+<p>The operator <code class="language-math math-inline">K^{\otimes n} = \Delta^{(n)}(K)</code> commutes with <code class="language-math math-inline">\rho_n(H_n)</code>, because <code class="language-math math-inline">\check R</code> is a module map. So <code class="language-math math-inline">\tau_n</code> is a trace, and <code class="language-math math-inline">\tau_n(1) = \mathrm{Tr}(K)^n/[2]_q^n = 1</code>. For the Markov property, take the partial trace of <code class="language-math math-inline">(1 \otimes K)\,\check R</code> over the second factor of <code class="language-math math-inline">V \otimes V</code>. It is a module endomorphism of the simple module <code class="language-math math-inline">V</code>, hence a scalar <code class="language-math math-inline">c</code>. Taking the full trace gives <code class="language-math math-inline">c\,[2]_q = q\,[3]_q - q^{-1} = q^3 + q</code>, using the eigenvalues of <code class="language-math math-inline">\check R</code> and the quantum dimensions <code class="language-math math-inline">[3]_q</code> and <code class="language-math math-inline">1</code> of <code class="language-math math-inline">\mathrm{Sym}^2 V</code> and <code class="language-math math-inline">\Lambda^2 V</code>. So <code class="language-math math-inline">c = q^2</code>. Then for <code class="language-math math-inline">x \in H_n</code>,</p>
+<pre><code class="language-math math-display">\tau_{n+1}(x \sigma_n) = \frac{c\, \mathrm{Tr}(K^{\otimes n}\rho_n(x))}{[2]_q^{\,n+1}} = \frac{q^2}{[2]_q}\, \tau_n(x) = z\, \tau_n(x).</code></pre>
+<p>By uniqueness, <code class="language-math math-inline">\tau_n = \mathrm{tr}_M</code>.</p>
+<p><em>The loop value.</em> From <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code> one gets <code class="language-math math-inline">e_i^2 = q^2 + 1 - [2]_q \sigma_i = [2]_q (q - \sigma_i) = [2]_q e_i</code>, using <code class="language-math math-inline">q^2 + 1 = q[2]_q</code>. Also <code class="language-math math-inline">\mathrm{tr}_M(e_i) = q - z = q/(q^2+1) = 1/[2]_q</code>.</p>
+<p><em>Weights and radical.</em> Since <code class="language-math math-inline">q</code> is not a root of unity, <code class="language-math math-inline">H_n(\mathbb{C}, q) \cong \bigoplus_{\lambda \vdash n} \mathrm{End}(S_\lambda)</code> is semisimple. By <code class="language-math math-inline">q</code>-Schur–Weyl duality <span class="cite" data-keys="jimbo1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jimbo1986/">Jimbo 1986</a>]</span>, <code class="language-math math-inline">V^{\otimes n} \cong \bigoplus_{\ell(\lambda) \le 2} L_\lambda \otimes S_\lambda</code>, where <code class="language-math math-inline">L_\lambda</code> is the simple <code class="language-math math-inline">\mathcal{U}_q</code>-module of dimension <code class="language-math math-inline">\lambda_1 - \lambda_2 + 1</code>. Hence</p>
+<pre><code class="language-math math-display">\mathrm{tr}_M\big|_{S_\lambda} = \frac{\mathrm{Tr}_{L_\lambda}(K)}{[2]_q^{\,n}}\, \chi_\lambda = \frac{[\lambda_1 - \lambda_2 + 1]_q}{[2]_q^{\,n}}\, \chi_\lambda</code></pre>
+<p>when <code class="language-math math-inline">\ell(\lambda) \le 2</code>, and <code class="language-math math-inline">\mathrm{tr}_M\big|_{S_\lambda} = 0</code> when <code class="language-math math-inline">\ell(\lambda) \ge 3</code>. The coefficient <code class="language-math math-inline">[\lambda_1 - \lambda_2 + 1]_q</code> is non-zero because <code class="language-math math-inline">q</code> is not a root of unity. On a block <code class="language-math math-inline">\mathrm{End}(S_\lambda)</code> the trace form <code class="language-math math-inline">(a, b) \mapsto \mathrm{tr}_M(ab)</code> is <code class="language-math math-inline">y_\lambda</code> times the non-degenerate matrix trace form. So the radical is exactly the sum of the blocks with <code class="language-math math-inline">\ell(\lambda) \ge 3</code>. The quotient <code class="language-math math-inline">\bigoplus_{\ell(\lambda) \le 2} \mathrm{End}(S_\lambda)</code> is the image of <code class="language-math math-inline">H_n</code> in <code class="language-math math-inline">\mathrm{End}(V^{\otimes n})</code>, which is the Temperley–Lieb algebra <code class="language-math math-inline">\mathrm{TL}_n(q)</code> <span class="cite" data-keys="jones1987 temperley-lieb1971">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/temperley-lieb1971/">Temperley and Lieb 1971</a>]</span>. Its dimension <code class="language-math math-inline">\sum_{\ell(\lambda) \le 2} (\dim S_\lambda)^2</code> is the Catalan number <code class="language-math math-inline">C_n</code>, giving <code class="language-math math-inline">2, 5, 14, 42, 132, 429</code> for <code class="language-math math-inline">n = 2, \dots, 7</code>.</p>
+<p><em>Jones polynomial.</em> The value <code class="language-math math-inline">\mathrm{tr}_M(\rho_n(\beta))</code> is unchanged under conjugation by property 2, and changes by the factor <code class="language-math math-inline">z</code> or <code class="language-math math-inline">z^{-1}</code> under a Markov stabilisation by property 3. By Markov's theorem, after the writhe correction it is an invariant of the closed braid <code class="language-math math-inline">\hat\beta</code>, the Jones polynomial <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/jones-markov-trace-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/jones-markov-trace-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:jones-markov-trace</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of existence, uniqueness and the block weights of the Markov trace</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/jimbo1986</li><li>references/temperley-lieb1971</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Braiding.jonesMarkov_H3_conventionD</dd>
+<dt>text</dt><dd>jones-markov-trace-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

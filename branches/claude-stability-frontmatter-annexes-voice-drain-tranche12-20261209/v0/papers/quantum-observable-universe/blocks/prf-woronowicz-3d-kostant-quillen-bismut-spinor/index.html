@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:woronowicz-3d-kostant-quillen-bismut-spinor</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-woronowicz-3d-kostant-quillen-bismut-spinor",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:woronowicz-3d-kostant-quillen-bismut-spinor",
+  "kind": "proof",
+  "title": "Proof of the pre-fibre Woronowicz three-dimensional q-Kostant spinor lift and Quillen--Bismut superconnection square",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-woronowicz-3d-kostant-quillen-bismut-spinor"
+  ],
+  "text": "woronowicz-3d-kostant-quillen-bismut-spinor-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-woronowicz-3d-kostant-quillen-bismut-spinor/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:woronowicz-3d-kostant-quillen-bismut-spinor</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-woronowicz-3d-kostant-quillen-bismut-spinor</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:woronowicz-3d-kostant-quillen-bismut-spinor">en/quantum-observable-universe/#prf:woronowicz-3d-kostant-quillen-bismut-spinor</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pre-fibre Woronowicz three-dimensional q-Kostant spinor lift and Quillen--Bismut superconnection square.</strong> Each of the three parts follows directly from the monoidal coalgebra axioms and noncommutative <code class="language-math math-inline">R</code>-algebra identities without passing to matrices or fields.</p>
+<p>For part <span class="fa-cite" id="cite-357">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>, right counitality <code class="language-math math-inline">\rho_A \circ (\mathrm{id}_A \otimes \varepsilon) \circ \Delta = \mathrm{id}_A</code> gives <code class="language-math math-inline">X_\varepsilon = \mathrm{id}_A</code> immediately. Left Haar invariance <code class="language-math math-inline">\rho_A \circ (\mathrm{id}_A \otimes h) \circ \Delta = \eta \circ h</code> and normalization <code class="language-math math-inline">h \circ \eta = \mathrm{id}_{\mathbf{1}}</code> yield</p>
+<pre><code class="language-math math-display">X_h \circ X_h = \eta \circ (h \circ \eta) \circ h = \eta \circ h = X_h.</code></pre>
+<p>For <code class="language-math math-inline">X_\psi \circ X_\varphi</code>, naturality of the right unitor <code class="language-math math-inline">\rho_A</code> gives <code class="language-math math-inline">\Delta \circ \rho_A = \rho_{A \otimes A} \circ (\Delta \otimes \mathrm{id}_{\mathbf{1}})</code>, and bifunctorial exchange commutes <code class="language-math math-inline">\mathrm{id}_A \otimes \varphi</code> past <code class="language-math math-inline">\Delta \otimes \mathrm{id}_{\mathbf{1}}</code> to <code class="language-math math-inline">(\mathrm{id}_{A \otimes A} \otimes \varphi) \circ (\Delta \otimes \mathrm{id}_A)</code>. Coassociativity <code class="language-math math-inline">(\mathrm{id}_A \otimes \Delta) \circ \Delta = \alpha_{A,A,A} \circ (\Delta \otimes \mathrm{id}_A) \circ \Delta</code>, naturality of <code class="language-math math-inline">\alpha^{-1}</code>, and the monoidal triangle identity <code class="language-math math-inline">\rho_{A \otimes A} \circ \alpha_{A,A,\mathbf{1}} = \mathrm{id}_A \otimes \rho_A</code> reassociate the composite to</p>
+<pre><code class="language-math math-display">\rho_A \circ \Bigl(\mathrm{id}_A \otimes \bigl(\psi \circ \rho_A \circ (\mathrm{id}_A \otimes \varphi) \circ \Delta\bigr)\Bigr) \circ \Delta.</code></pre>
+<p>Since <code class="language-math math-inline">\psi \circ \rho_A \circ (\mathrm{id}_A \otimes \varphi) = \rho_{\mathbf{1}} \circ (\psi \otimes \varphi)</code> by naturality of <code class="language-math math-inline">\rho</code> and bifunctoriality, the inner functional is <code class="language-math math-inline">\psi \star \varphi</code>, establishing <code class="language-math math-inline">X_\psi \circ X_\varphi = X_{\psi \star \varphi}</code>. For the Haar--Frobenius pair <code class="language-math math-inline">(u_\pm, v_\pm)</code>, the projectors <code class="language-math math-inline">\Pi_+ := u_+ \circ v_+</code> and <code class="language-math math-inline">\Pi_- := u_- \circ v_-</code> satisfy <code class="language-math math-inline">\Pi_\pm^2 = u_\pm \circ (v_\pm \circ u_\pm) \circ v_\pm = \Pi_\pm</code> and <code class="language-math math-inline">\Pi_+ \circ \Pi_- = u_+ \circ (v_+ \circ u_-) \circ v_- = 0 = \Pi_- \circ \Pi_+</code>, so <code class="language-math math-inline">\Pi_{1/2}^2 = (\Pi_+ + \Pi_-)^2 = \Pi_{1/2}</code>. Functoriality of <code class="language-math math-inline">\mathrm{id}_A \otimes (-)</code> then gives <code class="language-math math-inline">e_{\mathrm{spin}} \circ e_{\mathrm{spin}} = \mathrm{id}_A \otimes (\Pi_{1/2} \circ \Pi_{1/2}) = e_{\mathrm{spin}}</code>.</p>
+<p>For part <span class="fa-cite" id="cite-358">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span>, let <code class="language-math math-inline">D := D_q^{3\mathrm{D}}(\alpha_+, \alpha_-, \beta_+, \beta_-)</code> and <code class="language-math math-inline">Q := 1 - P</code>. From <code class="language-math math-inline">P^2 = P</code> follow <code class="language-math math-inline">P Q = Q P = 0</code>, <code class="language-math math-inline">Q^2 = Q</code>, <code class="language-math math-inline">Q \partial_0 = \partial_0 Q</code>, <code class="language-math math-inline">Q D_+ = 0 = D_+ P</code>, <code class="language-math math-inline">P D_- = 0 = D_- Q</code>, and <code class="language-math math-inline">D_+^2 = D_+ Q P D_+ = 0 = D_-^2</code>. Multiplying <code class="language-math math-inline">D</code> on the left and right by <code class="language-math math-inline">P</code> and <code class="language-math math-inline">Q</code> isolates</p>
+<pre><code class="language-math math-display">P D = (\alpha_+ + \beta_+ \partial_0) P + D_+, \quad D Q = (\alpha_- + \beta_- \partial_0) Q + D_+, \quad Q D = (\alpha_- + \beta_- \partial_0) Q + D_-, \quad D P = (\alpha_+ + \beta_+ \partial_0) P + D_-.</code></pre>
+<p>Expanding <code class="language-math math-inline">P D^2 Q = (P D)(D Q)</code> and substituting <code class="language-math math-inline">P Q = 0</code>, <code class="language-math math-inline">D_+^2 = 0</code>, <code class="language-math math-inline">P D_+ = D_+ = D_+ Q</code>, <code class="language-math math-inline">Q \partial_0 = \partial_0 Q</code>, and <code class="language-math math-inline">\partial_0 D_+ = q_2^{-1} D_+ + q_2^{-2} D_+ \partial_0</code> yields</p>
+<pre><code class="language-math math-display">P D^2 Q = (\alpha_+ + \alpha_- + q_2^{-1} \beta_+)\, D_+ + (q_2^{-2} \beta_+ + \beta_-)\, D_+ \partial_0.</code></pre>
+<p>Symmetrically, expanding <code class="language-math math-inline">Q D^2 P = (Q D)(D P)</code> and substituting <code class="language-math math-inline">D_- \partial_0 = q_2^{-1} D_- + q_2^{-2} \partial_0 D_-</code> yields</p>
+<pre><code class="language-math math-display">Q D^2 P = (\alpha_+ + \alpha_- + q_2^{-1} \beta_+)\, D_- + (q_2^{-2} \beta_+ + \beta_-)\, \partial_0 D_-.</code></pre>
+<p>At the <code class="language-math math-inline">q</code>-Kostant parameters <code class="language-math math-inline">\alpha_+ = \alpha_- = 1</code>, <code class="language-math math-inline">\beta_+ = -2 q_2</code>, and <code class="language-math math-inline">\beta_- = 2 q_2^{-1}</code>, using <code class="language-math math-inline">q_2 q_2^{-1} = 1</code> gives <code class="language-math math-inline">1 + 1 + q_2^{-1}(-2 q_2) = 0</code> and <code class="language-math math-inline">q_2^{-2}(-2 q_2) + 2 q_2^{-1} = 0</code>, so both off-diagonal drift blocks vanish identically. Next, <code class="language-math math-inline">2 D_{q,\mathrm{LC}}^{3\mathrm{D}} - 1 = 2 D_{q,\mathrm{Kostant}}^{3\mathrm{D}}</code> squares directly to <code class="language-math math-inline">4 (D_{q,\mathrm{Kostant}}^{3\mathrm{D}})^2</code>. At <code class="language-math math-inline">q_2 = 1</code>, expanding in <code class="language-math math-inline">R</code> gives</p>
+<pre><code class="language-math math-display">(1 - \mu)^2 + (n + \mu)(n - \mu + 2) = (1 - 2\mu + \mu^2) + (n^2 + 2n - \mu^2 + 2\mu) = n^2 + 2n + 1 = (n + 1)^2,</code></pre>
+<p>whence <code class="language-math math-inline">(\Lambda_{2\mathrm{LC}} - 1)^2 - 4(n + 1)^2 = (\Lambda_{2\mathrm{LC}} - 1 - (2n + 2))(\Lambda_{2\mathrm{LC}} - 1 + (2n + 2)) = (\Lambda_{2\mathrm{LC}} - (2n + 3))(\Lambda_{2\mathrm{LC}} + (2n + 1))</code> and <code class="language-math math-inline">(2n + 3)^2 = 4n^2 + 12n + 9 = 4n(n + 3) + 9</code>.</p>
+<p>For part <span class="fa-cite" id="cite-359">(<a href="../../../../../en/quantum-observable-universe/#ref-3">3</a>)</span>, expanding <code class="language-math math-inline">\mathbb{A}_q^2 = (q_{\mathrm{inv}} D + \hbar_q m \Gamma + F_{\mathrm{curv}})^2</code> in <code class="language-math math-inline">E</code> and substituting <code class="language-math math-inline">\Gamma^2 = 1</code> produces</p>
+<pre><code class="language-math math-display">\mathbb{A}_q^2 = q_{\mathrm{inv}}^2 D^2 + (\hbar_q m)^2 \cdot 1 + F_{\mathrm{curv}}^2 + q_{\mathrm{inv}} \hbar_q m (D \Gamma + \Gamma D) + q_{\mathrm{inv}} (D F_{\mathrm{curv}} + F_{\mathrm{curv}} D) + \hbar_q m (\Gamma F_{\mathrm{curv}} + F_{\mathrm{curv}} \Gamma).</code></pre>
+<p>Both <code class="language-math math-inline">D \Gamma + \Gamma D</code> and <code class="language-math math-inline">\Gamma F_{\mathrm{curv}} + F_{\mathrm{curv}} \Gamma</code> vanish by <code class="language-math math-inline">\Gamma</code>-oddness, leaving <code class="language-math math-inline">q_{\mathrm{inv}}^2 D^2 + (\hbar_q m)^2 \cdot 1 + q_{\mathrm{inv}}(D F_{\mathrm{curv}} + F_{\mathrm{curv}} D) + F_{\mathrm{curv}}^2</code>; since the product of any two <code class="language-math math-inline">\Gamma</code>-odd elements commutes with <code class="language-math math-inline">\Gamma</code>, <code class="language-math math-inline">\mathbb{A}_q^2</code> is <code class="language-math math-inline">\Gamma</code>-even. Finally, for any cyclic trace <code class="language-math math-inline">\tau</code> and arbitrary <code class="language-math math-inline">Y \in E</code>, substituting <code class="language-math math-inline">\Gamma D = -D \Gamma</code> and applying cyclicity <code class="language-math math-inline">\tau(D(\Gamma Y)) = \tau((\Gamma Y) D)</code> gives</p>
+<pre><code class="language-math math-display">\mathrm{str}_\tau(D Y + Y D) = \tau(\Gamma D Y + \Gamma Y D) = -\tau(D \Gamma Y) + \tau(\Gamma Y D) = -\tau(\Gamma Y D) + \tau(\Gamma Y D) = 0.</code></pre>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/woronowicz-3d-kostant-quillen-bismut-spinor-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/woronowicz-3d-kostant-quillen-bismut-spinor-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:woronowicz-3d-kostant-quillen-bismut-spinor</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the pre-fibre Woronowicz three-dimensional q-Kostant spinor lift and Quillen--Bismut superconnection square</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-woronowicz-3d-kostant-quillen-bismut-spinor</dd>
+<dt>text</dt><dd>woronowicz-3d-kostant-quillen-bismut-spinor-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "y16x",
+  "dcterms:title": "Review blocks 16-20",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-28T23:24:09Z",
+  "dcterms:modified": "2026-07-05T05:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/y16x--review-blocks-16-20.md"
+  },
+  "dcterms:description": "> **Resolved 2026-07-05 (swarm 1).** Blocks 1–25 reviewed; 2 render fixes landed + audit doc. Merged in PR #3341."
+}

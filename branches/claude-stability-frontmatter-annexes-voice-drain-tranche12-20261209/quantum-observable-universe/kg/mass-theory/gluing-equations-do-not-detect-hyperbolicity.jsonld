@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-gluing-equations-do-not-detect-hyperbolicity",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:gluing-equations-do-not-detect-hyperbolicity",
+  "kind": "theorem",
+  "title": "The gluing equations do not detect hyperbolicity: the trefoil's flat shapes satisfy them exactly",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluing-equations-do-not-detect-hyperbolicity"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/neumann-zagier1985",
+    "references/martelli2016"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "gluing-equations",
+    "ideal-triangulation",
+    "torus-knot",
+    "degenerate",
+    "negative-control"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.trefoil_flat_solution",
+  "text": "gluing-equations-do-not-detect-hyperbolicity.md",
+  "provenance": "authored"
+}

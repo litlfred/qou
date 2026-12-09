@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:figure-eight-leading-complex-volume</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-leading-complex-volume",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-leading-complex-volume",
+  "kind": "proposition",
+  "title": "The leading Neumann–Zagier form of the deformed $4_1$ complex volume: even, with $\\operatorname{Im}$ a harmonic quadratic form vanishing on the diagonals",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading"
+  ],
+  "cites": [
+    "references/neumann-zagier1985",
+    "references/murakami2006",
+    "references/murakami2004",
+    "references/murakami-murakami2001"
+  ],
+  "tags": [
+    "complex-volume",
+    "neumann-zagier",
+    "figure-eight",
+    "cusp-modulus",
+    "deformed-volume"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightComplexVolume.imV₄₁",
+  "text": "figure-eight-leading-complex-volume.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-figure-eight-leading-complex-volume/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:figure-eight-leading-complex-volume</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-figure-eight-leading-complex-volume</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:figure-eight-leading-complex-volume">en/quantum-observable-universe/#prop:figure-eight-leading-complex-volume</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The leading Neumann–Zagier form of the deformed <code class="language-math math-inline">4_1</code> complex volume: even, with <code class="language-math math-inline">\operatorname{Im}</code> a harmonic quadratic form vanishing on the diagonals.</strong> <em>Let <code class="language-math math-inline">\kappa = \sqrt3/4</code> and define, for <code class="language-math math-inline">u \in \mathbb{C}</code>,</em></p>
+<pre><code class="language-math math-display">\mathfrak{V}_{4_1}(u) \;=\; \mathrm{Vol}(4_1) + i\kappa\,u^2,
+\qquad \mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3).</code></pre>
+<p><em>Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">\mathfrak{V}_{4_1}(0) = 2\,\mathrm{Cl}_2(\pi/3)</code>, a real number;</em></li>
+<li><em><code class="language-math math-inline">\mathfrak{V}_{4_1}(-u) = \mathfrak{V}_{4_1}(u)</code>, and the real <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-polynomial">polynomial</a> <code class="language-math math-inline">\mathrm{Vol}(4_1) + \kappa X^2</code> has no
+<code class="language-math math-inline">X^3</code> term;</em></li>
+<li><em><code class="language-math math-inline">\operatorname{Im}\mathfrak{V}_{4_1}(u) = \kappa\bigl((\operatorname{Re}u)^2 - (\operatorname{Im}u)^2\bigr)</code>,
+so <code class="language-math math-inline">\operatorname{Im}\mathfrak{V}_{4_1}(u) > 0</code> if and only if
+<code class="language-math math-inline">\lvert\operatorname{Im}u\rvert &#x3C; \lvert\operatorname{Re}u\rvert</code>,
+<code class="language-math math-inline">\operatorname{Im}\mathfrak{V}_{4_1}(u) &#x3C; 0</code> if and only if
+<code class="language-math math-inline">\lvert\operatorname{Re}u\rvert &#x3C; \lvert\operatorname{Im}u\rvert</code>, and
+<code class="language-math math-inline">\operatorname{Im}\mathfrak{V}_{4_1}</code> vanishes on the diagonals
+<code class="language-math math-inline">\lvert\operatorname{Re}u\rvert = \lvert\operatorname{Im}u\rvert</code>, not on the axes;</em></li>
+<li><em>if <code class="language-math math-inline">\operatorname{Im}\mathfrak{V}_{4_1}(u_1) > 0 > \operatorname{Im}\mathfrak{V}_{4_1}(u_2)</code>,
+then <code class="language-math math-inline">\lvert\operatorname{Im}u_1\rvert &#x3C; \lvert\operatorname{Re}u_1\rvert</code> and
+<code class="language-math math-inline">\lvert\operatorname{Re}u_2\rvert &#x3C; \lvert\operatorname{Im}u_2\rvert</code>, so <code class="language-math math-inline">u_1</code> and <code class="language-math math-inline">u_2</code> lie on
+opposite sides of the diagonals;</em></li>
+<li><em><code class="language-math math-inline">\operatorname{Im}\mathfrak{V}_{4_1}(u) \le \kappa(\operatorname{Re}u)^2</code> for every <code class="language-math math-inline">u</code>, so no
+<code class="language-math math-inline">u</code> with <code class="language-math math-inline">\operatorname{Re}u = r</code> attains a value <code class="language-math math-inline">S > \kappa r^2</code>.</em></li>
+</ol>
+<p><em>Proof.</em> Items 1, 2 and 3 are direct computations, using that <code class="language-math math-inline">i\kappa u^2</code> vanishes at <code class="language-math math-inline">u = 0</code>
+and is even in <code class="language-math math-inline">u</code>; the absence of a cubic term is the Neumann–Zagier parity of the
+classical potential applied to this polynomial. Item 4 combines the two sign criteria of item 3.
+Item 5 holds because <code class="language-math math-inline">\kappa(\operatorname{Im}u)^2 \ge 0</code>. <code class="language-math math-inline">\square</code></p>
+<p>Near the complete structure, the deformed complex volume
+<code class="language-math math-inline">\mathrm{Vol}(u) + i\,\mathrm{CS}(u)</code> of the figure-eight <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-knot">knot</a>, with <code class="language-math math-inline">u</code> the logarithm of the
+meridian holonomy, has the Neumann–Zagier expansion <span class="cite" data-keys="neumann-zagier1985">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/neumann-zagier1985/">Neumann and Zagier 1985</a>]</span>; the parametrised
+volume conjecture for <code class="language-math math-inline">4_1</code> near <code class="language-math math-inline">u = 0</code> is a theorem of Murakami and Yokota, recorded in
+<span class="cite" data-keys="murakami2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/murakami2006/">Murakami</a>]</span> (see also <span class="cite" data-keys="murakami2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/murakami2004/">Murakami and Yokota 2004</a>]</span>). Writing the longitude function as <code class="language-math math-inline">v(u) = \tau u + O(u^3)</code>, with <code class="language-math math-inline">u</code> the
+logarithm of the meridian holonomy and <code class="language-math math-inline">v</code> the logarithm of the longitude <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-eigenvalue">eigenvalue</a> (in this
+convention the cusp shape <code class="language-math math-inline">2\sqrt{-3}</code> appears as <code class="language-math math-inline">\tau = -i\sqrt3</code>), the Neumann–Zagier relation
+<code class="language-math math-inline">a_2 = -\tau/4</code> makes the leading coefficient of the complex volume <code class="language-math math-inline">\kappa i</code> with
+<code class="language-math math-inline">\kappa = \sqrt3/4 = \tfrac12\sin(\pi/3)</code>. So <code class="language-math math-inline">\mathfrak{V}_{4_1}</code> is
+built from the figure-eight geometry alone. The identification of <code class="language-math math-inline">\tau</code> from the
+<code class="language-math math-inline">A</code>-polynomial is computational and is not formalised, and the exact complex volume differs from
+<code class="language-math math-inline">\mathfrak{V}_{4_1}</code> by an even <code class="language-math math-inline">O(u^4)</code> tail (the next term is in
+<a href="../../../../../en/quantum-observable-universe/#lem:figure-eight-quartic-complex-volume">the quartic coefficient</a>). Items 3 and 4 are statements about the leading form only. For
+<code class="language-math math-inline">\lvert u \rvert</code> small the tail leaves the sign of the imaginary part unchanged outside any fixed
+sector around the diagonals, but on the diagonals the leading term vanishes and the tail decides the
+sign: with the quartic coefficient, at <code class="language-math math-inline">u = r(1+i)</code> the imaginary part is <code class="language-math math-inline">-(\sqrt3/6)\,r^4 &#x3C; 0</code>.</p>
+<p>Items 3 to 5 constrain any reading of a decay or binding quantity as
+<code class="language-math math-inline">\operatorname{Im}\mathfrak{V}_{4_1}(u)</code> for a substrate-dependent <code class="language-math math-inline">u</code>, as in the complex-volume
+unification of this section: a sign change of the quantity forces <code class="language-math math-inline">u</code> across a diagonal, and its
+size is capped by <code class="language-math math-inline">\kappa(\operatorname{Re}u)^2</code>. These are statements about the leading form only.</p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/figure-eight-leading-complex-volume.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/figure-eight-leading-complex-volume.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:figure-eight-leading-complex-volume</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The leading Neumann–Zagier form of the deformed $4_1$ complex volume: even, with $\operatorname{Im}$ a harmonic quadratic form vanishing on the diagonals</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading</dd>
+<dt>cites</dt><dd><ul><li>references/neumann-zagier1985</li><li>references/murakami2006</li><li>references/murakami2004</li><li>references/murakami-murakami2001</li></ul></dd>
+<dt>tags</dt><dd><ul><li>complex-volume</li><li>neumann-zagier</li><li>figure-eight</li><li>cusp-modulus</li><li>deformed-volume</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Knot.FigureEightComplexVolume.imV₄₁</dd>
+<dt>text</dt><dd>figure-eight-leading-complex-volume.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

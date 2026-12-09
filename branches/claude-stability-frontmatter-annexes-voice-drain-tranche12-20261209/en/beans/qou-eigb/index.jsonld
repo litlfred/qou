@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-eigb",
+  "dcterms:title": "S4: localize the wall — state the N→∞ (UV) divergence-order question as THE open remainder of classical_regular_iff_finite; wire docs into qou_ns_surreal_bridge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T17:32:40Z",
+  "dcterms:modified": "2026-07-24T20:37:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ohre/",
+    "dcterms:identifier": "qou-ohre",
+    "dcterms:title": "Session: surreal enstrophy — build Ω(1−ε) ∈ \\U0001D40D\\U0001D428 from the q-NS spectral tower (close half of B2)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eigb--s4-localize-the-wall-state-the-n-uv-divergence-ord.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:kirillov-ostrik-ade-bring</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kirillov-ostrik-ade-bring",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kirillov-ostrik-ade-bring",
+  "kind": "proposition",
+  "title": "Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-klein-bring-icosahedral-bridge"
+  ],
+  "cites": [
+    "references/kirillov-ostrik2002",
+    "references/mckay1980graphs",
+    "references/klein1888"
+  ],
+  "tags": [
+    "icosahedral",
+    "triangle-2-3-5",
+    "roots-of-unity",
+    "ade",
+    "mckay",
+    "fibonacci",
+    "temperley-lieb"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.KirillovOstrikADE.kirillovOstrik_icosahedral_level",
+  "text": "kirillov-ostrik-ade-bring.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-kirillov-ostrik-ade-bring/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:kirillov-ostrik-ade-bring</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-kirillov-ostrik-ade-bring</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:kirillov-ostrik-ade-bring">en/quantum-observable-universe/#prop:kirillov-ostrik-ade-bring</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Kirillov–Ostrik algebras at the icosahedral level: <code class="language-math math-inline">E_8</code> at <code class="language-math math-inline">k = 28</code> carries the Fibonacci twist.</strong> Let <code class="language-math math-inline">\mathcal{C}_k</code> be the level-<code class="language-math math-inline">k</code> semisimplified Temperley–Lieb category at a primitive <code class="language-math math-inline">2(k+2)</code>-th root of unity <code class="language-math math-inline">q</code>, with simple objects <code class="language-math math-inline">L_0, \dots, L_k</code>, where <code class="language-math math-inline">L_j</code> has spin <code class="language-math math-inline">j/2</code>. The twist of <code class="language-math math-inline">L_j</code> is <code class="language-math math-inline">\theta_j = e^{2\pi i h_j}</code> with conformal weight</p>
+<pre><code class="language-math math-display">  h_j = \frac{j(j+2)}{4(k+2)},</code></pre>
+<p>and only the exponent <code class="language-math math-inline">h_j \in \mathbb{Q}</code> enters below. Kirillov and Ostrik <span class="cite" data-keys="kirillov-ostrik2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kirillov-ostrik2002/">Kirillov and Ostrik 2002</a>]</span> classify the connected commutative separable algebras in <code class="language-math math-inline">\mathcal{C}_k</code>: they are <code class="language-math math-inline">L_0</code> at every level, <code class="language-math math-inline">L_0 \oplus L_k</code> when <code class="language-math math-inline">4 \mid k</code> (type <code class="language-math math-inline">D_{2n}</code>), <code class="language-math math-inline">L_0 \oplus L_6</code> at <code class="language-math math-inline">k = 10</code> (type <code class="language-math math-inline">E_6</code>), and <code class="language-math math-inline">L_0 \oplus L_{10} \oplus L_{18} \oplus L_{28}</code> at <code class="language-math math-inline">k = 28</code> (type <code class="language-math math-inline">E_8</code>). These algebras are the "finite subgroups" of quantum <code class="language-math math-inline">SU(2)</code> at roots of unity, the <code class="language-math math-inline">q</code>-analogue of McKay's correspondence <span class="cite" data-keys="mckay1980graphs">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mckay1980graphs/">McKay 1980</a>]</span>. The exact content proved here is the following.</p>
+<ol>
+<li>
+<p>Every summand of such an algebra has <code class="language-math math-inline">h_j \in \mathbb{Z}</code>. At <code class="language-math math-inline">k = 28</code> the labels with integer weight are exactly <code class="language-math math-inline">0, 10, 18, 28</code>, the summands of the <code class="language-math math-inline">E_8</code> algebra. At <code class="language-math math-inline">k = 16</code>, the Coxeter level of <code class="language-math math-inline">E_7</code>, they are only <code class="language-math math-inline">0</code> and <code class="language-math math-inline">16</code>. So the <code class="language-math math-inline">E_7</code> level carries the <code class="language-math math-inline">D_{10}</code> algebra and no algebra of <code class="language-math math-inline">E_7</code> shape.</p>
+</li>
+<li>
+<p>The second local module of the <code class="language-math math-inline">E_8</code> algebra, <code class="language-math math-inline">L_6 \oplus L_{12} \oplus L_{16} \oplus L_{22}</code>, has weights <code class="language-math math-inline">\tfrac25, \tfrac25 + 1, \tfrac25 + 2, \tfrac25 + 4</code>. All of them are <code class="language-math math-inline">\equiv \tfrac25 \pmod 1</code>, and the central charge <code class="language-math math-inline">c = 3k/(k+2)</code> is <code class="language-math math-inline">\tfrac{14}{5}</code>. These are the twist and central charge of the Fibonacci category. At level <code class="language-math math-inline">3</code>, <code class="language-math math-inline">L_2</code> has the same weight <code class="language-math math-inline">\tfrac25</code>: this is the Fibonacci object that appears at a primitive fifth root of unity.</p>
+</li>
+<li>
+<p>The dimensions <code class="language-math math-inline">d = (1, 2, 3, 4, 5, 6, 4, 2, 3)</code> of the irreducible representations of the binary icosahedral group <code class="language-math math-inline">2I</code> satisfy <code class="language-math math-inline">\tilde E_8\, d = 2d</code> for the adjacency matrix of the affine <code class="language-math math-inline">E_8</code> graph. They also give <code class="language-math math-inline">\sum_i d_i^2 = 120 = |2I|</code> and <code class="language-math math-inline">\sum_i d_i = 30 = 28 + 2</code>. So the double cover of the icosahedral <code class="language-math math-inline">A_5</code> of <a href="../../../../../en/quantum-observable-universe/#conj:klein-bring-icosahedral-bridge">Klein's bridge</a> <span class="cite" data-keys="klein1888">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klein1888/">Klein 1884</a>]</span> fixes the level <code class="language-math math-inline">k = 28</code>.</p>
+</li>
+<li>
+<p>The integer-weight test is necessary but not sufficient. At <code class="language-math math-inline">k = 13</code> the label <code class="language-math math-inline">10</code> has integer weight, yet <code class="language-math math-inline">L_0 \oplus L_{10}</code> fails the positivity that modular invariance forces on <code class="language-math math-inline">S</code>-matrix row sums, <code class="language-math math-inline">\sin(\pi n/15) + \sin(11\pi n/15) \ge 0</code> for <code class="language-math math-inline">n = 1, \dots, 14</code>.</p>
+</li>
+</ol>
+<p>Statements 1 to 4 are exact computations over <code class="language-math math-inline">\mathbb{N}</code>, <code class="language-math math-inline">\mathbb{Z}</code> and <code class="language-math math-inline">\mathbb{Q}</code>, together with the sign of a sine at rational multiples of <code class="language-math math-inline">\pi</code>. The same Lean library proves three further facts. In the <code class="language-math math-inline">D</code> series, <code class="language-math math-inline">L_k</code> has quantum dimension <code class="language-math math-inline">[k+1]_q = 1</code> at every level, its <code class="language-math math-inline">S</code>-row is <code class="language-math math-inline">(-1)^j</code> times the vacuum row, and its twist is trivial exactly when <code class="language-math math-inline">4 \mid k</code>. Over any commutative ring, <code class="language-math math-inline">q^8 P_{E_8}(q + q^{-1}) = \Phi_{60}(q)</code>, where <code class="language-math math-inline">P_{E_8}</code> is the characteristic polynomial of the <code class="language-math math-inline">E_8</code> graph; the analogous identities hold for <code class="language-math math-inline">E_6</code> and <code class="language-math math-inline">E_7</code>. Up to level <code class="language-math math-inline">120</code>, <code class="language-math math-inline">L_0 \oplus L_j</code> passes both tests only for type <code class="language-math math-inline">D_{2n}</code> and <code class="language-math math-inline">E_6</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/kirillov-ostrik-ade-bring.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/kirillov-ostrik-ade-bring.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:kirillov-ostrik-ade-bring</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-klein-bring-icosahedral-bridge</dd>
+<dt>cites</dt><dd><ul><li>references/kirillov-ostrik2002</li><li>references/mckay1980graphs</li><li>references/klein1888</li></ul></dd>
+<dt>tags</dt><dd><ul><li>icosahedral</li><li>triangle-2-3-5</li><li>roots-of-unity</li><li>ade</li><li>mckay</li><li>fibonacci</li><li>temperley-lieb</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BringsSurface.KirillovOstrikADE.kirillovOstrik_icosahedral_level</dd>
+<dt>text</dt><dd>kirillov-ostrik-ade-bring.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

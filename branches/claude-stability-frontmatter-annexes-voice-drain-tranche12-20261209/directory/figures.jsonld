@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/figures.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/stability-frontmatter-annexes-voice-drain-tranche12-20261209",
+    "sha": "234886742a2453989262b55541cbec8adbec1370",
+    "pr": "claude/stability-frontmatter-annexes-voice-drain-tranche12-20261209",
+    "run": "48393320935"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/figures",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "figures",
+      "path": "figures/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/figure-provenance"
+      ],
+      "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131.",
+      "fileCount": 24,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/figures"
+    }
+  ]
+}

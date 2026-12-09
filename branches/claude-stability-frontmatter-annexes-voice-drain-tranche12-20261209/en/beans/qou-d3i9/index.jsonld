@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d3i9",
+  "dcterms:title": "Session: qou-brng attack — linking-vs-self-energy amplitude assignment",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T07:23:46Z",
+  "dcterms:modified": "2026-08-30T07:33:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d3i9--session-qou-brng-attack-linking-vs-self-energy-amp.md"
+  },
+  "dcterms:description": ""
+}

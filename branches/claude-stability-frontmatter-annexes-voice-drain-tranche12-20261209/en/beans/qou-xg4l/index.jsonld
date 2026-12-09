@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xg4l",
+  "dcterms:title": "Remark interpreting [kronheimer2004] at qou:QOU.Calculations.skein_mass_residue",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:40Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aqfj/",
+    "dcterms:identifier": "qou-aqfj",
+    "dcterms:title": "Remark-interpreting queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xg4l--remark-interpreting-kronheimer2004-at-qouqoucalcul.md"
+  },
+  "dcterms:description": "Four of the five kronheimer2004 sites attach a Property-P gauge-theory paper to QOU mass-derivation statements (skein_mass_residue, full_derivation_chain, derive_substrate_q) and to a CODATA-pinned placeholder literal (qou_proton_MeV := 938.272). The manuscript's own Conjecture 4.25, already named in the same docstring, is the actual source. Re-source or drop those four; keep the module-header entry only if the paper is genuinely part of the reading list.\n\nSource: `kronheimer2004` (bib key; PDF not committed to this repo)\nRelevance: **undetermined** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8435, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10191 (exact citation locator batch) (`a201f17d0d97258abaa25fef4c027efe4fc30a79`)."
+}
