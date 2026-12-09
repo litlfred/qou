@@ -4037,6 +4037,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garland1973" },
   { id: "horak-jost2013" },
   { id: "oppenheim2018" },
+  // 2026-12-08: Rostov involutive-operator block folding & Yudovich cosymmetry face reduction (qou-ca1y).
+  { id: "karapetiants-samko2001" },
+  { id: "yudovich1991" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
