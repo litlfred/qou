@@ -17,6 +17,7 @@ STRICT CALIBRATION & ANTI-FIT PROTOCOL (`NO FITTING, EXCEPT CAL-1/2/3`, `selecte
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import sys
@@ -56,7 +57,19 @@ from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
     cluster_inertia_quadrupole_85dps,
     froman_prolate_wkb_half_life,
 )
+from simplicial_regime_topological_splice_probe import (  # noqa: E402
+    CHAMBER_ORDERED_SUBSHELLS_30,
+    LI6_HALO_SITES,
+    MAGIC_SHELL_BANDS,
+    O16_SIERPINSKI_4ALPHA_SITES,
+    balanced_four_row_part,
+    classify_nuclear_phase,
+    evaluate_sites_certified,
+    osc_shell_quanta,
+    watson_fcc_3he_coulomb_split_mev,
+)
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
+    TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
     solve_form_b_alpha,
 )
@@ -195,8 +208,9 @@ def main() -> int:
 
     m_e = mp.mpf(str(M_E_MEV))
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
-    m_p_pred, _ = proton_neutron_mass_mev()
+    m_p_pred, m_n_pred = proton_neutron_mass_mev()
     set_compute_dps(WORK_DPS)
+    m_n_avg = half * (m_p_pred + m_n_pred)
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
@@ -303,12 +317,178 @@ def main() -> int:
         )
         return poly + exp_part
 
+    def y1_factor(xi: mp.mpf) -> mp.mpf:
+        """Closed-form `OneDensity` single-Yukawa uniform-sphere electrostatic factor
+        (`FramingSpinOrbitShellAndYukawaMirrorCoulomb` Theorem 3):
+        `F_{Y1}(xi) = 1 - (5/2) xi^2 + (15/4) xi^3 - (15/4) xi^5 + (15/4) xi^3 (1 + xi)^2 exp(-2/xi)`."""
+        poly = (
+            one
+            - (five / two) * (xi ** 2)
+            + (mp.mpf(15) / four) * (xi ** 3)
+            - (mp.mpf(15) / four) * (xi ** 5)
+        )
+        exp_part = (mp.mpf(15) / four) * (xi ** 3) * ((one + xi) ** 2) * mp.exp(-two / xi)
+        return poly + exp_part
+
     def ec_davies_nix(z_i: int, a_i: int, r0_fm: mp.mpf) -> mp.mpf:
         if z_i < 2 or a_i < 1:
             return mp.mpf(0)
         rc = r0_fm * mp.cbrt(mp.mpf(a_i))
         xi = a_diff_fm / rc
         return (three / five) * (mp.mpf(z_i * (z_i - 1)) * e2_mev_fm / rc) * dn_factor(xi)
+
+    def ec_single_yukawa(z_i: int, a_i: int, r0_fm: mp.mpf) -> mp.mpf:
+        if z_i < 2 or a_i < 1:
+            return mp.mpf(0)
+        rc = r0_fm * mp.cbrt(mp.mpf(a_i))
+        xi = a_diff_fm / rc
+        return (three / five) * (mp.mpf(z_i * (z_i - 1)) * e2_mev_fm / rc) * y1_factor(xi)
+
+    # Precompute cutoff-free Regime I (`2 E(K_A) < 12`) & Regime II (`C_4^(2)(A) <= 0`) simplicial
+    # bindings (`QOU.Nuclear.SimplicialRegimeBoundary`, #13301) for light `A <= 16` transitions:
+    c_fcc_over_r0 = (four * mp.pi * mp.sqrt(two) / three) ** (one / three)
+    eps_f_k2 = ((nine * mp.pi / eight) ** (two / three)) * (m_pi ** 2) / (two * m_n_avg)
+    a_kin_k2 = eps_f_k2 / three
+    cum_so4 = [0]
+    for _n_sh, ell_sh, aligned_sh in CHAMBER_ORDERED_SUBSHELLS_30:
+        deg_sh = 2 if ell_sh == 0 else (2 * ell_sh + 2 if aligned_sh else 2 * ell_sh)
+        l4_sh = 0 if ell_sh == 0 else (2 * ell_sh if aligned_sh else -2 * (ell_sh + 1))
+        for _ in range(deg_sh):
+            cum_so4.append(cum_so4[-1] + l4_sh)
+    s_td_raw = [e_td_mev * mp.mpf(c_v) / four for c_v in cum_so4]
+    s_td_zm = [mp.mpf(0)] * len(s_td_raw)
+    for lo_b, hi_b in MAGIC_SHELL_BANDS:
+        hi_eff = min(hi_b, len(s_td_raw) - 1)
+        band_len = mp.mpf(hi_eff - lo_b)
+        band_sum = mp.fsum(s_td_raw[m_i] for m_i in range(lo_b + 1, hi_eff + 1))
+        band_mean = band_sum / band_len
+        for m_i in range(lo_b + 1, hi_eff + 1):
+            s_td_zm[m_i] = s_td_raw[m_i] - band_mean
+
+    pts_ball_light = sorted(
+        [
+            p_b
+            for p_b in itertools.product(range(-4, 5), repeat=3)
+            if (p_b[0] + p_b[1] + p_b[2]) % 2 == 0
+        ],
+        key=lambda p_b: (p_b[0] ** 2 + p_b[1] ** 2 + p_b[2] ** 2, p_b),
+    )
+    mu_yuk_light = two / lam_pi_fm
+    d_k2_fm = c_fcc_over_r0 * lam_pi_fm
+    sy1_k2_light = [mp.mpf(0)] * 20
+    k_cache_light: dict[int, mp.mpf] = {}
+    acc_y1 = mp.mpf(0)
+    for av_l in range(2, 18):
+        xn_l, yn_l, zn_l = pts_ball_light[av_l - 1]
+        for j_l in range(av_l - 1):
+            xj_l, yj_l, zj_l = pts_ball_light[j_l]
+            s2_l = (xn_l - xj_l) ** 2 + (yn_l - yj_l) ** 2 + (zn_l - zj_l) ** 2
+            kv_l = k_cache_light.get(s2_l)
+            if kv_l is None:
+                rij_l = d_k2_fm * mp.sqrt(mp.mpf(s2_l) / two)
+                kv_l = (e2_mev_fm / rij_l) * (one - mp.exp(-mu_yuk_light * rij_l))
+                k_cache_light[s2_l] = kv_l
+            acc_y1 += kv_l
+        sy1_k2_light[av_l] = acc_y1
+
+    b_3h_open_k3 = two * b_pair + z_markov * b_like + w_face
+    delta_ec_3he_watson = watson_fcc_3he_coulomb_split_mev(q0, alpha_q, m_p_pred)
+    b_3he_open_k3 = b_3h_open_k3 - delta_ec_3he_watson
+    ev_simp = TetrahedralSimplicialEvaluator(q0, m_e, m_p_pred, max_a=20)
+    b_4he_k4_beta = mp.mpf(ev_simp.evaluate(2, 2)["b_pred_beta_MeV"])
+    b_6li_halo = mp.mpf(
+        evaluate_sites_certified(ev_simp, list(LI6_HALO_SITES), 3)["b_pred_beta_MeV"]
+    )
+    set_compute_dps(WORK_DPS)
+    l_bond_fm = (three / two) * lam_pi_fm
+    vc_pair_tet = four * e2_mev_fm / (two * l_bond_fm)
+
+    def ikeda_alpha_ring_mev(n_alpha: int) -> mp.mpf:
+        n_hinge = 0 if n_alpha <= 2 else (n_alpha * (n_alpha - 1)) // 2
+        n_coul = (n_alpha * (n_alpha - 1)) // 2
+        return (
+            mp.mpf(n_alpha) * b_4he_k4_beta
+            + mp.mpf(n_hinge) * (two * b_pair)
+            - mp.mpf(n_coul) * vc_pair_tet
+        )
+
+    poly_reg2_zm: dict[int, list] = {}
+    oct_reg2: dict[int, mp.mpf] = {}
+    for av_r in range(4, 17):
+        comp_r = build_tfcg_oct_complex(av_r, fcc_pts, rcache)
+        oct_reg2[av_r] = comp_r["oct_caps_sum"]
+        stars_r = group_td_stars(comp_r["p_pref"], comp_r["pts"]) + group_td_stars(
+            comp_r["n_pref"], comp_r["pts"]
+        )
+        sh_zm_dict = {e_r: z_markov for e_r in comp_r["edges"]}
+        poly_reg2_zm[av_r] = precompute_incident_star_polynomials(
+            comp_r, stars_r, sh_zm_dict, b_pair, b_like, w_face, w_tet, w_hinge
+        )
+
+    reg12_cache: dict[tuple[int, int], mp.mpf] = {}
+
+    def eval_reg12_simplicial_mev(z_val: int, n_val: int) -> mp.mpf:
+        cached = reg12_cache.get((z_val, n_val))
+        if cached is not None:
+            return cached
+        a_val = z_val + n_val
+        phase = classify_nuclear_phase(z_val, n_val)
+        if phase == "openFewBodyK2K3":
+            res = b_pair if a_val == 2 else (b_3h_open_k3 if z_val == 1 else b_3he_open_k3)
+            reg12_cache[(z_val, n_val)] = res
+            return res
+        n0, n1, n2, n3 = balanced_four_row_part(a_val)
+        if n1 == 1:
+            res = mp.mpf(
+                evaluate_sites_certified(
+                    ev_simp, list(O16_SIERPINSKI_4ALPHA_SITES[:a_val]), z_val
+                )["b_pred_beta_MeV"]
+            )
+            set_compute_dps(WORK_DPS)
+            reg12_cache[(z_val, n_val)] = res
+            return res
+        if z_val == n_val and n0 == n3 and n0 >= 3:
+            res = ikeda_alpha_ring_mev(n0)
+            reg12_cache[(z_val, n_val)] = res
+            return res
+        if z_val == n_val and n0 == 2 and n2 == 1:
+            reg12_cache[(z_val, n_val)] = b_6li_halo
+            return b_6li_halo
+
+        zl = z_val if z_val <= n_val else n_val
+        yp = mp.mpf(zl) / mp.mpf(a_val)
+        uu = (z_val & 1) + (n_val & 1)
+        pu_l = kramers_scale / mp.sqrt(mp.mpf(a_val))
+        dp_l = pu_l if uu == 0 else (-pu_l if uu == 2 else mp.mpf(0))
+        zz1_norm = mp.mpf(z_val * (z_val - 1)) / mp.mpf(a_val * (a_val - 1))
+        dq = (osc_shell_quanta(z_val) + osc_shell_quanta(n_val)) - (
+            osc_shell_quanta(a_val // 2) + osc_shell_quanta(a_val - a_val // 2)
+        )
+        hw_half = half * eps_f_k2 * ((two / (three * mp.mpf(a_val))) ** (one / three))
+        shell_jump = mp.mpf(dq) * hw_half
+        if n0 == 4:
+            fa = mp.mpf(a_val - 12) / four
+            om = one - fa
+            st_v = om * eval_poly_continuous(poly_reg2_zm[12], yp * mp.mpf(12)) + fa * eval_poly_continuous(
+                poly_reg2_zm[16], yp * mp.mpf(16)
+            )
+            oc_v = om * oct_reg2[12] + fa * oct_reg2[16]
+        else:
+            st_v = eval_poly_continuous(poly_reg2_zm[a_val], mp.mpf(zl))
+            oc_v = oct_reg2[a_val]
+
+        res = (
+            st_v
+            + w_oct * oc_v
+            - a_kin_k2 * mp.mpf((n_val - z_val) ** 2) / mp.mpf(a_val)
+            - shell_jump
+            + s_td_zm[z_val]
+            + s_td_zm[n_val]
+            + dp_l
+            - zz1_norm * sy1_k2_light[a_val]
+        )
+        reg12_cache[(z_val, n_val)] = res
+        return res
 
     def build_shell_table(k_skew: mp.mpf) -> list[mp.mpf]:
         tbl = [mp.mpf(0)] * 215
@@ -485,6 +665,8 @@ def main() -> int:
     ln_deformed_bounds_ok = True
     max_atomic_boundary_resid = mp.mpf(0)
     tfs_rearrangement_all_pos_ok = True
+    phase_isobar_invariance_ok = True
+    y1_exceeds_dn_all_1009_ok = True
 
     for z_chk in range(1, 119):
         if not (delta_b_elec_tfs_mev(z_chk) > mp.mpf(0)):
@@ -576,8 +758,13 @@ def main() -> int:
         q_atom_lhs = m_atom_par - m_atom_dau
         q_atom_rhs = (q_n_cott + (b_dau_sample - b_par_sample)) + delta_b_elec_tfs_mev(za)
         max_atomic_boundary_resid = max(max_atomic_boundary_resid, abs(q_atom_lhs - q_atom_rhs))
+        if classify_nuclear_phase(za, na) != classify_nuclear_phase(za + 1, na - 1):
+            phase_isobar_invariance_ok = False
+        xi_chk = a_diff_fm / (r0_pi_fm * mp.cbrt(am))
+        if not (y1_factor(xi_chk) > dn_factor(xi_chk)):
+            y1_exceeds_dn_all_1009_ok = False
 
-    # ── 4. Evaluate All 7 Pre-Registered Zero-Fit Candidate Arms (`selected = "none"`) ──
+    # ── 4. Evaluate All 12 Pre-Registered Zero-Fit Candidate Arms (`selected = "none"`) ──
     p_levels_c1 = [(mp.mpf(0), 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(mp.mpf(0), 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
@@ -590,8 +777,8 @@ def main() -> int:
     ]
 
     # Arm specification tuple:
-    # (name, qn_mode, use_tfs, shared_a_hf, use_ln_gap, cas_mode, sh_mode, bw_fac, prof_map, iso_ws_mode)
-    # iso_ws_mode in ("none", "ws_virial_su4", "ws_vol_wigner_hf")
+    # (name, qn_mode, use_tfs, shared_a_hf, use_ln_gap, cas_mode, sh_mode, bw_fac, prof_map, iso_mode)
+    # iso_mode in ("none", "y1_2harm", "y1_sym", "y1_sym_jm4_splice")
     arm_specs = [
         ("arm_0_w7a2_skew4_baseline", "legacy_t3", False, False, False, "virial_su4", "skew4_1h", mp.mpf(0), b2_prof_w7a2, "none"),
         ("arm_1_cottingham_qn_plus_tfs_atomic", "cottingham", True, False, False, "virial_su4", "skew4_1h", mp.mpf(0), b2_prof_w7a2, "none"),
@@ -602,19 +789,10 @@ def main() -> int:
         ("arm_6_shared_a_hf_nilsson_ln_virial_su4_y20_bw", "cottingham", True, True, True, "virial_su4", "skew4_1h", y20_norm, b2_prof_full, "none"),
         ("arm_7_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs", "cottingham", True, True, True, "droplet_par_vol_wigner", "skew4_2h", mp.mpf(0), b2_prof_full, "none"),
         ("arm_8_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs_y20_bw", "cottingham", True, True, True, "droplet_par_vol_wigner", "skew4_2h", y20_norm, b2_prof_full, "none"),
-        ("arm_9_ws_fcc_shared_a_hf_2harm_virial_su4_ln_tfs", "cottingham", True, True, True, "virial_su4", "skew4_1h", mp.mpf(0), b2_prof_w7a2, "ws_virial_su4"),
-        ("arm_10_ws_fcc_shared_a_hf_2harm_vol_wigner_ln_tfs_y20_bw", "cottingham", True, True, True, "virial_su4", "skew4_1h", y20_norm, b2_prof_w7a2, "ws_vol_wigner_hf"),
+        ("arm_9_single_yukawa_shared_a_hf_2harm_virial_su4_ln_tfs", "cottingham", True, True, True, "virial_su4", "skew4_1h", mp.mpf(0), b2_prof_w7a2, "y1_2harm"),
+        ("arm_10_single_yukawa_shared_a_hf_sym_virial_su4_ln_tfs_y20_bw", "cottingham", True, True, True, "virial_su4", "skew4_1h", y20_norm, b2_prof_w7a2, "y1_sym"),
+        ("arm_11_single_yukawa_jm4_spliced_shared_a_hf_sym_ln_tfs_y20_bw", "cottingham", True, True, True, "virial_su4", "skew4_1h", y20_norm, b2_prof_w7a2, "y1_sym_jm4_splice"),
     ]
-
-    def ec_ws_hf(z_i: int, a_i: int) -> mp.mpf:
-        if z_i < 2 or a_i < 1:
-            return mp.mpf(0)
-        rc = r0_fcc_fm * mp.cbrt(mp.mpf(a_i))
-        xi = a_diff_fm / rc
-        zm = mp.mpf(z_i)
-        return (three / five) * (e2_mev_fm / rc) * (
-            (zm ** 2) * dn_factor(xi) - c_slater_exch * (zm ** (four / three))
-        )
 
     def sym_energy_value(zi: int, ni: int, am: mp.mpf, ua: mp.mpf, cas_mode: str) -> mp.mpf:
         d_iso = abs(ni - zi)
@@ -683,36 +861,29 @@ def main() -> int:
         for za, na, aa, qe in beta_1009:
             if not shared_a_hf:
                 delta_b_iso = bmap[(za + 1, na - 1)] - bmap[(za, na)]
+            elif iso_ws_mode == "y1_sym_jm4_splice" and classify_nuclear_phase(za, na) != "bulkFccHoneycomb":
+                delta_b_iso = eval_reg12_simplicial_mev(za + 1, na - 1) - eval_reg12_simplicial_mev(za, na)
             else:
                 # Pre-Archimedean shared-A isobaric perturbation operator (bulk volume & surface omitted identically):
                 am = mp.mpf(aa)
                 ua = am ** (-one / three)
-                iso_prof = b2_prof_all_open if iso_ws_mode != "none" else prof_map
-                iso_sh_mode = "skew4_2h" if iso_ws_mode != "none" else sh_mode
-
-                if iso_ws_mode == "ws_virial_su4":
-                    a_ws = j_ws_fcc_mev / (one + kappa_ss * ua)
-                    di_i = abs(na - za)
-                    di_f = abs((na - 1) - (za + 1))
-                    d_sym = a_ws * (mp.mpf(di_i * (di_i + 2) - di_f * (di_f + 2)) / am)
-                    ec_i = ec_davies_nix(za, aa, r0_fcc_fm)
-                    ec_f = ec_davies_nix(za + 1, aa, r0_fcc_fm)
-                    d_coul = -(ec_f - ec_i)
-                elif iso_ws_mode == "ws_vol_wigner_hf":
-                    a_ws = j_ws_fcc_mev / (one + kappa_ss * ua)
-                    di_i = abs(na - za)
-                    di_f = abs((na - 1) - (za + 1))
-                    d_sym = a_ws * (mp.mpf(((na - za) ** 2) - (((na - 1) - (za + 1)) ** 2)) / am) + (
-                        two * a_kin_fcc
-                    ) * (mp.mpf(di_i - di_f) / am)
-                    ec_i = ec_ws_hf(za, aa)
-                    ec_f = ec_ws_hf(za + 1, aa)
-                    d_coul = -(ec_f - ec_i)
+                is_y1 = iso_ws_mode in ("y1_2harm", "y1_sym", "y1_sym_jm4_splice")
+                iso_prof = b2_prof_all_open if is_y1 else prof_map
+                if iso_ws_mode == "y1_2harm":
+                    iso_sh_mode = "skew4_2h"
+                elif iso_ws_mode in ("y1_sym", "y1_sym_jm4_splice"):
+                    iso_sh_mode = "sym_1h"
                 else:
-                    d_sym = sym_energy_value(za + 1, na - 1, am, ua, cas_mode) - sym_energy_value(za, na, am, ua, cas_mode)
+                    iso_sh_mode = sh_mode
+
+                d_sym = sym_energy_value(za + 1, na - 1, am, ua, cas_mode) - sym_energy_value(za, na, am, ua, cas_mode)
+                if is_y1:
+                    ec_i = ec_single_yukawa(za, aa, r0_pi_fm)
+                    ec_f = ec_single_yukawa(za + 1, aa, r0_pi_fm)
+                else:
                     ec_i = ec_davies_nix(za, aa, r0_pi_fm)
                     ec_f = ec_davies_nix(za + 1, aa, r0_pi_fm)
-                    d_coul = -(ec_f - ec_i)
+                d_coul = -(ec_f - ec_i)
 
                 b2_i, _ = beta2_eff_and_theta2(za, na, iso_prof)
                 b2_f, _ = beta2_eff_and_theta2(za + 1, na - 1, iso_prof)
@@ -725,8 +896,16 @@ def main() -> int:
                 sh_mid_f = shell_damped_value(za + 1, na - 1, theta2_mid, iso_sh_mode)
                 c2_bw_i = max(mp.mpf(0), (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_i)
                 c2_bw_f = max(mp.mpf(0), (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_f)
-                eta_bw = (two * bw_fac) if bw_fac > mp.mpf(0) else one
-                d_sh_hf = (sh_mid_f - sh_mid_i) + (eta_bw / eight) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
+                if is_y1:
+                    stiff_mid = y20_norm
+                    d_sh_hf = (
+                        (sh_mid_f - sh_mid_i)
+                        - stiff_mid * (c2_bw_f - c2_bw_i) * (b2_mid ** 2)
+                        + (stiff_mid / four) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
+                    )
+                else:
+                    eta_bw = (two * bw_fac) if bw_fac > mp.mpf(0) else one
+                    d_sh_hf = (sh_mid_f - sh_mid_i) + (eta_bw / eight) * (c2_bw_f - c2_bw_i) * (db2 ** 2)
 
                 if use_ln_gap:
                     pu_mid = ((seven - theta2_mid) / two) * w_tet / mp.sqrt(am)
@@ -852,15 +1031,21 @@ def main() -> int:
 
     bm0 = bmaps["arm_0_w7a2_skew4_baseline"]
     bm1 = bmaps["arm_1_cottingham_qn_plus_tfs_atomic"]
-    bm9 = bmaps["arm_9_ws_fcc_shared_a_hf_2harm_virial_su4_ln_tfs"]
+    bm9 = bmaps["arm_9_single_yukawa_shared_a_hf_2harm_virial_su4_ln_tfs"]
+    bm10 = bmaps["arm_10_single_yukawa_shared_a_hf_sym_virial_su4_ln_tfs_y20_bw"]
+    bm11 = bmaps["arm_11_single_yukawa_jm4_spliced_shared_a_hf_sym_ln_tfs_y20_bw"]
     max_qalpha_1051_arm0_arm1_resid = mp.mpf(0)
     max_qalpha_1051_arm0_arm9_resid = mp.mpf(0)
+    max_qalpha_1051_arm10_arm11_resid = mp.mpf(0)
     for zi, ni, _, _, _ in emitters_1051:
         qa0 = bm0[(2, 2)] - (bm0[(zi, ni)] - bm0[(zi - 2, ni - 2)])
         qa1 = bm1[(2, 2)] - (bm1[(zi, ni)] - bm1[(zi - 2, ni - 2)])
         qa9 = bm9[(2, 2)] - (bm9[(zi, ni)] - bm9[(zi - 2, ni - 2)])
+        qa10 = bm10[(2, 2)] - (bm10[(zi, ni)] - bm10[(zi - 2, ni - 2)])
+        qa11 = bm11[(2, 2)] - (bm11[(zi, ni)] - bm11[(zi - 2, ni - 2)])
         max_qalpha_1051_arm0_arm1_resid = max(max_qalpha_1051_arm0_arm1_resid, abs(qa0 - qa1))
         max_qalpha_1051_arm0_arm9_resid = max(max_qalpha_1051_arm0_arm9_resid, abs(qa0 - qa9))
+        max_qalpha_1051_arm10_arm11_resid = max(max_qalpha_1051_arm10_arm11_resid, abs(qa10 - qa11))
 
     clean_arms_out = {
         k_arm: {k_f: v_f for k_f, v_f in d_arm.items() if not k_f.startswith("_raw_")}
@@ -915,6 +1100,10 @@ def main() -> int:
         "max_wigner_su4_1051_alpha_step_resid": fmt(max_wigner_su4_alpha_step_resid),
         "max_qalpha_1051_arm0_arm1_invariance_resid": fmt(max_qalpha_1051_arm0_arm1_resid),
         "max_qalpha_1051_arm0_arm9_invariance_resid": fmt(max_qalpha_1051_arm0_arm9_resid),
+        "max_qalpha_1051_arm10_arm11_invariance_resid": fmt(max_qalpha_1051_arm10_arm11_resid),
+        "watson_fcc_3he_coulomb_split_MeV": fmt(delta_ec_3he_watson),
+        "simplicial_phase_isobar_invariance_all_1009_ok": phase_isobar_invariance_ok,
+        "single_yukawa_exceeds_double_yukawa_all_1009_ok": y1_exceeds_dn_all_1009_ok,
         "r0_fcc_ws_fm": fmt(r0_fcc_fm),
         "epsilon_F_ws_fcc_MeV": fmt(ef_ws_fcc_mev),
         "J_ws_fcc_14_15_MeV": fmt(j_ws_fcc_mev),
@@ -927,8 +1116,9 @@ def main() -> int:
 
     a0 = arms_out["arm_0_w7a2_skew4_baseline"]
     a3 = arms_out["arm_3_shared_a_hf_nilsson_ln_parabola_no_wigner"]
-    a9 = arms_out["arm_9_ws_fcc_shared_a_hf_2harm_virial_su4_ln_tfs"]
-    a10 = arms_out["arm_10_ws_fcc_shared_a_hf_2harm_vol_wigner_ln_tfs_y20_bw"]
+    a9 = arms_out["arm_9_single_yukawa_shared_a_hf_2harm_virial_su4_ln_tfs"]
+    a10 = arms_out["arm_10_single_yukawa_shared_a_hf_sym_virial_su4_ln_tfs_y20_bw"]
+    a11 = arms_out["arm_11_single_yukawa_jm4_spliced_shared_a_hf_sym_ln_tfs_y20_bw"]
 
     wb.add_assertion(
         "stage_t2_shared_core_wigner_su4_lipkin_nogami_and_tfs_atomic_boundary_identities_exact",
@@ -945,6 +1135,8 @@ def main() -> int:
             and ln_deformed_bounds_ok
             and max_atomic_boundary_resid < tol_exact
             and tfs_rearrangement_all_pos_ok
+            and phase_isobar_invariance_ok
+            and y1_exceeds_dn_all_1009_ok
         )
         else 0,
         1,
@@ -963,17 +1155,20 @@ def main() -> int:
         1
         if (
             a0["_raw_qb_med"] > mp.mpf(11)
-            and (a9["_raw_qb_med"] < mp.mpf(10) or a10["_raw_qb_med"] < mp.mpf(10))
-            and min(a9["_raw_qb_med"], a10["_raw_qb_med"]) < a3["_raw_qb_med"]
+            and min(a9["_raw_qb_med"], a10["_raw_qb_med"], a11["_raw_qb_med"]) < mp.mpf(10)
+            and min(a9["_raw_qb_med"], a10["_raw_qb_med"], a11["_raw_qb_med"]) < a3["_raw_qb_med"]
             and max_qalpha_1051_arm0_arm9_resid < tol_exact
+            and max_qalpha_1051_arm10_arm11_resid < tol_exact
             and a9["_raw_q208"] < mp.mpf(0)
             and a10["_raw_q208"] < mp.mpf(0)
+            and a11["_raw_q208"] < mp.mpf(0)
             and a10["_raw_b_med"] < (nine / mp.mpf(10))
+            and a11["_raw_b_med"] < (nine / mp.mpf(10))
         )
         else 0,
         1,
         0,
-        source="Pre-Archimedean shared-A Hellmann-Feynman Nilsson + Cottingham Q_n(q_0) + Wigner SU(4) + Lipkin-Nogami + TFS Delta B_e(Z) across 1,009 AME2020 transitions",
+        source="Pre-Archimedean shared-A Hellmann-Feynman Nilsson + OneDensity single-Yukawa + Cottingham Q_n(q_0) + Wigner SU(4) + Lipkin-Nogami + TFS Delta B_e(Z) across 1,009 AME2020 transitions",
     )
 
     out_path = wb.save()
@@ -986,7 +1181,7 @@ def main() -> int:
         f"- **Free-neutron endpoint `Q_n(q₀)`:** `{_s(q_n_cott, 6)} MeV` vs CODATA `{_s(q_n_exp_mev, 6)} MeV` (`+{_s(q_n_cott_rel_pct, 4)}%`), replacing legacy `q_n_T3 = {_s(q_n_t3, 6)} MeV`.",
         f"- **Categorical Hartree–Thomas–Fermi–Scott `ΔB_e(Z)` (`E_h(q₀) = {_s(e_hartree_mev * (mp.mpf(10) ** 6), 6)} eV`):** `Z=1: +{_s(delta_b_elec_tfs_mev(1) * (mp.mpf(10) ** 6), 4)} eV`, `Z=50: +{_s(delta_b_elec_tfs_mev(50) * thousand, 4)} keV`, `Z=82: +{_s(delta_b_elec_tfs_mev(82) * thousand, 4)} keV`, `Z=92: +{_s(delta_b_elec_tfs_mev(92) * thousand, 4)} keV`.",
         "",
-        "## Seven-Arm Pre-Registered Zero-Fit Ablation (`1,009` Composite `Q_{beta^-}`, `2,542` Bindings, & `6`-Emitter Derived-`Q_alpha` WKB)",
+        "## Twelve-Arm Pre-Registered Zero-Fit Ablation (`1,009` Composite `Q_{beta^-}`, `2,542` Bindings, & `6`-Emitter Derived-`Q_alpha` WKB)",
         "",
         "| Arm (`selected = none`) | `1,009` `Q_{beta^-}` Med `%` | Mean `|ΔQ|` (`keV`) | `odd-A` / `ee->oo` / `oo->ee` Med `%` | Exothermic | `2,542` `B` Med `%` | `Q_alpha(208Pb)` | `Q_alpha(210Po)` | `Q_alpha(238U)` | 6-Emitter WKB Med `|dex|` |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
