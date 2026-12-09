@@ -236,6 +236,10 @@ export default chapter({
         "dressed-quark-numerology-at-q0",
         // Phase 7 orphan reconnection (2026-05-25):
         "m-tau-knot-prediction",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-proof",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison",
       ],
     }),
     section({
