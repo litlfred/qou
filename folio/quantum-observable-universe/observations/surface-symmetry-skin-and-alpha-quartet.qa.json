@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b3f53edb6301",
+          "ts": "0582180c642d",
+          "lean": "09b5b84a83df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sibling4-w9a2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:57:42.468Z",
+        "reviewed_sha": "715e0f407645d3753fa5a64ee41a17d56e369cb0",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of thm:surface-symmetry-skin-and-alpha-quartet / prf:surface-symmetry-skin-and-alpha-quartet and Stage-T2 declarations isobaric_kinetic_vs_wigner_casimir_steps, alpha_peel_isospin_invariance_and_skin_softening, fock_slater_self_interaction_zero_and_pos, neutron_skin_proton_radius_balance, strutinsky_two_harmonic_orthogonality_and_spherical_limit, hellmann_feynman_stationary_midpoint_cancellation, surface_k4_quartet_closure_bounds_and_peel_dichotomy, and surface_symmetry_skin_and_alpha_quartet_package in QOU/Nuclear/SurfaceSymmetrySkinAndAlphaQuartet.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:57:42.468Z"
+}
