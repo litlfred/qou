@@ -1,0 +1,3 @@
+Replacing the algebraic transpose by the involutive star operation turns the Markov-Gram pairing on the Temperley-Lieb quotient into a positive semidefinite Hermitian form. Positivity on the quotient raises the prospect of defining a noncommutative metric geometry directly on the finite Hecke algebra via a Dirac commutator seminorm.
+
+Any Lipschitz seminorm whose kernel has dimension strictly greater than one, however, forces infinite Connes spectral distance between distinct states separated by the kernel. Because the Hecke trace radical is non-trivial for $n \ge 3$, finite spectral geometry exists only after descending to the semisimple Temperley-Lieb quotient, where interface-knot insertions preserve block-wise multiplicativity.

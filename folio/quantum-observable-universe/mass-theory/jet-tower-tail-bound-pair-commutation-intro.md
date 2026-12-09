@@ -1,0 +1,3 @@
+Summing infinitely many jet levels requires an explicit remainder estimate in powers of $\hbar_q^2 = (1 - q^{-1})^2$: geometric-series majorization bounds the truncated tail above any fixed level $N$ once single-level increments stay uniformly bounded. At the two-generator level, traced volume factors commute across disjoint and adjacent index pairs, collapsing the all-pairs Markov weight to $z^2$.
+
+Adjacent jet levels couple through the pentagon commutation relation of the quantum dilogarithm, preventing secular growth of mixed commutator residuals. Reindexing those bounded per-level increments over standard Young tableaux via Jucys-Murphy eigenvalues links analytic tail convergence directly to symmetric-group representation combinatorics.

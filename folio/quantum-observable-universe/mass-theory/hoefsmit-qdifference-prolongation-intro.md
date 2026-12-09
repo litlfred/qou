@@ -1,0 +1,3 @@
+Prolonging a $q$-difference kernel by differentiating logarithmically with respect to the modulus $q$ adjoins derivative coordinates analogous to jet prolongations of differential equations. Under the Garoufalidis-Gu-Mariño parity splitting, theta-function factors contribute explicit zero and pole divisors that stay invisible to fixed-q difference operators alone.
+
+At any fixed cellular depth, prolonged periods satisfy finite-rank linear recurrences governed by $\mathfrak{sl}_2$ contiguity operators. The Wronskian determinant of adjacent prolonged solutions supplies a conserved quantity that remains invariant across every step of the $q$-shift.
