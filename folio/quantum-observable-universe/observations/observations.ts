@@ -384,6 +384,10 @@ export default chapter({
         "row2-coulson-bent-and-bcs-alpha-preformation",
         "row2-coulson-bent-and-bcs-alpha-preformation-proof",
         "row2-coulson-bent-and-bcs-alpha-preformation-comparison",
+        "surface-symmetry-skin-and-alpha-quartet",
+        "surface-symmetry-skin-and-alpha-quartet-proof",
+        "surface-symmetry-skin-and-alpha-quartet-hypothesis",
+        "surface-symmetry-skin-and-alpha-quartet-comparison",
       ],
     }),
 
