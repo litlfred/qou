@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["init","qou_chi_lambda_braid","qou_engine_version","qou_gram_det","qou_gram_matrix","qou_hecke_h","qou_lr_coefficient","qou_markov_z","qou_partitions_of","qou_quantum_integer","qou_trace_weights"]};

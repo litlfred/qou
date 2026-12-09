@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["atomic_chart","hadron","photon","u1_neutral"]};

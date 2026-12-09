@@ -1,8 +1,0 @@
-TY  - JOUR
-ID  - arxiv-2202.10298v2
-AU  - GROUPS, QUANTUM
-TI  - STOKES PHENOMENA, POISSON–LIE GROUPS AND
-DA  - D:20220314
-UR  - https://arxiv.org/abs/2202.10298
-AB  - Let g be a complex semisimple Lie algebra, b± ⊂g a pair of opposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the classical Yang–Baxter equations. Let G be the simply–connected Poisson–Lie group corresponding to (g, r), H ⊂B± ⊂G the subgroups with Lie algebras h = b−∩b+ and b±, and G∗= B+ ×H B−the Poisson–Lie group dual of G. G–valued Stokes phenomena were used by Boalch [6, 7] to give a canonical, analytic linearisation of the Poisson–Lie group structure on G∗. Ug–valued Stokes phenomena were used by the ﬁrst author to construct a twist killing the KZ associator, and therefore give a transcendental construction of the Drinfeld–Jimbo quantum group Uℏg [29]. In the present paper, we show that the former construction can be obtained as semiclassical limit of the latter. Along the way, we also show that the R–matrix of Uℏg is a Stokes matrix for the dynamical KZ equations.
-ER  - 

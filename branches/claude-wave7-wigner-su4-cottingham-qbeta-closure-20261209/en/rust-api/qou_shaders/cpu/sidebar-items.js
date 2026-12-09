@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["add_mod_u32","mul_mod_u32","subdivide_expand","sweep_step_mod_p"],"type":["Tri"]};

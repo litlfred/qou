@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["bratteli_two_row","chain_transfer","markov_tower"]};

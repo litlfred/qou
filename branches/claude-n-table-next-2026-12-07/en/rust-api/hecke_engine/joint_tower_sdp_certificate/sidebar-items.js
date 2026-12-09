@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["GradeTerms","Methodology"],"struct":["CrossLevelEdge","DeprecationNote","EngineMetadata","FiltrationCertificate","FiltrationTerm","GradeSummary","JetEvent","JetLogSummary","JointTowerSdpCertificate","JointTowerSdpWitness","TruncationPolicy","WedderburnBlockReport","WitnessSummary"]};

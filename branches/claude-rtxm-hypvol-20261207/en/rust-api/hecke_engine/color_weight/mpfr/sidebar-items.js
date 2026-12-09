@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["bits_for_dps","closed_form_ratio_mpfr","flavor_split_leading","hecke_h","interface_factor","markov_z","pn_interface_factor"]};

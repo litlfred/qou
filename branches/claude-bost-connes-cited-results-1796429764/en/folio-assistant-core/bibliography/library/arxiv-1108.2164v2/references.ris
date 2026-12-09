@@ -1,9 +1,0 @@
-TY  - JOUR
-ID  - arxiv-1108.2164v2
-AU  - Koutschan, Christoph
-TI  - Lattice Green’s Functions of the Higher-Dimensional Face-Centered Cubic Lattices
-DA  - D:20181012
-DO  - 10.1088/1751-8113/46/12/125005
-UR  - https://arxiv.org/abs/1108.2164
-AB  - We study the face-centered cubic lattice (fcc) in up to six di mensions. In particular, we are concerned with lattice Green’s function s (LGF) and return probabilities. Computer algebra techniques, such as the me thod of creative telescoping, are used for deriving an ODE for a given LGF. For the four- and ﬁve-dimensional fcc lattices, we give rigorous proofs of th e ODEs that were conjectured by Guttmann and Broadhurst. Additionally, we ﬁ nd the ODE of the LGF of the six-dimensional fcc lattice, a result that was not believed to be achievable with current computer hardware.
-ER  - 

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["VOL_FIGURE_EIGHT"],"fn":["apply_crossing_to_vec","atom_strands","compute_q0","crossing_coeff","generate_syt","is_identity_crossing","main","molecular_garside_trace","seminormal_entry","syt_content","syt_swap"],"static":["MASS_RATIO_MU_E","M_E_MEV"]};

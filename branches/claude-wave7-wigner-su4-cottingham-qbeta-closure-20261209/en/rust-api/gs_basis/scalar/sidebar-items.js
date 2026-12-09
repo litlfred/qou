@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["rat"],"struct":["LaurentPoly","TruncatedJet"],"trait":["RingScalar"]};

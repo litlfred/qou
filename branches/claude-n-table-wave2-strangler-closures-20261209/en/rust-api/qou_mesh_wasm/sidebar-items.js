@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MODULI"],"fn":["braid_json","qou_mesh_moduli","qou_mesh_version"],"struct":["MeshEngine"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["chi_lambda_braid_mpfr","chi_lambda_braid_mpfr_shift","chi_lambdas_braid_mpfr","chi_q_atomic_all_partitions_mpfr","chi_q_atomic_mpfr","dps_to_bits","seminormal_matrices_mpfr"],"type":["SparseMatrixMpfr"]};

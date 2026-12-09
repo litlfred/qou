@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["chi_all_partitions_path_sum_mpfr","chi_lambda_path_sum_mpfr","chi_lambdas_path_sum_mpfr","path_sum_work_prec_bits"]};

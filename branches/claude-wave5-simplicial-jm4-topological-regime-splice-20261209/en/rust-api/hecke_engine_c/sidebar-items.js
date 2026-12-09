@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["qou_hecke_chi_lambda_braid","qou_hecke_gram_det","qou_hecke_gram_matrix_flat","qou_hecke_h","qou_hecke_lr_coefficient","qou_hecke_markov_z","qou_hecke_tr_m_atomic_mpfr","qou_hecke_trace_weights","qou_hecke_version"]};

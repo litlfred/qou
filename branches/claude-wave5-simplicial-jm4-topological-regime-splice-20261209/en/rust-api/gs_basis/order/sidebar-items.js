@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["OrderKind"],"fn":["verify_admissibility_sample"],"struct":["DegLex","DegRevLex","DegRightLex","WeightedDegLex"],"trait":["MonomialOrder"],"type":["Word"]};

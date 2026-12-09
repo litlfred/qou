@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["build_witness_document","write_witness_file"],"struct":["PrecisionMetadata","QouWitnessDocument","WitnessAssertion"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["four_photon_product","k_photon_braid_expansion","k_photon_linking_neutral_projection","k_photon_product","three_photon_product","two_photon_product"],"struct":["BraidCrossing","BraidWord","Photon4Term"]};

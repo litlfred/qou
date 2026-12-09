@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["PeelRequest","PeelResponse"],"fn":["default_one_i64","default_one_usize","embed_planar_matching_plus_one","main","run_nf_job","run_tl_trace_walk","serialize_poly_terms","step_h3_dyadic"],"struct":["BasisComponentOut","DyadicStepSpec","NfJobResult","NfWalkJob","RationalFactorSpec","TlLevelTraceOut"],"type":["RawDyadicTerm"]};

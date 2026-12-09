@@ -1,9 +1,0 @@
-TY  - JOUR
-ID  - arxiv-1601.08181v3
-AU  - Spencer Bloch, Matt Kerr
-AU  - Vanhove, Pierre
-TI  - LOCAL MIRROR SYMMETRY AND THE SUNSET FEYNMAN INTEGRAL
-DA  - D:20180308
-UR  - https://arxiv.org/abs/1601.08181
-AB  - — We study the sunset Feynman integral deﬁned as the scalar two-point self-energy at two-loop order in a two dimensional space-time. We ﬁrstly compute the Feynman integral, for arbitrary internal masses, in terms of the regulator of a class in the motivic cohomology of a 1-parameter family of open elliptic curves. Using an Hodge theoretic (B-model) approach, we show that the integral is given by a sum of elliptic dilogarithms evaluated at the divisors determined by the punctures. Secondly we associate to the sunset elliptic curve a local non-compact Calabi-Yau 3-fold, obtained as a limit of elliptically ﬁbered compact Calabi-Yau 3-folds. By consid- ering the limiting mixed Hodge structure of the Batyrev dual A-model, we arrive at an expression for the sunset Feynman integral in terms of the local Gromov-Witten prepo- tential of the del Pezzo surface of degree 6. This expression is obtained by proving a strong form of local mirror symmetry which identiﬁes this prepotential with the second regulator period of the motivic cohomology class. IPHT-t15/135, DAMTP-2016-1. arXiv:1601.08181v3 [hep-th] 7 Mar 2018
-ER  - 

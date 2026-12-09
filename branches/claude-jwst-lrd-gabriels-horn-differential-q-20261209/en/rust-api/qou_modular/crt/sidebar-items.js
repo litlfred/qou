@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["crt_pair","rational_reconstruct","symmetric_lift"]};

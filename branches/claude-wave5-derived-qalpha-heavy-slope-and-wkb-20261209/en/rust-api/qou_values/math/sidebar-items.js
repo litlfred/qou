@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["binom_u128","catalan","f_i64","f_str","f_u128","fmt_sig","pi","polylog3_real","q_int","qhankel_coulomb_shape_factor","trace_poly_two_p","vol_4_1","vol_4_1_binary_split_certified","vol_5_2","zeta_3"],"struct":["PrecisionConfig"]};

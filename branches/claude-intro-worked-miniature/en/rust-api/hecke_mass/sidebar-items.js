@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MASS_RATIO_MU_E","M_E_MEV","M_N_MEV","M_P_MEV","VOL_FIGURE_EIGHT"],"fn":["compute_q0","main"]};

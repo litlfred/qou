@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["hinge","ribbon_mesh","shared"]};
