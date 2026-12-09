@@ -1,0 +1,3 @@
+Assigning constituent magnetic moments to three-strand baryon states links electromagnetic dipole ratios and axial beta-decay couplings to a shared spin-isospin operator in $H_3(q)$. Comparing the joint algebraic closure against large-$N_c$ scaling bands measures the exact tension between single-operator spin-flavor symmetry and empirical nucleon form factors.
+
+In the neutral meson sector, wrapping an annular blob operator around the three-strand closure breaks unconstrained $\mathrm{U}(1)_A$ singlet-octet degeneracy, separating ideal vector $\omega$--$\phi$ mixing from the anomalous pseudoscalar $\eta$--$\eta'$ channel via polynomial determinant identities.

@@ -38,7 +38,7 @@ on $N = 3$*, and is marked as such.
 [The root-system section](#sec:a2-root-system) derives the $A_2$ root
 system from the Hecke
 relations of $H_3(q)$ and identifies the hexagonal weight lattice.
-[The flavour-representations section](#sec:flavor-representations)
+[The $q$-deformed lattice and flavour-charges section](#sec:q-deformed-eightfold)
 constructs the flavor triplet and
 antitriplet from unknot configurations and assigns the charge quantum
 numbers (isospin $I_3$, hypercharge $Y$).
@@ -60,10 +60,9 @@ algebra from octonionic stabilisation.
 $q$-deformation of the
 hexagonal weight lattice and connects it to the hyperbolic geometry of
 knot complements.
-[The dictionary section](#sec:knot-particle-force-dictionary) consolidates
+[The dictionary and open-problems section](#sec:eightfold-open-problems) consolidates
 the complete
-knot--particle--force dictionary.
-[The open-problems section](#sec:eightfold-open-problems) records the open
+knot--particle--force dictionary and records the open
 problems.
 
 **Epistemic tiers.**
