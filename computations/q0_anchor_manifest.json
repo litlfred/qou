@@ -1780,6 +1780,7 @@
     "he4_binding_k_stage2_probe",
     "gap_attribution_probe",
     "half_c_gap_probe",
+    "pachner_2_3_regge_cocycle_probe",
     "thomas_profile_probe"
   ],
   "ambiguous": [

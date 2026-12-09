@@ -93,6 +93,8 @@ export default chapter({
       blocks: [
         "huygens-q-geodesic-caustic-and-belt-folding",
         "huygens-q-geodesic-caustic-and-belt-folding-proof",
+        "spacetime-aw3-unimodular-td-pachner",
+        "spacetime-aw3-unimodular-td-pachner-proof",
       ],
     }),
     section({
@@ -104,6 +106,7 @@ export default chapter({
         "tetrahedral-electrical-stokes-binding-benchmark",
         "tetrahedron-loop-routing-numerical-comparison",
         "huygens-q-geodesic-caustic-and-belt-folding-remark",
+        "pachner-2-3-regge-cocycle-and-aw3-remark",
       ],
     }),
   ],

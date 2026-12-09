@@ -4072,6 +4072,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "grandis2026" },
   // 2026-12-09: One-loop unified electroweak Weinberg-angle running (qou-w4e2).
   { id: "georgi-quinn-weinberg1974" },
+  // 2026-12-09: Heun-Askey-Wilson AW(3), q-Heun difference operator, and shaped 2 <-> 3 Pachner TQFT (qou-w4s4).
+  { id: "takemura2018" },
+  { id: "baseilhac-tsujimoto-vinet-zhedanov2019" },
+  { id: "kashaev-luo-vartanov2016" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
