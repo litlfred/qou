@@ -398,6 +398,10 @@ export default chapter({
         "parity-regime-selection-proof",
         "parity-regime-dispatch",
         "positron-correction",
+        "lipkin-nogami-shared-core-qbeta-qalpha",
+        "lipkin-nogami-shared-core-qbeta-qalpha-proof",
+        "lipkin-nogami-shared-core-qbeta-qalpha-conjecture",
+        "lipkin-nogami-shared-core-qbeta-qalpha-comparison",
       ],
     }),
 
