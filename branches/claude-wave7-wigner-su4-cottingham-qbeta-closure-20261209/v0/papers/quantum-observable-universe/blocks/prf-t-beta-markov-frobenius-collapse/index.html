@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:t-beta-markov-frobenius-collapse</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-t-beta-markov-frobenius-collapse",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:t-beta-markov-frobenius-collapse",
+  "kind": "proof",
+  "title": "Proof of Minimum-Frobenius-norm collapse $T_\\beta = S \\cdot 1$ on $H_n(R, q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse"
+  ],
+  "text": "t-beta-markov-frobenius-collapse-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-t-beta-markov-frobenius-collapse/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:t-beta-markov-frobenius-collapse</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-t-beta-markov-frobenius-collapse</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:t-beta-markov-frobenius-collapse">en/quantum-observable-universe/#prf:t-beta-markov-frobenius-collapse</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Minimum-Frobenius-norm collapse <code class="language-math math-inline">T_\beta = S \cdot 1</code> on <code class="language-math math-inline">H_n(R, q)</code>.</strong> <strong>Completing the square.</strong></p>
+<p>Let <code class="language-math math-inline">X \in H</code> satisfy the constraint <code class="language-math math-inline">\mathrm{tr}_M(X) = S</code>.  Write the
+decomposition <code class="language-math math-inline">X = (X - S \cdot 1) + S \cdot 1</code> and expand the
+Frobenius norm-squared:</p>
+<pre><code class="language-math math-display">\| X \|^2_\tau = \mathrm{tr}_M(X X^\dagger)
+              = \mathrm{tr}_M\big((X - S \cdot 1)(X - S \cdot 1)^\dagger\big)
+                + S \, \mathrm{tr}_M(X + X^\dagger) - S^2 \, \mathrm{tr}_M(1).</code></pre>
+<p>(The scalar <code class="language-math math-inline">S \cdot 1</code> is central and fixed by <code class="language-math math-inline">\dagger</code>, so
+<code class="language-math math-inline">(X - S \cdot 1)(X - S \cdot 1)^\dagger = X X^\dagger - S(X + X^\dagger) + S^2 \cdot 1</code>.
+Since <code class="language-math math-inline">\mathrm{tr}_M(T_w) = \mathrm{tr}_M(T_{w^{-1}})</code>, the trace is
+<code class="language-math math-inline">\dagger</code>-invariant, so <code class="language-math math-inline">\mathrm{tr}_M(X^\dagger) = \mathrm{tr}_M(X) = S</code>;
+applying linearity term by term gives the identity above.)</p>
+<p>Substituting the Markov normalisation <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> and the
+constraint <code class="language-math math-inline">\mathrm{tr}_M(X) = S</code>:</p>
+<pre><code class="language-math math-display">\| X \|^2_\tau = \| X - S \cdot 1 \|^2_\tau + 2 S^2 - S^2
+             = \| X - S \cdot 1 \|^2_\tau + S^2.</code></pre>
+<p>The twisted form is <strong>positive-semi-definite</strong>: in the orthogonal
+seminormal form each <code class="language-math math-inline">\sigma_i</code> is real symmetric, so <code class="language-math math-inline">\dagger</code> is the
+blockwise transpose and
+<code class="language-math math-inline">\| Y \|^2_\tau = \sum_\lambda y_\lambda \, \| Y_\lambda \|_F^2 \ge 0</code>,
+since every Markov weight <code class="language-math math-inline">y_\lambda \ge 0</code>. Therefore</p>
+<pre><code class="language-math math-display">\| X \|^2_\tau \;\ge\; S^2,</code></pre>
+<p>with equality iff <code class="language-math math-inline">\| X - S \cdot 1 \|^2_\tau = 0</code>, i.e. iff
+<code class="language-math math-inline">X - S \cdot 1</code> vanishes on every block with <code class="language-math math-inline">y_\lambda > 0</code>. At
+<code class="language-math math-inline">z = q^3/(q^2+1)</code> the blocks with <code class="language-math math-inline">y_\lambda = 0</code> are exactly the shapes with
+three or more rows, so the minimiser is <code class="language-math math-inline">S \cdot 1</code> up to that radical.
+(The untwisted form <code class="language-math math-inline">\mathrm{tr}_M(X \cdot X)</code> cannot be used: it is
+negative on <code class="language-math math-inline">\sigma_1\sigma_2 - \sigma_2\sigma_1 \in H_3</code>.)</p>
+<p>Therefore <code class="language-math math-inline">T_\beta = S \cdot 1</code> is a minimum-Frobenius-norm primal-feasible element, with <code class="language-math math-inline">\| T_\beta \|^2_\tau = S^2</code>. <code class="language-math math-inline">\quad\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:t-beta-markov-frobenius-collapse</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Minimum-Frobenius-norm collapse $T_\beta = S \cdot 1$ on $H_n(R, q)$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse</dd>
+<dt>text</dt><dd>t-beta-markov-frobenius-collapse-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

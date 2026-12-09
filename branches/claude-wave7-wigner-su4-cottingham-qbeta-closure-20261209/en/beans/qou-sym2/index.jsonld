@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sym2",
+  "dcterms:title": "Sym2Gate.lean is vacuous — demote or encode the real decomposition claim",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-06T00:00:00Z",
+  "dcterms:modified": "2026-11-22T21:31:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sym2--sym2gate-lean-is-vacuous-demote-or-encode.md"
+  },
+  "dcterms:description": "## The defect\n\n`folio/quantum-observable-universe/lean/QOU/Eightfold/Sym2Gate.lean` carries\nthree declarations whose conclusions are arithmetic tautologies:\n\n    theorem sym2_dim_3 : 3 * (3 + 1) / 2 = 6 := by norm_num\n    theorem corpus_T1_fails_sym2_gate : (1 : ℕ) + 5 = 6 ∧ (1 : ℕ) > 0 := by …\n    theorem octonion_3_passes_sym2_gate : (6 : ℕ) = 6 ∧ (0 : ℕ) = 0 := by …\n\n`octonion_3_passes_sym2_gate` says `6 = 6 ∧ 0 = 0`. It mentions no octonion, no\nSym², no gate, and no representation. All representation-theoretic content lives\nin the **statement names**, not the proofs — the exact pattern AGENTS.md\n§\"Strict Lean Discipline\" item 5 bans (\"any proposition that is provable without\nusing any hypothesis about the mathematical objects in question\"), and a close\ncousin of the `placeholder-true` / docstring-asserts-a-claim class in\n§3b-tax.\n\nThis matters because the file was being cited as machine-checked backing for a\nphysics claim. `schur-weyl-eightfold.md` said \"The second route has passed the\nSym² gate\" and `dictionary-flavor-layer.md` listed colour as \"Sym² gate passed\".\nBoth have been rescoped to \"not excluded by the Sym² gate\" (see the\n`content(eightfold)` honesty-pass commit), but the Lean file is unchanged.\n\n## Honest dispositions (pick one)\n\n1. **Encode the real claim.** The content is: for the icosahedral colour triple\n   `T_1`, `Sym²(T_1) ≅ 1 ⊕ 5` contains a singlet; for the octonionic `3`,\n   `Sym²(3) ≅ 6` does not. That is a statement about characters/decompositions\n   of specific representations, and it is what the gate actually tests. Encode\n   the decomposition (or at minimum the character inner product\n   `⟨χ_{Sym²V}, 1⟩ = 0` vs `= 1`) so the proof depends on the representation.\n2. **Demote to a `def`/`abbrev` of the arithmetic**, with a docstring making\n   clear the representation-theoretic input is *cited from the literature*, not\n   proved — and stop calling the declarations theorems.\n3. **Demote the block to a conjecture carrier** per §3b-tax, with content-bearing\n   fields.\n\nDo **not** leave it as three \"theorems\" whose proofs are `norm_num` on integers.\n\n## Cross-refs\n\nConsumers rescoped: `eightfold-way/schur-weyl-eightfold.md`,\n`eightfold-way/dictionary-flavor-layer.md`, `eightfold-way/color-su3-from-g2.ts`\n(`lean: \"qou:QOU.Eightfold.Sym2Gate\"`).\nParent coverage bean: `qou-8fl1`.\n\n## Round 56 Update (PR #8271)\n- Opened PR https://github.com/litlfred/qou/pull/8271 (`b2cbd4734e5f10beb2130e3555212a3d78a87989`, C1 `22c4bf632182163314cbb930ffed44b139fa5265`).\n- Compiled under Lean 4.24.0 (`0` `sorry`, `0` `axiom`, `0` warnings) and verified `0` advisories across all 6 static vacuity & borrowed-name audits, with 80-dps `mpmath` witness `computations/probes/round56-devacuify-6qbv-b9cj.witness.json` (`scriptHash = c44bdf430d4f`).\n\n## 2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence\nSession https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF, main 3c4c98fcc.\nDone on main: `lean/QOU/Eightfold/Sym2Gate.lean` is deleted (no `sym2_dim_3` / `corpus_T1_fails_sym2_gate` / `octonion_3_passes_sym2_gate` anywhere). The representation-level content is in `Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three` and `Sym2GateMultiplicity.lean`; `eightfold-way/color-su3-from-g2.ts:47` points at the former. This is option 1 of this bean (encode the decomposition). Nothing left to do.\n\n## 2026-11-22 — applicability review (owner instruction 2026-11-22, retroactive)\nSession https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF. Checked against docs/coordination/owner-rulings.md on origin/main.\n\nVerdict: ALREADY-DONE (evidence in the closing note above). Premises checked: the bean and the fixed Lean name no retired object (no σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photon or SM-adopted quark charge). The fix is structural Lean hygiene, so it is independent of the physics rulings."
+}

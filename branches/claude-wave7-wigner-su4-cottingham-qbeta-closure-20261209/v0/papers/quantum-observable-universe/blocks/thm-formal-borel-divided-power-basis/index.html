@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:formal-borel-divided-power-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-formal-borel-divided-power-basis",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:formal-borel-divided-power-basis",
+  "kind": "theorem",
+  "title": "The formal Borel transform as a divided-power change of basis over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-divided-power-exp-log",
+    "papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-formal-borel-divided-power-basis"
+  ],
+  "cites": [
+    "references/berthelot1974",
+    "references/keigher1997",
+    "references/ecalle1981",
+    "references/sauzin2014",
+    "references/sokal1980"
+  ],
+  "tags": [
+    "surreals",
+    "commutative-ring",
+    "divided-powers",
+    "borel-transform",
+    "constructivist",
+    "resurgence"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.formal_borel_divided_power_basis",
+  "text": "formal-borel-divided-power-basis.md",
+  "leanSource": "formal-borel-divided-power-basis.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-formal-borel-divided-power-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:formal-borel-divided-power-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-formal-borel-divided-power-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:formal-borel-divided-power-basis">en/quantum-observable-universe/#thm:formal-borel-divided-power-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>The formal Borel transform as a divided-power change of basis over a commutative ring.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">R[[z]]</code> be the formal power-series ring, and let <code class="language-math math-inline">R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}</code> be the Grothendieck--Berthelot divided-power (Hurwitz) series ring with basis <code class="language-math math-inline">\gamma_n(\zeta) = \zeta^{[n]}</code> (<code class="language-math math-inline">n \ge 0</code>) and binomial Cauchy product <code class="language-math math-inline">(g \star h)_n = \sum_{i=0}^n \binom{n}{i}\,g_i\,h_{n-i}</code> <span class="cite" data-keys="berthelot1974 keigher1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/berthelot1974/">Berthelot 1974</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/keigher1997/">Keigher 1997</a>]</span>. Let <code class="language-math math-inline">\iota_R : R[[\zeta]] \to R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}</code> denote the factorial ring homomorphism <code class="language-math math-inline">\sum_{n \ge 0} c_n \zeta^n \mapsto \sum_{n \ge 0} n!\,c_n\,\gamma_n(\zeta)</code> induced by <code class="language-math math-inline">\zeta^n = n!\,\gamma_n(\zeta)</code>.</p>
+<ol>
+<li><em>Formal Borel module and convolution isomorphism.</em> The coefficient-preserving map
+<pre><code class="language-math math-display">\mathcal{B}_R : R[[z]] \xrightarrow{\;\sim\;} R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}, \qquad
+\sum_{n \ge 0} a_n z^n \;\longmapsto\; \sum_{n \ge 0} a_n\,\gamma_n(\zeta),</code></pre>
+is an <code class="language-math math-inline">R</code>-module isomorphism in every characteristic, sending <code class="language-math math-inline">a\,z^n \mapsto a\,\gamma_n(\zeta)</code> with inverse <code class="language-math math-inline">\mathcal{L}_R\bigl(\sum_{n \ge 0} b_n \gamma_n(\zeta)\bigr) = \sum_{n \ge 0} b_n z^n</code>, and intertwining the binomial Borel convolution <code class="language-math math-inline">(f \circledast_{\mathrm{B}} g)_n := \sum_{i=0}^n \binom{n}{i}\,f_i\,g_{n-i}</code> on <code class="language-math math-inline">R[[z]]</code> with the Hurwitz product: <code class="language-math math-inline">\mathcal{B}_R(f \circledast_{\mathrm{B}} g) = \mathcal{B}_R(f) \star \mathcal{B}_R(g)</code>.</li>
+<li><em>Factorial taming and operational calculus over <code class="language-math math-inline">R</code>.</em> For every <code class="language-math math-inline">a \in R</code>, <code class="language-math math-inline">\mathcal{B}_R\bigl(\sum_{n \ge 0} a^n z^n\bigr) = \exp_{\mathrm{DP}}(a\zeta) = \sum_{n \ge 0} a^n \gamma_n(\zeta)</code> (<a href="../../../../../en/quantum-observable-universe/#thm:divided-power-exp-log">the divided-power exponential theorem</a>). For the factorial series <code class="language-math math-inline">F_!(z) := \sum_{n \ge 0} n!\,z^n \in R[[z]]</code>,
+<pre><code class="language-math math-display">\iota_R\!\Bigl(\sum_{n \ge 0} \zeta^n\Bigr) = \mathcal{B}_R\bigl(F_!(z)\bigr),</code></pre>
+identifying <code class="language-math math-inline">\mathcal{B}_R(F_!)</code> with the geometric series <code class="language-math math-inline">(1 - \zeta)^{-1}</code> under <code class="language-math math-inline">\iota_R</code> without inverting <code class="language-math math-inline">n!</code> <span class="cite" data-keys="ecalle1981 sauzin2014 sokal1980">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ecalle1981/">Écalle 1981</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sauzin2014/">Sauzin 2014</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sokal1980/">Sokal 1980</a>]</span>. Moreover, for every <code class="language-math math-inline">f = \sum_{n \ge 0} f_n z^n \in R[[z]]</code>, the divided-power derivative <code class="language-math math-inline">\partial_{\mathrm{DP}}(\gamma_{n+1}) = \gamma_n</code> satisfies <code class="language-math math-inline">\partial_{\mathrm{DP}}\bigl(\mathcal{B}_R(f)\bigr) = \mathcal{B}_R\bigl(\sum_{n \ge 0} f_{n+1} z^n\bigr)</code> and <code class="language-math math-inline">\bigl(\gamma_1(\zeta) \star \mathcal{B}_R(f)\bigr)_{n+1} = (n + 1)\,f_n</code>.</li>
+<li><em>Compatibility over <code class="language-math math-inline">\mathbb{Q}</code>-algebras.</em> When <code class="language-math math-inline">A</code> is a commutative <code class="language-math math-inline">\mathbb{Q}</code>-algebra, writing <code class="language-math math-inline">\mathcal{B}_A^{\mathrm{div}}(f) := \sum_{n \ge 0} (f_n / n!)\,\zeta^n \in A[[\zeta]]</code> gives <code class="language-math math-inline">\iota_A\bigl(\mathcal{B}_A^{\mathrm{div}}(f)\bigr) = \mathcal{B}_A(f)</code> identically: classical Borel division by <code class="language-math math-inline">n!</code> is the coordinate representation of <code class="language-math math-inline">\mathcal{B}_A</code> relative to the monomial basis <code class="language-math math-inline">\zeta^n = n!\,\gamma_n(\zeta)</code>.</li>
+<li><em>Iterated Borel acceleration, <code class="language-math math-inline">q</code>-divided-power specialization, and Gevrey-1 majorants.</em>
+<ul>
+<li>The double-factorial basis map <code class="language-math math-inline">\iota_R^{(2)}\bigl(\sum_{m \ge 0} c_m X^m\bigr) := \sum_{m \ge 0} (m!)^2 c_m\,\gamma_m(\zeta)</code> satisfies <code class="language-math math-inline">\bigl(\iota_R^{(2)}(f)\bigr)_m = m!\,\bigl(\iota_R(f)\bigr)_m</code> and carries the alternating geometric series <code class="language-math math-inline">\sum_{m \ge 0} (-1)^m X^m</code> onto the figure-eight leading Vassiliev--Ohtsuki jet sequence <code class="language-math math-inline">(-1)^m (m!)^2</code>.</li>
+<li>Putting <code class="language-math math-inline">[n]_q := \sum_{j=0}^{n-1} q^j</code> and <code class="language-math math-inline">[n]_q! := \prod_{k=1}^{n} [k]_q</code> in <code class="language-math math-inline">R</code>, the <code class="language-math math-inline">q</code>-divided-power map <code class="language-math math-inline">\iota_{R, q}(f)_n := [n]_q!\,f_n</code> satisfies <code class="language-math math-inline">\iota_{R, q}\bigl(\sum_{n \ge 0} \zeta^n\bigr)_n = [n]_q!</code> and specializes at <code class="language-math math-inline">q = 1</code> to <code class="language-math math-inline">\iota_{R, 1}(f)_n = \bigl(\iota_R(f)\bigr)_n</code>.</li>
+<li>When <code class="language-math math-inline">R</code> is a strict ordered commutative ring, the cleared Gevrey-1 bound <code class="language-math math-inline">|a_n| \le C\,A^n\,n!</code> holds for all <code class="language-math math-inline">n \ge 0</code> if and only if <code class="language-math math-inline">\bigl|\mathcal{B}_R(f)_n\bigr| \le \bigl(C \cdot \iota_R(\sum_{k \ge 0} A^k \zeta^k)\bigr)_n</code> for all <code class="language-math math-inline">n \ge 0</code>.</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/formal-borel-divided-power-basis.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/formal-borel-divided-power-basis.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:formal-borel-divided-power-basis</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The formal Borel transform as a divided-power change of basis over a commutative ring</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-divided-power-exp-log</li><li>papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-formal-borel-divided-power-basis</dd>
+<dt>cites</dt><dd><ul><li>references/berthelot1974</li><li>references/keigher1997</li><li>references/ecalle1981</li><li>references/sauzin2014</li><li>references/sokal1980</li></ul></dd>
+<dt>tags</dt><dd><ul><li>surreals</li><li>commutative-ring</li><li>divided-powers</li><li>borel-transform</li><li>constructivist</li><li>resurgence</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AppendixSurreals.formal_borel_divided_power_basis</dd>
+<dt>text</dt><dd>formal-borel-divided-power-basis.md</dd>
+<dt>leanSource</dt><dd>formal-borel-divided-power-basis.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yw40",
+  "dcterms:title": "beans check fails on main: 13 orphaned parent links to two IDs that never existed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T15:59:30Z",
+  "dcterms:modified": "2026-10-04T15:16:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yw40--beans-check-fails-on-main-13-orphaned-parent-links.md"
+  },
+  "dcterms:description": "Measured 2026-08-29 while running /prepare-merge-auto on PR #6009. Not caused by\nthat PR -- established, not assumed: `beans check` produces the IDENTICAL 13\nissues in a clean tree extracted from origin/main (`git archive origin/main\n.beans .beans.yml` into a temp dir), and #6009's diff touched none of the 13.\n\nWHAT FAILS. `beans check` exits 1 with 13 broken parent links, against exactly\ntwo missing parent IDs:\n\n  parent 0yqu  (11 children)\n    qou-abel  completed     qou-g2wr  completed     qou-b7cy  in-progress\n    qou-rstq  todo          qou-clx8  completed     qou-mlbg  todo\n    qou-8v3k  in-progress   qou-rhyp  completed     qou-fivt  completed\n    qou-trns  in-progress   qou-r7ml  completed\n  parent krvm  (2 children)\n    m015      in-progress   rvnc      in-progress\n\nSEVEN OF THE THIRTEEN ARE STILL LIVE (todo / in-progress): qou-b7cy, qou-rstq,\nqou-mlbg, qou-8v3k, qou-trns, m015, rvnc. That is what makes this more than\ncosmetic -- those seven are invisible to any roll-up that walks children by\nparent, so a milestone view will under-report open work.\n\nWHAT I COULD NOT ESTABLISH, AND WHY. `git log --all --diff-filter=A/D` over\n`.beans/0yqu--*` and `.beans/krvm--*` reports zero adds AND zero deletes, which\nreads as \"these IDs never existed\". DO NOT QUOTE THAT AS ESTABLISHED: this\ncontainer's clone is SHALLOW (`.git/shallow` present), so absence from the\nfetched history cannot distinguish\n\n  (a) the IDs never existed -- the children were created against a parent that\n      was never minted, so the fix is to re-point or clear `parent:`; from\n  (b) the parents existed before the shallow boundary and were deleted -- the\n      fix is to restore them.\n\nThe two have different fixes, so settle this on a full clone before acting.\nThis is the same shallow-boundary trap AGENTS.md records for the ~49 % of\nwitnesses whose `commitSha` \"resolves to nothing\": 46 of 376 were confirmed\nrewritten and 330 were cause-undetermined for exactly this reason.\n\nNOT FIXED HERE, DELIBERATELY. #6009 was a four-line status-flip PR; repairing 13\norphaned links would have widened it, and the fix is not yet determined (see\nabove). Filed rather than fixed.\n\nCHEAPEST NEXT STEP: on a full clone, `git log --all -- '.beans/0yqu--*'`. If\nempty there too, (a) holds and the 13 `parent:` fields are simply wrong -- decide\nper child whether it belongs to a live parent or to none.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-2cyi` (work-plan reorganisation 2026-10-04). Evidence: [B] both: 13 broken parent links to two never-existing IDs (0yqu, krvm)\nContent is untouched; only this work item is closed."
+}

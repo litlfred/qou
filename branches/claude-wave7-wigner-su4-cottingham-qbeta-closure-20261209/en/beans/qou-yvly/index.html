@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: per-element JM eigenvalue L_k -&gt; q^{2*cellContent} (Ram Thm 4.1) — the last input to barSymJMSum_block_eigenvalue (qou-yvly)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yvly",
+  "dcterms:title": "GAP: per-element JM eigenvalue L_k -> q^{2*cellContent} (Ram Thm 4.1) — the last input to barSymJMSum_block_eigenvalue",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T08:13:31Z",
+  "dcterms:modified": "2026-08-19T13:02:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yvly--gap-per-element-jm-eigenvalue-l-k-q2cellcontent-ra.md"
+  },
+  "dcterms:description": "## Scope, after the 2026-08-19 narrowing\n\n`barSymJMSum_block_eigenvalue` (`QJucysMurphy.lean`) is the only remaining `sorry` in the\nSchurWeyl general-λ cone. Its GAP note used to name **two** inputs; one has landed and the\nscaffolding around the other is now proved, so the gap is exactly ONE statement:\n\n    ρ(L_k + L_k⁻¹) = diagonal (fun T => q^{2c} + q^{-2c})   at   c = cellContent (cellOf T (k+1))\n\nThat is [ram1997] Theorem 4.1.\n\n### Discharged around it (do NOT redo these)\n\n* `hoefsmit_seminormal_rep` — PROVED, merged 45817bf516 (bean qou-im9l). No longer an input.\n* the scalar's value — `cellContentCoshSum` + `cellContentCoshSum_eq_bracket`, already sorry-free.\n* **diagonal ⟹ scalar** — `TableauCells.sum_diagonal_eq_scalar` (`JMBlockEigenvalue.lean`,\n  sorry-free, axiom-clean). This is the step that makes the sum a scalar rather than merely\n  diagonal, and it assumes NOTHING about the eigenvalue being `q^{2c}`: it holds for an arbitrary\n  per-cell function, because `cellOf T` is a bijection `[1,|μ|] → cells`, so every column sums the\n  same multiset of contents and the T-dependence cancels (`sum_comp_cellOf`).\n* the index alignment `L_0 = 1` ↔ entry `1` at `(0,0)`, content `0` — `content_cellOf_one`.\n  Checked rather than assumed: an off-by-one in the `L_k` ↔ entry pairing would range the two sums\n  over different cell multisets, and the identity would be false while still type-checking.\n\n### What remains, stated honestly\n\n`L_k` is a product of `genMat`s under `L_{k+1} = σ_k L_k σ_k`. Showing that product is diagonal\nwith entries `q^{2·content}` is the substance of Ram's theorem, not packaging around it. The\nplausible route is induction on `k`: `genMat` is block-diagonal over the `s_k`-orbits (1×1 and\n2×2), so `M · D · M` is a per-orbit computation — the 2×2 case is where the content/axial-distance\nrelation has to do real work, and it is NOT known here to be as column-local as\n`genMat_quadratic` was.\n\n**NOT claimed: that this is close.** It is a research-grade item, comparable to `genMat_braid`,\nwhich took a multi-session effort.\n\n\n## Do this FIRST, before investing sessions in the general proof\n\n**Validate the target statement on the concrete (2,1) case.** `seminormalRep21` (`HoefsmitRep.lean`,\nλ = (2,1), N = 3, d_λ = 2) is already sorry-free, and the two SYT of shape (2,1) are\n`[[1,2],[3]]` and `[[1,3],[2]]`. Compute `ρ(L_0)`, `ρ(L_1)`, `ρ(L_2)` there and check against\n\n    ρ(L_k) = diagonal (fun T => q^{2·cellContent (cellOf T (k+1))})\n\nExpected, if the indexing in the narrowed GAP note is right:\n* `L_0 = 1` → both entries `q^0 = 1` (entry 1 at (0,0), content 0).\n* `L_1 = σ_0²` → entries at the cell of entry 2: `(0,1)` content **+1** for `[[1,2],[3]]`,\n  `(1,0)` content **−1** for `[[1,3],[2]]` — i.e. `diag(q², q^{-2})`.\n* `L_2` → cell of entry 3: `(1,0)` content −1, resp. `(0,1)` content +1 — i.e. `diag(q^{-2}, q²)`.\n\nNote `L_1 + L_2` is then `diag(q²+q^{-2}, q^{-2}+q²)` — already scalar, and summing with\n`L_0 + L_0⁻¹ = 2` gives `Σ_{c∈λ}(q^{2c}+q^{-2c})` for λ=(2,1) whose contents are {0, +1, −1}. That\nis the whole identity in the smallest non-trivial case.\n\n**Why do this first:** it is a few hours at most, and it independently checks the two things most\nlikely to be silently wrong in the general statement — the `L_k` ↔ entry-`k+1` offset, and the sign\nconvention on `cellContent = col − row`. If either is off, the general proof would be chasing a\nfalse target. `content_cellOf_one` already pins the base case; this pins the step.\n\nNote `QOU/SchurWeyl/QJucysMurphy.lean` already has `qJM_rhoTriv : ρ_triv(L_k) = q^{2k}` sorry-free —\nthe **one-dimensional** shape, where the single SYT has entry `k+1` in cell `(0,k)` of content `k`,\nso `q^{2·content} = q^{2k}` ✓. That is a second, already-proved consistency point for the same\nformula, and it is evidence the exponent convention is right — but it is a 1×1 case, so it does NOT\ntest the off-diagonal behaviour that makes the general theorem hard.\n\n\n## The validation RAN, and it PASSES — 2026-08-19\n\nDone, and proved in Lean rather than checked by hand: `JMBlockEigenvalue.lean` §Rep21Eigenvalue,\nfour theorems, sorry-free and axiom-clean.\n\n    S0_sq_eq_diag        : S0² = diag(q², q^{-2})\n    S1_S0sq_S1_eq_diag   : S1 · S0² · S1 = diag(q^{-2}, q²)          ← the informative one\n    seminormalRep21_qJM_one : ρ(L_1) = diag(q², q^{-2})\n    seminormalRep21_qJM_two : ρ(L_2) = diag(q^{-2}, q²)\n\n**Both conventions are confirmed.** The prediction `L_k ↦ diagonal (q^{2·cellContent(cellOf T (k+1))})`\nmatches exactly on λ = (2,1):\n\n| tableau | entry 2 cell / content | entry 3 cell / content |\n|---|---|---|\n| `[[1,2],[3]]` | (0,1), +1 → q² | (1,0), −1 → q^{-2} |\n| `[[1,3],[2]]` | (1,0), −1 → q^{-2} | (0,1), +1 → q² |\n\nSo the `L_k` ↔ entry-`(k+1)` offset is right, and `cellContent = col − row` has the right sign.\nThe general target is NOT mis-stated — that was the thing this check existed to rule out.\n\n### The mechanism, which is the part worth carrying into the general proof\n\n`L_2` is the informative case: unlike `S0²` it is a genuine 2×2 product whose off-diagonal entries\nmust **cancel**, and they do, through a single identity\n\n    a·q² + d·q^{-2} = 0,     a = −1/(q³+q)  (S1's top-left),  d = q³/(q²+1)  (S1's bottom-right)\n\ni.e. the two diagonal entries of the seminormal block, weighted by the two contents, sum to zero.\nThat is the axial-distance relation doing exactly the work a general induction would need it to do\nat each size-2 orbit: `M · D · M` stays diagonal precisely because the block's parameters are tied\nto the contents this way.\n\n**Suggested next step**, now that the target is validated: try to state and prove that cancellation\nidentity for the general `seminormalBlock q a` at a general axial distance — i.e. the size-2 orbit\nstep of the induction — rather than starting from the full theorem. `seminormalBlock` and\n`seminormalBlock_quadratic` already exist and are generic over the field.\n\n### Still NOT claimed\n\nOne shape, with one size-2 orbit. It does not prove the general theorem, and `d_λ = 2` is the\nsmallest case where the off-diagonal is non-trivial at all — a λ with several orbits, or orbits of\nsize 6, is not exercised. Ram Thm 4.1 remains open.\n\n\n## 2026-08-19 — the size-2 orbit step is now PROVED (do not redo)\n\n`JMBlockEigenvalue.lean` §OrbitStep, all sorry-free and axiom-clean\n(propext / Classical.choice / Quot.sound only):\n\n* `seminormalBlock_conj_diag_swap` (hq : q ≠ 0) (hδ : q^(2δ) ≠ 1) :\n    seminormalBlock q (a δ) * diag(x, x·q^(2δ)) * seminormalBlock q (a δ)\n      = diag(x·q^(2δ), x)\n  Read with x = q^{2c} and δ = axialDistance, this IS σ_k L_k σ_k = L_{k+1}\n  on a two-element orbit, with the two contents exchanged.\n* `block_conj_diag` — the matrix half. Both off-diagonal entries of\n  M·diag(x,y)·M carry the SAME factor a·x + d·y (d = (q−q⁻¹) − a), so a\n  single scalar condition kills both. That is why one hypothesis suffices.\n* `seminormalParam_weighted_sum_zero` — the scalar half. a(δ)·x +\n  a(−δ)·(x·q^{2δ}) = 0. This is the only place the axial distance enters.\n\nThe bridge between the two halves is `seminormalParam_add_neg`, already\nsorry-free: it identifies the block's lower-right entry (q−q⁻¹) − a(δ)\nwith a(−δ).\n\n### Correcting my own earlier caveat on this bean\n\nI wrote that the 2×2 case \"is NOT known to be as column-local as\ngenMat_quadratic was — that is the thing that would make it tractable,\nand I have not established it.\" That was too pessimistic. The step is\ncolumn-local in the relevant sense: the whole 2×2 computation reduces to\nONE scalar identity in q and δ, with no tableau data beyond the axial\ndistance. Cost was a few hours, not a genMat_braid-scale effort.\n\n### What is actually left for Ram Thm 4.1\n\nOrbit BOOKKEEPING, not the per-orbit algebra:\n\n1. orbits of size > 2 under s_k (the 1×1 fixed-point case is trivial; the\n   claim that every s_k-orbit on SYT(μ) has size ≤ 2 needs stating), and\n2. assembly of the per-generator steps along a reduced word, i.e. the\n   induction on k in L_{k+1} = σ_k L_k σ_k with genMat block-diagonal\n   over orbits.\n\nNeither needs new algebraic identities as far as I can see — but I have\nnot tried them, so treat that as a guess, not a result.\n\n\n### Correction to the item above — orbit size ≤ 2 is NOT part of the gap\n\nI listed \"the claim that every s_k-orbit on SYT(μ) has size ≤ 2 needs\nstating\" as remaining work. Wrong: `TableauCells.swapTableau_involutive`\nalready proves it (merged well before this branch), and the size-1 case is\n`SeminormalRep.genMat_of_not_admissible`. Both were in the corpus. I wrote\nthe item before grepping, which is the failure mode this bean's own notes\nwarn about.\n\nAlso landed: `genMat_submatrix_orbit` — restricted to the two rows and\ncolumns {T, s_k·T}, `genMat` IS `seminormalBlock q (a δ)`. Hypothesis\n`axialDist T k < 0` fixes the orientation, which is forced: genMat's two\noff-diagonals are `offDiag q δ` and `offDiag q (−δ)` and those are\nasymmetric (one is 1, the other 1 + a(δ)a(−δ)); only one ordering matches\nseminormalBlock. The other orientation is the same lemma applied to s_k·T.\nThis makes seminormalBlock_conj_diag_swap a statement about the actual\nrepresentation rather than an abstract 2×2 identity.\n\nSo the remaining gap is exactly ONE thing: the induction on k in\nL_{k+1} = σ_k L_k σ_k, decomposing the product orbit by orbit.\n\n\n## CLOSED 2026-08-19 — superseded in full by sibling bean `qou-t8qh`\n\nRam Thm 4.1 is PROVED on main: `QOU/SchurWeyl/QJucysMurphyEigen.lean`\n(`415032c4d5` → `6a72c896ae`). `QJucysMurphy.lean` and `QJucysMurphyEigen.lean`\nare both at 0 real sorries — the SchurWeyl tree has none left.\n\nMy branch (`claude/jm-eigenvalue-2026-08-19`, PR #5291) was closed UNMERGED. Every\ntheorem in it is duplicated by theirs, and theirs is stronger: `genMat_conj_jmDiagVal`\nhandles all orbit sizes at once with no orientation hypothesis, where mine needed the\nsize-2 restriction plus `axialDist T k < 0`. They also proved `axialDist_ne_zero`\n(which I reasoned about informally and never stated) and found the statement was FALSE\nat N = 0 — recorded as `barSymJMSum_block_eigenvalue_zero_false` rather than hidden\nbehind a hypothesis. Their `of_pos` weakens `0 < q ∧ q ≠ 1` to `q ≠ 0 ∧ q² ≠ 1`,\nadmitting negative q — the relaxation I had only flagged as available.\n\nExactly one lemma of mine has no counterpart: `genMat_submatrix_orbit` (genMat's 2×2\nrestriction = seminormalBlock). Unconsumed; recoverable from `c801eef003` if wanted.\n\n### The process failure — this is the point of the entry\n\nSecond duplication in two days. On `qou-im9l` I probed Mathlib and never grepped the\nrepo. Here I DID grep the repo — and grepped the wrong question. I checked\n`BraidKnot/JucysMurphy.lean` to confirm the classical q=1 files were different objects,\nwrote a PR-body section congratulating myself on having grepped first, and never checked\nwhether a sibling was landing the Hecke case. `qou-t8qh` was in flight the whole time,\nand the session-start coord sweep prints active siblings.\n\nThe corpus-grep checklist answers \"does this already exist?\". It does NOT answer \"is\nsomeone building it right now?\". That is the sibling-branch sweep, a separate check I\nskipped both times. Before opening a branch on an open item, read the sweep for an\noverlapping sibling — the AGENTS.md sibling-coordination rule already says to post intent\non overlapping PRs, which would have surfaced this on day one.\n\nAlso retracted here, for the record: two claims I made on this bean and had to withdraw\nbefore it closed — that the 2x2 case was not known to be tractable (it was, in hours),\nand that \"every s_k-orbit has size <= 2\" still needed stating (`swapTableau_involutive`\nalready had it)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-yvly/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-yvly</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: per-element JM eigenvalue L_k -&gt; q^{2*cellContent} (Ram Thm 4.1) — the last input to barSymJMSum_block_eigenvalue</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-19T08:13:31Z">2026-08-19 08:13 UTC</time></span>
+      <span>Updated <time datetime="2026-08-19T13:02:24Z">2026-08-19 13:02 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yvly--gap-per-element-jm-eigenvalue-l-k-q2cellcontent-ra.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-yvly--gap-per-element-jm-eigenvalue-l-k-q2cellcontent-ra.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-yvly</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-19T08:13:31Z">2026-08-19 08:13 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-19T13:02:24Z">2026-08-19 13:02 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Scope, after the 2026-08-19 narrowing</h2>
+<p><code>barSymJMSum_block_eigenvalue</code> (<code>QJucysMurphy.lean</code>) is the only remaining <code>sorry</code> in the
+SchurWeyl general-λ cone. Its GAP note used to name <strong>two</strong> inputs; one has landed and the
+scaffolding around the other is now proved, so the gap is exactly ONE statement:</p>
+<pre><code>ρ(L_k + L_k⁻¹) = diagonal (fun T => q^{2c} + q^{-2c})   at   c = cellContent (cellOf T (k+1))
+</code></pre>
+<p>That is [ram1997] Theorem 4.1.</p>
+<h3>Discharged around it (do NOT redo these)</h3>
+<ul>
+<li><code>hoefsmit_seminormal_rep</code> — PROVED, merged 45817bf516 (bean <a href="../qou-im9l/">qou-im9l</a>). No longer an input.</li>
+<li>the scalar's value — <code>cellContentCoshSum</code> + <code>cellContentCoshSum_eq_bracket</code>, already sorry-free.</li>
+<li><strong>diagonal ⟹ scalar</strong> — <code>TableauCells.sum_diagonal_eq_scalar</code> (<code>JMBlockEigenvalue.lean</code>,
+sorry-free, axiom-clean). This is the step that makes the sum a scalar rather than merely
+diagonal, and it assumes NOTHING about the eigenvalue being <code>q^{2c}</code>: it holds for an arbitrary
+per-cell function, because <code>cellOf T</code> is a bijection <code>[1,|μ|] → cells</code>, so every column sums the
+same multiset of contents and the T-dependence cancels (<code>sum_comp_cellOf</code>).</li>
+<li>the index alignment <code>L_0 = 1</code> ↔ entry <code>1</code> at <code>(0,0)</code>, content <code>0</code> — <code>content_cellOf_one</code>.
+Checked rather than assumed: an off-by-one in the <code>L_k</code> ↔ entry pairing would range the two sums
+over different cell multisets, and the identity would be false while still type-checking.</li>
+</ul>
+<h3>What remains, stated honestly</h3>
+<p><code>L_k</code> is a product of <code>genMat</code>s under <code>L_{k+1} = σ_k L_k σ_k</code>. Showing that product is diagonal
+with entries <code>q^{2·content}</code> is the substance of Ram's theorem, not packaging around it. The
+plausible route is induction on <code>k</code>: <code>genMat</code> is block-diagonal over the <code>s_k</code>-orbits (1×1 and
+2×2), so <code>M · D · M</code> is a per-orbit computation — the 2×2 case is where the content/axial-distance
+relation has to do real work, and it is NOT known here to be as column-local as
+<code>genMat_quadratic</code> was.</p>
+<p><strong>NOT claimed: that this is close.</strong> It is a research-grade item, comparable to <code>genMat_braid</code>,
+which took a multi-session effort.</p>
+<h2>Do this FIRST, before investing sessions in the general proof</h2>
+<p><strong>Validate the target statement on the concrete (2,1) case.</strong> <code>seminormalRep21</code> (<code>HoefsmitRep.lean</code>,
+λ = (2,1), N = 3, d_λ = 2) is already sorry-free, and the two SYT of shape (2,1) are
+<code>[[1,2],[3]]</code> and <code>[[1,3],[2]]</code>. Compute <code>ρ(L_0)</code>, <code>ρ(L_1)</code>, <code>ρ(L_2)</code> there and check against</p>
+<pre><code>ρ(L_k) = diagonal (fun T => q^{2·cellContent (cellOf T (k+1))})
+</code></pre>
+<p>Expected, if the indexing in the narrowed GAP note is right:</p>
+<ul>
+<li><code>L_0 = 1</code> → both entries <code>q^0 = 1</code> (entry 1 at (0,0), content 0).</li>
+<li><code>L_1 = σ_0²</code> → entries at the cell of entry 2: <code>(0,1)</code> content <strong>+1</strong> for <code>[[1,2],[3]]</code>,
+<code>(1,0)</code> content <strong>−1</strong> for <code>[[1,3],[2]]</code> — i.e. <code>diag(q², q^{-2})</code>.</li>
+<li><code>L_2</code> → cell of entry 3: <code>(1,0)</code> content −1, resp. <code>(0,1)</code> content +1 — i.e. <code>diag(q^{-2}, q²)</code>.</li>
+</ul>
+<p>Note <code>L_1 + L_2</code> is then <code>diag(q²+q^{-2}, q^{-2}+q²)</code> — already scalar, and summing with
+<code>L_0 + L_0⁻¹ = 2</code> gives <code>Σ_{c∈λ}(q^{2c}+q^{-2c})</code> for λ=(2,1) whose contents are {0, +1, −1}. That
+is the whole identity in the smallest non-trivial case.</p>
+<p><strong>Why do this first:</strong> it is a few hours at most, and it independently checks the two things most
+likely to be silently wrong in the general statement — the <code>L_k</code> ↔ entry-<code>k+1</code> offset, and the sign
+convention on <code>cellContent = col − row</code>. If either is off, the general proof would be chasing a
+false target. <code>content_cellOf_one</code> already pins the base case; this pins the step.</p>
+<p>Note <code>QOU/SchurWeyl/QJucysMurphy.lean</code> already has <code>qJM_rhoTriv : ρ_triv(L_k) = q^{2k}</code> sorry-free —
+the <strong>one-dimensional</strong> shape, where the single SYT has entry <code>k+1</code> in cell <code>(0,k)</code> of content <code>k</code>,
+so <code>q^{2·content} = q^{2k}</code> ✓. That is a second, already-proved consistency point for the same
+formula, and it is evidence the exponent convention is right — but it is a 1×1 case, so it does NOT
+test the off-diagonal behaviour that makes the general theorem hard.</p>
+<h2>The validation RAN, and it PASSES — 2026-08-19</h2>
+<p>Done, and proved in Lean rather than checked by hand: <code>JMBlockEigenvalue.lean</code> §Rep21Eigenvalue,
+four theorems, sorry-free and axiom-clean.</p>
+<pre><code>S0_sq_eq_diag        : S0² = diag(q², q^{-2})
+S1_S0sq_S1_eq_diag   : S1 · S0² · S1 = diag(q^{-2}, q²)          ← the informative one
+seminormalRep21_qJM_one : ρ(L_1) = diag(q², q^{-2})
+seminormalRep21_qJM_two : ρ(L_2) = diag(q^{-2}, q²)
+</code></pre>
+<p><strong>Both conventions are confirmed.</strong> The prediction <code>L_k ↦ diagonal (q^{2·cellContent(cellOf T (k+1))})</code>
+matches exactly on λ = (2,1):</p>
+<table>
+<thead>
+<tr>
+<th>tableau</th>
+<th>entry 2 cell / content</th>
+<th>entry 3 cell / content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[[1,2],[3]]</code></td>
+<td>(0,1), +1 → q²</td>
+<td>(1,0), −1 → q^{-2}</td>
+</tr>
+<tr>
+<td><code>[[1,3],[2]]</code></td>
+<td>(1,0), −1 → q^{-2}</td>
+<td>(0,1), +1 → q²</td>
+</tr>
+</tbody>
+</table>
+<p>So the <code>L_k</code> ↔ entry-<code>(k+1)</code> offset is right, and <code>cellContent = col − row</code> has the right sign.
+The general target is NOT mis-stated — that was the thing this check existed to rule out.</p>
+<h3>The mechanism, which is the part worth carrying into the general proof</h3>
+<p><code>L_2</code> is the informative case: unlike <code>S0²</code> it is a genuine 2×2 product whose off-diagonal entries
+must <strong>cancel</strong>, and they do, through a single identity</p>
+<pre><code>a·q² + d·q^{-2} = 0,     a = −1/(q³+q)  (S1's top-left),  d = q³/(q²+1)  (S1's bottom-right)
+</code></pre>
+<p>i.e. the two diagonal entries of the seminormal block, weighted by the two contents, sum to zero.
+That is the axial-distance relation doing exactly the work a general induction would need it to do
+at each size-2 orbit: <code>M · D · M</code> stays diagonal precisely because the block's parameters are tied
+to the contents this way.</p>
+<p><strong>Suggested next step</strong>, now that the target is validated: try to state and prove that cancellation
+identity for the general <code>seminormalBlock q a</code> at a general axial distance — i.e. the size-2 orbit
+step of the induction — rather than starting from the full theorem. <code>seminormalBlock</code> and
+<code>seminormalBlock_quadratic</code> already exist and are generic over the field.</p>
+<h3>Still NOT claimed</h3>
+<p>One shape, with one size-2 orbit. It does not prove the general theorem, and <code>d_λ = 2</code> is the
+smallest case where the off-diagonal is non-trivial at all — a λ with several orbits, or orbits of
+size 6, is not exercised. Ram Thm 4.1 remains open.</p>
+<h2>2026-08-19 — the size-2 orbit step is now PROVED (do not redo)</h2>
+<p><code>JMBlockEigenvalue.lean</code> §OrbitStep, all sorry-free and axiom-clean
+(propext / Classical.choice / Quot.sound only):</p>
+<ul>
+<li><code>seminormalBlock_conj_diag_swap</code> (hq : q ≠ 0) (hδ : q^(2δ) ≠ 1) :
+seminormalBlock q (a δ) * diag(x, x·q^(2δ)) * seminormalBlock q (a δ)
+= diag(x·q^(2δ), x)
+Read with x = q^{2c} and δ = axialDistance, this IS σ_k L_k σ_k = L_{k+1}
+on a two-element orbit, with the two contents exchanged.</li>
+<li><code>block_conj_diag</code> — the matrix half. Both off-diagonal entries of
+M·diag(x,y)·M carry the SAME factor a·x + d·y (d = (q−q⁻¹) − a), so a
+single scalar condition kills both. That is why one hypothesis suffices.</li>
+<li><code>seminormalParam_weighted_sum_zero</code> — the scalar half. a(δ)·x +
+a(−δ)·(x·q^{2δ}) = 0. This is the only place the axial distance enters.</li>
+</ul>
+<p>The bridge between the two halves is <code>seminormalParam_add_neg</code>, already
+sorry-free: it identifies the block's lower-right entry (q−q⁻¹) − a(δ)
+with a(−δ).</p>
+<h3>Correcting my own earlier caveat on this bean</h3>
+<p>I wrote that the 2×2 case "is NOT known to be as column-local as
+genMat_quadratic was — that is the thing that would make it tractable,
+and I have not established it." That was too pessimistic. The step is
+column-local in the relevant sense: the whole 2×2 computation reduces to
+ONE scalar identity in q and δ, with no tableau data beyond the axial
+distance. Cost was a few hours, not a genMat_braid-scale effort.</p>
+<h3>What is actually left for Ram Thm 4.1</h3>
+<p>Orbit BOOKKEEPING, not the per-orbit algebra:</p>
+<ol>
+<li>orbits of size > 2 under s_k (the 1×1 fixed-point case is trivial; the
+claim that every s_k-orbit on SYT(μ) has size ≤ 2 needs stating), and</li>
+<li>assembly of the per-generator steps along a reduced word, i.e. the
+induction on k in L_{k+1} = σ_k L_k σ_k with genMat block-diagonal
+over orbits.</li>
+</ol>
+<p>Neither needs new algebraic identities as far as I can see — but I have
+not tried them, so treat that as a guess, not a result.</p>
+<h3>Correction to the item above — orbit size ≤ 2 is NOT part of the gap</h3>
+<p>I listed "the claim that every s_k-orbit on SYT(μ) has size ≤ 2 needs
+stating" as remaining work. Wrong: <code>TableauCells.swapTableau_involutive</code>
+already proves it (merged well before this branch), and the size-1 case is
+<code>SeminormalRep.genMat_of_not_admissible</code>. Both were in the corpus. I wrote
+the item before grepping, which is the failure mode this bean's own notes
+warn about.</p>
+<p>Also landed: <code>genMat_submatrix_orbit</code> — restricted to the two rows and
+columns {T, s_k·T}, <code>genMat</code> IS <code>seminormalBlock q (a δ)</code>. Hypothesis
+<code>axialDist T k &#x3C; 0</code> fixes the orientation, which is forced: genMat's two
+off-diagonals are <code>offDiag q δ</code> and <code>offDiag q (−δ)</code> and those are
+asymmetric (one is 1, the other 1 + a(δ)a(−δ)); only one ordering matches
+seminormalBlock. The other orientation is the same lemma applied to s_k·T.
+This makes seminormalBlock_conj_diag_swap a statement about the actual
+representation rather than an abstract 2×2 identity.</p>
+<p>So the remaining gap is exactly ONE thing: the induction on k in
+L_{k+1} = σ_k L_k σ_k, decomposing the product orbit by orbit.</p>
+<h2>CLOSED 2026-08-19 — superseded in full by sibling bean <a href="../qou-t8qh/"><code>qou-t8qh</code></a></h2>
+<p>Ram Thm 4.1 is PROVED on main: <code>QOU/SchurWeyl/QJucysMurphyEigen.lean</code>
+(<a href="https://github.com/litlfred/qou/commit/415032c4d5"><code>415032c4d5</code></a> → <a href="https://github.com/litlfred/qou/commit/6a72c896ae"><code>6a72c896ae</code></a>). <code>QJucysMurphy.lean</code> and <code>QJucysMurphyEigen.lean</code>
+are both at 0 real sorries — the SchurWeyl tree has none left.</p>
+<p>My branch (<code>claude/jm-eigenvalue-2026-08-19</code>, <a href="https://github.com/litlfred/qou/pull/5291">PR #5291</a>) was closed UNMERGED. Every
+theorem in it is duplicated by theirs, and theirs is stronger: <code>genMat_conj_jmDiagVal</code>
+handles all orbit sizes at once with no orientation hypothesis, where mine needed the
+size-2 restriction plus <code>axialDist T k &#x3C; 0</code>. They also proved <code>axialDist_ne_zero</code>
+(which I reasoned about informally and never stated) and found the statement was FALSE
+at N = 0 — recorded as <code>barSymJMSum_block_eigenvalue_zero_false</code> rather than hidden
+behind a hypothesis. Their <code>of_pos</code> weakens <code>0 &#x3C; q ∧ q ≠ 1</code> to <code>q ≠ 0 ∧ q² ≠ 1</code>,
+admitting negative q — the relaxation I had only flagged as available.</p>
+<p>Exactly one lemma of mine has no counterpart: <code>genMat_submatrix_orbit</code> (genMat's 2×2
+restriction = seminormalBlock). Unconsumed; recoverable from <a href="https://github.com/litlfred/qou/commit/c801eef003"><code>c801eef003</code></a> if wanted.</p>
+<h3>The process failure — this is the point of the entry</h3>
+<p>Second duplication in two days. On <a href="../qou-im9l/"><code>qou-im9l</code></a> I probed Mathlib and never grepped the
+repo. Here I DID grep the repo — and grepped the wrong question. I checked
+<code>BraidKnot/JucysMurphy.lean</code> to confirm the classical q=1 files were different objects,
+wrote a PR-body section congratulating myself on having grepped first, and never checked
+whether a sibling was landing the Hecke case. <a href="../qou-t8qh/"><code>qou-t8qh</code></a> was in flight the whole time,
+and the session-start coord sweep prints active siblings.</p>
+<p>The corpus-grep checklist answers "does this already exist?". It does NOT answer "is
+someone building it right now?". That is the sibling-branch sweep, a separate check I
+skipped both times. Before opening a branch on an open item, read the sweep for an
+overlapping sibling — the AGENTS.md sibling-coordination rule already says to post intent
+on overlapping PRs, which would have surfaced this on day one.</p>
+<p>Also retracted here, for the record: two claims I made on this bean and had to withdraw
+before it closed — that the 2x2 case was not known to be tractable (it was, in hours),
+and that "every s_k-orbit has size &#x3C;= 2" still needed stating (<code>swapTableau_involutive</code>
+already had it).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:antiparticle-crossing-reversal",
+  "kind": "proposition",
+  "title": "Crossing reversal is the word part of the antiparticle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
+  ],
+  "tags": [
+    "trefoil",
+    "chirality",
+    "electron",
+    "positron",
+    "antiparticle",
+    "crossing-energy"
+  ],
+  "leanRef": "qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_items_1_3",
+  "text": "antiparticle-crossing-reversal.md",
+  "leanSource": "antiparticle-crossing-reversal.lean",
+  "provenance": "authored"
+}

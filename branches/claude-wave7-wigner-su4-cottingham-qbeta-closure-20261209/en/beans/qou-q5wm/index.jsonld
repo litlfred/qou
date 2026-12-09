@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q5wm",
+  "dcterms:title": "nu_q: Nelson-consistency identity and BKLS epsilon power-counting in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-25T16:20:12Z",
+  "dcterms:modified": "2026-11-25T16:26:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-i6e2/",
+    "dcterms:identifier": "qou-i6e2",
+    "dcterms:title": "Session: formalise fluid/holography literature in the QOU q-NS setup (qou-0nqs)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q5wm--nu-q-nelson-consistency-identity-and-bkls-epsilon.md"
+  },
+  "dcterms:description": "ν_q = ħ_q/2 ↔ Q_q coefficient; ε=q-1 gives Euler at leading order."
+}

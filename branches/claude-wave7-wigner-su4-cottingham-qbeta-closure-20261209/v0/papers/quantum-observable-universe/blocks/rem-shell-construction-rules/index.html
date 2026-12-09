@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:shell-construction-rules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-shell-construction-rules",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:shell-construction-rules",
+  "kind": "remark",
+  "title": "Construction rules for nuclear shells from the torus knot hierarchy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+  "tags": [
+    "shell-construction",
+    "torus-knot",
+    "magic-numbers",
+    "groebner-normal-form",
+    "borromean",
+    "construction-rules"
+  ],
+  "text": "shell-construction-rules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-shell-construction-rules/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:shell-construction-rules</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-shell-construction-rules</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:shell-construction-rules">en/quantum-observable-universe/#rem:shell-construction-rules</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Construction rules for nuclear shells from the torus knot hierarchy.</strong> The <code class="language-math math-inline">Q</code>-value for any <code class="language-math math-inline">\beta^-</code> decay <code class="language-math math-inline">\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1, N\!-\!1)</code> is computed by the following algorithm. The inputs are the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> and the nucleon counts <code class="language-math math-inline">(Z, N)</code>. No external nuclear physics data is used.</p>
+<h2>Proven facts used by the algorithm</h2>
+<p><strong>(P1)</strong> The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for <code class="language-math math-inline">A \leq 6</code> and proven inductively for all <code class="language-math math-inline">A</code>. Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.</p>
+<p><strong>(P2)</strong> The transfer matrix at each generator <code class="language-math math-inline">\sigma_i</code> is <code class="language-math math-inline">T(c, d) = \bigl(\begin{smallmatrix} c(q-q^{-1})+d &#x26; c \\ c &#x26; d \end{smallmatrix}\bigr)</code>. The crossing coefficient <code class="language-math math-inline">(c, d)</code> is determined by the nucleon pair type (pp, nn, or mix).</p>
+<p><strong>(P3)</strong> The five embeddable torus knots <code class="language-math math-inline">T_{2,n}</code> for <code class="language-math math-inline">n = 3, 5, 7, 9</code> each reduce to <code class="language-math math-inline">c_n \sigma + d_n</code> in <code class="language-math math-inline">H_2(q)</code> via the Chebyshev recurrence. These are exact polynomials in <code class="language-math math-inline">q</code>.</p>
+<p><strong>(P4)</strong> Shell closures occur when the word-length histogram is palindromic. This is the Poincaré polynomial of <code class="language-math math-inline">S_{n_s}</code>.</p>
+<p><strong>(P5)</strong> The finiteness bound <code class="language-math math-inline">[n_s - 1]_q! > [2]_q^{n_s - 1}</code> crosses at <code class="language-math math-inline">n_s = 5</code>.</p>
+<p><strong>(P6)</strong> <code class="language-math math-inline">T_{2,9} \cdot T_{2,9}^{-1} = \mathbf{1}</code> (verified). Conjugation by <code class="language-math math-inline">T_{2,9}</code> preserves chirality. All same-sign crossings commute with the crossing reversal involution.</p>
+<h2>Conjectured (used but not yet proven)</h2>
+<p><strong>(C1)</strong> The magic numbers <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> emerge from the palindromic closure pattern. This is currently observed but not derived in closed form from <code class="language-math math-inline">q</code>.</p>
+<p><strong>(C2)</strong> The dominant binding operator for a shell of size <code class="language-math math-inline">n_s</code> is the largest <code class="language-math math-inline">T_{2,n}</code> with <code class="language-math math-inline">n \leq n_s</code>.</p>
+<p><strong>(C3)</strong> Inner shell dressing by <code class="language-math math-inline">T_{2,9}</code> conjugation cancels in the <code class="language-math math-inline">Q</code>-value. The inner shells are the same in parent and daughter.</p>
+<h2>Algorithm</h2>
+<p><strong>Input:</strong> <code class="language-math math-inline">(Z, N)</code> with <code class="language-math math-inline">N \geq 1</code>. The parent has at least one neutron to convert.</p>
+<p><strong>Output:</strong> <code class="language-math math-inline">Q(Z, N)</code> in MeV.</p>
+<h3>Step 0: Magic number table</h3>
+<pre><code class="language-math math-display">  \mathcal{M} = \{0, 2, 8, 20, 28, 50, 82, 126\}</code></pre>
+<p>For nucleon count <code class="language-math math-inline">X</code>, define:</p>
+<ul>
+<li><code class="language-math math-inline">m_{\leq}(X) = \max\{m \in \mathcal{M} : m \leq X\}</code>. This is the largest magic number <code class="language-math math-inline">\leq X</code>.</li>
+<li><code class="language-math math-inline">m_{&#x3C;}(X) = \max\{m \in \mathcal{M} : m &#x3C; X\}</code>. This is the largest magic number strictly below <code class="language-math math-inline">X</code>.</li>
+<li><code class="language-math math-inline">n_{\mathrm{out}}(X) = X - m_{\leq}(X)</code>. This is the nucleon count in the outermost open shell. It is zero if <code class="language-math math-inline">X</code> is magic.</li>
+<li><code class="language-math math-inline">n_{\mathrm{shell}}(X) = m_{\leq}(X) - m_{&#x3C;}(X)</code>. This is the size of the shell containing <code class="language-math math-inline">X</code>, even if not fully occupied.</li>
+</ul>
+<p><strong>Special case:</strong> If <code class="language-math math-inline">X \in \mathcal{M}</code> (magic), then <code class="language-math math-inline">n_{\mathrm{out}}(X) = 0</code> and the outermost shell is closed. The relevant shell size for the closure is <code class="language-math math-inline">n_{\mathrm{shell}}(X)</code>.</p>
+<h3>Step 1: Outer shell occupancies</h3>
+<p>Compute for parent and daughter:</p>
+<pre><code class="language-math math-display">  n_p^{\mathrm{par}} = n_{\mathrm{out}}(Z), \qquad
+  n_n^{\mathrm{par}} = n_{\mathrm{out}}(N)</code></pre>
+<pre><code class="language-math math-display">  n_p^{\mathrm{dau}} = n_{\mathrm{out}}(Z + 1), \qquad
+  n_n^{\mathrm{dau}} = n_{\mathrm{out}}(N - 1)</code></pre>
+<p>If any of these are zero (magic closure), the corresponding shell is closed. The shell size is <code class="language-math math-inline">n_{\mathrm{shell}}(X)</code> instead.</p>
+<h3>Step 2: Torus knot traces</h3>
+<p>For each outer shell occupancy <code class="language-math math-inline">n_{\mathrm{out}}</code>, compute the Markov trace of <code class="language-math math-inline">T_{2,n_{\mathrm{out}}} = \sigma^{n_{\mathrm{out}}}</code> in <code class="language-math math-inline">H_2(q)</code>:</p>
+<pre><code class="language-math math-display">  \tau(n) = \mathrm{tr}_{\mathrm{Markov}}(\sigma^n, 2)</code></pre>
+<p>If <code class="language-math math-inline">n = 0</code> (magic closure), use <code class="language-math math-inline">\tau(n_{\mathrm{shell}})</code> instead. This is the trace of the full closed shell.</p>
+<p>The traces are computed from the Chebyshev recurrence. No numerical reduction is needed.</p>
+<h3>Step 3: Bare Skein polynomial ratio</h3>
+<p>Compute the Level 0 transfer matrix Skein polynomials <code class="language-math math-inline">P_{\mathrm{par}}(q)</code> and <code class="language-math math-inline">P_{\mathrm{dau}}(q)</code>. Use the naive ordering <code class="language-math math-inline">[\underbrace{p \cdots p}_{Z} \underbrace{n \cdots n}_{N}]</code> with bare crossing coefficients:</p>
+<pre><code class="language-math math-display">  \text{pp}: (c, d) = (1, 0), \qquad
+  \text{nn}: (c, d) = (1, -(q - q^{-1})), \qquad
+  \text{mix}: (c, d) = (1, -\tfrac{1}{2}(q - q^{-1}))</code></pre>
+<p>The bare ratio in <code class="language-math math-inline">\log_q</code>:</p>
+<pre><code class="language-math math-display">  R_{\mathrm{bare}} = \log_q(P_{\mathrm{dau}} / P_{\mathrm{par}})</code></pre>
+<h3>Step 4: Outer shell correction</h3>
+<p>The bare computation does not account for the torus knot binding within shells. The correction is:</p>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{shell}}
+  = 
+  \underbrace{
+    \log_q \tau(n_p^{\mathrm{dau}})
+    - \log_q \tau(n_p^{\mathrm{par}})
+  }_{\text{proton shell change}}
+  + 
+  \underbrace{
+    \log_q \tau(n_n^{\mathrm{dau}})
+    - \log_q \tau(n_n^{\mathrm{par}})
+  }_{\text{neutron shell change}}</code></pre>
+<p>This captures two effects. First, the shell closure gain. When <code class="language-math math-inline">n^{\mathrm{dau}}</code> hits a magic number, <code class="language-math math-inline">\tau(n_{\mathrm{shell}}) > \tau(n^{\mathrm{par}})</code>. Therefore <code class="language-math math-inline">\Delta > 0</code>. The daughter is more bound, and <code class="language-math math-inline">Q</code> decreases. Second, the shell opening cost. When the parent has a magic closure that the daughter breaks, <code class="language-math math-inline">\Delta &#x3C; 0</code>. Therefore <code class="language-math math-inline">Q</code> increases.</p>
+<h3>Step 5: Weak vertex</h3>
+<p>The <code class="language-math math-inline">T_{3,5}</code> weak vertex contributes:</p>
+<pre><code class="language-math math-display">  \Delta_{T_{3,5}} = \log_q \mathrm{tr}_{\mathrm{Markov}}(T_{3,5}, 3) = -3.370</code></pre>
+<h3>Step 6: Inner shell dressing</h3>
+<p>The inner closed shells are shared between parent and daughter. They are conjugated by <code class="language-math math-inline">T_{2,9}</code>:</p>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{inner}} = 0
+  \qquad\text{(cancels: same shells on both sides)}</code></pre>
+<p>This uses conjecture (C3).</p>
+<h3>Step 7: <code class="language-math math-inline">Q</code>-value</h3>
+<pre><code class="language-math math-display">  \boxed{
+    Q(Z, N)
+    = 
+    \bigl|
+      R_{\mathrm{bare}}
+      + \Delta_{\mathrm{shell}}
+      + \Delta_{T_{3,5}}
+    \bigr|
+     \times 
+    \hbar_q \cdot E_{\times}(q) \cdot \mu_0
+  }</code></pre>
+<p>Here <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>, <code class="language-math math-inline">E_{\times} = \frac{1}{2}(q - q^{-1})</code>, and <code class="language-math math-inline">\mu_0 = m_e / (3 E_{\times})</code>.</p>
+<h2>Worked example: <code class="language-math math-inline">{}^{60}\mathrm{Co}</code> (<code class="language-math math-inline">Z = 27, N = 33</code>)</h2>
+<p><strong>Step 0:</strong></p>
+<ul>
+<li><code class="language-math math-inline">m_{\leq}(27) = 20</code>, <code class="language-math math-inline">m_{\leq}(33) = 28</code></li>
+<li><code class="language-math math-inline">m_{\leq}(28) = 28</code>, <code class="language-math math-inline">m_{\leq}(32) = 28</code></li>
+</ul>
+<p><strong>Step 1:</strong></p>
+<ul>
+<li><code class="language-math math-inline">n_p^{\mathrm{par}} = 27 - 20 = 7</code> (open, size-8 shell)</li>
+<li><code class="language-math math-inline">n_n^{\mathrm{par}} = 33 - 28 = 5</code> (open, size-22 shell)</li>
+<li><code class="language-math math-inline">n_p^{\mathrm{dau}} = 28 - 28 = 0</code> (magic)
+Use <code class="language-math math-inline">n_{\mathrm{shell}}(28) = 28 - 20 = 8</code>.</li>
+<li><code class="language-math math-inline">n_n^{\mathrm{dau}} = 32 - 28 = 4</code> (open)</li>
+</ul>
+<p><strong>Step 2:</strong></p>
+<ul>
+<li><code class="language-math math-inline">\tau(7) = \mathrm{tr}(T_{2,7}) \approx 1.299</code>, <code class="language-math math-inline">\log_q = +2.51</code></li>
+<li><code class="language-math math-inline">\tau(5) = \mathrm{tr}(T_{2,5}) \approx 0.993</code>, <code class="language-math math-inline">\log_q = -0.07</code></li>
+<li><code class="language-math math-inline">\tau(8) = \mathrm{tr}(T_{2,8}) \approx 1.736</code>, <code class="language-math math-inline">\log_q = +5.29</code> (for the closed proton shell)</li>
+<li><code class="language-math math-inline">\tau(4) = \mathrm{tr}(T_{2,4}) \approx 1.257</code>, <code class="language-math math-inline">\log_q = +2.19</code></li>
+</ul>
+<p><strong>Step 3:</strong>
+<code class="language-math math-inline">R_{\mathrm{bare}} = -32.09</code></p>
+<p><strong>Step 4:</strong></p>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{shell}}
+  = (\log_q \tau(8) - \log_q \tau(7))
+  + (\log_q \tau(4) - \log_q \tau(5))
+  = (5.29 - 2.51) + (2.19 - (-0.07))
+  \approx 2.78 + 2.26 = +5.04</code></pre>
+<p><strong>Step 5:</strong>
+<code class="language-math math-inline">\Delta_{T_{3,5}} = -3.37</code></p>
+<p><strong>Step 7:</strong></p>
+<pre><code class="language-math math-display">  Q = |{-32.09 + 5.04 + (-3.37)}|
+  \times 0.0991 \times 0.1045 \times 1.630
+  \approx 30.42 \times 0.01688
+  \approx 0.513 \text{ MeV}</code></pre>
+<p>Then <code class="language-math math-inline">\mathcal{Q}_{\mathrm{exp}} \approx 0.318 \pm 0.0001</code> MeV. The error is <code class="language-math math-inline">+61\%</code>.</p>
+<p><strong>Coverage.</strong> The algorithm produces a definite answer for any <code class="language-math math-inline">(Z, N)</code> from <code class="language-math math-inline">q</code> alone. The <code class="language-math math-inline">+61\%</code> error for <code class="language-math math-inline">{}^{60}</code>Co indicates the shell correction (Step 4) is not yet capturing the full structure. The conjectures (C1)–(C3) require verification. The magic number derivation (C1) from <code class="language-math math-inline">q</code> remains the key open problem.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/shell-construction-rules.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/shell-construction-rules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:shell-construction-rules</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Construction rules for nuclear shells from the torus knot hierarchy</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</dd>
+<dt>tags</dt><dd><ul><li>shell-construction</li><li>torus-knot</li><li>magic-numbers</li><li>groebner-normal-form</li><li>borromean</li><li>construction-rules</li></ul></dd>
+<dt>text</dt><dd>shell-construction-rules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

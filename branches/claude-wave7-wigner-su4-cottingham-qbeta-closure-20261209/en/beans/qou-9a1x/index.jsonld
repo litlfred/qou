@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9a1x",
+  "dcterms:title": "Exposition: braid words on edges as a lattice connection (holonomy = plaquette word product)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-03T13:01:57Z",
+  "dcterms:modified": "2026-12-03T13:01:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lcdm/",
+    "dcterms:identifier": "qou-lcdm",
+    "dcterms:title": "Session: quantum pressure + D_nabla gist review (2026-12-03)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9a1x--exposition-braid-words-on-edges-as-a-lattice-conne.md"
+  },
+  "dcterms:description": "Well-typed replacement for the gist's 'Dirac operator': edge word U_e with Burau/LKB matrix, holonomy around plaquettes, curvature = holonomy - I. Possible place for D^2 = Casimir only via Barbasch-Ciubotaru-Trapa (constant q, graded Hecke). Owner approval needed before content.\nReport: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md"
+}

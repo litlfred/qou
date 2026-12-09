@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ovxx",
+  "dcterms:title": "Lean-prove MilnorExactOrderConjecture (#4471): exact order 2(A−1) ⇔ leading μ̄ coefficient ≠ 0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T19:01:04Z",
+  "dcterms:modified": "2026-08-01T19:01:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pddf/",
+    "dcterms:identifier": "qou-pddf",
+    "dcterms:title": "Formalize citation-justified conjecture classes to Lean (published papers ≠ infallible)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-q64u/",
+      "dcterms:identifier": "qou-q64u",
+      "dcterms:title": "Lean-formalize the Milnor = leading-Vassiliev bridge (Habegger–Masbaum 2000; Bar-Natan 1995; Meilhan–Yasuhara)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ovxx--lean-prove-milnorexactorderconjecture-4471-exact-o.md"
+  },
+  "dcterms:description": "#4471 (MilnorOrderLawGeneral.lean) proved the LOWER BOUND order(D_A) ≥ 2(A−1) for all A sorry-free, and left the EXACT law as the instance-less MilnorExactOrderConjecture (content-bearing class, no instance). Closing it = proving the length-A iterated-commutator Brunnian trace-deficit leading coefficient is nonzero for all A. Two routes: (B) inductive leading-coefficient tracking through the commutator recursion — the crux is tr([x,y])=0 (trace kills the bare top commutator; nonvanishing must come from the Markov closure); attempted on branch claude/deltalambda-milnor-exact-coefficient-2026-08-01, honest sub-wall if the trace-cyclicity obstruction blocks it. (A) the Vassiliev bridge (the sibling task under this epic). Blocked-by the Vassiliev bridge task for the general route."
+}

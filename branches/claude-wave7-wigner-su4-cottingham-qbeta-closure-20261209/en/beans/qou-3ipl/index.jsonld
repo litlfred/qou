@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3ipl",
+  "dcterms:title": "Item 2: status note — record LiTwo_reflection' proved in conj:dilogarithm-archimedean-limit block (no overclaim, Tauberian core stays open)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T12:43:05Z",
+  "dcterms:modified": "2026-07-19T13:08:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3ipl--item-2-status-note-record-litwo-reflection-proved.md"
+  },
+  "dcterms:description": ""
+}

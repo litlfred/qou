@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-complements-folded-alcove-walks-weyl-chambers",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:complements-folded-alcove-walks-weyl-chambers",
+  "kind": "remark",
+  "title": "Compléments sur les marches d'alcôves pliées et les chambres de Weyl: Folded Hecke Alcove Walks, Weyl-Chamber Projections, and $A_3$ Root--Weight Duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
+    "papers/quantum-observable-universe/blocks/prop-trace-locality-meets-gs-non-locality"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
+  "cites": [
+    "references/ram2006",
+    "references/schwer2006",
+    "references/kapovich-leeb-millson2008"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "alcove-walk",
+    "groebner-shirshov",
+    "weyl-chamber",
+    "root-lattice",
+    "complements"
+  ],
+  "text": "complements-folded-alcove-walks-weyl-chambers.md",
+  "provenance": "authored"
+}

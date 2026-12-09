@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-syia",
+  "dcterms:title": "W9-parallel: q-Borel/θ-Laplace resummation of the bar-side Masbaum series (exact T̂_n transform, pole+h continuation, lateral/median split) — parallel to sibling qou-dri7 with distinct exact-input angle",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:05:58Z",
+  "dcterms:modified": "2026-07-25T03:11:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-yaz3/",
+    "dcterms:identifier": "qou-yaz3",
+    "dcterms:title": "Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-syia--w9-parallel-q-borel%CE%B8-laplace-resummation-of-the-b.md"
+  },
+  "dcterms:description": ""
+}

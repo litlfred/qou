@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4f77",
+  "dcterms:title": "Two-sided q-tower of icosahedral volumes: outward growth, inward refinement, Kron-reduction coarsening",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T18:08:34Z",
+  "dcterms:modified": "2026-11-29T18:08:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4f77--two-sided-q-tower-of-icosahedral-volumes-outward-g.md"
+  },
+  "dcterms:description": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 4a. Reuse the Kirchhoff thread's inverse/direct system machinery ('Prove Kirchhoff's laws on finite and q-tower graphs'); any q-deformed tetrahedron must use the shared definition being written in the photon-ring thread (option 4c). Backup 4b finite spherical tower."
+}

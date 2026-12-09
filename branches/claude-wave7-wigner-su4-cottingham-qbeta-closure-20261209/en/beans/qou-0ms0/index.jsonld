@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ms0",
+  "dcterms:title": "KSEL2-ID follow-ups: Friedrichs atoms vs u=1 Jackson grid + Nevanlinna bar-reflection + Stieltjes-Wigert/q-Laguerre literature mapping (verified citations)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T01:42:20Z",
+  "dcterms:modified": "2026-08-01T11:22:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ms0--ksel2-id-follow-ups-friedrichs-atoms-vs-u1-jackson.md"
+  },
+  "dcterms:description": ""
+}

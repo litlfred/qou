@@ -1,0 +1,679 @@
+{
+ "$schema": "qou-double-slit-sim-facts/v2",
+ "entry": "library/arxiv-1210.6243v1",
+ "cite": "bach2013",
+ "apparatus": {
+  "energy": {
+   "value": "600",
+   "unit": "eV",
+   "source": "library/arxiv-1210.6243v1/tables/table-1-apparatus-and-geometry.csv#row=1"
+  },
+  "slit_width": {
+   "value": "50",
+   "unit": "nm",
+   "source": "library/arxiv-1210.6243v1/tables/table-1-apparatus-and-geometry.csv#row=6"
+  },
+  "slit_separation": {
+   "value": "280",
+   "unit": "nm",
+   "source": "library/arxiv-1210.6243v1/tables/table-1-apparatus-and-geometry.csv#row=7"
+  },
+  "mask_width": {
+   "value": "5",
+   "unit": "um",
+   "source": "library/arxiv-1210.6243v1/tables/table-1-apparatus-and-geometry.csv#row=10"
+  },
+  "mask_distance": {
+   "value": "230",
+   "unit": "um",
+   "source": "library/arxiv-1210.6243v1/tables/table-1-apparatus-and-geometry.csv#row=13"
+  }
+ },
+ "mask_positions": [
+  {
+   "panel": "1",
+   "position_nm": "2760",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=1"
+  },
+  {
+   "panel": "2",
+   "position_nm": "2640",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=2"
+  },
+  {
+   "panel": "3",
+   "position_nm": "2540",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=3"
+  },
+  {
+   "panel": "4",
+   "position_nm": "2500",
+   "label": "P1",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=4"
+  },
+  {
+   "panel": "5",
+   "position_nm": "2240",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=5"
+  },
+  {
+   "panel": "6",
+   "position_nm": "1620",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=6"
+  },
+  {
+   "panel": "7",
+   "position_nm": "-140",
+   "label": "P12",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=7"
+  },
+  {
+   "panel": "8",
+   "position_nm": "-1440",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=8"
+  },
+  {
+   "panel": "9",
+   "position_nm": "-2320",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=9"
+  },
+  {
+   "panel": "10",
+   "position_nm": "-2500",
+   "label": "P2",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=10"
+  },
+  {
+   "panel": "11",
+   "position_nm": "-2540",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=11"
+  },
+  {
+   "panel": "12",
+   "position_nm": "-2580",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=12"
+  },
+  {
+   "panel": "13",
+   "position_nm": "-2680",
+   "label": "",
+   "source": "library/arxiv-1210.6243v1/tables/table-2-fig2-mask-positions.csv#row=13"
+  }
+ ],
+ "buildup": [
+  {
+   "panel": "a",
+   "electrons": "2",
+   "source": "library/arxiv-1210.6243v1/tables/table-3-fig3-buildup.csv#row=1"
+  },
+  {
+   "panel": "b",
+   "electrons": "7",
+   "source": "library/arxiv-1210.6243v1/tables/table-3-fig3-buildup.csv#row=2"
+  },
+  {
+   "panel": "c",
+   "electrons": "209",
+   "source": "library/arxiv-1210.6243v1/tables/table-3-fig3-buildup.csv#row=3"
+  },
+  {
+   "panel": "d",
+   "electrons": "1004",
+   "source": "library/arxiv-1210.6243v1/tables/table-3-fig3-buildup.csv#row=4"
+  },
+  {
+   "panel": "e",
+   "electrons": "6235",
+   "source": "library/arxiv-1210.6243v1/tables/table-3-fig3-buildup.csv#row=5"
+  }
+ ],
+ "profile": {
+  "theta_sim_mrad": [
+   "-2.5584",
+   "-2.5240",
+   "-2.4897",
+   "-2.4554",
+   "-2.4210",
+   "-2.3867",
+   "-2.3523",
+   "-2.3180",
+   "-2.2837",
+   "-2.2493",
+   "-2.2150",
+   "-2.1806",
+   "-2.1463",
+   "-2.1120",
+   "-2.0776",
+   "-2.0433",
+   "-2.0089",
+   "-1.9746",
+   "-1.9402",
+   "-1.9059",
+   "-1.8716",
+   "-1.8372",
+   "-1.8029",
+   "-1.7685",
+   "-1.7342",
+   "-1.6999",
+   "-1.6655",
+   "-1.6312",
+   "-1.5968",
+   "-1.5625",
+   "-1.5282",
+   "-1.4938",
+   "-1.4595",
+   "-1.4251",
+   "-1.3908",
+   "-1.3565",
+   "-1.3221",
+   "-1.2878",
+   "-1.2534",
+   "-1.2191",
+   "-1.1848",
+   "-1.1504",
+   "-1.1161",
+   "-1.0817",
+   "-1.0474",
+   "-1.0130",
+   "-0.9787",
+   "-0.9444",
+   "-0.9100",
+   "-0.8757",
+   "-0.8413",
+   "-0.8070",
+   "-0.7727",
+   "-0.7383",
+   "-0.7040",
+   "-0.6696",
+   "-0.6353",
+   "-0.6010",
+   "-0.5666",
+   "-0.5323",
+   "-0.4979",
+   "-0.4636",
+   "-0.4293",
+   "-0.3949",
+   "-0.3606",
+   "-0.3262",
+   "-0.2919",
+   "-0.2576",
+   "-0.2232",
+   "-0.1889",
+   "-0.1545",
+   "-0.1202",
+   "-0.0859",
+   "-0.0515",
+   "-0.0172",
+   "0.0172",
+   "0.0515",
+   "0.0859",
+   "0.1202",
+   "0.1545",
+   "0.1889",
+   "0.2232",
+   "0.2576",
+   "0.2919",
+   "0.3262",
+   "0.3606",
+   "0.3949",
+   "0.4293",
+   "0.4636",
+   "0.4979",
+   "0.5323",
+   "0.5666",
+   "0.6010",
+   "0.6353",
+   "0.6696",
+   "0.7040",
+   "0.7383",
+   "0.7727",
+   "0.8070",
+   "0.8413",
+   "0.8757",
+   "0.9100",
+   "0.9444",
+   "0.9787",
+   "1.0130",
+   "1.0474",
+   "1.0817",
+   "1.1161",
+   "1.1504",
+   "1.1848",
+   "1.2191",
+   "1.2534",
+   "1.2878",
+   "1.3221",
+   "1.3565",
+   "1.3908",
+   "1.4251",
+   "1.4595",
+   "1.4938",
+   "1.5282",
+   "1.5625",
+   "1.5968",
+   "1.6312",
+   "1.6655",
+   "1.6999",
+   "1.7342",
+   "1.7685",
+   "1.8029",
+   "1.8372",
+   "1.8716",
+   "1.9059",
+   "1.9402",
+   "1.9746",
+   "2.0089",
+   "2.0433",
+   "2.0776",
+   "2.1120",
+   "2.1463",
+   "2.1806",
+   "2.2150",
+   "2.2493",
+   "2.2837",
+   "2.3180",
+   "2.3523",
+   "2.3867",
+   "2.4210",
+   "2.4554",
+   "2.4897",
+   "2.5240",
+   "2.5584"
+  ],
+  "intensity": [
+   "0.1781",
+   "0.2756",
+   "0.2851",
+   "0.2822",
+   "0.2711",
+   "0.3044",
+   "0.3149",
+   "0.2994",
+   "0.2844",
+   "0.3470",
+   "0.4921",
+   "0.5803",
+   "0.6441",
+   "0.5930",
+   "0.6273",
+   "0.6457",
+   "0.7225",
+   "0.7156",
+   "0.7194",
+   "0.7298",
+   "0.7552",
+   "0.7663",
+   "0.7971",
+   "0.7559",
+   "0.7317",
+   "0.7060",
+   "0.6575",
+   "0.6152",
+   "0.5384",
+   "0.5000",
+   "0.4565",
+   "0.4298",
+   "0.4492",
+   "0.4302",
+   "0.4079",
+   "0.4324",
+   "0.5000",
+   "0.5749",
+   "0.6552",
+   "0.6870",
+   "0.7171",
+   "0.7629",
+   "0.8537",
+   "0.8997",
+   "0.8886",
+   "0.9060",
+   "0.9667",
+   "0.9952",
+   "0.9492",
+   "0.9489",
+   "0.9575",
+   "0.9495",
+   "0.8838",
+   "0.8006",
+   "0.7787",
+   "0.7521",
+   "0.7063",
+   "0.6648",
+   "0.5492",
+   "0.4962",
+   "0.4876",
+   "0.5206",
+   "0.5254",
+   "0.5213",
+   "0.5600",
+   "0.6295",
+   "0.6527",
+   "0.7054",
+   "0.8073",
+   "0.8997",
+   "0.9390",
+   "0.9029",
+   "0.9790",
+   "0.9632",
+   "1.0000",
+   "0.9390",
+   "0.9708",
+   "0.9429",
+   "0.9070",
+   "0.8641",
+   "0.8060",
+   "0.6810",
+   "0.5895",
+   "0.5537",
+   "0.5660",
+   "0.5568",
+   "0.4594",
+   "0.4508",
+   "0.3883",
+   "0.4283",
+   "0.3914",
+   "0.4419",
+   "0.5175",
+   "0.5851",
+   "0.6451",
+   "0.6149",
+   "0.6089",
+   "0.6746",
+   "0.7857",
+   "0.8781",
+   "0.8940",
+   "0.8346",
+   "0.8594",
+   "0.8048",
+   "0.8333",
+   "0.8057",
+   "0.8165",
+   "0.8029",
+   "0.6698",
+   "0.5470",
+   "0.4197",
+   "0.3762",
+   "0.3632",
+   "0.3225",
+   "0.3162",
+   "0.2610",
+   "0.2368",
+   "0.2619",
+   "0.2733",
+   "0.3311",
+   "0.2946",
+   "0.3102",
+   "0.3400",
+   "0.4070",
+   "0.4635",
+   "0.5133",
+   "0.4860",
+   "0.4940",
+   "0.4327",
+   "0.4835",
+   "0.4762",
+   "0.4765",
+   "0.4387",
+   "0.3683",
+   "0.3511",
+   "0.3584",
+   "0.3924",
+   "0.3810",
+   "0.3451",
+   "0.3263",
+   "0.2917",
+   "0.2308",
+   "0.1756",
+   "0.1349",
+   "0.1394",
+   "0.1965",
+   "0.2381",
+   "0.2857",
+   "0.2727",
+   "0.1867"
+  ],
+  "source": "library/arxiv-1210.6243v1/tables/table-4-fig3e-profile-digitised.csv",
+  "axis_note": "the digitised axis is the paper's figure axis; the page plots it at theta = theta_sim / 5, the scale the corpus's crosscheck uses (computations/observations/bach2013_double_slit_profile_crosscheck.py)"
+ },
+ "paper": {
+  "title": "Controlled double-slit electron diffraction",
+  "authors": [
+   "Roger Bach",
+   "Damian Pope",
+   "Sy-Hwang Liou",
+   "Herman Batelaan"
+  ],
+  "journal": "New Journal of Physics",
+  "volume": "15",
+  "page": "033018",
+  "year": 2013,
+  "doi": "10.1088/1367-2630/15/3/033018",
+  "url": "https://doi.org/10.1088/1367-2630/15/3/033018",
+  "arxiv": "https://arxiv.org/abs/1210.6243v1",
+  "source": "folio/references/bach2013.json",
+  "licence": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licence_source": "library/arxiv-1210.6243v1/licence.json"
+ },
+ "figures": {
+  "fig2": {
+   "file": "figures/vfig-p007.png",
+   "from": "library/arxiv-1210.6243v1/figures/vfig-p007.png",
+   "caption": "Figure 2 (p. 7), mask movement. Thirteen false-colour distributions as the mask is moved across the double slit, with the mask-centre position printed on each panel: 2760 nm at the top to -2680 nm at the bottom. The pattern goes from mostly blocked, through single-slit P1 (2500 nm), to double-slit P12 (-140 nm), back to single-slit P2 (-2500 nm), and to mostly blocked. The slits are 50 nm wide and 280 nm apart; the mask has a 5 um opening. Positions: tables/table-2-fig2-mask-positions.csv.",
+   "source": "library/arxiv-1210.6243v1/vector-figures.json#vfig-p007"
+  },
+  "fig3": {
+   "file": "figures/img-p008-1.png",
+   "from": "library/arxiv-1210.6243v1/images/img-p008-1.png",
+   "caption": "Figure 3 (p. 8), build-up of electron diffraction. Blobs mark the detected electrons. Intermediate build-up patterns of the central five orders of P12, magnified from figure 2, with 2, 7, 209, 1004 and 6235 electrons (a-e). In a-c the hits look random; a pattern can be discerned in d and is clearly visible in e. The final build-up took about 2 hours. Counts: tables/table-3-fig3-buildup.csv; a digitised profile of panel e: tables/table-4-fig3e-profile-digitised.csv.",
+   "source": "library/arxiv-1210.6243v1/images.json#img-p008-1"
+  }
+ },
+ "predicted": {
+  "source": "computations/observations/bach2013_double_slit_reproduction.witness.json",
+  "computedAt": "2026-11-28T18:05:11.344992+00:00",
+  "kinematics": {
+   "lambda_m": "5.00539395609e-11",
+   "fringe_rad": "0.000178764069860",
+   "edge_order_from_centre": "60.8039704281",
+   "edge_order_from_near_slit": "57.3989480841",
+   "buildup_hours_at_1Hz": "1.73194444444",
+   "electron_spacing_at_1Hz_m": "14515069.9009",
+   "electron_spacing_paper_m": "2300000.00000"
+  },
+  "profile": {
+   "peak_theta_sim": [
+    "-1.83720000000",
+    "-0.910000000000",
+    "0.0172000000000",
+    "0.944400000000",
+    "1.83720000000"
+   ],
+   "envelope_ratio_observed": [
+    "0.797100000000",
+    "0.995200000000",
+    "1.00000000000",
+    "0.894000000000",
+    "0.513300000000"
+   ],
+   "envelope_ratio_model": [
+    "0.644816120754",
+    "0.899398051826",
+    "1.00000000000",
+    "0.899398051826",
+    "0.644816120754"
+   ],
+   "left_right_ratio_m1": "0.898311897106",
+   "left_right_ratio_m2": "0.643959352653",
+   "visibility_central_observed": "0.312263857252",
+   "visibility_central_model": "1.00000000000",
+   "blur_sigma_fringes_for_observed_visibility": "0.242825461790",
+   "fringe_scale_implied_theta_sim_per_mrad": "5.14823812592",
+   "pearson_r_ideal_model": "0.821797506440"
+  },
+  "mask_scan": [
+   {
+    "mask_centre_nm": "2760.00000000",
+    "paper_label": "",
+    "model_class": "mostly blocked",
+    "other_slit_cut_angle_mrad": null
+   },
+   {
+    "mask_centre_nm": "2640.00000000",
+    "paper_label": "",
+    "model_class": "P1 (slit_plus)",
+    "other_slit_cut_angle_mrad": "1.21739130435"
+   },
+   {
+    "mask_centre_nm": "2540.00000000",
+    "paper_label": "",
+    "model_class": "P1 (slit_plus)",
+    "other_slit_cut_angle_mrad": "0.782608695652"
+   },
+   {
+    "mask_centre_nm": "2500.00000000",
+    "paper_label": "P1",
+    "model_class": "P1 (slit_plus)",
+    "other_slit_cut_angle_mrad": "0.608695652174"
+   },
+   {
+    "mask_centre_nm": "2240.00000000",
+    "paper_label": "",
+    "model_class": "transition",
+    "other_slit_cut_angle_mrad": null
+   },
+   {
+    "mask_centre_nm": "1620.00000000",
+    "paper_label": "",
+    "model_class": "P12",
+    "other_slit_cut_angle_mrad": null
+   },
+   {
+    "mask_centre_nm": "-140.000000000",
+    "paper_label": "P12",
+    "model_class": "P12",
+    "other_slit_cut_angle_mrad": null
+   },
+   {
+    "mask_centre_nm": "-1440.00000000",
+    "paper_label": "",
+    "model_class": "P12",
+    "other_slit_cut_angle_mrad": null
+   },
+   {
+    "mask_centre_nm": "-2320.00000000",
+    "paper_label": "",
+    "model_class": "transition",
+    "other_slit_cut_angle_mrad": null
+   },
+   {
+    "mask_centre_nm": "-2500.00000000",
+    "paper_label": "P2",
+    "model_class": "P2 (slit_minus)",
+    "other_slit_cut_angle_mrad": "-0.608695652174"
+   },
+   {
+    "mask_centre_nm": "-2540.00000000",
+    "paper_label": "",
+    "model_class": "P2 (slit_minus)",
+    "other_slit_cut_angle_mrad": "-0.782608695652"
+   },
+   {
+    "mask_centre_nm": "-2580.00000000",
+    "paper_label": "",
+    "model_class": "P2 (slit_minus)",
+    "other_slit_cut_angle_mrad": "-0.956521739130"
+   },
+   {
+    "mask_centre_nm": "-2680.00000000",
+    "paper_label": "",
+    "model_class": "transition",
+    "other_slit_cut_angle_mrad": null
+   }
+  ],
+  "buildup_ideal": [
+   {
+    "N": 2,
+    "median_p": "0.368954290795",
+    "fraction_detected_3sigma": "0.0"
+   },
+   {
+    "N": 7,
+    "median_p": "0.0509343926410",
+    "fraction_detected_3sigma": "0.0"
+   },
+   {
+    "N": 209,
+    "median_p": "1.12960780698e-24",
+    "fraction_detected_3sigma": "1.00000000000"
+   },
+   {
+    "N": 1004,
+    "median_p": "1.57936983038e-108",
+    "fraction_detected_3sigma": "1.00000000000"
+   },
+   {
+    "N": 6235,
+    "median_p": "6.24823893065e-674",
+    "fraction_detected_3sigma": "1.00000000000"
+   }
+  ],
+  "buildup_observed_contrast": [
+   {
+    "N": 2,
+    "median_p": "0.453616057471",
+    "fraction_detected_3sigma": "0.0"
+   },
+   {
+    "N": 7,
+    "median_p": "0.477731381771",
+    "fraction_detected_3sigma": "0.0"
+   },
+   {
+    "N": 209,
+    "median_p": "0.0108498127710",
+    "fraction_detected_3sigma": "0.300000000000"
+   },
+   {
+    "N": 1004,
+    "median_p": "1.55513724370e-7",
+    "fraction_detected_3sigma": "0.975000000000"
+   },
+   {
+    "N": 6235,
+    "median_p": "1.45596454743e-43",
+    "fraction_detected_3sigma": "1.00000000000"
+   }
+  ]
+ },
+ "claims": {
+  "mask_edge": {
+   "quote": "would only affect diffraction orders greater than the 60th",
+   "source": "library/arxiv-1210.6243v1/sections/sec-002-3-results.md"
+  },
+  "buildup_time": {
+   "quote": "The final build-up of the pattern took about 2 hours",
+   "source": "library/arxiv-1210.6243v1/sections/sec-002-3-results.md"
+  },
+  "spacing": {
+   "quote": "the average distance between consecutive electrons was $2.3 \\, \\times \\, 10^{6}$",
+   "source": "library/arxiv-1210.6243v1/sections/sec-002-3-results.md"
+  },
+  "buildup_look": {
+   "quote": "the electron hits appear to be completely random and only after many electrons are accumulated can a pattern be discerned",
+   "source": "library/arxiv-1210.6243v1/sections/sec-002-3-results.md"
+  },
+  "p1_side": {
+   "quote": "weak double-slit diffraction can be seen in the negative first order of the single-slit diffraction pattern",
+   "source": "library/arxiv-1210.6243v1/sections/sec-002-3-results.md"
+  }
+ }
+}

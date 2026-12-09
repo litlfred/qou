@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "pyhk",
+  "dcterms:title": "pyhecke_native BUILDS in the web sandbox (≈42s) — q-deformed compute unblocked",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-20T00:35:00Z",
+  "dcterms:modified": "2026-06-21T19:39:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/pyhk--pyhecke-native-build-unblocked.md"
+  },
+  "dcterms:description": "User pick (option 2, \"2 y\"): build pyhecke_native to unblock the keystone q-deformed shift.\n\n## Result (2026-06-20) — built + validated; pending human close\n\nFinding: [`docs/audits/2026-06-20-pyhecke-native-build-unblocked.md`](../docs/audits/2026-06-20-pyhecke-native-build-unblocked.md).\n\n- **Corrects a standing belief**: the PyO3/maturin chain WAS thought unavailable in\n  the web sandbox (Stage-B scope §\"Infra blocker\"). It is NOT — cargo/rustc 1.94.1\n  are on PATH, `pip install maturin`, `maturin build --release -m\n  tools/pyhecke-native/Cargo.toml` builds the wheel in ≈42s (rug compiles GMP+MPFR\n  from source via cc; no clarabel-lp feature needed).\n- **Validated 1e-15**: pyhecke_native Rust Hoefsmit χ on the Borromean braid matches\n  my independent sympy H₃ rep on all 3 blocks (cross-confirms both the wheel and the\n  h⁴-in-(2,1) localization). `docs/audits/scripts/pyhecke_native_h3_crosscheck.py`.\n- **H₅ reachable**: `trace_weights_n(5,q₀)` gives the muon (3,2)=0.0617 / electron\n  (3,1,1)=0.0168 block weights; `lagrange_projectors_mpfr` (the E_λ projectors §4\n  needs) + `chi_lambda_braid_mpfr` all available.\n- **Unblocks**: Hoefsmit Stage-B cross-anchor probe, the keystone q-deformed shift,\n  ~15 importers. Added correction banners to the Stage-B scope doc + (earlier) the\n  synthesis doc.\n- **Discipline**: the keystone shift is now compute-ready but NOT well-posed (open\n  structural inputs: which H₅ braid, E_λ-on-knot-module action). Do NOT hunt\n  1.000000210 — the 210 ppb is a re-pin artifact; the next step is a bar-even,\n  anchor-stable structural derivation, not a fit."
+}

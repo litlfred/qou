@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEASURE: witnesses whose producer declares upstreams but that record no edge are invisible to witness_dependency_drift (qou-orb6)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-orb6",
+  "dcterms:title": "MEASURE: witnesses whose producer declares upstreams but that record no edge are invisible to witness_dependency_drift",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T16:15:24Z",
+  "dcterms:modified": "2026-11-29T10:24:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-orb6--measure-witnesses-whose-producer-declares-upstream.md"
+  },
+  "dcterms:description": "## Not a new class — a RECURRENCE of the one `producer_upstream_edge_gap_audit`\n## retracted to, with the cost measured\n\nThat audit's RETRACTION (2026-08-23) narrowed its finding to: *\"the previously\ncommitted witness was generated a month BEFORE its producer learned to record\nedges, so that witness had no edge and the drift detector could not walk to\nit ... narrower and self-closing.\"*\n\nCorrect about the mechanism. **\"Self-closing\" says nothing about how long, or\nhow wrong, before it closes** — and this is the measurement of that.\n\n### The worked instance (PR #5671, bean `qou-nmza`)\n\n`averaged-block-swap-binding.witness.json`, committed state before the fix:\n\n    computedAt                 2026-06-11T02:21:28\n    upstream_witness_hashes    ABSENT\n    data.atom_traces.id        0.055358425349822354\n\nIts producer DOES declare the edge (`add_upstream(HERE /\n\"binding-canonical.witness.json\")`), but the committed witness predates that\ninstrumentation, so `witness_dependency_drift` could not walk to it. Meanwhile\n`binding-canonical` was recomputed 2026-08-22 under convention D to\n`0.16097414544240738…`.\n\n**Result: 2.5 months at rel 0.6561 — 65.6 % wrong — while carrying\n`id_trace_matches_binding_canonical` at tolerance 1e-9 marked PASSED.**\nPost-re-run the same assertion holds at 2.96e-31.\n\nThat compounding is the point: the missing edge hides the staleness, and the\nfrozen assertion actively asserts the opposite. Documented as a mechanism in\n`witness_failed_assertion_audit.py` (§\"A second way a PASSING assertion lies\").\n\n## Measurement — and its LIMITS, which are not yet bounded\n\nName-based mapping (producer that calls `add_upstream`/`record_upstream` ->\nits `WitnessBuilder(\"<stem>\")`), over the tracked tree:\n\n    witnesses whose producer declares upstreams : 165\n      edge recorded (drift detector can walk)   : 113\n      NO edge recorded -> invisible to drift    :  52   (32 %)\n\n    by witness computedAt:  2026-05: 8   06: 24   07: 2   08: 18\n\n**DO NOT QUOTE 52 AS A FINDING.** At least one confirmed false positive:\n`path-b-evacuation.witness.json` was attributed to\n`tools/qou-substrate/python/qou_substrate/witness.py` — the WitnessBuilder\nLIBRARY, whose line 1094 contains `WitnessBuilder(\"path-b-evacuation\", …)`.\nA name-based map cannot tell a producer from an example inside the library.\nThe false-positive rate is unbounded because I stopped here.\n\n## The part that is NOT explained, and matters most\n\n18 of the 52 have `computedAt` in 2026-08 — **after** the 2026-08-08\n`record_upstream` port, several on 2026-08-23/24. \"Self-closing\" does not\ncover those. Three were spot-checked and their producers genuinely do declare:\n\n    delta_lambda_categorical_verification.py  record_upstream:80, add_upstream_records:248\n    binding_block_multiplicative.py           record_upstream:142, add_upstream_records:312\n    l2_row_independence_probe.py              record_upstream:86\n\nyet e.g. `delta-lambda-categorical-verification.witness.json` has NO\n`upstream_witness_hashes` under any spelling (checked `upstream`, `upstreams`,\n`provenance` too). So either `_UPSTREAM_RECORDS` is empty on the path taken,\nor the `record_upstream` call sites are in branches not executed. **Resolve\nthis before drawing any conclusion from the 52** — if declared-but-unwritten\nis the common case, the fix is in the producers' control flow, not a\nregeneration wave, and the two framings imply completely different work.\n\n## Next steps, in order\n\n1. Explain the 18 post-port cases. That determines everything else.\n2. Rebuild the mapping AST-side (a `WitnessBuilder(...)` in the module that\n   also has the `add_upstream` call), not by name, and exclude\n   `qou_substrate/witness.py` itself.\n3. Only then decide between \"regenerate the pre-port backlog\" and \"fix\n   producer control flow\".\n\n## Coordination\n\nThis axis is owned by `computations/audits/producer_upstream_edge_gap_audit.py`\nand `computations/witness_upstream_declaration_audit.py`. **Do not build a\nthird detector** — extend one of those. This bean exists to carry the measured\ncost (65.6 %, 2.5 months) that the existing retraction's \"self-closing\" framing\nleaves out, plus the unresolved post-port count.\n\n\n---\n\n## STEP 1 ANSWERED — it is a live bug, not an aging backlog\n\nAnd the \"52\" above is **superseded**. Do not use it.\n\n`witness_upstream_declaration_audit.py` now carries\n`declaration_reaches_witness`, which answers the question the name-based count\ncould not: the producer declares — does the declaration REACH the witness?\n\n    declares, but the declaration CANNOT REACH the witness:  21\n        ATTACHED_TOO_EARLY  19\n        NEVER_ATTACHED       2\n\n**ATTACHED_TOO_EARLY.** `add_upstream_records(_UPSTREAM_RECORDS)` sits\nimmediately after `WitnessBuilder(...)` — the natural place, and wrong,\nbecause the records are gathered LATER by the loaders and\n`add_upstream_records` COPIES (`for r in records or []`):\n\n    builder = WitnessBuilder(\"delta-lambda-categorical-verification\")\n    builder.add_upstream_records(_UPSTREAM_RECORDS)   # 248 — list is EMPTY\n    ...\n    tr_M, partitions = load_chi_deuteron()            # 256 — populates it\n\nThe comment on that line reads *\"declare upstreams read **before** this\nbuilder existed\"*. It states the correct use while the placement contradicts\nit, which is presumably how it survived review 19 times.\n\n**NEVER_ATTACHED.** `record_upstream` fills a list no `add_upstream_records`\nconsumes: `l2_row_independence_probe`, `codata_registry_triangulation_probe`.\n\n## The false positive that halved it — 40 -> 21\n\nThe first run said 40. A function that populates the list is **not** a \"later\npopulator\" when it is the very function CONTAINING the\n`add_upstream_records` call: a module-level `raise SystemExit(main())` is\ntrivially after every line inside `main`. Without excluding the owner, every\nproducer whose `main` does both is flagged — **including `q_weighted_block_swap`,\nwhich I had verified as correct an hour earlier.**\n\nValidated 6/6 against WITNESS ground truth rather than against the detector:\nthe four spot-checked flagged producers carry no `data.upstream_witness_hashes`;\nboth controls do. Guard case is in the self-tests (18/18), not only in a commit\nmessage — third detector of mine to over-fire this session, and the first two\nlessons lived only in commit messages.\n\n## What this does and does not supersede\n\n* **Superseded**: the 52 name-based count for the *declared-but-unreachable*\n  half. Use the audit's 21.\n* **Still open**: the *never-declared* half — the same audit's long-standing\n  `undeclared (invisible to drift): 211 (270 edges)`. Different defect, same\n  consequence.\n* **Step 2** (rebuild the mapping AST-side) is therefore mostly moot for the\n  declared half and unnecessary for the undeclared half, which the audit\n  already measures correctly.\n\n## Remaining work, re-scoped\n\n1. Fix the 21. Each fix moves `add_upstream_records` after the loaders, which\n   **changes witness content** (it records the upstream hash) — 21\n   regenerations, sequenced, never a sweep. That is the whole remaining task\n   for this half.\n2. Consider making `add_upstream_records` on an empty list a WARNING at the\n   library level. It is almost never intentional, and it would have caught all\n   19 at authoring time instead of two months later. (Owner call — it touches\n   `qou_substrate/witness.py`, which every producer imports.)\n\n\n## CORRECTION to step 1's own result: NEVER_ATTACHED was 2, it is 0\n\nCaught by starting the fix instead of trusting my own label.\n`l2_row_independence_probe` and `codata_registry_triangulation_probe` both do:\n\n    w.save(extra={\"upstream\": _UPSTREAM} if _UPSTREAM else None)\n\nand their committed witnesses carry a **top-level `upstream`** list with real\n`path` + `sha256`. They declared their edge correctly. The defect is one level\nover: `witness_dependency_drift` reads\n`derivation_inputs.upstream_witness_hashes` or `data.upstream_witness_hashes`\n(source L129-130, L283-284) **and nothing else**, so a good edge sits where\nnothing walks it.\n\nNew tier `RECORDED_OFF_PATH`. Counts:\n\n    ATTACHED_TOO_EARLY  19      (unchanged — that finding stands)\n    RECORDED_OFF_PATH    2      (was mislabelled NEVER_ATTACHED)\n    NEVER_ATTACHED       0\n\nTotal 21 unchanged.\n\n**Why the relabel matters for the work, not just the wording.** \"Never\nattached\" blames a producer that did the job, and points the fix at the\nproducer. `RECORDED_OFF_PATH` opens a cheaper option: widen the drift\ndetector's read to include top-level `upstream` — **one reader instead of two\nproducers**, and it needs no regeneration at all, since the edges are already\non disk. That is the opposite trade from the 19, each of which needs a\nproducer re-run.\n\nRecommend: fix the 2 at the READER (one change, zero regenerations), and the\n19 at the PRODUCER (19 sequenced regenerations). Do not do all 21 the same way.\n\n**Third correction of my own count on this axis** — 40 -> 21, the name-based\n\"52\" retracted, and now this. The pattern in all three: a detector that\nencodes what I expected the code to look like rather than what it does. Guard\ncases now in the self-tests (19/19) rather than in commit messages.\n\n\n## BLOCKER for the 19 regenerations: this container's native build does not match\n\nFound while running the gates for the correction PR (#5683).\n`witness_provenance_audit.py --strict` refused to write:\n\n    this container would record LESS than the witness on disk — downgraded\n    pyhecke_native_build 30fd920c241a54fa -> b843d058d29dcec6. The file was NOT\n    modified and its stronger environment block was kept. ... but any OTHER\n    witness you regenerate here will carry the weaker record, so install the\n    missing libraries before a batch run.\n\nThe guard worked — nothing weaker was committed. But its warning is the\noperative fact for this bean's remaining work: **the 19 `ATTACHED_TOO_EARLY`\nfixes each require a producer re-run, and a re-run in this container stamps\nthe weaker `pyhecke_native_build`.** Do not start that batch until the\nextension is rebuilt to match, or every one of the 19 trades an upstream-edge\nfix for an environment-provenance regression.\n\nThe container was recycled on session resume, which is when the hash changed.\nWorth checking whether `maturin build --release` from `tools/pyhecke-native/`\nreproduces `30fd920c241a54fa` or yields a third hash — if the build is not\nreproducible, this guard will fire on every fresh container and the corpus's\nrecorded value is unreachable rather than merely missing. That is a different\nproblem and would need its own decision.\n\nSeparately, a process note from the same run: my first regeneration attempt\nran the audit **without `--strict`** while the committed copy was produced\nwith it, which degraded the `invocation` block (`reproduce` lost the flag).\nReverted and re-run correctly. **Match the committed invocation, not just the\nenvironment** — the witness records how it was produced, and a weaker command\nline is a weaker record even when every number is identical.\n\n\n## RETRACTION of the blocker above — the 19 regenerations are NOT blocked\n\nThe section immediately above says the 19 `ATTACHED_TOO_EARLY` regenerations\nare blocked on a `pyhecke_native_build` mismatch. **That is wrong.** The defect\nwas in the guard, and it is now fixed.\n\n`pyhecke_native_build` is `sha256(<compiled .so>)[:16]` — a content hash of the\nbinary, not a version. `_environment_delta` was ordering it with\n`_version_tuple`:\n\n    _version_tuple(\"30fd920c241a54fa\") == (30,)    # leading \"30\" parsed\n    _version_tuple(\"b843d058d29dcec6\") == ()       # starts with a letter\n    () < (30,)  ->  reported as a DOWNGRADE\n\nThe verdict depends on whether the hash begins with a digit. On real corpus\npairs it is a coin flip: `b9cd89fd -> 0aaae203` \"upgraded\",\n`0aaae203 -> e114ae83` \"downgraded\", `fe19077e -> 30fd920c` \"upgraded\".\n\nThere was never a corpus constant to be downgraded from: **five distinct\nvalues across 811 committed witnesses**, all within 2026-08-22..24. A Rust\nrelease build is not byte-reproducible across containers, so this changes on\nevery rebuild by design.\n\n**The guard was corrupting the thing it protects.** A false \"downgraded\" sends\n`save()` down the preserve path, keeping the OLD environment block — so a\nfreshly computed witness silently carries the previous container's build hash,\nabout half the time.\n\nFixed with `_NON_ORDINAL_ENV_KEYS`; a *missing* key still reports `stripped`,\nand real version moves still report. Verified in both directions.\n\n**So: proceed with the 19.** No rebuild needed, no batch-run precondition. The\n\"install the missing libraries before a batch run\" advice in the warning was\nitself a product of the false verdict.\n\nThe process note from that section still stands and is unaffected: **match the\ncommitted invocation** (`--strict`), not just the environment.\n\n### Why this one mattered more than the earlier corrections\n\n40 -> 21, \"52\" retracted, `NEVER_ATTACHED` -> `RECORDED_OFF_PATH` were all\nmiscounts. This one would have **stopped legitimate work** — it told the next\nagent that 19 fixes were unavailable until a rebuild that would not have\nhelped. The claim came from reading the guard's message; one measurement of\nthe corpus falsified it. Test the blocker before recording it.\n\n\n## The 2 RECORDED_OFF_PATH are CLOSED — at the reader, as recommended\n\n`witness_dependency_drift` now reads a third location, top-level `upstream`,\nat both sites (`check_witness` and `_upstream_edges`; the second feeds\ntransitive propagation, and omitting it there would leave an edge visible to\ndirect checks but invisible to staleness travelling along it).\n\nOne change, zero regenerations — the trade the `RECORDED_OFF_PATH` relabel\npredicted.\n\nBlast radius measured BEFORE changing anything: exactly 2 witnesses carry a\ntop-level `upstream` that went unread, one edge each, and ZERO carry both\nspellings, so no existing edge changed meaning.\n\n    declaring witnesses  244 -> 246\n    drift records        290 -> 292\n    self-stale           490 -> 490   (untouched)\n    transitive            41 ->  41   (untouched)\n\n**Both new records are real staleness.** `l2-row-independence` and\n`codata-registry-triangulation` each declare\n`per-observable-100x-status.witness.json` at sha `eea3d26d…` recorded\n2026-08-09; the file on disk is `334ebf17…`. Two weeks stale against a moved\nupstream, invisible the whole time. The fix paid for itself on the first run.\n\nNot a blocking gate — `witness_dependency_drift` runs only in\n`witness-staleness.yml`, which is `workflow_dispatch`-only and invokes it with\n`|| true`. The two added records cannot turn anything red.\n\n### Remaining on this bean\n\n1. **19 `ATTACHED_TOO_EARLY`** — move `add_upstream_records` after the\n   loaders. Each changes witness content, so 19 sequenced producer re-runs.\n   NOT blocked (the native-build blocker above is retracted).\n2. **Clear the 2 drifts just surfaced** — re-run those two producers against\n   the current `per-observable-100x-status`. Deliberately not done in the\n   reader fix; it is a witness change and belongs with (1).\n3. **The undeclared half** — 211 producers / 270 edges that declare nothing at\n   all. Much larger than everything above, and measured by the same audit.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-orb6/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-orb6</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>MEASURE: witnesses whose producer declares upstreams but that record no edge are invisible to witness_dependency_drift</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-24T16:15:24Z">2026-08-24 16:15 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:26Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-orb6--measure-witnesses-whose-producer-declares-upstream.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-orb6--measure-witnesses-whose-producer-declares-upstream.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-orb6</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-24T16:15:24Z">2026-08-24 16:15 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:26Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Not a new class — a RECURRENCE of the one <code>producer_upstream_edge_gap_audit</code></h2>
+<h2>retracted to, with the cost measured</h2>
+<p>That audit's RETRACTION (2026-08-23) narrowed its finding to: <em>"the previously
+committed witness was generated a month BEFORE its producer learned to record
+edges, so that witness had no edge and the drift detector could not walk to
+it ... narrower and self-closing."</em></p>
+<p>Correct about the mechanism. <strong>"Self-closing" says nothing about how long, or
+how wrong, before it closes</strong> — and this is the measurement of that.</p>
+<h3>The worked instance (<a href="https://github.com/litlfred/qou/pull/5671">PR #5671</a>, bean <a href="../qou-nmza/"><code>qou-nmza</code></a>)</h3>
+<p><code>averaged-block-swap-binding.witness.json</code>, committed state before the fix:</p>
+<pre><code>computedAt                 2026-06-11T02:21:28
+upstream_witness_hashes    ABSENT
+data.atom_traces.id        0.055358425349822354
+</code></pre>
+<p>Its producer DOES declare the edge (<code>add_upstream(HERE / "binding-canonical.witness.json")</code>), but the committed witness predates that
+instrumentation, so <code>witness_dependency_drift</code> could not walk to it. Meanwhile
+<code>binding-canonical</code> was recomputed 2026-08-22 under convention D to
+<code>0.16097414544240738…</code>.</p>
+<p><strong>Result: 2.5 months at rel 0.6561 — 65.6 % wrong — while carrying
+<code>id_trace_matches_binding_canonical</code> at tolerance 1e-9 marked PASSED.</strong>
+Post-re-run the same assertion holds at 2.96e-31.</p>
+<p>That compounding is the point: the missing edge hides the staleness, and the
+frozen assertion actively asserts the opposite. Documented as a mechanism in
+<code>witness_failed_assertion_audit.py</code> (§"A second way a PASSING assertion lies").</p>
+<h2>Measurement — and its LIMITS, which are not yet bounded</h2>
+<p>Name-based mapping (producer that calls <code>add_upstream</code>/<code>record_upstream</code> ->
+its <code>WitnessBuilder("&#x3C;stem>")</code>), over the tracked tree:</p>
+<pre><code>witnesses whose producer declares upstreams : 165
+  edge recorded (drift detector can walk)   : 113
+  NO edge recorded -> invisible to drift    :  52   (32 %)
+
+by witness computedAt:  2026-05: 8   06: 24   07: 2   08: 18
+</code></pre>
+<p><strong>DO NOT QUOTE 52 AS A FINDING.</strong> At least one confirmed false positive:
+<code>path-b-evacuation.witness.json</code> was attributed to
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a> — the WitnessBuilder
+LIBRARY, whose line 1094 contains <code>WitnessBuilder("path-b-evacuation", …)</code>.
+A name-based map cannot tell a producer from an example inside the library.
+The false-positive rate is unbounded because I stopped here.</p>
+<h2>The part that is NOT explained, and matters most</h2>
+<p>18 of the 52 have <code>computedAt</code> in 2026-08 — <strong>after</strong> the 2026-08-08
+<code>record_upstream</code> port, several on 2026-08-23/24. "Self-closing" does not
+cover those. Three were spot-checked and their producers genuinely do declare:</p>
+<pre><code>delta_lambda_categorical_verification.py  record_upstream:80, add_upstream_records:248
+binding_block_multiplicative.py           record_upstream:142, add_upstream_records:312
+l2_row_independence_probe.py              record_upstream:86
+</code></pre>
+<p>yet e.g. <code>delta-lambda-categorical-verification.witness.json</code> has NO
+<code>upstream_witness_hashes</code> under any spelling (checked <code>upstream</code>, <code>upstreams</code>,
+<code>provenance</code> too). So either <code>_UPSTREAM_RECORDS</code> is empty on the path taken,
+or the <code>record_upstream</code> call sites are in branches not executed. <strong>Resolve
+this before drawing any conclusion from the 52</strong> — if declared-but-unwritten
+is the common case, the fix is in the producers' control flow, not a
+regeneration wave, and the two framings imply completely different work.</p>
+<h2>Next steps, in order</h2>
+<ol>
+<li>Explain the 18 post-port cases. That determines everything else.</li>
+<li>Rebuild the mapping AST-side (a <code>WitnessBuilder(...)</code> in the module that
+also has the <code>add_upstream</code> call), not by name, and exclude
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a> itself.</li>
+<li>Only then decide between "regenerate the pre-port backlog" and "fix
+producer control flow".</li>
+</ol>
+<h2>Coordination</h2>
+<p>This axis is owned by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/producer_upstream_edge_gap_audit.py"><code>computations/audits/producer_upstream_edge_gap_audit.py</code></a>
+and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_upstream_declaration_audit.py"><code>computations/witness_upstream_declaration_audit.py</code></a>. <strong>Do not build a
+third detector</strong> — extend one of those. This bean exists to carry the measured
+cost (65.6 %, 2.5 months) that the existing retraction's "self-closing" framing
+leaves out, plus the unresolved post-port count.</p>
+<hr>
+<h2>STEP 1 ANSWERED — it is a live bug, not an aging backlog</h2>
+<p>And the "52" above is <strong>superseded</strong>. Do not use it.</p>
+<p><code>witness_upstream_declaration_audit.py</code> now carries
+<code>declaration_reaches_witness</code>, which answers the question the name-based count
+could not: the producer declares — does the declaration REACH the witness?</p>
+<pre><code>declares, but the declaration CANNOT REACH the witness:  21
+    ATTACHED_TOO_EARLY  19
+    NEVER_ATTACHED       2
+</code></pre>
+<p><strong>ATTACHED_TOO_EARLY.</strong> <code>add_upstream_records(_UPSTREAM_RECORDS)</code> sits
+immediately after <code>WitnessBuilder(...)</code> — the natural place, and wrong,
+because the records are gathered LATER by the loaders and
+<code>add_upstream_records</code> COPIES (<code>for r in records or []</code>):</p>
+<pre><code>builder = WitnessBuilder("delta-lambda-categorical-verification")
+builder.add_upstream_records(_UPSTREAM_RECORDS)   # 248 — list is EMPTY
+...
+tr_M, partitions = load_chi_deuteron()            # 256 — populates it
+</code></pre>
+<p>The comment on that line reads <em>"declare upstreams read <strong>before</strong> this
+builder existed"</em>. It states the correct use while the placement contradicts
+it, which is presumably how it survived review 19 times.</p>
+<p><strong>NEVER_ATTACHED.</strong> <code>record_upstream</code> fills a list no <code>add_upstream_records</code>
+consumes: <code>l2_row_independence_probe</code>, <code>codata_registry_triangulation_probe</code>.</p>
+<h2>The false positive that halved it — 40 -> 21</h2>
+<p>The first run said 40. A function that populates the list is <strong>not</strong> a "later
+populator" when it is the very function CONTAINING the
+<code>add_upstream_records</code> call: a module-level <code>raise SystemExit(main())</code> is
+trivially after every line inside <code>main</code>. Without excluding the owner, every
+producer whose <code>main</code> does both is flagged — <strong>including <code>q_weighted_block_swap</code>,
+which I had verified as correct an hour earlier.</strong></p>
+<p>Validated 6/6 against WITNESS ground truth rather than against the detector:
+the four spot-checked flagged producers carry no <code>data.upstream_witness_hashes</code>;
+both controls do. Guard case is in the self-tests (18/18), not only in a commit
+message — third detector of mine to over-fire this session, and the first two
+lessons lived only in commit messages.</p>
+<h2>What this does and does not supersede</h2>
+<ul>
+<li><strong>Superseded</strong>: the 52 name-based count for the <em>declared-but-unreachable</em>
+half. Use the audit's 21.</li>
+<li><strong>Still open</strong>: the <em>never-declared</em> half — the same audit's long-standing
+<code>undeclared (invisible to drift): 211 (270 edges)</code>. Different defect, same
+consequence.</li>
+<li><strong>Step 2</strong> (rebuild the mapping AST-side) is therefore mostly moot for the
+declared half and unnecessary for the undeclared half, which the audit
+already measures correctly.</li>
+</ul>
+<h2>Remaining work, re-scoped</h2>
+<ol>
+<li>Fix the 21. Each fix moves <code>add_upstream_records</code> after the loaders, which
+<strong>changes witness content</strong> (it records the upstream hash) — 21
+regenerations, sequenced, never a sweep. That is the whole remaining task
+for this half.</li>
+<li>Consider making <code>add_upstream_records</code> on an empty list a WARNING at the
+library level. It is almost never intentional, and it would have caught all
+19 at authoring time instead of two months later. (Owner call — it touches
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a>, which every producer imports.)</li>
+</ol>
+<h2>CORRECTION to step 1's own result: NEVER_ATTACHED was 2, it is 0</h2>
+<p>Caught by starting the fix instead of trusting my own label.
+<code>l2_row_independence_probe</code> and <code>codata_registry_triangulation_probe</code> both do:</p>
+<pre><code>w.save(extra={"upstream": _UPSTREAM} if _UPSTREAM else None)
+</code></pre>
+<p>and their committed witnesses carry a <strong>top-level <code>upstream</code></strong> list with real
+<code>path</code> + <code>sha256</code>. They declared their edge correctly. The defect is one level
+over: <code>witness_dependency_drift</code> reads
+<code>derivation_inputs.upstream_witness_hashes</code> or <code>data.upstream_witness_hashes</code>
+(source L129-130, L283-284) <strong>and nothing else</strong>, so a good edge sits where
+nothing walks it.</p>
+<p>New tier <code>RECORDED_OFF_PATH</code>. Counts:</p>
+<pre><code>ATTACHED_TOO_EARLY  19      (unchanged — that finding stands)
+RECORDED_OFF_PATH    2      (was mislabelled NEVER_ATTACHED)
+NEVER_ATTACHED       0
+</code></pre>
+<p>Total 21 unchanged.</p>
+<p><strong>Why the relabel matters for the work, not just the wording.</strong> "Never
+attached" blames a producer that did the job, and points the fix at the
+producer. <code>RECORDED_OFF_PATH</code> opens a cheaper option: widen the drift
+detector's read to include top-level <code>upstream</code> — <strong>one reader instead of two
+producers</strong>, and it needs no regeneration at all, since the edges are already
+on disk. That is the opposite trade from the 19, each of which needs a
+producer re-run.</p>
+<p>Recommend: fix the 2 at the READER (one change, zero regenerations), and the
+19 at the PRODUCER (19 sequenced regenerations). Do not do all 21 the same way.</p>
+<p><strong>Third correction of my own count on this axis</strong> — 40 -> 21, the name-based
+"52" retracted, and now this. The pattern in all three: a detector that
+encodes what I expected the code to look like rather than what it does. Guard
+cases now in the self-tests (19/19) rather than in commit messages.</p>
+<h2>BLOCKER for the 19 regenerations: this container's native build does not match</h2>
+<p>Found while running the gates for the correction PR (<a href="https://github.com/litlfred/qou/issues/5683">#5683</a>).
+<code>witness_provenance_audit.py --strict</code> refused to write:</p>
+<pre><code>this container would record LESS than the witness on disk — downgraded
+pyhecke_native_build 30fd920c241a54fa -> b843d058d29dcec6. The file was NOT
+modified and its stronger environment block was kept. ... but any OTHER
+witness you regenerate here will carry the weaker record, so install the
+missing libraries before a batch run.
+</code></pre>
+<p>The guard worked — nothing weaker was committed. But its warning is the
+operative fact for this bean's remaining work: <strong>the 19 <code>ATTACHED_TOO_EARLY</code>
+fixes each require a producer re-run, and a re-run in this container stamps
+the weaker <code>pyhecke_native_build</code>.</strong> Do not start that batch until the
+extension is rebuilt to match, or every one of the 19 trades an upstream-edge
+fix for an environment-provenance regression.</p>
+<p>The container was recycled on session resume, which is when the hash changed.
+Worth checking whether <code>maturin build --release</code> from <code>tools/pyhecke-native/</code>
+reproduces <a href="https://github.com/litlfred/qou/commit/30fd920c241a54fa"><code>30fd920c241a54fa</code></a> or yields a third hash — if the build is not
+reproducible, this guard will fire on every fresh container and the corpus's
+recorded value is unreachable rather than merely missing. That is a different
+problem and would need its own decision.</p>
+<p>Separately, a process note from the same run: my first regeneration attempt
+ran the audit <strong>without <code>--strict</code></strong> while the committed copy was produced
+with it, which degraded the <code>invocation</code> block (<code>reproduce</code> lost the flag).
+Reverted and re-run correctly. <strong>Match the committed invocation, not just the
+environment</strong> — the witness records how it was produced, and a weaker command
+line is a weaker record even when every number is identical.</p>
+<h2>RETRACTION of the blocker above — the 19 regenerations are NOT blocked</h2>
+<p>The section immediately above says the 19 <code>ATTACHED_TOO_EARLY</code> regenerations
+are blocked on a <code>pyhecke_native_build</code> mismatch. <strong>That is wrong.</strong> The defect
+was in the guard, and it is now fixed.</p>
+<p><code>pyhecke_native_build</code> is <code>sha256(&#x3C;compiled .so>)[:16]</code> — a content hash of the
+binary, not a version. <code>_environment_delta</code> was ordering it with
+<code>_version_tuple</code>:</p>
+<pre><code>_version_tuple("30fd920c241a54fa") == (30,)    # leading "30" parsed
+_version_tuple("b843d058d29dcec6") == ()       # starts with a letter
+() &#x3C; (30,)  ->  reported as a DOWNGRADE
+</code></pre>
+<p>The verdict depends on whether the hash begins with a digit. On real corpus
+pairs it is a coin flip: <code>b9cd89fd -> 0aaae203</code> "upgraded",
+<code>0aaae203 -> e114ae83</code> "downgraded", <code>fe19077e -> 30fd920c</code> "upgraded".</p>
+<p>There was never a corpus constant to be downgraded from: <strong>five distinct
+values across 811 committed witnesses</strong>, all within 2026-08-22..24. A Rust
+release build is not byte-reproducible across containers, so this changes on
+every rebuild by design.</p>
+<p><strong>The guard was corrupting the thing it protects.</strong> A false "downgraded" sends
+<code>save()</code> down the preserve path, keeping the OLD environment block — so a
+freshly computed witness silently carries the previous container's build hash,
+about half the time.</p>
+<p>Fixed with <code>_NON_ORDINAL_ENV_KEYS</code>; a <em>missing</em> key still reports <code>stripped</code>,
+and real version moves still report. Verified in both directions.</p>
+<p><strong>So: proceed with the 19.</strong> No rebuild needed, no batch-run precondition. The
+"install the missing libraries before a batch run" advice in the warning was
+itself a product of the false verdict.</p>
+<p>The process note from that section still stands and is unaffected: <strong>match the
+committed invocation</strong> (<code>--strict</code>), not just the environment.</p>
+<h3>Why this one mattered more than the earlier corrections</h3>
+<p>40 -> 21, "52" retracted, <code>NEVER_ATTACHED</code> -> <code>RECORDED_OFF_PATH</code> were all
+miscounts. This one would have <strong>stopped legitimate work</strong> — it told the next
+agent that 19 fixes were unavailable until a rebuild that would not have
+helped. The claim came from reading the guard's message; one measurement of
+the corpus falsified it. Test the blocker before recording it.</p>
+<h2>The 2 RECORDED_OFF_PATH are CLOSED — at the reader, as recommended</h2>
+<p><code>witness_dependency_drift</code> now reads a third location, top-level <code>upstream</code>,
+at both sites (<code>check_witness</code> and <code>_upstream_edges</code>; the second feeds
+transitive propagation, and omitting it there would leave an edge visible to
+direct checks but invisible to staleness travelling along it).</p>
+<p>One change, zero regenerations — the trade the <code>RECORDED_OFF_PATH</code> relabel
+predicted.</p>
+<p>Blast radius measured BEFORE changing anything: exactly 2 witnesses carry a
+top-level <code>upstream</code> that went unread, one edge each, and ZERO carry both
+spellings, so no existing edge changed meaning.</p>
+<pre><code>declaring witnesses  244 -> 246
+drift records        290 -> 292
+self-stale           490 -> 490   (untouched)
+transitive            41 ->  41   (untouched)
+</code></pre>
+<p><strong>Both new records are real staleness.</strong> <code>l2-row-independence</code> and
+<code>codata-registry-triangulation</code> each declare
+<code>per-observable-100x-status.witness.json</code> at sha <code>eea3d26d…</code> recorded
+2026-08-09; the file on disk is <code>334ebf17…</code>. Two weeks stale against a moved
+upstream, invisible the whole time. The fix paid for itself on the first run.</p>
+<p>Not a blocking gate — <code>witness_dependency_drift</code> runs only in
+<code>witness-staleness.yml</code>, which is <code>workflow_dispatch</code>-only and invokes it with
+<code>|| true</code>. The two added records cannot turn anything red.</p>
+<h3>Remaining on this bean</h3>
+<ol>
+<li><strong>19 <code>ATTACHED_TOO_EARLY</code></strong> — move <code>add_upstream_records</code> after the
+loaders. Each changes witness content, so 19 sequenced producer re-runs.
+NOT blocked (the native-build blocker above is retracted).</li>
+<li><strong>Clear the 2 drifts just surfaced</strong> — re-run those two producers against
+the current <code>per-observable-100x-status</code>. Deliberately not done in the
+reader fix; it is a witness change and belongs with (1).</li>
+<li><strong>The undeclared half</strong> — 211 producers / 270 edges that declare nothing at
+all. Much larger than everything above, and measured by the same audit.</li>
+</ol>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

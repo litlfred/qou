@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ctmb",
+  "dcterms:title": "w(q) <- Phi_b bridge: connect KC19 affine crossing weight to state-integral geometry (probe)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:06:53Z",
+  "dcterms:modified": "2026-07-13T15:48:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-d5je/",
+    "dcterms:identifier": "qou-d5je",
+    "dcterms:title": "Session: c_k leverage — resummation + H4 rung + w(q) bridge + q* + registry pass"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ctmb--wq-phi-b-bridge-connect-kc19-affine-crossing-weigh.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dp32",
+  "dcterms:title": "A: Magnus continuation of F_q — extend germ-commutator-q-curvature to 2nd order, compute Ω₂=½∮[A,A] from Hecke braid commutators, test exp(Ω₁+Ω₂) vs −9% (phys-rep09; structural, no fit)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T17:54:14Z",
+  "dcterms:modified": "2026-11-29T10:23:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dp32--a-magnus-continuation-of-f-q-extend-germ-commutato.md"
+  },
+  "dcterms:description": "--- 2026-08-29 (PR #6047, branch claude/deuteron-magnus-omega2-sign-2026-08-29) ---\nDONE (sign decided LIVE). Ω₂=½Σ_{i<j}[A_gi,A_gj] over canonical β_D=atom_braid_word_3A(1,1)\n(23 crossings); germ A_g=q(∂_qσ_g)σ_g⁻¹ (finite-diff, Hecke-validated 1e-60); pairing\nP=Σ_λ y_λ tr(ρ(β_D)Ω₂). CONTROL tr_M(Ω₂)=0 exactly (no Markov trace) ⇒ the quadrature\nnon-negativity that killed ‖F_q‖² does NOT transfer. Per-partition SIGN-INDEFINITE (2 pos,\n7 neg: (2,2,2)=+93.76, (5,1)=−337.95). P_total=−12882.86, definite nonzero. So Ω₂ CLEARS\nthe wall F_q could not. HONEST: sign only, NOT the 0.608 MeV (open Δ_λ norm), NOT yet a\nsign-MATCH (needs binding-sign convention + A≥3/H₉). scope-(a), no fit, nothing wired.\nNEXT (new bean territory): (a) the binding-sign convention that maps net-P to ±binding;\n(b) A=3 (H₉) to test the 'flips positive at A≥3' half.\n\n\n\n--- 2026-08-29 corpus connection (before committing the Lean) ---\nCORPUS-GREP: the 'cyclic trace kills the commutator' half is ALREADY PROVED — Mathlib\nmatrix_trace_commutator_zero (Algebra/Lie/Classical); corpus cyclic_trace_kills_iterCommTower\n+ trace_magnusGen_realization_eq_zero (MilnorExactCoefficient/MilnorMagnusCoefficient, qou-v7ro).\nSo my probe's ρ=I control is a KNOWN fact, not novel. The NEW content is the ESCAPE:\ntr(ρ·[A,B]) is sign-indefinite under a NON-cyclic (density) weighting — the same phenomenon\nqou-v7ro captures via the off-diagonal μ̄(12..A)=±1 (a non-cyclic functional). My follow-on #1\n(binding-sign convention) IS essentially the OPEN qou-v7ro bridge: Magnus μ̄=±1 → Markov-trace\ndeficit D_A(h) leading coefficient. Lean file MagnusPairingSignStructure.lean formalizes the\nsign-indefinite ESCAPE (theorem 3), cites the existing cyclic-trace-kills lemmas for the control.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n- **Round 55 update (in-progress):** De-vacuified in PR `litlfred/qou#8259` (HEAD `1be723e4c3e702d48db833cb3bedc75e89004822`), verified with Lean 4.24.0 (`0` `sorry`, `0` vacuity hits) and 80-dps `mpmath` witness.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

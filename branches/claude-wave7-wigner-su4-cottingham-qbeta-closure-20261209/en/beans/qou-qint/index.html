@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconcile the 8 q-integer definitions — `qInt` names two conventions (qou-qint)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qint",
+  "dcterms:title": "Reconcile the 8 q-integer definitions — `qInt` names two conventions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-08T13:40:00Z",
+  "dcterms:modified": "2026-11-28T22:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4cu3/",
+    "dcterms:identifier": "qou-4cu3",
+    "dcterms:title": "EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qint--reconcile-the-eight-q-integer-definitions.md"
+  },
+  "dcterms:description": "Filed from the derivation in\ndocs/audits/2026-08-08-q-integer-convention-derived.md (probe:\ncomputations/q_integer_convention_derivation.py, all identities exact).\n\n## Settled first — the canonical convention is DERIVED, not chosen\n\nBALANCED [k]_q = (q^k - q^-k)/(q - q^-1), forced by three independent routes:\n  D2  bar-parity: balanced is bar-EVEN, geometric is bar-COVARIANT with weight\n      -(k-1).  Any bar-even (cosh / mass-side) quantity MUST use balanced or the\n      corpus's parity bookkeeping silently breaks.  [this one appears unrecorded]\n  D3  AGENTS.md 7a's Hecke relation (s-q)(s+1/q)=0 has structure constant\n      q - q^-1 = the balanced denominator.  Downstream of an existing choice.\n  D4  it is the quantum dimension: sum over the SYMMETRIC sl_2 weight string.\n\nAnd D1 (already Lean-proved as QHookDimensionBalanced.qIntBal_eq_twist):\n  [k]_q^bal = q^-(k-1) * [k]_{q^2}^geo\nso a GEOMETRIC site is CORRECT iff its variable means q^2.  This is why the\nsweep cannot be blanket-applied.\n\n## The inventory (4 geometric / 4 balanced)\n\n  GEOMETRIC  qInt (q) (n)            MathlibExt/QIntegerFactorial\n  balanced   qBracket (q) (n)        MathlibExt/QPartitionCombinatorics\n  GEOMETRIC  qInt (q) (k)            FluidDynamics/surreal_enstrophy_finite_modes\n  balanced   qInt (k)                FluidDynamics/q_turbulence_spectrum\n  GEOMETRIC  qInt (q) (n)            Resurgence/StokesConstantQDimCategoricity\n  GEOMETRIC  qIntPoly (q) (n)        Mass/QHookDimension\n  balanced   qIntBal (q) (n)         Mass/QHookDimensionBalanced\n  balanced   qBracket (R) (q) (k:Z)  IwahoriHecke/Hoefsmit\n\nTHE HAZARD: the bare name `qInt` is GEOMETRIC in three files and BALANCED in a\nfourth.  Reading a call site does not tell you which object you have.\n\n## The work\n\nPer site, in this order:\n 1. determine whether its variable means q or q^2 (D1 decides correctness);\n 2. determine whether the consuming quantity must be bar-even (D2 decides\n    whether geometric is even admissible there);\n 3. rename so the convention is in the NAME (qIntGeo / qIntBal), never bare\n    `qInt`;\n 4. re-verify each touched file with lean-direct.\n\n## Already CHECKED, do not re-open\n\n * Resurgence/StokesConstantQDimCategoricity -- geometric, but its result is an\n   honest NEGATIVE that holds in EITHER convention ([n]_q|_{q=1} = n for all n;\n   1+X+X^2 != 3 as a polynomial; balanced [3]_q = q^2+1+q^-2 is equally != 3).\n   Conclusion robust.  Rename only.\n * Mass/QHookDimension vs QHookDimensionBalanced -- a deliberate pair; the\n   second exists to prove the twist between them.  Not a contradiction.\n * predicted-spectra/em-coupling-chern-simons -- FIXED (bean qou-pjfu),\n   lean-direct exit 0.\n\n## Guardrail\n\nDo NOT blanket-convert geometric -> balanced.  D1 makes a geometric site correct\nwhen its variable is q^2; converting it would INTRODUCE an error.  Every site\nneeds the two-step check above.\n\n\n---\n\n# *** SCOPE CORRECTED (2026-08-08) — 55 definitions, not 9 ***\n\nMy original inventory came from a narrow grep and undercounted by 6x. Full scan\nof `def q{Int,Bracket,Num,Integer}*` over content/**/*.lean:\n\n    total       55\n    balanced    43   <- the corpus is ALREADY overwhelmingly canonical\n    geometric   10   <- the actionable set\n    geo-in-q^2   1   <- CORRECT per D1 (HeckeEnergyPositivity.qIntegerRescaled)\n    Z-polynomial 1\n\nSo this bean is NOT \"convert everything to balanced\" -- the convention is\nalready settled in practice. It is a NAMING problem: ~15 aliases (qInt, qIntBal,\nqIntPoly, qIntReal, qIntSym, qIntZ, qInt2, qInt3, qBracket, qBracket2, qNum,\nqNumber, qNumberSym, qInteger, qIntegerRescaled) and the bare name `qInt` used\nfor BOTH conventions across 18 files that define it locally.\n\nTHE 10 GEOMETRIC (actionable):\n  MathlibExt/QIntegerFactorial                qInt\n  Resurgence/StokesConstantQDimCategoricity   qInt  + qIntPoly (Z-poly)\n  FluidDynamics/surreal_enstrophy_finite_modes qInt\n  BraidKnot/wedderburn_trace_identity         qInt\n  QCollatz                                    qInt\n  Mass/QHookDimension                         qIntPoly\n  Mass/QHookDimensionBalanced                 qIntPoly   (deliberate pair)\n  Torsion/TopologicalMass                     qNumber\n  lifting-and-descent/quantum-dilogarithm     qInteger\n\nD1 VALIDATED EMPIRICALLY -- do not blanket-convert:\n  Interactions/HeckeEnergyPositivity.qIntegerRescaled = sum_{j<k} q^(2j)\n  is geometric IN q^2, which D1 says is CORRECT. It is even named \"Rescaled\".\n\nCHECKED, NOT defects (do not re-open):\n  * Archimedean/GroundRing.qInt scans geometric but IS BALANCED -- body is\n    sum_{k<|n|} T(n-1-2k), the symmetric weight string, with correct n<0\n    antisymmetry. A classifier matched its comment, not its body.\n  * Torsion/TopologicalMass.qNumber is geometric in a MASS file (which D2\n    predicts is a defect) but feeds NO mass result -- only two lemmas about\n    itself. Dead weight. It DOES have a wrong docstring (\"Quantum\n    dilogarithm: Phi_q(z) = ...\") on a q-number -- a real, separate, minor fix.\n\nREVISED PLAN: this is a rename-for-clarity sweep over ~15 aliases plus a\nconvention check on 10 sites -- multi-session. Do the naming first (mechanical,\nlow risk), the 10 checks second.\n\n\n---\n\n# *** MIGRATION COST MEASURED (2026-08-08) — consolidation is NOT a free rename ***\n\nBuilt the canonical home and tried a 5-file migration. Result: 2/5 clean,\n3/5 needed proof surgery and were REVERTED rather than churned.\n\nDELIVERED:\n  QOU/MathlibExt/QIntegerCanonical.lean  -- the single home.\n    qIntBal  (canonical [n]_q)  and  qIntGeo  (geometric, for q^2 sites),\n    both `abbrev`s onto the ALREADY-PROVED defs in QHookDimension{,Balanced},\n    so no new definition enters the corpus. Plus the bridge theorems in one\n    place: qIntBal_eq_twist_canonical, qIntBal_bar_even_canonical,\n    qIntGeo_bar_covariant, and @[simp] defining equations.\n\nMIGRATED AND VERIFIED (lean-direct EXIT 0):\n  mass-theory/degree-two-baryon-weight.lean       qInt\n  mass-theory/wigner-coefficient-derivation.lean  qInt   (note: arg order (n)(q))\n\nREVERTED, and why -- THE COST FINDING:\n  QOU/MassComputationChainRoadmap.lean   qInt\n  QOU/GaugeFieldFluidDynamics.lean       qInteger\n  information-theory/quantum-volume.lean qInteger\n  All three are VERBATIM duplicates of qIntBal, so the swap is semantically\n  free -- but their downstream proofs do `unfold <local>; simp`, and after\n  aliasing, `unfold` reduces through BOTH layers and leaves the follow-up\n  tactic nothing to act on (\"simp made no progress\" / \"failed to unfold\").\n  Adding @[simp] defining equations fixed 2 of 5; the rest need per-site\n  tactic edits. I declined to rewrite three files' proofs in passing.\n\n  => BUDGET FOR THE REST: expect ~60% of migrations to need proof surgery,\n     roughly one tactic edit per lemma that unfolds the local name. This is\n     the number to plan the sweep with; it is NOT a mechanical rename.\n\nSTILL NOT MIGRATED: ~40 balanced duplicates + the 10 geometric sites.\n\nALSO DO NOT FORGET (guard, unchanged): Interactions/HeckeEnergyPositivity's\nqIntegerRescaled = sum q^(2j) is geometric IN q^2 and CORRECT. Do not convert.\n\n\n---\n\n# *** SURGERY COST REFINED (2026-08-08) — it is mechanical after all ***\n\nThe three files I reverted last round are now MIGRATED. The \"~60% need proof\nsurgery\" figure stands, but the surgery turned out to be a UNIFORM ONE-LINE\nSUBSTITUTION, not per-site reasoning:\n\n    unfold <local>   ->   simp only [<local>, QOU.Mass.QHookDimensionBalanced.qIntBal]\n\nVerified empirically (three candidate tactics tested on the 1-site file; only\nthis one and an explicit `show` worked -- `unfold <local> <canonical>` FAILS,\nbecause unfold reduces through the alias and the canonical name is no longer\npresent in the goal).\n\nApplied to 8 sites across 3 files:\n  QOU/MassComputationChainRoadmap.lean    qInt       1 site\n  information-theory/quantum-volume.lean  qInteger   1 site\n  QOU/GaugeFieldFluidDynamics.lean        qInteger   6 sites\nAll three lean-direct EXIT 0.\n\nSO THE REVISED BUDGET IS BETTER THAN FEARED: ~60% of migrations need an edit,\nbut the edit is the single substitution above. Plan the remaining ~50 sites as\nmechanical, not as per-file proof work.\n\nA TRAP TO AVOID (cost me a cycle): if the migration comment mentions\n\"QIntegerCanonical\", a naive `if \"QIntegerCanonical\" not in text` guard will\nthink the import is already present and SKIP inserting it. Check for the literal\nimport line, not the bare filename.\n\n\n---\n\n# *** THE CEILING, MEASURED (2026-08-08) — \"43 duplicates\" was WRONG ***\n\nPushed into the varied-signature batch to drain it. It does not drain: the 43\nbalanced definitions are NOT 43 duplicates of qIntBal. They are 43\nbalanced-CONVENTION definitions with genuinely DIFFERENT TYPES.\n\nMethod: attempted mechanical migration on every plausible candidate with\nAUTO-REVERT, and let Lean adjudicate interchangeability rather than reasoning\nabout defeq. 3 kept, 2 refused, 4 skipped as type-incompatible up front.\n\nMIGRATED THIS ROUND (lean-direct EXIT 0):\n  predicted-spectra/em-coupling-fixed-point.lean    qIntReal\n  predicted-spectra/skein-finiteness-bound.lean     qInt\n  brings-surface/orbital-fourier-decomposition.lean qInt\nRUNNING TOTAL: 8 of 55 consolidated onto the canonical definition.\n\nWHY THE REST ARE NOT DRAINABLE (this is the ceiling, not a backlog):\n  GUARDED     11   `if q = 1 then n else ...` -- a DIFFERENT function. Migrating\n                   changes behaviour at q=1. Not a duplicate.\n  Z-INDEX      6   (k : Z). qIntBal takes N. Needs a Z sibling in the canonical\n                   module before any of these can move.\n  RING-INDEX   3   exponent lives in the ring/reals, not N (q ^ (rho : R)).\n                   A different function again.\n  SHORTHAND    7   [2]_q = q + q^-1, [3]_q = q^2+1+q^-2 written out. Arguably\n                   fine as-is; consolidating buys little.\n  CTX-BOUND    1   q comes from a structure field (ctx.q).\n  PROOF-FORM   2   defeq-equal, but downstream proofs need the literal\n                   syntactic body (HabiroMagnitudeA3: (q^n)^-1 vs q^-1^n;\n                   bar-involution-invariance: Z-cast exponent). Lean refused\n                   both; auto-revert kept them intact.\n\nSO: the honest consolidation ceiling on the CURRENT canonical signature is\nroughly what has been done. To go further you must first EXTEND the canonical\nmodule -- add a Z-index sibling and decide a policy for the guarded variants\n(either a guarded canonical form, or leave them and document that they are\ndeliberately different functions). That is a design decision, not a sweep.\n\nALSO FOUND: braids-and-knots/chi-std-pernucleon-closed-form.lean is RED ON MAIN\n(pre-existing, unrelated to this work) -- another instance of the class in\nqou-orph / qou-k448 where nothing checks a file.\n\n---\n\n## 2026-08-30 — THE STATED CEILING IS STALE. Both prerequisites already exist.\n\nFound from `qou-f8lit` while re-verifying the q-bracket row of\n`docs/audits/2026-06-21-constant-consistency-axis2-clean.md` (whose ✅ this bean\nfalsifies). **This is not a new design question — it is a bean that did not\nlearn.**\n\nThis bean closes by saying:\n\n> To go further you must first EXTEND the canonical module — add a Z-index\n> sibling and decide a policy for the guarded variants (either a guarded\n> canonical form, or leave them and document that they are deliberately\n> different functions). **That is a design decision, not a sweep.**\n\nBoth were done on **2026-08-10**, two days after this bean was written\n(`90140791dd`, arc `qou-lgkd`). This bean's `updated_at` is still\n`2026-08-08T13:40:00Z`, so it has never seen them.\n\n### Prerequisite 1 — ℤ-index sibling: EXISTS\n\n    QIntegerCanonical.lean:176   qIntBalZ (q : R) (k : ℤ) : R\n    QIntegerCanonical.lean:195   qIntBalZ_neg      : qIntBalZ q (-k) = -qIntBalZ q k\n    QIntegerCanonical.lean:204   qIntBalZ_bar_even : qIntBalZ q⁻¹ k = qIntBalZ q k\n\nThe bar-even lemma is the one that matters — it is the property this bean's own\nargument for `qIntBal` rests on, now available at ℤ index.\n\n### Prerequisite 2 — guarded policy: DECIDED, and it went the \"guarded canonical\n### form\" way, covering BOTH guard shapes the corpus actually uses\n\n    qIntBalCl     q n := if q = 1        then n else qIntBal q n   -- one-sided\n    qIntBalClSing q n := if q - q⁻¹ = 0  then n else qIntBal q n   -- two-sided\n    qIntGeoCl     q n := if q = 1        then n else qIntGeo q n\n\nwith the three bridges a migrating site needs:\n\n    qIntBalCl_of_ne_one       guard invisible off q = 1\n    qIntBalClSing_of_ne       guard invisible off the singular locus\n    qIntBalClSing_eq_qIntBalCl  the two guards agree off q ∈ {0, −1}\n\nand — the part that answers this bean's *reason* for calling the guarded sites\nundrainable (*\"Migrating changes behaviour at q=1\"*) — two lemmas that make the\nbehaviour change **checkable rather than asserted**:\n\n    qIntBal_one_eq_zero          qIntBal 1 n = 0, NOT n (Lean's x/0 = 0)\n    qIntBalClSing_eq_qIntBalCl   names q = −1 as the point the two guards differ\n\nSo the objection stands as a *fact* (guarded → unguarded really is a behaviour\nchange) and is no longer a *blocker*: a guarded site migrates to a guarded\ncanonical form of the matching shape, and the difference between the two guard\nshapes is a proved lemma rather than a judgement.\n\n### What this changes\n\n**This item is no longer an owner design call.** It is a mechanical migration\nagainst an existing canonical module. Nothing here needs a ruling.\n\n**Do not carry this bean's counts forward.** `Z-INDEX 6` / `GUARDED 11` /\n`SHORTHAND 7` were measured on 2026-08-08 against a corpus that has moved; a\nrough re-scan on 2026-08-30 found guarded and ℤ-indexed sites in files this\nbean does not name. Re-measuring is the migration's first step, not a\nprecondition someone else owes.\n\nTwo adjacent findings, neither drained here:\n\n* **`braids-and-knots/scratch.lean`** defines `qNumberSym` and is in `content/`.\n  A file called `scratch` carrying a q-integer definition is the `qou-orph` /\n  `qou-k448` class (\"nothing checks a file\"), not a q-bracket problem.\n* This bean already records **`chi-std-pernucleon-closed-form.lean` RED ON\n  MAIN**; it is still red, and still carries an unrouted ℤ-index bracket at\n  line 104.\n\n### Why this is worth writing down beyond the migration\n\n`qou-f8lit` is an arc about durable artifacts carrying claims that decayed —\na certified constant that went stale, an audit's ✅ that was only as wide as one\ndirectory, and three of my own unmeasured absences. **A bean is a durable\nartifact too.** This one escalated a decision to the owner, the decision was\nmade by a sibling arc 48 hours later, and the escalation sat unqualified for\nthree weeks. AGENTS.md's rule that a *completed* bean is the one that bites has\na mirror: **an open bean's stated blocker is a claim with a date on it.**\n\n## 2026-08-30 (same day, CORRECTION) — both \"adjacent findings\" above are WRONG\n\nI wrote the two bullets above (\"Two adjacent findings, neither drained here\")\nby repeating this bean's older `ALSO FOUND` line **without opening either\nfile.** Measured with `lean`-direct against the restored oleans, on `main` at\n`a6b12890c9`:\n\n| claim I made | measured |\n|---|---|\n| `chi-std-pernucleon-closed-form.lean` \"is still red\" | **EXIT 0.** Green, and **zero sorries.** |\n| ...and \"still carries an unrouted ℤ-index bracket at line 104\" | **Routed.** `qNum_eq_qIntBal` at line 114, sorry-free. |\n| `scratch.lean` \"carries a q-integer definition\" (implying unrouted) | **Routed** — `qNumberSym q n := qIntBalZ q n`, and green. |\n\n**The file says so itself**, in the docstring immediately under the site I\ncalled unrouted:\n\n> This site was the one the `qou-qint` drain could not reach *while the file\n> was red on `main`*; **it is migrated now** that the two closed-form theorems\n> above are proved.\n\nSo this bean's own `ALSO FOUND: chi-std-pernucleon-closed-form.lean is RED ON\nMAIN` is **stale as well** — someone fixed the file and migrated the site, and\nneither this bean nor mine learned it. Both are corrected here.\n\n**Verified the check FIRES, not merely that it passes.** An `EXIT 0` with no\noutput is the same shape as a check that examined nothing, which is why the\ngreen above is not asserted on the exit code alone: injecting\n`theorem deliberate_break_probe : (1:Nat) = 2 := rfl` produced\n`error: Not a definitional equality` at line 328 and `EXIT 1`. File restored;\n`git diff` clean.\n\n### This strengthens the finding above rather than weakening it\n\n`scratch.lean` is a **live consumer of `qIntBalZ`** — so the ℤ-index sibling\nis not merely present in the canonical module, it is already being used at a\ncall site. The migration this bean calls blocked is not only unblocked, it has\npartly already happened.\n\n### And the failure is the one this arc exists to document\n\nI asserted \"it is still red\" **inside an addendum whose entire subject is that\nan open bean's stated blocker is a claim with a date on it**, and merged it to\n`main` (#6084). Reading a durable artifact's old text and restating it is\nexactly how the claim survived three weeks in the first place; doing it in the\ncorrection is how it would have survived three more.\n\nThe rule that would have caught it costs one command: **open the file.** A\nbean, an audit ✅, a docstring and a sibling's finding are all secondary\nsources. `lean`-direct is the primary one.\n\n\n## 2026-10-10 re-audit verdict: **REPARENT** (bean `qou-am5t`)\n\nSame axis: `qInt` naming two q-integer conventions. Not the Markov parameter.\nKeep open, re-home.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## Progress Update (Round 92 — lane-cf11)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/QBeta/NucleonOrderingAndBringAdjointTorsionBrick.lean` with 80-dps probe `computations/probes/nucleon_ordering_and_bring_adjoint_torsion_brick_probe.py` and witness `computations/probes/nucleon-ordering-and-bring-adjoint-torsion-brick.witness.json`.\n- PR: https://github.com/litlfred/qou/pull/8348 (`feat/qou-b9cj-q6h7-qd27-qint-r91v-tvok`, HEAD `e0985c4fc3ff765e1935e3343005512aaca69b2b`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8348, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-09: \"consolidate(qou-qint): the Laurent twist, and closing the census at 47 of 55\"). The work may be partly or fully done. Read the bean before you close it.\n\nBatch 3 audit (b0f4d4a4056): bridged TowerFibreLaplacian & T35TenLinchpinFromH3 qInt defs -> 19/20 bare qInt sites canonical/bridged; QCollatz 0-instance class preserved.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 2 (`96be6f9a`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase`\n- **Branch:** `claude/drain-qint-balanced-vs-geometric-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10186 (`QIntegerConventionBridge.lean` 35 `[CommRing R]` theorems + `BondChannelTzParity` fix + 99-module `qIntGeo`/`qIntBal` disambiguation) (`d36b04c44f48f8cf6b1216dc41d18fbeea062752`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qint/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-qint</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Reconcile the 8 q-integer definitions — `qInt` names two conventions</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T13:40:00Z">2026-08-08 13:40 UTC</time></span>
+      <span>Updated <time datetime="2026-11-28T22:15:00Z">2026-11-28 22:15 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qint--reconcile-the-eight-q-integer-definitions.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qint--reconcile-the-eight-q-integer-definitions.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-qint</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T13:40:00Z">2026-08-08 13:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:15:00Z">2026-11-28 22:15 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Filed from the derivation in
+docs/audits/2026-08-08-q-integer-convention-derived.md (probe:
+computations/q_integer_convention_derivation.py, all identities exact).</p>
+<h2>Settled first — the canonical convention is DERIVED, not chosen</h2>
+<p>BALANCED [k]_q = (q^k - q^-k)/(q - q^-1), forced by three independent routes:
+D2  bar-parity: balanced is bar-EVEN, geometric is bar-COVARIANT with weight
+-(k-1).  Any bar-even (cosh / mass-side) quantity MUST use balanced or the
+corpus's parity bookkeeping silently breaks.  [this one appears unrecorded]
+D3  AGENTS.md 7a's Hecke relation (s-q)(s+1/q)=0 has structure constant
+q - q^-1 = the balanced denominator.  Downstream of an existing choice.
+D4  it is the quantum dimension: sum over the SYMMETRIC sl_2 weight string.</p>
+<p>And D1 (already Lean-proved as QHookDimensionBalanced.qIntBal_eq_twist):
+[k]<em>q^bal = q^-(k-1) * [k]</em>{q^2}^geo
+so a GEOMETRIC site is CORRECT iff its variable means q^2.  This is why the
+sweep cannot be blanket-applied.</p>
+<h2>The inventory (4 geometric / 4 balanced)</h2>
+<p>GEOMETRIC  qInt (q) (n)            MathlibExt/QIntegerFactorial
+balanced   qBracket (q) (n)        MathlibExt/QPartitionCombinatorics
+GEOMETRIC  qInt (q) (k)            FluidDynamics/surreal_enstrophy_finite_modes
+balanced   qInt (k)                FluidDynamics/q_turbulence_spectrum
+GEOMETRIC  qInt (q) (n)            Resurgence/StokesConstantQDimCategoricity
+GEOMETRIC  qIntPoly (q) (n)        Mass/QHookDimension
+balanced   qIntBal (q) (n)         Mass/QHookDimensionBalanced
+balanced   qBracket (R) (q) (k:Z)  IwahoriHecke/Hoefsmit</p>
+<p>THE HAZARD: the bare name <code>qInt</code> is GEOMETRIC in three files and BALANCED in a
+fourth.  Reading a call site does not tell you which object you have.</p>
+<h2>The work</h2>
+<p>Per site, in this order:</p>
+<ol>
+<li>determine whether its variable means q or q^2 (D1 decides correctness);</li>
+<li>determine whether the consuming quantity must be bar-even (D2 decides
+whether geometric is even admissible there);</li>
+<li>rename so the convention is in the NAME (qIntGeo / qIntBal), never bare
+<code>qInt</code>;</li>
+<li>re-verify each touched file with lean-direct.</li>
+</ol>
+<h2>Already CHECKED, do not re-open</h2>
+<ul>
+<li>Resurgence/StokesConstantQDimCategoricity -- geometric, but its result is an
+honest NEGATIVE that holds in EITHER convention ([n]<em>q|</em>{q=1} = n for all n;
+1+X+X^2 != 3 as a polynomial; balanced [3]_q = q^2+1+q^-2 is equally != 3).
+Conclusion robust.  Rename only.</li>
+<li>Mass/QHookDimension vs QHookDimensionBalanced -- a deliberate pair; the
+second exists to prove the twist between them.  Not a contradiction.</li>
+<li>predicted-spectra/em-coupling-chern-simons -- FIXED (bean <a href="../qou-pjfu/">qou-pjfu</a>),
+lean-direct exit 0.</li>
+</ul>
+<h2>Guardrail</h2>
+<p>Do NOT blanket-convert geometric -> balanced.  D1 makes a geometric site correct
+when its variable is q^2; converting it would INTRODUCE an error.  Every site
+needs the two-step check above.</p>
+<hr>
+<h1>*** SCOPE CORRECTED (2026-08-08) — 55 definitions, not 9 ***</h1>
+<p>My original inventory came from a narrow grep and undercounted by 6x. Full scan
+of <code>def q{Int,Bracket,Num,Integer}*</code> over content/**/*.lean:</p>
+<pre><code>total       55
+balanced    43   &#x3C;- the corpus is ALREADY overwhelmingly canonical
+geometric   10   &#x3C;- the actionable set
+geo-in-q^2   1   &#x3C;- CORRECT per D1 (HeckeEnergyPositivity.qIntegerRescaled)
+Z-polynomial 1
+</code></pre>
+<p>So this bean is NOT "convert everything to balanced" -- the convention is
+already settled in practice. It is a NAMING problem: ~15 aliases (qInt, qIntBal,
+qIntPoly, qIntReal, qIntSym, qIntZ, qInt2, qInt3, qBracket, qBracket2, qNum,
+qNumber, qNumberSym, qInteger, qIntegerRescaled) and the bare name <code>qInt</code> used
+for BOTH conventions across 18 files that define it locally.</p>
+<p>THE 10 GEOMETRIC (actionable):
+MathlibExt/QIntegerFactorial                qInt
+Resurgence/StokesConstantQDimCategoricity   qInt  + qIntPoly (Z-poly)
+FluidDynamics/surreal_enstrophy_finite_modes qInt
+BraidKnot/wedderburn_trace_identity         qInt
+QCollatz                                    qInt
+Mass/QHookDimension                         qIntPoly
+Mass/QHookDimensionBalanced                 qIntPoly   (deliberate pair)
+Torsion/TopologicalMass                     qNumber
+lifting-and-descent/quantum-dilogarithm     qInteger</p>
+<p>D1 VALIDATED EMPIRICALLY -- do not blanket-convert:
+Interactions/HeckeEnergyPositivity.qIntegerRescaled = sum_{j&#x3C;k} q^(2j)
+is geometric IN q^2, which D1 says is CORRECT. It is even named "Rescaled".</p>
+<p>CHECKED, NOT defects (do not re-open):</p>
+<ul>
+<li>Archimedean/GroundRing.qInt scans geometric but IS BALANCED -- body is
+sum_{k&#x3C;|n|} T(n-1-2k), the symmetric weight string, with correct n&#x3C;0
+antisymmetry. A classifier matched its comment, not its body.</li>
+<li>Torsion/TopologicalMass.qNumber is geometric in a MASS file (which D2
+predicts is a defect) but feeds NO mass result -- only two lemmas about
+itself. Dead weight. It DOES have a wrong docstring ("Quantum
+dilogarithm: Phi_q(z) = ...") on a q-number -- a real, separate, minor fix.</li>
+</ul>
+<p>REVISED PLAN: this is a rename-for-clarity sweep over ~15 aliases plus a
+convention check on 10 sites -- multi-session. Do the naming first (mechanical,
+low risk), the 10 checks second.</p>
+<hr>
+<h1>*** MIGRATION COST MEASURED (2026-08-08) — consolidation is NOT a free rename ***</h1>
+<p>Built the canonical home and tried a 5-file migration. Result: 2/5 clean,
+3/5 needed proof surgery and were REVERTED rather than churned.</p>
+<p>DELIVERED:
+QOU/MathlibExt/QIntegerCanonical.lean  -- the single home.
+qIntBal  (canonical [n]_q)  and  qIntGeo  (geometric, for q^2 sites),
+both <code>abbrev</code>s onto the ALREADY-PROVED defs in QHookDimension{,Balanced},
+so no new definition enters the corpus. Plus the bridge theorems in one
+place: qIntBal_eq_twist_canonical, qIntBal_bar_even_canonical,
+qIntGeo_bar_covariant, and @[simp] defining equations.</p>
+<p>MIGRATED AND VERIFIED (lean-direct EXIT 0):
+mass-theory/degree-two-baryon-weight.lean       qInt
+mass-theory/wigner-coefficient-derivation.lean  qInt   (note: arg order (n)(q))</p>
+<p>REVERTED, and why -- THE COST FINDING:
+QOU/MassComputationChainRoadmap.lean   qInt
+QOU/GaugeFieldFluidDynamics.lean       qInteger
+information-theory/quantum-volume.lean qInteger
+All three are VERBATIM duplicates of qIntBal, so the swap is semantically
+free -- but their downstream proofs do <code>unfold &#x3C;local>; simp</code>, and after
+aliasing, <code>unfold</code> reduces through BOTH layers and leaves the follow-up
+tactic nothing to act on ("simp made no progress" / "failed to unfold").
+Adding @[simp] defining equations fixed 2 of 5; the rest need per-site
+tactic edits. I declined to rewrite three files' proofs in passing.</p>
+<p>=> BUDGET FOR THE REST: expect ~60% of migrations to need proof surgery,
+roughly one tactic edit per lemma that unfolds the local name. This is
+the number to plan the sweep with; it is NOT a mechanical rename.</p>
+<p>STILL NOT MIGRATED: ~40 balanced duplicates + the 10 geometric sites.</p>
+<p>ALSO DO NOT FORGET (guard, unchanged): Interactions/HeckeEnergyPositivity's
+qIntegerRescaled = sum q^(2j) is geometric IN q^2 and CORRECT. Do not convert.</p>
+<hr>
+<h1>*** SURGERY COST REFINED (2026-08-08) — it is mechanical after all ***</h1>
+<p>The three files I reverted last round are now MIGRATED. The "~60% need proof
+surgery" figure stands, but the surgery turned out to be a UNIFORM ONE-LINE
+SUBSTITUTION, not per-site reasoning:</p>
+<pre><code>unfold &#x3C;local>   ->   simp only [&#x3C;local>, QOU.Mass.QHookDimensionBalanced.qIntBal]
+</code></pre>
+<p>Verified empirically (three candidate tactics tested on the 1-site file; only
+this one and an explicit <code>show</code> worked -- <code>unfold &#x3C;local> &#x3C;canonical></code> FAILS,
+because unfold reduces through the alias and the canonical name is no longer
+present in the goal).</p>
+<p>Applied to 8 sites across 3 files:
+QOU/MassComputationChainRoadmap.lean    qInt       1 site
+information-theory/quantum-volume.lean  qInteger   1 site
+QOU/GaugeFieldFluidDynamics.lean        qInteger   6 sites
+All three lean-direct EXIT 0.</p>
+<p>SO THE REVISED BUDGET IS BETTER THAN FEARED: ~60% of migrations need an edit,
+but the edit is the single substitution above. Plan the remaining ~50 sites as
+mechanical, not as per-file proof work.</p>
+<p>A TRAP TO AVOID (cost me a cycle): if the migration comment mentions
+"QIntegerCanonical", a naive <code>if "QIntegerCanonical" not in text</code> guard will
+think the import is already present and SKIP inserting it. Check for the literal
+import line, not the bare filename.</p>
+<hr>
+<h1>*** THE CEILING, MEASURED (2026-08-08) — "43 duplicates" was WRONG ***</h1>
+<p>Pushed into the varied-signature batch to drain it. It does not drain: the 43
+balanced definitions are NOT 43 duplicates of qIntBal. They are 43
+balanced-CONVENTION definitions with genuinely DIFFERENT TYPES.</p>
+<p>Method: attempted mechanical migration on every plausible candidate with
+AUTO-REVERT, and let Lean adjudicate interchangeability rather than reasoning
+about defeq. 3 kept, 2 refused, 4 skipped as type-incompatible up front.</p>
+<p>MIGRATED THIS ROUND (lean-direct EXIT 0):
+predicted-spectra/em-coupling-fixed-point.lean    qIntReal
+predicted-spectra/skein-finiteness-bound.lean     qInt
+brings-surface/orbital-fourier-decomposition.lean qInt
+RUNNING TOTAL: 8 of 55 consolidated onto the canonical definition.</p>
+<p>WHY THE REST ARE NOT DRAINABLE (this is the ceiling, not a backlog):
+GUARDED     11   <code>if q = 1 then n else ...</code> -- a DIFFERENT function. Migrating
+changes behaviour at q=1. Not a duplicate.
+Z-INDEX      6   (k : Z). qIntBal takes N. Needs a Z sibling in the canonical
+module before any of these can move.
+RING-INDEX   3   exponent lives in the ring/reals, not N (q ^ (rho : R)).
+A different function again.
+SHORTHAND    7   [2]_q = q + q^-1, [3]_q = q^2+1+q^-2 written out. Arguably
+fine as-is; consolidating buys little.
+CTX-BOUND    1   q comes from a structure field (ctx.q).
+PROOF-FORM   2   defeq-equal, but downstream proofs need the literal
+syntactic body (HabiroMagnitudeA3: (q^n)^-1 vs q^-1^n;
+bar-involution-invariance: Z-cast exponent). Lean refused
+both; auto-revert kept them intact.</p>
+<p>SO: the honest consolidation ceiling on the CURRENT canonical signature is
+roughly what has been done. To go further you must first EXTEND the canonical
+module -- add a Z-index sibling and decide a policy for the guarded variants
+(either a guarded canonical form, or leave them and document that they are
+deliberately different functions). That is a design decision, not a sweep.</p>
+<p>ALSO FOUND: braids-and-knots/chi-std-pernucleon-closed-form.lean is RED ON MAIN
+(pre-existing, unrelated to this work) -- another instance of the class in
+<a href="../qou-orph/">qou-orph</a> / <a href="../qou-k448/">qou-k448</a> where nothing checks a file.</p>
+<hr>
+<h2>2026-08-30 — THE STATED CEILING IS STALE. Both prerequisites already exist.</h2>
+<p>Found from <a href="../qou-f8lit/"><code>qou-f8lit</code></a> while re-verifying the q-bracket row of
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-21-constant-consistency-axis2-clean.md"><code>docs/audits/2026-06-21-constant-consistency-axis2-clean.md</code></a> (whose ✅ this bean
+falsifies). <strong>This is not a new design question — it is a bean that did not
+learn.</strong></p>
+<p>This bean closes by saying:</p>
+<blockquote>
+<p>To go further you must first EXTEND the canonical module — add a Z-index
+sibling and decide a policy for the guarded variants (either a guarded
+canonical form, or leave them and document that they are deliberately
+different functions). <strong>That is a design decision, not a sweep.</strong></p>
+</blockquote>
+<p>Both were done on <strong>2026-08-10</strong>, two days after this bean was written
+(<a href="https://github.com/litlfred/qou/commit/90140791dd"><code>90140791dd</code></a>, arc <a href="../qou-lgkd/"><code>qou-lgkd</code></a>). This bean's <code>updated_at</code> is still
+<code>2026-08-08T13:40:00Z</code>, so it has never seen them.</p>
+<h3>Prerequisite 1 — ℤ-index sibling: EXISTS</h3>
+<pre><code>QIntegerCanonical.lean:176   qIntBalZ (q : R) (k : ℤ) : R
+QIntegerCanonical.lean:195   qIntBalZ_neg      : qIntBalZ q (-k) = -qIntBalZ q k
+QIntegerCanonical.lean:204   qIntBalZ_bar_even : qIntBalZ q⁻¹ k = qIntBalZ q k
+</code></pre>
+<p>The bar-even lemma is the one that matters — it is the property this bean's own
+argument for <code>qIntBal</code> rests on, now available at ℤ index.</p>
+<h3>Prerequisite 2 — guarded policy: DECIDED, and it went the "guarded canonical</h3>
+<h3>form" way, covering BOTH guard shapes the corpus actually uses</h3>
+<pre><code>qIntBalCl     q n := if q = 1        then n else qIntBal q n   -- one-sided
+qIntBalClSing q n := if q - q⁻¹ = 0  then n else qIntBal q n   -- two-sided
+qIntGeoCl     q n := if q = 1        then n else qIntGeo q n
+</code></pre>
+<p>with the three bridges a migrating site needs:</p>
+<pre><code>qIntBalCl_of_ne_one       guard invisible off q = 1
+qIntBalClSing_of_ne       guard invisible off the singular locus
+qIntBalClSing_eq_qIntBalCl  the two guards agree off q ∈ {0, −1}
+</code></pre>
+<p>and — the part that answers this bean's <em>reason</em> for calling the guarded sites
+undrainable (<em>"Migrating changes behaviour at q=1"</em>) — two lemmas that make the
+behaviour change <strong>checkable rather than asserted</strong>:</p>
+<pre><code>qIntBal_one_eq_zero          qIntBal 1 n = 0, NOT n (Lean's x/0 = 0)
+qIntBalClSing_eq_qIntBalCl   names q = −1 as the point the two guards differ
+</code></pre>
+<p>So the objection stands as a <em>fact</em> (guarded → unguarded really is a behaviour
+change) and is no longer a <em>blocker</em>: a guarded site migrates to a guarded
+canonical form of the matching shape, and the difference between the two guard
+shapes is a proved lemma rather than a judgement.</p>
+<h3>What this changes</h3>
+<p><strong>This item is no longer an owner design call.</strong> It is a mechanical migration
+against an existing canonical module. Nothing here needs a ruling.</p>
+<p><strong>Do not carry this bean's counts forward.</strong> <code>Z-INDEX 6</code> / <code>GUARDED 11</code> /
+<code>SHORTHAND 7</code> were measured on 2026-08-08 against a corpus that has moved; a
+rough re-scan on 2026-08-30 found guarded and ℤ-indexed sites in files this
+bean does not name. Re-measuring is the migration's first step, not a
+precondition someone else owes.</p>
+<p>Two adjacent findings, neither drained here:</p>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/scratch.lean"><code>braids-and-knots/scratch.lean</code></a></strong> defines <code>qNumberSym</code> and is in <code>content/</code>.
+A file called <code>scratch</code> carrying a q-integer definition is the <a href="../qou-orph/"><code>qou-orph</code></a> /
+<a href="../qou-k448/"><code>qou-k448</code></a> class ("nothing checks a file"), not a q-bracket problem.</li>
+<li>This bean already records <strong><code>chi-std-pernucleon-closed-form.lean</code> RED ON
+MAIN</strong>; it is still red, and still carries an unrouted ℤ-index bracket at
+line 104.</li>
+</ul>
+<h3>Why this is worth writing down beyond the migration</h3>
+<p><a href="../qou-f8lit/"><code>qou-f8lit</code></a> is an arc about durable artifacts carrying claims that decayed —
+a certified constant that went stale, an audit's ✅ that was only as wide as one
+directory, and three of my own unmeasured absences. <strong>A bean is a durable
+artifact too.</strong> This one escalated a decision to the owner, the decision was
+made by a sibling arc 48 hours later, and the escalation sat unqualified for
+three weeks. AGENTS.md's rule that a <em>completed</em> bean is the one that bites has
+a mirror: <strong>an open bean's stated blocker is a claim with a date on it.</strong></p>
+<h2>2026-08-30 (same day, CORRECTION) — both "adjacent findings" above are WRONG</h2>
+<p>I wrote the two bullets above ("Two adjacent findings, neither drained here")
+by repeating this bean's older <code>ALSO FOUND</code> line <strong>without opening either
+file.</strong> Measured with <code>lean</code>-direct against the restored oleans, on <code>main</code> at
+<a href="https://github.com/litlfred/qou/commit/a6b12890c9"><code>a6b12890c9</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>claim I made</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chi-std-pernucleon-closed-form.lean</code> "is still red"</td>
+<td><strong>EXIT 0.</strong> Green, and <strong>zero sorries.</strong></td>
+</tr>
+<tr>
+<td>...and "still carries an unrouted ℤ-index bracket at line 104"</td>
+<td><strong>Routed.</strong> <code>qNum_eq_qIntBal</code> at line 114, sorry-free.</td>
+</tr>
+<tr>
+<td><code>scratch.lean</code> "carries a q-integer definition" (implying unrouted)</td>
+<td><strong>Routed</strong> — <code>qNumberSym q n := qIntBalZ q n</code>, and green.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The file says so itself</strong>, in the docstring immediately under the site I
+called unrouted:</p>
+<blockquote>
+<p>This site was the one the <a href="./"><code>qou-qint</code></a> drain could not reach <em>while the file
+was red on <code>main</code></em>; <strong>it is migrated now</strong> that the two closed-form theorems
+above are proved.</p>
+</blockquote>
+<p>So this bean's own <code>ALSO FOUND: chi-std-pernucleon-closed-form.lean is RED ON MAIN</code> is <strong>stale as well</strong> — someone fixed the file and migrated the site, and
+neither this bean nor mine learned it. Both are corrected here.</p>
+<p><strong>Verified the check FIRES, not merely that it passes.</strong> An <code>EXIT 0</code> with no
+output is the same shape as a check that examined nothing, which is why the
+green above is not asserted on the exit code alone: injecting
+<code>theorem deliberate_break_probe : (1:Nat) = 2 := rfl</code> produced
+<code>error: Not a definitional equality</code> at line 328 and <code>EXIT 1</code>. File restored;
+<code>git diff</code> clean.</p>
+<h3>This strengthens the finding above rather than weakening it</h3>
+<p><code>scratch.lean</code> is a <strong>live consumer of <code>qIntBalZ</code></strong> — so the ℤ-index sibling
+is not merely present in the canonical module, it is already being used at a
+call site. The migration this bean calls blocked is not only unblocked, it has
+partly already happened.</p>
+<h3>And the failure is the one this arc exists to document</h3>
+<p>I asserted "it is still red" <strong>inside an addendum whose entire subject is that
+an open bean's stated blocker is a claim with a date on it</strong>, and merged it to
+<code>main</code> (<a href="https://github.com/litlfred/qou/issues/6084">#6084</a>). Reading a durable artifact's old text and restating it is
+exactly how the claim survived three weeks in the first place; doing it in the
+correction is how it would have survived three more.</p>
+<p>The rule that would have caught it costs one command: <strong>open the file.</strong> A
+bean, an audit ✅, a docstring and a sibling's finding are all secondary
+sources. <code>lean</code>-direct is the primary one.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>Same axis: <code>qInt</code> naming two q-integer conventions. Not the Markov parameter.
+Keep open, re-home.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>Progress Update (Round 92 — lane-cf11)</h2>
+<ul>
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/QBeta/NucleonOrderingAndBringAdjointTorsionBrick.lean</code> with 80-dps probe <code>computations/probes/nucleon_ordering_and_bring_adjoint_torsion_brick_probe.py</code> and witness <code>computations/probes/nucleon-ordering-and-bring-adjoint-torsion-brick.witness.json</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8348">https://github.com/litlfred/qou/pull/8348</a> (<code>feat/qou-b9cj-q6h7-qd27-qint-r91v-tvok</code>, HEAD <a href="https://github.com/litlfred/qou/commit/e0985c4fc3ff765e1935e3343005512aaca69b2b"><code>e0985c4fc3ff765e1935e3343005512aaca69b2b</code></a>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8348">#8348</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-09: "consolidate(<a href="./">qou-qint</a>): the Laurent twist, and closing the census at 47 of 55"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Batch 3 audit (b0f4d4a4056): bridged TowerFibreLaplacian &#x26; T35TenLinchpinFromH3 qInt defs -> 19/20 bare qInt sites canonical/bridged; QCollatz 0-instance class preserved.</p>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 2 (<a href="https://github.com/litlfred/qou/commit/96be6f9a"><code>96be6f9a</code></a>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-qint-balanced-vs-geometric-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10186">PR #10186</a> (<code>QIntegerConventionBridge.lean</code> 35 <code>[CommRing R]</code> theorems + <code>BondChannelTzParity</code> fix + 99-module <code>qIntGeo</code>/<code>qIntBal</code> disambiguation) (<a href="https://github.com/litlfred/qou/commit/d36b04c44f48f8cf6b1216dc41d18fbeea062752"><code>d36b04c44f48f8cf6b1216dc41d18fbeea062752</code></a>).</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

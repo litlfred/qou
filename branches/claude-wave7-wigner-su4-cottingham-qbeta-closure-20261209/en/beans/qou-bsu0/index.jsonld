@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bsu0",
+  "dcterms:title": "SM per-term beans: one bean per open parameter, coordinated to gating-object beans, each roasted",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:43:00Z",
+  "dcterms:modified": "2026-09-03T08:31:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ggdk/",
+    "dcterms:identifier": "qou-ggdk",
+    "dcterms:title": "Session: SM 26-term status — report, ledger + cheat-sheet refresh, in-paper 4-C contradiction, Lean hygiene, per-term beans (claude/standard-model-terms-status-ftoejr)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bsu0--sm-per-term-beans-one-bean-per-open-parameter-coor.md"
+  },
+  "dcterms:description": "Done 2026-09-03: 10 roasts appended (R1,R2,R5–R10,R13,R14), 4 per-term beans created (qou-qneo m_s/m_c, qou-b1k4 m_b/m_t, qou-h72x sin²θ_W, qou-pgzo m_H), blocked-by links + parents per the coordination map, tqcp/qou-qpj9 normalised open→todo, qou-ha6c retitled, 7 supersession notes appended (closures left to owner). All 14 carriers tagged sm-26. Every roast carries a Tower status line per the 2026-09-03 owner ruling."
+}

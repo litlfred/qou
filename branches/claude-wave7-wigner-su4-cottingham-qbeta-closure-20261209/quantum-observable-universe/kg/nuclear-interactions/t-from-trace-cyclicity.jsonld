@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:t-from-trace-cyclicity",
+  "kind": "proposition",
+  "title": "Orientation reversal as Markov-trace word reversal (trace cyclicity dual)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/jones1987",
+    "references/kassel1995",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "tier:S",
+    "orientation-reversal",
+    "duality-d8",
+    "markov-trace-cyclicity",
+    "word-reversal",
+    "cpt-decomposition"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package",
+  "text": "t-from-trace-cyclicity.md",
+  "provenance": "authored"
+}

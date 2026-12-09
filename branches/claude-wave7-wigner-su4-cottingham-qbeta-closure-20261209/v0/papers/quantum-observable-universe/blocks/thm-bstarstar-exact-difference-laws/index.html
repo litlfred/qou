@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:bstarstar-exact-difference-laws</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-bstarstar-exact-difference-laws",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:bstarstar-exact-difference-laws",
+  "kind": "theorem",
+  "title": "Exact mirror Coulomb isolation, isobaric $\\beta^-$ bulk cancellation, $\\alpha$-decay Kramers parity invariance, and zero-mean shell-band orthogonality of the five-channel nuclear functional",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split",
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance",
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bstarstar-exact-difference-laws"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/mayer1949",
+    "references/haxel-jensen-suess1949",
+    "references/strutinsky1967",
+    "references/nolen-schiffer1969",
+    "references/danielewicz-lee2009"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "mirror-nuclei",
+    "coulomb-energy",
+    "beta-decay",
+    "alpha-decay",
+    "kramers-pairing",
+    "spin-orbit",
+    "strutinsky"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UnifiedHamiltonianDifferenceLaws.unified_bstarstar_difference_laws_package",
+  "text": "bstarstar-exact-difference-laws.md",
+  "leanSource": "bstarstar-exact-difference-laws.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-bstarstar-exact-difference-laws/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:bstarstar-exact-difference-laws</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-bstarstar-exact-difference-laws</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:bstarstar-exact-difference-laws">en/quantum-observable-universe/#thm:bstarstar-exact-difference-laws</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Exact mirror Coulomb isolation, isobaric <code class="language-math math-inline">\beta^-</code> bulk cancellation, <code class="language-math math-inline">\alpha</code>-decay Kramers parity invariance, and zero-mean shell-band orthogonality of the five-channel nuclear functional.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, and let an orthogonal five-channel nuclear binding functional on <code class="language-math math-inline">(Z, N) \in \mathbb{N} \times \mathbb{N}</code> with mass number <code class="language-math math-inline">A := Z + N</code> and even-occupancy flags <code class="language-math math-inline">p_Z := (Z \bmod 2 = 0)</code>, <code class="language-math math-inline">p_N := (N \bmod 2 = 0)</code> be given by</p>
+<pre><code class="language-math math-display">B^{\star\star}(Z, N)
+  \;:=\;
+  B_{\mathrm{bulk}}(A)
+  + B_{\mathrm{sym}}(Z, N)
+  + \Delta B_{\mathrm{shell}}(Z, N)
+  + \Delta B_{\mathrm{pair}}(A, p_Z, p_N)
+  - E_{\mathrm{Coul}}(Z, A),</code></pre>
+<p>where the components <code class="language-math math-inline">B_{\mathrm{bulk}} : \mathbb{N} \to R</code>, <code class="language-math math-inline">B_{\mathrm{sym}}, \Delta B_{\mathrm{shell}}, E_{\mathrm{Coul}} : \mathbb{N} \times \mathbb{N} \to R</code>, and <code class="language-math math-inline">\Delta B_{\mathrm{pair}} : \mathbb{N} \times \{\mathrm{true}, \mathrm{false}\}^2 \to R</code> satisfy charge symmetry <code class="language-math math-inline">B_{\mathrm{sym}}(Z, N) = B_{\mathrm{sym}}(N, Z)</code> and <code class="language-math math-inline">\Delta B_{\mathrm{shell}}(Z, N) = \Delta B_{\mathrm{shell}}(N, Z)</code> [cite:wigner1937,danielewicz-lee2009], Kramers parity symmetry <code class="language-math math-inline">\Delta B_{\mathrm{pair}}(A, b_1, b_2) = \Delta B_{\mathrm{pair}}(A, b_2, b_1)</code>, and odd-<code class="language-math math-inline">A</code> vanishing <code class="language-math math-inline">\Delta B_{\mathrm{pair}}(A, b, \neg b) = 0</code> for all <code class="language-math math-inline">A, Z, N \in \mathbb{N}</code> and <code class="language-math math-inline">b, b_1, b_2 \in \{\mathrm{true}, \mathrm{false}\}</code>. Then the following exact finite-difference identities hold.</p>
+<ol>
+<li>
+<p><strong>Mirror-nuclei Coulomb isolation.</strong> For every pair <code class="language-math math-inline">(Z, N) \in \mathbb{N}^2</code>, all four strong, shell, and pairing channels cancel identically under <code class="language-math math-inline">(Z, N) \leftrightarrow (N, Z)</code> [cite:nolen-schiffer1969]:</p>
+<pre><code class="language-math math-display">B^{\star\star}(Z, N) - B^{\star\star}(N, Z)
+  \;=\;
+  E_{\mathrm{Coul}}(N, Z + N) - E_{\mathrm{Coul}}(Z, Z + N).</code></pre>
+<p>In particular, on any isospin-<code class="language-math math-inline">1/2</code> mirror doublet <code class="language-math math-inline">(Z, Z + 1)</code> of mass number <code class="language-math math-inline">A = 2Z + 1</code> whose Coulomb channel obeys the cleared uniform site-pair relation <code class="language-math math-inline">A(A - 1)\,E_{\mathrm{Coul}}(Z', A) = Z'(Z' - 1)\,S_A</code> for <code class="language-math math-inline">Z' \in \{Z, Z + 1\}</code>, the cleared mirror displacement equals <code class="language-math math-inline">A(A - 1)\bigl(B^{\star\star}(Z, Z + 1) - B^{\star\star}(Z + 1, Z)\bigr) = 2 Z\,S_A</code>.</p>
+</li>
+<li>
+<p><strong>Isobaric <code class="language-math math-inline">\beta^-</code> bulk cancellation and odd-<code class="language-math math-inline">A</code> pairing vanishing.</strong> Across every isobaric <code class="language-math math-inline">\beta^-</code> step <code class="language-math math-inline">(Z, N + 1) \to (Z + 1, N)</code> at fixed mass number <code class="language-math math-inline">A = Z + N + 1</code>, the bulk channel <code class="language-math math-inline">B_{\mathrm{bulk}}(A)</code> cancels identically:</p>
+<pre><code class="language-math math-display">\begin{aligned}
+B^{\star\star}(Z + 1, N) - B^{\star\star}(Z, N + 1)
+  &#x26;\;=\;
+  \bigl(B_{\mathrm{sym}}(Z + 1, N) - B_{\mathrm{sym}}(Z, N + 1)\bigr)
+  + \bigl(\Delta B_{\mathrm{shell}}(Z + 1, N) - \Delta B_{\mathrm{shell}}(Z, N + 1)\bigr) \\
+  &#x26;\quad\;+ \bigl(\Delta B_{\mathrm{pair}}(A, p_{Z + 1}, p_N) - \Delta B_{\mathrm{pair}}(A, p_Z, p_{N + 1})\bigr)
+  - \bigl(E_{\mathrm{Coul}}(Z + 1, A) - E_{\mathrm{Coul}}(Z, A)\bigr).
+\end{aligned}</code></pre>
+<p>Whenever <code class="language-math math-inline">p_N = p_Z</code> (so <code class="language-math math-inline">A = Z + N + 1</code> is odd), the pairing channel vanishes at both endpoints and drops out of <code class="language-math math-inline">B^{\star\star}(Z + 1, N) - B^{\star\star}(Z, N + 1)</code> completely.</p>
+</li>
+<li>
+<p><strong>Alpha-decay Kramers parity invariance, smooth pairing-envelope bound, and doubly-magic cliff jump.</strong> Along every <code class="language-math math-inline">\alpha</code>-step <code class="language-math math-inline">(Z + 2, N + 2) \to (Z, N)</code> [ref:thm:radial-star-self-consistent-qalpha-and-prolate-wkb], the parity flags satisfy <code class="language-math math-inline">p_{Z + 2} = p_Z</code> and <code class="language-math math-inline">p_{N + 2} = p_N</code>:</p>
+<ul>
+<li>Whenever <code class="language-math math-inline">p_N = \neg p_Z</code> (odd-<code class="language-math math-inline">A</code> chains), <code class="language-math math-inline">\Delta B_{\mathrm{pair}}</code> vanishes at both <code class="language-math math-inline">(Z + 2, N + 2)</code> and <code class="language-math math-inline">(Z, N)</code>, yielding
+<pre><code class="language-math math-display">\begin{aligned}
+B^{\star\star}(Z + 2, N + 2) - B^{\star\star}(Z, N)
+  &#x26;\;=\;
+  \bigl(B_{\mathrm{bulk}}(A + 4) - B_{\mathrm{bulk}}(A)\bigr)
+  + \bigl(B_{\mathrm{sym}}(Z + 2, N + 2) - B_{\mathrm{sym}}(Z, N)\bigr) \\
+  &#x26;\quad\;+ \bigl(\Delta B_{\mathrm{shell}}(Z + 2, N + 2) - \Delta B_{\mathrm{shell}}(Z, N)\bigr)
+  - \bigl(E_{\mathrm{Coul}}(Z + 2, A + 4) - E_{\mathrm{Coul}}(Z, A)\bigr).
+\end{aligned}</code></pre>
+</li>
+<li>Over any strict linearly ordered commutative ring <code class="language-math math-inline">K</code>, if <code class="language-math math-inline">\Delta B_{\mathrm{pair}}(M, \mathrm{true}, \mathrm{true}) = \delta(M)</code> and <code class="language-math math-inline">\Delta B_{\mathrm{pair}}(M, \mathrm{false}, \mathrm{false}) = -\delta(M)</code> satisfy <code class="language-math math-inline">0 \le \delta(A) - \delta(A + 4) \le \varepsilon</code>, then for every <code class="language-math math-inline">(Z, N) \in \mathbb{N}^2</code> the <code class="language-math math-inline">\alpha</code>-step pairing residual <code class="language-math math-inline">\Delta_\alpha B_{\mathrm{pair}} := \Delta B_{\mathrm{pair}}(A + 4, p_{Z + 2}, p_{N + 2}) - \Delta B_{\mathrm{pair}}(A, p_Z, p_N)</code> obeys <code class="language-math math-inline">-\varepsilon \le \Delta_\alpha B_{\mathrm{pair}} \le \varepsilon</code>.</li>
+<li>Over any commutative ring <code class="language-math math-inline">R</code>, for any separable spin--orbit shell profile <code class="language-math math-inline">\Delta B_{\mathrm{shell}}(Z, N) = s_Z(Z) + s_N(N)</code> [cite:mayer1949,haxel-jensen-suess1949] satisfying pre-closure slopes <code class="language-math math-inline">s_Z(Z_m) - s_Z(Z_m - 2) = S_Z - m_Z</code>, <code class="language-math math-inline">s_N(N_m) - s_N(N_m - 2) = S_N - m_N</code> and post-closure drops <code class="language-math math-inline">s_Z(Z_m + 2) - s_Z(Z_m) = -S_Z - m_Z</code>, <code class="language-math math-inline">s_N(N_m + 2) - s_N(N_m) = -S_N - m_N</code> across a doubly-magic closure <code class="language-math math-inline">(Z_m, N_m)</code>, the shell second difference across the closure equals
+<pre><code class="language-math math-display">\bigl((s_Z(Z_m) + s_N(N_m)) - (s_Z(Z_m + 2) + s_N(N_m + 2))\bigr)
+  - \bigl((s_Z(Z_m - 2) + s_N(N_m - 2)) - (s_Z(Z_m) + s_N(N_m))\bigr)
+  \;=\;
+  2\,(S_Z + S_N).</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Pure-<code class="language-math math-inline">A</code> channel invariance, single-bulk uniqueness, and cleared Strutinsky zero-mean band sum.</strong> For every pure mass-number channel <code class="language-math math-inline">\Delta_A : \mathbb{N} \to R</code>, replacing <code class="language-math math-inline">B_{\mathrm{bulk}}(A)</code> by <code class="language-math math-inline">B'_{\mathrm{bulk}}(A) := B_{\mathrm{bulk}}(A) + \Delta_A(A)</code> defines an orthogonal five-channel functional <code class="language-math math-inline">B^{\prime\star\star}</code> whose mirror differences <code class="language-math math-inline">B^{\prime\star\star}(Z, N) - B^{\prime\star\star}(N, Z)</code> and isobaric <code class="language-math math-inline">\beta^-</code> differences <code class="language-math math-inline">B^{\prime\star\star}(Z + 1, N) - B^{\prime\star\star}(Z, N + 1)</code> coincide identically with those of <code class="language-math math-inline">B^{\star\star}</code>, whereas <code class="language-math math-inline">B^{\prime\star\star}(Z, N) = B^{\star\star}(Z, N)</code> holds if and only if <code class="language-math math-inline">\Delta_A(Z + N) = 0</code>. Furthermore, for every finite shell band <code class="language-math math-inline">\mathcal{B} \subset \mathbb{N}</code> and raw cumulative profile <code class="language-math math-inline">S_{\mathrm{raw}} : \mathbb{N} \to R</code>, the cleared band-centred shell profile [cite:strutinsky1967] sums identically to zero across <code class="language-math math-inline">\mathcal{B}</code>:</p>
+<pre><code class="language-math math-display">\sum_{m \in \mathcal{B}}
+  \Bigl(|\mathcal{B}|\,S_{\mathrm{raw}}(m) - \sum_{k \in \mathcal{B}} S_{\mathrm{raw}}(k)\Bigr)
+  \;=\;
+  0.</code></pre>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bstarstar-exact-difference-laws.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bstarstar-exact-difference-laws.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:bstarstar-exact-difference-laws</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Exact mirror Coulomb isolation, isobaric $\beta^-$ bulk cancellation, $\alpha$-decay Kramers parity invariance, and zero-mean shell-band orthogonality of the five-channel nuclear functional</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale</li><li>papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split</li><li>papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</li><li>papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance</li><li>papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bstarstar-exact-difference-laws</dd>
+<dt>cites</dt><dd><ul><li>references/wigner1937</li><li>references/mayer1949</li><li>references/haxel-jensen-suess1949</li><li>references/strutinsky1967</li><li>references/nolen-schiffer1969</li><li>references/danielewicz-lee2009</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>mirror-nuclei</li><li>coulomb-energy</li><li>beta-decay</li><li>alpha-decay</li><li>kramers-pairing</li><li>spin-orbit</li><li>strutinsky</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.UnifiedHamiltonianDifferenceLaws.unified_bstarstar_difference_laws_package</dd>
+<dt>text</dt><dd>bstarstar-exact-difference-laws.md</dd>
+<dt>leanSource</dt><dd>bstarstar-exact-difference-laws.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

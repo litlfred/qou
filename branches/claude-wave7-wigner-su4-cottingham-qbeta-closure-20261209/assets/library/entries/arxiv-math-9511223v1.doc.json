@@ -1,0 +1,2248 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-9511223v1",
+  "title": "arxiv-math-9511223v1",
+  "variant": "pdf",
+  "pages": 51,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 340,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "seminormal represen",
+          "heading": false
+        },
+        {
+          "term": "eyl groups",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebras",
+          "heading": false
+        },
+        {
+          "term": "univ ersit",
+          "heading": false
+        },
+        {
+          "term": "pap",
+          "heading": false
+        },
+        {
+          "term": "symmetric groups",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represen tations of W eyl groups and Iw ahori-Hec k e algebras Arun Ram* Departmen t of Mathematics Univ ersit y of Sydney NSW \u000200\u0006 Australia Abstra ct The purp ose of this pap er is to describ e a general pro cedure for com- puting analogues of Y oung's seminormal represen tations of the symmetric groups. The metho d is to generalize the Jucys-Murph y elemen ts in the group algebras of the symmetric",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 630,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jucys-murph elemen",
+          "heading": false
+        },
+        {
+          "term": "cen tralizer",
+          "heading": false
+        },
+        {
+          "term": "seminormal represen",
+          "heading": false
+        },
+        {
+          "term": "tralizer algebras",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebras",
+          "heading": false
+        },
+        {
+          "term": "eyl groups",
+          "heading": false
+        },
+        {
+          "term": "nazaro",
+          "heading": false
+        }
+      ],
+      "extract": "\u0002 Ar un Ram the motiv ation for the material in the earlier sections m uc h more clear and the further examples in the later sections v ery easy . In suc h a sub ject, where the credit for the disco v eries has b een tradi- tionally complicated and mixed up, it is di\u000ecult to claim credit for m uc h of an ything. I b eliev e that m y general approac h to seminormal represen ta- tions of W eyl groups and Iw ahori-Hec",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 657,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oung ork",
+          "heading": false
+        },
+        {
+          "term": "jucys-murph elemen",
+          "heading": false
+        },
+        {
+          "term": "original ork",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "seminormal represen",
+          "heading": false
+        },
+        {
+          "term": "efsmit thesis",
+          "heading": false
+        },
+        {
+          "term": "eople",
+          "heading": false
+        },
+        {
+          "term": "sev eral",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0003 of m ystique. I supp ose that this b egan with the fact that Alfred Y oung's original w ork w as hard to read and b ecause he w as somewhat \\in the wrong place at the righ t time\" in that his w ork w as comp eting with the w ork of F rob enius. T o da y there are v ery few p eople that ha v e carefully read Y oung's w ork and ev en those p eople complain ab out the writing, the",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 594,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jucys-murph elemen",
+          "heading": false
+        },
+        {
+          "term": "murph elemen",
+          "heading": false
+        },
+        {
+          "term": "ould lik",
+          "heading": false
+        },
+        {
+          "term": "seminormal represen",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebras",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "eyl groups",
+          "heading": false
+        },
+        {
+          "term": "efsmit",
+          "heading": false
+        }
+      ],
+      "extract": "\u0004 Ar un Ram that Y oung extended most parts of his w ork on the symmetric group to the cases of the W eyl groups of t yp es B and D. Other treatmen ts of the represen tation theory of these groups is in the literature but is sparse and scattered. In the late \u0001 \u00060's, Jucys [Ju], and later in the early \u0001 \b0's, Murph y [Mu] inserted a new and b eautiful feature in this theory b y writing do wn elemen ts in the group",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 164,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ould lik",
+          "heading": false
+        },
+        {
+          "term": "fello wship",
+          "heading": false
+        },
+        {
+          "term": "supp ort",
+          "heading": false
+        },
+        {
+          "term": "univ ersit",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0005 G. Benk art, L. Solomon, and A.N. Kirillo v for their in terest and for man y con v ersations during whic h man y parts of this w ork and this sub ject solidi ed for me. I w ould lik e to thank P . Orlik and H. T erao for in tro ducing and explaining the w ork of Briesk orn-Saito and Deligne on braid groups. I w ould lik e to thank National Science F oundation for con tin uing supp ort",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 535,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "dule",
+          "heading": false
+        },
+        {
+          "term": "seminormal",
+          "heading": false
+        },
+        {
+          "term": "decomp",
+          "heading": false
+        },
+        {
+          "term": "oses",
+          "heading": false
+        },
+        {
+          "term": "hain",
+          "heading": false
+        }
+      ],
+      "extract": "\u0006 Ar un Ram \u0001. Wha t is a seminormal represent a tion? F or con v enience and simplicit y w e shall w ork o v er the eld C of complex n um b ers. Let f\u0001g = G 0 \u0012 G \u0001 \u0012 \u0001 \u0001 \u0001 \u0012 G n = G b e a c hain of nite groups. Let V \u0015 b e an irreducible mo dule for G. Up on restriction to the group G n\u0000\u0001 the mo dule V \u0015 decomp oses as a direct sum V \u0015 \u0018 = V \u0016 \u0001 \b \u0001 \u0001 \u0001 \b V \u0016 k of irreducible mo dules for G n\u0000\u0001 . Similarly eac h",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 449,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "paths suc",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "ath",
+          "heading": false
+        },
+        {
+          "term": "hain",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0007 De ne a graph \u0000with v ertices lab eled b y the elemen ts of the sets ^ G i , and suc h that \u0016 \u0002 ^ G i\u0000\u0001 and \u0015 \u0002 ^ G i are connected b y c \u0015 \u0016 edges. (\u0001:\u0001) The graph \u0000enco des the restriction rules for the c hain f\u0001g = G 0 \u0012 \u0001 \u0001 \u0001 \u0012 G n = G. W e shall assume that the unique elemen t in ^ G 0 is denoted ;. Let \u0016 \u0002 ^ G r and \u0015 \u0002 ^ G s where r < s. A p ath from \u0016 to \u0015 is a sequence of s \u0000r",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 492,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "corresp onding",
+          "heading": false
+        },
+        {
+          "term": "path algebras",
+          "heading": false
+        },
+        {
+          "term": "dules",
+          "heading": false
+        },
+        {
+          "term": "seminormal",
+          "heading": false
+        }
+      ],
+      "extract": "\b Ar un Ram where M d (C ) denotes the algebra of d \u0002 d matrices with en tries from C and d \u0015 = C ar d(L(\u0015)). F or eac h \u0015 \u0002 ^ G m de ne an P m -mo dule b y de ning V \u0015 = C - span fv L j L \u0002 L(\u0015)g and E S T v L = \u000e T L v S ; (\u0001:\u0003) for all paths S; T ; L \u0002 L(\u0015). The A m -mo dules V \u0015 , \u0015 \u0002 ^ G m , realize all of the irreducible P m -mo dules. Giv en a path T = (\u0015 ! \u0001 \u0001 \u0001 ! \u0016) from \u0015 to \u0016 and a path S = (\u0016 ! \u0001 \u0001 \u0001 ! \u0017",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 491,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tral elemen",
+          "heading": false
+        },
+        {
+          "term": "cen tral",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "dule",
+          "heading": false
+        },
+        {
+          "term": "giv",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions for all 0 \u0014 i \u0014 n. Giv en suc h an isomorphism , irreducible seminormal represen tations are giv en b y the mo dules V \u0015 in (\u0001.\u0003) where the action of an elemen t g \u0002 C G is giv en b y g v L = \b(g )v L ; (\u0001:\u0007) for all g \u0002 G. Supp ose that, for eac h \u0001 \u0014 k \u0014 n, Z k = fz k ;j g \u0001\u0014j \u0014r k (\u0001:\b) is a set of cen tral elemen ts in the group algebra C G k . Lemm a \u0001. . Let z k ;j b e a cen tral",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 523,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eac path",
+          "heading": false
+        },
+        {
+          "term": "pro duct",
+          "heading": false
+        },
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "constan",
+          "heading": false
+        }
+      ],
+      "extract": "\u00010 Ar un Ram F or eac h \u0016 \u0002 ^ G k let c k (\u0016) b e the ordered r k -tuple c k (\u0016) = (c(z k ;j ; \u0016)) \u0001\u0014j \u0014r k . De ne the weight of a path L = (\u0015 (0) ; : : : ; \u0015 (n) ) in \u0000to b e the n-tuple wt(L) = \u0000c 0 (\u0015 (0) ); \u0001 \u0001 \u0001 ; c n (\u0015 (n) ) \u0001 : (\u0001:\u0001\u0001) The follo wing prop osition sho ws that in man y cases the isomorphism \b in (\u0001.\u0006) can b e determined more or less explicitly . Prop osition \u0001.\u0001\u0002. The c hoice of an isomorphism",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 503,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "supp ose",
+          "heading": false
+        },
+        {
+          "term": "constan",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "suc",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0001\u0001 If M = (\u0016 (0) ! \u0001 \u0001 \u0001 ! \u0016 (n) ) is a path in \u0000then \b(e LL )v M = \u000e LM v M = E LL v M ; since, if L \u0006= M then wt(L) \u0006= wt (M ). The result follo ws since \b is injectiv e. (b) Assume that M and L are paths in \u0000suc h that M \u0006= L. Let a \u0002 C G suc h that e M M ae LL \u0006= 0. Then e M L m ust b e a constan t times the elemen t e M M ae LL \u0002 C G . Since the elemen ts e LL and e M M are",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 529,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "corresp onding",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "eyl groups",
+          "heading": false
+        },
+        {
+          "term": "ots",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebras",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "conjugacy class",
+          "heading": false
+        }
+      ],
+      "extract": "\u0001\u0002 Ar un Ram are all m ultiplicit y free. Th us, the W eyl groups S n , W B n , W F \u0004 , W E \u0006 , W E \u0007 , all fall in to the situation of example (\u0001.\u0001\u0004) and one can use the sets Z k consisting of all conjugacy class sums and Prop osition (\u0001.\u0001\u0002) to compute all the irreducible represen tations of these W eyl groups and their corresp onding Iw ahori-Hec k e algebras (In the W E \u0007 \u0012 W E \b case the branc hing rule has m",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 519,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tral elemen",
+          "heading": false
+        },
+        {
+          "term": "cen tral",
+          "heading": false
+        },
+        {
+          "term": "eyl group",
+          "heading": false
+        },
+        {
+          "term": "corresp onding",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebra",
+          "heading": false
+        },
+        {
+          "term": "ots",
+          "heading": false
+        },
+        {
+          "term": "dynkin diagram",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0001\u0003 (\u0002.\u0001c) If the longest elemen t w k ;0 in the W eyl group W k acts as \u0000\u0001 in the re ection represen tation of W k then the elemen t z k ;0 = w k ;0 is cen tral in W k . F or eac h 0 \u0014 k \u0014 n, let Z k denote the set of cen tral elemen ts in C W k whic h are determined b y (\u0002.\u0001). Dep ending on whic h cases apply , the set Z k con tains either \u0001, \u0002, or \u0003 elemen ts. In view of Lemma (\u0001. ), w",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 646,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "corresp onding",
+          "heading": false
+        },
+        {
+          "term": "cen tral",
+          "heading": false
+        },
+        {
+          "term": "eyl group",
+          "heading": false
+        },
+        {
+          "term": "represen tation",
+          "heading": false
+        },
+        {
+          "term": "irreducible represen",
+          "heading": false
+        },
+        {
+          "term": "irreducible haracter",
+          "heading": false
+        },
+        {
+          "term": "constan",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebra",
+          "heading": false
+        }
+      ],
+      "extract": "\u0001\u0004 Ar un Ram It is a standard fact ([Bou] Chap. IV x\u0002 Ex. \u0002\u0003-\u0002\u0004 or [CR]) that the Iw ahori-Hec k e algebra H (q \u0002 ) corresp onding to a W eyl group W is split- semisimple and its irreducible represen tations can b e indexed b y the same set ^ W that indexes the irreducible represen tations of W . F ollo wing the standard notation, if w \u0002 W then T w = T i \u0001 \u0001 \u0001 \u0001 T i p where w = s i \u0001 \u0001 \u0001 \u0001 s i p is a reduced",
+      "extractCut": true
+    },
+    {
+      "id": "page-015",
+      "number": null,
+      "title": "Page 15",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 499,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cen tral",
+          "heading": false
+        },
+        {
+          "term": "tral elemen",
+          "heading": false
+        },
+        {
+          "term": "eigen alues",
+          "heading": false
+        },
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "app ears",
+          "heading": false
+        },
+        {
+          "term": "ection represen",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebras",
+          "heading": false
+        },
+        {
+          "term": "represen tation",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0001\u0005 n um b er of short (resp. long) ro ots in R k is the same as the n um b er of fac- tors T i j in the pro duct T w k;0 = T i \u0001 \u0001 \u0001 \u0001 T i N suc h that i j is a short (resp. long) ro ot in R k . (b) The result of Briesk orn-Saito and Deligne sa ys that T w k;0 is cen tral in the braid group when w k ;0 = \u0000\u0001 in the re ection represen tation of the W eyl group W k . It follo ws that T w",
+      "extractCut": true
+    },
+    {
+      "id": "page-016",
+      "number": null,
+      "title": "Page 16",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 518,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebra",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "pro",
+          "heading": false
+        }
+      ],
+      "extract": "\u0001\u0006 Ar un Ram v alue of x when q is sp ecialized to \u0001. Then \u0014 ([T w k;0 ] p=\u0001 ) \u0002 \u0000\u0001 q \u0000q \u0000\u0001 \u0015 q =\u0001 = X \u0002R + k;s s = z k ;s ; \u0014 ([T w k;0 ] q =\u0001 ) \u0002 \u0000\u0001 p \u0000p \u0000\u0001 \u0015 p=\u0001 = X \u0002R + k;` s = z k ;` ; [T w k;0 ] p=q =\u0001 = w k ;0 = z k ;0 ; where z k ;s , z k ;` , and z k ;0 are the cen tral elemen ts of C W k giv en in (\u0002.\u0001). Pr o of. Let us assume, for con v enience, that all ro ots in R k are the same length. In this case w",
+      "extractCut": true
+    },
+    {
+      "id": "page-017",
+      "number": null,
+      "title": "Page 17",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 17,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 357,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "errers diagram",
+          "heading": false
+        },
+        {
+          "term": "shap",
+          "heading": false
+        },
+        {
+          "term": "standar",
+          "heading": false
+        },
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "oup",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0001\u0007 \u0003. Type A n\u0000\u0001 , the symmetric gr oup S n The Weyl gr oup The W eyl group of the ro ot system A n\u0000\u0001 is the symmetric group S n of p erm utations of f\u0001; \u0002 : : : ; ng. The simple transp ositions s i = (i \u0000\u0001; i); \u0002 \u0014 i \u0014 n; generate S n and these elemen ts satisfy the relations s i s j = s j s i ; ji \u0000j j > \u0001; s i s i+\u0001 s i = s i+\u0001 s i s i+\u0001 ; \u0002 \u0014 i \u0014 n \u0000\u0001; s \u0002 i = \u0001; \u0002 \u0014 i \u0014 n: (\u0003:\u0001)",
+      "extractCut": true
+    },
+    {
+      "id": "page-018",
+      "number": null,
+      "title": "Page 18",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 235,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hain",
+          "heading": false
+        },
+        {
+          "term": "whic",
+          "heading": false
+        },
+        {
+          "term": "onds",
+          "heading": false
+        }
+      ],
+      "extract": "\u0001\b Ar un Ram The c hain of ro ot systems A 0 \u0012 A \u0001 \u0012 \u0001 \u0001 \u0001 \u0012 A n\u0000\u0001 corresp onds to the c hain of W eyl groups S \u0001 \u0012 S \u0002 \u0012 \u0001 \u0001 \u0001 \u0012 S n ; where S k denotes the symmetric group of p erm utations of \u0001; \u0002; : : : ; k . The irreducible represen tations of the symmetric group S k are indexed b y the partitions \u0015 suc h that j\u0015j = k . The restriction rule from S k to S k \u0000\u0001 is giv en b y V \u0015 ? y S k S k\u0000\u0001 \u0018 = M \u0016\u0002\u0015 \u0000V \u0016 ;",
+      "extractCut": true
+    },
+    {
+      "id": "page-019",
+      "number": null,
+      "title": "Page 19",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 19,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 407,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "comm ute",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "represen tation",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0001 of the W eyl group S k do es not act b y \u0000\u0001 in the re ection represen tation. F or eac h \u0001 \u0014 k \u0014 n, the set Z k con tains a single elemen t z k ;` , whic h is the cen tral elemen t of C S k giv en b y z k ;` = X \u0002A + k\u0000\u0001 s = X \u0001\u0014i<j \u0014k (i; j ) : (\u0003:\u0004) (The ` here is spurious, as in (\u0002.\u0001a) it only indicates the fact that in the ro ot system A k \u0000\u0001 all ro ots are long). Since the elemen",
+      "extractCut": true
+    },
+    {
+      "id": "page-020",
+      "number": null,
+      "title": "Page 20",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 20,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 530,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eac standard",
+          "heading": false
+        },
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "con ten",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "follo",
+          "heading": false
+        },
+        {
+          "term": "shap",
+          "heading": false
+        }
+      ],
+      "extract": "\u00020 Ar un Ram Prop osition \u0003. . Eac h standard tableau L = (\u0015 (\u0001) ! \u0001 \u0001 \u0001 ! \u0015 (n) ) is determined uniquely b y its w eigh t. Pr o of. Tw o b o xes b and b 0 in a partition \u0015 ha v e the same con ten t only if they lie on the same diagonal. It follo ws easily that, if \u0015 (i) is a partition, then eac h of the b o xes b that can b e added to \u0015 (i) to get a new partition has a di eren t con ten t ct(b). Th us, the shap e \u0015",
+      "extractCut": true
+    },
+    {
+      "id": "page-021",
+      "number": null,
+      "title": "Page 21",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 21,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 521,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pro ofs",
+          "heading": false
+        },
+        {
+          "term": "giv",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "dules",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec",
+          "heading": false
+        },
+        {
+          "term": "oung",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0002\u0001 In the in terests of space w e shall not giv e the pro of of the follo wing theorems here. The pro ofs are essen tially the same as the pro ofs whic h are giv en for Theorem (\u0004.\u0001\u0005) and Theorem (\u0004.\u0001\b). Theorem \u0003.\u0001\u0002. (Y oung [Y]) Let \u0015 b e a partition suc h that j\u0015j = n. De ne an action of eac h generator s \u0002 ; : : : ; s n of the symmetric group S n on V \u0015 b y de ning s i v L = (s i )",
+      "extractCut": true
+    },
+    {
+      "id": "page-022",
+      "number": null,
+      "title": "Page 22",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 22,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 556,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pro ofs",
+          "heading": false
+        },
+        {
+          "term": "comm ute",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "giv",
+          "heading": false
+        }
+      ],
+      "extract": "\u0002\u0002 Ar un Ram Since the elemen ts z k , \u0002 \u0014 k \u0014 n, all comm ute in H A n\u0000\u0001 (q \u0002 ) it follo ws that the elemen ts M k , \u0002 \u0014 k \u0014 n all comm ute with eac h other. R emark \u0003.\u0001\u0007. Using the relation T \u0002 i = (q \u0000q \u0000\u0001 )T i + \u0001, an easy computation sho ws that M k \u0000\u0001 q \u0000q \u0000\u0001 = k X i=\u0002 T (i\u0000\u0001;k ) ; (\u0003:\u0001\b) where T (i\u0000\u0001;k ) = T k T k \u0000\u0001 \u0001 \u0001 \u0001 T i+\u0001 T i T i+\u0001 \u0001 \u0001 \u0001 T k . The elemen ts in (\u0003.\u0001\b) are elemen ts used b y Dipp er,",
+      "extractCut": true
+    },
+    {
+      "id": "page-023",
+      "number": null,
+      "title": "Page 23",
+      "level": 1,
+      "pageStart": 23,
+      "pageEnd": 23,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 241,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ahori-hec algebra",
+          "heading": false
+        },
+        {
+          "term": "efsmit",
+          "heading": false
+        },
+        {
+          "term": "dules",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0002\u0003 Theorem \u0003.\u0002\u0002. (Ho efsmit [H]) Let \u0015 b e a partition suc h that j\u0015j = n. De ne an action of eac h generator T \u0002 ; : : : ; T n of the Iw ahori-Hec k e algebra H A n\u0000\u0001 (q \u0002 ) on V \u0015 b y de ning T i v L = (T i ) LL v L + (q \u0000\u0001 + (T i ) LL )v s i L ; \u0002 \u0014 i \u0014 n; where s i L is the same standard tableau as L except that the p ositions of i and i \u0000\u0001 are switc hed in s i L. If s i L is not",
+      "extractCut": true
+    },
+    {
+      "id": "page-024",
+      "number": null,
+      "title": "Page 24",
+      "level": 1,
+      "pageStart": 24,
+      "pageEnd": 24,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 396,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "erm utations",
+          "heading": false
+        },
+        {
+          "term": "shap",
+          "heading": false
+        },
+        {
+          "term": "standar",
+          "heading": false
+        },
+        {
+          "term": "suc",
+          "heading": false
+        }
+      ],
+      "extract": "\u0002\u0004 Ar un Ram \u0004. Type B n , n \u0015 \u0002 The Weyl gr oup The W eyl group W B n of t yp e B n is the group of signed p erm uta- tions of \u0001; \u0002; : : : ; n. More sp eci cally , W B n consists of all p erm utations \u0019 of f\u0000n; : : : ; \u0000\u0001; \u0001; : : : ; ng suc h that \u0019 (\u0000k ) = \u0000\u0019 (k ) for all \u0001 \u0014 k \u0014 n. W e represen t elemen ts of W B n in cycle notation as p erm utations of f\u0000n; : : : ; \u0000\u0001; \u0001; : : : ; ng. The elemen ts s \u0001 = (\u0001; \u0000\u0001);",
+      "extractCut": true
+    },
+    {
+      "id": "page-025",
+      "number": null,
+      "title": "Page 25",
+      "level": 1,
+      "pageStart": 25,
+      "pageEnd": 25,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 331,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hain",
+          "heading": false
+        },
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "double partitions",
+          "heading": false
+        },
+        {
+          "term": "shap",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0002\u0005 is a standard tableau of shap e ((\u0003\u0003\u0002); (\u0004\u0001\u0001)). The chain B 0 \u0012 B \u0001 \u0012 \u0001 \u0001 \u0001 \u0012 B n By con v en tion w e let B 0 = ; b e the empt y ro ot system and B \u0001 = A \u0001 . The c hain of ro ot systems B 0 \u0012 B \u0001 \u0012 \u0001 \u0001 \u0001 \u0012 B n corresp onds to the c hain of W eyl groups f\u0001g \u0012 W B \u0001 \u0012 W B \u0002 \u0012 \u0001 \u0001 \u0001 \u0012 W B n ; (\u0004:\u0003) where W B k denotes the h yp ero ctahedral group of signed p erm utations of \u0001; \u0002; : : :",
+      "extractCut": true
+    },
+    {
+      "id": "page-026",
+      "number": null,
+      "title": "Page 26",
+      "level": 1,
+      "pageStart": 26,
+      "pageEnd": 26,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 284,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ots",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "nalo",
+          "heading": false
+        }
+      ],
+      "extract": "\u0002\u0006 Ar un Ram ο ο ( , ) ο, ( ) ο( , ) ο( , ) ο( , ) ο, ) ( ο ( , ) , ) ( ο( ) , ο, ( ) ο ( , ) ο, ( ) ο( ) , ο( , ) , ( ) ( , ) , ( ) , ) ( Figure (\u0004.\u0004) A nalo gues of Jucys-Murphy elements F ollo wing (\u0002.\u0001), let us compute the sets Z k for this case. In the ro ot system B k , k \u0015 \u0002, w e ha v e b oth long and short ro ots and the longest elemen t w k ;0 = (\u0001; \u0000\u0001)(\u0002; \u0000\u0002) \u0001 \u0001 \u0001 (k ; \u0000k ) of the W eyl group W B k acts b",
+      "extractCut": true
+    },
+    {
+      "id": "page-027",
+      "number": null,
+      "title": "Page 27",
+      "level": 1,
+      "pageStart": 27,
+      "pageEnd": 27,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 440,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "erm utations",
+          "heading": false
+        },
+        {
+          "term": "signed erm",
+          "heading": false
+        },
+        {
+          "term": "double partition",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0002\u0007 all comm ute with eac h other in C W B n , it follo ws that the elemen ts m k ;s = z k ;s \u0000z k \u0000\u0001;s = (k ; \u0000k ); \u0001 \u0014 k \u0014 n; m k ;` = z k ;` \u0000z k \u0000\u0001;` = k X i=\u0002 (i \u0000\u0001; k ) + (i \u0000\u0001; \u0000k )(\u0000(i \u0000\u0001); k ); \u0002 \u0014 k \u0014 n; all comm ute with eac h other in C W B n . R emark \u0004.\u0006. The elemen ts m k ;s and m k ;` are the appropriate B n -analogues of the Jucys-Murph y elemen ts (\u0003.\u0005) for the symmetric",
+      "extractCut": true
+    },
+    {
+      "id": "page-028",
+      "number": null,
+      "title": "Page 28",
+      "level": 1,
+      "pageStart": 28,
+      "pageEnd": 28,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 497,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resp ectiv",
+          "heading": false
+        },
+        {
+          "term": "lab eled",
+          "heading": false
+        },
+        {
+          "term": "dule",
+          "heading": false
+        },
+        {
+          "term": "symmetric groups",
+          "heading": false
+        },
+        {
+          "term": "whic",
+          "heading": false
+        }
+      ],
+      "extract": "\u0002\b Ar un Ram of fa + \u0001; : : : ; k g. Let S a and S b b e the symmetric groups of p erm utations of f\u0001; : : : ; ag and fa + \u0001; : : : ; k g resp ectiv ely . Let V \u0016 b e the irreducible mo dule for the symmetric group S a whic h is lab eled b y the partition \u0016. Extend this mo dule to the group W B a b y letting the signs, i.e. the elemen t (\u0001; \u0000\u0001) act trivially . Let V \u0017 b e the irreducible mo dule for the symmetric",
+      "extractCut": true
+    },
+    {
+      "id": "page-029",
+      "number": null,
+      "title": "Page 29",
+      "level": 1,
+      "pageStart": 29,
+      "pageEnd": 29,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 349,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "form ula",
+          "heading": false
+        },
+        {
+          "term": "xes",
+          "heading": false
+        },
+        {
+          "term": "sgn",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0002 Using (\u0004. ) and (\u0004.\u00010), \u001f (\u0016;\u0017 ) \u0010 P \u0002(B k ) + ` s \u0011 \u001f (\u0016;\u0017 ) (\u0001) = k (k \u0000\u0001)\u001f (\u0016;\u0017 ) ((\u0001; \u0002)) \u001f (\u0016;\u0017 ) (\u0001) = k (k \u0000\u0001) \u0010 \u0000k \u0000\u0002 a\u0000\u0002 \u0001 \u001f (\u0016;;) ((\u0001; \u0002))\u001f (;;\u0017 ) (\u0001) + \u0000k \u0000\u0002 a \u0001 \u001f (\u0016;;) (\u0001)\u001f (;;\u0017 ) ((a + \u0001; a + \u0002)) \u0011 \u0000k a \u0001 \u001f (\u0016;;) (\u0001)\u001f (;;\u0017 ) (\u0001) = k (k \u0000\u0001) \u0012 a(a \u0000\u0001) k (k \u0000\u0001) \u001f \u0016 ((\u0001; \u0002)) \u001f \u0016 (\u0001) + b(b \u0000\u0001) k (k \u0000\u0001) \u001f \u0017 ((a + \u0001; a + \u0002)) \u001f \u0017 (\u0001) \u0013 = \u0002 0 @ \u001f \u0016 \u0010 P \u0002A + a\u0000\u0001 s \u0011 \u001f \u0016 (\u0001) + \u001f \u0017 \u0010",
+      "extractCut": true
+    },
+    {
+      "id": "page-030",
+      "number": null,
+      "title": "Page 30",
+      "level": 1,
+      "pageStart": 30,
+      "pageEnd": 30,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 573,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "supp ose",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "kno",
+          "heading": false
+        },
+        {
+          "term": "double partition",
+          "heading": false
+        }
+      ],
+      "extract": "\u00030 Ar un Ram where, for a double partition (\u0016; \u0017 ), c k (\u0016; \u0017 ) is the triple c k (\u0016; \u0017 ) = (c k ;s (\u0016; \u0017 ); c k ;` (\u0016; \u0017 ); c k ;0 (\u0016; \u0017 )); determined b y Prop osition (\u0004.\b). Note that wt (L) is completely determined b y the n-tuples f wt \u0001 (L) = \u0000ct(L(\u0001)); : : : ; ct (L(n)) \u0001 ; and f wt \u0002 (L) = \u0000sgn (L(\u0001)); : : : ; sgn (L(n)) \u0001 ; since c k ;s (\u0015 (k ) ) = P k i=\u0001 sgn (L(i)), c k ;` (\u0015 (k ) ) = P k i=\u0001 ct (L(i)),",
+      "extractCut": true
+    },
+    {
+      "id": "page-031",
+      "number": null,
+      "title": "Page 31",
+      "level": 1,
+      "pageStart": 31,
+      "pageEnd": 31,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 561,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "form ula",
+          "heading": false
+        },
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "standard tableaux",
+          "heading": false
+        },
+        {
+          "term": "sgn",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0003\u0001 W B \u0001 \u0012 \u0001 \u0001 \u0001 \u0012 W B n . F or eac h double partition ( ; ) suc h that j j + j j = n, let V ( ; ) = C - span fv L j L \u0002 L( ; )g; (\u0004:\u0001\u0002) so that the v ectors v L , indexed b y standard tableaux L of shap e ( ; ), form a seminormal basis of the P n -mo dule V ( ; ) . It follo ws from Lemma (\u0001. ), that for an y c hoice of an isomorphism \b b et w een the path algebra P n and C W B n suc h",
+      "extractCut": true
+    },
+    {
+      "id": "page-032",
+      "number": null,
+      "title": "Page 32",
+      "level": 1,
+      "pageStart": 32,
+      "pageEnd": 32,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 448,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "shap",
+          "heading": false
+        }
+      ],
+      "extract": "\u0003\u0002 Ar un Ram Step \u0001. Let L = (\u0015 (0 ! \u0001 \u0001 \u0001 ! \u0015 (n) ) b e a standard tableau of shap e ( ; ). F or eac h 0 \u0014 k \u0014 n and eac h j \u0002 fs; `; 0g \u0001 \u0014 j \u0014 r k , let p k ;j (\u0015 (k ) ) = Y c k;j (\u0016)\u0006=c k;j (\u0015 (k) ) z k ;j \u0000c k ;j (\u0016) c k ;j (\u0015 (k ) ) \u0000c k ;j (\u0016) ; as in the pro of of Prop osition (\u0001.\u0001\u0002). De ne p L[n\u0000\u0002] = n\u0000\u0002 Y k =\u0001 Y j \u0002fs;`;0g p k ;j (\u0015 (k ) ): (\u0003) If M = (\u0016 (0) ! \u0001 \u0001 \u0001 ! \u0016 (n) ) is another standard tableau of",
+      "extractCut": true
+    },
+    {
+      "id": "page-033",
+      "number": null,
+      "title": "Page 33",
+      "level": 1,
+      "pageStart": 33,
+      "pageEnd": 33,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 574,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "suc",
+          "heading": false
+        },
+        {
+          "term": "dules",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec",
+          "heading": false
+        },
+        {
+          "term": "follo",
+          "heading": false
+        },
+        {
+          "term": "seminormal",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0003\u0003 Step \u0003. Consider the equation s \u0002 n = \u0001. Let b oth sides act on v L and tak e the co e\u000ecien t of v L in the result. W e get the equation (s n ) \u0002 LL + (s n ) LM (s n ) M L = \u0001; where M = s n L. It follo ws that (s n ) LM (s n ) M L = (\u0001 + (s n ) LL )(\u0001 \u0000(s n ) LL ): (\u0004:\u0001\u0007) By Prop osition (\u0001.\u0001\u0002)(b), the v alues of (s n ) LM and (s n ) M L are determined only up to a constan t and w e",
+      "extractCut": true
+    },
+    {
+      "id": "page-034",
+      "number": null,
+      "title": "Page 34",
+      "level": 1,
+      "pageStart": 34,
+      "pageEnd": 34,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 552,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "comm ute",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "follo",
+          "heading": false
+        }
+      ],
+      "extract": "\u0003\u0004 Ar un Ram A nalo gues of Jucys-Murphy elements F or eac h \u0001 \u0014 k \u0014 n, de ne M k = T k \u0001 \u0001 \u0001 T \u0002 T \u0001 T \u0002 \u0001 \u0001 \u0001 T k : (\u0004:\u00020) The longest elemen t w k ;0 in the W eyl group W B k acts b y \u0000\u0001 in the re ection represen tation. F ollo wing (\u0001.\b) and Prop osition (\u0002.\u0004), w e de ne sets Z k = fz k g, \u0001 \u0014 k \u0014 n, where z k is the cen tral elemen t of H B k (p \u0002 ; q \u0002 ) giv en b y z k = T w k;0 = M k M k \u0000\u0001 \u0001 \u0001 \u0001 M \u0002 M \u0001 :",
+      "extractCut": true
+    },
+    {
+      "id": "page-035",
+      "number": null,
+      "title": "Page 35",
+      "level": 1,
+      "pageStart": 35,
+      "pageEnd": 35,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 535,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "follo",
+          "heading": false
+        },
+        {
+          "term": "dules",
+          "heading": false
+        },
+        {
+          "term": "ned",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0003\u0005 if L = (\u0015 (\u0001) ! \u0001 \u0001 \u0001 ! \u0015 (n) ) is a standard tableau. F or eac h \u0002 \u0014 k \u0014 n and eac h standard tableau L of size n, de ne (T k ) LL = q \u0000q \u0000\u0001 \u0001 \u0000CT (L(k \u0000\u0001)) CT (L(k )) where CT(b) = sgn (L(k ))p sgn (L(k )) q \u0002ct (L(k )) ; (\u0004:\u0002\u0005) if b is a b o x in a shap e \u0015 = ( ; ). Theorem \u0004.\u0002\u0006. Let ( ; ) b e a double partition suc h that j j + j j = n. De ne an action of eac h generator T \u0001 ; : :",
+      "extractCut": true
+    },
+    {
+      "id": "page-036",
+      "number": null,
+      "title": "Page 36",
+      "level": 1,
+      "pageStart": 36,
+      "pageEnd": 36,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 472,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "erm utations",
+          "heading": false
+        },
+        {
+          "term": "eyl group",
+          "heading": false
+        },
+        {
+          "term": "shap",
+          "heading": false
+        },
+        {
+          "term": "standard tableau",
+          "heading": false
+        }
+      ],
+      "extract": "\u0003\u0006 Ar un Ram \u0005. Type D n ; n \u0015 \u0004 The Weyl gr oup The W eyl group W D n of t yp e D n is the group of signed p erm utations of f\u0001; \u0002; : : : ; ng with an ev en n um b er of signs. More sp eci cally , W D n consists of all p erm utations \u0019 of f\u0000n; : : : ; \u0000\u0001; \u0001; : : : ; ng suc h that \u0019 (\u0000k ) = \u0000\u0019 (k ) for all \u0001 \u0014 k \u0014 n, and an ev en n um b er of the elemen ts of f\u0019 (\u0001); \u0019 (\u0002); : : : ; \u0019 (n)g are negativ e. W e represen",
+      "extractCut": true
+    },
+    {
+      "id": "page-037",
+      "number": null,
+      "title": "Page 37",
+      "level": 1,
+      "pageStart": 37,
+      "pageEnd": 37,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 586,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ector space",
+          "heading": false
+        },
+        {
+          "term": "partition suc",
+          "heading": false
+        },
+        {
+          "term": "sgn",
+          "heading": false
+        },
+        {
+          "term": "double partition",
+          "heading": false
+        },
+        {
+          "term": "ose",
+          "heading": false
+        },
+        {
+          "term": "follo",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0003\u0007 One nds that it is more natural to use the represen tation theory of the W eyl groups W B n and the fact that W D n is a normal subgroup of index \u0002 in W B n rather than to try to c ho ose an appropriate c hain of ro ot systems leading up to D n . The reason for this is that one w an ts to ha v e an approac h that treats all of the groups W D n , n \u0015 \u0004, uniformly . Otherwise one m ust",
+      "extractCut": true
+    },
+    {
+      "id": "page-038",
+      "number": null,
+      "title": "Page 38",
+      "level": 1,
+      "pageStart": 38,
+      "pageEnd": 38,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 517,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dules",
+          "heading": false
+        },
+        {
+          "term": "quotien spaces",
+          "heading": false
+        },
+        {
+          "term": "partitions suc",
+          "heading": false
+        },
+        {
+          "term": "olution",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        }
+      ],
+      "extract": "\u0003\b Ar un Ram Prop osition \u0005.\b. (a) F or eac h pair of partitions ( ; ) suc h that j j + j j = n, V ( ; ) and V ( ; ) are isomorphic W D n -mo dules. (b) F or eac h partition suc h that \u0002j j = n, the subspaces V ( ; ) \u0006 are W D n -submo dules of V ( ; ) , and V ( ; ) \u0018 = V ( ; ) + \b V ( ; ) \u0000; as W D n -mo dules. Theorem \u0005. . (Y oung [Y]) The mo dules V ( ; ) , where ( ; ) runs o v er all unordered pairs of",
+      "extractCut": true
+    },
+    {
+      "id": "page-039",
+      "number": null,
+      "title": "Page 39",
+      "level": 1,
+      "pageStart": 39,
+      "pageEnd": 39,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 513,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "standard tableau",
+          "heading": false
+        },
+        {
+          "term": "standard tableaux",
+          "heading": false
+        },
+        {
+          "term": "sgn",
+          "heading": false
+        },
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "shap",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0003 where elemen ts of W D n are written in cycle notation as p erm utations of f\u0000n; : : : ; \u0000\u0001; \u0001; : : : ; ng. Then the elemen ts ~ m k ;\u0001 and ~ m k ;\u0002 all comm ute with eac h other in C W D n and they act in the represen tations V ( ; ) and V ( ; ) \u0006 from (\u0005.\u0006) and (\u0005.\u0007) b y ~ m k ;\u0001 v L = sgn (L(\u0001))sgn (L(k ))v L ; for all standard tableaux L, and ~ m k ;\u0001 v \u0006 L = sgn (L(\u0001))sgn (L(k ))v",
+      "extractCut": true
+    },
+    {
+      "id": "page-040",
+      "number": null,
+      "title": "Page 40",
+      "level": 1,
+      "pageStart": 40,
+      "pageEnd": 40,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 634,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ahori-hec algebra",
+          "heading": false
+        },
+        {
+          "term": "eac",
+          "heading": false
+        },
+        {
+          "term": "giv",
+          "heading": false
+        },
+        {
+          "term": "ciativ",
+          "heading": false
+        }
+      ],
+      "extract": "\u00040 Ar un Ram Let q b e an indeterminate. The Iw ahori-Hec k e algebra H D n (q \u0002 ) of t yp e D n is the asso ciativ e algebra with \u0001 o v er the eld C (q ) giv en b y generators ~ T \u0001 ; ~ T \u0002 ; : : : ; ~ T n and relations ~ T i ~ T j = ~ T j ~ T i ; ji \u0000j j > \u0001; i; j > \u0001; ~ T \u0001 ~ T j = ~ T j ~ T \u0001 ; if j \u0006= \u0003; ~ T \u0001 ~ T \u0003 ~ T \u0001 = ~ T \u0003 ~ T \u0001 ~ T \u0003 ; ~ T i ~ T i+\u0001 ~ T i = ~ T i+\u0001 ~ T i ~ T i+\u0001 ; \u0002 \u0014 i \u0014 n \u0000\u0001; ~ T \u0002 i",
+      "extractCut": true
+    },
+    {
+      "id": "page-041",
+      "number": null,
+      "title": "Page 41",
+      "level": 1,
+      "pageStart": 41,
+      "pageEnd": 41,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 527,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "partitions suc",
+          "heading": false
+        },
+        {
+          "term": "dules",
+          "heading": false
+        },
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "elemen",
+          "heading": false
+        },
+        {
+          "term": "efsmit",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0004\u0001 If n is ev en, and is a partition suc h that \u0002j j = n, de ne V ( ; ) \u0006 as in (\u0005.\u0007) except o v er the eld C ( q ). The follo wing results can b e pro v ed b y \\setting q = \u0001\" and then using Prop osition (\u0005.\b) and Theorem (\u0005. ). Prop osition \u0005.\u0001\b. (Ho efsmit [H], Lemmas \u0002.\u0003.\u0003 and \u0002.\u0003.\u0005) (a) F or eac h pair of partitions ( ; ) suc h that j j + j j = n, V ( ; ) and V ( ; ) are isomorphic",
+      "extractCut": true
+    },
+    {
+      "id": "page-042",
+      "number": null,
+      "title": "Page 42",
+      "level": 1,
+      "pageStart": 42,
+      "pageEnd": 42,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 252,
+      "summary": null,
+      "keywords": [],
+      "extract": "\u0004\u0002 Ar un Ram C T (L(\u0001)) = \u0006\u0001. F or k = \u0002, observ e that ~ M \u0002 = ~ T s \u0002 ~ T s \u0001 = T s \u0002 T s \u0001 T s \u0002 T s \u0001 = M \u0002 M \u0001 . F or \u0003 \u0014 k \u0014 n, note that T s \u0001 comm utes with T s \u0003 ; T s \u0004 ; : : : in H B n (\u0001; q \u0002 ), and th us ~ M k = ~ T s k ~ T s k\u0000\u0001 \u0001 \u0001 \u0001 ~ T s \u0003 ~ T s \u0002 ~ T s \u0001 ~ T s \u0003 ~ T s \u0004 \u0001 \u0001 \u0001 ~ T s k\u0000\u0001 ~ T s k = T s k T s k\u0000\u0001 \u0001 \u0001 \u0001 T s \u0003 T s \u0002 (T s \u0001 T s \u0002 T s \u0001 )T s \u0003 T s \u0004 \u0001 \u0001 \u0001 T s k\u0000\u0001 T s k = T s k T s k\u0000\u0001 \u0001 \u0001",
+      "extractCut": true
+    },
+    {
+      "id": "page-043",
+      "number": null,
+      "title": "Page 43",
+      "level": 1,
+      "pageStart": 43,
+      "pageEnd": 43,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 323,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "dihedral group",
+          "heading": false
+        },
+        {
+          "term": "corresp",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0004\u0003 \u0006. Type G \u0002 The chain A 0 \u0012 A \u0001 \u0012 G \u0002 The W eyl group W G \u0002 is the dihedral group of order \u0001\u0002. The group W G \u0002 can b e presen ted b y generators s \u0001 ; s \u0002 and relations s \u0001 s \u0002 s \u0001 s \u0002 s \u0001 s \u0002 = s \u0002 s \u0001 s \u0002 s \u0001 s \u0002 s \u0001 ; and s \u0002 i = \u0001; for i = \u0001; \u0002. The irreducible represen tations of the dihedral group W G \u0002 can b e indexed b y the lab els ^ G \u0002 = f\u001e \u0001;0 ; \u001e \u0001;\u0006 ; \u001e 0 \u0001;\u0003 ; \u001e 00 \u0001;\u0003",
+      "extractCut": true
+    },
+    {
+      "id": "page-044",
+      "number": null,
+      "title": "Page 44",
+      "level": 1,
+      "pageStart": 44,
+      "pageEnd": 44,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 459,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ollo wing",
+          "heading": false
+        },
+        {
+          "term": "longest elemen",
+          "heading": false
+        },
+        {
+          "term": "ection represen",
+          "heading": false
+        }
+      ],
+      "extract": "\u0004\u0004 Ar un Ram A nalo gues of Jucys-Murphy elements F ollo wing (\u0001.\b) and (\u0002.\u0001), let us compute the sets Z k for this case. In the ro ot system A \u0001 all ro ots are the same length and the longest elemen t w \u0001;0 in the W eyl group S \u0002 acts b y \u0000\u0001 in the re ection represen tation. In the ro ot system G \u0002 w e ha v e b oth long and short ro ots and the longest elemen t w \u0002;0 = s \u0001 s \u0002 s \u0001 s \u0002 s \u0001 s \u0002 of the W eyl group W G",
+      "extractCut": true
+    },
+    {
+      "id": "page-045",
+      "number": null,
+      "title": "Page 45",
+      "level": 1,
+      "pageStart": 45,
+      "pageEnd": 45,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 507,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "seminormal",
+          "heading": false
+        },
+        {
+          "term": "eled",
+          "heading": false
+        },
+        {
+          "term": "haracter",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0004\u0005 so that c k ;j (\u0016) = \u001f \u0016 (z k ;j )=\u001f \u0016 (\u0001) where \u001f \u0016 denotes the irreducible c haracter lab eled b y \u0016. The weight of a path L = ( ! \u0015 (\u0001) ! \u0015 (\u0002) ) in the graph \u0000is wt (L) = \u0000c \u0001;0 (\u0015 (\u0001) ); c \u0002;s (\u0015 (\u0002) ); c \u0002;` (\u0015 (\u0002) ); c \u0002;0 (\u0015 (\u0002) ) \u0001 : (\u0006:\u0003) Prop osition \u0006.\u0004. Eac h path L = ( ! \u0015 (\u0001) ! \u0015 (\u0002) ) in \u0000is distinguished b y its w eigh t, i.e., if L and M are paths in \u0000and L \u0006= M then",
+      "extractCut": true
+    },
+    {
+      "id": "page-046",
+      "number": null,
+      "title": "Page 46",
+      "level": 1,
+      "pageStart": 46,
+      "pageEnd": 46,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 512,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "prop osition",
+          "heading": false
+        },
+        {
+          "term": "cien",
+          "heading": false
+        },
+        {
+          "term": "oth sides",
+          "heading": false
+        },
+        {
+          "term": "follo",
+          "heading": false
+        },
+        {
+          "term": "tries",
+          "heading": false
+        }
+      ],
+      "extract": "\u0004\u0006 Ar un Ram \u001e \u0002;\u0001 (s \u0001 ) = \u0012 \u0001 0 0 \u0000\u0001 \u0013 \u001e \u0002;\u0001 (s \u0002 ) = 0 @ \u0001 \u0002 \u0001 \u0002 \u0003 \u0002 \u0000\u0001 \u0002 \u0001 A \u001e \u0002;\u0002 (s \u0001 ) = \u0012 \u0001 0 0 \u0000\u0001 \u0013 \u001e \u0002;\u0002 (s \u0002 ) = 0 @ \u0000\u0001 \u0002 \u0003 \u0002 \u0001 \u0002 \u0001 \u0002 \u0001 A : Pr o of. F or an y t w o paths M and L in the graph \u0000whic h end at the same lab el \u0015. Let (s k ) M L denote the co e\u000ecien t of v M in s k v L . The constan t (s k ) M L is a matrix en try in the matrix for s k in the irreducible represen tation lab eled b y \u0015. It",
+      "extractCut": true
+    },
+    {
+      "id": "page-047",
+      "number": null,
+      "title": "Page 47",
+      "level": 1,
+      "pageStart": 47,
+      "pageEnd": 47,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 492,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "longest elemen",
+          "heading": false
+        },
+        {
+          "term": "ahori-hec algebra",
+          "heading": false
+        },
+        {
+          "term": "seminormal",
+          "heading": false
+        },
+        {
+          "term": "eyl group",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0004\u0007 The Iw ahori-Hec k e algebra H G \u0002 (p \u0002 ; q \u0002 ) Let p; q b e indeterminates. The Iw ahori-Hec k e algebra H G \u0002 (p \u0002 ; q \u0002 ) of t yp e G \u0002 is the asso ciativ e algebra with \u0001 o v er the eld C ( p; q ) giv en b y generators T \u0001 ; T \u0002 and relations T \u0001 T \u0002 T \u0001 T \u0002 T \u0001 T \u0002 = T \u0002 T \u0001 T \u0002 T \u0001 T \u0002 T \u0001 ; T \u0002 \u0001 = (p \u0000p \u0000\u0001 )T \u0001 + \u0001; and T \u0002 \u0002 = (q \u0000q \u0000\u0001 )T \u0002 + \u0001: (\u0006:\b) A nalo gues of",
+      "extractCut": true
+    },
+    {
+      "id": "page-048",
+      "number": null,
+      "title": "Page 48",
+      "level": 1,
+      "pageStart": 48,
+      "pageEnd": 48,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 396,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "giv",
+          "heading": false
+        },
+        {
+          "term": "pro",
+          "heading": false
+        },
+        {
+          "term": "ose",
+          "heading": false
+        }
+      ],
+      "extract": "\u0004\b Ar un Ram are giv en explicitly b y \u001e \u0001;0 (T \u0001 ) = (p); \u001e \u0001;\u0006 (T \u0001 ) = (\u0000p \u0000\u0001 ); \u001e 0 \u0001;\u0003 (T \u0001 ) = (p); \u001e 00 \u0001;\u0003 (T \u0001 ) = (\u0000p \u0000\u0001 ); \u001e \u0002;\u0001 (T \u0001 ) = \u0012 p 0 0 \u0000p \u0000\u0001 \u0013 \u001e \u0002;\u0002 (T \u0001 ) = \u0012 p 0 0 \u0000p \u0000\u0001 \u0013 \u001e \u0001;0 (T \u0002 ) = (q ); \u001e \u0001;\u0006 (T \u0002 ) = (\u0000q \u0000\u0001 ); \u001e 0 \u0001;\u0003 (T \u0002 ) = (\u0000q \u0000\u0001 ); \u001e 00 \u0001;\u0003 (T \u0002 ) = (q ); \u001e \u0002;\u0001 (T \u0002 ) = \u0012 a b c d \u0013 \u001e \u0002;\u0002 (T \u0002 ) = \u0012 x y z w \u0013 where a = \u0001 + p \u0000\u0001 (q \u0000q \u0000\u0001 ) p + p \u0000\u0001 ; b = q \u0000a; c = q \u0000\u0001 + a; d = (q",
+      "extractCut": true
+    },
+    {
+      "id": "page-049",
+      "number": null,
+      "title": "Page 49",
+      "level": 1,
+      "pageStart": 49,
+      "pageEnd": 49,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 217,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "alues",
+          "heading": false
+        },
+        {
+          "term": "follo",
+          "heading": false
+        },
+        {
+          "term": "statemen",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0004 Since these represen tations are irreducible it follo ws that (T \u0002 ) LM \u0006= 0. Di- viding b y (T \u0002 ) LM and using the fact that (T \u0001 ) LL = p and (T \u0001 ) M M = \u0000p \u0000\u0001 , w e get the equation \u0000c \u0002;0 (\u0015) = p(T \u0002 ) LL \u0000p \u0000\u0001 (T \u0002 ) M M : (i) No w, the equation T \u0002 \u0002 = (q \u0000q \u0000\u0001 )T \u0002 + \u0001 forces that the trace of the matrix of T \u0002 is q \u0000q \u0000\u0001 , and so (T \u0002 ) LL + (T \u0002 ) M M = q \u0000q \u0000\u0001 : (ii) The v",
+      "extractCut": true
+    },
+    {
+      "id": "page-050",
+      "number": null,
+      "title": "Page 50",
+      "level": 1,
+      "pageStart": 50,
+      "pageEnd": 50,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 430,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hec algebras",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "dipp",
+          "heading": false
+        },
+        {
+          "term": "ondon",
+          "heading": false
+        },
+        {
+          "term": "lgebr",
+          "heading": false
+        },
+        {
+          "term": "james",
+          "heading": false
+        },
+        {
+          "term": "ariki",
+          "heading": false
+        }
+      ],
+      "extract": "\u00050 Ar un Ram \u0006. References [Ar] S. Ariki, Represen tation theory of a Hec k e algebra of G(r ; p; n), J. of A lgebr a \u0001\u0007\u0007 (\u0001 \u0005), \u0001\u0006\u0004-\u0001\b\u0005. [AK] S. Ariki and K. Koik e, A Hec k e algebra of (Z =r Z ) o S n and construction of its irreducible represen tations, A dv. in Math. \u00010\u0006 (\u0001 \u0004), \u0002\u0001\u0006-\u0002\u0004\u0003. [Bou] N. Bourbaki, Gr oup es et alg \u0012 ebr es de Lie, Chap. IV, V, VI, Hermann, P aris, \u0001 \u0006\b. [BM] M. Brou \u0013 e and G. Malle,",
+      "extractCut": true
+    },
+    {
+      "id": "page-051",
+      "number": null,
+      "title": "Page 51",
+      "level": 1,
+      "pageStart": 51,
+      "pageEnd": 51,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 415,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cen tralizer",
+          "heading": false
+        },
+        {
+          "term": "lgebr",
+          "heading": false
+        },
+        {
+          "term": "represen tations",
+          "heading": false
+        },
+        {
+          "term": "hec algebras",
+          "heading": false
+        },
+        {
+          "term": "oung",
+          "heading": false
+        },
+        {
+          "term": "murph",
+          "heading": false
+        },
+        {
+          "term": "symmetric groups",
+          "heading": false
+        },
+        {
+          "term": "lithuanian",
+          "heading": false
+        }
+      ],
+      "extract": "Seminormal represent a tions \u0005\u0001 [JK] G. James and A. Kerb er, The r epr esentation the ory of the symmetric gr oup, Encyclop edia of Mathematics and it Applications \u0001\u0006, Addison W esley , Reading, Mass. \u0001 \b\u0001. [Ju\u0001] A.A. Jucys, On the Y oung op erators of symmetric groups, Lithuanian Physics Journal \u0006 (\u0001 \u0006\u0006), \u0001\u0006\u0003-\u0001\b0. [Ju\u0002] A.A. Jucys, F actorisation of Y oung's pro jection op erators of symmetric groups, Lithuanian",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "represen elemen",
+      "heading": false
+    },
+    {
+      "term": "seminormal represen",
+      "heading": false
+    },
+    {
+      "term": "jucys-murph elemen",
+      "heading": false
+    },
+    {
+      "term": "onding elemen",
+      "heading": false
+    },
+    {
+      "term": "tral elemen",
+      "heading": false
+    },
+    {
+      "term": "murph elemen",
+      "heading": false
+    },
+    {
+      "term": "longest elemen",
+      "heading": false
+    },
+    {
+      "term": "represen tations",
+      "heading": false
+    },
+    {
+      "term": "ecial elemen",
+      "heading": false
+    },
+    {
+      "term": "irreducible seminormal",
+      "heading": false
+    },
+    {
+      "term": "oung seminormal",
+      "heading": false
+    },
+    {
+      "term": "eac standard",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 25,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 26,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 27,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 28,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 29,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 30,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 31,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 32,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 33,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 34,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 35,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 36,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 37,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 38,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 39,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 40,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 41,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 42,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 43,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 44,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 45,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 46,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 47,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 48,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 49,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 50,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 51,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 51,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p50); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 51 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-9511223v1"
+  }
+}

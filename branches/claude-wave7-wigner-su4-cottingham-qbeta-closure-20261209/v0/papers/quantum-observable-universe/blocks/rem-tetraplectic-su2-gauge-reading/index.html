@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:tetraplectic-su2-gauge-reading</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-tetraplectic-su2-gauge-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tetraplectic-su2-gauge-reading",
+  "kind": "remark",
+  "title": "The Reeb triad as an internal $\\mathrm{SU}(2)$, and what it is not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-bring-cone-reeb-quaternionic-twist",
+    "papers/quantum-observable-universe/blocks/def-quaternionic-spectral-resolvents"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/lem-bring-cone-reeb-quaternionic-twist",
+  "cites": [
+    "references/morita1982",
+    "references/fothleitner2003"
+  ],
+  "tags": [
+    "tetraplectic",
+    "su2",
+    "left-right-symmetric",
+    "electroweak",
+    "gauge-structure",
+    "scope-limit",
+    "reeb-triad"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuaternionicElectroweak.su2L_su2R_commute",
+  "sorryFree": true,
+  "text": "tetraplectic-su2-gauge-reading.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-tetraplectic-su2-gauge-reading/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:tetraplectic-su2-gauge-reading</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-tetraplectic-su2-gauge-reading</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:tetraplectic-su2-gauge-reading">en/quantum-observable-universe/#rem:tetraplectic-su2-gauge-reading</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The Reeb triad as an internal <code class="language-math math-inline">\mathrm{SU}(2)</code>, and what it is not.</strong> The bracket <code class="language-math math-inline">[M_i, M_j] = 2M_k</code> is a theorem about the quaternions. Reading it
+as a <em>physical</em> symmetry is a separate step, and this remark keeps the two
+apart.</p>
+<p>A prior scope is settled first. The compact <code class="language-math math-inline">\mathfrak{su}(2)</code> triad lives on
+the quaternionic model <code class="language-math math-inline">\mathbb{H} = \mathbb{C}^2</code>, not on the link of the
+Bring cone: that link is <code class="language-math math-inline">UT(\Sigma_4)</code>, whose Reeb triad is the split
+<code class="language-math math-inline">\mathfrak{sl}_2(\mathbb{R})</code>
+(<a href="../../../../../en/quantum-observable-universe/#lem:bring-cone-reeb-quaternionic-twist">the Reeb twist lemma</a>). So the
+<code class="language-math math-inline">\mathrm{SU}(2)</code> read here is the structure group of a bundle over the
+localized states, which is the one place it survives in this layer — it is not
+a triad of Reeb fields on the link, and nothing below depends on its being
+one.</p>
+<p>The reading is: the Reeb flow along the fibres of the Bring cone carries an
+internal <code class="language-math math-inline">\mathrm{SU}(2)</code> structure on the localized states, so that the
+<a href="../../../../../en/quantum-observable-universe/#def:quaternionic-spectral-resolvents">quaternionic spectral resolvents</a>,
+which already take values in <code class="language-math math-inline">\mathrm{Im}\,\mathbb{H}</code>, are sections of a
+bundle whose structure group is the one the triad generates. On the formal
+side this is the unit-quaternion picture: <code class="language-math math-inline">\mathrm{SU}(2)</code> is
+<code class="language-math math-inline">\{q \in \mathbb{H} : |q|^2 = 1\}</code>, acting on a quaternionic state <code class="language-math math-inline">\psi</code> by
+<code class="language-math math-inline">\psi \mapsto g\psi</code> on the left and <code class="language-math math-inline">\psi \mapsto \psi g</code> on the right, and
+the two actions commute. A quaternion's four real degrees of freedom are two
+complex ones, so <code class="language-math math-inline">\psi</code> is an <code class="language-math math-inline">\mathrm{SU}(2)</code> doublet, and the <code class="language-math math-inline">\mathrm{U}(1)</code>
+generated by a single imaginary unit sits inside that <code class="language-math math-inline">\mathrm{SU}(2)</code> — the
+electroweak alignment.</p>
+<p>Two limits are worth stating plainly.</p>
+<p>First, the identification of the Reeb <code class="language-math math-inline">\mathrm{SU}(2)</code> with a gauge symmetry
+of the physical theory is interpretive. The bracket forces the Lie algebra; it
+does not by itself say which field the algebra acts on.</p>
+<p>Second, the triad is an <code class="language-math math-inline">\mathrm{SU}(2)</code> and nothing larger. Its three Reeb
+fields are the three dimensions of <code class="language-math math-inline">\mathfrak{su}(2)</code>, the adjoint — not a
+three-dimensional fundamental representation. This layer is therefore not a
+source of colour, and reading the count "three" as evidence for
+<code class="language-math math-inline">\mathrm{SU}(3)</code> would be an equivocation between the adjoint and the
+fundamental.</p>
+<p>The first limit has a testable consequence, which is what keeps it from being
+a disclaimer. Morita's quaternionic formulation of the
+Weinberg–Salam theory <span class="cite" data-keys="morita1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/morita1982/">Morita 1982</a>]</span> builds fermions and Higgs mesons over
+<code class="language-math math-inline">\mathbb{H}</code> and finds that what it reproduces is not the Standard Model gauge
+group but the <strong>left–right symmetric</strong> one,
+<code class="language-math math-inline">\mathrm{SU}(2)_L \times \mathrm{SU}(2)_R \times \mathrm{U}(1)</code> — precisely
+because both the left and the right unit-quaternion actions are available and
+neither is distinguished by the algebra. The same is true of the Reeb triad
+here: the construction has no way to prefer <code class="language-math math-inline">g\psi</code> over <code class="language-math math-inline">\psi g</code>.</p>
+<p>So if the Reeb <code class="language-math math-inline">\mathrm{SU}(2)</code> is the electroweak <code class="language-math math-inline">\mathrm{SU}(2)</code>, the
+framework inherits a left–right symmetric gauge sector and owes an account of
+how the right-handed factor is broken — Morita correlates that breakdown with
+the existence of a Fock space for gauge singlets but not for quaternionic
+states. That consequence is checkable against the framework, so the
+identification is falsifiable and not only interpretive.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/tetraplectic-su2-gauge-reading.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/tetraplectic-su2-gauge-reading.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:tetraplectic-su2-gauge-reading</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The Reeb triad as an internal $\mathrm{SU}(2)$, and what it is not</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-bring-cone-reeb-quaternionic-twist</li><li>papers/quantum-observable-universe/blocks/def-quaternionic-spectral-resolvents</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/lem-bring-cone-reeb-quaternionic-twist</dd>
+<dt>cites</dt><dd><ul><li>references/morita1982</li><li>references/fothleitner2003</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tetraplectic</li><li>su2</li><li>left-right-symmetric</li><li>electroweak</li><li>gauge-structure</li><li>scope-limit</li><li>reeb-triad</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.QuaternionicElectroweak.su2L_su2R_commute</dd>
+<dt>sorryFree</dt><dd>true</dd>
+<dt>text</dt><dd>tetraplectic-su2-gauge-reading.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

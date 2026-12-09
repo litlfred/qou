@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zezz",
+  "dcterms:title": "A_ω route 1: GGM 3d-index of 4₁ — tetrahedron-index q-series, integer Stokes candidates (dup of #3805 authorized)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T20:20:36Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zezz--a-%CF%89-route-1-ggm-3d-index-of-4-tetrahedron-index-q.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-17 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** Route 1 delivered: the exact tetrahedron index and the 4₁ total 3d-index (DGG anchor 4.20 reproduced 2026-10-10). The \"integer Stokes candidate\" read-off is the dictionary question in qou-3ent/bvgw.\n\nEvidence: `qbeta-g3-tetrahedron-index-exact.witness.json` (3/3: triality, cross-implementation, substrate) and the 4₁ assembly (see 8j0d, re-run reproduced) both landed. Commit `c45c6ab1de` created the route.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

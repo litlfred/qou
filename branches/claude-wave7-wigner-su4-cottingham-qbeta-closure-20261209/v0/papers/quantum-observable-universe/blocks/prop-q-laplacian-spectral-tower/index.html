@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:q-laplacian-spectral-tower</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-laplacian-spectral-tower",
+  "kind": "proposition",
+  "title": "The $q$-Laplacian spectral tower $[k]_q^2$ and its root-of-unity (Verlinde/ADE) truncation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-harmonic-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-laplacian-spectral-tower"
+  ],
+  "cites": [
+    "references/verlinde1988",
+    "references/reshetikhin1991",
+    "references/kassel1995",
+    "references/kazhdan-lusztig1993-tensor-i"
+  ],
+  "tags": [
+    "q-laplacian",
+    "q-integer",
+    "spectral-tower",
+    "root-of-unity",
+    "verlinde",
+    "ade-quantum-dimension",
+    "fibre-level",
+    "unifying"
+  ],
+  "leanRef": "qou:QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower_statement",
+  "text": "q-laplacian-spectral-tower.md",
+  "leanSource": "q-laplacian-spectral-tower.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:q-laplacian-spectral-tower</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:q-laplacian-spectral-tower">en/quantum-observable-universe/#prop:q-laplacian-spectral-tower</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.110</span> <strong>The <code class="language-math math-inline">q</code>-Laplacian spectral tower <code class="language-math math-inline">[k]_q^2</code> and its root-of-unity (Verlinde/ADE) truncation.</strong> Realise the <code class="language-math math-inline">q</code>-Laplacian on the monomials <code class="language-math math-inline">z^k</code> as <code class="language-math math-inline">\Delta_q = -(zD_q)^2</code>, with the symmetric <code class="language-math math-inline">q</code>-derivative <code class="language-math math-inline">D_q f(z) = \bigl(f(qz) - f(q^{-1}z)\bigr)/\bigl((q - q^{-1})z\bigr)</code>. In this monomial realisation each <code class="language-math math-inline">z^k</code> is an eigenvector of <code class="language-math math-inline">\Delta_q</code> with eigenvalue <code class="language-math math-inline">-[k]_q^2</code>, so up to sign the spectrum is the <code class="language-math math-inline">q</code>-integer tower</p>
+<pre><code class="language-math math-display">  [k]_q^2, \qquad [k]_q = \frac{q^k - q^{-k}}{q - q^{-1}} \quad (k = 1, 2, 3, \ldots),</code></pre>
+<p>and <code class="language-math math-inline">k = 0</code> gives the constant, <code class="language-math math-inline">q</code>-harmonic, mode.</p>
+<p>At the root of unity <code class="language-math math-inline">q = \zeta_r = e^{i\pi/r}</code> with <code class="language-math math-inline">r \geq 2</code>, and more generally whenever <code class="language-math math-inline">q</code> is a primitive <code class="language-math math-inline">2r</code>-th root of unity in an integral domain, the <code class="language-math math-inline">q</code>-integer <code class="language-math math-inline">[r]_q</code> vanishes, <code class="language-math math-inline">[1]_q, \ldots, [r-1]_q</code> do not, and the nonzero values of the tower truncate to exactly the finite set</p>
+<pre><code class="language-math math-display">  \{\,[1]_q^2, [2]_q^2, \ldots, [r-1]_q^2\,\},</code></pre>
+<p><strong>Remark (not part of the proved statement).</strong> The truncated set is the Verlinde / ADE quantum-dimension data of the truncated representation category. The surviving quantum dimensions are exact algebraic numbers in the cyclotomic field <code class="language-math math-inline">\mathbb{Q}(\zeta_r)</code>. By Kazhdan–Lusztig <span class="cite" data-keys="kazhdan-lusztig1993-tensor-i">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kazhdan-lusztig1993-tensor-i/">Kazhdan and Lusztig 1993</a>]</span>, the semisimplified truncated category is the modular tensor category of level-<code class="language-math math-inline">(r-2)</code> <code class="language-math math-inline">\mathrm{SU}(2)</code> Wess–Zumino–Witten representations. These identifications are cited, not proved here. That equivalence concerns representation categories only; no conformal field theory is constructed here, and the real <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> value <code class="language-math math-inline">q_0</code> is not a root of unity, so it lies outside this truncation.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:q-laplacian-spectral-tower</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $q$-Laplacian spectral tower $[k]_q^2$ and its root-of-unity (Verlinde/ADE) truncation</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-q-harmonic-form</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-q-laplacian-spectral-tower</dd>
+<dt>cites</dt><dd><ul><li>references/verlinde1988</li><li>references/reshetikhin1991</li><li>references/kassel1995</li><li>references/kazhdan-lusztig1993-tensor-i</li></ul></dd>
+<dt>tags</dt><dd><ul><li>q-laplacian</li><li>q-integer</li><li>spectral-tower</li><li>root-of-unity</li><li>verlinde</li><li>ade-quantum-dimension</li><li>fibre-level</li><li>unifying</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower_statement</dd>
+<dt>text</dt><dd>q-laplacian-spectral-tower.md</dd>
+<dt>leanSource</dt><dd>q-laplacian-spectral-tower.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

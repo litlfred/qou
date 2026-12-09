@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
+  "kind": "conjecture",
+  "title": "Equilateral $K_3$ $\\Delta(1232)$ axial meson-exchange coupling for ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ beta decay and two-center Rydberg coupling for $\\mathrm{O\\text{--}H}$ bond dissociation and water latent heat",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-triton-axial-mec-and-zerofit-h2o-lvap"
+  ],
+  "cites": [
+    "references/schiavilla1998",
+    "references/baroni2016",
+    "references/ericson-weise1988",
+    "references/sirlin1967",
+    "references/slater1930",
+    "references/clementi-raimondi1963",
+    "references/heitler-london1927",
+    "references/cusachs1965",
+    "references/bent1961"
+  ],
+  "tags": [
+    "tritium",
+    "beta-decay",
+    "meson-exchange-currents",
+    "covalent-bonding",
+    "slater-screening",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass",
+  "text": "triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md",
+  "provenance": "authored"
+}

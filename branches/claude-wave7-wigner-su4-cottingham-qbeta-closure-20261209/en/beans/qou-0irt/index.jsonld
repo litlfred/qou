@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0irt",
+  "dcterms:title": "Remark interpreting [dappiaggi2024] at rem:cfs-comparison-summary",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:23Z",
+  "dcterms:modified": "2026-11-24T11:41:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vva9/",
+    "dcterms:identifier": "qou-vva9",
+    "dcterms:title": "Remark-interpreting queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0irt--remark-interpreting-dappiaggi2024-at-remcfs-compar.md"
+  },
+  "dcterms:description": "Either drop dappiaggi2024 from the cites array as unused, or add one sentence to rem:cfs-comparison-summary saying what the holographic-mixing/Fock-dynamics limit contributes to the QOU-vs-CFS comparison. As it stands the citation is decorative.\n\nSource: `dappiaggi2024` (bib key; PDF not committed to this repo)\nRelevance: **tangential** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8445, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nClosed post-merge: landed on origin/main in PR #9329 (e25ad4b47a3)."
+}

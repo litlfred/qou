@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-eedq",
+  "dcterms:title": "det(Gram) CONCRETE H_2(q): AdjoinRoot(X²-(q-1)X-q), 2-dim, regTraceForm Gram det = discriminant = (q+1)² = [2]_q² ≠0 ⟺ [2]_q!≠0. Achievable — validates the whole chain at n=2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:29:22Z",
+  "dcterms:modified": "2026-07-25T16:41:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-eedq--detgram-concrete-h-2q-adjoinrootx-q-1x-q-2-dim-reg.md"
+  },
+  "dcterms:description": ""
+}

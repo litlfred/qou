@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:color-superconductivity-borromean</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-color-superconductivity-borromean",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:color-superconductivity-borromean",
+  "kind": "conjecture",
+  "title": "Color superconductivity as Borromean-to-Hopf topological reconfiguration",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover",
+    "papers/quantum-observable-universe/blocks/rem-deconfinement-golden-threshold",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
+  ],
+  "cites": [
+    "references/alford1999"
+  ],
+  "tags": [
+    "tier:E",
+    "color-superconductivity",
+    "diquark",
+    "cooper-pair",
+    "borromean",
+    "hopf",
+    "CFL",
+    "color-flavor-locking",
+    "neutron-star"
+  ],
+  "leanRef": "qou:QOU.Archimedean.first_order_transition",
+  "text": "color-superconductivity-borromean.md",
+  "leanSource": "color-superconductivity-borromean.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-color-superconductivity-borromean/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:color-superconductivity-borromean</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-color-superconductivity-borromean</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:color-superconductivity-borromean">en/quantum-observable-universe/#conj:color-superconductivity-borromean</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Color superconductivity as Borromean-to-Hopf topological reconfiguration.</strong> <em>Let <code class="language-math math-inline">(\mathbf{C}, \varTheta, G, \mathcal{S})</code> be the Descartes universe at <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q = q_0</code>. At baryon densities <code class="language-math math-inline">\rho > \rho_c</code>, the ground state of strange quark matter undergoes a topological phase transition:</em></p>
+<p><em>1. The Borromean linking <code class="language-math math-inline">\mathcal{B}_3</code> of each baryon is disrupted.</em>
+<em>2. Quarks recombine into <a href="../../../../../en/quantum-observable-universe/#def:hopf-diquark">Hopf diquark</a> Cooper pairs <code class="language-math math-inline">D_{[ij]}^{[ab]}</code> in the color-antitriplet channel.</em>
+<em>3. The condensate of all nine flavor-color diquark species spontaneously breaks <code class="language-math math-inline">\mathrm{SU}(3)_c \times \mathrm{SU}(3)_L \times \mathrm{SU}(3)_R</code> to the diagonal <code class="language-math math-inline">\mathrm{SU}(3)_{c+L+R}</code>, realizing color-flavor locking.</em>
+<em>4. The Milnor invariant <code class="language-math math-inline">\bar{\mu}(123)</code> of the Borromean link transitions from <code class="language-math math-inline">1</code> in the confined phase to <code class="language-math math-inline">0</code> in the CFL phase. This serves as the topological order parameter of the transition.</em></p>
+<p><strong>Milnor order parameter.</strong>
+The Borromean link exhibits pairwise linking numbers <code class="language-math math-inline">\mathrm{lk}(i,j) = 0</code> but Milnor triple linking <code class="language-math math-inline">\bar{\mu}(123) = 1</code> (<a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Borromean baryon</a>). This triple invariant defines confinement via inseparability without pairwise linking.</p>
+<p>In the CFL phase, pairs of quarks are Hopf-linked: <code class="language-math math-inline">\mathrm{lk}(i,j) = \pm 1</code> for all <code class="language-math math-inline">i \neq j</code>. The Milnor triple linking becomes <code class="language-math math-inline">\bar{\mu}(123) = 0</code>. Triple inseparability yields to pairwise binding.</p>
+<p>The transition features:</p>
+<table>
+<thead>
+<tr>
+<th>Invariant</th>
+<th>Borromean (confined)</th>
+<th>CFL (superconducting)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\mathrm{lk}(i,j)</code></td>
+<td><code class="language-math math-inline">0</code> for all <code class="language-math math-inline">i \neq j</code></td>
+<td><code class="language-math math-inline">\pm 1</code> for all <code class="language-math math-inline">i \neq j</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\bar{\mu}(123)</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">0</code></td>
+</tr>
+<tr>
+<td>Vol(complement)</td>
+<td><code class="language-math math-inline">7.32772</code></td>
+<td><code class="language-math math-inline">0</code> (torus link)</td>
+</tr>
+<tr>
+<td>Stable diquarks</td>
+<td>No</td>
+<td>Yes (condensate)</td>
+</tr>
+<tr>
+<td>Mass source</td>
+<td>Borromean volume</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-energy">Crossing energy</a></td>
+</tr>
+</tbody>
+</table>
+<p>Continuous interpolation between <code class="language-math math-inline">\bar{\mu} = 1</code> and <code class="language-math math-inline">\bar{\mu} = 0</code> is impossible. The Milnor invariant is a concordance invariant and jumps discontinuously. This forces a first-order topological phase transition.</p>
+<p><strong>Color-tube overlap.</strong>
+The three color tubes of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> (<a href="../../../../../en/quantum-observable-universe/#def:color-tube-coordinates">color tube coordinates</a>) possess a transverse scale set by the resolvent separation <code class="language-math math-inline">|w_k - w_l| \sim |c_r|</code>. At low density, color tubes of adjacent baryons remain isolated. At density <code class="language-math math-inline">\rho</code>, inter-baryon spacing scales as <code class="language-math math-inline">\rho^{-1/3}</code>.</p>
+<p>When <code class="language-math math-inline">\rho^{-1/3} \lesssim |c_r|</code>, adjacent color tubes overlap. A quark in <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-color-tube-fibers">color tube</a> <code class="language-math math-inline">a</code> of baryon <code class="language-math math-inline">1</code> forms a Hopf link with a quark in color tube <code class="language-math math-inline">b</code> of baryon <code class="language-math math-inline">2</code>, yielding a <a href="../../../../../en/quantum-observable-universe/#def:hopf-diquark">Hopf diquark</a>. This inter-baryon Hopf linking disrupts the intra-baryon Borromean structure. Once a quark Hopf-links externally, its internal Borromean triple breaks.</p>
+<p>The cascade proceeds as follows:</p>
+<ol>
+<li>Color tubes overlap at <code class="language-math math-inline">\rho \sim \rho_c</code>.</li>
+<li>Inter-baryon Hopf diquarks form spontaneously.</li>
+<li>Each diquark breaks a Borromean triple, freeing two quarks.</li>
+<li>Freed quarks form new diquarks with neighbors.</li>
+<li>The system rearranges into a Hopf-diquark condensate.</li>
+</ol>
+<p><strong><code class="language-math math-inline">\epsilon^{abc}</code> from linking orientation.</strong>
+In the CFL phase, the pairing pattern locks color and flavor: <code class="language-math math-inline">\langle \mathfrak{q}_i^a \mathfrak{q}_j^b \rangle \propto \epsilon^{abc}\epsilon_{ijk}</code> <span class="cite" data-keys="alford1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/alford1999/">Alford et al. 1999</a>]</span>. This antisymmetric tensor arises from the Hopf linking number.</p>
+<p>The Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> gives linking number <code class="language-math math-inline">\mathrm{lk} = +1</code> for a chosen orientation. Exchanging components reverses the linking number: <code class="language-math math-inline">\mathrm{lk}(a, b) = -\mathrm{lk}(b, a)</code>. For three color tubes <code class="language-math math-inline">(r, g, b)</code>, the three independent diquark orientations produce the antisymmetric tensor:</p>
+<pre><code class="language-math math-display">  \mathrm{lk}(a, b)
+  = 
+  \epsilon^{abc}\delta_{c, \text{spectator}},</code></pre>
+<p>where the "spectator" color <code class="language-math math-inline">c</code> denotes the tube excluded from the diquark. This generates the CFL pairing pattern.</p>
+<p><strong>CFL gap.</strong>
+The superconducting pairing gap <code class="language-math math-inline">\Delta_{\mathrm{CFL}}</code> is the energy threshold required to dissociate a diquark pair. It equals the crossing energy of the binding Hopf link:</p>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{CFL}}
+  = 
+  |\mathfrak{E}_{\mathrm{cross}}(\mathcal{L}_H)|
+  = 
+  q + q^{-1}
+   \approx  2.011 \quad\text{Skein units}.</code></pre>
+<p>This is the strong-channel energy of a single Hopf-link pair. Converting to physical units via the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> mass scale <code class="language-math math-inline">m_p \approx 938</code> MeV and the Borromean volume ratio gives:</p>
+<pre><code class="language-math math-display">  \Delta_{\mathrm{CFL}}^{\mathrm{phys}}
+   \sim 
+  \frac{q + q^{-1}}{V_B / \hbar_q^2}
+   \cdot  m_pc^2
+   \sim 
+  \frac{2.011}{746.4}
+   \times  938  \mathrm{MeV}
+   \approx  2.5  \mathrm{MeV}.</code></pre>
+<p>This estimate falls <strong>below</strong> perturbative QCD predictions of <code class="language-math math-inline">\Delta_{\mathrm{CFL}} \sim 10\text{--}100</code> MeV at high density, by a factor of roughly <code class="language-math math-inline">4</code> to <code class="language-math math-inline">40</code>. It is a single-pair estimate; multi-diquark coherence effects would raise it, and whether they close a gap of this size is pending.</p>
+<p><strong>Phase sequence in <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> stars.</strong>
+The <a href="../../../../../en/quantum-observable-universe/#prop:strangelet-crossing-energy">strangelet crossing energy</a> and <a href="../../../../../en/quantum-observable-universe/#rem:borromean-hopf-energy-crossover">energy crossover</a> establish a layered structure in neutron stars:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Density</th>
+<th>Topology</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crust</td>
+<td><code class="language-math math-inline">\rho &#x3C; \rho_0</code></td>
+<td><code class="language-math math-inline">\mathcal{B}_3</code> baryons in lattice</td>
+<td>Nuclear solid</td>
+</tr>
+<tr>
+<td>Outer core</td>
+<td><code class="language-math math-inline">\rho_0 &#x3C; \rho &#x3C; 2\rho_0</code></td>
+<td><code class="language-math math-inline">\mathcal{B}_3</code> with hyperons (<code class="language-math math-inline">T_{2,5}^{\sigma}</code>)</td>
+<td>Hyperonic fluid</td>
+</tr>
+<tr>
+<td>Inner core</td>
+<td><code class="language-math math-inline">2\rho_0 &#x3C; \rho &#x3C; \rho_c</code></td>
+<td>Borromean dissolution</td>
+<td>Quark matter</td>
+</tr>
+<tr>
+<td>Deep core</td>
+<td><code class="language-math math-inline">\rho > \rho_c</code></td>
+<td><code class="language-math math-inline">D_{[ij]}^{[ab]}</code> Hopf condensate</td>
+<td>CFL superconductor</td>
+</tr>
+</tbody>
+</table>
+<p>The topological invariants <code class="language-math math-inline">\bar{\mu}(123)</code> and <code class="language-math math-inline">\mathrm{lk}(i,j)</code> cannot simultaneously take non-zero values. The transition between layers is first-order. It is indicated by the discontinuous jump in <code class="language-math math-inline">\bar{\mu}</code>.</p>
+<p><strong>Falsifiability.</strong>
+The conjecture provides three predictions.</p>
+<ol>
+<li><strong>Neutron star mass-radius relation.</strong> The CFL core possesses a stiffer equation of state than nuclear matter. The zero-volume contribution to mass results in lower density at a given pressure. This induces a kink in the <code class="language-math math-inline">M(R)</code> relation at <code class="language-math math-inline">\rho_c</code>.</li>
+<li><strong>Cooling rate.</strong> The CFL gap <code class="language-math math-inline">\Delta_{\mathrm{CFL}} \approx 2.5</code> MeV suppresses <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a> emission below <code class="language-math math-inline">T \sim \Delta_{\mathrm{CFL}} / k_B \sim 3 \times 10^{10}</code> K. Stars with CFL cores cool more slowly at intermediate ages.</li>
+<li><strong>Gravitational wave signature.</strong> The first-order transition at <code class="language-math math-inline">\rho_c</code> introduces a density discontinuity. This shifts the <code class="language-math math-inline">f</code>-mode oscillation spectrum of neutron stars. This signature is accessible to LIGO/Virgo.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/color-superconductivity-borromean.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/color-superconductivity-borromean.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:color-superconductivity-borromean</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Color superconductivity as Borromean-to-Hopf topological reconfiguration</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover</li><li>papers/quantum-observable-universe/blocks/rem-deconfinement-golden-threshold</li><li>papers/quantum-observable-universe/blocks/def-borromean-quark</li></ul></dd>
+<dt>cites</dt><dd>references/alford1999</dd>
+<dt>tags</dt><dd><ul><li>tier:E</li><li>color-superconductivity</li><li>diquark</li><li>cooper-pair</li><li>borromean</li><li>hopf</li><li>CFL</li><li>color-flavor-locking</li><li>neutron-star</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.first_order_transition</dd>
+<dt>text</dt><dd>color-superconductivity-borromean.md</dd>
+<dt>leanSource</dt><dd>color-superconductivity-borromean.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

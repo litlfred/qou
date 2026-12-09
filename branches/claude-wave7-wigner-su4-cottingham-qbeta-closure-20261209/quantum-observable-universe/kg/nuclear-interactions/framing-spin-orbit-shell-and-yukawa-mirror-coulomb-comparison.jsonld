@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
+  "kind": "remark",
+  "title": "Proton-anchored 85-dps magic-shell closure benchmarks across $2{,}542$ nuclides and single-Yukawa surface-diffuseness Coulomb across $36$ mirror pairs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+    "papers/quantum-observable-universe/blocks/conj-framing-spin-orbit-and-yukawa-mirror-coulomb",
+    "papers/quantum-observable-universe/blocks/conj-folded-yukawa-shell-term"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/mayer1949",
+    "references/haxel-jensen-suess1949",
+    "references/nolen-schiffer1969"
+  ],
+  "tags": [
+    "spin-orbit",
+    "magic-numbers",
+    "mirror-nuclei",
+    "coulomb",
+    "yukawa-potential",
+    "comparison-boundary"
+  ],
+  "text": "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
+  "provenance": "authored"
+}
