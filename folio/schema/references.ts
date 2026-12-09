@@ -4125,6 +4125,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "georgi-jarlskog1979" },
   { id: "hill1981" },
   { id: "fritzsch1979" },
+  // 2026-12-09: Davies-Nix Yukawa-folded Maxwell 1/r Coulomb & Myers-Swiatecki / Danielewicz droplet surface-symmetry stiffening (qou-w5n1).
+  { id: "davies-nix1976" },
+  { id: "myers-swiatecki1969" },
+  { id: "danielewicz2003" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

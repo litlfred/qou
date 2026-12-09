@@ -380,6 +380,7 @@
     "d14_theta_bar_side_probe",
     "d_density_derivation",
     "d_from_scratch",
+    "davies_nix_droplet_qalpha_slope_probe",
     "defect_info_a_trend_probe",
     "defect_weighted_zero_point_probe",
     "definitive_q0_shift_for_mp",

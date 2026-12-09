@@ -349,6 +349,10 @@ export default chapter({
         "simplicial-jm4-topological-regime-boundary",
         "simplicial-jm4-topological-regime-boundary-proof",
         "simplicial-jm4-topological-regime-splice-comparison",
+        "droplet-isobaric-and-davies-nix-slope-laws",
+        "droplet-isobaric-and-davies-nix-slope-laws-proof",
+        "droplet-isobaric-and-davies-nix-slope",
+        "droplet-isobaric-and-davies-nix-slope-comparison",
       ],
     }),
 
