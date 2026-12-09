@@ -3418,6 +3418,7 @@ import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.StandardModel.ComplexSkewCayleyJarlskog
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 import QOU.Nuclear.DropletIsobaricAndSlopeLaws
+import QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement
 import QOU.Nuclear.NilssonDeformedShellAndOddOddPairing
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 
