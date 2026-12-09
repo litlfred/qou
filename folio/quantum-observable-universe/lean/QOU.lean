@@ -2029,6 +2029,7 @@ import QOU.Nuclear.Level3ATwoRowIsobaricParabola
 import QOU.Nuclear.LevelMapValuation
 import QOU.Nuclear.LevelMixingBridge
 import QOU.Nuclear.LightNucleiV3BondDeficitClosedForm
+import QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference
 import QOU.Nuclear.MBetaV21Spectrum
 import QOU.Nuclear.McPhailSnyderBridgeExclusion
 import QOU.Nuclear.MeridianLinearBarOdd
