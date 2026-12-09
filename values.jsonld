@@ -601,20 +601,6 @@
    }
   },
   {
-   "key": "qou.computations.accuracy.accuracy-headlines.data.m_mu_pull",
-   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_mu_pull | precision: 3",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
-   ],
-   "formatted": "9.70",
-   "value": "9.7024645799405089908",
-   "provenance": {
-    "file": "computations/accuracy/accuracy-headlines.witness.json",
-    "path": "data.m_mu_pull"
-   }
-  },
-  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4",
    "state": "resolved",
@@ -705,8 +691,7 @@
    "reference": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull | precision: 2",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/introduction/chapter-overview.md",
-    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
    ],
    "formatted": "0.92",
    "value": "0.92307137336100000000",
@@ -734,8 +719,7 @@
    "reference": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_rel_ppm | precision: 3",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/introduction/chapter-overview.md",
-    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
    ],
    "formatted": "61.1",
    "value": "61.056190091832449936",

@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-simplicial-jm4-topological-regime-splice-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:simplicial-jm4-topological-regime-splice-comparison",
+  "kind": "remark",
+  "title": "Cutoff-free $85$-dps light-to-bulk topological splice across $A = 2dots 16$ (`n = 65`) and the $2{,}542$-nuclide `AME2020` binding table",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+  "cites": [
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/wigner1937",
+    "references/saito1969",
+    "references/murphy1992",
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "simplicial-homology",
+    "jucys-murphy",
+    "alpha-clustering",
+    "oxygen-16",
+    "deuteron",
+    "triton",
+    "light-nuclei",
+    "benchmarks"
+  ],
+  "text": "simplicial-jm4-topological-regime-splice-comparison.md",
+  "provenance": "authored"
+}

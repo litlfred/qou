@@ -25,12 +25,16 @@
   "title": "Dictionary: Feynman path integral $\\leftrightarrow$ QOU categorical trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse",
     "papers/quantum-observable-universe/blocks/conj-feynman-classical-limit",
     "papers/quantum-observable-universe/blocks/prop-photon-threading-mass"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace",
   "cites": [
-    "references/yekutieli2015"
+    "references/yekutieli2015",
+    "references/ram2006",
+    "references/okounkov-vershik1996",
+    "references/hoefsmit1974"
   ],
   "tags": [
     "path-integral",
@@ -74,29 +78,26 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-feynman-qou-dictionary</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:feynman-qou-dictionary">en/quantum-observable-universe/#rem:feynman-qou-dictionary</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Dictionary: Feynman path integral <code class="language-math math-inline">\leftrightarrow</code> QOU categorical trace.</strong> The correspondence between the Feynman path integral formalism and the QOU categorical trace is strict.</p>
+<p><span class="fa-block-kind">Remark</span> <strong>Dictionary: Feynman path integral <code class="language-math math-inline">\leftrightarrow</code> QOU categorical trace.</strong> The structural correspondence between the Feynman path-integral formalism and the categorical Hecke--Markov trace separates local history branching from sector block collapse and commutative subalgebra diagonalisation.</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:feynman-qou-dictionary-table-data">Table</a>.</p>
-<p><strong>Three finite computations of the path integral.</strong>
-The categorical trace admits three independent evaluation methods, each producing the same finite answer without regularisation:</p>
+<p><strong>Three algebraic tiers of the discrete transition amplitude.</strong>
+By <a href="../../../../../en/quantum-observable-universe/#thm:feynman-history-vs-spectral-collapse">folded-walk history sum vs two-row Schur--Weyl sector collapse</a>, evaluating the Markov trace of a braid word <code class="language-math math-inline">W \in B_n</code> of crossing length <code class="language-math math-inline">L</code> organises into three exact tiers:</p>
 <ol>
 <li>
-<p><strong>Multiplicative integral</strong> (analytic):
-<code class="language-math math-inline">\mathfrak{m} = \lVert\mathrm{MI}\int_\Sigma(\nabla_A q, L \wedge F^+)\rVert</code>.
-The surface <code class="language-math math-inline">\Sigma</code> is the disc swept by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">photon</a> threading the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hadron">hadron</a> braid. The multiplicative integral accumulates the connection along this surface.</p>
+<p><strong>Local-crossing folded-history sum (permutation basis).</strong>
+Expanding <code class="language-math math-inline">\rho(W) = \sum_{u \in S_n} c_u(h_A)\,T_u</code> via <code class="language-math math-inline">\sigma_i^2 = h_A \sigma_i + 1</code> (<code class="language-math math-inline">h_A = q - q^{-1}</code>) generates a discrete Feynman sum over up to <code class="language-math math-inline">2^{\lfloor L/2 \rfloor}</code> positively and negatively folded Coxeter walks weighted by <code class="language-math math-inline">(\pm h_A)^m</code> <span class="cite" data-keys="ram2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ram2006/">Ram 2006</a>]</span>, mirroring continuum time-slice insertion in a local configuration basis that does not commute with the generator (<code class="language-math math-inline">[x, H] \neq 0</code>). In the <code class="language-math math-inline">N</code>-th jet quotient <code class="language-math math-inline">R_N</code> where <code class="language-math math-inline">h_A^{N+1} = 0</code>, walks with <code class="language-math math-inline">m > N</code> folds vanish identically.</p>
 </li>
 <li>
-<p><strong>Ribbon trace</strong> (algebraic):
-<code class="language-math math-inline">\mathfrak{m} = \lVert\mathrm{tr}_{\mathrm{ribbon}}(\rho(\beta))\rVert \cdot (q-1)^2</code>.
-The Reshetikhin--Turaev invariant evaluated in the ribbon category gives the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-energy">crossing energy</a>. The factor <code class="language-math math-inline">(q-1)^2 = c_q^{-2}</code> converts to mass.</p>
+<p><strong>Schur--Weyl and Ocneanu two-row block collapse.</strong>
+Passing from <code class="language-math math-inline">\{T_u\}_{u \in S_n}</code> to the irreducible <code class="language-math math-inline">H_n(R, q)</code>-modules collapses the <code class="language-math math-inline">2^{\lfloor L/2 \rfloor}</code> folded-history sum to <code class="language-math math-inline">\lfloor n/2 \rfloor + 1</code> finite <code class="language-math math-inline">d_\lambda \times d_\lambda</code> matrix traces over two-row partitions <code class="language-math math-inline">\lambda = (n-k, k) \vdash n</code> (<code class="language-math math-inline">d_{(n-k,k)} = \binom{n}{k} - \binom{n}{k-1}</code>), independent of crossing length <code class="language-math math-inline">L</code> and finite at fixed strand count <code class="language-math math-inline">n</code> because <code class="language-math math-inline">\operatorname{rank}_R V = 2</code>. Along the surface <code class="language-math math-inline">\Sigma</code> swept by a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">photon</a> threading a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hadron">hadron</a> braid, this trace coincides with the ribbon Reshetikhin--Turaev evaluation and multiplicative connection holonomy <span class="cite" data-keys="yekutieli2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2015/">Yekutieli 2015</a>]</span>.</p>
 </li>
 <li>
-<p><strong>Gröbner--Shirshov reduction</strong> (computational):
-<code class="language-math math-inline">\mathfrak{m} = (q-1)^2 \sum |c_w| \cdot |q - q^{-1}|</code>.
-Each Hecke step <code class="language-math math-inline">\sigma_i^2 \to (q - q^{-1})\sigma_i + 1</code> contributes a discrete term. Yang--Baxter moves are free. Confluence ensures path independence (gauge invariance).</p>
+<p><strong>Gelfand--Tsetlin <code class="language-math math-inline">1 \times 1</code> eigenbasis dichotomy.</strong>
+Because <code class="language-math math-inline">H_n(R, q)</code> is non-commutative for <code class="language-math math-inline">n \ge 3</code>, no single basis diagonalises all braids simultaneously. On the maximal commutative Gelfand--Tsetlin subalgebra <code class="language-math math-inline">\mathcal{A}_n = \langle J_1, \dots, J_n \rangle</code> (all <code class="language-math math-inline">2</code>-strand braids, Jucys--Murphy observables, and central full twists), the Young seminormal basis <code class="language-math math-inline">\{v_T\}_{T \in \mathrm{SYT}(\lambda)}</code> is an exact simultaneous <code class="language-math math-inline">1 \times 1</code> eigenbasis (<code class="language-math math-inline">J_m v_T = q^{2 c_T(m)} v_T</code>) <span class="cite" data-keys="hoefsmit1974 okounkov-vershik1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/okounkov-vershik1996/">Okounkov and Vershik 1996</a>]</span>. Outside <code class="language-math math-inline">\mathcal{A}_n</code> (such as the figure-eight braid <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^2 \in B_3</code>), off-diagonal Hoefsmit transitions mix distinct tableaux <code class="language-math math-inline">T \neq T'</code> inside each fixed <code class="language-math math-inline">d_\lambda \times d_\lambda</code> block while leaving the block trace finite and length-independent.</p>
 </li>
 </ol>
-<p><strong>Photon threading as insertion of a complete set of states.</strong>
-The Feynman propagator inserts a complete set of intermediate states. The QOU analogue is photon threading. The photon strand <code class="language-math math-inline">\gamma</code> passes through the hadron braid <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>, encountering each crossing sequentially. Each crossing contributes a Hecke step (eigenvalue insertion). The braid crossings act as intermediate states. The Hecke relation provides the eigenvalue decomposition at each insertion.</p>
+<p><strong>Photon threading as sequential skein resolution.</strong>
+When a photon strand <code class="language-math math-inline">\gamma</code> threads a hadron braid <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>, each crossing encounter applies a local Hecke step <code class="language-math math-inline">\sigma_i^{\pm 1}</code>: in the permutation basis each descent branches into an unfolded walk and an <code class="language-math math-inline">h_A</code>-weighted fold, whereas in the two-row Schur--Weyl decomposition the entire <code class="language-math math-inline">L</code>-crossing sequence multiplies inside fixed <code class="language-math math-inline">d_\lambda \times d_\lambda</code> blocks.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 
@@ -107,9 +108,9 @@ The Feynman propagator inserts a complete set of intermediate states. The QOU an
 <dt>label</dt><dd>rem:feynman-qou-dictionary</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Dictionary: Feynman path integral $\leftrightarrow$ QOU categorical trace</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/conj-feynman-classical-limit</li><li>papers/quantum-observable-universe/blocks/prop-photon-threading-mass</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse</li><li>papers/quantum-observable-universe/blocks/conj-feynman-classical-limit</li><li>papers/quantum-observable-universe/blocks/prop-photon-threading-mass</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace</dd>
-<dt>cites</dt><dd>references/yekutieli2015</dd>
+<dt>cites</dt><dd><ul><li>references/yekutieli2015</li><li>references/ram2006</li><li>references/okounkov-vershik1996</li><li>references/hoefsmit1974</li></ul></dd>
 <dt>tags</dt><dd><ul><li>path-integral</li><li>feynman</li><li>dictionary</li><li>categorical-trace</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.StandardModel.FeynmanPathIntegrals.FeynmanQOUDictionary</dd>
 <dt>text</dt><dd>feynman-qou-dictionary.md</dd>

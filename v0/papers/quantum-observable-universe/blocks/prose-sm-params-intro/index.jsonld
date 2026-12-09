@@ -13,9 +13,34 @@
   "label": "prose:sm-params-intro",
   "kind": "prose",
   "title": "The 26 parameters of the Standard Model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/prose-sm-intro",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight",
+    "papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-inelastic-breit-darwin",
+    "papers/quantum-observable-universe/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
+    "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression",
+    "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/quantum-observable-universe/blocks/conj-bring-a4-seesaw-pmns-weinberg-lock"
+  ],
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/esteban-nufit2024",
+    "references/weinberg1977-quark-masses",
+    "references/kaplan-manohar1986",
+    "references/antusch-drees-kersten-lindner-ratz2001"
+  ],
   "tags": [
     "appendix",
     "standard-model",
+    "lagrangian",
     "parameters",
     "epistemic-status"
   ],
