@@ -946,6 +946,7 @@
     "molecular_angle_master_table",
     "molecular_angle_symmetric_block_general",
     "molecular_braid_angle_table",
+    "molecular_lvap_h2s_and_bloch_b3_probe",
     "molien_blast_radius_remainder_triage_probe",
     "molien_feray_meliot_bridge_probe",
     "molien_name_gate_missed_triage",
