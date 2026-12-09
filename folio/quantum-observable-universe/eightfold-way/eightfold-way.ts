@@ -59,6 +59,8 @@ export default chapter({
         "meson-octet-decomposition-proof",
         "meson-mass-splitting",
         "vector-meson-nonet",
+        "strange-fusion-pair-selection-and-dashen-shift",
+        "strange-fusion-pair-selection-and-dashen-shift-comparison",
       ],
     }),
 

@@ -1075,6 +1075,8 @@ export default chapter({
         "subset-cumulant-recursion",
         "subset-cumulant-recursion-proof",
         "connected-sum-multiplicativity",
+        "operator-multipole-and-port-completeness",
+        "operator-multipole-and-port-completeness-context",
       ],
     }),
     section({
