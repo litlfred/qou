@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3376008f3d27",
+          "ts": "8336203e87bd",
+          "lean": "88b218e6ec62",
+          "lean_statement": "bb87d85d9290"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:w8a1-octupole-gm",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T21:40:28.871Z",
+        "reviewed_sha": "78a73607165573b085a6f3f2e6ab4bc7e12fb252",
+        "notes": "Verified 1-to-1 item-by-item equivalence between Items 1-4 of thm:shared-cluster-octupole-alpha-and-spin-projected-beta (and prf:shared-cluster-octupole-alpha-and-spin-projected-beta) and the bundled Stage-T2 theorem QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.shared_cluster_octupole_alpha_and_spin_projected_beta_package over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 division /, 0 classical, 0 Real)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T21:40:28.871Z"
+}

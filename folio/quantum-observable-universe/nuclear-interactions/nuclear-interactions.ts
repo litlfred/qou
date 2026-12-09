@@ -498,6 +498,10 @@ export default chapter({
         "isobaric-perturbation-wigner-and-atomic-rearrangement-proof",
         "isobaric-qbeta-wigner-tfs-conjecture",
         "isobaric-perturbation-wigner-and-atomic-rearrangement-comparison",
+        "shared-cluster-octupole-alpha-and-spin-projected-beta",
+        "shared-cluster-octupole-alpha-and-spin-projected-beta-proof",
+        "shared-cluster-octupole-alpha-and-gm-qbeta-conjecture",
+        "shared-cluster-octupole-alpha-and-spin-projected-beta-comparison",
       ],
     }),
 
