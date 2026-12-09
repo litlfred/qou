@@ -4,6 +4,9 @@ export default conjecture({
   label: "conj:strong-cp-nearest-neighbor-su3-coupling",
   title:
     "Bar-involution Yang--Mills parity, nearest-neighbor Bring-handle chiral quark mass factorization, and radiative Strong-CP stability without an axion",
+  lean: {
+    ref: "qou:QOU.StandardModel.StrongCPNearestNeighborSU3.StrongCPNearestNeighborSU3Class",
+  },
   uses: [
     "thm:nearest-neighbor-complex-cayley-su3",
     "def:gauge-action-groupoid",

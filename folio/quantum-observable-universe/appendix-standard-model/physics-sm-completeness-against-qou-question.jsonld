@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:physics-sm-completeness-against-qou",
+  "kind": "conjecture",
+  "title": "Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+  ],
+  "cites": [
+    "references/minkowski1977",
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "open-problem",
+    "operator-completeness",
+    "dark-sector",
+    "hecke-kernel"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
+  "text": "physics-sm-completeness-against-qou-question.md",
+  "leanSource": "physics-sm-completeness-against-qou-question.lean",
+  "provenance": "authored"
+}
