@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/8b27130bdf72a520157282006af07bafa2bba530}{\texttt{8b27130bd}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/88f2e83afcf7b401cc4c9adaa0d6ae63b947ed9d}{\texttt{88f2e83af}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/8b27130bdf72a520157282006af07bafa2bba530}{\texttt{8b27130bd}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/88f2e83afcf7b401cc4c9adaa0d6ae63b947ed9d}{\texttt{88f2e83af}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1239,6 +1239,50 @@ time, distance, mass, and energy alike: none is postulated as a
 pre-existing continuum. An archimedean realisation is applied only at
 the comparison boundary, and every quantity compared with experiment is
 reported as a cut.
+
+\phantomsection\label{prose:intro-physics-notation-translation}
+Across this monograph, \textbf{standard mathematical notation is the default}: module elements are written $v_T \in S_\lambda$, algebra elements $x \in A$, bilinear Frobenius forms in comma notation $\langle x, \Phi y \rangle_F$, morphisms explicitly as $f \colon X \to Y$ in $\mathbf{C}$, scalar multiples of the identity as $c \cdot \mathrm{id}_X$, jet truncation orders as ideal membership $\in (h_{\mathrm{A}})^k \triangleleft R$, and involutions or duals with distinct symbols ($\bar{x}$, $f^\dagger$, $f^\vee$).
+
+In explicitly physical state-and-register contexts — multi-particle spin--isospin configurations, two-state site fibres in lattice or quantum-circuit registers, the vertex-operator vacuum, and direct comparisons with standard quantum-mechanical amplitudes — \refterm{categorical-bra-ket}{categorical bra–ket notation} \cite{dirac1939,abramsky-coecke2004,selinger2007,coecke2017} and standard physics operator shorthands are admitted as \textbf{formally grounded exceptions}. Every such expression denotes a morphism in the ambient monoidal category $(\mathbf{C}, \otimes, \mathbf{1})$ with scalar ring $R :=\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ (or its $R$-module image under the fibre functor $\tau$), requiring neither complex numbers nor a Hilbert space, provided the carrier object $X \in \mathrm{Ob}(\mathbf{C})$ and the costate convention ($R$-bilinear Frobenius currying versus $\bar{q}$-semilinear dagger) are specified by context.
+
+\subparagraph{Partially applied bra--ket slot operators}
+
+When physicists leave an empty slot \texttt{−} inside a bra--ket expression (such as $\langle - \mid \psi \rangle$ or $\langle \phi \mid - \rangle$), the expression denotes a well-typed higher-order curried map on morphisms of $\mathbf{C}$:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}}
+\toprule
+Physics slot notation & Domain and codomain & Exact categorical morphism definition & Linearity over $R =\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ \\
+\midrule
+$\langle\phi \mid - \rangle$ & $\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ & Covariant Hom post-composition $\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, \langle\phi\vert ) \colon \lvert\psi\rangle \mapsto\allowbreak{} \langle\phi\rvert \circ \lvert\psi\rangle$ & Strictly $R$-linear \\
+$\langle - \mid \psi \rangle$ \emph{(on bras)} & $\operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1}) \to\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ & Contravariant Hom pre-composition $\operatorname{Hom}_{\mathbf{C}}(\lvert\psi\rangle, \mathbf{1}) \colon \langle\phi\rvert \mapsto\allowbreak{} \langle\phi\rvert \circ \lvert\psi\rangle$ (double-dual evaluation $\mathrm{ev}_{\lvert\psi\rangle}$) & Strictly $R$-linear \\
+$\langle - \mid \psi \rangle$ \emph{(on kets)} & $\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ & Composite $(\mathrm{ev}_{\lvert\psi\rangle} \circ (-)^{\dagger}) \colon \lvert\phi\rangle \mapsto\allowbreak{} (\lvert\phi\rangle)^{\dagger} \circ \lvert\psi\rangle$ & $\bar{q}$-semilinear ($\bar{q} = q^{-1}$) via $(-)^{\dagger}$ \\
+$\lvert\chi\rangle\langle\phi \mid -\allowbreak{} \rangle$ & $\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to\allowbreak{} \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y)$ & Action of rank-one morphism $\lvert\chi\rangle \circ \langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, Y)$, sending $\lvert\psi\rangle \mapsto\allowbreak{} \lvert\chi\rangle \circ \langle\phi \mid \psi\rangle$ & Strictly $R$-linear \\
+$\langle\phi \mid -\allowbreak{} \mid \psi \rangle$ & $\operatorname{Hom}_{\mathbf{C}}(X, Y) \to\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ & Two-sided operator expectation $f \mapsto\allowbreak{} \langle\phi\rvert \circ f \circ \lvert\psi\rangle$ (vector state on $\operatorname{End}_{\mathbf{C}}(X)$ when $X = Y$, $\langle\phi\rvert =\allowbreak{} (\lvert\psi\rangle)^{\dagger}$) & Strictly $R$-linear \\
+$\langle\phi\rvert_X \otimes \mathrm{id}_Y$ & $X \otimes Y \to Y$ in $\mathbf{C}$ & Partial bra contraction $\lambda_Y \circ (\langle\phi\rvert \otimes \mathrm{id}_Y)$, mapping $\lvert\psi\chi\rangle \mapsto\allowbreak{} \lvert\chi\rangle \circ \langle\phi \mid \psi\rangle$ & Morphism in $\mathbf{C}$ ($R$-linear) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+The distinction between the second and third rows resolves a classic notational trap: $\langle - \mid \psi \rangle$ is strictly $R$-linear as an evaluation functional on \emph{bras} $\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})$, and becomes $\bar{q}$-semilinear when evaluated on \emph{kets} $\lvert\phi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$ solely because inserting a ket into a left bra slot implicitly applies the contravariant bar-dagger involution $(-)^{\dagger}$ first.
+
+\subparagraph{Translation of standard physics shorthands into pre-Archimedean mathematics}\mbox{}\par
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
+\toprule
+Physics shorthand & Default mathematical meaning in this monograph & Collision guard and pre-Archimedean discipline \\
+\midrule
+Unary \texttt{(-\allowbreak{})} vs binary \texttt{(-\allowbreak{}, -\allowbreak{})} & Curried map $x \mapsto F(x)$ vs two-variable domain $(x, y) \mapsto F(x, y)$ & Repeated dashes \texttt{(-\allowbreak{}, -\allowbreak{})} denote two independent arguments $A \times A \to R$, never the diagonal $x \mapsto F(x, x)$ \\
+Expectation $\langle \mathcal{O} \rangle$ & State functional $\omega(\mathcal{O}) \in R$ or normalized Markov trace $\mathrm{tr}_M(\mathcal{O}) \in R$ & Disambiguated from comma pairing $\langle x, y \rangle_F$, Kauffman bracket $\langle K \rangle(A)$, generated ideal $\langle S \rangle$, and presentation $\langle G \mid \mathcal{R} \rangle$ \\
+Local site operator $A_i$ & Monoidal whiskering $\mathrm{id}_{V^{\otimes(i-1)}} \otimes A \otimes \mathrm{id}_{V^{\otimes(n-i)}} \in \operatorname{End}_{\mathbf{C}}(V^{\otimes n})$ & Preferred explicitly whenever tensor factor position or non-adjacent commutation is proved \\
+Operator plus scalar $f + c$ & $f +\allowbreak{} c \cdot \mathrm{id}_X \in \operatorname{End}_{\mathbf{C}}(X)$ via unit ring map $R =\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \to\allowbreak{} \operatorname{End}_{\mathbf{C}}(X)$ & Used in Hecke relations such as $\sigma_i^2 =\allowbreak{} h_{\mathrm{A}}\sigma_i +\allowbreak{} \mathbf{1}$ where $1$ denotes $\mathrm{id}_X$ \\
+Four distinct "adjoints" $\bar{x}$, $f^{\dagger}$, $f^{\vee}$, $z^{*}$ & Ring bar-involution $\bar{q} = q^{-1}$; categorical dagger $f^{\dagger} \colon Y \to X$; rigid dual transpose $f^{\vee} \colon Y^{\vee} \to\allowbreak{} X^{\vee}$; complex conjugate $z^{*} \in \mathbb{C}$ & Never conflated: $f^{\vee}$ is $R$-linear, $f^{\dagger}$ is $\bar{q}$-semilinear when $R$-enriched, and $z^{*}$ enters only past the Archimedean boundary \\
+Brackets $[A,B]$, $\{A,B\}$, $[A,B]_q$, $[n]_q$, $[l_N, u_N]$ & Commutator $AB - BA$; anticommutator $AB + BA$; $q$-commutator $AB - qBA$; balanced quantum integer $(q^n - q^{-n})/(q - q^{-1})$; rational cut interval & Subscript $q$ on a single integer $[n]_q \in \mathbb{Z}[q, q^{-1}]$ never denotes an equivalence class or commutator \\
+Perturbative order $\mathcal{O}(h_{\mathrm{A}}^k)$ & Exact ideal membership $\in (h_{\mathrm{A}})^k \triangleleft R$ (vanishing in the jet quotient $R / (h_{\mathrm{A}}^k)$) & Pre-Archimedean algebraic divisibility by $h_{\mathrm{A}}^k$, requiring no metric topology or analytic limit $h_{\mathrm{A}} \to 0$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
 
 \begin{table}[htbp]
   \centering
@@ -6806,6 +6850,43 @@ The left inverse property of $R_q(s)$ is what makes this work; without invertibi
 In Lean, \texttt{q\_\allowbreak{}resolvent\_\allowbreak{}unique} is the displayed computation and \texttt{q\_\allowbreak{}resolvent\_\allowbreak{}exists\allowbreak{}Unique} packages existence and uniqueness for a unit of a monoid. $\square$
 \end{proof}
 
+\begin{theorem}[{Cleared Cauchy--Clark resolvent numerators, $q$-projective chart reciprocal duality, pre-Archimedean Cayley--Clark and compressed Toeplitz pullbacks, and alternating-sign interval saddle selection}]
+  \label{thm:spectral-duality-and-cleared-clark-saddles}
+  \blockannot[compiled]{thm:spectral-duality-and-cleared-clark-saddles}{QOU.Core.SpectralDualityAndClarkResolvent.spectral_duality_and_cleared_clark_saddles_package}{quantum-observable-universe/quantum-observable-universes/spectral-duality-and-cleared-clark-saddles.md}
+  \uses{def:aether-parameter, prop:spectral-chart-correspondence, prop:q-laplacian-spectral-tower, def:q-resolvent}
+Let $R$ be a commutative ring carrying \hyperref[def:aether-parameter]{the deformation parameter}, \hyperref[prop:spectral-chart-correspondence]{the quantum-projective chart transition}, \hyperref[prop:q-laplacian-spectral-tower]{the $q$-Laplacian eigenvalue tower}, and \hyperref[def:q-resolvent]{the categorical $q$-resolvent}. Fix $n \in \mathbb{N}$, pole parameters $a_0, \dots, a_{n-1} \in R$, and spectral weights $w_0, \dots, w_{n-1} \in R$. Define the monic pole product $P_n(z) =\allowbreak{} \prod_{i=0}^{n-1} (z -\allowbreak{} a_i)$, the $i$-th Lagrange cofactor $\hat{P}_{n,i}(z) =\allowbreak{} \prod_{j \neq i} (z -\allowbreak{} a_j)$, and the cleared Cauchy--Clark numerator $S_n(z) =\allowbreak{} \sum_{i=0}^{n-1} w_i \hat{P}_{n,i}(z)$ (with formal polynomial lifts $P_n(X), \hat{P}_{n,i}(X), S_n(X) \in R[X]$) \cite{cima-matheson-ross2006}.
+
+\begin{enumerate}
+  \item (Cleared Cauchy--Clark resolvent factorization, cyclic pole non-collision, and formal derivative identity.) \emph{For every $i \in \{0, \dots, n - 1\}$ and every $z \in R$, $(z - a_i)\hat{P}_{n,i}(z) = P_n(z)$ and $S_n(a_i) =\allowbreak{} w_i \prod_{j \neq i} (a_i -\allowbreak{} a_j)$; whenever elements $u_0, \dots, u_{n-1} \in R$ satisfy $(z - a_i) u_i = 1$, clearing the discrete resolvent sum yields $P_n(z)\sum_{i=0}^{n-1} w_i u_i =\allowbreak{} S_n(z)$. At unit weights $w_i = 1$, the formal polynomial derivative satisfies $P_n'(X) =\allowbreak{} \sum_{i=0}^{n-1} \hat{P}_{n,i}(X) =\allowbreak{} S_n(X)$ in $R[X]$. If $R$ is an integral domain, the poles $a_0, \dots, a_{n-1}$ are pairwise distinct, and $w_i \neq 0$, then $S_n(a_i) \neq 0$, so no critical or saddle root of $S_n$ collides with a pole of $P_n$.}
+  \item (Quantum-projective chart reciprocal duality and non-tautological Cauchy--Clark moment pairing.) \emph{Whenever chart coordinates $z, w_{\mathrm{ch}} \in R$ satisfy $z\,w_{\mathrm{ch}} = q_i$, scaling $P_n(z)$ and $S_n(z)$ clears the chart inversion across all $n \in \mathbb{N}$:}
+\[
+  w_{\mathrm{ch}}^n P_n(z) = \prod_{i=0}^{n-1} (q_i - a_i w_{\mathrm{ch}}),
+  \qquad
+  w_{\mathrm{ch}}^{n-1} S_n(z) = \sum_{i=0}^{n-1} w_i \prod_{j \neq i} (q_i - a_j w_{\mathrm{ch}}).
+\]
+\emph{For any moment sequence $\mu \colon \mathbb{N} \to R$ and cutoff $M \in \mathbb{N}$, define the depth-$M$ Cauchy--Clark pairing $\mathcal{C}_{\le M}[\mu](w_{\mathrm{ch}}) =\allowbreak{} \sum_{m=0}^M \mu_m w_{\mathrm{ch}}^m$, the atomic moment sequence $\delta_{a_0}(m) = a_0^m$, and the multi-atom moment sequence $\mu_{a,w}(m) =\allowbreak{} \sum_{i=0}^{n-1} w_i a_i^m$. Over $R$, $(1 -\allowbreak{} a_0 w_{\mathrm{ch}})\mathcal{C}_{\le M}[\delta_{a_0}](w_{\mathrm{ch}}) =\allowbreak{} 1 -\allowbreak{} (a_0 w_{\mathrm{ch}})^{M+1}$ without assuming invertibility of $1 - a_0 w_{\mathrm{ch}}$, and}
+\[
+  \Bigl(\prod_{i=0}^{n-1} (1 - a_i w_{\mathrm{ch}})\Bigr)\mathcal{C}_{\le M}[\mu_{a,w}](w_{\mathrm{ch}})
+  = \sum_{i=0}^{n-1} w_i \bigl(1 - (a_i w_{\mathrm{ch}})^{M+1}\bigr) \prod_{j \neq i} (1 - a_j w_{\mathrm{ch}}).
+\]
+  \item (Pre-Archimedean Cayley--Clark moment bijection and projective filtration continuity.) \emph{For $\alpha \in R$ and any formal symbol $\theta \colon \mathbb{N} \to R$ with $\theta_0 = 0$, the division-free triangular recurrence $\Psi_{\alpha,0} = 1$ and $\Psi_{\alpha,m+1} =\allowbreak{} \alpha\theta_{m+1} +\allowbreak{} \alpha\sum_{j=0}^m \theta_{j+1}\Psi_{\alpha,m-j}$ uniquely solves the cleared Cayley--Clark convolution equation $\bigl((1 -\allowbreak{} \alpha\theta) * \Psi_\alpha\bigr)_m =\allowbreak{} (1 +\allowbreak{} \alpha\theta)_m$ for all $m \in \mathbb{N}$ \cite{cima-matheson-ross2006}, while satisfying the $2$-cleared inverse relation $\bigl((\alpha\theta) * (1 +\allowbreak{} \Psi_\alpha)\bigr)_m =\allowbreak{} \Psi_{\alpha,m} -\allowbreak{} \delta_{m,0}$. For any two symbols $\theta^{(1)}, \theta^{(2)} \colon \mathbb{N} \to\allowbreak{} R$ and any $K \in \mathbb{N}$, agreement $\theta^{(1)}_j = \theta^{(2)}_j$ for all $j \le K$ implies $\Psi_\alpha[\theta^{(1)}]_m =\allowbreak{} \Psi_\alpha[\theta^{(2)}]_m$ for all $m \le K$.}
+  \item (Pre-Archimedean compressed Toeplitz reversal-transpose duality, $2N - 1$ boundary determination, and $q$-Laplacian interval saddle selection.) \emph{For any symbol $c \colon \mathbb{Z} \to R$, the compressed Toeplitz kernel $T_{i,j} = c(i - j)$ on $\{0, \dots, n - 1\}^2$ and the order-reversing involution $\rho_n(i) = n - 1 - i$ satisfy $T_{\rho_n(i),\,\rho_n(j)} = T_{j,i}$ and vanishing interior shift-displacement $T_{i+1,\,j+1} - T_{i,j} = 0$ \cite{cima-ross-wogen2008,cima-garcia-ross-wogen2010}; any two $(n + 1) \times (n + 1)$ kernels $K^{(1)}, K^{(2)}$ over $R$ with vanishing interior shift-displacement that agree on the $2(n + 1) - 1$ boundary entries of row $0$ and column $0$ satisfy $K^{(1)}_{i,j} = K^{(2)}_{i,j}$ everywhere. Moreover, the division-free balanced $q$-integers $[m]_q =\allowbreak{} \sum_{j=0}^{m-1} q^{m-1-j} q_i^j$ ($[0]_q = 0$) obey $(q - q_i)[m]_q = q^m - q_i^m$. Whenever $R$ is a strict ordered commutative ring with $a_0 < a_1 < \dots < a_{n-1}$ and $0 < w_i$ for all $i$, $(-1)^{n-1-i} S_n(a_i) > 0$ and every adjacent pole pair $(a_k, a_{k+1})$ ($k + 1 < n$) obeys $S_n(a_k) S_n(a_{k+1}) < 0$; in particular, when $1 < q$ and $q\,q_i = 1$, the $q$-Laplacian spectral poles $a_k = [k + 1]_q^2$ are strictly increasing and satisfy $S_N\bigl([k +\allowbreak{} 1]_q^2\bigr)\,S_N\bigl([k +\allowbreak{} 2]_q^2\bigr) <\allowbreak{} 0$ across every spectral gap.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Cofactor pole factorization, reciprocal chart homogenization, triangular Cayley--Clark jet induction, shift-displacement boundary induction, and ordered-ring parity alternation}]
+  \label{prf:spectral-duality-and-cleared-clark-saddles}
+  \blockannot[compiled]{prf:spectral-duality-and-cleared-clark-saddles}{QOU.Core.SpectralDualityAndClarkResolvent.spectral_duality_and_cleared_clark_saddles_package}{quantum-observable-universe/quantum-observable-universes/spectral-duality-and-cleared-clark-saddles-proof.md}
+  \uses{thm:spectral-duality-and-cleared-clark-saddles}
+For Item 1, splitting the finite product $P_n(z) =\allowbreak{} \prod_{j=0}^{n-1} (z -\allowbreak{} a_j)$ at index $i$ gives $(z - a_i)\hat{P}_{n,i}(z) = P_n(z)$. When $(z - a_i) u_i = 1$ for every $i$, distributing $P_n(z)$ across $\sum_{i=0}^{n-1} w_i u_i$ and substituting $P_n(z) = (z - a_i)\hat{P}_{n,i}(z)$ yields $\sum_{i=0}^{n-1} \bigl((z -\allowbreak{} a_i)u_i\bigr) w_i \hat{P}_{n,i}(z) =\allowbreak{} \sum_{i=0}^{n-1} w_i \hat{P}_{n,i}(z) =\allowbreak{} S_n(z)$. Evaluating $\hat{P}_{n,j}(a_i)$ for $j \neq i$ hits the factor $a_i - a_i = 0$ inside $\{0, \dots, n - 1\} \setminus \{j\}$, so $\hat{P}_{n,j}(a_i) = 0$ and $S_n(a_i) =\allowbreak{} w_i \prod_{j \neq i} (a_i -\allowbreak{} a_j)$. Over an integral domain with pairwise distinct poles and $w_i \neq 0$, every factor $a_i - a_j$ ($j \neq i$) is nonzero, whence $S_n(a_i) \neq 0$. Induction on finite index sets via the derivation rule $(f g)' = f' g + f g'$ together with $(X - a_k)' = 1$ gives $P_n'(X) =\allowbreak{} \sum_{i=0}^{n-1} \hat{P}_{n,i}(X)$.
+
+For Item 2, distributing $w_{\mathrm{ch}}^n =\allowbreak{} \prod_{i=0}^{n-1} w_{\mathrm{ch}}$ into $\prod_{i=0}^{n-1} (z - a_i)$ and substituting $z\,w_{\mathrm{ch}} = q_i$ transforms each factor $w_{\mathrm{ch}}(z -\allowbreak{} a_i) =\allowbreak{} z\,w_{\mathrm{ch}} -\allowbreak{} a_i w_{\mathrm{ch}}$ into $q_i - a_i w_{\mathrm{ch}}$; for each summand $i$ of $w_{\mathrm{ch}}^{n-1} S_n(z)$, the erased index set $\{0, \dots, n - 1\} \setminus \{i\}$ has cardinality $n - 1$, so distributing $w_{\mathrm{ch}}^{n-1}$ across the $n - 1$ factors of $\hat{P}_{n,i}(z)$ yields $\prod_{j \neq i} (q_i -\allowbreak{} a_j w_{\mathrm{ch}})$. Induction on $M$ establishes $(1 -\allowbreak{} a_0 w_{\mathrm{ch}})\sum_{m=0}^M (a_0 w_{\mathrm{ch}})^m =\allowbreak{} 1 -\allowbreak{} (a_0 w_{\mathrm{ch}})^{M+1}$. Interchanging finite sums decomposes $\mathcal{C}_{\le M}[\mu_{a,w}](w_{\mathrm{ch}}) =\allowbreak{} \sum_{i=0}^{n-1} w_i \mathcal{C}_{\le M}[\delta_{a_i}](w_{\mathrm{ch}})$, and factoring $\prod_{j=0}^{n-1} (1 -\allowbreak{} a_j w_{\mathrm{ch}}) =\allowbreak{} (1 -\allowbreak{} a_i w_{\mathrm{ch}})\prod_{j \neq i} (1 -\allowbreak{} a_j w_{\mathrm{ch}})$ inside the $i$-th summand substitutes $(1 -\allowbreak{} a_i w_{\mathrm{ch}})\mathcal{C}_{\le M}[\delta_{a_i}](w_{\mathrm{ch}}) =\allowbreak{} 1 -\allowbreak{} (a_i w_{\mathrm{ch}})^{M+1}$.
+
+For Item 3, at degree $m = 0$ the hypothesis $\theta_0 = 0$ gives $(1 -\allowbreak{} \alpha\theta_0)\Psi_{\alpha,0} =\allowbreak{} 1 \cdot 1 =\allowbreak{} 1 +\allowbreak{} \alpha\theta_0$. At degree $m + 1$, separating the $k = 0$ term of the Cauchy product gives $(1 -\allowbreak{} \alpha\theta_0)\Psi_{\alpha,m+1} -\allowbreak{} \alpha\sum_{j=0}^m \theta_{j+1}\Psi_{\alpha,m-j} =\allowbreak{} \Psi_{\alpha,m+1} -\allowbreak{} \alpha\sum_{j=0}^m \theta_{j+1}\Psi_{\alpha,m-j} =\allowbreak{} \alpha\theta_{m+1}$ by definition of $\Psi_{\alpha,m+1}$; strong induction on $m$ proves uniqueness of any solution on degrees $0, \dots, K$, and rearranging $(1 -\allowbreak{} \alpha\theta) * \Psi_\alpha =\allowbreak{} 1 +\allowbreak{} \alpha\theta$ yields $(\alpha\theta) * (1 +\allowbreak{} \Psi_\alpha) =\allowbreak{} \Psi_\alpha -\allowbreak{} 1$. If $\theta^{(1)}_j = \theta^{(2)}_j$ for all $j \le K$, strong induction on $m \le K$ shows that $\Psi_\alpha[\theta^{(1)}]_{m+1}$ and $\Psi_\alpha[\theta^{(2)}]_{m+1}$ read only $\theta_{j+1}$ with $j + 1 \le m + 1 \le K$ and $\Psi_{\alpha,m-j}$ with $m - j < m + 1 \le K$, forcing equality at every $m \le K$.
+
+For Item 4, subtracting reversed indices in $\mathbb{Z}$ gives $(n - 1 - i) - (n - 1 - j) = j - i$, whence $T_{\rho_n(i),\,\rho_n(j)} =\allowbreak{} c(j -\allowbreak{} i) =\allowbreak{} T_{j,i}$, while $(i + 1) - (j + 1) = i - j$ gives $T_{i+1,\,j+1} - T_{i,j} = 0$. Given $K^{(1)}, K^{(2)}$ with vanishing interior shift-displacement agreeing on row $0$ and column $0$, induction on row index $k$ uses row-$0$ agreement at $k = 0$, column-$0$ agreement when the column index is $0$, and $K^{(r)}_{k+1,\,j+1} = K^{(r)}_{k,j}$ for positive column index $j + 1$. Peeling the last and first terms of $[m +\allowbreak{} 1]_q =\allowbreak{} \sum_{j=0}^m q^{m-j} q_i^j$ yields $[m + 1]_q = q [m]_q + q_i^m$ and $[m + 1]_q = q^m + q_i [m]_q$, whose difference is $(q - q_i)[m]_q = q^m - q_i^m$. Over a strict ordered commutative ring with $a_0 < \dots < a_{n-1}$ and $0 < w_i$, partitioning $\{0, \dots, n - 1\} \setminus \{i\}$ into $\{j < i\}$ (where $a_i - a_j > 0$) and $\{j > i\}$ (cardinality $n - 1 - i$, where $a_i - a_j = -(a_j - a_i) < 0$) extracts $(-1)^{n-1-i}$ times a product of strictly positive elements, so $(-1)^{n-1-i} S_n(a_i) > 0$; multiplying adjacent indices $k$ and $k + 1$ leaves a single unpaired factor $-1$, proving $S_n(a_k) S_n(a_{k+1}) < 0$. When $1 < q$ and $q\,q_i = 1$, $q_i > 0$ and $[m +\allowbreak{} 1]_q =\allowbreak{} q [m]_q +\allowbreak{} q_i^m >\allowbreak{} [m]_q >\allowbreak{} 0$ for all $m \ge 1$, so $[k +\allowbreak{} 2]_q^2 -\allowbreak{} [k +\allowbreak{} 1]_q^2 =\allowbreak{} ([k +\allowbreak{} 2]_q -\allowbreak{} [k +\allowbreak{} 1]_q)([k +\allowbreak{} 2]_q +\allowbreak{} [k +\allowbreak{} 1]_q) >\allowbreak{} 0$, making $a_k = [k + 1]_q^2$ strictly increasing and establishing $S_N\bigl([k +\allowbreak{} 1]_q^2\bigr)\,S_N\bigl([k +\allowbreak{} 2]_q^2\bigr) <\allowbreak{} 0$.
+\end{proof}
+
 \phantomsection\label{rem:laplace-fourier-wick-rotation}\begin{proposition}[{The $q$-exponential is entire}]
   \label{prop:q-exp-entire}
   \blockannot[compiled]{prop:q-exp-entire}{QOU.QExp.qExpTerm_summable}{quantum-observable-universe/quantum-observable-universes/q-exp-entire.md}
@@ -7636,7 +7717,7 @@ Let $H = \ker\varTheta \subset TM$ be the horizontal distribution on the CR mani
 \phantomsection\label{sec:qou-complements-axioms}\phantomsection\label{rem:quantum-observable-universe-remark}\phantomsection\label{rem:qou-axioms-physical-reading}\phantomsection\label{rem:braiding-induced-ordering-interpretation}\phantomsection\label{rem:no-goedel-closed-chains}\phantomsection\label{rem:fibre-functor-rigidity}\phantomsection\label{rem:base-field-independence}\phantomsection\label{rem:maximal-torus-remark}\phantomsection\label{rem:reeb-physical}\phantomsection\label{rem:pawlowski-leitner-basis-construction}\phantomsection\label{rem:pawlowski-leitner-inner-product-interpretation}\phantomsection\label{rem:projective-line-object-remark}\phantomsection\label{rem:contact-affine-chart-remark}\phantomsection\label{rem:fibre-functor-atlas-affine-charts}\phantomsection\label{rem:braiding-eigenvalue-extraction-novelty}\phantomsection\label{rem:aether-parameter-limits-and-lusztig}\phantomsection\label{rem:aether-parameter-field}\phantomsection\label{rem:quantum-gauge-group-remark}\phantomsection\label{rem:two-layer-pre-vs-post-tau-readout}\phantomsection\label{rem:planck-limits}\phantomsection\label{rem:q-hodge-star-remark}\phantomsection\label{rem:commutative-qou-remark}\phantomsection\label{rem:heisenberg-commutator}\phantomsection\label{rem:frobenius-hopf-aether-remark}\phantomsection\label{rem:brings-coordinate-ring-remark}\phantomsection\label{rem:aether-parameter-planck-remark}\phantomsection\label{sec:qou-complements-calculus}\phantomsection\label{rem:categorical-reeb-derivation-remark}\phantomsection\label{rem:reeb-flow-bridge}\phantomsection\label{rem:reeb-contact-universal-computer}\phantomsection\label{rem:aether-self-duality-physical}\phantomsection\label{rem:archimedean-realisations}\phantomsection\label{rem:categorical-dirac-operator-remark}\phantomsection\label{rem:categorical-lagrangian-remark}\phantomsection\label{rem:categorical-action-remark}\phantomsection\label{rem:dirac-power-expansion-action-terms}\phantomsection\label{rem:canonical-action-obstruction}\phantomsection\label{rem:wavefront-propagation}\phantomsection\label{rem:categorical-q-ext-deriv-remark}\phantomsection\label{rem:categorical-point-remark}\phantomsection\label{rem:observation-physical-roles}\phantomsection\label{rem:observation-fermion-action}\phantomsection\label{rem:filtered-dynamical-slice-lawvere-jet}\phantomsection\label{rem:observer-relational-place-theophrastus}\phantomsection\label{rem:vector-calculus-bridge}\phantomsection\label{rem:q-laplacian-interpretation}\phantomsection\label{rem:q-laplacian-consumers}\phantomsection\label{rem:lichnerowicz-wkb-corollary}\phantomsection\label{rem:lichnerowicz-q-correction}\phantomsection\label{rem:q-harmonic-particle}\section{Compléments sur les transformations: Complements on Integral Transforms}
 \label{sec:qou-complements-transforms}
 \sectionannot{sec:qou-complements-transforms}
-\phantomsection\label{rem:brings-geometric-connection}\phantomsection\label{rem:complex-aether-interpretation}\phantomsection\label{rem:categorical-instanton-remark}\phantomsection\label{rem:instanton-on-shell}\phantomsection\label{rem:self-dual-ses}\phantomsection\label{rem:categorical-q-connection-remark}\phantomsection\label{rem:q-torsion-existence}\phantomsection\label{rem:quantum-torsion-motivation}\phantomsection\label{rem:q-heat-equation-elaboration}\phantomsection\label{rem:q-heat-equation-exists-argument}\phantomsection\label{rem:q-heat-equation-unique-argument}\phantomsection\label{rem:categorical-laplace-remark}\phantomsection\label{rem:categorical-laplace-transform-properties}\phantomsection\label{rem:categorical-laplace-q-heat-resolvent}\phantomsection\label{rem:categorical-fourier-transform-properties}\phantomsection\label{rem:categorical-fourier-brings-dft}\phantomsection\label{rem:categorical-fourier-exists-harmonic}\phantomsection\label{rem:categorical-fourier-unique-invariance}\phantomsection\label{rem:q-resolvent-properties}\phantomsection\label{rem:q-exponential-realisations}\phantomsection\label{rem:q-exp-finite-field-obstruction}\phantomsection\label{rem:q-exp-p-adic}\begin{table}[htbp]
+\phantomsection\label{rem:brings-geometric-connection}\phantomsection\label{rem:complex-aether-interpretation}\phantomsection\label{rem:categorical-instanton-remark}\phantomsection\label{rem:instanton-on-shell}\phantomsection\label{rem:self-dual-ses}\phantomsection\label{rem:categorical-q-connection-remark}\phantomsection\label{rem:q-torsion-existence}\phantomsection\label{rem:quantum-torsion-motivation}\phantomsection\label{rem:q-heat-equation-elaboration}\phantomsection\label{rem:q-heat-equation-exists-argument}\phantomsection\label{rem:q-heat-equation-unique-argument}\phantomsection\label{rem:categorical-laplace-remark}\phantomsection\label{rem:categorical-laplace-transform-properties}\phantomsection\label{rem:categorical-laplace-q-heat-resolvent}\phantomsection\label{rem:categorical-fourier-transform-properties}\phantomsection\label{rem:categorical-fourier-brings-dft}\phantomsection\label{rem:categorical-fourier-exists-harmonic}\phantomsection\label{rem:categorical-fourier-unique-invariance}\phantomsection\label{rem:q-resolvent-properties}\phantomsection\label{rem:spectral-duality-clark-limit-diagram}\phantomsection\label{rem:q-exponential-realisations}\phantomsection\label{rem:q-exp-finite-field-obstruction}\phantomsection\label{rem:q-exp-p-adic}\begin{table}[htbp]
   \centering
   \caption{Grouplike existence and series convergence of $\exp_q$ across base rings}
   \label{tbl:q-exp-p-adic-table-data}
@@ -13117,6 +13198,57 @@ whenever every coordinate of $Gx$ is non-negative, while $x_i \ge -M$ and $x_{\s
 \textbf{Item 4.} Suppose $G_{r_0,j} = G_{j,r_0} = t_j$ for all $j$ and $\sum_j G_{i,j} v_j = 0$ for all $i$. Specializing the kernel identity at $i = r_0$ yields $\sum_j t_j v_j =\allowbreak{} \sum_j G_{r_0,j} v_j =\allowbreak{} 0$. Scaling by $\nu$ preserves $\sum_j G_{i,j}(\nu v_j) =\allowbreak{} \nu \sum_j G_{i,j} v_j =\allowbreak{} 0$ and $\sum_j t_j(\nu v_j) =\allowbreak{} \nu \sum_j t_j v_j =\allowbreak{} 0$. Setting $y_0 = 0$, $y_i = \delta_{i,r_0}$, and $w_j = 0$ reduces $\sum_i G_{i,j} y_i$ to the single term $G_{r_0,j} = t_j$, closing dual stationarity $t_j - 0 - t_j - 0 = 0$ and the duality gap $0 - 0 = 0$ identically over $R$. Finally, for $\varepsilon_{\min} < 0$ in a strictly ordered commutative ring $R$, $-\varepsilon_{\min} > 0$ implies $D = 1 - \varepsilon_{\min} > 1 > 0$, $1 \cdot \varepsilon_{\min} +\allowbreak{} (D -\allowbreak{} 1) =\allowbreak{} \varepsilon_{\min} -\allowbreak{} \varepsilon_{\min} =\allowbreak{} 0$, and $1 \cdot \varepsilon +\allowbreak{} (D -\allowbreak{} 1) =\allowbreak{} \varepsilon -\allowbreak{} \varepsilon_{\min} \ge\allowbreak{} 0$ whenever $\varepsilon \ge \varepsilon_{\min}$.
 \end{proof}
 
+\begin{theorem}[{Simplicial non-abelian $2$-Stokes on $\Delta^3$, unipotent $U_3/U_4$ Steinberg--Stokes wall-crossing, division-free Thurston shape smoothness, and Jackson $q$-Schwarz--Christoffel cusp transport}]
+  \label{thm:shaped-tetrahedra-qsc-and-nonabelian-stokes}
+  \blockannot[compiled]{thm:shaped-tetrahedra-qsc-and-nonabelian-stokes}{QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_qsc_and_nonabelian_stokes}{quantum-observable-universe/braids-and-knots/shaped-tetrahedra-qsc-and-nonabelian-stokes.md}
+  \uses{def:aether-parameter, def:braid-group}
+Let $G$ be a (not necessarily abelian) group and let $R$ be a commutative ring with unit group $R^\times$ carrying \hyperref[def:aether-parameter]{the deformation parameter} and \hyperref[def:braid-group]{the braid group}.
+
+\begin{enumerate}
+  \item (Simplicial non-abelian $2$-Stokes and Bianchi boundary law on $\Delta^3$.) \emph{For any edge parallel transports $g_{01}, g_{02}, g_{03}, g_{12}, g_{13}, g_{23} \in G$ on $\Delta^3 = [v_0, v_1, v_2, v_3]$, the four $v_0$-basepointed triangular facet holonomies $f_{012} = g_{01} g_{12} g_{02}^{-1}$, $f_{013} = g_{01} g_{13} g_{03}^{-1}$, $f_{023} = g_{02} g_{23} g_{03}^{-1}$, and $f_{123}^{(0)} =\allowbreak{} g_{01}(g_{12} g_{23} g_{13}^{-1})g_{01}^{-1}$ satisfy}
+\end{enumerate}
+
+\[
+f_{012} f_{023} = f_{123}^{(0)} f_{013}, \qquad \bigl(f_{123}^{(0)}\bigr)^{-1} f_{012} f_{023} f_{013}^{-1} = 1.
+\]
+
+\emph{For arbitrary $v_0$-basepointed surface holonomies $\Sigma_{012}, \Sigma_{023}, \Sigma_{123}^{(0)}, \Sigma_{013} \in G$, the $3$-curvature defect $\Omega(\Delta^3) =\allowbreak{} (\Sigma_{123}^{(0)})^{-1}\Sigma_{012}\Sigma_{023}\Sigma_{013}^{-1}$ satisfies $\Omega(\Delta^3) = 1$ if and only if $\Sigma_{012}\Sigma_{023} =\allowbreak{} \Sigma_{123}^{(0)}\Sigma_{013}$ \cite{baez-schreiber2007,yekutieli2015}.}
+
+\begin{enumerate}
+  \item (Unipotent $U_3(R)$ Steinberg--Stokes $2 \leftrightarrow 3$ pentagon, shaped Regge cocycle, and class-$3$ $U_4(R)$ commutator.) \emph{In the coordinate unipotent group $U_3(R)$ on $R^3$ with multiplication $(x_1, y_1, w_1)(x_2, y_2, w_2) =\allowbreak{} (x_1 +\allowbreak{} x_2,\, y_1 +\allowbreak{} y_2,\, w_1 +\allowbreak{} w_2 +\allowbreak{} x_1 y_2)$ and elementary Stokes walls $E_{12}(x) = (x, 0, 0)$, $E_{23}(y) = (0, y, 0)$, $E_{13}(w) = (0, 0, w)$, every $x, y, \delta \in R$ satisfy \cite{gaiotto-moore-neitzke2013,kashaev-luo-vartanov2016}}
+\end{enumerate}
+
+\[
+E_{12}(x) E_{23}(y) = E_{23}(y) E_{13}(x y) E_{12}(x), \qquad \bigl(E_{23}(y) E_{13}(x y + \delta) E_{12}(x)\bigr)^{-1} \bigl(E_{12}(x) E_{23}(y)\bigr) = E_{13}(-\delta),
+\]
+
+\emph{with $E_{13}(-\delta) = 1$ if and only if $\delta = 0$. In the $6$-coordinate class-$3$ unipotent group $U_4(R)$ on $R^6$ with multiplication $(e_{12}, e_{23}, e_{34}, e_{13}, e_{24}, e_{14}) \cdot (e'_{12}, e'_{23}, e'_{34}, e'_{13}, e'_{24}, e'_{14}) =\allowbreak{} (e_{12} +\allowbreak{} e'_{12},\, e_{23} +\allowbreak{} e'_{23},\, e_{34} +\allowbreak{} e'_{34},\, e_{13} +\allowbreak{} e'_{13} +\allowbreak{} e_{12} e'_{23},\, e_{24} +\allowbreak{} e'_{24} +\allowbreak{} e_{23} e'_{34},\, e_{14} +\allowbreak{} e'_{14} +\allowbreak{} e_{12} e'_{24} +\allowbreak{} e_{13} e'_{34})$, the elementary Stokes generators satisfy the central triple commutator $[E_{12}^{(4)}(x),\, [E_{23}^{(4)}(y),\, E_{34}^{(4)}(z)]] =\allowbreak{} E_{14}^{(4)}(x y z)$.}
+
+\begin{enumerate}
+  \item (Cleared Thurston shape cycle and division-free Newton--Hensel square-zero smoothness.) \emph{Every cleared Thurston cross-ratio shape triple $(z, z', z'') \in (R^\times)^3$ satisfying $(1 - z) z' = 1$ and $z z'' = z - 1$ obeys $z z' z'' = -1$, $(1 - z') z'' = 1$, $z' z = z' - 1$, and $z +\allowbreak{} (z')^{-1} =\allowbreak{} z' +\allowbreak{} (z'')^{-1} =\allowbreak{} z'' +\allowbreak{} z^{-1} =\allowbreak{} 1$ \cite{thurston1978}. Moreover, for any $a, u_0 \in R$ satisfying $(1 - a u_0)^2 = 0$, the division-free Newton--Hensel update $u = u_0(2 - a u_0)$ satisfies $a u = 1$ without inverting $2$, so every Thurston shape triple lifts uniquely across any surjective ring homomorphism with square-zero kernel once the lift of $z$ is chosen \cite{lichtenbaum-schlessinger1967,schlessinger1968}.}
+  \item (Cleared Jackson $q$-Schwarz--Christoffel cusp $q$-difference transport and facet holonomy.) \emph{For cusp $q$-exponents $q_a, q_b, q_c, q \in R^\times$ satisfying $q_a q_b q_c = q$, one has $q_c = q (q_a q_b)^{-1}$, and the cleared first-order $q$-Schwarz--Christoffel transport equation $(1 -\allowbreak{} q t) W_{q t} =\allowbreak{} q_a (1 -\allowbreak{} q_a q_b t) W_t$ is equivalent to the symmetric third-cusp equation \cite{jackson1905,faddeev_kashaev1994}}
+\end{enumerate}
+
+\[
+q_c (1 - q t) W_{q t} = q_a (q_c - q t) W_t,
+\]
+
+\emph{specializing at $t = 0$ to $(W_0 = q_a W_t)$, at projective $\infty$ ($(u, v) = (1, 0)$ in $(v -\allowbreak{} q u) W_\infty =\allowbreak{} q_a (v -\allowbreak{} q_a q_b u) W_t$) to $(W_\infty = q_a q_c^{-1} W_t)$, and inducing flat simplicial cusp-facet holonomy $q_a q_b (q q_c^{-1})^{-1} = 1$ in $R^\times$.}
+\end{theorem}
+
+\begin{proof}[{Whiskered facet cancellation on $\Delta^3$, polynomial coordinate commutators in $U_3(R)$ and $U_4(R)$, quadratic square-zero elimination, and cusp unit cancellation}]
+  \label{prf:shaped-tetrahedra-qsc-and-nonabelian-stokes}
+  \blockannot[compiled]{prf:shaped-tetrahedra-qsc-and-nonabelian-stokes}{QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_qsc_and_nonabelian_stokes}{quantum-observable-universe/braids-and-knots/shaped-tetrahedra-qsc-and-nonabelian-stokes-proof.md}
+  \uses{thm:shaped-tetrahedra-qsc-and-nonabelian-stokes}
+For Item 1, expanding the $v_0$-basepointed facet products in $G$ cancels the interior edge $g_{02}^{-1} g_{02} = 1$ on the left to give $f_{012} f_{023} =\allowbreak{} g_{01} g_{12} g_{23} g_{03}^{-1}$, while expanding $f_{123}^{(0)} f_{013} =\allowbreak{} g_{01}(g_{12} g_{23} g_{13}^{-1})g_{01}^{-1} g_{01} g_{13} g_{03}^{-1}$ cancels $g_{01}^{-1} g_{01} = 1$ and $g_{13}^{-1} g_{13} = 1$ to produce the identical word $g_{01} g_{12} g_{23} g_{03}^{-1}$, from which $(f_{123}^{(0)})^{-1} f_{012} f_{023} f_{013}^{-1} =\allowbreak{} 1$ follows by left-multiplying by $(f_{123}^{(0)})^{-1}$ and right-multiplying by $f_{013}^{-1}$. By the same two-sided multiplication in $G$, $(\Sigma_{123}^{(0)})^{-1}\Sigma_{012}\Sigma_{023}\Sigma_{013}^{-1} =\allowbreak{} 1$ holds if and only if $\Sigma_{012}\Sigma_{023} =\allowbreak{} \Sigma_{123}^{(0)}\Sigma_{013}$.
+
+For Item 2, direct evaluation of the group law $(x_1, y_1, w_1)(x_2, y_2, w_2) =\allowbreak{} (x_1 +\allowbreak{} x_2,\, y_1 +\allowbreak{} y_2,\, w_1 +\allowbreak{} w_2 +\allowbreak{} x_1 y_2)$ and inverse $(x, y, w)^{-1} = (-x, -y, x y - w)$ in $U_3(R)$ yields $E_{12}(x) E_{23}(y) =\allowbreak{} (x, y, x y) =\allowbreak{} E_{23}(y) E_{13}(x y) E_{12}(x)$ and $(0, y, x y +\allowbreak{} \delta) \cdot (x, 0, 0) =\allowbreak{} (x, y, x y +\allowbreak{} \delta)$, whose inverse $(-x, -y, -\delta)$ multiplied on the right by $(x, y, x y)$ evaluates to $(0, 0, -\delta) = E_{13}(-\delta)$; comparing the third coordinate against $(0, 0, 0)$ gives $E_{13}(-\delta) =\allowbreak{} 1 \iff -\allowbreak{}\delta =\allowbreak{} 0 \iff \delta =\allowbreak{} 0$. In $U_4(R)$, evaluating the group commutator $[g, h] = g h g^{-1} h^{-1}$ on $E_{23}^{(4)}(y)$ and $E_{34}^{(4)}(z)$ produces $(0, 0, 0, 0, y z, 0)$, and taking the outer commutator with $E_{12}^{(4)}(x) =\allowbreak{} (x, 0, 0, 0, 0, 0)$ leaves only the $(1, 4)$ coordinate $x (y z) = x y z$, giving $E_{14}^{(4)}(x y z)$.
+
+For Item 3, multiplying $z z'' = z - 1$ by $z'$ gives $z z' z'' =\allowbreak{} (z -\allowbreak{} 1) z' =\allowbreak{} -((1 -\allowbreak{} z) z') =\allowbreak{} -1$ in $R$ and hence in $R^\times$. Next, $z\bigl((1 -\allowbreak{} z') z''\bigr) =\allowbreak{} (1 -\allowbreak{} z')(z z'') =\allowbreak{} (1 -\allowbreak{} z')(z -\allowbreak{} 1) =\allowbreak{} z -\allowbreak{} 1 +\allowbreak{} (1 -\allowbreak{} z)z' =\allowbreak{} z -\allowbreak{} 1 +\allowbreak{} 1 =\allowbreak{} z$, so left-cancelling the unit $z \in R^\times$ yields $(1 - z') z'' = 1$, while negating $(1 - z)z' = 1$ gives $z' z = z' - 1$; multiplying $(1 - z)z' = 1$, $(1 - z')z'' = 1$, and $z z'' = z - 1$ by $(z')^{-1}$, $(z'')^{-1}$, and $z^{-1}$ respectively yields $z + (z')^{-1} = 1$, $z' + (z'')^{-1} = 1$, and $z'' + z^{-1} = 1$. Whenever $(1 - a u_0)^2 = 0$ in $R$, polynomial expansion gives $a\bigl(u_0(2 -\allowbreak{} a u_0)\bigr) =\allowbreak{} 2 a u_0 -\allowbreak{} (a u_0)^2 =\allowbreak{} 1 -\allowbreak{} (1 -\allowbreak{} a u_0)^2 =\allowbreak{} 1$; applying this to $a = z_0(1 - z_0)$ and any preimage $u_0$ of $-\bar{z}'' (\bar{z}')^2$ lifts $(z_0(1 - z_0))^{-1}$ across any square-zero kernel, and the relations $(1 - z_0) z' = 1$ and $z_0 z'' = z_0 - 1$ determine $z'$ and $z''$ uniquely from the unit $z_0$ and unit $1 - z_0$.
+
+For Item 4, right-multiplying $q_a q_b q_c = q$ by $(q_a q_b)^{-1}$ in $R^\times$ gives $q_c = q (q_a q_b)^{-1}$. Multiplying $(1 -\allowbreak{} q t) W_{q t} =\allowbreak{} q_a (1 -\allowbreak{} q_a q_b t) W_t$ by the unit $q_c \in R^\times$ and substituting $q_a q_b q_c = q$ transforms the right-hand side into $q_a (q_c - q t) W_t$, and multiplying back by $q_c^{-1}$ recovers the original equation. Setting $t = 0$ reduces $(1 - 0) W_0 = q_a (1 - 0) W_t$ to $W_0 = q_a W_t$. At $(u, v) = (1, 0)$, the homogenized relation $(-q) W_\infty = q_a (-q_a q_b) W_t$ cancels $-1$ and multiplies by $q^{-1}$ using $q^{-1} q_a q_b = q_c^{-1}$ to yield $W_\infty = q_a q_c^{-1} W_t$. Finally, in $R^\times$, $q_a q_b (q q_c^{-1})^{-1} =\allowbreak{} (q_a q_b q_c) q^{-1} =\allowbreak{} q q^{-1} =\allowbreak{} 1$.
+\end{proof}
+
 \section{Задачи: Worked Problems}
 \label{sec:braids-zadachi}
 \sectionannot{sec:braids-zadachi}
@@ -13178,7 +13310,7 @@ The mapping $x\mapsto H_1$, $y\mapsto H_2$ into $\mathrm{SU}(2)$ is a different 
 The composite holonomy $H_1 H_2$ acts as a $3$-cycle in the symmetric-group holonomy $S_3$ — the order-$3$ generator built in \hyperref[def:su2-generators]{the $\mathrm{SU}(2)$ generators} — and satisfies $(H_1 H_2)^3=\mathrm{id}$ on $\mathrm{SO}(3)$.
 \end{remark}
 
-\phantomsection\label{rem:rho-s3-holonomy-exposition}\phantomsection\label{rem:trefoil-knot-group}\phantomsection\label{rem:knot-complement-group}\phantomsection\label{rem:kronheimer-mrowka}\phantomsection\label{rem:reducible-reps}\phantomsection\label{rem:kirby-moves-chain-surgery}\phantomsection\label{sec:braids-complements-quantum-groups}\phantomsection\label{rem:uqsl2-roots-of-unity-sources}\phantomsection\label{rem:enveloping-algebra}\phantomsection\label{rem:quantum-su2-classical-limit}\phantomsection\label{rem:q-casimir-remark}\phantomsection\label{rem:divided-power-and-q-exponential-tangent-dictionary}\phantomsection\label{rem:pair-determines-dispersion-lit}\phantomsection\label{rem:braid-mechanics-reading}\phantomsection\label{rem:facet-capacitor-reading}\phantomsection\label{rem:frobenius-lepton-meson-bridge-interpretation}\phantomsection\label{rem:hoefsmit-binding-amplitude-pion-reading}\phantomsection\label{rem:meridian-exceptional-divisor-note}\phantomsection\label{rem:winding-parity-sign-transport}\phantomsection\label{rem:meson-em-sinh-ratio-reading}\phantomsection\label{rem:meson-qcg-fusion-identity-mass-reading}\phantomsection\label{rem:figure-eight-reeb-rotation-reeb-reading}\phantomsection\label{rem:figure-eight-reeb-theta-value}\phantomsection\label{rem:figure-eight-reeb-novelty-note}\phantomsection\label{rem:figure-eight-muon-anchor-reading}\phantomsection\label{rem:pion-half-figure-eight-formalization-note}\phantomsection\label{rem:pion-half-figure-eight-decay-reading} \clearpage
+\phantomsection\label{rem:rho-s3-holonomy-exposition}\phantomsection\label{rem:trefoil-knot-group}\phantomsection\label{rem:knot-complement-group}\phantomsection\label{rem:kronheimer-mrowka}\phantomsection\label{rem:reducible-reps}\phantomsection\label{rem:kirby-moves-chain-surgery}\phantomsection\label{sec:braids-complements-quantum-groups}\phantomsection\label{rem:uqsl2-roots-of-unity-sources}\phantomsection\label{rem:enveloping-algebra}\phantomsection\label{rem:quantum-su2-classical-limit}\phantomsection\label{rem:q-casimir-remark}\phantomsection\label{rem:divided-power-and-q-exponential-tangent-dictionary}\phantomsection\label{rem:pair-determines-dispersion-lit}\phantomsection\label{rem:braid-mechanics-reading}\phantomsection\label{rem:facet-capacitor-reading}\phantomsection\label{rem:frobenius-lepton-meson-bridge-interpretation}\phantomsection\label{rem:hoefsmit-binding-amplitude-pion-reading}\phantomsection\label{rem:meridian-exceptional-divisor-note}\phantomsection\label{rem:winding-parity-sign-transport}\phantomsection\label{rem:meson-em-sinh-ratio-reading}\phantomsection\label{rem:meson-qcg-fusion-identity-mass-reading}\phantomsection\label{rem:figure-eight-reeb-rotation-reeb-reading}\phantomsection\label{rem:figure-eight-reeb-theta-value}\phantomsection\label{rem:figure-eight-reeb-novelty-note}\phantomsection\label{rem:figure-eight-muon-anchor-reading}\phantomsection\label{rem:pion-half-figure-eight-formalization-note}\phantomsection\label{rem:pion-half-figure-eight-decay-reading}\phantomsection\label{rem:shaped-tetrahedra-qsc-and-nonabelian-stokes-complements} \clearpage
 \chapter{Quantum Networks and Entanglement}
 \label{chap:quantum-networks-entanglement}
 
@@ -16779,7 +16911,81 @@ Statements 1 to 4 are exact computations over $\mathbb{N}$, $\mathbb{Z}$ and $\m
 The Lean library proves items 1 to 4 by exact computation over $\mathbb{N}$, $\mathbb{Z}$ and $\mathbb{Q}$, the sign of the sine sums in a separate real-valued step, the $D$-series facts, the identity $q^8P_{E_8}(q+q^{-1})=\Phi_{60}(q)$ over any commutative ring, and the two-label search up to level $120$. The reading that places the icosahedral symmetry of Bring's curve at $q=e^{\pi i/30}$ rests on \hyperref[conj:klein-bring-icosahedral-bridge]{Klein's bridge}, a conjecture, and is recorded in the \hyperref[rem:kirillov-ostrik-ade-bring-icosahedral-reading]{remark} that follows. $\square$
 \end{proof}
 
-\phantomsection\label{rem:kirillov-ostrik-ade-bring-icosahedral-reading}\begin{table}[htbp]
+\phantomsection\label{rem:kirillov-ostrik-ade-bring-icosahedral-reading}\begin{theorem}[{Hurwitz \{5,4\} dart-walk embedding energy and cellular Chevalley–Weil $A_5$ decomposition $H^1 = 2 W_4$}]
+  \label{thm:hurwitz-dart-walk-and-chevalley-weil-a5}
+  \blockannot[compiled]{thm:hurwitz-dart-walk-and-chevalley-weil-a5}{QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5.hurwitz_dart_walk_and_chevalley_weil_a5_master}{quantum-observable-universe/brings-surface/hurwitz-dart-walk-and-chevalley-weil-a5.md}
+  \uses{lem:bring-map-euler-characteristic, rem:fivefold-symmetry}
+\emph{Let $D = S_5$ be the $120$-element dart set of \hyperref[lem:bring-map-euler-characteristic]{the Bring map} with right-multiplication vertex rotation $S = (1\,2\,3\,4)$ of order $4$ ($30$ vertices), edge reversal $A = (0\,1)$ of order $2$ ($60$ edges), pentagonal facial turns $L = A S$ and $R = A S^3$ of order $5$ ($24$ pentagonal faces, $\chi = 30 - 60 + 24 = -6$), and straight opposite-edge geodesic continuation $G := A S^2$.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Petrie geodesic order and globally optimal $\{5,4\}$ dart-walk atlas.}} \emph{The straight geodesic step satisfies $G^6 = 1$, $G^3 \neq 1$, $G^2 \neq 1$, and $A G A = G^{-1}$. Assigning elementary cellular moves $m \in \{G, L, R, A\}$ squared right-angle turn weights $\mathrm{turnSq}(G) = 0$, $\mathrm{turnSq}(L) =\allowbreak{} \mathrm{turnSq}(R) =\allowbreak{} 1$, $\mathrm{turnSq}(A) = 4$ and integer metric cost $\mathrm{cost}(w) :=\allowbreak{} 2\,\mathrm{edges}(w) +\allowbreak{} \mathrm{turnSq}(w)$, the canonical $120$-dart cellular atlas $g \mapsto w_{\mathrm{opt}}(g)$ evaluates to $g$ and achieves the global minimum cost across all finite cellular walks:}
+\end{enumerate}
+
+\[
+  \mathrm{cost}\!\bigl(w_{\mathrm{opt}}(\mathrm{eval}(w))\bigr) \;\le\; \mathrm{cost}(w)
+  \qquad \text{for every finite cellular walk } w .
+\]
+
+\begin{enumerate}
+  \item \emph{\textbf{Hurwitz braid-monodromy curve closure and multiset-twin separation.}} \emph{Under Artin's Hurwitz braid action $B_3 \curvearrowright D^3$ generated by $\sigma_0(a, b, c) =\allowbreak{} (a b a^{-1}, a, c)$ and $\sigma_1(a, b, c) =\allowbreak{} (a, b c b^{-1}, b)$ (with far commutativity $\sigma_i \sigma_j =\allowbreak{} \sigma_j \sigma_i$ for $j \ge i + 2$ on $D^{\mathbb{N}}$) \cite{hurwitz1891,gross-tucker1987}, the total puncture product $a b c \in D$ is invariant, and for every base dart $d \in D$, three-strand braid word $\beta$, and Hurwitz triple $\tau \in D^3$ with image $(h_0, h_1, h_2) = \beta \cdot \tau$, the closed cellular walk $W(\beta; \tau) :=\allowbreak{} w_{\mathrm{opt}}(h_0)\,w_{\mathrm{opt}}(h_1)\,w_{\mathrm{opt}}(h_2)\,w_{\mathrm{opt}}((h_0 h_1 h_2)^{-1})$ returns strictly to $d$. Over any commutative ring $R$ with edge weight $w_{\mathrm{edge}} \in R$ and corner-turn weight $w_{\mathrm{turn}} \in R$, the cellular embedding energy}
+\end{enumerate}
+
+\[
+  \mathcal{E}_R(\beta; \tau) \;:=\; \mathrm{edges}\!\bigl(W(\beta; \tau)\bigr)\,w_{\mathrm{edge}} \;+\; \mathrm{turnSq}\!\bigl(W(\beta; \tau)\bigr)\,w_{\mathrm{turn}}
+\]
+
+\emph{is invariant under free-group generator cancellation and the Yang–Baxter braid relation $\sigma_0 \sigma_1 \sigma_0 =\allowbreak{} \sigma_1 \sigma_0 \sigma_1$. Whereas every additive letter-sum functional $\sum_{\ell \in \beta} f(\ell)$ takes equal values on permutations sharing the same letter multiset, evaluating $\mathcal{E}_R$ at the $(2, 4, 5)$ Belyi triple $\tau_{\mathrm{Bring}} :=\allowbreak{} (A, S, L^{-1})$ separates all four equal-multiset, equal-writhe twin pairs:}
+
+\[
+  \mathcal{E}_R(\sigma_1\sigma_0; \tau_{\mathrm{Bring}}) - \mathcal{E}_R(\sigma_0\sigma_1; \tau_{\mathrm{Bring}}) \;=\; 4\,w_{\mathrm{edge}},
+  \qquad
+  \mathcal{E}_R(\sigma_0^2\sigma_1^2; \tau_{\mathrm{Bring}}) - \mathcal{E}_R((\sigma_0\sigma_1)^2; \tau_{\mathrm{Bring}}) \;=\; 2\,w_{\mathrm{turn}},
+\]
+
+\emph{at identical $11$-edge length on the double-Hopf versus prime-trefoil pair, together with $-4\,w_{\mathrm{edge}} +\allowbreak{} 6\,w_{\mathrm{turn}}$ on the $11$-letter positive twins $(\sigma_0\sigma_1)^3\sigma_0^2\sigma_1 \cdot \sigma_1\sigma_0$ versus $(\sigma_0\sigma_1)^3\sigma_0^2\sigma_1 \cdot \sigma_0\sigma_1$, and $2\,w_{\mathrm{edge}} -\allowbreak{} 2\,w_{\mathrm{turn}}$ on the $8$-letter signed-core twins $(\sigma_0\sigma_1^{-1})^3 \cdot \sigma_1\sigma_0$ versus $(\sigma_0\sigma_1^{-1})^3 \cdot \sigma_0\sigma_1$.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Closed-braid Markov conjugacy invariance and simultaneous link separation.}} \emph{Let $A_4 := \{g \in A_5 : g(4) = 4\}$ ($\vert A_4\vert  = 12$) and let $\mathcal{F}_{A_4} :=\allowbreak{} \{(a, b, c) \in A_4^3 : a b c =\allowbreak{} (0\,1)(2\,3)\}$ ($\vert \mathcal{F}_{A_4}\vert  = 144$) be the punctured tetrahedral Hurwitz fiber. The Hurwitz fixed-point trace $N_{A_4}(\beta) :=\allowbreak{} \#\{\tau \in \mathcal{F}_{A_4} : \beta \cdot \tau =\allowbreak{} \tau\}$ satisfies $N_{A_4}(\gamma^{-1} \beta \gamma) =\allowbreak{} N_{A_4}(\beta)$ for all $\gamma, \beta \in B_3$, equates the conjugate unknot words $N_{A_4}(\sigma_1\sigma_0) =\allowbreak{} N_{A_4}(\sigma_0\sigma_1) =\allowbreak{} 1$, and simultaneously separates all three non-conjugate closed link twin pairs: $(24, 9)$ on $\sigma_0^2\sigma_1^2$ versus $(\sigma_0\sigma_1)^2$, $(4, 12)$ on the $11$-letter positive twins, and $(1, 9)$ on the $8$-letter signed-core twins.}
+  \item \emph{\textbf{Non-circular cellular Chevalley–Weil decomposition $H^1 = 2\,W_4$ over $\mathbb{Z}[\varphi]$.}} \emph{On the $\{5,4\}$ cellular cochain complex $0 \to\allowbreak{} C^0(\mathbb{Z}^{30}) \to\allowbreak{} C^1(\mathbb{Z}^{60}) \to\allowbreak{} C^2(\mathbb{Z}^{24}) \to\allowbreak{} 0$ \cite{chevalley-weil1934,edge1978,broughton1991,broughton-paulhus-wootton2022,paulhus-wootton2025}, where the oriented $1$-cochain trace $\mathrm{tr}(g \mid C^1) =\allowbreak{} \tfrac{1}{2}\bigl(\#\{x \in D : x^{-1} g x =\allowbreak{} 1\} -\allowbreak{} \#\{x \in D : x^{-1} g x =\allowbreak{} A\}\bigr)$ vanishes on every non-identity element of $A_5$, the cellular first-cohomology character $\chi_{H^1}^{\mathrm{cell}}(g) :=\allowbreak{} 2 -\allowbreak{} \mathrm{tr}(g \mid C^0) +\allowbreak{} \mathrm{tr}(g \mid C^1) -\allowbreak{} \mathrm{tr}(g \mid C^2)$ satisfies}
+\end{enumerate}
+
+\[
+  \chi_{H^1}^{\mathrm{cell}}(g) \;=\; 2\,\mathrm{sgn}(g)\,\bigl(\#\mathrm{Fix}_5(g) - 1\bigr) \quad (\forall g \in S_5),
+  \qquad
+  \chi_{H^1}^{\mathrm{cell}}(g) \;=\; 2\,\chi_{W_4}(g) \quad (\forall g \in A_5),
+\]
+
+\emph{with $\chi_{W_4}(g) :=\allowbreak{} \#\mathrm{Fix}_5(g) -\allowbreak{} 1$ satisfying $\sum_{g \in A_5} \chi_{W_4}(g)^2 =\allowbreak{} 60 =\allowbreak{} \vert A_5\vert$. Over any commutative ring $R$ carrying $\varphi \in R$ with $\varphi^2 = \varphi + 1$ (realised integrally on $\mathbb{Z}[\varphi] =\allowbreak{} \mathbb{Z}[X]/(X^2 -\allowbreak{} X -\allowbreak{} 1)$), all five irreducible $A_5$-characters $(\mathbf{1}, \mathbf{3}_+\allowbreak{}, \mathbf{3}_-\allowbreak{}, \mathbf{4}, \mathbf{5})$ across the five conjugacy classes of sizes $(1, 15, 20, 12, 12)$ have cleared norm $60$, and the cleared inner products $60\,\langle \chi_{H^1}^{\mathrm{cell}}, \chi_\rho \rangle_{A_5}$ equal $(0, 0, 0, 120, 0)$. Restricting further to $A_4$ yields $\chi_{W_4}\vert _{A_4} =\allowbreak{} 1 +\allowbreak{} \chi_{\mathbf{3}, A_4}$ with $\sum_{g \in A_4} \chi_{\mathbf{3}, A_4}(g)^2 =\allowbreak{} 12 =\allowbreak{} \vert A_4\vert$.}
+\end{theorem}
+
+\begin{proof}[{Proof of Hurwitz \{5,4\} dart-walk embedding energy and cellular Chevalley–Weil $A_5$ decomposition}]
+  \label{prf:hurwitz-dart-walk-and-chevalley-weil-a5}
+  \blockannot[compiled]{prf:hurwitz-dart-walk-and-chevalley-weil-a5}{QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5.hurwitz_dart_walk_and_chevalley_weil_a5_master}{quantum-observable-universe/brings-surface/hurwitz-dart-walk-and-chevalley-weil-a5-proof.md}
+  \uses{thm:hurwitz-dart-walk-and-chevalley-weil-a5}
+All four clauses reduce to finite permutation algebra on $S_5$, Bellman induction over cellular move lists, and ring identities over $R$ and $\mathbb{Z}[\varphi]$.
+
+\textbf{Clause 1 (geodesic step and Bellman optimality).} Direct cycle evaluation on $S_5$ gives $S = (1\,2\,3\,4)$, $S^2 = (1\,3)(2\,4)$, and $G =\allowbreak{} A S^2 =\allowbreak{} (0\,1)(1\,3)(2\,4) =\allowbreak{} (0\,1\,3)(2\,4)$, whose least common cycle order is $\mathrm{lcm}(3, 2) = 6$ with $G^3 = (2\,4) \neq 1$, $G^2 = (0\,3\,1) \neq 1$, and $A G A =\allowbreak{} S^2 A =\allowbreak{} (A S^2)^{-1} =\allowbreak{} G^{-1}$. Each dart $g \in S_5$ is indexed bijectively by its Lehmer code in $\{0, \dots, 119\}$; finite enumeration verifies $\mathrm{eval}(w_{\mathrm{opt}}(g)) =\allowbreak{} g$, $w_{\mathrm{opt}}(1) = \varnothing$, and the one-step Bellman triangle inequality
+
+\[
+  \mathrm{cost}\!\bigl(w_{\mathrm{opt}}(d \cdot m)\bigr) \;\le\; \mathrm{cost}\!\bigl(w_{\mathrm{opt}}(d)\bigr) + \mathrm{cost}(m)
+  \qquad (\forall d \in S_5,\; \forall m \in \{G, L, R, A\}) .
+\]
+
+By structural induction on any walk $w = m_1 \cdots m_k$ starting from an arbitrary dart $d$, $\mathrm{cost}(w_{\mathrm{opt}}(d \cdot \mathrm{eval}(w))) \le\allowbreak{} \mathrm{cost}(w_{\mathrm{opt}}(d)) +\allowbreak{} \mathrm{cost}(w)$; setting $d = 1$ where $\mathrm{cost}(w_{\mathrm{opt}}(1)) =\allowbreak{} 0$ establishes global optimality over all finite walks of arbitrary length.
+
+\textbf{Clause 2 (Hurwitz closure and multiset-twin separation).} Over any group, $\sigma_0^{-1}(\sigma_0(a, b, c)) =\allowbreak{} (a, a^{-1}(a b a^{-1})a, c) =\allowbreak{} (a, b, c)$, and similarly for $\sigma_1$. Applying $\sigma_0 \sigma_1 \sigma_0$ and $\sigma_1 \sigma_0 \sigma_1$ to $(a, b, c)$ yields
+
+\[
+  \bigl((a b) c (a b)^{-1},\; a b a^{-1},\; a\bigr)
+\]
+on both sides since $(a b a^{-1})(a c a^{-1})(a b a^{-1})^{-1} =\allowbreak{} a b c b^{-1} a^{-1}$, proving Yang–Baxter invariance; when $j \ge i + 2$, $\{i, i +\allowbreak{} 1\} \cap \{j, j +\allowbreak{} 1\} =\allowbreak{} \varnothing$, giving far commutativity. Each elementary move preserves the ordered product $(a b a^{-1}) a c = a b c$ and $a (b c b^{-1}) b = a b c$. Because $\mathrm{eval}$ is a monoid homomorphism from walk concatenation to $S_5$ and $\mathrm{eval}(w_{\mathrm{opt}}(h)) =\allowbreak{} h$, $\mathrm{eval}(W(\beta; \tau)) =\allowbreak{} h_0 h_1 h_2 (h_0 h_1 h_2)^{-1} =\allowbreak{} 1$, so $d \cdot \mathrm{eval}(W(\beta; \tau)) =\allowbreak{} d$. Invariance of $\mathcal{E}_R$ under generator cancellation and $\sigma_0 \sigma_1 \sigma_0 =\allowbreak{} \sigma_1 \sigma_0 \sigma_1$ follows immediately because $W(\beta; \tau)$ depends on $\beta$ solely through $\beta \cdot \tau$. On $\tau_{\mathrm{Bring}} =\allowbreak{} (A, S, L^{-1})$ ($A^2 =\allowbreak{} S^4 =\allowbreak{} (L^{-1})^5 =\allowbreak{} A S L^{-1} =\allowbreak{} 1$), exact evaluation of $(\mathrm{edges}, \mathrm{turnSq})$ on $W(\beta; \tau_{\mathrm{Bring}})$ yields $(8, 10)$ versus $(4, 10)$ on $\sigma_1\sigma_0$ and $\sigma_0\sigma_1$, $(11, 11)$ versus $(11, 9)$ on $\sigma_0^2\sigma_1^2$ and $(\sigma_0\sigma_1)^2$, $(9, 13)$ versus $(13, 7)$ on the $11$-letter positive twins, and $(12, 8)$ versus $(10, 10)$ on the $8$-letter signed-core twins; subtracting in $R$ produces the four stated energy differences.
+
+\textbf{Clause 3 (punctured-$A_4$ Markov conjugacy invariance and link separation).} Because $A_4 = \mathrm{Stab}_{A_5}(4)$ is a subgroup of $S_5$ of order $12$ containing $M_\partial = (0\,1)(2\,3)$, the injective map $(a, b) \mapsto\allowbreak{} (a, b, (a b)^{-1} M_\partial)$ identifies $A_4 \times A_4$ bijectively with $\mathcal{F}_{A_4}$ ($\vert \mathcal{F}_{A_4}\vert =\allowbreak{} 12^2 =\allowbreak{} 144$). Subgroup closure of $A_4$ together with invariance of $a b c = M_\partial$ implies $\sigma_i^{\pm 1}(\mathcal{F}_{A_4}) \subseteq \mathcal{F}_{A_4}$, so $\tau \mapsto \gamma^{-1} \cdot \tau$ is a bijection on $\mathcal{F}_{A_4}$ intertwining $(\gamma^{-1} \beta \gamma) \cdot \tau =\allowbreak{} \tau$ with $\beta \cdot (\gamma^{-1} \cdot \tau) =\allowbreak{} \gamma^{-1} \cdot \tau$, proving $N_{A_4}(\gamma^{-1} \beta \gamma) =\allowbreak{} N_{A_4}(\beta)$. Direct evaluation across the $144$ triples gives $1 = 1$, $24 \neq 9$, $4 \neq 12$, and $1 \neq 9$.
+
+\textbf{Clause 4 (cellular Hopf–Lefschetz trace and $A_5$ multiplicities).} Left translation $x \mapsto y^{-1} x$ on $D = S_5$ shows that $\mathrm{tr}(g \mid C^k)$ ($k = 0, 1, 2$) and $\psi(g) :=\allowbreak{} \mathrm{sgn}(g)(\#\mathrm{Fix}_5(g) -\allowbreak{} 1)$ are class functions on $S_5$. Evaluating both $\chi_{H^1}^{\mathrm{cell}}$ and $2\psi$ on one representative of each of the seven cycle types $(\mathbf{1}, [2], [2^2], [3], [3,2], [4], [5])$ verifies $\chi_{H^1}^{\mathrm{cell}}(g) =\allowbreak{} 2\psi(g)$ across all $120$ elements of $S_5$. For $g \in A_5 \setminus \{1\}$, $\mathrm{sgn}(x^{-1} g x) =\allowbreak{} \mathrm{sgn}(g) =\allowbreak{} +1 \neq\allowbreak{} -1 =\allowbreak{} \mathrm{sgn}(A)$, so no $x \in S_5$ satisfies $x^{-1} g x = 1$ or $x^{-1} g x = A$, giving $\mathrm{tr}(g \mid C^1) = 0$ and $\chi_{H^1}^{\mathrm{cell}}(g) =\allowbreak{} 2\chi_{W_4}(g)$ with cochain trace table $(30, 60, 24, 8)$, $(2, 0, 0, 0)$, $(0, 0, 0, 2)$, $(0, 0, 4, -2)$, $(0, 0, 4, -2)$ on the five $A_5$-classes of sizes $(1, 15, 20, 12, 12)$. In any commutative ring $R$ with $\varphi^2 - \varphi - 1 = 0$, expanding the class-weighted sums reduces the norms of $\mathbf{3}_\pm$ to $1 \cdot 9 +\allowbreak{} 15 \cdot 1 +\allowbreak{} 12(\varphi^2 +\allowbreak{} (1 -\allowbreak{} \varphi)^2) =\allowbreak{} 24 +\allowbreak{} 12(2\varphi^2 -\allowbreak{} 2\varphi +\allowbreak{} 1) =\allowbreak{} 60 +\allowbreak{} 24(\varphi^2 -\allowbreak{} \varphi -\allowbreak{} 1) =\allowbreak{} 60$, their mutual inner product to $24 -\allowbreak{} 24(\varphi +\allowbreak{} 1 -\allowbreak{} \varphi^2) =\allowbreak{} 0$, and the five pairings with $\chi_{H^1}^{\mathrm{cell}} =\allowbreak{} (8, 0, 2, -2, -2)$ to $(0, 0, 0, 120, 0)$ (since $1 \cdot 24 +\allowbreak{} 15 \cdot 0 +\allowbreak{} 20 \cdot 0 +\allowbreak{} 12(-2)(\varphi +\allowbreak{} 1 -\allowbreak{} \varphi) =\allowbreak{} 24 -\allowbreak{} 24 =\allowbreak{} 0$ for both $\mathbf{3}_+$ and $\mathbf{3}_-$, and $1 \cdot 32 +\allowbreak{} 20 \cdot 2 +\allowbreak{} 12 \cdot 2 +\allowbreak{} 12 \cdot 2 =\allowbreak{} 120$ for $\mathbf{4}$). The quadratic integer ring $\mathbb{Z}[\varphi] =\allowbreak{} \mathbb{Z} \oplus\allowbreak{} \mathbb{Z}\varphi$ with $(a +\allowbreak{} b\varphi)(c +\allowbreak{} d\varphi) =\allowbreak{} (a c +\allowbreak{} b d) +\allowbreak{} (a d +\allowbreak{} b c +\allowbreak{} b d)\varphi$ satisfies $\varphi^2 = \varphi + 1$, and summing $\chi_{\mathbf{3}, A_4}(g)^2$ over the $12$ elements of $A_4$ yields $1 \cdot 9 +\allowbreak{} 3 \cdot 1 +\allowbreak{} 8 \cdot 0 =\allowbreak{} 12 =\allowbreak{} \vert A_4\vert$. $\square$
+\end{proof}
+
+\phantomsection\label{rem:hurwitz-dart-walk-and-chevalley-weil-a5-prior-art}\begin{table}[htbp]
   \centering
   \caption{Channel decomposition and normal-form coefficients of the two-photon product}
   \label{tbl:trivial-knot-photon-interpretation-table5-data}
@@ -29144,7 +29350,7 @@ $\square$
   \mathfrak{m}
 \]
 
-\emph{Stage 1 (Hoefsmit). Each crossing $\sigma_i$ acts on the Wedderburn--Artin block $\rho_\lambda$ via the Hoefsmit seminormal matrix. The scattering amplitude from tableau state $T$ to state $T'$ under crossing $\sigma_i$ is:}
+\emph{Stage 1 (Hoefsmit). On the Specht module carrier $S_\lambda$ with Young seminormal basis vectors $v_T$ — written in the scattering-amplitude reading via \refterm{categorical-bra-ket}{categorical bra–ket notation} as $\lvert T\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, S_\lambda)$ paired with the Frobenius-curried dual functional $\langle T'\rvert$ so that $\langle T' \mid \sigma_i \mid T \rangle =\allowbreak{} \langle v_{T'}, \rho_\lambda(\sigma_i) v_T \rangle_F$ — each crossing $\sigma_i$ acts on the Wedderburn--Artin block $\rho_\lambda$ via the Hoefsmit seminormal matrix. The scattering amplitude from tableau state $T$ to state $T'$ under crossing $\sigma_i$ is:}
 
 \[
   W_{T \to T'} = \langle T' \mid \sigma_i \mid T \rangle
@@ -33014,9 +33220,9 @@ $\epsilon = n \bmod 2$.  This is finite for every $n$.  $\square$
 
 \begin{proposition}[{Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace}]
   \label{prop:unit-modulus-eigenvalue}
-  \blockannot[compiled]{prop:unit-modulus-eigenvalue}{QOU.BraidsAndKnots.borromean_trace_standard}{quantum-observable-universe/mass-theory/unit-modulus-eigenvalue.md}
+  \blockannot[compiled]{prop:unit-modulus-eigenvalue}{QOU.BraidsAndKnots.unit_modulus_eigenvalue_package}{quantum-observable-universe/mass-theory/unit-modulus-eigenvalue.md}
   \uses{prop:borromean-markov-trace-closed-form, prop:hoefsmit-binding-amplitude}
-\emph{Let $\beta$ be a braid word of even length in $H_3(q)$. On the standard representation $\rho_{(2,1)}$, $\det \rho_{(2,1)}(\beta) = 1$, so the two eigenvalues satisfy $\lambda_1 \lambda_2 = 1$. They lie on the unit circle exactly when $\chi_{(2,1)}(\beta)$ is real with $\vert \chi_{(2,1)}(\beta)\vert \le\allowbreak{} 2$; this is not automatic. For the Borromean braid $\beta_{\mathrm{Bor}} =\allowbreak{} (\sigma_1\sigma_2^{-1})^3$,}
+\emph{Let $R$ be a field and $q \in R$ with $q \neq 0$ and $q^2 + 1 \neq 0$, and let $\beta$ be a signed 3-strand braid word of even length. On the standard two-dimensional representation $\rho_{(2,1)}$ of $H_3(q)$, $\det \rho_{(2,1)}(\beta) = 1$, so the characteristic polynomial is $X^2 - \chi_{(2,1)}(\beta) X + 1$ ($\lambda_1 \lambda_2 = 1$). Over a real/strictly linearly ordered base, its discriminant $\chi_{(2,1)}(\beta)^2 - 4$ is non-positive (complex-conjugate roots of unit modulus) if and only if $\vert \chi_{(2,1)}(\beta)\vert \le\allowbreak{} 2$; this is not automatic, as witnessed by $\chi_{(2,1)}(\sigma_1^2) =\allowbreak{} q^2 +\allowbreak{} q^{-2}$. For the Borromean braid $\beta_{\mathrm{Bor}} =\allowbreak{} (\sigma_1\sigma_2^{-1})^3$,}
 
 \[
   \chi_{(2,1)}(\beta_{\mathrm{Bor}})
@@ -33024,7 +33230,7 @@ $\epsilon = n \bmod 2$.  This is finite for every $n$.  $\square$
   -\frac{(q^4 - q^2 + 1)(q^8 - 2q^6 - 2q^2 + 1)}{q^6},
 \]
 
-\emph{which equals $2$ at $q = 1$.}
+\emph{which evaluates to $2$ at $q = 1$.}
 \end{proposition}
 
 \begin{proof}[{Proof of Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace}]
@@ -36033,7 +36239,7 @@ free parameter, so $z$ is genuinely undetermined there. $\blacksquare$
 Let $R$ be a commutative ring, $q \in R^{\times}$ a unit with skein parameter $h = q - q^{-1}$, and $A$ a (not necessarily commutative) $R$-algebra equipped with an $R$-linear trace $\tau \colon A \to R$ and pivotal weight $K \in A$.
 
 \begin{enumerate}
-  \item \textbf{Division-free $R$-matrix decomposition.} On $V \otimes V \cong R^{4}$ in the ordered basis $(\vert 00\rangle, \vert 01\rangle, \vert 10\rangle, \vert 11\rangle)$, the Hecke braiding matrix decomposes as $\check{R}(q) =\allowbreak{} P_{\mathrm{swap}} +\allowbreak{} \Delta(q)$ with $\Delta(q) =\allowbreak{} \mathrm{diag}(q -\allowbreak{} 1, 0, h, q -\allowbreak{} 1)$, $\Delta(1) = 0$, $(\check{R}(q) -\allowbreak{} q \cdot 1)(\check{R}(q) +\allowbreak{} q^{-1} \cdot 1) =\allowbreak{} 0$, and cleared pivotal trace $\mathrm{Tr}(q^{2} K^{\otimes 2} \check{R}(q)) =\allowbreak{} q^{3}(1 +\allowbreak{} q^{2})$ \cite{jones1987,reshetikhin-turaev1990}. When $q = 1 + \varepsilon$,
+  \item \textbf{Division-free $R$-matrix decomposition.} On the rank-two free $R$-module carrier $V = R^2$ and its tensor square $V \otimes_R V \cong R^{4}$ in the ordered \refterm{categorical-bra-ket}{categorical bra–ket} product basis $(\vert 00\rangle, \vert 01\rangle, \vert 10\rangle, \vert 11\rangle)$ ($\lvert ij\rangle \in \operatorname{Hom}_{\mathbf{Mod}_R}(R, V \otimes_R V) \cong\allowbreak{} V \otimes_R V$, paired $R$-bilinearly with dual coordinate bras), the Hecke braiding matrix decomposes as $\check{R}(q) =\allowbreak{} P_{\mathrm{swap}} +\allowbreak{} \Delta(q)$ with $\Delta(q) =\allowbreak{} \mathrm{diag}(q -\allowbreak{} 1, 0, h, q -\allowbreak{} 1)$, $\Delta(1) = 0$, $(\check{R}(q) -\allowbreak{} q \cdot 1)(\check{R}(q) +\allowbreak{} q^{-1} \cdot 1) =\allowbreak{} 0$, and cleared pivotal trace $\mathrm{Tr}(q^{2} K^{\otimes 2} \check{R}(q)) =\allowbreak{} q^{3}(1 +\allowbreak{} q^{2})$ \cite{jones1987,reshetikhin-turaev1990}. When $q = 1 + \varepsilon$,
 \end{enumerate}
 
 \[
@@ -40324,11 +40530,17 @@ Because the Frobenius collapse $T_\beta = S\cdot\mathbf{1}$ (\hyperref[prop:t-be
   \item \textbf{Radius-of-convergence and magnitude screens:} The kernel's singularity locus and sign pattern are constrained by the radius-of-convergence and direction-sanity gates (\hyperref[conj:q-beta-radius-of-convergence-gate]{$\mathfrak{Q}_\beta$ precision-ladder $\S 4(a)$ gate}, \hyperref[prop:order-of-magnitude-screen]{The order-of-magnitude screen $\mathrm{Scr}_\lambda(t,x)$}, \hyperref[rem:q-beta-direction-sanity-gate]{$\mathfrak{Q}_\beta$ precision-ladder $\S 4(d)$ direction-sanity gate}).
 \end{enumerate}
 
-\begin{proposition}[{Leading-bias correction identity for joint-fit extraction of the $c_k$ ladder — $\hat c_k - \hat c_{k+1} \cdot u_0 = c_k^{\mathrm{alg}}$ when the extraction bias is $\hat c_k = c_k^{\mathrm{alg}} + c_{k+1}^{\mathrm{alg}} \cdot u_0$ (one-line ring)}]
+\begin{proposition}[{Leading-bias correction identity for joint-fit extraction of the $c_k$ ladder — $\hat c_k - \hat c_{k+1} \cdot u_0 = c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}} \cdot u_0^2$ under $\hat c_j = c_j^{\mathrm{alg}} + c_{j+1}^{\mathrm{alg}} \cdot u_0$}]
   \label{prop:q-beta-c-k-leading-bias-correction-identity}
   \blockannot[compiled]{prop:q-beta-c-k-leading-bias-correction-identity}{QOU.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg}{quantum-observable-universe/mass-theory/q-beta-c-k-leading-bias-correction-identity.md}
   \uses{prop:q-beta-c-2-eq-neg-one-structural, conj:q-beta-c-k-recursion-from-habiro-q-difference}
-\emph{Let $\hat c_k$ be the joint-fit extraction at $u_0 = b(q_0) \cdot \hbar_{q_0}^2$. Let $c_k^{\mathrm{alg}}$ be the algebraic coefficients. If the extraction bias is leading-order linear in $u_0$, the bias-corrected values $\hat c_k^{\mathrm{corr}} :=\allowbreak{} \hat c_k -\allowbreak{} \hat c_{k+1} \cdot u_0$ satisfy $\hat c_k^{\mathrm{corr}} =\allowbreak{} c_k^{\mathrm{alg}} +\allowbreak{} O(u_0^2)$.}
+\emph{Let $R$ be a commutative ring, let $c^{\mathrm{alg}} \colon \mathbb{N} \to\allowbreak{} R$ be a sequence of algebraic ladder coefficients, and let $u_0 \in R$ (in the joint-fit extraction at the substrate anchor, $u_0 = b(q_0) \cdot \hbar_{q_0}^2$). Under the linear extraction-bias model $\hat c_j :=\allowbreak{} c_j^{\mathrm{alg}} +\allowbreak{} c_{j+1}^{\mathrm{alg}} \cdot u_0$ for all $j \in \mathbb{N}$, the bias-corrected values $\hat c_k^{\mathrm{corr}} :=\allowbreak{} \hat c_k -\allowbreak{} \hat c_{k+1} \cdot u_0$ satisfy the exact ring identity}
+
+\[
+  \hat c_k^{\mathrm{corr}} \;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}}\,u_0^2
+\]
+
+\emph{for every $k \in \mathbb{N}$ (recovering $c_k^{\mathrm{alg}}$ up to the single quadratic residual $-c_{k+2}^{\mathrm{alg}}\,u_0^2$, and recovering $c_k^{\mathrm{alg}}$ exactly whenever $c_{k+2}^{\mathrm{alg}} = 0$).}
 
 Its application to the coefficients extracted from data is recorded in \hyperref[rem:q-beta-c-k-leading-bias-correction-identity-extraction-check]{the extraction check}.
 \end{proposition}
@@ -40362,11 +40574,12 @@ the purpose of the correction, and what is left is
 \hat c_k^{\mathrm{corr}} \;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}}\,u_0^2 .
 \]
 
-The remainder is the bias of $\hat c_{k+1}$ carried along by the factor
-$u_0$, so it is of order $u_0^2$, and
-$\hat c_k^{\mathrm{corr}} =\allowbreak{} c_k^{\mathrm{alg}} +\allowbreak{} O(u_0^2)$. Only ring
-operations are used, so the identity holds for any value of $u_0$ in any
-commutative ring; no extracted number enters the argument.
+The remainder $-c_{k+2}^{\mathrm{alg}}\,u_0^2$ is the linear bias of
+$\hat c_{k+1}$ carried along by the factor $u_0$ (vanishing identically when
+the ladder terminates with $c_{k+2}^{\mathrm{alg}} = 0$). Only commutative-ring
+operations are used, so the identity holds for any sequence
+$c^{\mathrm{alg}} \colon \mathbb{N} \to\allowbreak{} R$ and any $u_0$ in any commutative ring
+$R$; no extracted number enters the argument.
 $\blacksquare$
 \end{proof}
 
@@ -40517,7 +40730,7 @@ where $\pi_H$ is the Hopf fibration and $\xi_q$ is the $q$-Reeb vector field gen
   \uses{def:reeb-bundle, def:reeb-charge-circle, def:contact-affine-chart, ex:projective-line-su2, rem:r-matrix-braiding, thm:jones-markov-trace}
 Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a QOU, let $\mathcal{S}_p \cong\allowbreak{} \mathbb{P}^1(\mathbb{C})$ be the \refterm{exceptional-divisor}{exceptional divisor} at a \refterm{brane} point $p$, and let $\mathcal{R}_p$ be the \refterm{reeb-bundle}{Reeb bundle} over $\mathcal{S}_p$.
 
-The \textbf{\defterm{vertex-operator}{vertex operator algebra}} at $p$ is the triple $(V, Y, \vert 0\rangle)$. The $\mathbb{Z}_{\geq 0}$-graded state space is the brane tower:
+The \textbf{\defterm{vertex-operator}{vertex operator algebra}} at $p$ is the triple $(V, Y, \vert 0\rangle)$, with the vacuum state written in \refterm{categorical-bra-ket}{categorical bra–ket notation} on the weight-zero carrier $A_0 \subseteq V$. The $\mathbb{Z}_{\geq 0}$-graded state space is the brane tower:
 
 \[
   V = \bigoplus_{n \geq 0} V_n, \qquad V_n = A_n = J^n(A_0),
@@ -40537,7 +40750,7 @@ where the modes $a_m \in \mathrm{End}V$ derive from the $R$-matrix insertion:
 
 Here $\check{R}_{(a)} =\allowbreak{} P \circ \mathcal{R}$ applies the braid operator to the state $a$, and $\mathrm{tr}_M$ is the Markov trace.
 
-The vacuum is the unknot $\vert 0\rangle = 1 \in A_0$. The translation operator $T =\allowbreak{} L_{-1} =\allowbreak{} j \colon A_n \to\allowbreak{} A_{n+1}$ advances one level in the brane tower.
+The vacuum is the unknot unit ket $\vert 0\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, A_0)$, transporting under the fibre functor to $1 \in A_0$. The translation operator $T =\allowbreak{} L_{-1} =\allowbreak{} j \colon A_n \to\allowbreak{} A_{n+1}$ advances one level in the brane tower.
 \end{definition}
 
 \begin{definition}[{The $q$-Reeb flow in color-sector coordinates}]
@@ -49729,20 +49942,12 @@ $\sum_{n=1}^{5}$ over $\{1, 2, 3, 4, 5\}$. ∎
   \label{prop:zeta8-witness-level2-su2}
   \blockannot[compiled]{prop:zeta8-witness-level2-su2}{QOU.BraidKnot.Zeta8Witness.zeta8_witness}{quantum-observable-universe/mass-theory/zeta8-witness-level2-su2.md}
   \uses{prop:cyclotomic-strand-doubling, prop:habiro-pochhammer-bridge}
-\emph{Let $\zeta$ be a primitive 8th root of unity in a field $R$,}
-
-\[
-  \zeta_8 = e^{i\pi/4} \in \mathbb{C} \quad (\text{analytic model}).
-\]
-
-\emph{Then the following three algebraic facts hold (for item 2, $n \geq 2$):}
+\emph{Let $\zeta$ be a primitive 8th root of unity in a field $R$ (in the analytic model, $\zeta =\allowbreak{} \zeta_8 =\allowbreak{} e^{i\pi/4} \in \mathbb{C}$). Then the following three algebraic identities hold:}
 
 \begin{enumerate}
-  \item \emph{$(\zeta_8;\zeta_8)_7 \;=\allowbreak{}\; \prod_{k=1}^{7}\,(1 -\allowbreak{} \zeta_8^k) \;=\allowbreak{}\; 8$.}
-  \item \emph{The Hecke generator $\sigma_i$ has order $8$ in $H_n(q)$ at
-$q = \zeta_8$, equivalently $\zeta_8^k \neq 1$ for $1 \leq k \leq 7$.}
-  \item \emph{The quantum integer $[4]_q :=\allowbreak{} (q^4 -\allowbreak{} q^{-4})/(q -\allowbreak{} q^{-1})$ vanishes
-at $q = \zeta_8$.}
+  \item \emph{$(\zeta;\zeta)_7 \;:=\allowbreak{}\; \prod_{k=1}^{7}\,(1 -\allowbreak{} \zeta^k) \;=\allowbreak{}\; 8$.}
+  \item \emph{$\zeta^k \neq 1$ for $1 \leq k \leq 7$, and in every $R$-algebra $A$ (in particular $H_n(\zeta)$ for $n \geq 2$), any element $\sigma \in A$ satisfying the Hecke quadratic relation $\sigma^2 =\allowbreak{} (\zeta -\allowbreak{} \zeta^{-1})\sigma +\allowbreak{} 1$ and admitting an $R$-algebra homomorphism $\varphi \colon A \to R$ with $\varphi(\sigma) = \zeta$ has multiplicative order $\mathrm{ord}(\sigma) = 8$.}
+  \item \emph{The balanced quantum integer $[4]_q :=\allowbreak{} (q^4 -\allowbreak{} q^{-4})/(q -\allowbreak{} q^{-1})$ vanishes at $q = \zeta$: $[4]_\zeta = 0$.}
 \end{enumerate}
 \end{proposition}
 
@@ -49754,9 +49959,9 @@ All three identities come from one fact: a primitive 8th root of unity $\zeta$ i
 
 \textbf{(1)} The eight powers $\zeta^k$, $0 \le k \le 7$, are distinct roots of $X^8 - 1$, so $X^8 -\allowbreak{} 1 =\allowbreak{} \prod_{k=0}^{7}(X -\allowbreak{} \zeta^k)$. Dividing by the factor $X - 1$ leaves $X^7 +\allowbreak{} X^6 +\allowbreak{} \cdots +\allowbreak{} 1 =\allowbreak{} \prod_{k=1}^{7}(X -\allowbreak{} \zeta^k)$. At $X = 1$ the left side is $8$ and the right side is $\prod_{k=1}^{7}(1 -\allowbreak{} \zeta^k) =\allowbreak{} (\zeta;\zeta)_7$, so $(\zeta;\zeta)_7 = 8$.
 
-\textbf{(2)} Primitivity means $\zeta^k = 1$ exactly when $8 \mid k$, so $\zeta^k \neq 1$ for $1 \le k \le 7$. The quadratic relation $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$ at $q = \zeta$ has roots $\zeta$ and $-\zeta^{-1} =\allowbreak{} \zeta^4 \cdot \zeta^{-1} =\allowbreak{} \zeta^3$, using $\zeta^4 = -1$ from item (3). These are distinct, and both are 8th roots of unity, so $(X - \zeta)(X - \zeta^3)$ divides $X^8 - 1$ and hence $\sigma_i^8 = 1$. Conversely, for $n \ge 2$ the one-dimensional representation $\sigma_i \mapsto q$ sends $\sigma_i^k$ to $\zeta^k \neq 1$ for $1 \le k \le 7$, so no smaller power of $\sigma_i$ is the identity. The order of $\sigma_i$ is therefore exactly $8$.
+\textbf{(2)} Primitivity means $\zeta^k = 1$ exactly when $8 \mid k$, so $\zeta^k \neq 1$ for $1 \le k \le 7$. In any $R$-algebra $A$, let $\sigma \in A$ satisfy $\sigma^2 = h\,\sigma + 1$ with $h := \zeta - \zeta^{-1}$. Since $\zeta^4 = -1$ (from $(\zeta^4)^2 = \zeta^8 = 1$ and $\zeta^4 \neq 1$), it follows that $h^2 =\allowbreak{} (\zeta^4 -\allowbreak{} 2\zeta^2 +\allowbreak{} 1)/\zeta^2 =\allowbreak{} -2$, so $\sigma^4 =\allowbreak{} (h\,\sigma +\allowbreak{} 1)^2 =\allowbreak{} (h^3 +\allowbreak{} 2h)\sigma +\allowbreak{} (h^2 +\allowbreak{} 1) =\allowbreak{} -1$ and hence $\sigma^8 = (\sigma^4)^2 = 1$. Conversely, given an $R$-algebra homomorphism $\varphi \colon A \to R$ with $\varphi(\sigma) = \zeta$ (for $A = H_n(\zeta)$, $n \ge 2$, the trivial one-dimensional representation sending $\sigma_i \mapsto \zeta$), evaluating $\varphi$ gives $\varphi(\sigma^k) = \zeta^k \neq 1$ for $1 \le k \le 7$, so no smaller positive power of $\sigma$ is $1$. Thus $\mathrm{ord}(\sigma) = 8$.
 
-\textbf{(3)} Since $(\zeta^4)^2 = 1$ and $\zeta^4 \neq 1$, we have $\zeta^4 = -1$, and so also $\zeta^{-4} = -1$. Thus $q^4 - q^{-4} = 0$ at $q = \zeta$, while $q - q^{-1} \neq 0$ because $\zeta^2 \neq 1$. Hence $[4]_q = 0$ at $q = \zeta$. $\square$
+\textbf{(3)} Since $(\zeta^4)^2 = 1$ and $\zeta^4 \neq 1$, it follows that $\zeta^4 = -1$, and so also $\zeta^{-4} = -1$. Thus $q^4 - q^{-4} = 0$ at $q = \zeta$, while $q - q^{-1} \neq 0$ because $\zeta^2 \neq 1$. Hence $[4]_q = 0$ at $q = \zeta$. $\square$
 \end{proof}
 
 \section{Aether Binding Setup and Frobenius Self-Duality}
@@ -59071,12 +59276,14 @@ component weighted exactly as $pp$ and $nn$ are, and only its $I = 0$ component 
 
 \phantomsection\label{rem:isospin-selection-class-inhabited}\begin{proposition}[{$\mu_+ = y_{(3)} + y_{(2,1)}$, $\mu_- = y_{(2,1)} + y_{(1^3)}$ --- hence at $z = q^3/(q^2+1)$ the singlet draws nothing from the radical}]
   \label{prop:branching-identity-isospin-weights}
-  \blockannot[compiled]{prop:branching-identity-isospin-weights}{QOU.QBeta.GramSignature.mu_singlet_eq_y21_of_radical}{quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights.md}
+  \blockannot[compiled]{prop:branching-identity-isospin-weights}{QOU.QBeta.GramSignature.branching_identity_isospin_weights_package}{quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights.md}
   \uses{prop:isospin-singlet-binds-more, prop:markov-branching-three-term}
-\emph{Let $\mathrm{tr}_M$ be any Markov trace on $H_3(q)$, expanded in the Wedderburn basis
-as $y_{(3)}\chi^{(3)} +\allowbreak{} y_{(2,1)}\chi^{(2,1)} +\allowbreak{} y_{(1^3)}\chi^{(1^3)}$ and normalised
-by $\mathrm{tr}_M(1) = 1$, $\mathrm{tr}_M(\sigma) = z$. Then the two isospin scalars
-are sums over the $H_2(q) \subset H_3(q)$ branching,}
+\emph{Let $R$ be a field and let $\mathrm{tr}_M$ be any Markov trace on $H_3(q)$ ($q \in R$ with
+$q + q^{-1} \neq 0$), expanded in the Wedderburn basis as
+$y_{(3)}\chi^{(3)} +\allowbreak{} y_{(2,1)}\chi^{(2,1)} +\allowbreak{} y_{(1^3)}\chi^{(1^3)}$ and normalised by
+$\mathrm{tr}_M(1) = 1$, $\mathrm{tr}_M(\sigma) = z$. Then the two isospin scalars
+$\mu_+ := (z + q^{-1})/(q + q^{-1})$ and $\mu_- := (q - z)/(q + q^{-1})$ are sums over
+the $H_2(q) \subset H_3(q)$ branching,}
 
 \[
   \mu_+ \;=\; y_{(3)} + y_{(2,1)},
@@ -59084,8 +59291,10 @@ are sums over the $H_2(q) \subset H_3(q)$ branching,}
   \mu_- \;=\; y_{(2,1)} + y_{(1^3)},
 \]
 
-\emph{identically in $z$ and in $q$. At $z = q^3/(q^2+1)$, where $y_{(1^3)} = 0$, the singlet
-weight is therefore $\mu_- = y_{(2,1)}$ exactly.}
+\emph{identically in $z$ and in $q$. Moreover, when $q \neq 0$, $q^2 - 1 \neq 0$,
+$(q^2 + 1)(q^4 + q^2 + 1) \neq 0$, and $\mathrm{tr}_M(e^-\allowbreak{}) =\allowbreak{} (q -\allowbreak{} q^{-1})z^2 +\allowbreak{} z$
+(with $e^- = \sigma_0\sigma_1\sigma_0$), at the convention-D parameter $z(q^2 + 1) = q^3$
+one has $y_{(1^3)} = 0$, so the singlet weight is $\mu_- = y_{(2,1)}$ exactly.}
 
 \paragraph{Where the two sums come from}
 
@@ -59097,15 +59306,26 @@ two-dimensional, reaches both. Reading the Bratteli diagram off in that order gi
 exactly the two displayed sums, with $y_{(2,1)}$ appearing on each side for the plain
 reason that $\dim(2,1) = 2$.
 
-The two normalisations are all that is needed to prove them. Writing out
-$\mathrm{tr}_M(1) = 1$ and $\mathrm{tr}_M(\sigma) = z$ against the character values
-$\chi(1) = (1,2,1)$ and $\chi(\sigma) =\allowbreak{} (q,\, q-\allowbreak{}q^{-1},\, -\allowbreak{}q^{-1})$, the combination
-$-\mathrm{tr}_M(\sigma) -\allowbreak{} q^{-1}\mathrm{tr}_M(1)$ cancels $y_{(1^3)}$ and yields
+\textbf{Proof.} Writing out the two normalisations $\mathrm{tr}_M(1) = 1$ and
+$\mathrm{tr}_M(\sigma) = z$ against the character values $\chi(1) = (1,2,1)$ and
+$\chi(\sigma) =\allowbreak{} (q,\, q-\allowbreak{}q^{-1},\, -\allowbreak{}q^{-1})$ gives
+$y_{(3)} +\allowbreak{} 2y_{(2,1)} +\allowbreak{} y_{(1^3)} =\allowbreak{} 1$ and
+$q\,y_{(3)} +\allowbreak{} (q -\allowbreak{} q^{-1})y_{(2,1)} -\allowbreak{} q^{-1}y_{(1^3)} =\allowbreak{} z$. The linear combination
+$-\mathrm{tr}_M(\sigma) -\allowbreak{} q^{-1}\mathrm{tr}_M(1)$ cancels $y_{(1^3)}$ to yield
 $z +\allowbreak{} q^{-1} =\allowbreak{} (q+\allowbreak{}q^{-1})(y_{(3)} +\allowbreak{} y_{(2,1)})$, while
-$\mathrm{tr}_M(\sigma) -\allowbreak{} q\,\mathrm{tr}_M(1)$ cancels $y_{(3)}$ and yields
-$q -\allowbreak{} z =\allowbreak{} (q+\allowbreak{}q^{-1})(y_{(2,1)} +\allowbreak{} y_{(1^3)})$. No convention is chosen, no value of $q$
-is fixed, and no fit enters; both are instances of
-\hyperref[prop:markov-branching-three-term]{the three-term branching recursion}.
+$\mathrm{tr}_M(\sigma) -\allowbreak{} q\,\mathrm{tr}_M(1)$ cancels $y_{(3)}$ to yield
+$q -\allowbreak{} z =\allowbreak{} (q+\allowbreak{}q^{-1})(y_{(2,1)} +\allowbreak{} y_{(1^3)})$; dividing both identities by
+$q + q^{-1} \neq 0$ gives $\mu_+ = y_{(3)} + y_{(2,1)}$ and
+$\mu_- = y_{(2,1)} + y_{(1^3)}$ (compare
+\hyperref[prop:markov-branching-three-term]{the three-term branching recursion}). Adjoining the
+third character equation
+$q^3 y_{(3)} -\allowbreak{} q^{-3} y_{(1^3)} =\allowbreak{} \mathrm{tr}_M(e^-\allowbreak{}) =\allowbreak{} (q -\allowbreak{} q^{-1})z^2 +\allowbreak{} z$ (since
+$\chi^{(2,1)}(e^-) = 0$) and eliminating $y_{(3)}$ and $y_{(2,1)}$ across the three
+equations produces
+$y_{(1^3)}(q^2 +\allowbreak{} 1)(q^4 +\allowbreak{} q^2 +\allowbreak{} 1) =\allowbreak{} q^2(z -\allowbreak{} q)\bigl(z(q^2 +\allowbreak{} 1) -\allowbreak{} q^3\bigr)$ for
+$q \neq 0$, $q^2 - 1 \neq 0$. When $z(q^2 + 1) = q^3$ and
+$(q^2 + 1)(q^4 + q^2 + 1) \neq 0$, the right-hand side vanishes and cancelling the
+non-zero factor forces $y_{(1^3)} = 0$, whence $\mu_- = y_{(2,1)} + 0 = y_{(2,1)}$. $\square$
 
 A corollary of the same reading is that $\mu_+ + \mu_- = 1$ carries no information
 about isospin. On the $\mu$ side the sum is vacuous --- the $z$ cancels with no
@@ -59264,19 +59484,30 @@ Each left-hand side is negative at $q = 1$ and increasing for $q \geq 1$, so eac
   \label{cor:interface-never-realises-isospin-weight}
   \blockannot[compiled]{cor:interface-never-realises-isospin-weight}{QOU.QBeta.GramSignature.interface_never_equals_isospin_weight}{quantum-observable-universe/nuclear-interactions/interface-never-realises-isospin-weight.md}
   \uses{prop:interface-band-between-isospin-weights}
-\emph{Under the hypotheses of the band separation, every admissible interface scalar
-$\mu = z + d$ with $d \in [-h,\,0]$ satisfies}
+\emph{Under the hypotheses of \hyperref[prop:interface-band-between-isospin-weights]{the band separation}
+(over a strictly linearly ordered field $R$, with $q + q^{-1} > 0$,
+$q - z < (z - h)(q + q^{-1})$, and $z(q + q^{-1}) < z + q^{-1}$), every admissible
+interface scalar $\mu = z + d$ with $-h \le d \le 0$ satisfies}
 
 \[
   \mu \;\ne\; \mu_-
   \qquad\text{and}\qquad
-  \mu \;\ne\; \mu_+ .
+  \mu \;\ne\; \mu_+ ,
 \]
 
-Strict inequalities on both sides give the two non-equalities directly. Stated this
-way the result is the sharpest form of the obstruction: it is not that the interface
-reproduces an isospin weight badly, it is that the interface never reproduces one at
-all.
+\emph{where $\mu_- = (q - z)/(q + q^{-1})$ and $\mu_+ = (z + q^{-1})/(q + q^{-1})$.}
+
+\textbf{Proof.} Dividing the two reduced inequalities by $q + q^{-1} > 0$ yields
+$\mu_-\allowbreak{} = (q -\allowbreak{} z)/(q +\allowbreak{} q^{-1}) <\allowbreak{} z -\allowbreak{} h$ and $z <\allowbreak{} (z +\allowbreak{} q^{-1})/(q +\allowbreak{} q^{-1}) =\allowbreak{} \mu_+\allowbreak{}$.
+Since $-h \le d \le 0$, linear arithmetic gives $z - h \le z + d \le z$, and combining
+with the two endpoint bounds produces the strict chain $\mu_- < z + d < \mu_+$
+(\hyperref[prop:interface-band-between-isospin-weights]{band separation}). Strict inequality in a
+linearly ordered ring implies non-equality on each side, giving $z + d \ne \mu_-$ and
+$z + d \ne \mu_+$. $\square$
+
+Stated this way the result is the sharpest form of the obstruction: it is not that the
+interface reproduces an isospin weight badly, it is that the interface never reproduces
+one at all.
 
 \paragraph{Two mechanisms, disjoint ranges}
 
@@ -61064,7 +61295,7 @@ With shell parity $\pi(n) := (-1)^n \in \{+1, -1\}$ and symmetric distance $d(a,
 \]
 
 \begin{enumerate}
-  \item \emph{Constructive $K_3$ mirror-doublet Slater quartet for ${}^3\mathrm{H} \to {}^3\mathrm{He}$.} On the $64$-state three-nucleon $0s^3$ spin--isospin carrier $X_3 = (\{0, 1\} \times \{0, 1\})^3$ over $\mathbb{Z}$, the antisymmetrised triton determinants $\lvert {}^3\mathrm{H}\uparrow\rangle$, $\lvert {}^3\mathrm{H}\downarrow\rangle$ and their Fermi images $\lvert {}^3\mathrm{He}\uparrow\rangle :=\allowbreak{} \tau_+\allowbreak{} \lvert {}^3\mathrm{H}\uparrow\rangle$, $\lvert {}^3\mathrm{He}\downarrow\rangle :=\allowbreak{} \tau_+\allowbreak{} \lvert {}^3\mathrm{H}\downarrow\rangle$ under $\tau_+ = \sum_{a=1}^3 \tau_+^{(a)}$ are antisymmetric under adjacent particle transpositions $(1 \leftrightarrow 2)$ and $(2 \leftrightarrow 3)$ on $\lvert {}^3\mathrm{H}\uparrow\rangle$ and $\lvert {}^3\mathrm{He}\uparrow\rangle$, vanish identically under $S_+ = \sum_{a=1}^3 \sigma_+^{(a)}$ on both spin-up states and under $\tau_+$ on $\lvert {}^3\mathrm{He}\uparrow\rangle$, and satisfy $\langle \psi \vert \psi \rangle = 6$ on all four quartet states with $\langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\downarrow \rangle =\allowbreak{} 0$. Summing squared amplitudes from $\lvert {}^3\mathrm{H}\uparrow\rangle$ over $m_f \in \{\uparrow, \downarrow\}$ for $\tau_+$ and for the Gamow--Teller components $\mathcal{O}_z =\allowbreak{} \sum_{a=1}^3 \sigma_z^{(a)}\tau_+\allowbreak{}^{(a)}$ and $\mathcal{O}_\pm\allowbreak{} = \sum_{a=1}^3 \sigma_\pm\allowbreak{}^{(a)}\tau_+\allowbreak{}^{(a)}$ yields $\mathcal{N}_3 :=\allowbreak{} \langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\uparrow\rangle\,\langle {}^3\mathrm{H}\uparrow \vert {}^3\mathrm{H}\uparrow\rangle =\allowbreak{} 36$, $\mathcal{F}_3 =\allowbreak{} 1 \cdot \mathcal{N}_3$, and $\mathcal{G}_3 :=\allowbreak{} \sum_{m_f} \bigl(\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_z \vert {}^3\mathrm{H}\uparrow\rangle^2 +\allowbreak{} 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_+\allowbreak{} \vert {}^3\mathrm{H}\uparrow\rangle^2 +\allowbreak{} 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_-\allowbreak{} \vert {}^3\mathrm{H}\uparrow\rangle^2\bigr) =\allowbreak{} 3 \cdot \mathcal{N}_3$ \cite{wigner1937}. Over every commutative ring $R$ with $g_A \in R$ and unit $q \in R^\times$ ($[2]_q = q + q^{-1}$, $[3]_q = q^2 + 1 + q^{-2}$),
+  \item \emph{Constructive $K_3$ mirror-doublet Slater quartet for ${}^3\mathrm{H} \to {}^3\mathrm{He}$.} On the free $\mathbb{Z}$-module carrier $\mathbb{Z}^{X_3}$ over the $64$-state three-nucleon $0s^3$ spin--isospin configuration set $X_3 = (\{0, 1\} \times \{0, 1\})^3$ — using \refterm{categorical-bra-ket}{categorical bra–ket notation} $\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{Mod}_{\mathbb{Z}}}(\mathbb{Z}, \mathbb{Z}^{X_3}) \cong\allowbreak{} \mathbb{Z}^{X_3}$ paired via the standard $\mathbb{Z}$-bilinear dot form $\langle \phi \vert \psi \rangle :=\allowbreak{} \sum_{x \in X_3} \phi(x)\psi(x) \in \mathbb{Z}$ — the antisymmetrised triton determinants $\lvert {}^3\mathrm{H}\uparrow\rangle$, $\lvert {}^3\mathrm{H}\downarrow\rangle$ and their Fermi images $\lvert {}^3\mathrm{He}\uparrow\rangle :=\allowbreak{} \tau_+\allowbreak{} \lvert {}^3\mathrm{H}\uparrow\rangle$, $\lvert {}^3\mathrm{He}\downarrow\rangle :=\allowbreak{} \tau_+\allowbreak{} \lvert {}^3\mathrm{H}\downarrow\rangle$ under $\tau_+ = \sum_{a=1}^3 \tau_+^{(a)}$ are antisymmetric under adjacent particle transpositions $(1 \leftrightarrow 2)$ and $(2 \leftrightarrow 3)$ on $\lvert {}^3\mathrm{H}\uparrow\rangle$ and $\lvert {}^3\mathrm{He}\uparrow\rangle$, vanish identically under $S_+ = \sum_{a=1}^3 \sigma_+^{(a)}$ on both spin-up states and under $\tau_+$ on $\lvert {}^3\mathrm{He}\uparrow\rangle$, and satisfy $\langle \psi \vert \psi \rangle = 6$ on all four quartet states with $\langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\downarrow \rangle =\allowbreak{} 0$. Summing squared amplitudes from $\lvert {}^3\mathrm{H}\uparrow\rangle$ over $m_f \in \{\uparrow, \downarrow\}$ for $\tau_+$ and for the Gamow--Teller components $\mathcal{O}_z =\allowbreak{} \sum_{a=1}^3 \sigma_z^{(a)}\tau_+\allowbreak{}^{(a)}$ and $\mathcal{O}_\pm\allowbreak{} = \sum_{a=1}^3 \sigma_\pm\allowbreak{}^{(a)}\tau_+\allowbreak{}^{(a)}$ yields $\mathcal{N}_3 :=\allowbreak{} \langle {}^3\mathrm{He}\uparrow \vert {}^3\mathrm{He}\uparrow\rangle\,\langle {}^3\mathrm{H}\uparrow \vert {}^3\mathrm{H}\uparrow\rangle =\allowbreak{} 36$, $\mathcal{F}_3 =\allowbreak{} 1 \cdot \mathcal{N}_3$, and $\mathcal{G}_3 :=\allowbreak{} \sum_{m_f} \bigl(\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_z \vert {}^3\mathrm{H}\uparrow\rangle^2 +\allowbreak{} 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_+\allowbreak{} \vert {}^3\mathrm{H}\uparrow\rangle^2 +\allowbreak{} 2\langle {}^3\mathrm{He}, m_f \vert \mathcal{O}_-\allowbreak{} \vert {}^3\mathrm{H}\uparrow\rangle^2\bigr) =\allowbreak{} 3 \cdot \mathcal{N}_3$ \cite{wigner1937}. Over every commutative ring $R$ with $g_A \in R$ and unit $q \in R^\times$ ($[2]_q = q + q^{-1}$, $[3]_q = q^2 + 1 + q^{-2}$),
 \end{enumerate}
 
 \[
@@ -61447,7 +61678,7 @@ together with classical unmixing $V_{us,\mathrm{num}}^2(1) = 0$ and bar-symmetry
 Q_{\mathrm{pair}}(y_0, t_2, t_1) - Q_{\mathrm{pair}}(y_0, t_1, t_2) = 0, \qquad M_{\mathrm{pair}}(y_0, t_2, t_1, s_1, s_2) - M_{\mathrm{pair}}(y_0, t_1, t_2, s_1, s_2) = -(t_1 - t_2)(s_1 - s_2).
 \]
 
-On the unnormalized three-quark spin-up proton and neutron states $p_\uparrow, n_\uparrow \in \mathrm{Sym}^3(\mathbb{Z}^4)$ ($\langle p_\uparrow \mid p_\uparrow \rangle =\allowbreak{} 18$), Miyazawa's two-body pion-exchange spin--isospin cross-product operator $\mathcal{M}_{\mathrm{Miy}} :=\allowbreak{} \sum_{1 \le i < j \le 3} -\allowbreak{}(\boldsymbol{\tau}^{(i)} \times \boldsymbol{\tau}^{(j)})_3(\boldsymbol{\sigma}^{(i)} \times \boldsymbol{\sigma}^{(j)})_z$ \cite{miyazawa1951} casts into every commutative ring $R$ with exact expectation and isoscalar cancellation
+On the symmetric three-quark spin--isospin module carrier $M_3 := \mathrm{Sym}^3(\mathbb{Z}^4)$ — writing the unnormalized spin-up proton and neutron states $p_\uparrow, n_\uparrow \in M_3$ in \refterm{categorical-bra-ket}{categorical bra–ket notation} ($\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{Mod}_R}(R, M_3 \otimes_{\mathbb{Z}} R)$ paired via the $R$-bilinear scalar extension $\langle \phi \mid \psi \rangle_R \in R$, with $\langle p_\uparrow \mid p_\uparrow \rangle_{\mathbb{Z}} =\allowbreak{} 18$) — Miyazawa's two-body pion-exchange spin--isospin cross-product operator $\mathcal{M}_{\mathrm{Miy}} :=\allowbreak{} \sum_{1 \le i < j \le 3} -\allowbreak{}(\boldsymbol{\tau}^{(i)} \times \boldsymbol{\tau}^{(j)})_3(\boldsymbol{\sigma}^{(i)} \times \boldsymbol{\sigma}^{(j)})_z$ \cite{miyazawa1951} casts into every commutative ring $R$ with exact expectation and isoscalar cancellation
 
 \[
 \langle p_\uparrow \mid \mathcal{M}_{\mathrm{Miy}} \mid p_\uparrow \rangle_R = 4\,\langle p_\uparrow \mid p_\uparrow \rangle_R, \qquad \langle p_\uparrow \mid \mathcal{M}_{\mathrm{Miy}} \mid p_\uparrow \rangle_R + \langle n_\uparrow \mid \mathcal{M}_{\mathrm{Miy}} \mid n_\uparrow \rangle_R = 0.
@@ -61657,7 +61888,102 @@ with all $G_E G_M$ cross-terms coming exclusively from expanding $(G_E + r^2 G_M
 Likewise, $(\Lambda_D^2 +\allowbreak{} Q^2)^4 -\allowbreak{} Q^8 =\allowbreak{} \Lambda_D^8 +\allowbreak{} 4\Lambda_D^6 Q^2 +\allowbreak{} 6\Lambda_D^4 Q^4 +\allowbreak{} 4\Lambda_D^2 Q^6 >\allowbreak{} 0$ for $0 < Q$ and $0 < \Lambda_D$. Multiplying $4r^3(2s + r) < 3s^2(s + r)^2$ by $Q^8 > 0$ and applying $Q^8 < (\Lambda_D^2 + Q^2)^4$ multiplied by $3s^2(s + r)^2 > 0$ yields $4r^3(2s +\allowbreak{} r)Q^8 <\allowbreak{} 3s^2(s +\allowbreak{} r)^2(\Lambda_D^2 +\allowbreak{} Q^2)^4$ by transitivity.
 \end{proof}
 
-\phantomsection\label{rem:cottingham-np-split-comparison}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
+\phantomsection\label{rem:cottingham-np-split-comparison}\begin{theorem}[{Three-nucleon $K_3$ central $\Delta(1232)$ Pauli cancellation, Blatt--Blin-Stoyle--Schiavilla Gamow--Teller quenching, Pauling hybrid ceiling, and Rydberg-scaled water latent-heat factorization}]
+  \label{thm:triton-axial-mec-and-zerofit-h2o-lvap}
+  \blockannot[compiled]{thm:triton-axial-mec-and-zerofit-h2o-lvap}{QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.triton_axial_mec_and_row2_bond_energy_package}{quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.md}
+  \uses{prop:fujita-miyazawa-3n-bbn-qvalues, prop:inner-gamma-w-radiative-box-beta-shift}
+Let $R$ be a strict linearly ordered commutative ring, and let $q, q_{\mathrm{inv}}, g_A, P_S, P_{S'}, P_D, \delta_{\mathrm{MEC}}, u_s, u_p, E_{\mathrm{Ry}}, E_{\mathrm{OH}}, d_{\mathrm{den}}, c_{\mathrm{num}} \in R$ satisfy $q \cdot q_{\mathrm{inv}} = 1$, $q \neq q_{\mathrm{inv}}$, $g_A \neq 0$, $P_S + P_{S'} + P_D = 1$, $3\delta_{\mathrm{MEC}} <\allowbreak{} 4 P_{S'} +\allowbreak{} 2 P_D <\allowbreak{} 6 +\allowbreak{} 3\delta_{\mathrm{MEC}}$, $u_s^2 = P_S$, $u_p^2 = 3(1 - P_S)$, $0 < E_{\mathrm{OH}}$, and $d_{\mathrm{den}}\,E_{\mathrm{OH}} =\allowbreak{} c_{\mathrm{num}}\,E_{\mathrm{Ry}}$ (\hyperref[prop:fujita-miyazawa-3n-bbn-qvalues]{the Fujita--Miyazawa three-nucleon proposition}, \hyperref[prop:inner-gamma-w-radiative-box-beta-shift]{the radiative-dressed beta-decay proposition}). Define on $R$ the cleared triton reduced Gamow--Teller polynomial $B_{\mathrm{eff},3}(m_F, g_A, P_{S'}, P_D, \delta_{\mathrm{MEC}}) :=\allowbreak{} 3 m_F^2 +\allowbreak{} g_A^2(3 -\allowbreak{} 4 P_{S'} -\allowbreak{} 2 P_D +\allowbreak{} 3\delta_{\mathrm{MEC}})^2$, the balanced skein difference $h_A(q, q_{\mathrm{inv}}) :=\allowbreak{} q -\allowbreak{} q_{\mathrm{inv}}$, and the two-hydrogen-bond water latent-heat functional $\mathcal{L}_{\mathrm{vap}}(q, q_{\mathrm{inv}}, E_{\mathrm{OH}}) :=\allowbreak{} 2\,h_A(q, q_{\mathrm{inv}})^2 E_{\mathrm{OH}}$:
+
+\begin{enumerate}
+  \item \emph{Quartet $D$-wave spin reversal, $4 : 1$ central $\Delta(1232)$ Pauli cancellation on $(0s)^3$, and constructive $S \leftrightarrow D$ tensor axial-current reinforcement.} On the squared Clebsch--Gordan weights $(1, 2, 3, 4)$ (cleared by $10$) of the $(L =\allowbreak{} 2, S =\allowbreak{} \tfrac{3}{2} \to\allowbreak{} J =\allowbreak{} \tfrac{1}{2}, J_z =\allowbreak{} +\tfrac{1}{2})$ quartet paired with $2 m_S \in \{+3, +1, -1, -3\}$, and on the $64$-state three-nucleon spin--isospin module $\mathbb{Z}^{(\{0, 1\} \times \{0, 1\})^3}$ equipped with the antisymmetric Slater determinant $\vert \Phi_S({}^3\mathrm{H})\rangle =\allowbreak{} \vert p{\uparrow} \wedge n{\uparrow} \wedge n{\downarrow}\rangle$, its isospin-raised partner $\vert \Phi_S({}^3\mathrm{He})\rangle =\allowbreak{} \tau_+\allowbreak{}\vert \Phi_S({}^3\mathrm{H})\rangle$, the symmetric and antisymmetric ordered-pair central $\Delta(1232)$ axial operators $\mathcal{O}_{\mathrm{cent}}^{\mathrm{sym}} =\allowbreak{} 2\sum_{s=0}^{2}\sigma_z^{(s)}\tau_+\allowbreak{}^{(s)}$ and $\mathcal{O}_{\mathrm{cent}}^{\mathrm{anti}} =\allowbreak{} \sum_{i \neq j}(\tau_i \times \tau_j)_+\allowbreak{}(\sigma_i \times \sigma_j)_z$, the pair-$(0, 1)$ one-pion-exchange tensor operator $\mathcal{O}_T^{(01)}(\hat{z}) =\allowbreak{} (\tau_0 \cdot \tau_1)(3\sigma_{0,z}\sigma_{1,z} -\allowbreak{} \sigma_0 \cdot \sigma_1)$, and the cleared-by-$9$ pair-$(0, 1)$ $\Delta(1232)$ tensor axial operator $\mathcal{O}_{\Delta,\mathrm{tens},9}^{(01)}(\hat{z}) =\allowbreak{} 16(\sigma_z^{(0)}\tau_+\allowbreak{}^{(0)} +\allowbreak{} \sigma_z^{(1)}\tau_+\allowbreak{}^{(1)}) +\allowbreak{} 2\bigl((\tau_0 \times \tau_1)_+\allowbreak{}(\sigma_0 \times \sigma_1)_z +\allowbreak{} (\tau_1 \times \tau_0)_+\allowbreak{}(\sigma_1 \times \sigma_0)_z\bigr)$ \cite{ericson-weise1988,schiavilla1998,baroni2016},
+\end{enumerate}
+
+\[
+1 \cdot 3 + 2 \cdot 1 + 3 \cdot (-1) + 4 \cdot (-3) = -10,
+\qquad
+4\,\langle\Phi_S({}^3\mathrm{He})\mid\mathcal{O}_{\mathrm{cent}}^{\mathrm{sym}}\mid\Phi_S({}^3\mathrm{H})\rangle - \langle\Phi_S({}^3\mathrm{He})\mid\mathcal{O}_{\mathrm{cent}}^{\mathrm{anti}}\mid\Phi_S({}^3\mathrm{H})\rangle = 0,
+\]
+
+\[
+\langle\Phi_S({}^3\mathrm{He})\mid\mathcal{O}_{\Delta,\mathrm{tens},9}^{(01)}(\hat{z})\,\mathcal{O}_T^{(01)}(\hat{z})\mid\Phi_S({}^3\mathrm{H})\rangle + \langle\mathcal{O}_T^{(01)}(\hat{z})\,\Phi_S({}^3\mathrm{He})\mid\mathcal{O}_{\Delta,\mathrm{tens},9}^{(01)}(\hat{z})\mid\Phi_S({}^3\mathrm{H})\rangle = -1152.
+\]
+
+\begin{enumerate}
+  \item \emph{Cleared Blatt--Blin-Stoyle--Schiavilla $S / S' / D + \Delta(1232)$ Gamow--Teller reduction and strict net quenching.} Combining the symmetric $S$-state weight $+1$, mixed-symmetry $[2, 1]$ $S'$-state weight $-1/3$, and $D$-state quartet weight $+1/3$ (cleared by $3$) reduces the impulse Gamow--Teller combination and bounds the dressed effective matrix element strictly between $0$ and the bare $(0s)^3$ value $3(1 + 3 g_A^2)$ \cite{schiavilla1998,sirlin1967}:
+\end{enumerate}
+
+\[
+3 P_S - P_{S'} + P_D = 3 - 4 P_{S'} - 2 P_D,
+\qquad
+0 < B_{\mathrm{eff},3}(1, g_A, P_{S'}, P_D, \delta_{\mathrm{MEC}}) < 3(1 + 3 g_A^2).
+\]
+
+\begin{enumerate}
+  \item \emph{Pauling tetrahedral hybrid sum-of-squares ceiling and cleared Slater oxygen screening identities.} In $R$, the directional hybrid amplitudes $(u_s, u_p)$ satisfy Pauling's sum-of-squares identity and tetrahedral ceiling \cite{pauling1931}, while clearing denominators by $20$ yields Slater's integer effective nuclear charges, first-ionization numerator, and covalent peak-density radius numerator for neutral oxygen ($Z = 8$) and $\mathrm{O}^+$ \cite{slater1930,cusachs1965}:
+\end{enumerate}
+
+\[
+3(u_s + u_p)^2 + (3 u_s - u_p)^2 = 12,
+\qquad
+(u_s + u_p)^2 \le 4,
+\]
+
+\[
+20 \cdot 8 - 2 \cdot 17 - 5 \cdot 7 = 91,
+\qquad
+6 \cdot 91^2 - 5 \cdot 98^2 = 2 \cdot 833,
+\qquad
+4 \cdot 20 + 91 = 171.
+\]
+
+\begin{enumerate}
+  \item \emph{Rydberg-scaled water latent-heat jet factorization and strict positivity.} The cleared latent-heat product factors through $(q - 1)^2$ and is strictly positive in $R$:
+\end{enumerate}
+
+\[
+d_{\mathrm{den}}\,\mathcal{L}_{\mathrm{vap}}(q, q_{\mathrm{inv}}, E_{\mathrm{OH}}) = 2(q - 1)^2(1 + q_{\mathrm{inv}})^2 c_{\mathrm{num}}\,E_{\mathrm{Ry}},
+\qquad
+0 < \mathcal{L}_{\mathrm{vap}}(q, q_{\mathrm{inv}}, E_{\mathrm{OH}}).
+\]
+\end{theorem}
+
+\begin{proof}
+  \label{prf:triton-axial-mec-and-zerofit-h2o-lvap}
+  \blockannot[drafted]{prf:triton-axial-mec-and-zerofit-h2o-lvap}{}{quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-proof.md}
+For Item 1, direct integer arithmetic on the four $(L =\allowbreak{} 2, S =\allowbreak{} \tfrac{3}{2} \to\allowbreak{} J =\allowbreak{} \tfrac{1}{2}, J_z =\allowbreak{} +\tfrac{1}{2})$ Clebsch--Gordan squared weights gives $1 + 2 + 3 + 4 = 10$ and $1 \cdot 3 +\allowbreak{} 2 \cdot 1 +\allowbreak{} 3 \cdot (-1) +\allowbreak{} 4 \cdot (-3) =\allowbreak{} 3 +\allowbreak{} 2 -\allowbreak{} 3 -\allowbreak{} 12 =\allowbreak{} -10$ (one-third of $-3 \cdot 10$, reversing the spin projection relative to $\langle\Phi_S({}^3\mathrm{He})\mid\sum_s\sigma_z^{(s)}\tau_+\allowbreak{}^{(s)}\mid\Phi_S({}^3\mathrm{H})\rangle / 6 =\allowbreak{} -1$). On the $6$-permutation support of the antisymmetric determinant $\vert \Phi_S({}^3\mathrm{H})\rangle =\allowbreak{} \vert p{\uparrow} \wedge n{\uparrow} \wedge n{\downarrow}\rangle$ in $\mathbb{Z}^{(\{0, 1\} \times \{0, 1\})^3}$, $\vert \Phi_S({}^3\mathrm{He})\rangle =\allowbreak{} \tau_+\allowbreak{}\vert \Phi_S({}^3\mathrm{H})\rangle =\allowbreak{} -\vert p{\uparrow} \wedge p{\downarrow} \wedge n{\uparrow}\rangle$ also has squared norm $6$, and only the $n{\downarrow} \mapsto p{\downarrow}$ slot ($\sigma_z = -1$) survives Pauli antisymmetry, giving $\langle\Phi_S({}^3\mathrm{He})\mid\sum_s\sigma_z^{(s)}\tau_+\allowbreak{}^{(s)}\mid\Phi_S({}^3\mathrm{H})\rangle =\allowbreak{} -6$ and hence $\langle\Phi_S({}^3\mathrm{He})\mid\mathcal{O}_{\mathrm{cent}}^{\mathrm{sym}}\mid\Phi_S({}^3\mathrm{H})\rangle =\allowbreak{} 2(-6) =\allowbreak{} -12$. Summing $(\tau_i \times \tau_j)_+\allowbreak{}(\sigma_i \times \sigma_j)_z$ across all six ordered pairs $(i \neq j)$ on the $64$ basis configurations yields $\langle\Phi_S({}^3\mathrm{He})\mid\mathcal{O}_{\mathrm{cent}}^{\mathrm{anti}}\mid\Phi_S({}^3\mathrm{H})\rangle =\allowbreak{} -48$, so the crossed-$\Delta(1232)$ central projector combination evaluates to $4(-12) - (-48) = 0$. By contrast, applying $\mathcal{O}_T^{(01)}(\hat{z})$ maps $\vert \Phi_S({}^3\mathrm{H})\rangle$ outside the symmetric spin--isospin subspace with squared norm $216 = 36 \cdot 6$, and summing the pair-$(0, 1)$ anticommutator inner product over all $64$ configurations gives $-576 + (-576) = -1152 \neq 0$.
+
+For Item 2, multiplying $P_S + P_{S'} + P_D = 1$ by $3$ in $R$ yields $3 P_S = 3 - 3 P_{S'} - 3 P_D$, whence $3 P_S -\allowbreak{} P_{S'} +\allowbreak{} P_D =\allowbreak{} (3 -\allowbreak{} 3 P_{S'} -\allowbreak{} 3 P_D) -\allowbreak{} P_{S'} +\allowbreak{} P_D =\allowbreak{} 3 -\allowbreak{} 4 P_{S'} -\allowbreak{} 2 P_D$. Setting $\Gamma_3 :=\allowbreak{} 3 -\allowbreak{} 4 P_{S'} -\allowbreak{} 2 P_D +\allowbreak{} 3\delta_{\mathrm{MEC}}$, non-negativity of squares in the strict linearly ordered commutative ring $R$ gives $g_A^2 \Gamma_3^2 \ge 0$, so $B_{\mathrm{eff},3}(1, g_A, P_{S'}, P_D, \delta_{\mathrm{MEC}}) =\allowbreak{} 3 \cdot 1^2 +\allowbreak{} g_A^2 \Gamma_3^2 \ge\allowbreak{} 3 >\allowbreak{} 0$. Moreover, polynomial factorization in $R$ gives
+
+\[
+3(1 + 3 g_A^2) - B_{\mathrm{eff},3}(1, g_A, P_{S'}, P_D, \delta_{\mathrm{MEC}}) = g_A^2(9 - \Gamma_3^2) = g_A^2(3 - \Gamma_3)(3 + \Gamma_3) = g_A^2(4 P_{S'} + 2 P_D - 3\delta_{\mathrm{MEC}})(6 - 4 P_{S'} - 2 P_D + 3\delta_{\mathrm{MEC}}).
+\]
+
+From $g_A \neq 0$ it follows that $g_A^2 > 0$, while $3\delta_{\mathrm{MEC}} <\allowbreak{} 4 P_{S'} +\allowbreak{} 2 P_D <\allowbreak{} 6 +\allowbreak{} 3\delta_{\mathrm{MEC}}$ makes both linear factors $4 P_{S'} +\allowbreak{} 2 P_D -\allowbreak{} 3\delta_{\mathrm{MEC}} >\allowbreak{} 0$ and $6 -\allowbreak{} 4 P_{S'} -\allowbreak{} 2 P_D +\allowbreak{} 3\delta_{\mathrm{MEC}} >\allowbreak{} 0$; the product of three positive elements in $R$ is strictly positive, proving $B_{\mathrm{eff},3}(1, g_A, P_{S'}, P_D, \delta_{\mathrm{MEC}}) <\allowbreak{} 3(1 +\allowbreak{} 3 g_A^2)$.
+
+For Item 3, expanding the left-hand side of Pauling's combination in $R$ and substituting $u_s^2 = P_S$ and $u_p^2 = 3(1 - P_S)$ cancels the cross term $6 u_s u_p - 6 u_s u_p = 0$ and leaves
+
+\[
+3(u_s + u_p)^2 + (3 u_s - u_p)^2 = 12 u_s^2 + 4 u_p^2 = 12 P_S + 12(1 - P_S) = 12.
+\]
+
+Since $(3 u_s - u_p)^2 \ge 0$ in $R$, it follows that $3(u_s + u_p)^2 \le 12$, whence $(u_s + u_p)^2 \le 4$ (with strict inequality whenever $3 u_s \neq u_p$). Evaluating the cleared Slater integers directly in $R$ gives $160 - 34 - 35 = 91$, $6 \cdot 8281 -\allowbreak{} 5 \cdot 9604 =\allowbreak{} 49686 -\allowbreak{} 48020 =\allowbreak{} 1666 =\allowbreak{} 2 \cdot 833$, and $80 + 91 = 171$.
+
+For Item 4, subtracting $q \cdot q_{\mathrm{inv}} = 1$ inside $(q -\allowbreak{} 1)(1 +\allowbreak{} q_{\mathrm{inv}}) =\allowbreak{} q +\allowbreak{} q \cdot q_{\mathrm{inv}} -\allowbreak{} 1 -\allowbreak{} q_{\mathrm{inv}}$ gives $h_A(q, q_{\mathrm{inv}}) =\allowbreak{} q -\allowbreak{} q_{\mathrm{inv}} =\allowbreak{} (q -\allowbreak{} 1)(1 +\allowbreak{} q_{\mathrm{inv}})$ and therefore $h_A(q, q_{\mathrm{inv}})^2 =\allowbreak{} (q -\allowbreak{} 1)^2(1 +\allowbreak{} q_{\mathrm{inv}})^2$. Multiplying $\mathcal{L}_{\mathrm{vap}}(q, q_{\mathrm{inv}}, E_{\mathrm{OH}}) =\allowbreak{} 2\,h_A(q, q_{\mathrm{inv}})^2 E_{\mathrm{OH}}$ by $d_{\mathrm{den}}$ and substituting $d_{\mathrm{den}}\,E_{\mathrm{OH}} =\allowbreak{} c_{\mathrm{num}}\,E_{\mathrm{Ry}}$ yields $2(q -\allowbreak{} 1)^2(1 +\allowbreak{} q_{\mathrm{inv}})^2 c_{\mathrm{num}}\,E_{\mathrm{Ry}}$. Finally, $q \neq q_{\mathrm{inv}}$ implies $h_A(q, q_{\mathrm{inv}}) \neq 0$ and hence $h_A(q, q_{\mathrm{inv}})^2 > 0$ in $R$; multiplying by $2 > 0$ and $E_{\mathrm{OH}} > 0$ proves $0 <\allowbreak{} \mathcal{L}_{\mathrm{vap}}(q, q_{\mathrm{inv}}, E_{\mathrm{OH}})$.
+\end{proof}
+
+\begin{conjecture}[{Equilateral $K_3$ $\Delta(1232)$ axial meson-exchange coupling for ${}^3\mathrm{H} \to {}^3\mathrm{He}$ beta decay and two-center Rydberg coupling for $\mathrm{O\text{--}H}$ bond dissociation and water latent heat}]
+  \label{conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}
+  \blockannot[spec]{conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}{QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass}{quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md}
+  \uses{thm:triton-axial-mec-and-zerofit-h2o-lvap}
+At the proton-calibrated parameter $q_0$ (\hyperref[thm:triton-axial-mec-and-zerofit-h2o-lvap]{the three-nucleon $K_3$ axial-current and Rydberg latent-heat theorem}):
+
+\begin{enumerate}
+  \item \emph{Three-nucleon $K_3$ $S / S' / D$ and $\Delta(1232)$ axial meson-exchange coupling.} In the mirror Gamow--Teller decay ${}^3\mathrm{H} \to\allowbreak{} {}^3\mathrm{He} +\allowbreak{} e^-\allowbreak{} + \bar\nu_e$ at pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$ and $\Delta(1232)$ excitation gap $\Delta m_\Delta(q_0) =\allowbreak{} \bigl([5]_{q_0}/[2]_{q_0}^2 -\allowbreak{} 1\bigr)m_{\mathfrak{p}}$, the spatial three-body wave function populates Hall--Post triplet $D$-state probability $P_D({}^3\mathrm{H}) =\allowbreak{} \tfrac{3}{2} P_D({}^2\mathrm{H})$ and mixed-symmetry $S'$-state probability $P_{S'}$, dresses the impulse-approximation matrix element $3 - 4 P_{S'} - 2 P_D$ by the equilateral $\Lambda_{\mathrm{FCC}}$ $K_3$ one-pion-exchange $S \leftrightarrow D$ $\Delta(1232)$ axial exchange shift $\delta_{\mathrm{MEC}}(q_0)$ \cite{ericson-weise1988,schiavilla1998,baroni2016}, and multiplies the Dirac--Coulomb phase-space integral $f_0(Z = 2, W_0)$ by Sirlin's universal outer radiative factor $1 + \delta_R'(Z = 2, W_0)$ \cite{sirlin1967}.
+  \item \emph{Empirical-literal-free Rydberg scaling of $\mathrm{O\text{--}H}$ bond dissociation and water enthalpy of vaporization.} For neutral oxygen ($Z = 8$, ${}^3P$) rehybridized under Coulson--Bent $C_{2v}$ $s$-character $s_{\mathrm{bond}}(q_0)$ \cite{bent1961} and coupled to hydrogen $1s$ at two-center prolate-spheroidal overlap $S_{\mathrm{OH}}$ under Slater or stationary single-zeta screening \cite{heitler-london1927,slater1930,clementi-raimondi1963,cusachs1965}, the $\mathrm{O\text{--}H}$ bond dissociation energy $E_{\mathrm{OH}}(q_0) =\allowbreak{} c_{\mathrm{OH}}(q_0)\,E_{\mathrm{Ry}}(m_e, q_0)$ is fixed as a parameter-free dimensionless multiple of $E_{\mathrm{Ry}}(m_e, q_0) =\allowbreak{} \tfrac{1}{2} m_e c^2 \alpha_{\mathrm{EM}}(q_0)^2$, determining the molar enthalpy of vaporization of liquid water through the two-hydrogen-bond skein coupling $L_{\mathrm{vap}}(\mathrm{H_2O}) =\allowbreak{} 2(q_0 -\allowbreak{} q_0^{-1})^2 E_{\mathrm{OH}}(q_0)$ with zero fitted or empirical bond parameters.
+\end{enumerate}
+\end{conjecture}
+
+\phantomsection\label{rem:triton-axial-mec-and-zerofit-h2o-lvap-comparison}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
   \label{sim:beta-decay-braid}
   \blockannot{sim:beta-decay-braid}{}{quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.md}
   \uses{def:categorical-neutron, def:transfer-matrix-operator}
@@ -61861,9 +62187,9 @@ $C$ acts on color-sheet flavor labels and not on Hecke generators, so on a braid
 
 \begin{proposition}[{Orientation reversal as Markov-trace word reversal (trace cyclicity dual)}]
   \label{prop:t-from-trace-cyclicity}
-  \blockannot[compiled]{prop:t-from-trace-cyclicity}{QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_orientationReversal}{quantum-observable-universe/nuclear-interactions/t-from-trace-cyclicity.md}
+  \blockannot[compiled]{prop:t-from-trace-cyclicity}{QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package}{quantum-observable-universe/nuclear-interactions/t-from-trace-cyclicity.md}
   \uses{def:bar-involution, thm:jones-markov-trace}
-\emph{Orientation reversal $R$ acts as \textbf{word reversal on braid words at the Markov-trace level}:}
+\emph{Orientation reversal $R$ acts as \textbf{word reversal on signed $n$-strand braid words}:}
 
 \[
   R \;:\;
@@ -61872,19 +62198,19 @@ $C$ acts on color-sheet flavor labels and not on Hecke generators, so on a braid
   \sigma_{i_\ell}^{\epsilon_\ell} \cdots \sigma_{i_1}^{\epsilon_1}.
 \]
 
-\emph{Under the generator-fixing anti-involution of $H_n(q)$ combined with trace cyclicity $\mathrm{tr}_M(ab) =\allowbreak{} \mathrm{tr}_M(ba)$, word reversal preserves every trace functional on $H_n(q)$ and in particular the Markov closure trace. Consequently, the Jones polynomial of $K$ and of its reversed-word closure $K^R$ coincide. The operator $R$ is an involution ($R^2 = \mathrm{id}$) preserving $q$, color-sheet flavors, and Hecke generator signs while reversing crossing order.}
+\emph{Under the generator-fixing anti-involution of $H_n(q)$ combined with trace cyclicity $\mathrm{tr}(ab) = \mathrm{tr}(ba)$, word reversal preserves every representation character and Markov trace functional on $H_n(q)$ across every strand count $n$ and representation dimension $d$: $\mathrm{tr}_M(\rho, R(w)) =\allowbreak{} \mathrm{tr}_M(\rho, w)$. Moreover, $R$ is an involution ($R^2 = \mathrm{id}$) that preserves crossing length and the multiset of signed Hecke generators $(i_k, \epsilon_k)$ while reversing crossing order.}
 
-For a braid word $\beta$, write $\beta^R$ for the reversed word. Reversal produces the orientation-reversed link closure, which shares the Jones polynomial of the original link \cite{jones1985}. Word reversal $R$ is time reversal $T$. Braid inversion $\beta \mapsto \beta^{-1}$, which runs the strand world-lines backwards, is the composite of $R$ with the crossing reversal of \hyperref[conj:p-from-braid-mirror]{the braid mirror}, which is parity $P$; the two factors commute, so braid inversion is $PT$. Since $R$ is invisible to every trace, braid inversion and crossing reversal take the same trace values (Lean \texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Two\allowbreak{}Time\allowbreak{}Reversals}).
+For a braid word $\beta$, write $\beta^R$ for the reversed word. Reversal produces the orientation-reversed link closure $K^R$, and since $R$ preserves both the Markov closure trace and the crossing-sign multiset (hence writhe), the Jones polynomial of $K$ and of its reversed-word closure $K^R$ coincide \cite{jones1985}. Word reversal $R$ is time reversal $T$. Braid inversion $\beta \mapsto \beta^{-1}$, which runs the strand world-lines backwards, is the composite of $R$ with braid-mirror crossing reversal (parity $P$); the two factors commute, so braid inversion is $PT$. Since $R$ is invisible to every trace, braid inversion and crossing reversal take the same trace values.
 
 \paragraph{Proof of word-reversal invariance}
 
-Let $A$ be an associative algebra over a commutative ring generated by a type-$A$ Hecke family $\sigma_0, \dots, \sigma_{n-2}$, and let $\iota : A \to A^{\mathrm{op}}$ be the unique algebra anti-involution fixing every generator, $\iota(\sigma_{i_1}\cdots\sigma_{i_\ell}) =\allowbreak{} \sigma_{i_\ell}\cdots\sigma_{i_1}$. Every cyclic linear functional $\mathrm{tr} : A \to R$ satisfies $\mathrm{tr}(\iota(x)) =\allowbreak{} \mathrm{tr}(x)$ for all $x \in A$:
+\textbf{Proof.} Let $A$ be an associative algebra over a commutative ring generated by a type-$A$ Hecke family $\sigma_0, \dots, \sigma_{n-2}$, and let $\iota : A \to A^{\mathrm{op}}$ be the unique algebra anti-involution fixing every generator, $\iota(\sigma_{i_1}\cdots\sigma_{i_\ell}) =\allowbreak{} \sigma_{i_\ell}\cdots\sigma_{i_1}$ (and hence also fixing $\sigma_i^{-1} = \sigma_i - h\cdot 1$). Every cyclic linear functional $\mathrm{tr} : A \to R$ satisfies $\mathrm{tr}(\iota(x)) =\allowbreak{} \mathrm{tr}(x)$ for all $x \in A$:
 
 \begin{itemize}
   \item By induction along the tower $H_1 \subset H_2 \subset \cdots \subset H_n$, using the double-coset decomposition $H_{k+1} =\allowbreak{} H_k +\allowbreak{} H_k\,\sigma_{k-1}\,H_k$: for $a, b \in H_k$, cyclicity and the induction hypothesis give
 $\mathrm{tr}\bigl(\iota(a\,\sigma_{k-1}\,b)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\iota(b)\,\sigma_{k-1}\,\iota(a)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\sigma_{k-1}\,\iota(a)\,\iota(b)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\sigma_{k-1}\,\iota(ba)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\iota(\sigma_{k-1})\,\iota(ba)\bigr).$
-Applying the anti-homomorphism identity $\iota(ba\,\sigma_{k-1}) =\allowbreak{} \iota(\sigma_{k-1})\,\iota(ba)$ and reducing $ba \in H_k$ to the $(k+1)$-strand trace via the $H_k$-module spanning set yields $\mathrm{tr}(\beta^R) =\allowbreak{} \mathrm{tr}(\beta)$ for every representation character and every Markov trace across all strand counts $n$.
-  \item Independently, for the Ocneanu–Markov trace on $H_n(q)$, precomposing $\mathrm{tr}_M$ with $\iota$ satisfies trace cyclicity and the Markov stabilization rule in the opposite multiplication order, matching $\mathrm{tr}_M$ by uniqueness of the Markov trace \cite{jones1987,kassel1995,wenzl1988}.
+Applying the anti-homomorphism identity $\iota(ba\,\sigma_{k-1}) =\allowbreak{} \iota(\sigma_{k-1})\,\iota(ba)$ and reducing $ba \in H_k$ to the $(k+1)$-strand trace via the $H_k$-module spanning set yields $\mathrm{tr}(\beta^R) =\allowbreak{} \mathrm{tr}(\beta)$ for every representation character (via $\mathrm{tr}(XY) = \mathrm{tr}(YX)$ on $d \times d$ matrices) and every Markov trace across all strand counts $n$.
+  \item Finally, on signed braid words $w =\allowbreak{} \bigl[(i_1,\epsilon_1),\dots,(i_\ell,\epsilon_\ell)\bigr]$, $R(w)$ is list reversal, so $R(R(w)) = w$, $\vert R(w)\vert  = \vert w\vert $, and $R(w)$ is a multiset permutation of $w$ preserving every generator index and sign. (For the Ocneanu–Markov trace on $H_n(q)$, precomposing $\mathrm{tr}_M$ with $\iota$ independently satisfies trace cyclicity and the Markov stabilization rule in the opposite multiplication order, matching $\mathrm{tr}_M$ by uniqueness \cite{jones1987,kassel1995,wenzl1988}.) $\square$
 \end{itemize}
 \end{proposition}
 
@@ -69014,42 +69340,42 @@ whose eight roots are $G_8$.
 \label{sec:jwst-aeon-initiations}
 \sectionannot{sec:jwst-aeon-initiations}
 \phantomsection\label{prose:jwst-aeon-initiations-intro}
-At the boundary of the positive-definite region of the Hecke Gram pairing, the convex spectrahedron of admissible density matrices undergoes a phase collapse when the local deformation parameter $q_{\mathrm{local}}$ crosses the cyclotomic root-of-unity wall. In high-redshift astrophysical environments such as the compact luminous sources observed by the James Webb Space Telescope (JWST) at $z \sim 4\text{--}10$, this spectrahedral phase boundary provides an algebraic model for non-thermal Balmer breaks and broad $\mathrm{H}\alpha$ emission profiles without X-ray bremsstrahlung.
+At the boundary of the positive-definite region of the Hecke Gram pairing, the convex spectrahedron of admissible density matrices undergoes a facial rank drop when the local deformation parameter $q_{\mathrm{local}}$ approaches a determinantal or cyclotomic boundary. In high-redshift astrophysical environments such as the compact luminous Little Red Dots observed by the James Webb Space Telescope (JWST) at $z \approx 4\text{--}9$ \cite{matthee2024,greene2024}, combining this boundary geometry with a localized Gabriel's-horn throat excursion $q_{\mathrm{throat}} > q_0$ provides an algebraic model for dust-free V-shaped Balmer breaks and broad $\mathrm{H}\alpha$ emission wings without X-ray bremsstrahlung coronae.
 
-This section proves the spectrahedral phase-collapse proposition at the Markov parameter $z = q^3/(q^2+1)$ (where the three-strand Gram determinant vanishes identically and positivity resides on the two-row Temperley–Lieb quotient), states tilting-module rigidity at the root-of-unity boundary as a conjecture, and proves gauge conformal invariance of the \refterm{photon}–\refterm{electron-knot}{electron} \refterm{transfer-matrix-operator}{transfer matrix} $T_{\gamma e}$.
+This section establishes the auxiliary $\check{q}/(\check{q}^2+1)$ spectrahedral rank-drop proposition alongside its contrast with the canonical Markov parameter $z = q^3/(q^2+1)$ (where positivity resides on the five-dimensional Temperley–Lieb quotient), states tilting-module rigidity at the root-of-unity boundary as a conjecture, proves gauge conformal invariance of the \refterm{photon}–\refterm{electron-knot}{electron} \refterm{transfer-matrix-operator}{transfer matrix} $T_{\gamma e}$, and derives the algebraic differential-$q$ redshift, conformal lapse cancellation, and Gabriel's-horn Balmer flux conservation theorem together with its conditional three-phase throat profile.
 
 \begin{proposition}[{Spectrahedral collapse and conformal rigidity}]
   \label{prop:spectrahedral-phase-collapse}
   \blockannot[compiled]{prop:spectrahedral-phase-collapse}{QOU.Archimedean.spectrahedral_phase_collapse_statement}{quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.md}
 \paragraph{Spectrahedral Phase Collapse}
 
-\textbf{Proposition (auxiliary $z_{\mathrm{aux}} = u/(u^2+1)$ Gram pencil).}
-\emph{In the pre-Archimedean $q$-regime, write $u = \sqrt{q}$ and let $G(u)$ be the Gram matrix of the Frobenius bilinear form on the Gröbner–Shirshov normal-form basis of $\mathbf{H}_3(q)$, evaluated at the auxiliary loop weight $z_{\mathrm{aux}} =\allowbreak{} u/(u^2+\allowbreak{}1) =\allowbreak{} 1/(q^{1/2}+\allowbreak{}q^{-1/2})$. Then on $u > 0$ the form degenerates at exactly two points,}
+\textbf{Proposition (auxiliary $z_{\mathrm{aux}} =\allowbreak{} \check{q}/(\check{q}^2+\allowbreak{}1)$ Gram pencil).}
+\emph{In the pre-Archimedean $q$-regime, let $\check{q}$ denote the spinor information rate satisfying $\check{q}^2 = q$, and let $G(\check{q})$ be the Gram matrix of the Frobenius bilinear form on the Gröbner–Shirshov normal-form basis of $\mathbf{H}_3(q)$, evaluated at the auxiliary loop weight $z_{\mathrm{aux}} =\allowbreak{} \check{q}/(\check{q}^2+\allowbreak{}1) =\allowbreak{} 1/(\check{q}+\allowbreak{}\check{q}^{-1})$. Then on $\check{q} > 0$ the form degenerates at exactly two points,}
 
 \[
-  u = 1/\psi \approx 0.68233, \qquad \psi^3 - \psi^2 - 1 = 0,
+  \check{q} = 1/\psi \approx 0.68233, \qquad \psi^3 - \psi^2 - 1 = 0,
 \]
 
 \emph{where $\psi$ is the Supergolden Ratio, and}
 
 \[
-  u = 1, \qquad \textit{i.e. } q = 1 .
+  \check{q} = 1, \qquad \textit{i.e. } q = 1 .
 \]
 
 \emph{The supergolden zero has multiplicity $5$ and the classical zero multiplicity $1$. At each, $G$ acquires a kernel, so its rank drops. Where $G$ is also positive semidefinite at the zero, the formal solution space collapses from the higher-dimensional bulk onto a strictly lower-dimensional face of the Hecke spectrahedron.}
 
-The supergolden threshold is the inverse of the first Super Metallic Mean. The aether sits above both zeros, at $u_0 = \sqrt{q_0} \approx 1.0536$, inside the region $u > 1$ on which $G$ is non-singular — so neither degeneracy is reached by the physical anchor, and the collapse remains distinct from the aeon instantiation at the boundary $q \to 1^+$.
+The supergolden threshold is the inverse of the first Super Metallic Mean. The aether sits above both zeros, at $\check{q}_0 \approx 1.0536$ ($\check{q}_0^2 = q_0$), inside the region $\check{q} > 1$ on which $G$ is non-singular — so neither degeneracy is reached by the physical anchor, and the collapse remains distinct from the aeon instantiation at the boundary $q \to 1^+$.
 
 \paragraph{Scope: comparison with the canonical Markov parameter $z = q^3/(q^2+1)$}
 
-At $z_{\mathrm{aux}} = u/(u^2+1)$, the exact factorisation over $\mathbb{Q}(u)$ is
+At $z_{\mathrm{aux}} =\allowbreak{} \check{q}/(\check{q}^2+\allowbreak{}1)$, the exact factorisation over $\mathbb{Q}(\check{q})$ is
 
 \[
-  \det G(u) = -\,\frac{(u-1)(u+1)\,(u^3+u-1)^5\,(u^3+u^2+1)^5\,S_1(u)\,S_2(u)}{u^{10}\,(u^2+1)^{12}},
+  \det G(\check{q}) = -\,\frac{(\check{q}-1)(\check{q}+1)\,(\check{q}^3+\check{q}-1)^5\,(\check{q}^3+\check{q}^2+1)^5\,S_1(\check{q})\,S_2(\check{q})}{\check{q}^{10}\,(\check{q}^2+1)^{12}},
 \]
-with $S_1, S_2$ sextic polynomials having no real roots; $(u^3+u^2+1)^5$ has its sole real root at $u = -\psi < 0$, leaving $u = 1/\psi$ and $u = 1$ as the only positive zeros.
+with $S_1, S_2$ sextic polynomials having no real roots; $(\check{q}^3+\check{q}^2+1)^5$ has its sole real root at $\check{q} = -\psi < 0$, leaving $\check{q} = 1/\psi$ and $\check{q} = 1$ as the only positive zeros.
 
-At the canonical Markov parameter $z = q^3/(q^2+1)$, by contrast, the $6 \times 6$ Gram determinant on $H_3(q)$ vanishes \textbf{identically for every $q$} — $z = q^3/(q^2+1)$ is a polynomial root of $\det G(q, z)$, with null vector spanned by the three-strand $q$-antisymmetriser. Consequently, the isolated supergolden determinant root $u = 1/\psi$ is a property of the auxiliary $z_{\mathrm{aux}} = u/(u^2+1)$ pencil and does not arise on the canonical Markov–Gram form, where positivity acts instead on the five-dimensional Temperley–Lieb quotient.
+At the canonical Markov parameter $z = q^3/(q^2+1)$, by contrast, the $6 \times 6$ Gram determinant on $H_3(q)$ vanishes \textbf{identically for every $q$} — $z = q^3/(q^2+1)$ is a polynomial root of $\det G(q, z)$, with null vector spanned by the three-strand $q$-antisymmetriser. Consequently, the isolated supergolden determinant root $\check{q} = 1/\psi$ is a property of the auxiliary $z_{\mathrm{aux}} =\allowbreak{} \check{q}/(\check{q}^2+\allowbreak{}1)$ pencil and does not arise on the canonical Markov–Gram form, where positivity acts instead on the five-dimensional Temperley–Lieb quotient.
 \end{proposition}
 
 \begin{proof}[{Proof of spectrahedral collapse at the auxiliary Gram pencil}]
@@ -69084,8 +69410,6 @@ so $S_1 > 0$ on all of $\mathbb{R}$. Thus $S_1$ and $S_2$ have no real roots. Th
   \blockannot[spec]{conj:tilting-module-rigidity}{QOU.Archimedean.tilting_module_rigidity}{quantum-observable-universe/predicted-spectra/tilting-module-rigidity.md}
   \uses{prop:spectrahedral-phase-collapse}
 \emph{Conjecturally, the extreme vertices of the collapsed spectrahedron are uniquely determined by the tilting modules of the \refterm{cemetery-group}{Cemetery group}. These modules act as invariant tensor structures. They restrict the kernel of $G(q)$ and force the non-zero eigenvalues of the collapsed state to be generated exclusively by words in $q$ and $q^{-1}$.}
-
-\textbf{Status.} The statement is not yet precise: it does not fix which collapsed spectrahedron is meant, which category of tilting modules, or in what sense the modules determine the vertices. No proof is known.
 \end{conjecture}
 
 \phantomsection\label{rem:tilting-module-rigidity-context}\phantomsection\label{prose:eigenspace-invariance-intro}
@@ -69134,7 +69458,114 @@ Each ratio depends on $n$ and $m$ only through the separation $n - m$.
 \textbf{The deformation.} Replacing $q$ by $q'$ multiplies the first ratio by $(q'/q)^{n-m}$ and the second by $(q'/q)^{-(n-m)}$, and leaves the sign $(-1)^{n-m}$ unchanged. This is the stated transformation with $\alpha(q, q') = q'/q$, which involves only $q$ and $q'$. Two pairs of poles with the same separation are rescaled by the same factor, so their ratio to each other is unchanged by the deformation. $\square$
 \end{proof}
 
-\phantomsection\label{rem:gauge-conformal-invariance-interpretation}\phantomsection\label{prose:outro-predicted-spectra}
+\phantomsection\label{rem:gauge-conformal-invariance-interpretation}\begin{theorem}[{Differential q-redshift, conformal lapse cancellation, and Gabriel's-horn throat conservation}]
+  \label{thm:gabriels-horn-differential-redshift}
+  \blockannot[compiled]{thm:gabriels-horn-differential-redshift}{QOU.Observations.GabrielsHornDifferentialRedshift.gabriels_horn_differential_redshift_package}{quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift.md}
+  \uses{thm:gauge-conformal-invariance}
+\emph{Let $R$ be a strictly ordered commutative ring carrying an invertible modulus pair $(q, q^{-1}) \in R \times R$ with $q\,q^{-1} = 1$, reduced quantum $\hbar_q := 1 - q^{-1}$, Hecke skein step $h_q := q - q^{-1}$, and unknot loop weight $d_q := q + q^{-1}$.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Cleared hyperbolic velocity addition and sub-luminal saturation.}} \emph{For any curvature parameter $\kappa \in R$, the homogeneous composition law on $R \times R$ defined by}
+\end{enumerate}
+
+\[
+  (X_1, Y_1) \oplus_\kappa (X_2, Y_2) \;:=\; \bigl(X_1 Y_2 + X_2 Y_1,\; Y_1 Y_2 + \kappa X_1 X_2\bigr)
+\]
+
+\emph{is commutative and associative with two-sided identity $(0, 1)$. At $\kappa = 1$, the Cayley light-cone map $\mathcal{C}(X, Y) :=\allowbreak{} (Y +\allowbreak{} X,\, Y -\allowbreak{} X)$ satisfies $\mathcal{C}(p_1 \oplus\allowbreak{}_1 p_2) =\allowbreak{} \bigl(\mathcal{C}(p_1)_1\,\mathcal{C}(p_2)_1,\; \mathcal{C}(p_1)_2\,\mathcal{C}(p_2)_2\bigr)$, and whenever $\vert X_1\vert  < Y_1$ and $\vert X_2\vert  < Y_2$, the composite pair $(X_{\mathrm{comp}}, Y_{\mathrm{comp}}) :=\allowbreak{} (X_1, Y_1) \oplus\allowbreak{}_1 (X_2, Y_2)$ satisfies strict sub-luminal saturation $X_{\mathrm{comp}} <\allowbreak{} Y_{\mathrm{comp}}$ and $\vert X_{\mathrm{comp}}\vert <\allowbreak{} Y_{\mathrm{comp}}$.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Logarithmic Euler skein duality and Hecke lever-arm bound.}} \emph{In the first-order dual-number ring $R[\varepsilon]/(\varepsilon^2)$, the logarithmic Euler lift $q \mapsto q + \varepsilon q$, $q^{-1} \mapsto\allowbreak{} q^{-1} -\allowbreak{} \varepsilon q^{-1}$ satisfies $(q +\allowbreak{} \varepsilon q)(q^{-1} -\allowbreak{} \varepsilon q^{-1}) =\allowbreak{} 1$ and induces the derivation $D_{\ln}$ with}
+\end{enumerate}
+
+\[
+  D_{\ln}(h_q) = d_q, \qquad D_{\ln}(d_q) = h_q, \qquad d_q^2 - h_q^2 = 4, \qquad D_{\ln}\!\bigl(q^{2\ell+1}\bigr) = (2\ell + 1)\,q^{2\ell+1}
+\]
+
+\emph{for every spin-orbit index $\ell \in \mathbb{N}$. Moreover, for $q > 0$, the cleared lever-arm inequality $2\,d_q > 19\,h_q$ holds if and only if $17\,q^2 < 21$; in particular, $2\,d_q > 19\,h_q$ holds across the entire ordered window $1 < q$ and $108\,(q - 1) < 12$.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Conformal lapse cancellation versus differential $q$-elasticity persistence.}} \emph{For any conformal or gravitational metric lapse jet $L =\allowbreak{} L_0 +\allowbreak{} \varepsilon L' \in R[\varepsilon]/(\varepsilon^2)$ multiplying two co-spatial transition jets $E_1 =\allowbreak{} e_1 +\allowbreak{} \varepsilon\,\kappa_1 e_1$ and $E_2 =\allowbreak{} e_2 +\allowbreak{} \varepsilon\,\kappa_2 e_2$ with logarithmic $q$-elasticities $\kappa_1, \kappa_2 \in R$, the primal cross-difference against any observer reference frame $(L_{\mathrm{ref}}, e_{1,\mathrm{ref}}, e_{2,\mathrm{ref}})$ factors as $(L_0 e_1)(L_{\mathrm{ref}} e_{2,\mathrm{ref}}) -\allowbreak{} (L_0 e_2)(L_{\mathrm{ref}} e_{1,\mathrm{ref}}) =\allowbreak{} (L_0 L_{\mathrm{ref}})(e_1 e_{2,\mathrm{ref}} -\allowbreak{} e_2 e_{1,\mathrm{ref}})$, while the lapse gradient $L'$ cancels identically from the cleared logarithmic ratio Wronskian:}
+\end{enumerate}
+
+\[
+  \mathcal{W}_{\ln}(L E_1,\, L E_2) \;:=\; (L E_2)_{\mathrm{val}}\,(L E_1)_{\mathrm{der}} - (L E_1)_{\mathrm{val}}\,(L E_2)_{\mathrm{der}} \;=\; L_0^2\,e_1\,e_2\,(\kappa_1 - \kappa_2),
+\]
+
+\emph{which satisfies $\mathcal{W}_{\ln}(L E_1,\, L E_2) >\allowbreak{} 0$ whenever $L_0 \neq 0$, $e_1 > 0$, $e_2 > 0$, and $\kappa_2 < \kappa_1$.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Gabriel's-horn volume bound and dust-free three-phase Balmer conservation.}} \emph{For shell contraction parameters $0 < a < b$, axial depth step $\Delta s > 0$, and shell count $K \ge 1$, the cleared cumulative horn volume satisfies}
+\end{enumerate}
+
+\[
+  (b - a)\sum_{m=0}^{K-1} a^m\,b^{K-1-m} \;=\; b^K - a^K \;<\; b^K,
+\]
+
+\emph{whereas the cumulative axial throat depth $\sum_{m=0}^{K-1} \Delta s =\allowbreak{} K\,\Delta s$ strictly exceeds $N\,\Delta s$ for every $N < K$. Across a three-phase $L_{-1}$ down-conversion cascade with incident fluxes $(F_{\mathrm{blue,in}}, F_{\mathrm{red,in}}, F_{\mathrm{soft,in}}) \in R^3$ and non-negative soft transfers $\delta_{2,\mathrm{soft}}, \delta_{3,\mathrm{soft}} \ge\allowbreak{} 0$ accompanied by positive Balmer transfer $\delta_{2,\mathrm{red}} +\allowbreak{} \delta_{3,\mathrm{red}} >\allowbreak{} 0$, the emergent fluxes $F_{\mathrm{blue,out}} :=\allowbreak{} F_{\mathrm{blue,in}} -\allowbreak{} (\delta_{2,\mathrm{red}} +\allowbreak{} \delta_{2,\mathrm{soft}}) -\allowbreak{} (\delta_{3,\mathrm{red}} +\allowbreak{} \delta_{3,\mathrm{soft}})$, $F_{\mathrm{red,out}} :=\allowbreak{} F_{\mathrm{red,in}} +\allowbreak{} \delta_{2,\mathrm{red}} +\allowbreak{} \delta_{3,\mathrm{red}}$, and $F_{\mathrm{soft,out}} :=\allowbreak{} F_{\mathrm{soft,in}} +\allowbreak{} \delta_{2,\mathrm{soft}} +\allowbreak{} \delta_{3,\mathrm{soft}}$ conserve total bolometric flux identically,}
+
+\[
+  F_{\mathrm{blue,out}} + F_{\mathrm{red,out}} + F_{\mathrm{soft,out}} \;=\; F_{\mathrm{blue,in}} + F_{\mathrm{red,in}} + F_{\mathrm{soft,in}},
+\]
+
+\emph{while simultaneously depleting the super-Balmer blue continuum ($F_{\mathrm{blue,out}} <\allowbreak{} F_{\mathrm{blue,in}}$) and amplifying the red-side Balmer flux ($F_{\mathrm{red,in}} <\allowbreak{} F_{\mathrm{red,out}}$) without dust absorption.}
+\end{theorem}
+
+\begin{proof}[{Proof of differential q-redshift, conformal lapse cancellation, and Gabriel's-horn throat conservation}]
+  \label{prf:gabriels-horn-differential-redshift-proof}
+  \blockannot[compiled]{prf:gabriels-horn-differential-redshift-proof}{QOU.Observations.GabrielsHornDifferentialRedshift.gabriels_horn_differential_redshift_package}{quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-proof.md}
+  \uses{thm:gabriels-horn-differential-redshift}
+Each clause reduces to a ring or ordered-ring identity over $R$ and its first-order extension $R[\varepsilon]/(\varepsilon^2)$.
+
+\textbf{Clause 1 (hyperbolic composition and Cayley saturation).} Symmetry of $X_1 Y_2 + X_2 Y_1$ and $Y_1 Y_2 + \kappa X_1 X_2$ in the indices $(1, 2)$ gives commutativity, and substituting $(X_2, Y_2) = (0, 1)$ returns $(X_1, Y_1)$. Expanding $((X_1, Y_1) \oplus\allowbreak{}_\kappa (X_2, Y_2)) \oplus\allowbreak{}_\kappa (X_3, Y_3)$ yields numerator $X_1 Y_2 Y_3 +\allowbreak{} X_2 Y_1 Y_3 +\allowbreak{} X_3 Y_1 Y_2 +\allowbreak{} \kappa X_1 X_2 X_3$ and denominator $Y_1 Y_2 Y_3 +\allowbreak{} \kappa(X_1 X_2 Y_3 +\allowbreak{} X_1 X_3 Y_2 +\allowbreak{} X_2 X_3 Y_1)$, both symmetric in the three pairs, proving associativity. Setting $\kappa = 1$ gives
+
+\[
+  Y_{\mathrm{comp}} \pm X_{\mathrm{comp}} \;=\; (Y_1 Y_2 + X_1 X_2) \pm (X_1 Y_2 + X_2 Y_1) \;=\; (Y_1 \pm X_1)(Y_2 \pm X_2),
+\]
+which is the multiplicative homomorphism property of $\mathcal{C}$. When $\vert X_i\vert  < Y_i$ for $i = 1, 2$, both factors $Y_i - X_i$ and $Y_i + X_i$ are strictly positive in $R$; their products $Y_{\mathrm{comp}} -\allowbreak{} X_{\mathrm{comp}} >\allowbreak{} 0$ and $Y_{\mathrm{comp}} +\allowbreak{} X_{\mathrm{comp}} >\allowbreak{} 0$ give $-Y_{\mathrm{comp}} <\allowbreak{} X_{\mathrm{comp}} <\allowbreak{} Y_{\mathrm{comp}}$, so $\vert X_{\mathrm{comp}}\vert <\allowbreak{} Y_{\mathrm{comp}}$.
+
+\textbf{Clause 2 (logarithmic Euler lift and Hecke lever arm).} In $R[\varepsilon]/(\varepsilon^2)$ with $\varepsilon^2 = 0$, multiplying $q + \varepsilon q$ by $q^{-1} - \varepsilon q^{-1}$ yields $q\,q^{-1} +\allowbreak{} \varepsilon(q(-q^{-1}) +\allowbreak{} q\,q^{-1}) =\allowbreak{} 1 +\allowbreak{} 0\varepsilon =\allowbreak{} 1$. Taking sums and differences of these two lifted units gives $(q +\allowbreak{} \varepsilon q) -\allowbreak{} (q^{-1} -\allowbreak{} \varepsilon q^{-1}) =\allowbreak{} h_q +\allowbreak{} \varepsilon d_q$ and $(q +\allowbreak{} \varepsilon q) +\allowbreak{} (q^{-1} -\allowbreak{} \varepsilon q^{-1}) =\allowbreak{} d_q +\allowbreak{} \varepsilon h_q$, establishing $D_{\ln}(h_q) = d_q$ and $D_{\ln}(d_q) = h_q$, while $d_q^2 -\allowbreak{} h_q^2 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 -\allowbreak{} (q -\allowbreak{} q^{-1})^2 =\allowbreak{} 4\,q\,q^{-1} =\allowbreak{} 4$. Induction on $n \in \mathbb{N}$ via $(q^n +\allowbreak{} \varepsilon\,n q^n)(q +\allowbreak{} \varepsilon q) =\allowbreak{} q^{n+1} +\allowbreak{} \varepsilon\,(n +\allowbreak{} 1)q^{n+1}$ gives $D_{\ln}(q^n) = n\,q^n$, and specialising $n = 2\ell + 1$ yields $D_{\ln}(q^{2\ell+1}) =\allowbreak{} (2\ell +\allowbreak{} 1)\,q^{2\ell+1}$. For the lever-arm threshold, multiplying $2\,d_q -\allowbreak{} 19\,h_q =\allowbreak{} 21\,q^{-1} -\allowbreak{} 17\,q$ by $q > 0$ produces
+
+\[
+  q\,(2\,d_q - 19\,h_q) \;=\; 21\,(q\,q^{-1}) - 17\,q^2 \;=\; 21 - 17\,q^2 .
+\]
+
+Because $q > 0$ in a strictly ordered ring, $2\,d_q - 19\,h_q > 0$ holds if and only if $17\,q^2 < 21$. Under $1 < q$ and $108\,(q - 1) < 12$, dividing the integer coefficient $12$ into $108$ gives $9\,q < 10$ with $9\,q > 0$, whence $81\,q^2 = (9\,q)^2 < 100$ and therefore $17 \cdot 81\,q^2 <\allowbreak{} 1700 <\allowbreak{} 1701 =\allowbreak{} 21 \cdot 81$, forcing $17\,q^2 < 21$ and $2\,d_q > 19\,h_q$.
+
+\textbf{Clause 3 (conformal lapse cancellation).} In $R[\varepsilon]/(\varepsilon^2)$, multiplying $L = L_0 + \varepsilon L'$ by $E_i =\allowbreak{} e_i +\allowbreak{} \varepsilon\,\kappa_i e_i$ gives $(L E_i)_{\mathrm{val}} = L_0 e_i$ and $(L E_i)_{\mathrm{der}} =\allowbreak{} (L_0 \kappa_i +\allowbreak{} L') e_i$. Expanding the Wronskian gives
+
+\[
+  (L_0 e_2)\bigl((L_0 \kappa_1 + L') e_1\bigr) - (L_0 e_1)\bigl((L_0 \kappa_2 + L') e_2\bigr) \;=\; L_0^2\,e_1\,e_2\,(\kappa_1 - \kappa_2),
+\]
+in which the $L_0 L' e_1 e_2$ cross-terms cancel identically. When $L_0 \neq 0$, either $L_0 > 0$ or $-L_0 > 0$, so $L_0^2 > 0$; combining $L_0^2 > 0$ with $e_1 > 0$, $e_2 > 0$, and $\kappa_1 - \kappa_2 > 0$ yields $\mathcal{W}_{\ln}(L E_1,\, L E_2) >\allowbreak{} 0$.
+
+\textbf{Clause 4 (Gabriel's-horn sum and Balmer cascade).} Induction on $K \in \mathbb{N}$ gives the cleared geometric telescoping identity: at $K = 0$ both sides vanish, and passing from $K$ to $K + 1$ separates the $m = K$ summand $a^K$ from $b \sum_{m=0}^{K-1} a^m b^{K-1-m}$ so that
+
+\[
+  (b - a)\sum_{m=0}^{K} a^m\,b^{K-m} \;=\; b\,(b^K - a^K) + (b - a)\,a^K \;=\; b^{K+1} - a^{K+1} .
+\]
+
+When $0 < a < b$ and $K \ge 1$, positivity gives $a^K > 0$, so $b^K - a^K < b^K$, whereas summing the constant $\Delta s > 0$ over $K$ shells gives $K\,\Delta s =\allowbreak{} N\,\Delta s +\allowbreak{} (K -\allowbreak{} N)\,\Delta s >\allowbreak{} N\,\Delta s$ whenever $N < K$. Finally, summing $F_{\mathrm{blue,out}}$, $F_{\mathrm{red,out}}$, and $F_{\mathrm{soft,out}}$ cancels $-(\delta_{2,\mathrm{red}} +\allowbreak{} \delta_{2,\mathrm{soft}}) -\allowbreak{} (\delta_{3,\mathrm{red}} +\allowbreak{} \delta_{3,\mathrm{soft}})$ against $+(\delta_{2,\mathrm{red}} +\allowbreak{} \delta_{3,\mathrm{red}}) +\allowbreak{} (\delta_{2,\mathrm{soft}} +\allowbreak{} \delta_{3,\mathrm{soft}})$ identically, while $\delta_{2,\mathrm{soft}}, \delta_{3,\mathrm{soft}} \ge\allowbreak{} 0$ and $\delta_{2,\mathrm{red}} +\allowbreak{} \delta_{3,\mathrm{red}} >\allowbreak{} 0$ imply $(\delta_{2,\mathrm{red}} +\allowbreak{} \delta_{2,\mathrm{soft}}) +\allowbreak{} (\delta_{3,\mathrm{red}} +\allowbreak{} \delta_{3,\mathrm{soft}}) >\allowbreak{} 0$, hence $F_{\mathrm{blue,out}} <\allowbreak{} F_{\mathrm{blue,in}}$ and $F_{\mathrm{red,in}} <\allowbreak{} F_{\mathrm{red,out}}$. $\square$
+\end{proof}
+
+\begin{conjecture}[{[Conditional] Three-phase Gabriel's-horn Balmer cutoff}]
+  \label{conj:three-phase-balmer-cutoff}
+  \blockannot[drafted]{conj:three-phase-balmer-cutoff}{}{quantum-observable-universe/predicted-spectra/three-phase-balmer-cutoff.md}
+  \uses{thm:gabriels-horn-differential-redshift, conj:tilting-module-rigidity}
+\textbf{Conjecture ([Conditional] three-phase Gabriel's-horn Balmer cutoff).} \emph{Conditional on \hyperref[conj:tilting-module-rigidity]{Tilting module rigidity} and the algebraic throat laws of \hyperref[thm:gabriels-horn-differential-redshift]{Differential q-redshift, conformal lapse cancellation, and Gabriel's-horn throat conservation}, compact high-redshift Little Red Dot condensations \cite{matthee2024,greene2024} stratify radially into three regimes of the local deformation modulus $q_{\mathrm{local}}(r) =\allowbreak{} q_0\,(1 +\allowbreak{} u(r))$ ($u(r) \ge 0$):}
+
+\begin{enumerate}
+  \item \emph{\textbf{Phase 1 (relaxed outer halo rim, $0 \le u(r) \le 10^{-6}$).}} \emph{Extended narrow-line emission and circumgalactic absorption reside near the intergalactic baseline $q_0$, keeping fine-structure shifts strictly inside $\vert \Delta\alpha_{\mathrm{EM}}/\alpha_{\mathrm{EM}}\vert <\allowbreak{} 10^{-5}$ while anchoring the systemic cosmological redshift $z_{\mathrm{sys}}$.}
+  \item \emph{\textbf{Phase 2 (steep Balmer-edge cusp).}} \emph{Across the horn mouth where $u(r)$ rises into the $10^{-4}\text{--}10^{-3}$ window, conservative $L_{-1}$ skein down-conversion transfers super-Balmer blue continuum flux across the Balmer threshold into red-side Balmer continuum and optical emission without silicate or carbonaceous dust extinction, producing a sharp V-shaped rest-UV-to-optical spectral inflection.}
+  \item \emph{\textbf{Phase 3 (finite-volume deep Gabriel's-horn throat, $u(r) \sim 10^{-4}\text{--}10^{-3}$).}} \emph{Because the cumulative horn cross-section converges geometrically while axial throat depth grows linearly, line emission integrated down the throat acquires $q$-Gaussian wing kurtosis and a positive bulk Balmer redshift $\delta z_{\mathrm{Balmer}} > 0$ driven by the negative Rydberg elasticity $\kappa_{\mathrm{Ryd}}(q_0) =\allowbreak{} 2\,\kappa_\alpha(q_0) <\allowbreak{} 0$, without X-ray bremsstrahlung coronae. For any co-spatial two-strand Hecke transition emitted from the same throat shells, common metric lapse cancels and the first-order intra-object shift ratio converges without free parameters to}
+\end{enumerate}
+
+\[
+  R_{\mathrm{Hecke/Balmer}}(q_0) \;:=\; \lim_{u \to 0^+} \frac{\delta z_{\mathrm{Hecke}}(u)}{\delta z_{\mathrm{Balmer}}(u)} \;=\; \frac{\kappa_{\mathrm{Hecke}}(q_0)}{\kappa_{\mathrm{Ryd}}(q_0)} \;<\; 0 .
+\]
+\end{conjecture}
+
+\phantomsection\label{rem:gabriels-horn-differential-redshift-comparison}\phantomsection\label{prose:outro-predicted-spectra}
 This completes the derivation of the predicted particle, nuclear, and atomic spectra. From the first-generation lepton knot assignments, Breit–Wheeler pair creation, and Borromean nucleon uniqueness through the genus-$4$ torus-knot force carriers, the categorical Hartree and Bohr scales, the Diophantine stability valley, \refterm{hadron} half-life recurrences, and the Rumer–Jones periodic-table shell closures, the categorical pipeline produces a unified, parameter-free family of spectral laws.
 
 The next chapter, \hyperref[chap:observations]{Physical Observations}, evaluates these symbolic laws at the calibrated \refterm{aether} modulus $q_0 \approx 1.1100$, confronts every sector with CODATA 2022 \cite{codata2022}, PDG 2024 \cite{pdg2024}, and AME 2020 \cite{ame2020} precision measurements, and formulates concrete experimental falsifiability tests.
@@ -79636,7 +80067,7 @@ none on $(0,\infty)$ & sextic factors of $P_{7,6}$, $P_{6,7}$ & $q^6+q^4+2q^2+1$
   \label{prop:q-game-of-life}
   \blockannot[compiled]{prop:q-game-of-life}{QOU.Information.qGameOfLife_reversible_and_well_defined}{quantum-observable-universe/information-theory/q-game-of-life.md}
   \uses{rem:toffoli-q-and, prop:toffoli-lp-stability, def:information-speed-of-light}
-Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe} with \refterm{aether-parameter}{aether parameter} $q$ and \refterm{planck-time}{Planck time} $t_P(q) = 1/\hbar_q$. Let $\mathcal{L} \subset M$ be a discrete sublattice of \refterm{brane} points $\{p_i\}$. Each site carries a qubit $\vert \psi_i\rangle \in \mathcal{S}_{p_i}$. The \textbf{$q$-Game of Life} ($q$-GoL) is the discrete-time invertible cellular automaton
+Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe} with \refterm{aether-parameter}{aether parameter} $q$ and \refterm{planck-time}{Planck time} $t_P(q) = 1/\hbar_q$. Let $\mathcal{L} \subset M$ be a discrete sublattice of \refterm{brane} points $\{p_i\}$. Each site carries a two-state fibre carrier $\mathcal{S}_{p_i}$ whose states are written in \refterm{categorical-bra-ket}{categorical bra–ket notation} as kets $\vert \psi_i\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, \mathcal{S}_{p_i})$ (identifying with fibre vectors in $\tau(\mathcal{S}_{p_i})$), with composite lattice register $\mathcal{H}_{\mathcal{L}} :=\allowbreak{} \bigotimes_{p_i \in \mathcal{L}} \mathcal{S}_{p_i}$. The \textbf{$q$-Game of Life} ($q$-GoL) is the discrete-time invertible cellular automaton
 
 \[
   \mathcal{U}_{\mathrm{q\text{-}GoL}}
@@ -91895,10 +92326,11 @@ See \hyperref[tbl:notation-register-table9-data]{Table 9}.
   \caption{Notation register: categories, algebras, and representation spaces}
   \label{tbl:notation-register-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
 \toprule
 Concept & Font & Symbols \\
 \midrule
+\refterm{categorical-bra-ket}{Categorical bra–ket} and Frobenius pairing & delimiters $\lvert\,\cdot\,\rangle$, $\langle\,\cdot\,\rvert$, $\langle\cdot,\cdot\rangle_F$ & $\langle x, y \rangle_F \in R$ (default comma-form bilinear pairing); $\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$, $\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})$, $\langle\phi \mid f \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \cong\allowbreak{} R$ (typed exception in physical state/register contexts with carrier $X$ declared). \\
 Categories & bold & $\mathbf{C}$, $\mathbf{Rep}$ \\
 Lie algebras & fraktur lc & $\mathfrak{su}(2)$, $\mathfrak{g}$ \\
 \bottomrule
@@ -92223,7 +92655,7 @@ The $y_\lambda$ vector $(1/2, 1/4, 0)$ is not uniform and $y_{(1^3)} = 0$ identi
 
 \textbf{Categories vs CPT operators.} One typesets categories in bold, $\mathbf{C}$, $\mathbf{Rep}$, etc. One reserves the calligraphic $\mathcal{C}$ for the charge-conjugation operator in CPT discussions (parity $\mathcal{P}$, time-reversal $\mathcal{T}$, combined $\mathcal{CP}$, $\mathcal{CPT}$). Calligraphic $\mathcal{C}$ never denotes a category in this paper. Readers should parse a calligraphic $\mathcal{C}$ in context as a discrete symmetry operator. The $\mathcal{P}$ / $\mathcal{T}$ / $\mathcal{CP}$ companions are likewise CPT operators. They do not collide with any categorical or geometric reservation.
 
-\textbf{Dirac bra–ket $\lvert \psi \rangle$ / $\langle \phi \vert \psi \rangle$.} The framework's states are objects and morphisms of $\mathbf{C}$ and vectors of its Hecke modules. The native scalar-valued form is the Frobenius pairing, written in comma form $\langle x, y\rangle_F$. One writes matrix elements as $\langle v, \Phi v\rangle_F$, never $\langle v \vert \Phi \vert v\rangle$. One writes seminormal / Young basis vectors as $v_T$ (SYT $T$) or $v_c$ (channel $c$), never kets $\lvert T \rangle$, $\lvert \psi_N \rangle$. One reserves bra–ket notation for quoted standard-QM material only. A ket carrying framework-native mathematics is a notation violation.
+\textbf{Dirac bra–ket $\lvert \psi \rangle$ / $\langle \phi \vert \psi \rangle$ — default mathematical notation with typed physical-context exception.} Across this monograph, standard mathematical notation is favored by default: states and basis elements in algebraic, categorical, Frobenius-algebra, and Hecke-module Gram-matrix contexts ($H_n(R, q)$, Young seminormal bases $v_T \in S_\lambda$, channel vectors $v_c$, and bilinear forms highlighting explicit left/right adjoint placement $\langle u, \Phi v\rangle_F$ versus $\langle \Phi^* u, v\rangle_F$) are written as module or algebra elements paired in comma form $\langle x, y \rangle_F$. \refterm{categorical-bra-ket}{Categorical bra–ket notation} ($\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$, $\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})$, $\langle\phi \mid f \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \cong\allowbreak{} R$, and $\lvert\psi\rangle\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(Y, X)$) and the curried slot operators of \hyperref[prose:intro-physics-notation-translation]{the physics-to-mathematics notation translation table} are formally adopted as a \textbf{typed exception in appropriate physical contexts} — two-state site fibres $\lvert 0\rangle, \lvert 1\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ and product register kets $\lvert 01\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V \otimes V)$, the vertex-operator vacuum $\lvert 0\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, A_0)$, multi-particle spin--isospin Slater kets $\lvert {}^3\mathrm{H}\uparrow\rangle$, quantum-circuit registers, and standard quantum-mechanical amplitude comparisons — provided context explicitly specifies the carrier object $X \in \mathrm{Ob}(\mathbf{C})$ (or its fibre $\tau(X)$) and whether the costate $\langle x\rvert$ is $R$-bilinear Frobenius-curried (for which $\langle x, f y \rangle_F =\allowbreak{} \langle x \mid f \mid y \rangle_F$ identically in $\operatorname{End}_{\mathbf{C}}(\mathbf{1})$) or $\bar{q}$-semilinear bar-dagger transposed.
 
 \textbf{Base ring convention.} The generic ground ring is $R$, with the weakest structure that admits the construction (a commutative ring, a field, a group with zero, etc.). The real numbers $\mathbb{R}$ enter only past the archimedean wall — specifically, when a statement genuinely needs square roots, real powers, cosines, exponentials or logarithms, an ordering predicate ($0 < q$), or a CODATA / experimental numerical value. Categorical content, algebraic identities, q-deformation combinatorics, and Wenzl / Hecke / Hoefsmit structural data all live over generic $R$. The aether parameter is written $q \in R$ when only the algebraic structure matters, and $q \in \mathbb{R}$ only when an archimedean evaluation is under discussion.
 
@@ -92586,7 +93018,19 @@ symbol: $\vert \mathrm{dem}\vert $.} In prose, \emph{deficit-free}, \emph{defici
 symbol is always $\vert \mathrm{dem}\vert $ and never $\vert \mathrm{def}\vert $.
 
 \phantomsection\label{prose:notation-sources}
-The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all 21 of those places, grouped by volume, so the register and the chapters can be read together.
+The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all 22 of those places, grouped by volume, so the register and the chapters can be read together.
+
+\subparagraph{Volume 0: Prolegomena}\mbox{}\par
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l}
+\toprule
+Notation & Where & Chapter \\
+\midrule
+Physics notation and partially applied slot operators & \hyperref[prose:intro-physics-notation-translation]{prose} & \hyperref[chap:introduction]{Introduction} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
 
 \subparagraph{Volume I: Quantum Universes and their Models}\mbox{}\par
 
@@ -92753,7 +93197,44 @@ The pivotal structure is what makes a \emph{left} trace definable alongside the 
 The name is geometric \cite{barrett1993}. Regard $S^2$ as the plane with a point at infinity adjoined: carrying a loop closed on the right to the same loop closed on the left drags it past that point, a move available on $S^2$ but not in $\mathbb{R}^2$. A pivotal category evaluates closed diagrams invariantly under isotopy of the plane, and a spherical one under isotopy of the sphere. The picture interprets the condition $\mathrm{tr}_L = \mathrm{tr}_R$ rather than deriving it, and the condition can fail: in the quantised enveloping algebra of the Borel subalgebra of $\mathrm{SL}_2(\mathbb{C})$ the two traces are $\mathrm{tr}(\theta w)$ and $\mathrm{tr}(\theta w^{-1})$ for the pivotal element $w$, and they differ \cite{barrett1993}.
 \end{remark}
 
-\phantomsection\label{rem:glossary-compact-closed-category}\phantomsection\label{rem:glossary-r-linear-category}\phantomsection\label{rem:glossary-no-quasi-zeros}\phantomsection\label{rem:glossary-cemetery-group}\section{Glossary of geometric, information-theoretic, and homological notions}
+\phantomsection\label{rem:glossary-compact-closed-category}\begin{remark}[{$R$-linear category}]
+  \label{rem:glossary-r-linear-category}
+  \blockannot[drafted]{rem:glossary-r-linear-category}{}{quantum-observable-universe/notation/glossary-r-linear-category.md}
+\textbf{\defterm{r-linear-category}{$R$-linear category}.} A category whose hom-sets carry the structure of $R$-modules (for a commutative ring $R$) such that composition is $R$-bilinear.
+\end{remark}
+
+\begin{definition}[{Categorical bra--ket notation}]
+  \label{def:categorical-bra-ket}
+  \blockannot[compiled]{def:categorical-bra-ket}{QOU.Core.CategoricalBraKet.categorical_bra_ket_master}{quantum-observable-universe/notation/glossary-categorical-bra-ket.md}
+  \uses{prose:intro-physics-notation-translation, rem:glossary-monoidal-category, rem:glossary-braided-monoidal-category, rem:glossary-exact-pairing, rem:glossary-pivotal-category, rem:glossary-r-linear-category}
+\textbf{\defterm{categorical-bra-ket}{Categorical bra–ket notation}.} Let $(\mathbf{C}, \otimes, \mathbf{1}, \alpha, \lambda, \rho)$ be a \refterm{monoidal-category}{monoidal category} with endomorphism monoid (or commutative scalar ring when $\mathbf{C}$ is an \refterm{r-linear-category}{$R$-linear category}) $R :=\allowbreak{} \operatorname{End}_{\mathbf{C}}(\mathbf{1})$. Following the generalized-element and string-diagram semantics of Lawvere \cite{lawvere1964}, Penrose \cite{penrose1971}, Kelly and Laplaza \cite{kelly-laplaza1980}, Joyal and Street \cite{joyal-street1991}, Turaev \cite{turaev1994}, Abramsky and Coecke \cite{abramsky-coecke2004}, Baez \cite{baez2006}, Selinger \cite{selinger2007}, and Coecke and Kissinger \cite{coecke2017}, the bracket notation of Dirac \cite{dirac1939} is defined purely in terms of morphisms of $\mathbf{C}$, with no complex field, inner-product topology, or Hilbert-space completion assumed:
+
+\begin{enumerate}
+  \item \textbf{Kets (states) and bras (effects / costates).} For any carrier object $X \in \mathrm{Ob}(\mathbf{C})$, a \emph{ket} on $X$ is a morphism out of the monoidal unit and a \emph{bra} on $X$ is a morphism into the monoidal unit:
+\[
+\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X), \qquad \langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1}).
+\]
+Under any monoidal fibre functor $\tau \colon \mathbf{C} \to\allowbreak{} \mathbf{Mod}_R$ ($\tau(\mathbf{1}) \cong R$), a ket $\lvert\psi\rangle$ transports to the module element $\tau(\lvert\psi\rangle)(1_R) \in \tau(X)$ and a bra $\langle\phi\rvert$ to the $R$-linear functional $\tau(\langle\phi\rvert) \in \operatorname{Hom}_R(\tau(X), R)$.
+  \item \textbf{Operator actions, composite tensor kets, scalar brackets, and rank-one outer products.} For morphisms $f \in \operatorname{Hom}_{\mathbf{C}}(X, Y)$, kets $\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$, $\lvert\chi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y)$, and bras $\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(Y, \mathbf{1})$, $\langle\eta\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})$, define:
+\[
+f\,\lvert\psi\rangle := f \circ \lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y), \qquad \langle\phi\rvert\,f := \langle\phi\rvert \circ f \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1}),
+\]
+\[
+\lvert\psi\chi\rangle := (\lvert\psi\rangle \otimes \lvert\chi\rangle) \circ \lambda_{\mathbf{1}}^{-1} \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X \otimes Y), \qquad \langle\eta \mid \psi\rangle := \langle\eta\rvert \circ \lvert\psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}),
+\]
+\[
+\langle\phi \mid f \mid \psi\rangle := \langle\phi\rvert \circ f \circ \lvert\psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}), \qquad \lvert\psi\rangle\langle\phi\rvert := \lvert\psi\rangle \circ \langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(Y, X).
+\]
+Associativity of composition in $\mathbf{C}$ immediately yields $\langle\phi \mid f \mid \psi\rangle =\allowbreak{} \langle\phi \mid (f\,\lvert\psi\rangle)\rangle =\allowbreak{} \langle(\langle\phi\rvert\,f) \mid \psi\rangle$ and $(\lvert\psi\rangle\langle\phi\rvert)\,\lvert\chi\rangle =\allowbreak{} \lvert\psi\rangle \circ \langle\phi \mid \chi\rangle$. In any \refterm{braided-monoidal-category}{braided monoidal category} equipped with an \refterm{exact-pairing}{exact pairing} $(\eta \colon \mathbf{1} \to\allowbreak{} Y \otimes X,\; \varepsilon \colon X \otimes Y \to\allowbreak{} \mathbf{1})$ (and in particular any \refterm{pivotal-category}{pivotal category}), the braided categorical trace of the rank-one outer product satisfies $\operatorname{tr}_{\mathbf{C}}(\lvert\psi\rangle\langle\eta\rvert) =\allowbreak{} \langle\eta \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ \cite{turaev1994}.
+  \item \textbf{Curried slot operators and Frobenius comma-pairing equivalence.} Partially applied slot expressions act as functorial Hom maps (\hyperref[prose:intro-physics-notation-translation]{the physics-to-mathematics notation translation table}): $\langle\phi \mid -\allowbreak{}\rangle =\allowbreak{} \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, \langle\phi\rvert)$, $\langle -\allowbreak{} \mid \psi\rangle_{\mathrm{bra}} =\allowbreak{} \operatorname{Hom}_{\mathbf{C}}(\lvert\psi\rangle, \mathbf{1})$, $\langle\phi \mid -\allowbreak{} \mid \psi\rangle(f) =\allowbreak{} \langle\phi\rvert \circ f \circ \lvert\psi\rangle$, and partial contraction $(\langle\eta\rvert_X \otimes \mathrm{id}_Y)\,\lvert\psi\chi\rangle =\allowbreak{} \lvert\chi\rangle \circ \langle\eta \mid \psi\rangle$ via $\lambda_Y \circ (\langle\eta\rvert \otimes \mathrm{id}_Y) \colon X \otimes Y \to\allowbreak{} Y$. When $\mathbf{C}$ carries an identity-on-objects involutive contravariant dagger $(-)^{\dagger}$ \cite{abramsky-coecke2004,selinger2007}, each ket induces $\langle\psi\rvert :=\allowbreak{} (\lvert\psi\rangle)^{\dagger}$, factoring the ket-typed left slot as $\langle -\allowbreak{} \mid \psi\rangle_{\mathrm{ket}} =\allowbreak{} \langle -\allowbreak{} \mid \psi\rangle_{\mathrm{bra}} \circ (-)^{\dagger}$. Independently, for any bilinear pairing morphism $p \colon X \otimes Y \to \mathbf{1}$, currying $\lvert x\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$ produces the Frobenius costate $\langle x\rvert_p :=\allowbreak{} p \circ (\lvert x\rangle \otimes \mathrm{id}_Y) \circ \lambda_Y^{-1} \in \operatorname{Hom}_{\mathbf{C}}(Y, \mathbf{1})$, for which the comma-form pairing $\langle x, f y \rangle_p :=\allowbreak{} p \circ \lvert x\,(f y)\rangle$ and the three-slot matrix element coincide identically in $\operatorname{End}_{\mathbf{C}}(\mathbf{1})$:
+\[
+\langle x, f y \rangle_p = \langle x\rvert_p \circ f \circ \lvert y\rangle = \langle x \mid f \mid y \rangle_p.
+\]
+In accordance with the monograph's notation priority rule, standard mathematical and comma-form notation ($\langle x, f y \rangle_F$, $v_T \in S_\lambda$) is favored by default across algebraic and categorical chapters, while categorical bra--ket notation is employed as a typed exception in physical register, spin--isospin, and vertex-operator contexts with the carrier object $X$ explicitly declared.
+\end{enumerate}
+\end{definition}
+
+\phantomsection\label{rem:categorical-bra-ket-complements}\phantomsection\label{rem:glossary-no-quasi-zeros}\phantomsection\label{rem:glossary-cemetery-group}\section{Glossary of geometric, information-theoretic, and homological notions}
 \label{sec:glossary-geometry}
 \sectionannot{sec:glossary-geometry}
 \phantomsection\label{sec:glossary-geometry-intro}
@@ -95070,6 +95551,12 @@ John~C. Baez.
 \newblock {\em Bulletin of the American Mathematical Society}, 39(2):145--205,
   2002.
 
+\bibitem{baez2006}
+John~C. Baez.
+\newblock {Quantum quandaries: a category-theoretic perspective}.
+\newblock In {\em The Structural Foundations of Quantum Gravity}, pages
+  240--265. Oxford University Press, 2006.
+
 \bibitem{baez-huerta2010}
 John~C. Baez and John Huerta.
 \newblock {The algebra of grand unified theories}.
@@ -95104,6 +95591,12 @@ Julian~B. Barbour and Bruno Bertotti.
 J.~Bardeen, L.~N. Cooper, and J.~R. Schrieffer.
 \newblock {Theory of Superconductivity}.
 \newblock {\em Physical Review}, 108(5):1175--1204, 1957.
+
+\bibitem{baroni2016}
+A.~Baroni, L.~Girlanda, A.~Kievsky, L.~E. Marcucci, R.~Schiavilla, and
+  M.~Viviani.
+\newblock {Tritium β decay in chiral effective field theory}.
+\newblock {\em Physical Review C}, 94(2):024003, 2016.
 
 \bibitem{barrett1993}
 John~W. Barrett and Bruce~W. Westbury.
@@ -95449,6 +95942,17 @@ Erland~Samuel Bring.
   algebraicarum}.
 \newblock {\em Promotionschrift, Lund}, 1786.
 
+\bibitem{broughton1991}
+S.~Allen Broughton.
+\newblock {Classifying finite group actions on surfaces of low genus}.
+\newblock {\em Journal of Pure and Applied Algebra}, 69(3):233--270, 1991.
+
+\bibitem{broughton-paulhus-wootton2022}
+S.~Allen Broughton, Jennifer Paulhus, and Aaron Wootton, editors.
+\newblock {\em {Automorphisms of Riemann Surfaces, Subgroups of Mapping Class
+  Groups and Related Topics}}, volume 776 of {\em Contemporary Mathematics}.
+\newblock American Mathematical Society, 2022.
+
 \bibitem{brown-zhang-2008}
 Kenneth~A. Brown and James~J. Zhang.
 \newblock {Dualising complexes and twisted Hochschild (co)homology for
@@ -95597,6 +96101,13 @@ K.~G. Chetyrkin, B.~A. Kniehl, and M.~Steinhauser.
   Modified Minimal-Subtraction Scheme}.
 \newblock {\em Physical Review Letters}, 79(12):2184--2187, 1997.
 
+\bibitem{chevalley-weil1934}
+Claude Chevalley and Andr{\'{e}} Weil.
+\newblock {{\"U}ber das Verhalten der Integrale 1. Gattung bei Automorphismen
+  des Funktionenk{\"o}rpers}.
+\newblock {\em Abhandlungen aus dem Mathematischen Seminar der Universit{\"a}t
+  Hamburg}, 10(1):358--365, 1934.
+
 \bibitem{chirvasitu-walton-wang2019}
 Alexandru Chirvasitu, Chelsea Walton, and Xingting Wang.
 \newblock {Gelfand-Kirillov dimension of cosemisimple Hopf algebras}.
@@ -95607,6 +96118,34 @@ Alexandru Chirvasitu, Chelsea Walton, and Xingting Wang.
 J.~H. Christenson, J.~W. Cronin, V.~L. Fitch, and R.~Turlay.
 \newblock {Evidence for the $2\pi$ Decay of the $K_2^0$ Meson}.
 \newblock {\em Physical Review Letters}, 13(4):138--140, 1964.
+
+\bibitem{cima-garcia-ross-wogen2010}
+Joseph~A. Cima, Stephan~Ramon Garcia, William~T. Ross, and Warren~R. Wogen.
+\newblock {Truncated Toeplitz operators: spatial isomorphism, unitary
+  equivalence, and similarity}.
+\newblock {\em Indiana University Mathematics Journal}, 59(2):595--620, 2010.
+
+\bibitem{cima-matheson-ross2006}
+Joseph~A. Cima, Alec~L. Matheson, and William~T. Ross.
+\newblock {\em {The Cauchy Transform}}.
+\newblock Number 125 in Mathematical Surveys and Monographs. American
+  Mathematical Society, 2006.
+
+\bibitem{cima-ross-wogen2008}
+Joseph~A. Cima, William~T. Ross, and Warren~R. Wogen.
+\newblock {Truncated Toeplitz operators on finite dimensional spaces}.
+\newblock {\em Operators and Matrices}, 2(3):357--369, 2008.
+
+\bibitem{clementi-raimondi1963}
+E.~Clementi and D.~L. Raimondi.
+\newblock {Atomic Screening Constants from SCF Functions}.
+\newblock {\em The Journal of Chemical Physics}, 38(11):2686--2689, 1963.
+
+\bibitem{coecke2017}
+Bob Coecke and Aleks Kissinger.
+\newblock {\em {Picturing Quantum Processes: A First Course in Quantum Theory
+  and Diagrammatic Reasoning}}.
+\newblock Cambridge University Press, 2017.
 
 \bibitem{coecke-pavlovic-vicary2013}
 Bob Coecke, Dusko Pavlovic, and Jamie Vicary.
@@ -95689,6 +96228,12 @@ Samuel Crew, Veronica Fantini, Ankush Goswami, Robert Osburn, and Campbell
 Marc Culler, Nathan~M. Dunfield, Matthias Goerner, and Jeffrey~R. Weeks.
 \newblock {SnapPy, a computer program for studying the geometry and topology of
   3-manifolds}, 2024.
+
+\bibitem{cusachs1965}
+Louis~Chopin Cusachs.
+\newblock {Semiempirical Molecular Orbitals for General Polyatomic Molecules.
+  II. One-Electron Model Prediction of the H–O–H Angle}.
+\newblock {\em The Journal of Chemical Physics}, 43(10):S157--S159, 1965.
 
 \bibitem{dandrea-martinetti2010}
 Francesco D'Andrea and Pierre Martinetti.
@@ -95818,6 +96363,12 @@ Richard Dipper and Gordon James.
 \newblock {Blocks and Idempotents of Hecke Algebras of General Linear Groups}.
 \newblock {\em Proceedings of the London Mathematical Society},
   s3-54(1):57--82, 1987.
+
+\bibitem{dirac1939}
+P.~A.~M. Dirac.
+\newblock {A new notation for quantum mechanics}.
+\newblock {\em Mathematical Proceedings of the Cambridge Philosophical
+  Society}, 35(3):416--418, 1939.
 
 \bibitem{dixon1994}
 Geoffrey~M. Dixon.
@@ -95985,6 +96536,11 @@ Sandra Eibenberger, Stefan Gerlich, Markus Arndt, Marcel Mayor, and Jens
 D.~B.~A. Epstein.
 \newblock {Curves on 2-manifolds and isotopies}.
 \newblock {\em Acta Mathematica}, 115:83--107, 1966.
+
+\bibitem{ericson-weise1988}
+Torleif E.~O. Ericson and Wolfram Weise.
+\newblock {\em {Pions and Nuclei}}.
+\newblock Clarendon Press, 1988.
 
 \bibitem{esteban-nufit2024}
 Ivan Esteban, M.~C. Gonzalez-Garcia, Michele Maltoni, Ivan Martinez-Soler,
@@ -96191,6 +96747,11 @@ Cohl Furey.
 Davide Gaiotto, Gregory~W. Moore, and Andrew Neitzke.
 \newblock {Spectral networks}.
 \newblock {\em Annales Henri Poincar{\'{e}}}, 14(7):1643--1731, 2013.
+
+\bibitem{gaiotto-moore-neitzke2013}
+Davide Gaiotto, Gregory~W. Moore, and Andrew Neitzke.
+\newblock {Wall-crossing, Hitchin systems, and the WKB approximation}.
+\newblock {\em Advances in Mathematics}, 234:239--403, 2013.
 
 \bibitem{gamow1928}
 G.~Gamow.
@@ -96423,6 +96984,20 @@ O.~W. Greenberg.
   and mesons}.
 \newblock {\em Physical Review Letters}, 13(20):598--602, 1964.
 
+\bibitem{greene2024}
+Jenny~E. Greene, Ivo Labb{\'{e}}, Andy~D. Goulding, Lukas~J. Furtak, Iryna
+  Chemerynska, Vasily Kokorev, Pratika Dayal, Marta Volonteri, Christina~C.
+  Williams, Bingjie Wang, David~J. Setton, Adam~J. Burgasser, Rachel Bezanson,
+  Hakim Atek, Gabriel Brammer, Sam~E. Cutler, Robert Feldmann, Seiji Fujimoto,
+  Karl Glazebrook, Anna de~Graaff, Gourav Khullar, Joel Leja, Danilo
+  Marchesini, Michael~V. Maseda, Jorryt Matthee, Tim~B. Miller, Rohan~P. Naidu,
+  Themiya Nanayakkara, Pascal~A. Oesch, Richard Pan, Casey Papovich, Sedona~H.
+  Price, Pieter van Dokkum, John~R. Weaver, Katherine~E. Whitaker, and Adi
+  Zitrin.
+\newblock {UNCOVER Spectroscopy Confirms the Surprising Ubiquity of Active
+  Galactic Nuclei in Red Sources at z > 5}.
+\newblock {\em The Astrophysical Journal}, 964(1):39, 2024.
+
 \bibitem{gresnigt2018}
 Niels Gresnigt.
 \newblock {Braids, normed division algebras, and Standard Model symmetries}.
@@ -96439,6 +97014,11 @@ Mikhail Gromov.
 \newblock {Volume and bounded cohomology}.
 \newblock {\em Publications math{\'{e}}matiques de l'IH{\'{E}}S}, 56:5--99,
   1982.
+
+\bibitem{gross-tucker1987}
+Jonathan~L. Gross and Thomas~W. Tucker.
+\newblock {\em {Topological Graph Theory}}.
+\newblock Wiley-Interscience, 1987.
 
 \bibitem{grothendieck1966}
 Alexander Grothendieck.
@@ -96583,6 +97163,12 @@ Werner Heisenberg.
 \newblock {\em {Physics and Philosophy: The Revolution in Modern Science}}.
 \newblock Harper \& Row, 1958.
 
+\bibitem{heitler-london1927}
+W.~Heitler and F.~London.
+\newblock {Wechselwirkung neutraler Atome und hom{\"o}opolare Bindung nach der
+  Quantenmechanik}.
+\newblock {\em Zeitschrift f{\"u}r Physik}, 44(6-7):455--472, 1927.
+
 \bibitem{helmholtz1858}
 Hermann Helmholtz.
 \newblock {{\"U}ber Integrale der hydrodynamischen Gleichungen, welche den
@@ -96645,6 +97231,11 @@ A.~Hurwitz.
 \newblock {Ueber algebraische Gebilde mit eindeutigen Transformationen in
   sich}.
 \newblock {\em Mathematische Annalen}, 41(3):403--442, 1892.
+
+\bibitem{hurwitz1891}
+Adolf Hurwitz.
+\newblock {Ueber Riemann'sche Fl{\"a}chen mit gegebenen Verzweigungspunkten}.
+\newblock {\em Mathematische Annalen}, 39(1):1--60, 1891.
 
 \bibitem{huybrechts2005-complex-geometry}
 Daniel Huybrechts.
@@ -96743,6 +97334,11 @@ Vaughan F.~R. Jones.
 \newblock {Index for subfactors}.
 \newblock {\em Inventiones Mathematicae}, 72(1):1--25, 1983.
 
+\bibitem{joyal-street1991}
+Andr{\'{e}} Joyal and Ross Street.
+\newblock {The geometry of tensor calculus, I}.
+\newblock {\em Advances in Mathematics}, 88(1):55--112, 1991.
+
 \bibitem{kac1966}
 Mark Kac.
 \newblock {Can one hear the shape of a drum?}
@@ -96794,6 +97390,11 @@ Michael Kapovich, Bernhard Leeb, and John~J. Millson.
 R.~M. Kashaev and O.~Tirkkonen.
 \newblock {A proof of the volume conjecture on torus knots}.
 \newblock {\em Journal of Mathematical Sciences}, 115(1):2033--2036, 2003.
+
+\bibitem{kashaev-luo-vartanov2016}
+Rinat Kashaev, Feng Luo, and Grigory Vartanov.
+\newblock {A TQFT of Turaev–Viro Type on Shaped Triangulations}.
+\newblock {\em Annales Henri Poincar{\'{e}}}, 17(5):1109--1143, 2016.
 
 \bibitem{kashaev1997}
 Rinat~M. Kashaev.
@@ -96872,6 +97473,11 @@ Marc Kegel, Arunima Ray, Jonathan Spreer, Em~Thompson, and Stephan Tillmann.
 William~F. Keigher.
 \newblock {On the ring of Hurwitz series}.
 \newblock {\em Communications in Algebra}, 25(6):1845--1859, 1997.
+
+\bibitem{kelly-laplaza1980}
+G.~M. Kelly and M.~L. Laplaza.
+\newblock {Coherence for compact closed categories}.
+\newblock {\em Journal of Pure and Applied Algebra}, 19:193--213, 1980.
 
 \bibitem{kennelly1899}
 A.~E. Kennelly.
@@ -97103,6 +97709,12 @@ F.~William Lawvere.
 \newblock {\em Proceedings of the National Academy of Sciences of the United
   States of America}, 50(5):869--872, 1963.
 
+\bibitem{lawvere1964}
+F.~William Lawvere.
+\newblock {An elementary theory of the category of sets}.
+\newblock {\em Proceedings of the National Academy of Sciences of the United
+  States of America}, 52(6):1506--1511, 1964.
+
 \bibitem{lawvere1973}
 F.~William Lawvere.
 \newblock {Metric spaces, generalized logic, and closed categories}.
@@ -97169,6 +97781,12 @@ Andr{\'{e}} Lichnerowicz.
 \newblock {Spineurs harmoniques}.
 \newblock {\em Comptes Rendus de l'Acad{\'{e}}mie des Sciences, Paris},
   257:7--9, 1963.
+
+\bibitem{lichtenbaum-schlessinger1967}
+Stephen Lichtenbaum and Michael Schlessinger.
+\newblock {The Cotangent Complex of a Morphism}.
+\newblock {\em Transactions of the American Mathematical Society},
+  128(1):41--70, 1967.
 
 \bibitem{lickorish1997}
 W.~B.~Raymond Lickorish.
@@ -97357,6 +97975,18 @@ The mathlib Community.
 \newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
   on Certified Programs and Proofs (CPP 2020)}, pages 367--381. Association for
   Computing Machinery, 2020.
+
+\bibitem{matthee2024}
+Jorryt Matthee, Rohan~P. Naidu, Gabriel Brammer, John Chisholm, Anna-Christina
+  Eilers, Andy Goulding, Jenny Greene, Daichi Kashino, Ivo Labb{\'{e}},
+  Simon~J. Lilly, Ruari Mackenzie, Pascal~A. Oesch, Andrea Weibel, Stijn Wuyts,
+  Mengyuan Xiao, Rongmon Bordoloi, Rychard Bouwens, Pieter van Dokkum, Garth
+  Illingworth, Ivan Kramarenko, Michael~V. Maseda, Charlotte Mason, Romain~A.
+  Meyer, Erica~J. Nelson, Naveen~A. Reddy, Irene Shivaei, Robert~A. Simcoe, and
+  Minghao Yue.
+\newblock {Little Red Dots: An Abundant Population of Faint Active Galactic
+  Nuclei at z ~ 5 Revealed by the EIGER and FRESCO JWST Surveys}.
+\newblock {\em The Astrophysical Journal}, 963(2):129, 2024.
 
 \bibitem{maxwell1873treatise2}
 James~Clerk Maxwell.
@@ -97670,10 +98300,30 @@ Jogesh~C. Pati and Abdus Salam.
 \newblock {Lepton number as the fourth ``color''}.
 \newblock {\em Physical Review D}, 10(1):275--289, 1974.
 
+\bibitem{paulhus-wootton2025}
+Jennifer Paulhus and Aaron Wootton.
+\newblock {Signatures of alternating group actions with non-zero quotient
+  genus}.
+\newblock 2025.
+
+\bibitem{pauling1931}
+Linus Pauling.
+\newblock {The Nature of the Chemical Bond. Application of Results Obtained
+  from the Quantum Mechanics and from a Theory of Paramagnetic Susceptibility
+  to the Structure of Molecules}.
+\newblock {\em Journal of the American Chemical Society}, 53(4):1367--1400,
+  1931.
+
 \bibitem{pendleton-ross1981}
 B.~Pendleton and G.~G. Ross.
 \newblock {Mass and mixing angle predictions from infra-red fixed points}.
 \newblock {\em Physics Letters B}, 98(4):291--294, 1981.
+
+\bibitem{penrose1971}
+Roger Penrose.
+\newblock {Applications of negative dimensional tensors}.
+\newblock In D.~J.~A. Welsh, editor, {\em Combinatorial Mathematics and its
+  Applications}, pages 221--244. Academic Press, 1971.
 
 \bibitem{penrose2010}
 Roger Penrose.
@@ -97860,6 +98510,19 @@ Daniel Sch{\"a}ppi.
 \newblock {The formal theory of Tannaka duality}.
 \newblock {\em Ast{\'{e}}risque}, 357, 2013.
 
+\bibitem{schiavilla1998}
+R.~Schiavilla, V.~G.~J. Stoks, W.~Gl{\"o}ckle, H.~Kamada, A.~Nogga, J.~Carlson,
+  R.~Machleidt, V.~R. Pandharipande, R.~B. Wiringa, A.~Kievsky, S.~Rosati, and
+  M.~Viviani.
+\newblock {Weak capture of protons by protons}.
+\newblock {\em Physical Review C}, 58(2):1263--1277, 1998.
+
+\bibitem{schlessinger1968}
+Michael Schlessinger.
+\newblock {Functors of Artin Rings}.
+\newblock {\em Transactions of the American Mathematical Society},
+  130(2):208--222, 1968.
+
 \bibitem{schmudgen-schuler1995}
 Konrad Schm{\"u}dgen and Axel Sch{\"u}ler.
 \newblock {Classification of bicovariant differential calculi on quantum
@@ -97971,6 +98634,11 @@ Alberto Sirlin.
 \newblock {Radiative corrections in the $\mathrm{SU}(2)_L \times \mathrm{U}(1)$
   theory: A simple renormalization framework}.
 \newblock {\em Physical Review D}, 22(4):971--981, 1980.
+
+\bibitem{slater1930}
+J.~C. Slater.
+\newblock {Atomic Shielding Constants}.
+\newblock {\em Physical Review}, 36(1):57--64, 1930.
 
 \bibitem{sokal1980}
 Alan~D. Sokal.
@@ -98485,7 +99153,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (327 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (328 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -98527,6 +99195,7 @@ Every definition in the text, alphabetically (327 entries). Each term links to i
 \hangindent=1em\hyperref[def:co2-molecular-braid]{Carbon dioxide $CO_2$ as a molecular braid}\dotfill\ref{def:co2-molecular-braid}, p.\,\pageref{def:co2-molecular-braid}\,\folioleanhref{QOU.Molecular.CO2Braid}{$\forall$}\par
 \hangindent=1em\hyperref[def:co-molecular-braid]{Carbon monoxide $CO$ as a molecular braid}\dotfill\ref{def:co-molecular-braid}, p.\,\pageref{def:co-molecular-braid}\,\folioleanhref{QOU.Molecular.COBraid}{$\forall$}\par
 \hangindent=1em\hyperref[def:categorical-action]{Categorical action}\dotfill\ref{def:categorical-action}, p.\,\pageref{def:categorical-action}\,\folioleanhref{QOU.CategoricalAction}{$\forall$}\par
+\hangindent=1em\hyperref[def:categorical-bra-ket]{Categorical bra--ket notation}\dotfill\ref{def:categorical-bra-ket}, p.\,\pageref{def:categorical-bra-ket}\,\folioleanhref{QOU.Core.CategoricalBraKet.categorical_bra_ket_master}{$\forall$}\par
 \hangindent=1em\hyperref[def:categorical-connection]{Categorical connection and curvature}\dotfill\ref{def:categorical-connection}, p.\,\pageref{def:categorical-connection}\,\folioleanhref{QOU.CategoricalConnection}{$\forall$}\par
 \hangindent=1em\hyperref[def:atomic-mass-gb-nf]{Categorical density $\rho_K$: atomic mass as Markov trace of the Gröbner–Shirshov normal form}\dotfill\ref{def:atomic-mass-gb-nf}, p.\,\pageref{def:atomic-mass-gb-nf}\,\folioleanhref{QOU.BraidKnot.GBNFAlgebra.atomicMassGBNF}{$\forall$}\par
 \hangindent=1em\hyperref[def:categorical-dirac-operator]{Categorical Dirac operator}\dotfill\ref{def:categorical-dirac-operator}, p.\,\pageref{def:categorical-dirac-operator}\,\folioleanhref{QOU.CategoricalDiracOperator}{$\forall$}\par
