@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ab0c315969d3",
+          "ts": "7758525c0ebb",
+          "lean": "872ab7b2a553"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sibling4-w8a7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T22:57:31.023Z",
+        "reviewed_sha": "1754dc683ff6ca0016ca371ebea0dbe8044dd241",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-3 of thm:gqou-multiindex-transfer-and-quantum-pressure-unification (G_QOU^{local} Kunneth-Levi multi-index bijection 6+10+4->27 & 35+1, rank-4 2x2 transfer-matrix & Kron-Schur completeness + symmetric-product gyrator + figure-eight compensated writhe, and Madelung quantum-pressure unification Q_bulk = hbar_q * hbar_bar_q = -q * hbar_q^2, -Q_bulk / q^2 = S_cell, 2*(-2)+4=0) and QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package (0 sorry, 0 axioms)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T22:57:31.023Z"
+}

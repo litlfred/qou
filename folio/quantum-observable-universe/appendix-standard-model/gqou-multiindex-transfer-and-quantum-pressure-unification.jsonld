@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
+  "kind": "theorem",
+  "title": "$G_{\\mathrm{QOU}}^{\\mathrm{local}}$ multi-index bijection, rank-$4$ transfer-matrix and Kron--Schur completeness, and Madelung quantum-pressure unification across $\\mathcal{O}_{\\mathrm{QOU}}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-identities",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gqou-multiindex-transfer-and-quantum-pressure-unification"
+  ],
+  "cites": [
+    "references/madelung1927",
+    "references/bohm1952",
+    "references/reshetikhin-turaev1990"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "transfer-matrix",
+    "kron-reduction",
+    "quantum-pressure",
+    "tellegen-gyrator"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package",
+  "text": "gqou-multiindex-transfer-and-quantum-pressure-unification.md",
+  "leanSource": "gqou-multiindex-transfer-and-quantum-pressure-unification.lean",
+  "provenance": "authored"
+}

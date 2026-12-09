@@ -12,14 +12,14 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:sibling4-w8a4",
+          "id": "agent:sibling4-w8a7",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T22:19:15.807Z",
-        "reviewed_sha": "0246b2acfcef29dac86eeb45e130881153efa137",
-        "evidence": "Verified exact 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm (flat d<=4 comparison, 8 active beyond-SM QOU operators in Rows 28-35, two algebraic exclusions, and exclusive Row 36 infrared completeness dichotomy with consistency witnesses) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package (0 sorry, 0 axioms)."
+        "reviewed_at": "2026-12-09T22:57:31.114Z",
+        "reviewed_sha": "1754dc683ff6ca0016ca371ebea0dbe8044dd241",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package against updated Lean module (0 sorry, 0 axioms)."
       }
     ]
   },
-  "updated_at": "2026-12-09T22:19:15.807Z"
+  "updated_at": "2026-12-09T22:57:31.114Z"
 }
