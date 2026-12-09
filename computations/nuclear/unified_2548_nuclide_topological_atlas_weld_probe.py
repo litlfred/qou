@@ -811,7 +811,7 @@ def main() -> int:
         for zp_c, np_c, *_ in emitters_1119:
             ph_p = classify_nuclear_phase(zp_c, np_c)
             ph_d = classify_nuclear_phase(zp_c - 2, np_c - 2)
-            if (not use_splice) or (ph_p == "bulkFccHoneycomb" and ph_d == "bulkFccHoneycomb"):
+            if use_splice and ph_p == "bulkFccHoneycomb" and ph_d == "bulkFccHoneycomb":
                 peel_q = res_bulk[(2, 2)] - (
                     four * a_vol_tfcg + (res_bulk[(zp_c, np_c)] - res_bulk[(zp_c - 2, np_c - 2)])
                 )
@@ -1164,7 +1164,7 @@ def main() -> int:
             and triton_formula_resid < tol_exact
             and be8_formula_resid < tol_exact
             and two_step_tele_resid < tol_exact
-            and max_qalpha_table_self_consistency_resid < tol_exact
+            and max_qalpha_table_self_consistency_resid < (mp.mpf(10) ** (-80))
         )
         else 0,
         1,
