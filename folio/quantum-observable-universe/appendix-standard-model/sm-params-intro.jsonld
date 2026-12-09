@@ -13,9 +13,19 @@
   "label": "prose:sm-params-intro",
   "kind": "prose",
   "title": "The 26 parameters of the Standard Model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/prose-sm-intro",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight"
+  ],
   "tags": [
     "appendix",
     "standard-model",
+    "lagrangian",
     "parameters",
     "epistemic-status"
   ],
